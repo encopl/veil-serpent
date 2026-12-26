@@ -6,14 +6,13 @@ import {yearOf} from './year';
 /** Dwa rozdziały na rok: jesienny i ten, który zaczyna się w lutym. */
 const YEARS={
  2:{chapters:[['ch3','Rozdział III · Cztery oddechy'],['ch4','Rozdział IV · Obchód']],after:'Rok II · Po Obchodzie'},
- 3:{chapters:[['ch5','Rozdział V · Izba Pożegnań'],['ch6','Rozdział VI · Pierwszy głos']],after:'Rok III · Po Izbie Pożegnań'}
+ 3:{chapters:[['ch5','Rozdział V · Izba Pożegnań'],['ch6','Rozdział VI · Pierwszy głos']],after:'Rok III · Po Izbie Pożegnań'},
+ 4:{chapters:[['ch7','Rozdział VII · Dziura po imieniu'],['ch8','Rozdział VIII · Zaraz wracam']],after:'Rok IV · Po ostatnim słowie'}
 } as const;
 const MEANWHILE=', a do tego czasu lekcje, zaklęcia i cudze sprawy';
 export type ChapterStep={title:string;/** Najbliższy krok albo null, gdy historia roku jest domknięta. */next:string|null};
 export function chapterStep(p:Player):ChapterStep|null{
  const year=yearOf(p);if(year===1)return null;
- // Czwarty rok nie ma jeszcze własnych rozdziałów.
- if(year===4)return {title:'Rok IV · Nowy semestr',next:null};
  const {chapters,after}=YEARS[year],at=chapters.findIndex(([id])=>questRecord(p,id)?.step!==null);if(at<0)return {title:after,next:null};
  const [id,name]=chapters[at],q=questOf(id)!;if(!['active','available'].includes(questStatus(p,q)))return {title:chapters[0][1],next:at?'czekaj na luty'+MEANWHILE:null};
  const s=questScene(p,q)!,later=sceneLater(p,s);return {title:name,next:later?later.charAt(0).toLowerCase()+later.slice(1).replace(/\.$/,'')+MEANWHILE:s.title+' ('+LOCATIONS[s.location].name+')'};

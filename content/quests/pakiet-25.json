@@ -1,0 +1,1424 @@
+{
+ "package": 25,
+ "quests": [
+  {
+   "id": "y4-table",
+   "title": "Miejsce przy stole",
+   "size": "long",
+   "giver": "dorian",
+   "summary": "Lucjusz Malfoy przyjeżdża zabrać syna do innej szkoły. Draco dowiaduje się o tym z planu wizyt na tablicy.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Pozycja czwarta: pan L. Malfoy",
+     "text": "Na tablicy wisi plan grudniowych wizyt. Pozycja czwarta: „pan L. Malfoy, w sprawie przeniesienia ucznia”. Draco czyta to razem z Tobą i z połową szkoły. Nie zmienia wyrazu twarzy, tylko bardzo starannie poprawia mankiety, najpierw lewy, potem prawy, potem znowu lewy. „Ciekawe”, mówi. „Nikt mi nie wspomniał, że się przenoszę”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y3-casket",
+         "ending": "own"
+        }
+       },
+       "text": "„To za szkatułkę”, mówi Draco cicho. Patrzy na plan grudniowych wizyt, pozycja czwarta: „pan L. Malfoy, w sprawie przeniesienia ucznia”. Czyta go też połowa szkoły. „Za to, że w tamtym roku futerał przyjechał pusty. Czekał z tym cały rok, żebym zapomniał, że to kara”. Poprawia mankiety. Nie zapomniał."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Chcesz się przenieść?”",
+       "desc": "Nikt go jeszcze o to nie zapytał",
+       "result": "Draco otwiera usta, żeby powiedzieć coś gładkiego, i nic nie wychodzi. „Nie wiem, jak się odpowiada na takie pytanie”, przyznaje po chwili. „Zwykle dowiaduję się, czego chcę, przy kolacji. Od ojca”.",
+       "next": "s2-ask",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zerwij plan z tablicy",
+       "desc": "Zanim przeczyta go druga połowa",
+       "result": "Kartka znika w Twojej kieszeni. Druga połowa szkoły i tak już wie. Draco patrzy na pustą pinezkę. „To było bezcelowe”, stwierdza. Po dziesięciu krokach dodaje: „Zrób to jeszcze kiedyś”.",
+       "next": "s2-ask",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Dowiedz się, co mówi regulamin",
+       "desc": "Przeniesienie musi ktoś podpisać",
+       "result": "Hermiona znajduje to w cztery minuty i jest zła, że nie w trzy. „Od czternastego roku życia uczeń podpisuje zgodę sam”, czyta. „Paragraf z tysiąc osiemset dwunastego. Nikt go nigdy nie użył”. Obie głowy podnoszą się znad księgi jednocześnie.",
+       "next": "s2-rule",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "hermione": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-ask",
+     "location": "dorm",
+     "title": "Lista rzeczy, które lubi Draco",
+     "text": "Draco siedzi na podłodze przed kominkiem, z piórem i pustą kartką. „Zastanawiałem się”, mówi do ognia, bo do ognia łatwiej. „Zrobiłem listę. Rzeczy, za którymi bym tęsknił”. Na kartce są trzy punkty: „jezioro zimą”, „że ktoś siada obok” i „eliksiry, wtorki”. Czwarty jest zamazany tak dokładnie, że papier się przetarł.",
+     "choices": [
+      {
+       "title": "Nie pytaj o czwarty punkt",
+       "desc": "Zauważ tylko trzy pierwsze",
+       "result": "„Dobra lista”, mówisz. Draco czeka na „ale”. Nie ma żadnego „ale”. Składa kartkę i wsuwa ją za okładkę podręcznika, tam gdzie trzyma się rzeczy, których się nie gubi. „Wtorki są naprawdę niezłe”, dodaje.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Dopisz do niej coś od siebie",
+       "desc": "Kto tęskniłby za nim",
+       "result": "Piszesz pod spodem pięć imion, w tym swoje. Draco liczy je dwa razy. „Longbottom?”, pyta z niedowierzaniem. „Longbottom”, potwierdzasz. „On mi w zeszłym tygodniu oddał parasol”, mówi Draco i widać, że właśnie coś sobie układa.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-rule",
+     "location": "library",
+     "title": "Paragraf, którego nikt nie użył",
+     "text": "„Jest haczyk”, mówi Hermiona. Zawsze jest. Uczeń musi odczytać sprzeciw na głos, sam, przy stole, przy którym siedzi ten, komu się sprzeciwia. Draco słucha z założonymi rękami. „Mam wstać”, upewnia się. „Przy ojcu. I coś przeczytać”. Hermiona kiwa głową. „Kiedy byłem mały”, mówi Draco, „wolno mi było wstać od stołu, kiedy on odłożył widelec”.",
+     "choices": [
+      {
+       "title": "Przećwiczcie to, Ty grasz ojca",
+       "desc": "Kto by pomyślał, że tak trzeba",
+       "result": "Za pierwszym razem Draco nie wstaje w ogóle. Za piątym wstaje i siada. Za dwunastym czyta do połowy, patrzy na Ciebie i nagle parska śmiechem. „Masz zły kąt brwi”, mówi. „On podnosi tylko jedną”. Trzynasty raz idzie do końca.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Ustal, kto może przy nim stać",
+       "desc": "Paragraf mówi „sam”, nie „samotnie”",
+       "result": "Hermiona czyta zdanie jeszcze raz, wolno, i zaczyna się uśmiechać. „Masz rację. Musi sam czytać. O tym, ile osób siedzi obok, nie ma ani słowa”. Zamyka księgę z trzaskiem, od którego pani Pince podnosi głowę.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "perception": 5
+          }
+         },
+         {
+          "knowledge": {
+           "history": 60
+          }
+         },
+         {
+          "affinity": {
+           "scholar": 35
+          }
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Pan Malfoy nie odkłada widelca",
+     "text": "Lucjusz Malfoy je obiad tak, jakby Wielka Sala była jego jadalnią, niedoinwestowaną. Laska ze srebrną głową leży na stole. Draco siedzi naprzeciwko, wyprostowany jak struna. „Podpiszesz po deserze”, mówi ojciec, nie podnosząc wzroku. „Matka już kazała przewietrzyć Twój nowy kufer”. W sali robi się o wiele ciszej, niż wypada. Pod stołem Draco ma kartkę. Ręka mu drży.",
+     "choices": [
+      {
+       "title": "Usiądź obok niego i poproś o sól",
+       "desc": "Zwyczajnie",
+       "result": "Sól stoi przed Lucjuszem. Musi ją podać. Podaje, uprzejmie i z obrzydzeniem, i traci przez to rytm. Po drugiej stronie Draco siada Neville i prosi o pieprz. Potem Ginny o chleb. Stół robi się bardzo pełny.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zagadaj ojca, zyskaj Draconowi minutę",
+       "desc": "O pogodzie, winie i galeonach",
+       "result": "„Podobno ma Pan kolekcję”, zaczynasz niewinnie. Lucjusz lubi mówić o kolekcji. Mówi przez całą minutę. Przez tę minutę Draco oddycha: wdech na cztery, wydech na cztery. Skądś to zna.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        }
+       }
+      },
+      {
+       "title": "Wycisz resztę sali",
+       "desc": "Muffliato: niech to będzie tylko ich rozmowa",
+       "result": "Szum staje między tym jednym stołem a dwustoma ciekawskimi. Lucjusz zauważa i pierwszy raz tego dnia patrzy na Ciebie, jakby zapamiętywał twarz. Draco też zauważa. Wyjmuje kartkę spod stołu i kładzie ją obok talerza.",
+       "next": "s4",
+       "spell": "muffliato",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "hall",
+     "title": "Kto wstaje od stołu",
+     "text": "Draco wstaje. Krzesło skrzypi przeraźliwie. Widelec Lucjusza zatrzymuje się w powietrzu. „Zgodnie z paragrafem”, zaczyna Draco i głos mu się urywa. Kartka szeleści. „Siadaj”, mówi ojciec łagodnie i to jest o wiele gorsze, niż gdyby krzyknął. Draco patrzy na kartkę, na laskę, na drzwi. Potem patrzy na Ciebie, przez sekundę, jak ktoś, kto szuka brzegu.",
+     "choices": [
+      {
+       "title": "Skiń głową. Nic więcej",
+       "desc": "To musi być jego głos",
+       "result": "Kiwasz głową. Draco odkłada kartkę. „Nie potrzebuję paragrafu”, mówi i zaskakuje tym głównie siebie. „Zostaję. Mam tu jezioro zimą. Mam wtorki”. Zapada cisza, w której słychać, jak Neville bardzo ostrożnie przestaje żuć.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "dorian": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Wstań razem z nim",
+       "desc": "Niech ojciec policzy",
+       "result": "Wstajesz. Potem wstaje Neville, przewracając pieprz. Potem Hermiona, Ginny, ktoś z Hufflepuffu, kogo nikt nie zna z imienia. Lucjusz liczy ich wzrokiem i przy dwudziestu przestaje. „…odmawiam przeniesienia”, kończy Draco równym głosem. „Podpisano: ja”.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "court",
+     "title": "Srebrna laska",
+     "text": "Kareta czeka na dziedzińcu. Lucjusz zakłada rękawiczki palec po palcu. „Będą tego konsekwencje”, mówi do syna. „Domyślam się”, odpowiada Draco. Ma czerwone uszy i stoi prosto. „Matka zapyta, co ma o tym myśleć”. Draco milczy tak długo, że konie zaczynają się niecierpliwić. „Powiedz jej”, mówi wreszcie, „że jadłem”. W oczach ojca coś się na moment gubi.",
+     "choices": [
+      {
+       "title": "Odejdź na bok, niech się pożegnają",
+       "desc": "Cokolwiek to będzie",
+       "result": "Z daleka widać tylko dwie bardzo proste sylwetki. Żadna się nie schyla. Na koniec wyższa podaje niższej coś małego i wsiada. „Zapasowe spinki”, mówi Draco i otwiera dłoń. „Do mankietów. Zawsze mi się gubią”. Pierwszy raz słyszysz, żeby coś gubił.",
+       "next": "end:stay",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "„Proszę przyjechać na wiosnę. Jako gość”",
+       "desc": "Do pana Malfoya, przy świadkach",
+       "result": "Lucjusz ocenia Cię od butów po czubek głowy. „Gość”, powtarza, jakby próbował cudzego wina. Nie mówi „tak”. Nie mówi też „nie”, a Draco później przez całą kolację tłumaczy Ci, dlaczego to drugie jest niesłychane.",
+       "next": "end:guest",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zaproponuj Draconowi święta u siebie",
+       "desc": "Dom ma dodatkowe krzesło",
+       "result": "„Nie potrzebuję litości”, mówi odruchowo. „To krzesło, nie litość”, odpowiadasz. „Trochę się kiwa”. Kareta odjeżdża. Draco patrzy na koleiny w śniegu. „Jak bardzo się kiwa?”, pyta po chwili bardzo rzeczowo.",
+       "next": "end:chair",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "stay",
+     "title": "Zapasowe spinki",
+     "text": "Draco zostaje. Spinki nosi na zmianę: raz stare, raz zapasowe. Listy z domu są chłodne i regularne. W jednym, w styczniu, pod podpisem ojca jest dopisek inną ręką: „Cieszę się, że jadłeś”.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "dorian": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "guest",
+     "title": "Gość",
+     "text": "W kwietniu przyjeżdża kareta. Wysiada z niej tylko matka Draco. Ogląda jezioro, pyta, gdzie siedzi się we wtorki, i zostaje na herbatę. O ojcu mówi, że zajęty. Potem dodaje: „Pytał, czy podają tu przyzwoitą herbatę”.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "dorian": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "chair",
+     "title": "Krzesło, które się kiwa",
+     "text": "Draco przyjeżdża w wigilię z jedną walizką i trzema prezentami, każdy zapakowany linijką. Trzeciego dnia śmieje się w kuchni tak głośno, że sam się rozgląda, kto to. Krzesło nadal się kiwa. Nie pozwala go naprawić.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "dorian": {
+        "trust": 3
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-useful",
+   "title": "Coś pożytecznego",
+   "size": "medium",
+   "giver": "fred",
+   "summary": "Bliźniacy wynaleźli prawdziwy lek na ból głowy. To katastrofa dla ich opinii i chyba nie tylko dla niej.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 4
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dungeon",
+     "title": "Reklamacja: brak objawów",
+     "text": "„Miały rosnąć kły”, mówi Fred grobowym głosem. George kiwa głową. Na stole leżą fioletowe pastylki. „Pół Gryffindoru wzięło. Nikomu nic nie urosło. Przestały ich za to boleć głowy”. Obaj wyglądają na wstrząśniętych. „Ludzie mówią nam »dziękuję«”, dodaje szeptem Fred. „Na korytarzu. Przy innych”. Pod drzwiami stoi kolejka i ktoś trzyma się za skroń.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y3-shop",
+         "ending": "licence"
+        }
+       },
+       "text": "Obok uczciwie zdobytej licencji, tej z podpisem na drzwiach, wisi pusta rubryka „produkty”. „Miały rosnąć kły”, mówi Fred grobowym głosem i pokazuje fioletowe pastylki. „Pół Gryffindoru wzięło. Nikomu nic nie urosło. Przestały ich za to boleć głowy”. George zniża głos: „Ludzie mówią nam »dziękuję«. Przy innych”. Pod drzwiami stoi kolejka i ktoś trzyma się za skroń."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zabierzcie to do pani Pomfrey",
+       "desc": "Lek musi ktoś sprawdzić",
+       "result": "Pani Pomfrey wącha pastylkę, liże ją i sprawdza zegarek. „Dziesięć minut”, mówi po dziesięciu minutach. „Od trzydziestu lat boli mnie głowa od tej szkoły. Przestała”. Potem prostuje się groźnie. „A teraz skład. Cały. Na piśmie”. Bliźniacy blednieją. Składu nie zapisali.",
+       "next": "s2-check",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      },
+      {
+       "title": "Wydzielcie po jednej tym, którzy cierpią",
+       "desc": "Kolejka rośnie",
+       "result": "Kolejka znika w kwadrans, a na jej miejsce przychodzi dwa razy dłuższa. Trzecia od końca stoi osoba, która wcale nie wygląda, jakby bolała ją głowa. Czwarta przyszła po raz trzeci. Fred przestaje żartować i zaczyna liczyć pastylki.",
+       "next": "s2-queue",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "fred": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-check",
+     "location": "classroom",
+     "title": "Skład z pamięci",
+     "text": "Trzeba odtworzyć przepis, a autorzy pamiętają go każdy inaczej. „Łyżka imbiru”, mówi Fred. „Trzy”, mówi George. „To było wtedy, kiedy zapalił się rękaw”. Snape stoi pod ścianą z założonymi rękami, bo Pomfrey poprosiła go o obecność. „Fascynujące”, mówi. „Panowie wynaleźli coś i tego nie zauważyli”. W jego ustach to prawie komplement.",
+     "choices": [
+      {
+       "title": "Odtwórzcie cały tamten wieczór",
+       "desc": "Od początku, razem z rękawem",
+       "result": "Gracie tamten wieczór jak przedstawienie: kto gdzie stał, kto się śmiał, co spadło. Kiedy przychodzi do rękawa, George sięga po słoik, żeby zgasić ogień. „Mięta!”, wołają obaj. „Zgasiliśmy go miętą!” Snape zapisuje coś i szybko zamyka notes.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1,
+        "rel": {
+         "fred": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Rozłóż pastylkę na składniki",
+       "desc": "Wiedza z eliksirów",
+       "result": "Warstwa po warstwie: imbir, wierzba, coś, co miało być kłami, i mięta w ilości nie do przyjęcia. Snape sprawdza Twoją kartkę i oddaje ją bez jednej poprawki. „Bezbłędnie”, cedzi i wychodzi, zanim ktoś zauważy.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "knowledge": {
+           "potions": 65
+          }
+         },
+         {
+          "lessons": {
+           "potions": 3
+          }
+         },
+         {
+          "affinity": {
+           "transmuter": 35
+          }
+         }
+        ]
+       },
+       "effects": {
+        "points": 2,
+        "mentor": {
+         "crewe": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-queue",
+     "location": "hall",
+     "title": "Trzecia pastylka",
+     "text": "W Wielkiej Sali robi się głośno. Drugoroczna, która tego dnia wzięła już trzy pastylki, przestaje mówić w pół zdania i łapie powietrze jak ryba. „Miała brać jedną!”, krzyczy Fred i pierwszy raz, odkąd go znasz, nikt nie ma wątpliwości, że nie żartuje. George już biegnie. Dziewczynka ma w oczach czyste zdumienie i coraz mniej koloru na twarzy.",
+     "choices": [
+      {
+       "title": "Udrożnij jej oddech",
+       "desc": "Anapneo",
+       "result": "Wdech wraca z takim świstem, że odwraca się cała sala. Drugoroczna siada na podłodze i płacze ze złości, że przestraszyła wszystkich. Fred klęka przy niej. Nie mówi nic śmiesznego. Trzyma jej kubek, dopóki sama nie weźmie go do ręki.",
+       "next": "s3",
+       "spell": "anapneo",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Podtrzymaj ją, mów spokojnie i czekaj",
+       "desc": "George sprowadzi Pomfrey",
+       "result": "„Wolno. Razem ze mną”. Trzy minuty trwają trzy godziny. Pomfrey wpada w kapciach i wszystko kończy się dobrze. Kiedy mała już śpi w skrzydle, Fred siedzi na schodach. „Na etykiecie powinno być napisane »jedna«”, mówi. „Etykiety nie było w ogóle”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "classroom",
+     "title": "Najnudniejszy produkt świata",
+     "text": "Na stole stoi słoik, pierwszy uczciwy słoik bliźniaków: skład, dawka, ostrzeżenie. Pomfrey chce go do skrzydła szpitalnego. Apteka z Pokątnej przysłała ofertę z trzema zerami. „Jeśli to sprzedamy, będziemy bogaci i poważni”, mówi George. „Jeśli oddamy, będziemy biedni i poważni”, mówi Fred. „W obu wersjach występuje ten okropny wyraz”. Patrzą na Ciebie.",
+     "choices": [
+      {
+       "title": "Oddajcie przepis szkole",
+       "desc": "Głowa boli także biednych",
+       "result": "Pomfrey przyjmuje pergamin w milczeniu, a potem robi coś, czego nie robiła od lat: całuje obu bliźniaków w czoło, po kolei. George przez tydzień twierdzi, że to był najstraszniejszy dowcip, jaki im kiedykolwiek zrobiono.",
+       "next": "end:gift",
+       "effects": {
+        "moral": {
+         "compassion": 2,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Sprzedajcie go i załóżcie prawdziwy sklep",
+       "desc": "Uczciwie, z etykietą",
+       "result": "Oferta zostaje podpisana trzy razy, w tym raz niewidzialnym atramentem, z przyzwyczajenia. Pierwszy galeon bliźniacy oprawiają w ramkę. Drugi posyłają drugorocznej razem z listem na dwie strony. W liście nie ma ani jednego żartu.",
+       "next": "end:shop",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        }
+       }
+      },
+      {
+       "title": "Dodajcie jednak malutkie kły",
+       "desc": "Lek może być też śmieszny",
+       "result": "Na dziesięć minut, mleczne, zupełnie nieszkodliwe i wyraźnie opisane na etykiecie. Kto bierze pastylkę, ten sepleni i się uśmiecha. Pomfrey zauważa, że to przyspiesza leczenie o połowę, i z niechęcią wpisuje to do kartoteki.",
+       "next": "end:fangs",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "fred": {
+          "trust": 1
+         }
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "gift",
+     "title": "Pocałunek w czoło",
+     "text": "Słoik stoi na najniższej półce skrzydła szpitalnego, podpisany: „F. i G. Weasley, przepraszamy, że działa”. Kolejka bliźniaków do żartów jest odtąd dwa razy dłuższa. Podobno ludzie im ufają. Bracia uważają, że to się jeszcze da wykorzystać.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "fred": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "shop",
+     "title": "Prawdziwy szyld",
+     "text": "Na Pokątnej, pod numerem dziewięćdziesiąt trzy, stoi pusty lokal z grubą podłogą. W oknie wisi kartka: „Wkrótce. Będzie głośno, będzie uczciwie”. Druga połowa zdania została dopisana innym kolorem i podkreślona dwa razy.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "fred": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "fangs",
+     "title": "Dziesięć minut sepleni",
+     "text": "W czasie egzaminów pół szkoły sepleni. Snape zażywa pastylkę w środku lekcji, przy wszystkich, z kamienną twarzą, i przez dziesięć minut wykłada z malutkimi kłami. Nikt nie śmie się odezwać. Nikt też tego nigdy nie zapomni.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-mistake",
+   "title": "Błąd kontrolowany",
+   "size": "short",
+   "giver": "hermione",
+   "summary": "Hermiona zaplanowała, że w tym miesiącu popełni jeden błąd. Ma na to harmonogram.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 5
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Punkt trzeci: pomylić się",
+     "text": "Hermiona pokazuje Ci kartkę. „Punkt pierwszy: wybrać dziedzinę. Punkt drugi: wybrać świadka. Punkt trzeci: pomylić się”. Świadkiem jesteś Ty. „Próbuję od poniedziałku”, mówi zdesperowana. „Napisałam złą datę i po chwili moja ręka sama ją poprawiła. Czy Ty wiesz, jakie to jest upokarzające?” Ma na palcach atrament, a w oczach coś bliskiego paniki.",
+     "choices": [
+      {
+       "title": "Zabierz ją tam, gdzie nic nie umie",
+       "desc": "Na dziedziniec, na miotłę",
+       "result": "„Nie”, mówi Hermiona. „To jest zły pomysł. To jest bardzo…” Milknie. „Och”, mówi. „O to chodzi, prawda?” Miotłę niesie w wyciągniętych rękach, jak coś, co może ugryźć.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj żonglowanie poduszkami",
+       "desc": "Avis już zna, Oppugno jeszcze nie",
+       "result": "Osiem poduszek krąży nad Tobą w równym kole. Osiem poduszek Hermiony leci w regał, w lampę i w panią Pince. Zapada cisza. „Przepraszam!”, woła Hermiona i nagle zaczyna się śmiać, bardzo wysoko, i nie może przestać.",
+       "next": "s2",
+       "spell": "oppugno",
+       "effects": {
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "court",
+     "title": "Dwanaście centymetrów",
+     "text": "Miotła unosi się na dwanaście centymetrów. Hermiona siedzi na niej w zupełnym bezruchu i ma zamknięte oczy. „Lecę?”, pyta. „Technicznie”, odpowiadasz. Obok przelatuje pierwszoroczny, na wysokości trzech pięter, i macha. „W książce było napisane, że to intuicyjne”, mówi Hermiona przez zęby. Miotła powoli obraca się do góry nogami.",
+     "choices": [
+      {
+       "title": "Nie łap jej. Tu jest miękko",
+       "desc": "I bardzo nisko",
+       "result": "Pac. Śnieg jest wszędzie, także w uchu. Hermiona leży na wznak i patrzy w niebo. „Pomyliłam się”, mówi z zachwytem. „Zupełnie. Od samego początku do samego końca”. Potem prosi, żeby pomóc jej wstać i zrobić to jeszcze raz.",
+       "next": "end:snow",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Usiądź na miotle przed nią i leć razem",
+       "desc": "Do pierwszego piętra i z powrotem",
+       "result": "„Nie patrz w dół”, mówisz. „Oczywiście, że patrzę w dół!”, woła. „Wszystko widać! Dlaczego nikt mi nie powiedział, że wszystko widać?” Po wylądowaniu ma zielony kolor twarzy i pyta, czy jest na ten temat jakaś literatura.",
+       "next": "end:floor",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "snow",
+     "title": "Śnieg w uchu",
+     "text": "Na harmonogramie przy punkcie trzecim jest ptaszek, trochę krzywy. Hermiona nie poprawia go. Dopisuje za to punkt czwarty: „powtórzyć w marcu”. W rubryce „świadek” Twoje imię jest wpisane na stałe.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "hermione": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "floor",
+     "title": "Wszystko widać",
+     "text": "W jej torbie, między runami a numerologią, leży cienka książeczka „Latanie dla tych, którzy nie lubią”. Na marginesach jest już czterdzieści uwag. Ostatnia brzmi: „Autor nigdy nie patrzył w dół. Szkoda”.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "hermione": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-umbrella",
+   "title": "Różowy parasol",
+   "size": "medium",
+   "giver": "hagrid",
+   "summary": "W różowym parasolu Hagrida siedzą dwa kawałki złamanej różdżki. Któryś z nich zaczął w nocy świecić.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 6
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "forest",
+     "title": "Coś świeci w stojaku",
+     "text": "Hagrid zasłania okna, zanim wpuści Cię do chaty. Parasol stoi w stojaku i świeci od środka, słabo, w równych odstępach. „Od trzech nocy”, szepcze. „Oni mi ją złamali, jak miałem trzynaście lat. Kawałki kazali zostawić na pamiątkę. A ona… no patrz. Jakby chciała coś powiedzieć”. Kieł leży przed stojakiem i popiskuje.",
+     "choices": [
+      {
+       "title": "„Pamiętasz ostatni czar przed złamaniem?”",
+       "desc": "Może ona też pamięta",
+       "result": "Hagrid mnie fartuch. „Nie”, mówi za szybko. Potem siada i trzeszczy krzesło. „Mówili, że zrobiłem coś złego. Tyle razy mówili, że już sam nie wiem, czym ją wtedy trzymałem. Boję się sprawdzić. Głupie, co?”",
+       "next": "s2-old",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, czy ktoś w nocy przychodził",
+       "desc": "Różdżki rzadko świecą bez powodu",
+       "result": "Na progu są ślady: małe, bose, z odciskiem błota. Prowadzą z Lasu i z powrotem. Hagrid mruga. „Znaczy, że to nie ona do mnie”, mówi powoli, „tylko ja jej… no, że ona komuś świeci. Żeby trafił”. Ociera nos z ulgą i z żalem naraz.",
+       "next": "s2-who",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-old",
+     "location": "forest",
+     "title": "Dwa kawałki",
+     "text": "Hagrid kładzie na stole dwa kawałki dębu, szesnaście cali razem, i przykrywa je dłonią jak pisklę. „Dumbledore mówił, żebym ich nie wyrzucał”, mówi. „Nie mówił po co”. Światło przesącza mu się między palcami. Za oknem zapada zmierzch i Las robi się bardzo uważny. „Jeśli pokaże coś okropnego”, prosi Hagrid, „to powiedz mi to wolno”.",
+     "choices": [
+      {
+       "title": "Zapytaj różdżkę o ostatni czar",
+       "desc": "Priori Incantatem",
+       "result": "Nad dębem unosi się blada poświata. Nie ma w niej niczego strasznego. Lumos. Zwyczajne, chłopięce, trochę krzywe Lumos. „Szukałem go po ciemku”, mówi Hagrid zdławionym głosem. „Mojego pająka. Świeciłem mu, żeby się nie bał. Matko, ja po prostu komuś świeciłem”.",
+       "next": "s3",
+       "spell": "prior",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Poproś, żeby opowiedział tamtą noc",
+       "desc": "Od początku, nie od wyroku",
+       "result": "Opowiada godzinę. O skrzynce, o szmerach, o tym, że ktoś starszy i bardzo uprzejmy zawołał nauczycieli. „I ostatnie, co zrobiłem, to zaświeciłem”, kończy, i wtedy sam to słyszy. Patrzy na stół. „Lumos. To było tylko Lumos”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-who",
+     "location": "forest",
+     "title": "Bose stopy",
+     "text": "Czekacie za stertą dyń. O północy z Lasu wychodzi mały centaur, chudy, z kopytkiem owiniętym w liście, i bose dziecko skrzatów, które trzyma go za grzywę. Idą prosto na światło parasola. Zatrzymują się pod oknem, siadają na progu i zasypiają. „Tam im pewnie zimno”, szepcze Hagrid. „A tu się świeci”. Broda mu się trzęsie.",
+     "choices": [
+      {
+       "title": "Zostawcie im koc i nie budźcie",
+       "desc": "Kto śpi, ten ufa",
+       "result": "Koc jest wielkości żagla. Rano leży złożony w idealny kwadrat, a na nim jest pięć orzechów i kopytko odciśnięte w glinie. Hagrid nosi orzechy w kieszeni i nie pozwala ich nikomu zjeść.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Obejrzyj ranne kopytko",
+       "desc": "Delikatnie, przy świetle",
+       "result": "Kolec siedzi głęboko. Mały budzi się, patrzy na Ciebie poważnie i podaje nogę, jak się podaje rękę. Po wszystkim skrzatka mówi po ludzku jedno słowo, chyba jedyne, jakie zna: „Dom”. Pokazuje przy tym na chatę.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "affinity": {
+           "healer": 30
+          }
+         },
+         {
+          "practice": {
+           "herbology": 55
+          }
+         },
+         {
+          "attr": {
+           "empathy": 6
+          }
+         }
+        ]
+       },
+       "effects": {
+        "points": 2,
+        "mentor": {
+         "brant": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "forest",
+     "title": "Dąb i osikowa żywica",
+     "text": "Dumbledore stoi w progu chaty z kapeluszem w ręku i udaje, że zabłądził. „Różdżki, które coś jeszcze chcą powiedzieć, czasem dają się skleić”, zauważa, oglądając sufit. „Regulamin milczy na ten temat, bo nikomu nie przyszło to do głowy”. Kładzie na stole słoiczek żywicy. Hagrid patrzy na słoiczek, na kawałki, na swoje ogromne dłonie. „A jak mi się to należy tylko złamane?”, pyta.",
+     "choices": [
+      {
+       "title": "„Należy Ci się całe”",
+       "desc": "I przytrzymaj słoiczek",
+       "result": "Klejenie trwa do rana. Różdżka jest krzywa, z guzem pośrodku, i nie nadaje się do niczego poważnego. „Lumos”, mówi Hagrid głosem trzynastolatka. Chata robi się jasna po same belki. Dumbledore ogląda ścianę i bardzo długo czyści okulary.",
+       "next": "end:whole",
+       "effects": {
+        "moral": {
+         "loyalty": 2,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Zostawcie ją w parasolu, niech świeci",
+       "desc": "Teraz ma ważną pracę",
+       "result": "Parasol wisi odtąd nad progiem, otwarty. Hagrid chowa słoiczek do szafki. „Kiedyś może”, mówi. „Na razie jest potrzebna taka, jaka jest”. Dumbledore uśmiecha się w ten sposób, który zawsze oznacza, że ktoś dostał bardzo wysoką ocenę.",
+       "next": "end:porch",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zanieście wyrok do ponownego czytania",
+       "desc": "Na tej różdżce nie ma nic złego",
+       "result": "Hagrid podpisuje podanie tak wielkimi literami, że zajmuje to dwie strony. „Pięćdziesiąt lat”, mówi. „Myślisz, że ktoś tam jeszcze pamięta?” Hermiona, która przepisuje to na czysto, zaciska zęby. „Przypomnę im”, obiecuje.",
+       "next": "end:appeal",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "whole",
+     "title": "Szesnaście cali",
+     "text": "Na zajęciach Hagrid wyjmuje czasem krzywą różdżkę i zapala ją bez powodu. Pierwszorocznym mówi, że to pomoc naukowa. Kieł leży w kręgu światła i śni, sądząc po łapach, o bardzo dużym pająku.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "dumbledore": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "porch",
+     "title": "Światło nad progiem",
+     "text": "W Lesie wiadomo teraz, że jest dom, w którym się świeci. Rano na progu leżą orzechy, pióra, raz cały dzban miodu. Hagrid prowadzi rejestr gości. Jest w nim czterdzieści odcisków i ani jednego nazwiska.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "appeal",
+     "title": "Podanie na dwie strony",
+     "text": "Odpowiedź przychodzi w maju: „Sprawa zostanie rozpatrzona”. Hagrid oprawia ją w ramkę. „To nie jest jeszcze nic”, tłumaczy mu Hermiona. „Wiem”, mówi on. „Ale pierwszy raz napisali do mnie »Szanowny Panie«”.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "hermione": {
+        "respect": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-praise",
+   "title": "Kto to napisał",
+   "size": "short",
+   "giver": "crewe",
+   "summary": "W skrzynce na uwagi ktoś zostawił kartkę: „Profesor Snape jest dobrym nauczycielem”. Snape żąda śledztwa.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 6
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dungeon",
+     "title": "Dowód rzeczowy",
+     "text": "Kartka leży pośrodku biurka, przykryta szklanym kloszem. „»Dobrym nauczycielem«”, cytuje Snape takim tonem, jakby czytał receptę na truciznę. „Bez ironii. Sprawdzałem trzema odczynnikami. Ktoś próbuje mnie skompromitować albo oślepł. Proszę ustalić, co z dwojga”. Kociołek za nim bulgocze pogodnie. Snape ucisza go spojrzeniem.",
+     "choices": [
+      {
+       "title": "Porównaj pismo z wypracowaniami",
+       "desc": "Sto dwadzieścia prac do przejrzenia",
+       "result": "Przy siedemdziesiątej masz pewność. To pismo Neville’a, równe, mocno dociśnięte, jak u kogoś, kto pisał to długo i bał się, że się rozmyśli. Snape stoi za Tobą. Czytasz w jego milczeniu, że wiedział.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "mentor": {
+         "crewe": 1
+        }
+       }
+      },
+      {
+       "title": "„A może ktoś po prostu tak myśli?”",
+       "desc": "Najdziwniejsza z hipotez",
+       "result": "Snape rozważa to z całą powagą, chodząc od ściany do ściany. „Nieprawdopodobne”, orzeka. „Ale nie wyklucza tego żaden dowód”. Poprawia klosz o milimetr. Dopiero teraz zauważasz, że obok niego stoi świeża świeca.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "dungeon",
+     "title": "Autor się zgłasza",
+     "text": "Drzwi się otwierają i staje w nich Neville, blady, z rękami wzdłuż tułowia. „To ja napisałem”, mówi. „Bo to prawda. Bałem się pana cztery lata i umiem uwarzyć wszystko z podręcznika. Nauczyłem się, bo pan nigdy nie udawał, że jest dobrze, kiedy nie było”. Przełyka ślinę. „Mógłby pan być przy tym milszy”. W lochu zapada taka cisza, że słychać, jak stygnie szkło.",
+     "choices": [
+      {
+       "title": "Milcz. To nie Twoja rozmowa",
+       "desc": "Patrz na kociołek",
+       "result": "Mija dziesięć bardzo długich sekund. „Longbottom”, mówi wreszcie Snape. „W przyszłym tygodniu warzymy Eliksir Spokoju. Poprowadzi pan stanowisko drugie. I trzecie”. Neville wychodzi i dopiero za drzwiami opiera się o ścianę.",
+       "next": "end:quiet",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "mira": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„To ważna uwaga, panie profesorze. Obie”",
+       "desc": "Pierwsza i druga",
+       "result": "Snape patrzy na Ciebie, na Neville’a, na klosz. „Przyjąłem do wiadomości”, mówi. „Obie”. Na następnej lekcji zamiast „żałosne” mówi „niewystarczające”. Klasa jest tak zaskoczona, że trzy osoby mylą składniki.",
+       "next": "end:both",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "quiet",
+     "title": "Stanowisko drugie i trzecie",
+     "text": "Kartka zniknęła z biurka. Pani Pomfrey twierdzi, że widziała ją w portfelu profesora, za rachunkiem za szkło. Snape twierdzi, że nie ma portfela. Neville prowadzi oba stanowiska i ani razu nie ogląda się przez ramię.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "mira": {
+        "trust": 1
+       }
+      },
+      "mentor": {
+       "crewe": 1
+      }
+     }
+    },
+    {
+     "id": "both",
+     "title": "Niewystarczające",
+     "text": "Do końca roku słowo „żałosne” pada na eliksirach tylko raz i dotyczy pogody. W skrzynce na uwagi pojawia się druga kartka, bardzo ostrym, bardzo znajomym pismem: „Pan Longbottom jest dobrym uczniem. Proszę tego nie rozgłaszać”.",
+     "effects": {
+      "points": 3,
+      "mentor": {
+       "crewe": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-standby",
+   "title": "Drugi po Cedriku",
+   "size": "medium",
+   "giver": "cedric",
+   "summary": "Cedrik szuka kogoś, kto poprowadzi treningi po nim. Kandydatka uważa, że to pomyłka.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 7
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Odznaka w kieszeni",
+     "text": "Trening skończył się przed godziną, a Cedrik wciąż zbiera piłki, choć leżą już w skrzyni. „Za rok mnie tu nie będzie”, mówi. „Chciałem komuś oddać drużynę. Wybrałem Hanę”. Pokazuje brodą dziewczynę, która chowa się za własną miotłą. „Powiedziała, że musiałem ją z kimś pomylić. Od tygodnia noszę tę odznakę w kieszeni i kłuje mnie przy każdym kroku”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y3-friendly",
+         "ending": "sign"
+        }
+       },
+       "text": "Cedrik wita Cię otwartą dłonią, tym samym znakiem co w zeszłym roku. Potem wraca do zbierania piłek, które od godziny leżą już w skrzyni. „Za rok mnie tu nie będzie”, mówi. „Wybrałem Hanę”. Pokazuje brodą dziewczynę, która chowa się za własną miotłą. „Powiedziała, że z kimś ją pomyliłem. Od tygodnia noszę odznakę w kieszeni i kłuje mnie przy każdym kroku”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapytaj Hanę, co widzi na boisku",
+       "desc": "Nie co umie. Co widzi",
+       "result": "„Nic takiego”, mówi Hana. „Tylko że Ernie skręca, jak się denerwuje. Że bramka dostaje słońce od czwartej. Że Cedrik kuleje od marca i nikomu nie mówi”. Cedrik patrzy na swoje kolano. „Aha”, mówi po chwili.",
+       "next": "s2-hana",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj Cedrika, dlaczego się spieszy",
+       "desc": "Do czerwca jest jeszcze czas",
+       "result": "Cedrik siada na skrzyni. „Bo jak zostanie za mało czasu, to każdy będzie robił tak, jak ja bym zrobił”, mówi. „A ja chcę zobaczyć, jak robią to po swojemu. Póki jeszcze mogę klaskać”.",
+       "next": "s2-cedric",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "cedric": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-hana",
+     "location": "court",
+     "title": "Kartki Hany",
+     "text": "Hana ma zeszyt. Przyznaje się do niego dopiero, gdy wypada jej z torby. Są w nim wszystkie treningi od trzech lat: strzałki, wiatr, kto był smutny. „To nie są uwagi”, zastrzega. „Ja tylko patrzę”. Cedrik przewraca strony coraz wolniej. Na jednej jest jego własny najgorszy mecz i dopisek: „tu trzeba było zawołać przerwę, bo był sam”.",
+     "choices": [
+      {
+       "title": "Poproś ją o poprowadzenie rozgrzewki",
+       "desc": "Tylko rozgrzewka, dziesięć minut",
+       "result": "Dziesięć minut zmienia się w godzinę. Hana ani razu nie podnosi głosu, więc wszyscy muszą podlecieć bliżej, żeby słyszeć. Drużyna lata przez to w szyku, jakiego nigdy wcześniej nie udało się utrzymać dłużej niż chwilę.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Niech Cedrik opowie o tym meczu",
+       "desc": "Tym, na którym był sam",
+       "result": "„Myślałem, że nikt nie zauważył”, mówi Cedrik. „Wszyscy klepali mnie po plecach i mówili, że nic się nie stało”. Hana wzrusza ramionami. „Stało się”, mówi po prostu. Cedrik śmieje się pierwszy raz od tygodnia i oddycha głęboko.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "cedric": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-cedric",
+     "location": "court",
+     "title": "Trening bez kapitana",
+     "text": "Umawiacie się na próbę: Cedrik siedzi na trybunie i nic nie mówi przez cały trening. Wytrzymuje cztery minuty. Potem gryzie rękaw. Na boisku panuje chaos, Ernie krzyczy, dwie osoby wiszą nad jedną bramką, a Hana lata w kółko i liczy coś na palcach. „Ona widzi!”, syczy Cedrik. „Dlaczego nic nie mówi?”",
+     "choices": [
+      {
+       "title": "„Bo czeka, aż Ty powiesz”",
+       "desc": "I zabierz go na herbatę",
+       "result": "Zza rogu słychać, jak chaos trwa jeszcze minutę. Potem cichnie. Potem dobiega spokojny, niezbyt głośny głos: „Ernie, niżej. Ty, słońce masz w oczach, zamieńcie się”. Cedrik zamyka oczy. „O rany”, mówi. „Ona jest lepsza ode mnie”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Wznieś się i zawiśnij obok Hany",
+       "desc": "Ascendio: zapytaj ją na miejscu",
+       "result": "Jesteś tam przez trzy sekundy, akurat na jedno pytanie: „Co byś zmieniła?”. Kiedy opadasz na trawę, nad Tobą słychać odpowiedź, wypowiedzianą już do wszystkich. Cedrik na trybunie wypuszcza rękaw z zębów.",
+       "next": "s3",
+       "spell": "ascendio",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "court",
+     "title": "Ostatni gwizdek kwietnia",
+     "text": "Mecz z Ravenclawem. W połowie Cedrik ląduje i trzyma się za kolano. Do końca kwadrans, remis, cała drużyna wisi w powietrzu i patrzy w dół. Cedrik wyjmuje odznakę z kieszeni. Hana cofa się o krok. „Pomyliłeś mnie z kimś”, powtarza bez tchu. „Trzy lata patrzyłaś”, mówi Cedrik. „Nikogo tu nie znam lepiej”.",
+     "choices": [
+      {
+       "title": "Podaj jej gwizdek, nie odznakę",
+       "desc": "Gwizdek jest lżejszy",
+       "result": "Hana dmucha, krótko, i pokazuje palcem trzy osoby. Kwadrans później Hufflepuff przegrywa jednym golem i schodzi z boiska tak, jakby wygrał. „To było moje”, mówi Hana ze zdziwieniem. „Ta przegrana. Moja. Zapiszę ją”.",
+       "next": "end:whistle",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj drużynę, za kim poleci",
+       "desc": "Głośno, przy niej",
+       "result": "Pierwszy podnosi rękę Ernie. Potem reszta. Hana liczy ich odruchowo i wychodzi jej, że brakuje jednej ręki. „To ja”, orientuje się i podnosi swoją. Wygrywają trzema golami, wszystkie od strony słońca.",
+       "next": "end:team",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Niech Cedrik wróci, a Hana prowadzi",
+       "desc": "On lata, ona widzi",
+       "result": "Cedrik lata przez kwadrans dokładnie tam, gdzie mu każą, i pierwszy raz w życiu nie musi myśleć o niczym innym. „Jakie to jest przyjemne”, woła w połowie pętli. Kolano wytrzymuje. Remis także.",
+       "next": "end:pair",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "whistle",
+     "title": "Moja przegrana",
+     "text": "Zeszyt Hany leży teraz w szatni, otwarty, i każdy może dopisać swoje. Odznaka wisi na gwoździu. Hana powiedziała, że weźmie ją, kiedy przestanie się bać. Drużyna uważa, że gwóźdź jest w sam raz na wysokości Hany.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "cedric": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "team",
+     "title": "Osiem rąk",
+     "text": "Cedrik siedzi na trybunie na każdym treningu i klaszcze. Raz w tygodniu Hana prosi go o radę. Zwykle już wie, co odpowie. Prosi, bo on tak bardzo się wtedy prostuje.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "cedric": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "pair",
+     "title": "Remis",
+     "text": "Do końca roku drużyna ma dwoje kapitanów i ani jednej kłótni. Cedrik mówi, że oddawanie jest trudniejsze niż łapanie znicza. Znicz przynajmniej się wyrywa i od razu wiadomo, że uciekł.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "cedric": {
+        "trust": 1
+       }
+      },
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-next",
+   "title": "Ławka przy drzwiach",
+   "size": "medium",
+   "giver": "dumbledore",
+   "summary": "Czwarty rok ma zostawić coś tym, którzy przyjdą. Dumbledore daje na to jedną ławkę, jeden dzień i żadnych wskazówek.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 8
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Jedna ławka",
+     "text": "„Każdy czwarty rok coś zostawiał”, mówi Dumbledore i prowadzi Was wzdłuż ściany. Zegar, który spieszy się o minutę. Haczyk na wysokości dziecka. Wydeptany skrót w dywanie. „Wam przypada to”. To zwykła dębowa ławka przy wejściu, na której nikt nie siada. „Zróbcie z nią coś. Albo nic. Nic też już kiedyś było i świetnie służy”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch5",
+         "ending": "open-book"
+        }
+       },
+       "text": "Tablica z dwustu jedenastoma kartkami nadal wisi w bibliotece, a Dumbledore kłania się jej, kiedy przechodzicie obok. „Zdążyliście już coś zostawić”, mówi. „Ale każdy czwarty rok dostaje jeszcze to”. Pokazuje zwykłą dębową ławkę przy wejściu, na której nikt nie siada. „Zróbcie z nią coś. Albo nic. Nic też już kiedyś było i świetnie służy”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Siedź na niej przez cały dzień",
+       "desc": "Zobacz, co z niej widać",
+       "result": "Z ławki widać wszystkich, którzy wchodzą. Zwłaszcza tych, którzy przystają w progu i udają, że poprawiają but. Do wieczora doliczasz się jedenastu poprawianych butów. Żaden nie był rozwiązany.",
+       "next": "s2-sit",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj starszych, czego im brakowało",
+       "desc": "We wrześniu, pierwszego dnia",
+       "result": "„Żeby ktoś powiedział, gdzie jest łazienka”, mówi Percy z godnością. „Żeby ktoś nie pytał, dlaczego płaczę”, mówi ktoś inny. Draco myśli najdłużej. „Żeby ktoś się przesunął”, mówi wreszcie. „Na ławce. Żeby było miejsce”.",
+       "next": "s2-ask",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-sit",
+     "location": "hall",
+     "title": "Jedenaście poprawianych butów",
+     "text": "Wieczorem na drugim końcu ławki siada Jasper Finch. „Ja też poprawiałem”, przyznaje się do butów. Potem dosiada się Neville. Potem dziewczyna, której imienia nikt nie zna, choć jest tu od trzech lat. Rozmawiacie o tym, co się widzi, kiedy się pierwszy raz otwiera te drzwi. Okazuje się, że każdy zapamiętał sufit i cudze plecy.",
+     "choices": [
+      {
+       "title": "Obróćcie ławkę przodem do drzwi",
+       "desc": "Niech pierwsze będą twarze",
+       "result": "Ławka waży tyle, co mały smok. Przesuwacie ją o pół obrotu i nagle cały hol wygląda inaczej. Filch przychodzi zaprotestować, siada na próbę i nie protestuje. „Stąd widać, kto ma brudne buty”, stwierdza z aprobatą.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytaj dziewczynę o imię",
+       "desc": "Trzy lata to wystarczająco długo",
+       "result": "„Morag”, mówi i robi się różowa. „Nikt nie pytał, a potem było już głupio”. Od tej chwili wszyscy na ławce mówią do niej po imieniu trochę częściej, niż trzeba. Morag udaje, że tego nie zauważa. Uśmiecha się do podłogi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-ask",
+     "location": "library",
+     "title": "Czterdzieści siedem odpowiedzi",
+     "text": "Zebrało się czterdzieści siedem odpowiedzi i nijak nie da się ich zmieścić na jednej ławce. Hermiona ułożyła je w kategorie: „drogowskazy”, „jedzenie”, „żeby ktoś”. Ta ostatnia jest najgrubsza. Wszystkie zaczynają się tak samo: żeby ktoś się przesunął, żeby ktoś zapytał, żeby ktoś poczekał. „Nie zbudujemy »ktosia«”, wzdycha Hermiona.",
+     "choices": [
+      {
+       "title": "„Możemy zrobić dyżury”",
+       "desc": "Ktoś na ławce, każdego września",
+       "result": "Hermiona ma grafik, zanim kończysz zdanie. Lista zapełnia się w godzinę. Ktoś dopisuje na dole: „a jeśli nikt nie będzie potrzebował?”, a ktoś inny odpowiada pod spodem: „to posiedzimy”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Wybierz jedną odpowiedź, najprostszą",
+       "desc": "„Żeby ktoś się przesunął”",
+       "result": "Pozostałe czterdzieści sześć wędruje do koperty, do rąk dyrektora. Tę jedną przypinasz do ławki. Draco przechodzi obok, czyta i idzie dalej. Po kilku krokach wraca i siada. Na samym brzegu, tak żeby obok było miejsce.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Co zostaje",
+     "text": "Ostatni wieczór maja. Ławka stoi przy drzwiach, a cały czwarty rok siedzi na niej, pod nią i dookoła niej. Dumbledore przyniósł dłuto, pędzel i lukrowaną babeczkę, bo nie wiedział, co się przyda. „Trzeba by coś na niej zostawić”, mówi Ron. „Albo nie”. Wszyscy patrzą na Ciebie. Drzwi są otwarte i widać przez nie cały dziedziniec, aż po bramę.",
+     "choices": [
+      {
+       "title": "Wyryjcie jedno zdanie",
+       "desc": "„Tu jest miejsce”",
+       "result": "Każdy ryje jedną literę. Wychodzi krzywo, a „e” jest do góry nogami, bo robił je Ron. Dumbledore czyta zdanie palcami, z zamkniętymi oczami. „Dokładnie tego szukałem”, mówi. „Mam na myśli: w tysiąc osiemset dziewięćdziesiątym drugim”.",
+       "next": "end:words",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Niczego nie piszcie. Wytrzyjcie ją tylko",
+       "desc": "Drewno zapamięta",
+       "result": "Neville nakłada pastę, Ginny poleruje, a Draco poprawia rogi. Ławka lśni miodowo i nic na niej nie ma. Następnego ranka, zanim skończy się śniadanie, siedzą na niej już trzy osoby. Każda z innego domu.",
+       "next": "end:nothing",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Posadźcie obok coś, co będzie rosło",
+       "desc": "Orchideus na początek, potem prawdziwe",
+       "result": "Bukiet ląduje w wielkiej donicy, a Neville wtyka między kwiaty coś małego i niepozornego. „To dąb”, wyjaśnia. „Za osiemdziesiąt lat będzie z niego druga ławka”. Zapada cisza, w której każdy liczy, ile będzie miał wtedy lat.",
+       "next": "end:pot",
+       "spell": "orchideus",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "words",
+     "title": "Tu jest miejsce",
+     "text": "Pierwszego września ktoś przystaje w progu i poprawia but, który nie jest rozwiązany. Potem czyta ławkę. „E” jest do góry nogami i to go rozśmiesza. Siada. Kto siedział obok, tego kronika nie podaje.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "dumbledore": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "nothing",
+     "title": "Miodowe drewno",
+     "text": "W spisie rzeczy pozostawionych przez kolejne roczniki przy Waszym widnieje: „ławka, wytarta”. Dumbledore dopisał ołówkiem: „codziennie zajęta”. Podobno to najwyższa ocena, jaką kiedykolwiek wpisał w tej rubryce.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "dumbledore": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "pot",
+     "title": "Druga ławka",
+     "text": "Dąb ma cztery liście i własny dyżur podlewania. Przy donicy stoi tabliczka: „Ławka. Proszę czekać osiemdziesiąt lat”. Pierwszoroczni kłaniają jej się na szczęście przed egzaminami, z grzeczności, bo nigdy nic nie wiadomo.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "mira": {
+        "trust": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
