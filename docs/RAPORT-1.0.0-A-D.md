@@ -26,7 +26,7 @@ Boty rozegrały oba lata wyłącznie przez akcje dostępne dla gracza. Pełne ta
 
 - **Jest miejsce na fabułę, ale nie na wszystko.** Plan zakłada ok. 100 pór na fabułę, questy i wyprawy. Spokojny gracz ma na to czas. Kto chce też dziewięciu zaklęć, będzie musiał wybierać albo mniej ćwiczyć.
 - **Gracz, który niczego się nie uczy poza lekcjami, pozna 2–3 nowe czary.** To celowe.
-- **Pierwszy rok się nie zmienił.** Tabele `sim:year` i `sim` są identyczne z 0.9.0.
+- **Pierwszy rok się nie zmienił.** Tabela `sim:year` jest identyczna z 0.9.0, a w `sim` doszły tylko kolumny trojga nowych rywali.
 - **Turniej.** Pierwsza wersja rywali padała w dwie tury, więc dostali więcej zdrowia. Teraz walka trwa zwykle 3–10 tur. Bot grający rozsądnie wygrywa prawie zawsze. Wyjątkiem jest bot Ravenclawu nastawiony na samą fabułę: 63% z Ginny i 67% ze Strażnikiem.
 
 ## Zapisy
@@ -37,7 +37,7 @@ Doszły cztery opcjonalne pola: `years`, `summer`, `patronus`, `copy`. Zapisy od
 
 | Sprawdzenie | Wynik |
 |---|---|
-| Testy | 677 z 677 |
+| Testy | 676 z 676 |
 | `npm run check:quests` | 62 questy, zgodne z kontraktami 0.6.0–0.9.0 |
 | `npm run build`, `npm audit` | poprawnie, 0 podatności |
 | Test w Chromium 393×852, offline | poprawnie: dotychczasowa ścieżka oraz koniec roku, wakacje i pierwsza lekcja |
