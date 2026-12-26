@@ -1,0 +1,868 @@
+{
+  "package": 5,
+  "quests": [
+    {
+      "id": "page",
+      "title": "Zakazana strona",
+      "size": "medium",
+      "giver": "dorian",
+      "summary": "Draco szuka brakującej strony księgi i nie wie, czy zaufać osobom związanym z pożarem.",
+      "start": {
+        "stageMin": 1,
+        "any": [
+          {
+            "quest": {
+              "id": "ash",
+              "ending": "amends"
+            }
+          },
+          {
+            "quest": {
+              "id": "ash",
+              "ending": "formal"
+            }
+          },
+          {
+            "quest": {
+              "id": "ash",
+              "ending": "secret"
+            }
+          }
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "library",
+          "title": "Puste miejsce w indeksie",
+          "text": "Draco podsuwa Ci tom, w którym brakuje strony wskazanej w indeksie. W jej miejscu tkwi nitka z innej oprawy. Hermiona pamięta sprawę pożaru i ostrzega, że nie wszystkie uszkodzenia mają wspólnego sprawcę. Draco chce odzyskać materiał bez zwracania uwagi Pince.",
+          "choices": [
+            {
+              "title": "Sprawdź indeks za zgodą Pince",
+              "desc": "Legalny dostęp do dokumentów",
+              "result": "Pince udostępnia opis oprawy i odkrywa, że strona figuruje jako przeniesiona do osobnego zbioru. Draco nie będzie musiał naruszać zamka.",
+              "effects": {
+                "flags": [
+                  "q-page-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zbadaj nitkę",
+              "desc": "Szukaj materialnego śladu",
+              "result": "Nitka pasuje do prac introligatorskich w bibliotece, ale nie do obecnej oprawy tomu. Hermiona notuje, że brak strony może być celowym zabezpieczeniem.",
+              "next": "s2"
+            },
+            {
+              "title": "Odtwórz chronologię z Hermioną",
+              "desc": "Skorzystaj z naprawionego wykazu",
+              "result": "Hermiona przynosi zachowaną chronologię, dzięki której można wykluczyć wpisy sprzed pożaru. Nie musisz prosić Pince o ponowne otwarcie sprawy.",
+              "need": {
+                "quest": {
+                  "id": "ash",
+                  "ending": "amends"
+                }
+              },
+              "effects": {
+                "points": 1,
+                "flags": [
+                  "q-page-verified"
+                ]
+              },
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "classroom",
+          "title": "Odpis zamiast oryginału",
+          "text": "Flitwick wyjaśnia, że pozornie brakująca strona opisuje zaklęcie działające wyłącznie w połączeniu z przypisem na następnej karcie. Pince przeniosła ją do osobnego zbioru, ponieważ uszkodzony oryginał wymagał naprawy. Draco liczył na sekret, a nie zabieg archiwalny.",
+          "choices": [
+            {
+              "title": "Poproś o odpis dla wszystkich",
+              "desc": "Zachowaj warunki dostępu",
+              "result": "Flitwick proponuje przekazać odpis do materiałów szkolnych po sprawdzeniu poprawności. Draco może poznać treść bez posiadania oryginału.",
+              "effects": {
+                "flags": [
+                  "q-page-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Porównaj opis z rejestrem pieczęci",
+              "desc": "Sprawdź, czy istnieje związek",
+              "result": "Hermiona znajduje podobny symbol stosowany w katalogowaniu starych ksiąg. Nie potwierdza to jego związku z Głosem ani z drugą pieczęcią.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-page-verified"
+                ]
+              },
+              "text": "Flitwick wyjaśnia, że pozornie brakująca strona opisuje zaklęcie działające wyłącznie w połączeniu z przypisem na następnej karcie. Pince przeniosła ją do osobnego zbioru, ponieważ uszkodzony oryginał wymagał naprawy. Draco liczył na sekret, a nie zabieg archiwalny. Zachowana chronologia ogranicza liczbę możliwych interpretacji; Hermiona nie musi polegać na pogłoskach."
+            },
+            {
+              "when": {
+                "flagsAll": [
+                  "q-page-1"
+                ]
+              },
+              "text": "Flitwick wyjaśnia, że pozornie brakująca strona opisuje zaklęcie działające wyłącznie w połączeniu z przypisem na następnej karcie. Pince przeniosła ją do osobnego zbioru, ponieważ uszkodzony oryginał wymagał naprawy. Draco liczył na sekret, a nie zabieg archiwalny. Pince pokazuje rejestr przeniesień i pozwala obejrzeć bezpieczny odpis. Draco zauważa, że znać sam tekst to nie to samo, co potrafić rzucić opisane zaklęcie."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "library",
+          "title": "Kto zatrzyma notatkę",
+          "text": "Pince odkłada oryginał do naprawy. Draco chce zachować odpis na własność, Hermiona proponuje udostępnić go po sprawdzeniu treści. Okazuje się, że najcenniejsza informacja to ograniczenie zaklęcia, którego sam tekst nie uczy.",
+          "choices": [
+            {
+              "title": "Zostaw odpis w bibliotece",
+              "desc": "Wiedza dla uprawnionych uczniów",
+              "result": "Pince kataloguje odpis, a Flitwick dodaje warunki korzystania z opisu. Draco otrzymuje możliwość przeczytania go bez własnego egzemplarza.",
+              "next": "end:public"
+            },
+            {
+              "title": "Oddaj Draco własne notatki",
+              "desc": "Zaufaj jego decyzji",
+              "result": "Draco przepisuje informacje, nie zabierając oryginału. Hermiona przypomina mu, że bez nauczyciela nie należy traktować notatek jak opanowanego czaru.",
+              "next": "end:private"
+            },
+            {
+              "title": "Zaproponuj dalsze badanie",
+              "desc": "Sprawdź symbol przed wnioskami",
+              "result": "Hermiona zakłada kartę badań i dopisuje, co wiadomo, a czego jeszcze nie potwierdzono. Draco otrzymuje miejsce na własne uwagi.",
+              "next": "end:investigate"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-page-2"
+                ]
+              },
+              "text": "Pince odkłada oryginał do naprawy. Draco chce zachować odpis na własność, Hermiona proponuje udostępnić go po sprawdzeniu treści. Okazuje się, że najcenniejsza informacja to ograniczenie zaklęcia, którego sam tekst nie uczy. Flitwick potwierdza zawartość odpisu, ale nie uznaje go za zgodę na samodzielną praktykę. Draco pyta, czy kopia pozostanie prywatna, czy trafi do biblioteki."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "public",
+          "title": "Odpis na półce",
+          "text": "Opis trafia do biblioteki z widocznym ograniczeniem. Draco nie ma wyłączności, ale może korzystać ze sprawdzonego źródła podczas nauki.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "private",
+          "title": "Koperta Draco",
+          "text": "Draco zatrzymuje własne notatki. Nie odblokowuje to żadnego zaklęcia, lecz jego zaufanie do Ciebie rośnie, a Hermiona czeka na kolejne dowody.",
+          "effects": {
+            "rel": {
+              "dorian": {
+                "trust": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "investigate",
+          "title": "Niepewny symbol",
+          "text": "Karta badań pozostaje otwarta, a symbol zostaje połączony z innymi oznaczeniami katalogowymi, bez rozstrzygania tajemnicy pieczęci.",
+          "effects": {
+            "points": 2
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-page-1, q-page-verified, q-page-2."
+    },
+    {
+      "id": "mark",
+      "title": "Znak pod skórą",
+      "size": "medium",
+      "giver": "luna",
+      "summary": "Luna chce zrozumieć znak na dłoni, szanując Twoje prawo do tajemnicy.",
+      "start": {
+        "stageMin": 10,
+        "flagsAll": [
+          "knot-alone"
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Cień pod palcami",
+          "text": "Luna zauważa znak na Twojej dłoni podczas oglądania odbicia światła w kielichu. Uważa, że reaguje na pewne kształty, ale nie przypisuje mu żadnej znanej mocy. Chce sprawdzić, czy zmiana pojawia się również przy innych źródłach światła.",
+          "choices": [
+            {
+              "title": "Pokaż znak Lunie",
+              "desc": "Zgódź się na obserwację",
+              "result": "Luna szkicuje kształt bez dotykania dłoni i zapisuje okoliczności obserwacji. Obiecuje nie przedstawiać szkicu innym bez Twojej zgody.",
+              "effects": {
+                "flags": [
+                  "q-mark-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Porównaj własne obserwacje",
+              "desc": "Zachowaj znak dla siebie",
+              "result": "Opisujesz tylko momenty, w których znak był widoczny. Luna zgadza się sprawdzić podobne kształty, nie domagając się oglądania dłoni.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Nie jedna interpretacja",
+          "text": "W katalogu Hermiona odnajduje trzy podobne znaki, z których każdy opisuje coś innego. Luna wskazuje, że jeden odwrócono przy druku. Profesor Lupin radzi nie używać żadnego zaklęcia na własnej dłoni podczas poszukiwań.",
+          "choices": [
+            {
+              "title": "Poproś Lupina o kontrolę",
+              "desc": "Badanie bez samodzielnych prób",
+              "result": "Lupin zgadza się obejrzeć szkic i ewentualnie znak za Twoją zgodą. Wyklucza działania, które mogłyby zmienić jego stan bez rozpoznania.",
+              "effects": {
+                "flags": [
+                  "q-mark-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Ogranicz się do porównania źródeł",
+              "desc": "Nie ujawniaj dodatkowych danych",
+              "result": "Luna porównuje katalogi, a Hermiona sporządza listę możliwości. Żadna nie próbuje przypisywać znakowi konkretnej mocy bez dowodu.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-mark-1"
+                ]
+              },
+              "text": "W katalogu Hermiona odnajduje trzy podobne znaki, z których każdy opisuje coś innego. Luna wskazuje, że jeden odwrócono przy druku. Profesor Lupin radzi nie używać żadnego zaklęcia na własnej dłoni podczas poszukiwań. Szkic Luny ujawnia, że znak zmienia orientację w odbiciu; Hermiona potwierdza, że odwrócone oznaczenie może mieć inne znaczenie niż oryginał."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "hall",
+          "title": "Luka w rozpoznaniu",
+          "text": "Luna przynosi trzy szkice i odrzuca ten najbardziej pasujący wizualnie, ponieważ jego opis przeczy obserwacji. Nie wie, czy znak jest śladem działania, czy odbiciem czegoś innego. Lupin oferuje dalszą obserwację, ale decyzja o ujawnieniu należy do Ciebie.",
+          "choices": [
+            {
+              "title": "Zaufaj Lupinowi",
+              "desc": "Zabezpiecz dalsze obserwacje",
+              "result": "Profesor zapisuje obserwacje i ustala, kiedy zgłosić niepokojącą zmianę. Luna zachowuje szkic za Twoją zgodą.",
+              "next": "end:mentor"
+            },
+            {
+              "title": "Zachowaj wiedzę z Luną",
+              "desc": "Prywatne, ostrożne badanie",
+              "result": "Luna zostawia Ci kopię szkicu, nie obiecując wyjaśnienia. Ustalasz z nią, że bez nowych dowodów nie podejmiecie żadnej magicznej próby.",
+              "next": "end:private"
+            },
+            {
+              "title": "Zakończ temat na razie",
+              "desc": "Nie wymuszaj odpowiedzi",
+              "result": "Odkładasz źródła, a Luna szanuje decyzję. Profesor zachowuje gotowość do rozmowy, gdy zechcesz wrócić do sprawy.",
+              "next": "end:pause"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-mark-2"
+                ]
+              },
+              "text": "Luna przynosi trzy szkice i odrzuca ten najbardziej pasujący wizualnie, ponieważ jego opis przeczy obserwacji. Nie wie, czy znak jest śladem działania, czy odbiciem czegoś innego. Lupin oferuje dalszą obserwację, ale decyzja o ujawnieniu należy do Ciebie. Lupin potwierdza, że nie ma podstaw do rozstrzygnięcia pochodzenia znaku. Luna odkłada błędne dopasowanie i prosi, byście zapisali tylko sprawdzone cechy."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "mentor",
+          "title": "Zapis obserwacji",
+          "text": "Lupin prowadzi dyskretny rejestr, a Luna pomaga rozpoznawać rozbieżności. Znak nie otrzymuje jeszcze ostatecznego wyjaśnienia.",
+          "effects": {
+            "mentor": {
+              "rook": 2
+            }
+          }
+        },
+        {
+          "id": "private",
+          "title": "Dwa szkice",
+          "text": "Luna zachowuje tylko uzgodnioną kopię. Oboje wiecie, że podobny kształt nie dowodzi wspólnego pochodzenia.",
+          "effects": {
+            "moral": {
+              "loyalty": 1
+            }
+          }
+        },
+        {
+          "id": "pause",
+          "title": "Zamknięty notes",
+          "text": "Notatki pozostają u Ciebie, a Luna nie pyta ponownie bez zaproszenia. Tajemnica znaku nadal nie jest rozstrzygnięta.",
+          "effects": {
+            "moral": {
+              "sacrifice": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-mark-1, q-mark-2."
+    },
+    {
+      "id": "clock",
+      "title": "Siódme uderzenie zegara",
+      "size": "medium",
+      "giver": "fred",
+      "summary": "Bliźniacy chcą wykorzystać anomalię zegara, która może ujawniać prywatne rozmowy.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 3
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "court",
+          "title": "Uderzenie bez dźwięku",
+          "text": "Fred i George liczą wskazania szkolnego zegara. Gdy wybija siódma, w ciszy pojawia się dodatkowe poruszenie wskazówki. Bliźniacy odkryli, że związany z nią mechanizm przenosi echo rozmów z innego miejsca. Chcą sprawdzić, czy da się to wykorzystać do dowcipu.",
+          "choices": [
+            {
+              "title": "Oznacz moment wystąpienia",
+              "desc": "Zbieraj dane bez nasłuchiwania",
+              "result": "Zapisujecie porę i położenie wskazówki, nie próbując wychwycić słów. George zauważa, że anomalia pojawia się tylko po określonym ruchu.",
+              "effects": {
+                "flags": [
+                  "q-clock-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Poproś bliźniaków o przerwę",
+              "desc": "Zabezpiecz prywatność",
+              "result": "Fred zakrywa mechanizm i zgadza się nie podsłuchiwać. George niechętnie przyznaje, że żart mógłby ujawnić informacje bez zgody rozmówców.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Wspólny mechanizm",
+          "text": "Hermiona odnajduje opis mechanizmu synchronizującego zegary, który nie miał przenosić rozmów. George odkrywa przyczynę: przy zegarze pozostawiono element ćwiczenia z przesyłaniem dźwięku. Nie wiadomo, kto go tam położył ani czy było to celowe.",
+          "choices": [
+            {
+              "title": "Zabezpiecz mechanizm z Flitwickiem",
+              "desc": "Napraw bez zbierania treści",
+              "result": "Flitwick zgadza się sprawdzić połączenie z zegarem, nie odtwarzając rozmów. Fred zapisuje parametry potrzebne do odłączenia elementu.",
+              "effects": {
+                "flags": [
+                  "q-clock-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Zaproponuj jawny pokaz",
+              "desc": "Wykorzystaj odkrycie za zgodą",
+              "result": "Bliźniacy tworzą plan demonstracji wyłącznie z wymyśloną wiadomością i uczestnikami, którzy zgadzają się na próbę.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-clock-1"
+                ]
+              },
+              "text": "Hermiona odnajduje opis mechanizmu synchronizującego zegary, który nie miał przenosić rozmów. George odkrywa przyczynę: przy zegarze pozostawiono element ćwiczenia z przesyłaniem dźwięku. Nie wiadomo, kto go tam położył ani czy było to celowe. Zapis pory pozwala dopasować anomalię do sygnału synchronizacji. Hermiona zaznacza, że nie potrzeba słuchać cudzych rozmów, by ustalić drogę przekazywania dźwięku."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "court",
+          "title": "Ostatnie uderzenie",
+          "text": "Mechanizm można odłączyć, a Flitwick oferuje nadzorowany pokaz z dobrowolnymi uczestnikami. Fred wciąż uważa, że anomalia to świetny materiał na żart, ale George proponuje wykorzystać ją do wspólnej zabawy bez ukrytego podsłuchiwania.",
+          "choices": [
+            {
+              "title": "Odłącz mechanizm",
+              "desc": "Zadbaj o prywatność",
+              "result": "Flitwick zabezpiecza element, a bliźniacy sprawdzają, czy zegar działa normalnie. Nie próbują odtwarzać żadnej wcześniejszej rozmowy.",
+              "next": "end:off"
+            },
+            {
+              "title": "Zrób jawny pokaz",
+              "desc": "Żart tylko za zgodą",
+              "result": "Fred i George pokazują działanie na przygotowanej wiadomości do dobrowolnych uczestników; profesor pilnuje granic i później odłącza mechanizm.",
+              "next": "end:show"
+            },
+            {
+              "title": "Oddaj odkrycie profesorowi",
+              "desc": "Nie organizuj pokazu",
+              "result": "Flitwick zabiera element do sali Zaklęć i opisuje anomalię w rejestrze. Bliźniacy tracą okazję do dowcipu, ale otrzymują uznanie za zgłoszenie.",
+              "next": "end:teacher"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-clock-2"
+                ]
+              },
+              "text": "Mechanizm można odłączyć, a Flitwick oferuje nadzorowany pokaz z dobrowolnymi uczestnikami. Fred wciąż uważa, że anomalia to świetny materiał na żart, ale George proponuje wykorzystać ją do wspólnej zabawy bez ukrytego podsłuchiwania. Flitwick lokalizuje element ćwiczenia i przygotowuje jego odłączenie. Bliźniacy przynoszą kartkę z żartem przeznaczonym wyłącznie dla osób, które zgłoszą się do pokazu."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "off",
+          "title": "Zegar chodzi równo",
+          "text": "Wskazówka przestaje wykonywać dodatkowy ruch. Fred i George otrzymują podziękowanie za rozwiązanie problemu bez naruszania cudzych rozmów.",
+          "effects": {
+            "points": 2
+          }
+        },
+        {
+          "id": "show",
+          "title": "Żart z ogłoszeniem",
+          "text": "Bliźniacy organizują krótki pokaz zapowiedziany uczestnikom. George dopisuje do planu następnych żartów pytanie o zgodę i możliwość zakończenia próby.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "teacher",
+          "title": "Mechanizm w gabinecie",
+          "text": "Flitwick przejmuje element i nie pozwala go używać bez nadzoru. Fred narzeka na utratę pomysłu, lecz George zachowuje kopię rysunku zegara.",
+          "effects": {
+            "mentor": {
+              "marrin": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-clock-1, q-clock-2."
+    },
+    {
+      "id": "armour",
+      "title": "Sekret zaklętej zbroi",
+      "size": "medium",
+      "giver": "harry",
+      "summary": "Harry bada zbroję reagującą na jego obecność i korzysta z wcześniejszych wskazówek.",
+      "start": {
+        "stageMin": 3,
+        "any": [
+          {
+            "quest": {
+              "id": "portrait",
+              "ending": "note"
+            }
+          },
+          {
+            "quest": {
+              "id": "portrait",
+              "ending": "peace"
+            }
+          },
+          {
+            "quest": {
+              "id": "portrait",
+              "ending": "archive"
+            }
+          }
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "court",
+          "title": "Podniesiona rękawica",
+          "text": "Harry przechodzi obok zbroi, która za każdym razem podnosi rękawicę w jego kierunku. Nie atakuje, ale reakcja powtarza się przy niektórych osobach. Harry podejrzewa złośliwe zaklęcie; Nick pamięta podobny mechanizm reagujący na przyniesiony przedmiot.",
+          "choices": [
+            {
+              "title": "Porównaj reakcję na różne osoby",
+              "desc": "Zbadaj warunek bez walki",
+              "result": "Harry, Ron i Neville przechodzą kolejno w bezpiecznej odległości. Zbroja reaguje tylko wtedy, gdy przechodzi ktoś z określonym typem szkolnej plakietki.",
+              "effects": {
+                "flags": [
+                  "q-armour-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zgłoś zachowanie profesorowi",
+              "desc": "Bezpieczny nadzór",
+              "result": "Lupin odgradza zbroję od przejścia i wyznacza miejsce obserwacji. Harry pokazuje, gdzie dokładnie zaczyna się reakcja.",
+              "next": "s2"
+            },
+            {
+              "title": "Pokaż notatkę Nicka",
+              "desc": "Wykorzystaj zachowane świadectwo",
+              "result": "Nick poświadcza, że zbroja wcześniej sygnalizowała obecność magii. Lupin zgadza się na obserwację bez uruchamiania mechanizmu i zapisuje związek obu zdarzeń.",
+              "need": {
+                "quest": {
+                  "id": "portrait",
+                  "ending": "archive"
+                }
+              },
+              "effects": {
+                "mentor": {
+                  "rook": 1
+                },
+                "flags": [
+                  "q-armour-witness"
+                ]
+              },
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "court",
+          "title": "Tajemnica plakietki",
+          "text": "Nick odnajduje opis dawnego sygnału zbroi, a Hermiona porównuje go z dokumentami. Reakcja nie dotyczy nazwiska Harry’ego, lecz starego oznaczenia na plakietce, którą otrzymał podczas ćwiczeń. Nie ma pewności, dlaczego mechanizm znów się uruchomił.",
+          "choices": [
+            {
+              "title": "Porównaj symbole z rejestrem",
+              "desc": "Szukaj źródła bez uruchamiania",
+              "result": "Hermiona odnajduje podobne oznaczenia w dawnym planie ćwiczeń, ale nie wiąże ich z pieczęcią. Lupin prosi o pozostawienie mechanizmu w spokoju.",
+              "effects": {
+                "flags": [
+                  "q-armour-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Przygotuj kontrolowaną próbę",
+              "desc": "Zgoda nauczyciela i bezpieczeństwo",
+              "result": "Lupin zgadza się obserwować reakcję na samą plakietkę z bezpiecznego miejsca, bez prowokowania zbroi do walki.",
+              "next": "s3"
+            },
+            {
+              "title": "Zmierz się z zaklętą zbroją",
+              "desc": "Próba bojowa pod nadzorem Lupina",
+              "result": "Lupin odsuwa pozostałych od zbroi i ustala miejsce przerwania próby. Zbroja unosi miecz; walka zaczyna się, zanim zdąży wykonać pierwszy ruch.",
+              "fight": {
+                "enemy": "armour",
+                "win": "s3-win",
+                "lose": "s3-lose"
+              }
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-armour-witness"
+                ]
+              },
+              "text": "Nick odnajduje opis dawnego sygnału zbroi, a Hermiona porównuje go z dokumentami. Reakcja nie dotyczy nazwiska Harry’ego, lecz starego oznaczenia na plakietce, którą otrzymał podczas ćwiczeń. Nie ma pewności, dlaczego mechanizm znów się uruchomił. Lupin dołącza do zapisu słowa Nicka i wstrzymuje samodzielne eksperymenty."
+            },
+            {
+              "when": {
+                "flagsAll": [
+                  "q-armour-1"
+                ]
+              },
+              "text": "Nick odnajduje opis dawnego sygnału zbroi, a Hermiona porównuje go z dokumentami. Reakcja nie dotyczy nazwiska Harry’ego, lecz starego oznaczenia na plakietce, którą otrzymał podczas ćwiczeń. Nie ma pewności, dlaczego mechanizm znów się uruchomił. Obserwacje wskazują, że rękawica reaguje na plakietkę zamiast na osobę. Nick potwierdza, że dawny system używał podobnych sygnałów przy ćwiczeniach."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "court",
+          "title": "Gest zamiast ataku",
+          "text": "Zbroja pozostaje za odgrodzeniem. Harry chce dowiedzieć się, czy sygnał oznacza ostrzeżenie, czy tylko potwierdzenie obecności. Lupin proponuje zatrzymać mechanizm, zbadać go później albo pozostawić zabezpieczony do oceny specjalisty.",
+          "choices": [
+            {
+              "title": "Wyłącz mechanizm pod nadzorem",
+              "desc": "Bezpieczeństwo przed odkryciem",
+              "result": "Lupin zabezpiecza zbroję i dezaktywuje mechanizm po ocenie. Harry zabiera plakietkę do rejestru szkolnych ćwiczeń.",
+              "next": "end:off"
+            },
+            {
+              "title": "Zachowaj mechanizm do badania",
+              "desc": "Zabezpiecz miejsce na później",
+              "result": "Hermiona zapisuje warunki reakcji, a Lupin pozostawia zbroję za odgrodzeniem do dalszej oceny. Żaden uczeń nie testuje jej sam.",
+              "next": "end:study"
+            },
+            {
+              "title": "Zwróć plakietkę nauczycielowi",
+              "desc": "Ogranicz nieznane interakcje",
+              "result": "Harry oddaje plakietkę, której nie potrzebuje do bieżących zajęć. Lupin zapisuje związek przedmiotu z mechanizmem i kończy dostęp.",
+              "next": "end:return"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-armour-2"
+                ]
+              },
+              "text": "Zbroja pozostaje za odgrodzeniem. Harry chce dowiedzieć się, czy sygnał oznacza ostrzeżenie, czy tylko potwierdzenie obecności. Lupin proponuje zatrzymać mechanizm, zbadać go później albo pozostawić zabezpieczony do oceny specjalisty. Kontrolowana próba wykazuje, że gest powtarza się nawet wtedy, gdy plakietka leży na stole. Harry przestaje uważać reakcję za osobisty atak."
+            }
+          ]
+        },
+        {
+          "id": "s3-win",
+          "location": "court",
+          "title": "Po ostatnim uderzeniu",
+          "text": "Zbroja nieruchomieje, lecz na jej napierśniku nadal widać ślad dawnego zaklęcia. Lupin nie pozwala go usuwać. Zwycięstwo dowodzi, że można powstrzymać mechanizm, nie wyjaśnia jednak, kto go uruchomił.",
+          "choices": [
+            {
+              "title": "Wyłącz mechanizm z Lupinem",
+              "desc": "Zabezpiecz miejsce",
+              "result": "Lupin przejmuje kontrolę i wyznacza miejsce na zabezpieczony eksponat. Pozostałe uczniowskie zajęcia mogą odbyć się bez ryzyka.",
+              "next": "end:off"
+            },
+            {
+              "title": "Zapisz przebieg dla badań",
+              "desc": "Zachowaj obserwacje",
+              "result": "Opisujesz kolejność reakcji zbroi i zaznaczasz, czego nie udało się potwierdzić. Lupin dołącza notatkę do dokumentacji.",
+              "next": "end:study"
+            }
+          ]
+        },
+        {
+          "id": "s3-lose",
+          "location": "court",
+          "title": "Próba przerwana",
+          "text": "Lupin powstrzymuje zbroję, zanim dojdzie do kolejnego ataku. Odstawia ją za barierę i pyta o to, co udało się zauważyć przed przerwaniem ćwiczenia. Nie musisz podejmować ponownej próby, aby zakończyć sprawę.",
+          "choices": [
+            {
+              "title": "Opisz moment utraty kontroli",
+              "desc": "Porażka jest dowodem",
+              "result": "Lupin zapisuje Twoje obserwacje i porównuje je z własnymi. Dokumentacja wskazuje moment reakcji mechanizmu, a nie wynik pojedynku.",
+              "next": "end:study"
+            },
+            {
+              "title": "Zostaw dalsze badania nauczycielowi",
+              "desc": "Nie powtarzaj niebezpiecznej próby",
+              "result": "Lupin przejmuje mechanizm i zapowiada kontrolę bez udziału uczniów. Sprawa nie wymaga kolejnej walki ani odwetu na zbroi.",
+              "next": "end:return"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "off",
+          "title": "Nieruchoma rękawica",
+          "text": "Zbroja przestaje reagować, a Lupin wpisuje przypadek do planu kontroli szkolnych przedmiotów. Harry nie znajduje żadnego dowodu, że był celem osobistego zaklęcia.",
+          "effects": {
+            "mentor": {
+              "rook": 1
+            }
+          }
+        },
+        {
+          "id": "study",
+          "title": "Zabezpieczony ślad",
+          "text": "Mechanizm nie zostaje zniszczony, lecz pozostaje niedostępny dla uczniów. Hermiona zachowuje dokumentację warunków reakcji do późniejszej kwerendy.",
+          "effects": {
+            "points": 2
+          }
+        },
+        {
+          "id": "return",
+          "title": "Oddana plakietka",
+          "text": "Harry oddaje plakietkę i nie wraca do testów bez nauczyciela. Zbroja pozostaje zabezpieczona, a sprawa nie staje się kolejną szkolną plotką.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-armour-1, q-armour-witness, q-armour-2."
+    },
+    {
+      "id": "name",
+      "title": "Imię wymazane z kamienia",
+      "size": "medium",
+      "giver": "rook",
+      "summary": "Lupin szuka znaczenia wymazanego imienia strażnika, nie przesądzając tożsamości Głosu.",
+      "start": {
+        "stageMin": 3,
+        "flagsAny": [
+          "rook-hint",
+          "sentinel-name",
+          "second-sign"
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "crypt",
+          "title": "Puste miejsce w inskrypcji",
+          "text": "Lupin zatrzymuje Cię przed napisem. Jedno miejsce zostało wygładzone, lecz ślady po obu stronach wskazują, że kiedyś znajdowało się tam imię. Profesor nie pozwala uruchamiać pieczęci, interesuje go wyłącznie czytelna część kamienia. Prosi o zapis kształtów.",
+          "choices": [
+            {
+              "title": "Przepisz widoczne znaki",
+              "desc": "Nie naruszaj kamienia",
+              "result": "Sporządzasz szkic zachowanych fragmentów, pozostawiając puste miejsce bez dopowiadania liter. Lupin porównuje krawędzie wymazania z sąsiednimi znakami.",
+              "effects": {
+                "flags": [
+                  "q-name-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zapytaj o starsze źródła",
+              "desc": "Nie badaj pieczęci samodzielnie",
+              "result": "Lupin poleca sprawdzić archiwum, zamiast próbować przywracać napis zaklęciem. Zaznacza, że nawet prawdziwe imię nie dowodzi tożsamości Głosu.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Imię czy funkcja",
+          "text": "Hermiona odnajduje wzmiankę o strażnikach, z których część podpisywała się imieniem, a część tytułem. Binns przypomina, że stare zapisy nierzadko zawierają skróty. Autor wykazu opisuje podobny znak, lecz nie podaje, kogo dotyczył.",
+          "choices": [
+            {
+              "title": "Zestaw znaczenia źródeł",
+              "desc": "Nie zgaduj brakującego imienia",
+              "result": "Binns porównuje daty i formy podpisów. Ustala, że zapis może oznaczać osobę albo stanowisko, bez wskazywania jednej interpretacji.",
+              "effects": {
+                "flags": [
+                  "q-name-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poszukaj śladu poprawki",
+              "desc": "Sprawdź, kiedy zmieniono opis",
+              "result": "Hermiona bada różnice w odpisach. Część pochodzi z różnych lat, więc nie da się ustalić daty wymazania bez dodatkowego źródła.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-name-1"
+                ]
+              },
+              "text": "Hermiona odnajduje wzmiankę o strażnikach, z których część podpisywała się imieniem, a część tytułem. Binns przypomina, że stare zapisy nierzadko zawierają skróty. Autor wykazu opisuje podobny znak, lecz nie podaje, kogo dotyczył. Szkic odpowiada fragmentowi starszego katalogu, jednak usunięto z niego dokładnie to samo miejsce. Hermiona zapisuje, że powtarzalność wymazania nie jest dowodem wspólnego sprawcy."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "crypt",
+          "title": "Imię pozostaje nieznane",
+          "text": "Lupin przyjmuje szkic i wyniki kwerendy. Na kamieniu wciąż nie ma żadnego nowego znaku; profesor pyta, czy przekazać materiał archiwistom, zachować jako poszlakę, czy odłożyć badanie, by nie opierać kolejnych działań na domysłach.",
+          "choices": [
+            {
+              "title": "Oddaj materiał do archiwum",
+              "desc": "Nie utrwalaj niepewnej teorii",
+              "result": "Binns otrzymuje kopię wraz z opisem ograniczeń. Lupin zabezpiecza inskrypcję do przyszłych oględzin.",
+              "next": "end:archive"
+            },
+            {
+              "title": "Zachowaj kopię do śledztwa",
+              "desc": "Nie ujawniaj niepotwierdzonych wniosków",
+              "result": "Profesor pozwala Ci zachować szkic i prosi, by porównywać go wyłącznie z nowymi źródłami, nie z własnym domysłem.",
+              "next": "end:keep"
+            },
+            {
+              "title": "Wstrzymaj dalsze badania",
+              "desc": "Zabezpiecz kamień i odejdź",
+              "result": "Lupin zgadza się wstrzymać badanie do czasu nowej poszlaki. Materiał nie zniknie, a krypta pozostaje zabezpieczona.",
+              "next": "end:wait"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-name-2"
+                ]
+              },
+              "text": "Lupin przyjmuje szkic i wyniki kwerendy. Na kamieniu wciąż nie ma żadnego nowego znaku; profesor pyta, czy przekazać materiał archiwistom, zachować jako poszlakę, czy odłożyć badanie, by nie opierać kolejnych działań na domysłach. Przyniesione zestawienie pozwala odrzucić najprostsze dopasowanie, ale nie rozstrzyga wymazanego imienia. Lupin daje Ci możliwość zachowania notatki bez dalszego naruszania krypty."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "archive",
+          "title": "Niepełny zapis",
+          "text": "W archiwum pojawia się ostrożnie opisany szkic. Binns może go wykorzystać w dalszych badaniach, lecz imię nie zostaje dopowiedziane.",
+          "effects": {
+            "mentor": {
+              "rook": 1
+            }
+          }
+        },
+        {
+          "id": "keep",
+          "title": "Prywatna poszlaka",
+          "text": "Zachowujesz kopię, w której puste miejsce pozostaje puste. Lupin ostrzega przed myleniem podobnych symboli z identycznym pochodzeniem.",
+          "effects": {
+            "moral": {
+              "ambition": 1
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "title": "Kamień bez zmian",
+          "text": "Krypta pozostaje zabezpieczona, a sprawę wznawia się wyłącznie po znalezieniu niezależnego źródła. Tożsamość Głosu nadal jest nieznana.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-name-1, q-name-2."
+    }
+  ]
+}
