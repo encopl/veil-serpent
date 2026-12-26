@@ -124,3 +124,13 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Silny przeciwnik w queście** wymaga zaklęcia, które rani. W starciach treningowych nadal pomaga nauczyciel.
 - **Rozstrzygnięty Puchar jest historią.** Późniejsze questy nie dopisują punktów do księgi.
 - **Postać o nieznanej płci.** W grupie z graczem narracja używa form „oboje” i „we dwoje” jako neutralnych.
+
+## 14. Decyzje 0.7.0: Living World
+
+- **Wydane wybory są nietykalne.** Zapis przechowuje numer wyboru, dlatego nowe opcje trafiają na koniec listy. Pilnuje tego kontrakt w `tests/fixtures`, zamrażany przy wydaniu przez `npm run freeze:quests`.
+- **Teksty wolno zmieniać**, identyfikatorów, kolejności, przejść i skutków nie.
+- **Relacja należy do osoby, nie do grupy.** Zaufanie, respekt i strach są niezależne, od −20 do 20. Strach nie jest ujemnym zaufaniem.
+- **Reakcje wynikają z zakończeń.** Nie zapisujemy osobno, co ktoś pamięta, więc działają też dla starych postaci.
+- **Lista spraw niczego nie ukrywa na stałe.** Kolejność jest stała i zależy tylko od stanu gry.
+- **Dziennik nie zdradza przyszłości.** Quest niedostępny dla postaci nie jest wymieniany.
+- **Nauka na lekcjach (wariant B) jest wyłączona.** Włączenie wymaga zgody Enco. Rekomendacja: odrzucić.
