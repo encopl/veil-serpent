@@ -23,7 +23,7 @@ export const STUDIES:Partial<Record<SpellId,SpellStudy>>={
 export const STUDY_TIME=periodsLabel(1);
 export function studyBlocked(p:Player,k:SpellId):string|null{
  const s=STUDIES[k];if(!s)return 'Tego zaklęcia uczysz się w inny sposób.';if(p.spells[k]!==undefined)return 'Znasz to zaklęcie.';
- if(busy(p))return 'Najpierw dokończ bieżącą czynność.';if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Rookiem.';
+ if(busy(p))return 'Najpierw dokończ bieżącą czynność.';if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Lupinem.';
  return s.need(p)??(p.location!==s.location?'Udaj się: '+LOCATIONS[s.location].name+'.':null);
 }
 export function studySpell(q:Player,k:string):boolean{

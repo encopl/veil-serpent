@@ -11,8 +11,8 @@ export const ROUNDS:readonly {enemy:EnemyId;name:string;points:number}[]=[{enemy
 const today=(p:Player)=>Math.floor(p.time/DAY);
 export const roundOf=(p:Player)=>p.tournament?.round??0;
 export function tournamentBlocked(p:Player):string|null{
- if(busy(p))return 'Najpierw dokończ bieżącą czynność.';if(!secondTerm(p.time))return 'Turniej zaczyna się w lutym.';if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Rookiem.';
- if(roundOf(p)>=ROUNDS.length)return 'Turniej wygrany.';if(inquiryOpen(p))return 'Rook wstrzymał Twój udział do czasu rozmowy.';
+ if(busy(p))return 'Najpierw dokończ bieżącą czynność.';if(!secondTerm(p.time))return 'Turniej zaczyna się w lutym.';if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Lupinem.';
+ if(roundOf(p)>=ROUNDS.length)return 'Turniej wygrany.';if(inquiryOpen(p))return 'Lupin wstrzymał Twój udział do czasu rozmowy.';
  if(p.tournament?.day===today(p))return 'Kolejna walka jest możliwa jutro.';return p.location!=='court'?'Udaj się: Dziedziniec.':p.hp<1?'Najpierw odpocznij.':null;
 }
 /** Porażka nie wyklucza z turnieju: tę samą rundę można powtórzyć następnego dnia. */
@@ -24,6 +24,6 @@ export function tournamentWon(q:Player){
  const n=roundOf(q),r=ROUNDS[n];if(!r)return;q.tournament={round:n+1,day:q.tournament?.day??today(q)};
  // Klucz jest nadpisywany: tabela punktów podaje sumę po danej rundzie.
  ensureSchool(q).ledger[TOURNAMENT]=r.points;xp(q,12);note(q,'Turniej pojedynków, '+r.name.toLowerCase()+': zwycięstwo.');
- if(n+1===ROUNDS.length){flag(q,'tour-won');q.coins+=20;rel(q,'dorian','respect',3);note(q,'Wygrywasz szkolny turniej pojedynków. Dorian pierwszy podaje Ci rękę.')}
+ if(n+1===ROUNDS.length){flag(q,'tour-won');q.coins+=20;rel(q,'dorian','respect',3);note(q,'Wygrywasz szkolny turniej pojedynków. Draco pierwszy podaje Ci rękę.')}
 }
 export function validateTournament(x:unknown):x is TournamentRecord{const t=x as TournamentRecord|null;return !!t&&typeof t==='object'&&Number.isInteger(t.round)&&t.round>=0&&t.round<=ROUNDS.length&&Number.isInteger(t.day)&&t.day>=0}

@@ -121,7 +121,7 @@ export function blocked(p:Player,action:string):string|null{
   return arg==='solo'?null:'Nieznane podejście.';
  }
  if(a)return 'Najpierw dokończ '+(a.kind==='lesson'?'lekcję':'egzamin')+'.';
- if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Rookiem w Wielkiej Sali.';
+ if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Lupinem w Wielkiej Sali.';
  const at=(l:Player['location'])=>p.location===l?null:'Udaj się: '+LOCATIONS[l].name+'.';
  switch(verb){
  case 'wait':
@@ -185,7 +185,7 @@ function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
  gain(r,knowledge,practice);r.lessons++;s.ledger['lesson:'+a.subject+':'+a.lesson]=points;
  lines.push('Wiedza +'+knowledge+(practice?' · Praktyka +'+practice:'')+(points?' · Punkty domu +'+points:''));
  lessonRewards(q,a.subject,a.lesson,lines);xp(q,8);s.active=null;s.report={title:subject.name+': '+lesson.title,lines};
- if(a.subject==='defence'&&noticeTrace(q))lines.push('Profesor Rook dłużej niż zwykle przygląda się Twojej różdżce.');
+ if(a.subject==='defence'&&noticeTrace(q))lines.push('Profesor Lupin dłużej niż zwykle przygląda się Twojej różdżce.');
  note(q,'Ukończono lekcję: '+subject.name+', „'+lesson.title+'”.'+(points?' Punkty domu: +'+points+'.':''));step(q);
 }
 function gain(r:SubjectRecord,knowledge:number,practice:number){r.knowledge=clamp(r.knowledge+knowledge,0,100);r.practice=clamp(r.practice+practice,0,100)}

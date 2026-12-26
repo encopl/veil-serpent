@@ -107,7 +107,7 @@ describe('0.4 zakazana magia',()=>{
  });
  it('świat reaguje na świadków, a nie na samo użycie',()=>{
   const p=student();darkUsed(p,'sentinel');darkUsed(p,'echo');darkUsed(p,'shadow');expect(darkOf(p).suspicion).toBe(0);expect(inquiryOpen(act(move(p,'dorm'),'rest'))).toBe(false);
-  darkUsed(p,'acromantula');darkUsed(p,'books');expect(darkOf(p).suspicion).toBeGreaterThanOrEqual(INQUIRY_AT);const q=act(move(p,'dorm'),'rest');expect(inquiryOpen(q)).toBe(true);expect(mentorBlocked(move(q,'court'),'mentor:rook:talk')).toContain('Rookiem');
+  darkUsed(p,'acromantula');darkUsed(p,'books');expect(darkOf(p).suspicion).toBeGreaterThanOrEqual(INQUIRY_AT);const q=act(move(p,'dorm'),'rest');expect(inquiryOpen(q)).toBe(true);expect(mentorBlocked(move(q,'court'),'mentor:rook:talk')).toContain('Lupinem');
  });
  it('kara nie sumuje się przy kolejnych dochodzeniach',()=>{
   const caught=(p:Player)=>{darkUsed(p,'acromantula');darkUsed(p,'acromantula');return move(act(move(p,'dorm'),'rest'),'hall')};
