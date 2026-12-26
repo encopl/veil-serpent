@@ -1,11 +1,11 @@
 /** Silnik questów z pakietów `content/quests`. Treść jest danymi, a ten moduł jako jedyny zmienia stan questa. */
 import {ATTRS,LOCATIONS,MORALS,SPELLS,type Attribute,type House,type Location,type Moral,type SpellId} from './data';
-import {DAY} from './calendar';
+import {DAY,MONTHS} from './calendar';
 import {monthOpen,yearOf} from './year';
 import {beginCombat} from './combat';
 import {POTIONS,addPotion,potionCount,type PotionId} from './craft';
 import {SUBJECTS,type SubjectId} from './curriculum';
-import {darkOf} from './darkArts';
+import {addTrace,darkOf} from './darkArts';
 import {ensureSchool,progress} from './education';
 import {ENEMIES,type EnemyId} from './enemies';
 import {armed} from './encounters';
@@ -15,15 +15,16 @@ import type {PersonId} from './people';
 import {changeRelation,nameOf,relationOf,type Acquaintance} from './social';
 import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
 import {TALENTS,hasTalent,type TalentId} from './talents';
+import type {TripId} from './trips';
 /** Rozwój postaci: gracz widzi te progi, dlatego niespełniona opcja jest pokazana razem z powodem. */
 export type Growth={attr?:Partial<Record<Attribute,number>>;levelMin?:number;lessons?:Partial<Record<SubjectId,number>>;knowledge?:Partial<Record<SubjectId,number>>;practice?:Partial<Record<SubjectId,number>>;/** Wymaga znajomości czaru, także przy progu 0. */mastery?:Partial<Record<SpellId,number>>;talent?:TalentId;affinity?:Partial<Record<SpecId,number>>;mentorTrust?:Partial<Record<MentorId,number>>};
 /** Wszystkie pola naraz (AND). Alternatywy zapisuje `any`. */
-export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;/** Rok, do którego należy `monthFrom`, a w `start` także cały quest. Brak oznacza pierwszy. */year?:2;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
-export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Acquaintance,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>};
+export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;/** Rok, do którego należy `monthFrom`, a w `start` także cały quest. Brak oznacza pierwszy. */year?:2;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};/** Pamiątka: wyjazd zakończony w ten sposób. */trip?:{id:string;end:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
+export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Acquaintance,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>;/** Od 1.0.0: ślad na różdżce. Nikt go nie zauważa od razu. */trace?:number};
 export type QuestChoice={title:string;desc:string;result:string;next?:string;fight?:{enemy:EnemyId;win:string;lose:string};need?:Condition;spell?:SpellId;/** Od 0.8.0: zużywa jedną porcję. */potion?:PotionId;effects?:QuestEffects};
-export type QuestStep={id:string;location:Location;title:string;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
+export type QuestStep={id:string;location:Location;title:string;/** Od 1.0.0: miesiąc drugiego roku, w którym scena się zaczyna. */monthFrom?:number;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
 export type QuestEnding={id:string;title:string;text:string;effects?:QuestEffects};
-export type QuestSize='short'|'medium'|'long';
+export type QuestSize='short'|'medium'|'long'|'chapter';
 export type Quest={id:string;title:string;size:QuestSize;giver:PersonId;summary:string;start:Condition;first:string;/** Inna pierwsza scena zależna od przeszłości. Pierwszy spełniony wpis zastępuje `first`. */entries?:readonly {when:Condition;step:string}[];steps:readonly QuestStep[];endings:readonly QuestEnding[];notes?:string};
 /** `step` wskazuje bieżącą scenę, a null oznacza ukończenie. `choices` to `<krok>:<numer>`. Dni liczone od 1. */
 export type QuestRecord={step:string|null;choices:string[];ending?:string;started:number;day:number};
@@ -34,7 +35,7 @@ const BY_ID=new Map(QUESTS.map(q=>[q.id,q]));
 export const questOf=(id:string)=>BY_ID.get(id);
 export const stepOf=(q:Quest,id:string)=>q.steps.find(s=>s.id===id);
 export const questRecord=(p:Player,id:string):QuestRecord|undefined=>p.quests&&Object.hasOwn(p.quests,id)?p.quests[id]:undefined;
-export const QUEST_XP:Record<QuestSize,number>={short:8,medium:16,long:30};
+export const QUEST_XP:Record<QuestSize,number>={short:8,medium:16,long:30,chapter:60};
 /** Walka w queście nosi identyfikator wyboru, więc zapisany pojedynek zna swoją kontynuację. */
 const FIGHT='q:';
 const each=<K extends string>(r:Partial<Record<K,number>>|undefined)=>Object.entries(r??{}) as [K,number][];
@@ -63,6 +64,7 @@ function storyMet(p:Player,c:Condition):boolean{
   &&(!c.house||c.house.includes(p.house))&&(!c.flagsAll||c.flagsAll.every(f=>p.flags.includes(f)))&&(!c.flagsAny||c.flagsAny.some(f=>p.flags.includes(f)))
   &&(!c.flagsNone||!c.flagsNone.some(f=>p.flags.includes(f)))&&each(c.moral).every(([k,n])=>p.morals[k]>=n)
   &&(!c.quest||questRecord(p,c.quest.id)?.ending===c.quest.ending)
+  &&(!c.trip||p.travel?.done[c.trip.id as TripId]?.end===c.trip.end)
   &&(!c.rel||(Object.entries(c.rel) as [Acquaintance,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>relationOf(p,who)[k]>=v)))
   &&(!c.relMax||(Object.entries(c.relMax) as [Acquaintance,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>relationOf(p,who)[k]<=v)));
 }
@@ -87,6 +89,8 @@ export function questScene(p:Player,q:Quest):QuestStep|undefined{const s=questSt
 export const sceneText=(p:Player,s:QuestStep)=>s.variants?.find(v=>meets(p,v.when))?.text??s.text;
 /** Opcja z niespełnionym warunkiem fabularnym jest ukryta. Opcja, której brakuje tylko rozwoju, jest widoczna z powodem blokady. */
 export const choiceVisible=(p:Player,c:QuestChoice)=>whyNot(p,c.need)!==HIDDEN;
+/** Kiedy scena się zacznie, jeżeli jest jeszcze za wcześnie. Rozdziały rozkładają się dzięki temu na cały rok. */
+export const sceneLater=(p:Player,s:QuestStep):string|null=>s.monthFrom===undefined||monthOpen(p,s.monthFrom,2)?null:'Dalszy ciąg od miesiąca: '+MONTHS[s.monthFrom].toLowerCase()+'.';
 /** Akcja `q:<quest>:<krok>:<numer wyboru>`. Krok w akcji sprawia, że powtórzone dotknięcie nic nie robi. */
 function parse(action:string){const [,id,step,n]=action.split(':'),q=questOf(id??''),s=q&&stepOf(q,step??'');return {q,s,n,c:s&&/^\d$/.test(n??'')?s.choices[Number(n)]:undefined}}
 export function questBlocked(p:Player,action:string):string|null{
@@ -94,6 +98,7 @@ export function questBlocked(p:Player,action:string):string|null{
  if(busy(p))return 'Najpierw dokończ bieżącą czynność.';
  const status=questStatus(p,q);if(status==='finished')return 'Quest ukończony.';if(status==='hidden')return 'Jeszcze niedostępne.';
  if(questScene(p,q)!==s)return 'Ta scena już minęła.';if(!choiceVisible(p,c))return 'Jeszcze niedostępne.';
+ const later=sceneLater(p,s);if(later)return later;
  if(p.location!==s.location)return 'Udaj się: '+LOCATIONS[s.location].name+'.';
  const gap=whyNot(p,c.need);if(gap)return 'Wymaga: '+String(gap)+'.';
  if(c.spell){if(p.spells[c.spell]===undefined)return 'Nie znasz zaklęcia '+SPELLS[c.spell].name+'.';if(p.mana<SPELLS[c.spell].cost)return 'Za mało energii: '+SPELLS[c.spell].name+' wymaga '+SPELLS[c.spell].cost+' EM, masz '+p.mana+'.'}
@@ -111,6 +116,7 @@ function apply(q:Player,quest:string,e:QuestEffects|undefined):string[]{
  for(const [k,v] of Object.entries(e.moral??{}) as [Moral,number][]){moral(q,k,v);out.push(MORALS[k].toLowerCase()+' '+signed(v))}
  for(const [who,r] of Object.entries(e.rel??{}) as [Acquaintance,Partial<Relation>][])for(const [k,v] of Object.entries(r) as [keyof Relation,number][]){changeRelation(q,who,k,v);out.push(({trust:'zaufanie',respect:'respekt',fear:'strach'})[k]+': '+nameOf(who)+' '+signed(v))}
  for(const [m,v] of Object.entries(e.mentor??{}) as [MentorId,number][]){addTrust(q,m,v);out.push('zaufanie: '+MENTORS[m].name+' '+signed(v))}
+ if(e.trace){addTrace(q,e.trace,0);out.push('ślad na różdżce +'+e.trace)}
  return out;
 }
 const today=(p:Player)=>Math.floor(p.time/DAY)+1;
