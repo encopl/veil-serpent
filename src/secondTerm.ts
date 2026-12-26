@@ -4,7 +4,7 @@ import {WEEK} from './calendar';
 import {addTrace,darkOf} from './darkArts';
 import {ensureSchool,progress,secondTerm} from './education';
 import {busy,clamp,flag,moral,note,rel,step,xp,type Player,type Relation} from './engine';
-import {MENTORS,type MentorId} from './mentors';
+import {MENTORS,addTrust,type MentorId} from './mentors';
 import {schoolStatus} from './school';
 import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
 type Effect={xp:number;/** Punkty domu, zapisywane raz pod stałym kluczem. */points?:number;coins?:number;tonic?:number;moral?:readonly [Moral,number][];rel?:readonly [Npc,keyof Relation,number][];mentor?:readonly [MentorId,number][];mastery?:readonly SpellId[];trace?:readonly [number,number];flags?:readonly string[]};
@@ -144,7 +144,7 @@ export function sceneAct(q:Player,action:string):boolean{
  if(e.tonic){q.items.tonic=(q.items.tonic??0)+e.tonic;gains.push('napój ×'+e.tonic)}
  for(const [k,v] of e.moral??[])moral(q,k,v);
  for(const [who,k,v] of e.rel??[])rel(q,who,k,v);
- for(const [m,v] of e.mentor??[]){((q.mentors??={})[m]??={trust:0,tasks:0,pupil:false,talked:0,trained:0}).trust+=v;gains.push('zaufanie: '+MENTORS[m].name+' +'+v)}
+ for(const [m,v] of e.mentor??[]){addTrust(q,m,v);gains.push('zaufanie: '+MENTORS[m].name+' +'+v)}
  for(const k of e.mastery??[])if(q.spells[k]!==undefined){q.spells[k]=clamp(q.spells[k]!+MASTERY,0,100);gains.push(SPELLS[k].name+' +'+MASTERY)}
  if(e.trace){addTrace(q,...e.trace);gains.push('ślad na różdżce')}
  xp(q,e.xp);ensureSchool(q).report={title:s.title,lines:[...lines,gains.join(' · ')+'.']};note(q,s.title+'. '+c.result);step(q,s.periods??1);return true;

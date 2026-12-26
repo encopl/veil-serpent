@@ -4,6 +4,7 @@ import {progress} from './education';
 import {ENEMIES,type EnemyId} from './enemies';
 import {busy,clamp,flag,maxMana,moral,note,rel,step,xp,type Player} from './engine';
 import {hasTalent} from './talents';
+import {questFightDone} from './quests';
 import {TOURNAMENT,tournamentWon} from './tournament';
 /** Rozwiązanie bez walki: `need` zwraca powód niedostępności albo null, `spell` zużywa energię i ćwiczy czar. */
 export type Alternative={title:string;desc:string;need?:(p:Player)=>string|null;spell?:SpellId;result:string;moral?:[Moral,number];rel?:[Npc,number]};
@@ -56,7 +57,7 @@ export function encounterAct(q:Player,action:string):boolean{
  if(alt.moral)moral(q,...alt.moral);if(alt.rel)rel(q,alt.rel[0],'trust',alt.rel[1]);reward(q,e);note(q,alt.result);step(q);return true;
 }
 export function encounterWon(q:Player,kind:EnemyId,id?:string){
- if(id===TOURNAMENT){tournamentWon(q);return}
+ if(id===TOURNAMENT){tournamentWon(q);return}if(questFightDone(q,id,true))return;
  const e=id?encounterOf(id):undefined;
  if(e){if(!doneEncounter(q,id!)){flag(q,'enc:'+id+':won');reward(q,e)}note(q,e.won);return}
  if(kind==='shadow'){note(q,'Pokonano Cień pieczęci.');q.stage=5;xp(q,35);flag(q,'shadow-defeated');return}

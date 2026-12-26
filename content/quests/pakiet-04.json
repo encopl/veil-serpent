@@ -771,7 +771,7 @@
         {
           "id": "note",
           "title": "Ostrożna notatka",
-          "text": "W rejestrze trafia informacja o pochodzeniu wspomnienia. Nick odwiedza portret bez proszenia o dalsze szczegóły, a odkrycie staje się możliwą poszlaką.",
+          "text": "Do rejestru trafia informacja o pochodzeniu wspomnienia. Nick odwiedza portret bez proszenia o dalsze szczegóły, a odkrycie staje się możliwą poszlaką.",
           "effects": {
             "moral": {
               "honesty": 1
