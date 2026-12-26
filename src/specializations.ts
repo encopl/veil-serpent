@@ -13,15 +13,15 @@ type Source={spells:readonly SpellId[];study:Partial<Record<SubjectId,'knowledge
 export type Specialization={name:string;icon:string;color:string;desc:string;hint:string;source:Source};
 export const SPECIALIZATIONS:Record<SpecId,Specialization>={
  duelist:{name:'Pojedynkowicz',icon:'⚔',color:'#d98f78',desc:'Narzuca rytm, przerywa ataki i nie daje przeciwnikowi odetchnąć.',hint:'Opanowanie Stupefy, Expelliarmus i Incendio, praktyka z Obrony, wygrane pojedynki, Moc.',
-  source:{spells:['spark','bind','flame'],study:{defence:'practice'},attr:'power',flags:{'duel-win':10,'shadow-defeated':10,'seminar-practical':6},morals:{}}},
+  source:{spells:['spark','bind','flame','petrify','reducto','expulso','tickle'],study:{defence:'practice'},attr:'power',flags:{'duel-win':10,'shadow-defeated':10,'seminar-practical':6},morals:{}}},
  defender:{name:'Obrońca',icon:'◇',color:'#8fb4d9',desc:'Wytrzymuje więcej niż inni i staje między zagrożeniem a słabszymi.',hint:'Opanowanie Protego i Finite Incantatem, praktyka z Obrony, lojalne decyzje, Determinacja.',
-  source:{spells:['ward','dispel'],study:{defence:'practice'},attr:'resolve',flags:{reported:8,'house-virtue':8,'chapter2-truth':8},morals:{loyalty:1.5,sacrifice:1.5}}},
+  source:{spells:['ward','dispel','impede','riddikulus'],study:{defence:'practice'},attr:'resolve',flags:{reported:8,'house-virtue':8,'chapter2-truth':8},morals:{loyalty:1.5,sacrifice:1.5}}},
  healer:{name:'Uzdrowiciel',icon:'✚',color:'#93cfa2',desc:'Leczy, oczyszcza i szuka wyjścia, po którym nikt nie zostaje ranny.',hint:'Opanowanie Episkey, Zielarstwo i Eliksiry, pokojowe rozwiązania, Empatia.',
-  source:{spells:['mend'],study:{herbology:'practice',potions:'practice'},attr:'empathy',flags:{peaceful:10,'investigate-friends':6,'chapter2-friend':8},morals:{compassion:2}}},
+  source:{spells:['mend','aguamenti'],study:{herbology:'practice',potions:'practice'},attr:'empathy',flags:{peaceful:10,'investigate-friends':6,'chapter2-friend':8},morals:{compassion:2}}},
  transmuter:{name:'Mistrz transmutacji',icon:'◬',color:'#cdb27a',desc:'Zmienia otoczenie, zamiast się do niego dostosowywać.',hint:'Opanowanie Reparo, Wingardium Leviosa i Alohomora, Transmutacja i Zaklęcia, Kontrola.',
-  source:{spells:['repair','levitate','unlock'],study:{transfiguration:'practice',charms:'practice'},attr:'control',flags:{'utility-lesson':8,'seal-lifted':8,'register-restored':8},morals:{}}},
+  source:{spells:['repair','levitate','unlock','accio','diffindo','glacius'],study:{transfiguration:'practice',charms:'practice'},attr:'control',flags:{'utility-lesson':8,'seal-lifted':8,'register-restored':8},morals:{}}},
  scholar:{name:'Badacz magii',icon:'▤',color:'#a9a0e0',desc:'Zna odpowiedź, zanim inni zadadzą pytanie. Dostrzega to, co ukryte.',hint:'Wiedza z Historii Magii i Zaklęć, Lumos i Silencio, badanie ksiąg i run, Intelekt.',
-  source:{spells:['light','silence'],study:{history:'knowledge',charms:'knowledge',transfiguration:'knowledge'},attr:'mind',flags:{'library-study':8,'extra-clue':10,'investigate-open':6,'seminar-theory':8},morals:{honesty:.5}}},
+  source:{spells:['light','silence','confundo','flagrate'],study:{history:'knowledge',charms:'knowledge',transfiguration:'knowledge'},attr:'mind',flags:{'library-study':8,'extra-clue':10,'investigate-open':6,'seminar-theory':8},morals:{honesty:.5}}},
  dark:{name:'Czarnoksiężnik',icon:'◈',color:'#c088c9',desc:'Sięga po to, czego inni się boją. Potęga zostawia ślady i dłużników.',hint:'Układ z Głosem, zakazana magia, ambicja, żądza władzy i strach innych. Można ją rozwijać w każdym domu.',
   source:{spells:['veil'],study:{},attr:'power',flags:{'dark-used':12,'house-temptation':6,'council-secret':6,'investigate-secret':8,'chapter2-secret':10},morals:{ambition:1.5,power:2,cruelty:2}}}
 };

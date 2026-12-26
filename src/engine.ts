@@ -1,6 +1,8 @@
 import {schoolStatus,houseEvent} from './school';
 import {validateCombat,type Combat} from './combat';
 import {hasTalent,pathAct,validatePath,type PathRecord} from './talents';
+import {encounterAct} from './encounters';
+import {studySpell} from './spellcraft';
 import {ensureCup} from './cup';
 import {schoolAct,validateSchool,type SchoolRecord} from './education';
 import {ATTRS,MORALS,HOUSES,ORIGINS,WANDS,SPELLS,ITEMS,LOCATIONS,type Attribute,type Moral,type House,type Origin,type Wand,type Npc,type Location,type SpellId,type Item} from './data';
@@ -31,6 +33,8 @@ export const settle=(before:Player,after:Player)=>{if(after!==before)ensureCup(a
 export function act(p:Player,a:string):Player{
  if(a.startsWith('school:')){const q=clone(p);return schoolAct(q,a)?settle(p,q):p}
  if(a.startsWith('path:')){const q=clone(p);return pathAct(q,a)?settle(p,q):p}
+ if(a.startsWith('enc:')){const q=clone(p);return encounterAct(q,a)?settle(p,q):p}
+ if(a.startsWith('spell:')){const q=clone(p);return studySpell(q,a.slice(6))?settle(p,q):p}
  return settle(p,storyAct(p,a));
 }
 function storyAct(p:Player,a:string):Player{

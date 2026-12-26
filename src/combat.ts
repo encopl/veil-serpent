@@ -1,91 +1,208 @@
 import {SPELLS,type SpellId} from './data';
-import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,xp,type Player} from './engine';
+import {CONTROL,STATUS,applyStatus,cure,tick,validateStatuses,type Status,type Statuses} from './combatEffects';
+import {ENEMIES,INTENTS,SPELL_TAG,type EnemyId,type Intent} from './enemies';
+import {chooseIntent,forbidden,hash} from './enemyAI';
+import {encounterEnemy,encounterWon} from './encounters';
+import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} from './engine';
 import {combatReady,hasTalent,mendPower} from './talents';
-export type Intent='strike'|'charge'|'guard';
-export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean;log:string[];kind:'duel'|'shadow';
+export type {Intent} from './enemies';
+export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean;log:string[];kind:EnemyId;
+ /** Tylko zapisy sprzed 0.4.0: oparzenie przeciwnika. */
  burn?:number;
  /** Pola od 0.4.0. Brak oznacza walkę rozpoczętą w starszej wersji. */
- once?:string[];last?:SpellId;carry?:number;empowered?:boolean;dread?:number;hits?:number};
-export type BattleAction=SpellId|'focus'|'menace';
-const CYCLE:readonly Intent[]=['charge','strike','guard'];
-export function startCombat(p:Player,kind:'duel'|'shadow'):Player{
- if(busy(p)||p.hp<1||(kind==='duel'&&p.location!=='court')||(kind==='shadow'&&(p.location!=='crypt'||p.stage!==4)))return p;
- const q=structuredClone(p),hp=kind==='duel'?24:q.flags.includes('reported')?30:40;
- q.combat={hp,max:hp,turn:1,intent:'charge',guard:false,log:[kind==='duel'?'Dorian unosi różdżkę.':'Cień wyłania się za pieczęcią.'],kind,once:[]};return q;
+ once?:string[];last?:SpellId;carry?:number;empowered?:boolean;dread?:number;hits?:number;
+ foe?:Statuses;me?:Statuses;focus?:number;far?:boolean;shell?:number;power?:number;seed?:number;hidden?:boolean;mends?:number;
+ history?:SpellId[];past?:Intent[];lastMove?:BattleAction;encounter?:string};
+export const MOVES=['focus','dodge','step','tonic','menace','flee'] as const;
+export type BattleAction=SpellId|typeof MOVES[number];
+export const MAX_FOCUS=3,DODGE_COST=3;
+export const initiative=(p:Player)=>p.attrs.perception+p.attrs.control;
+export const hasInitiative=(p:Player,kind:EnemyId)=>hasTalent(p,'first-move')||initiative(p)>=ENEMIES[kind].speed;
+/** Rozpoczyna walkę bez sprawdzania miejsca. Warunki dostępu należą do encounters.ts. */
+/** Przeciwnicy rosną z poziomem postaci od poziomu 3, żeby trening i spotkania nie traciły sensu. */
+export const threat=(p:Player)=>clamp(p.level-2,0,8);
+export function beginCombat(q:Player,kind:EnemyId,encounter?:string){
+ const e=ENEMIES[kind],base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(1+.15*threat(q))),first=hasInitiative(q,kind);
+ q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:first?1:0,far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first,history:[],past:[],...(encounter?{encounter}:{})};
 }
-export const spellCost=(p:Player,k:SpellId)=>p.combat&&hasTalent(p,'synthesis')&&!p.combat.once?.includes('synthesis')?0:SPELLS[k].cost;
+export function startCombat(p:Player,kind:EnemyId):Player{
+ if(busy(p)||p.hp<1||!encounterEnemy(p,kind))return p;
+ const q=structuredClone(p);beginCombat(q,kind);return q;
+}
+const step1=(c:Combat)=>Math.round(c.max*2/3),step2=(c:Combat)=>Math.round(c.max/3);
+export function sentinelPhase(c:Combat){return c.hp>step1(c)?0:c.hp>step2(c)?1:2}
+export const sentinelAspect=(c:Combat)=>c.turn%2?'Żar':'Szron';
+export function spellCost(p:Player,k:SpellId){
+ if(p.combat&&hasTalent(p,'synthesis')&&!p.combat.once?.includes('synthesis'))return 0;
+ return SPELLS[k].cost+(p.combat?.me?.unfocus?2:0);
+}
 /** Powód, dla którego ruch jest niedostępny, albo null. Wspólne źródło dla silnika i UI. */
 export function moveBlocked(p:Player,a:BattleAction):string|null{
- const c=p.combat;if(!c)return 'Nie trwa starcie.';
+ const c=p.combat;if(!c)return 'Nie trwa starcie.';const me=c.me??{};
  if(a==='focus')return null;
+ if(a==='flee')return ENEMIES[c.kind].tier===3?'Wyjście jest zamknięte.':null;
+ if(a==='tonic')return !p.items.tonic?'Nie masz napoju.':c.once?.includes('tonic')?'Jeden napój na starcie.':null;
+ if(me.stun&&a!=='ward')return 'Oszołomienie: tylko Skupienie, Protego lub napój.';
  if(a==='menace')return !hasTalent(p,'menace')?'Wymaga talentu Zastraszenie.':c.once?.includes('menace')?'Wykorzystano w tym starciu.':null;
+ if(a==='dodge'||a==='step'){
+  if(me.root)return 'Unieruchomienie.';if(a==='dodge'&&me.slow)return 'Spowolnienie: bez uników.';
+  if(c.lastMove===a)return 'Nie dwa razy z rzędu.';return a==='dodge'&&p.mana<DODGE_COST?'Wymaga '+DODGE_COST+' EM.':null;
+ }
  if(p.spells[a]===undefined)return 'Nie znasz tego zaklęcia.';
  if(!combatReady(p,a))return 'To zaklęcie nie działa w walce.';
- if(a==='veil'&&c.kind==='duel')return 'Zakazane w uczniowskim pojedynku.';
+ if(a==='veil'&&ENEMIES[c.kind].tier===1)return 'Zakazane w uczniowskim pojedynku.';
+ if(a==='riddikulus'&&c.kind!=='boggart')return 'Działa tylko na bogina.';
  if(a==='repair'&&c.once?.includes('barrier'))return 'Wykorzystano w tym starciu.';
+ if(me.silence&&SPELLS[a].cost>5)return 'Uciszenie: tylko zaklęcia do 5 EM.';
  const missing=spellCost(p,a)-p.mana;if(missing<=0)return null;
  return hasTalent(p,'blood-price')&&p.hp>missing*2?null:'Brakuje '+missing+' EM.';
 }
-/** Siła zapowiedzianego ataku przed osłoną. */
-export function incoming(p:Player){
- const c=p.combat;if(!c)return 0;let hit=(c.intent==='charge'?13:c.intent==='strike'?7:2)+(c.kind==='shadow'?2:0);
- if(hasTalent(p,'first-move')&&!c.hits)hit=Math.floor(hit/2);
- return c.dread?Math.floor(hit/2):hit;
+/** Rozpęd: od 11. tury ataki przeciwnika rosną, żeby sama obrona nie mogła trwać bez końca. */
+export const momentum=(c:Combat)=>clamp(Math.floor((c.turn-9)/2),0,15);
+/** Siła zapowiedzianego ruchu przed osłoną i unikiem. */
+export function incoming(p:Player,c=p.combat){
+ if(!c||forbidden(c,c.intent))return 0;const e=ENEMIES[c.kind],s=c.foe??{};
+ const up=(c.power??0)+momentum(c);let hit={strike:e.strike+up,charge:e.charge+up,guard:2,counter:0,curse:3,mend:0,close:Math.floor(e.strike/2)}[c.intent];
+ if(c.far&&c.intent!=='close')hit=e.melee?0:hit*.8;
+ if(s.root)hit*=.6;if(s.disarm)hit*=.4;if(s.confuse)hit*=.5;if(s.slow)hit*=.75;
+ if(hasTalent(p,'first-move')&&!c.hits)hit*=.5;if(c.dread)hit*=.5;return Math.floor(hit);
 }
+export const known=(p:Player,k:SpellId)=>p.spells[k]!==undefined;
+/** Przeciwnik o bystrości 2+ przejrzał zaklęcie użyte dwa razy z rzędu, a o bystrości 3 już po pierwszym. */
+export function adapted(c:Combat,a:SpellId){const w=ENEMIES[c.kind].wits,h=c.history??[];return w>=2&&h[0]===a&&(w===3||h[1]===a)}
+/** Uzupełnia walkę zapisaną w 0.3.0 o nowe pola. */
+function upgrade(c:Combat){c.once??=[];c.foe??={};c.me??={};c.focus??=0;c.shell??=0;c.history??=[];c.past??=[];c.seed??=0;if(c.burn){c.foe.burn??=c.burn;}delete c.burn;return c}
+const PIERCE:readonly SpellId[]=['dispel','levitate','reducto'],BREAK:readonly SpellId[]=['dispel','reducto','expulso'];
+
 export function battle(p:Player,a:BattleAction):Player{
  if(moveBlocked(p,a)!==null)return p;
- const q=structuredClone(p),c=q.combat!,once=c.once??=[],has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t);let damage=0,shield=c.carry??0,interrupt=false,barrier=false,offensive=false;c.carry=0;
- if(a==='focus'){q.mana=clamp(q.mana+9,0,maxMana(q));shield+=has('steady-guard')?6:2;if(has('lifegift'))q.hp=clamp(q.hp+5,0,maxHP(q));c.log.unshift('Skupienie odzyskuje energię.')}
- else if(a==='menace'){once.push('menace');interrupt=true;moral(q,'cruelty',1);if(has('dread'))c.dread=3;c.log.unshift('Twoje słowa mrożą krew w żyłach.')}
- else{
-  const cost=spellCost(q,a),missing=Math.max(0,cost-q.mana);q.mana=Math.max(0,q.mana-cost);if(missing){q.hp-=missing*2;c.log.unshift('Płacisz krwią: '+missing*2+' PŻ.')}
-  if(has('synthesis')&&!once.includes('synthesis'))once.push('synthesis');
-  const mastery=Math.floor((q.spells[a]||0)/25);q.spells[a]=clamp((q.spells[a]||0)+6,0,100);
-  if(a==='spark')damage=6+q.attrs.power+mastery;
-  if(a==='ward')shield+=8+q.attrs.control+mastery;
-  if(a==='bind'){damage=3+mastery;interrupt=c.intent==='charge'}
-  if(a==='mend'){q.hp=clamp(q.hp+mendPower(p),0,maxHP(q));if(has('cleanse'))shield+=4}
-  if(a==='silence'){damage=2+mastery;interrupt=c.intent!=='guard'}
-  if(a==='dispel')damage=c.intent==='guard'?7+q.attrs.control+mastery:2+mastery;
-  if(a==='flame'){damage=3+q.attrs.power+mastery;if(c.intent!=='guard')c.burn=3}
-  if(a==='levitate'){damage=4+q.attrs.control+mastery;interrupt=has('grand-change')&&c.intent==='charge'}
-  if(a==='repair'){once.push('barrier');barrier=true}
-  if(a==='veil'){flag(q,'dark-used');damage=13+q.attrs.power+mastery;moral(q,'power',1);moral(q,'cruelty',1);if(!has('covered-tracks'))rel(q,'warden','trust',-1)}
-  offensive=damage>0;
-  if(offensive){
-   if(has('rhythm')&&c.last&&c.last!==a)damage+=3;
-   if(c.empowered){damage*=2;c.empowered=false}
-   if(c.intent==='guard'&&a!=='dispel'&&a!=='levitate')damage=Math.floor(damage*(has('breaker')?.75:.5));
-   if(has('drain'))q.hp=clamp(q.hp+Math.floor(Math.min(damage,c.hp)/4),0,maxHP(q));
-   c.last=a;
-  }
-  c.hp=clamp(c.hp-damage,0,c.max);c.log.unshift(SPELLS[a].name+(damage?' • '+damage+' obrażeń.':'.'));
-  if(interrupt&&has('initiative'))c.empowered=true;
- }
- if(interrupt&&has('riposte'))q.mana=clamp(q.mana+4,0,maxMana(q));
- if(c.burn){if(!(a==='flame'&&c.burn===3)&&c.hp>0){c.hp=clamp(c.hp-3,0,c.max);c.log.unshift('Oparzenie zadaje 3 obrażenia.')}c.burn--}
+ const q=structuredClone(p),c=upgrade(q.combat!),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),say=(t:string)=>c.log.unshift(t);
+ const turn:Turn={shield:c.carry??0,barrier:false,dodge:false,broken:false,reflect:0,freshBurn:false,thorns:false};c.carry=0;
+ const afflict=(s:Status,n:number)=>{if(applyStatus(foe,s,n,e.immune)){say(STATUS[s].name+': '+e.name+'.');return true}say(e.immune.includes(s)?e.name+': odporność na efekt.':'Efekt się nie przyjął.');return false};
+ const intentBefore=c.intent;
+ if(a==='flee')return flee(p,q);
+ if(a==='focus'){
+  q.mana=clamp(q.mana+9,0,maxMana(q));turn.shield+=has('steady-guard')?6:2;if(has('lifegift'))q.hp=clamp(q.hp+5,0,maxHP(q));
+  if(!me.unfocus)c.focus=Math.min(MAX_FOCUS,c.focus!+1);cure(me,['disarm','confuse','unfocus']);say('Skupienie odzyskuje energię.');
+ }else if(a==='dodge'){q.mana-=DODGE_COST;turn.dodge=true}
+ else if(a==='step'){c.far=!c.far;turn.shield+=3;say(c.far?'Odskakujesz na dystans.':'Skracasz dystans.')}
+ else if(a==='tonic'){const n=has('field-medic')?2:1;q.items.tonic!--;once.push('tonic');q.hp=clamp(q.hp+18*n,0,maxHP(q));q.mana=clamp(q.mana+8*n,0,maxMana(q));say('Wypijasz napój regeneracyjny.')}
+ else if(a==='menace'){once.push('menace');turn.broken=true;moral(q,'cruelty',1);if(has('dread'))c.dread=3;say('Twoje słowa mrożą krew w żyłach.')}
+ else cast(q,c,a,turn,afflict,say);
+ // Zapowiedziany ruch przepada, jeżeli nałożony efekt go uniemożliwia.
+ if(!turn.broken&&forbidden(c,intentBefore)&&!forbidden(p.combat!,intentBefore))turn.broken=true;
+ if(turn.broken){if(has('riposte'))q.mana=clamp(q.mana+4,0,maxMana(q));if(has('initiative')&&a!=='menace')c.empowered=true}
+ if(foe.burn&&!turn.freshBurn&&c.hp>0){hurt(c,3);say('Oparzenie zadaje 3 obrażenia.')}
  if(c.hp===0)return win(p,q);
- const attack=interrupt||barrier?0:incoming(q),hit=Math.max(0,attack-shield);if(!interrupt&&c.intent!=='guard')c.hits=(c.hits??0)+1;
- q.hp=clamp(q.hp-hit,0,maxHP(q));
- c.log.unshift(interrupt?'Przerwano atak przeciwnika.':barrier?'Bariera zatrzymuje cały atak.':'Przeciwnik zadaje '+hit+' obrażeń.');
- if(!q.hp&&has('unbroken')&&!once.includes('unbroken')){once.push('unbroken');q.hp=1;c.log.unshift('Nie padasz. Jeszcze nie teraz.')}
- if(!q.hp){note(q,'Porażka. Nauczyciele sprowadzili Cię do komnaty.');q.location='dorm';q.hp=Math.ceil(maxHP(q)/2);q.mana=Math.ceil(maxMana(q)/2);q.combat=null;step(q);return settle(p,q)}
- if(a==='ward'&&attack>0){if(hit===0&&has('reflect')){c.hp=clamp(c.hp-6,0,c.max);c.log.unshift('Odbity czar zadaje 6 obrażeń.');if(!c.hp)return win(p,q)}if(has('bulwark'))c.carry=Math.floor(Math.max(0,shield-attack)/2)}
+ if(q.hp<=0&&!survive(q,c,say))return lose(p,q);
+ const fresh:Status[]=[];enemyTurn(q,c,a,turn,fresh,say);
+ if(c.hp===0)return win(p,q);
+ if(me.burn&&!fresh.includes('burn')&&q.hp>0){q.hp=Math.max(0,q.hp-3);say('Płomienie zadają Ci 3 obrażenia.')}
+ if(q.hp<=0&&!survive(q,c,say))return lose(p,q);
+ tick(foe);tick(me,fresh);
  if(c.dread&&a!=='menace')c.dread--;
- c.turn++;c.intent=CYCLE[(c.turn-1)%3];c.log=c.log.slice(0,8);return q;
+ c.past=[intentBefore,...c.past!].slice(0,3);c.lastMove=a;c.hidden=false;c.turn++;c.intent=chooseIntent(q,c,maxHP(q));c.log=c.log.slice(0,10);return q;
+}
+type Turn={shield:number;barrier:boolean;dodge:boolean;broken:boolean;reflect:number;freshBurn:boolean;thorns:boolean};
+function hurt(c:Combat,n:number){
+ // Boss nie może przeskoczyć oblicza jednym ciosem.
+ const floor=c.kind==='sentinel'?(c.hp>step1(c)?step1(c):c.hp>step2(c)?step2(c):0):0;c.hp=clamp(c.hp-n,floor,c.max);
+}
+function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=>boolean,say:(t:string)=>void){
+ const has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,at=q.attrs;
+ const cost=spellCost(q,a),missing=Math.max(0,cost-q.mana);q.mana=Math.max(0,q.mana-cost);if(missing){q.hp-=missing*2;say('Płacisz krwią: '+missing*2+' PŻ.')}
+ if(has('synthesis')&&!once.includes('synthesis'))once.push('synthesis');
+ const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,foreseen=adapted(c,a);q.spells[a]=clamp((q.spells[a]||0)+6,0,100);
+ let damage=0;const effects:[Status,number][]=[];
+ switch(a){
+ case 'spark':damage=6+at.power+m;if(c.focus===MAX_FOCUS)effects.push(['stun',1]);break;
+ case 'ward':{const n=8+at.control+m;turn.shield+=c.lastMove==='ward'?Math.floor(n*.6):n;break}
+ case 'bind':damage=3+m;effects.push(['disarm',2]);break;
+ case 'mend':q.hp=clamp(q.hp+mendPower(q),0,maxHP(q));if(has('cleanse')){turn.shield+=4;delete me.burn;cure(me,[...CONTROL,'slow'])}break;
+ case 'silence':damage=2+m;effects.push(['silence',2]);break;
+ case 'dispel':damage=guard||shell?7+at.control+m:2+m;cure(me,['root','silence','confuse','unfocus','slow']);break;
+ case 'flame':damage=3+at.power+m;if(!guard&&!shell)effects.push(['burn',3]);break;
+ case 'levitate':damage=4+at.control+m;if(has('grand-change')&&c.intent==='charge')turn.broken=true;break;
+ case 'repair':once.push('barrier');turn.barrier=true;break;
+ case 'veil':flag(q,'dark-used');damage=13+at.power+m;moral(q,'power',1);moral(q,'cruelty',1);if(!has('covered-tracks'))rel(q,'warden','trust',-1);break;
+ case 'accio':damage=3+m;delete me.disarm;if(guard){turn.broken=true;say('Osłona wyślizguje się przeciwnikowi.')}c.far=false;break;
+ case 'riddikulus':damage=14+at.mind+m*2;if(c.intent==='curse')turn.broken=true;break;
+ case 'petrify':damage=2;effects.push(['stun',1]);break;
+ case 'impede':damage=3+m;effects.push(['slow',2]);c.far=true;if(c.intent==='close')turn.broken=true;break;
+ case 'confundo':damage=1;effects.push(['confuse',2]);break;
+ case 'reducto':damage=8+at.power+m;if(foe.root){damage+=5;cure(foe,['root'])}break;
+ case 'diffindo':damage=6+at.control+m;break;
+ case 'aguamenti':damage=3+m;delete me.burn;if(foe.burn){damage+=4;delete foe.burn;say('Kłąb pary parzy przeciwnika.')}effects.push(['wet',3]);break;
+ case 'glacius':damage=5+at.control+m;if(foe.wet){delete foe.wet;effects.push(['root',2])}break;
+ case 'tickle':damage=2+m;effects.push(['unfocus',2]);break;
+ case 'flagrate':turn.shield+=5+m;turn.thorns=true;break;
+ case 'expulso':damage=12+at.power+m;c.far=true;break;
+ }
+ if(damage>0){
+  const tag=SPELL_TAG[a],full=c.focus===MAX_FOCUS;
+  if(has('rhythm')&&c.last&&c.last!==a)damage+=3;if(c.empowered){damage*=2;c.empowered=false}if(full){damage*=1.5;c.focus=0;say('Pełna koncentracja!')}
+  if(phase===2){const hot=sentinelAspect(c)==='Żar';damage*=(hot?tag==='water'||tag==='ice':tag==='fire')?has('insight')?2.6:2:.5;if(hot&&tag==='water')damage+=4}
+  else if(a!=='riddikulus'&&tag){if(e.weak.includes(tag))damage*=has('insight')?1.9:1.5;if(e.resist.includes(tag))damage*=c.kind==='boggart'?.3:.5}
+  if(foe.wet&&tag==='fire')damage*=.5;if(me.disarm)damage*=.5;if(c.far&&a!=='impede'&&a!=='expulso')damage*=.8;
+  if(guard&&!turn.broken&&!full&&!PIERCE.includes(a))damage*=has('breaker')?.75:.5;
+  if(foreseen){damage*=.6;effects.length=0;say(e.name+' przewiduje powtórzony ruch.')}
+  damage=Math.max(1,Math.floor(damage));
+  if(phase===1&&c.history!.slice(0,2).includes(a)){turn.reflect=Math.min(15,damage);damage=0;effects.length=0;say('Zwierciadło odbija znajome zaklęcie.')}
+  else if(c.intent==='counter'&&!turn.broken&&!effects.some(([s])=>['disarm','silence','stun'].includes(s)&&!foe.steady&&!CONTROL.some(k=>foe[k])&&!e.immune.includes(s))){turn.reflect=Math.floor(damage/2);damage=Math.ceil(damage/2);effects.length=0}
+  let dealt=damage;
+  if(shell&&damage){const n=phase===0&&!BREAK.includes(a)?Math.max(1,Math.floor(damage*(has('insight')?.6:.25))):damage;c.shell=Math.max(0,shell-n);say(SPELLS[a].name+' • '+Math.min(n,shell)+' w pancerz.'+(c.shell?'':' Powłoka pęka!'));dealt=0}
+  else say(SPELLS[a].name+(damage?' • '+damage+' obrażeń.':'.'));
+  const before=c.hp;hurt(c,dealt);if(has('drain'))q.hp=clamp(q.hp+Math.floor((before-c.hp)/4),0,maxHP(q));
+  // Nadwyżka po przejściu w następne oblicze nie nakłada efektów na nowe.
+  for(const [s,n] of effects)if(c.hp>0&&afflict(s,n)&&s==='burn')turn.freshBurn=true;
+  c.last=a;c.history=[a,...c.history!].slice(0,3);
+ }else say(SPELLS[a].name+'.');
+}
+function enemyTurn(q:Player,c:Combat,a:BattleAction,turn:Turn,fresh:Status[],say:(t:string)=>void){
+ const e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t);
+ if(turn.reflect){q.hp=Math.max(0,q.hp-Math.max(0,turn.reflect-turn.shield));say('Odbite zaklęcie wraca do Ciebie.')}
+ if(turn.broken||forbidden(c,c.intent)){say(foe.stun?e.name+' nie może się ruszyć.':'Przerwano atak przeciwnika.');return}
+ const attack=incoming(q,c);let hit=attack;
+ if(c.intent==='mend'){c.mends=(c.mends??0)+1;c.hp=clamp(c.hp+8,0,c.max);say(e.name+' odzyskuje 8 zdrowia.');return}
+ if(c.intent==='counter'){if(!turn.reflect)say('Kontrzaklęcie trafia w próżnię.');return}
+ if(c.intent==='close')c.far=false;
+ if(turn.barrier){say('Bariera zatrzymuje cały atak.');return}
+ if(turn.dodge){const clean=c.intent!=='charge'||!!foe.slow;hit=clean?0:Math.floor(hit/2);if(clean&&!me.unfocus)c.focus=Math.min(MAX_FOCUS,c.focus!+1);say(clean?'Unikasz ataku.':'Unikasz najgorszego.')}
+ hit=Math.max(0,hit-turn.shield);
+ if(c.intent!=='guard')c.hits=(c.hits??0)+1;
+ q.hp=clamp(q.hp-hit,0,maxHP(q));if(hit>=10&&c.focus)c.focus--;
+ say(attack===0&&e.melee&&c.far?e.name+' nie dosięga.':'Przeciwnik zadaje '+hit+' obrażeń.');
+ if(c.intent==='curse'&&e.curse&&!turn.dodge){
+  if(turn.shield>=6)say('Osłona zatrzymuje urok.');
+  else if(applyStatus(me,e.curse,e.curse==='stun'?1:2)){fresh.push(e.curse);say('Działa na Ciebie: '+STATUS[e.curse].name+'.')}
+ }
+ if(foe.confuse&&attack>0){hurt(c,4);say('Zdezorientowany przeciwnik rani sam siebie: 4.')}
+ if(turn.thorns&&attack>0&&e.melee){hurt(c,6);say('Ognisty znak parzy przeciwnika: 6.')}
+ if(a==='ward'&&attack>0){if(hit===0&&has('reflect')){hurt(c,6);say('Odbity czar zadaje 6 obrażeń.')}if(has('bulwark'))c.carry=Math.floor(Math.max(0,turn.shield-attack)/2)}
+}
+function survive(q:Player,c:Combat,say:(t:string)=>void){if(!hasTalent(q,'unbroken')||c.once!.includes('unbroken'))return false;c.once!.push('unbroken');q.hp=1;say('Nie padasz. Jeszcze nie teraz.');return true}
+function lose(p:Player,q:Player){
+ note(q,'Porażka. Nauczyciele sprowadzili Cię do komnaty.');q.location='dorm';q.hp=Math.ceil(maxHP(q)/2);q.mana=Math.max(q.mana,Math.ceil(maxMana(q)/2));q.combat=null;step(q);return settle(p,q);
+}
+function flee(p:Player,q:Player){
+ const c=q.combat!,e=ENEMIES[c.kind],free=e.tier===1||c.far||!!(c.foe!.root||c.foe!.stun||c.foe!.slow);
+ if(!free){q.hp-=Math.floor(incoming(q)/2);if(q.hp<=0)return lose(p,q)}
+ note(q,(e.tier===1?'Poddano pojedynek: ':'Wycofano się ze starcia: ')+e.name+'.');q.combat=null;step(q);return settle(p,q);
 }
 function win(p:Player,q:Player):Player{
- const c=q.combat!;note(q,c.kind==='shadow'?'Pokonano Cień pieczęci.':'Zwycięstwo w pojedynku.');
- if(c.kind==='shadow'){q.stage=5;xp(q,35);flag(q,'shadow-defeated')}
- else if(!q.flags.includes('duel-win')){xp(q,15);flag(q,'duel-win');rel(q,'dorian','respect',3)}
+ const c=q.combat!;encounterWon(q,c.kind,c.encounter);
  if(hasTalent(q,'field-medic'))q.hp=clamp(q.hp+12,0,maxHP(q));
- q.combat=null;step(q);return settle(p,q);
+ q.hp=Math.max(1,q.hp);q.combat=null;step(q);return settle(p,q);
 }
 const int=(v:unknown,min:number,max:number)=>typeof v==='number'&&Number.isInteger(v)&&v>=min&&v<=max;
 const opt=(v:unknown,min:number,max:number)=>v===undefined||int(v,min,max);
+const bool=(v:unknown)=>v===undefined||typeof v==='boolean';
+const list=(v:unknown,max:number,ok:(x:string)=>boolean)=>v===undefined||(Array.isArray(v)&&v.length<=max&&v.every(x=>typeof x==='string'&&ok(x)));
+const isSpell=(x:string)=>Object.hasOwn(SPELLS,x);
 export function validateCombat(x:unknown):x is Combat{
  if(!x||typeof x!=='object')return false;const c=x as Combat;
- return ['duel','shadow'].includes(c.kind)&&['strike','charge','guard'].includes(c.intent)&&[c.hp,c.max,c.turn].every(v=>int(v,0,1e6))&&Array.isArray(c.log)&&c.log.every(l=>typeof l==='string')
-  &&opt(c.burn,0,3)&&opt(c.carry,0,1000)&&opt(c.dread,0,3)&&opt(c.hits,0,1e6)&&(c.empowered===undefined||typeof c.empowered==='boolean')
-  &&(c.once===undefined||(Array.isArray(c.once)&&c.once.every(v=>typeof v==='string')))&&(c.last===undefined||Object.hasOwn(SPELLS,c.last));
+ return Object.hasOwn(ENEMIES,c.kind)&&(INTENTS as readonly string[]).includes(c.intent)&&[c.hp,c.max,c.turn].every(v=>int(v,0,1e6))&&Array.isArray(c.log)&&c.log.every(l=>typeof l==='string')
+  &&opt(c.burn,0,3)&&opt(c.carry,0,1000)&&opt(c.dread,0,3)&&opt(c.hits,0,1e6)&&opt(c.focus,0,MAX_FOCUS)&&opt(c.shell,0,1000)&&opt(c.power,0,20)&&opt(c.seed,0,4294967295)&&opt(c.mends,0,1000)
+  &&bool(c.empowered)&&bool(c.far)&&bool(c.hidden)&&validateStatuses(c.foe)&&validateStatuses(c.me)&&list(c.once,20,()=>true)&&list(c.history,3,isSpell)&&list(c.past,3,v=>(INTENTS as readonly string[]).includes(v))
+  &&(c.last===undefined||isSpell(c.last))&&(c.lastMove===undefined||isSpell(c.lastMove)||(MOVES as readonly string[]).includes(c.lastMove))&&(c.encounter===undefined||typeof c.encounter==='string');
 }

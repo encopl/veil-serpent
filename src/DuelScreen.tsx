@@ -1,0 +1,41 @@
+import React,{useState} from 'react';
+import {SPELLS,type SpellId} from './data';
+import {DODGE_COST,MAX_FOCUS,incoming,momentum,moveBlocked,sentinelAspect,sentinelPhase,spellCost,type BattleAction} from './combat';
+import {STATUS,STATUS_IDS,type Statuses} from './combatEffects';
+import {ENEMIES,INTENT_INFO,SENTINEL_PHASES,TAGS} from './enemies';
+import {ENCOUNTERS,ENCOUNTER_IDS,TRAINING,doneEncounter,encounterBlocked,encounterOf} from './encounters';
+import {combatReady,hasTalent} from './talents';
+import {NPC_ART} from './art';
+import type {Player} from './engine';
+const GLYPH:Record<string,string>={duel:'⚔',cato:'⚔',linnea:'◇',perrin:'∞',armour:'♜',shadow:'◈',boggart:'☁',snare:'❦',books:'▤',acromantula:'✳',echo:'≋',sentinel:'♜'};
+const GROUPS=[['Ofensywa','Magia zakazana'],['Kontrola'],['Obrona','Leczenie','Użytkowe']] as const,GROUP_NAMES=['Atak','Kontrola','Obrona i wsparcie'];
+function Effects({of,side}:{of:Statuses|undefined;side:'foe'|'me'}){
+ const list=STATUS_IDS.filter(s=>of?.[s]);if(!list.length)return null;
+ return <ul className={'effects '+side}>{list.map(s=><li key={s}><b>{STATUS[s].icon} {STATUS[s].name}</b><span>{of![s]}</span><small>{STATUS[s][side]}{side==='me'&&s!=='steady'&&' '+STATUS[s].cure}</small></li>)}</ul>;
+}
+export function DuelScreen({p,cast}:{p:Player;cast:(a:BattleAction)=>void}){
+ const [help,setHelp]=useState(false);const c=p.combat;if(!c)return null;const e=ENEMIES[c.kind],hide=c.hidden||c.me?.confuse,intent=INTENT_INFO[c.intent],phase=c.kind==='sentinel'?SENTINEL_PHASES[sentinelPhase(c)]:null,speed=momentum(c);
+ const Move=({a,title,desc,cost}:{a:BattleAction;title:string;desc:string;cost?:string})=>{const why=moveBlocked(p,a);return <button className="move" disabled={why!==null} onClick={()=>cast(a)}><b>{title}</b><em>{cost}</em>{(help||why)&&<small className={why?'why':''}>{why??desc}</small>}</button>};
+ const spells=(Object.keys(SPELLS) as SpellId[]).filter(k=>p.spells[k]!==undefined&&combatReady(p,k)&&(k!=='riddikulus'||c.kind==='boggart'));
+ return <><div className="foe"><div className="foe-face" aria-hidden="true">{c.kind==='duel'?<img src={NPC_ART.dorian} alt=""/>:GLYPH[c.kind]}</div><div><span className="eyebrow">{['TRENING','NIEBEZPIECZEŃSTWO','BOSS'][e.tier-1]} · TURA {c.turn}</span><h2>{e.name}</h2></div></div>
+  <div className="meter"><div><span>Zdrowie przeciwnika</span><b>{c.hp}/{c.max}</b></div><div className="track"><i style={{width:100*c.hp/c.max+'%',background:'#c88278'}}/></div></div>
+  {!!c.shell&&<p className="shell">◆ Powłoka: {c.shell}</p>}
+  {phase&&<div className="phase"><b>{phase.name}{phase.name==='Żar i Szron'&&' · teraz '+sentinelAspect(c)}</b><small>{phase.tip}</small></div>}
+  <div className={'intent '+(hide?'':c.intent)}><small>Następny ruch</small><b>{hide?'Nieznany':intent.name}{!hide&&hasTalent(p,'insight')&&' · siła '+incoming(p)}</b><small>{hide?(c.hidden?'Przeciwnik przejął inicjatywę. Osłona lub unik to bezpieczny wybór.':'Dezorientacja ukrywa zamiary.'):intent.tip}</small></div>
+  <Effects of={c.foe} side="foe"/>{hasTalent(p,'insight')&&<p className="muted small">Słabości: {e.weak.map(t=>TAGS[t]).join(', ')||'brak'} · Odporności: {e.resist.map(t=>TAGS[t]).join(', ')||'brak'}</p>}
+  <div className="stance"><span>Koncentracja <b aria-label={(c.focus??0)+' z '+MAX_FOCUS}>{'●'.repeat(c.focus??0)}{'○'.repeat(MAX_FOCUS-(c.focus??0))}</b></span><span>{c.far?'Na dystans':'W zwarciu'}</span></div>
+  {speed>0&&<p className="warning small">Przeciwnik nabiera rozpędu: +{speed} do ataków.</p>}
+  <Effects of={c.me} side="me"/>
+  <div className="battle-log" aria-live="polite">{c.log.slice(0,5).map((v,i)=><p key={i}>{v}</p>)}</div>
+  <div className="moves"><Move a="focus" title="Skupienie" cost="+9 EM" desc="+1 koncentracji. Usuwa rozbrojenie i dezorientację."/><Move a="dodge" title="Unik" cost={DODGE_COST+' EM'} desc="Omija szybki atak i urok, osłabia impuls. +1 koncentracji."/><Move a="step" title={c.far?'Doskocz':'Odskocz'} cost="0 EM" desc="Zmienia dystans. Na dystans obrażenia maleją o 20%."/>{!!p.items.tonic&&<Move a="tonic" title={'Napój ×'+p.items.tonic} cost="raz" desc="Przywraca zdrowie i energię."/>}{hasTalent(p,'menace')&&<Move a="menace" title="Zastraszenie" cost="raz" desc="Przygotowany ruch przepada."/>}</div>
+  {GROUPS.map((g,i)=>{const list=spells.filter(k=>(g as readonly string[]).includes(SPELLS[k].category));return list.length?<React.Fragment key={i}><h3>{GROUP_NAMES[i]}</h3><div className="moves">{list.map(k=><Move key={k} a={k} title={SPELLS[k].icon+' '+SPELLS[k].name} cost={spellCost(p,k)+' EM'} desc={SPELLS[k].desc}/>)}</div></React.Fragment>:null})}
+  <button className="secondary" onClick={()=>setHelp(!help)}>{help?'Ukryj opisy ruchów':'Pokaż opisy ruchów'}</button><p className="muted small">Przy pełnej koncentracji następny atak jest o połowę silniejszy i przebija osłonę.</p>
+  {e.tier<3&&<button className="secondary" onClick={()=>cast('flee')}>{e.tier===1?'Poddaj pojedynek':'Wycofaj się'}</button>}</>;
+}
+/** Spotkania i przeciwnicy dostępni w bieżącej lokacji. */
+export function LocationEncounters({p,run,duel}:{p:Player;run:(a:string)=>void;duel:(k:typeof TRAINING[number])=>void}){
+ const here=ENCOUNTER_IDS.filter(id=>ENCOUNTERS[id].location===p.location&&!doneEncounter(p,id)&&encounterOf(id)!.need(p)===null);
+ return <>{here.map(id=>{const e=encounterOf(id)!,act=(k:string)=>'enc:'+id+':'+k,why=(k:string)=>encounterBlocked(p,act(k));return <article className="school-event danger" key={id}><h3>{e.title}</h3><p>{e.text}</p><small>{['','Trening','Niebezpieczne spotkanie','Boss'][ENEMIES[e.enemy].tier]} · {ENEMIES[e.enemy].desc}</small>
+   {[...e.alternatives.map((a,i)=>[String(i),a.title,a.desc+(a.spell?' · '+SPELLS[a.spell].cost+' EM':'')]),['fight','Stań do walki: '+ENEMIES[e.enemy].name,'Starcie turowe · nagroda taka sama jak za inne rozwiązania']].map(([k,t,d])=><button className="choice" key={k} disabled={why(k)!==null} onClick={()=>run(act(k))}><span><b>{t}</b><small>{d}</small>{why(k)&&<small className="why">{why(k)}</small>}</span><i>›</i></button>)}</article>})}
+  {p.location==='court'&&<details className="training"><summary>Pojedynki treningowe ({TRAINING.length})</summary>{TRAINING.map(k=>{const done=p.flags.includes(k==='duel'?'duel-win':'win:'+k);return <button className="choice" key={k} onClick={()=>duel(k)}><span><b>{GLYPH[k]} {ENEMIES[k].name}{done&&' ✓'}</b><small>{ENEMIES[k].desc}</small></span><i>›</i></button>})}</details>}</>;
+}

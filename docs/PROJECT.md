@@ -76,3 +76,17 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 
 ### Audyt zależności
 `npm audit` zgłaszał trzy pozycje: Vitest, @vitest/mocker (odczyt plików i wstrzyknięcie kodu przez serwer testowy) i tinypool (prototype pollution w opcjach workerów). Dotyczyły tylko maszyny uruchamiającej testy; żaden z tych pakietów nie trafia do `dist`. Aktualizacja do Vitest 5.1.2 usuwa wszystkie, a dotychczasowe testy przechodzą bez zmian.
+
+## 10. Decyzje 0.4.0-alpha.2: walka, zaklęcia i przeciwnicy
+
+- **Tura**: gracz widzi zamiar, wybiera ruch, a przeciwnik wykonuje zapowiedź. Zamiar wybrany przez AI jest zapisany i jawny, zanim gracz zdecyduje, więc AI nie może znać przyszłości. Rozrzut pochodzi z ziarna walki; ponowne wczytanie niczego nie losuje od nowa.
+- **Inicjatywa**: percepcja + kontrola kontra szybkość przeciwnika. Wygrana daje 1 koncentracji, przegrana ukrywa pierwszy zamiar.
+- **Koncentracja** (0–3): rośnie od Skupienia i udanego uniku, spada po ciosie za 10+. Pełna wzmacnia atak o połowę i przebija osłonę.
+- **Dystans**: istoty walczące wręcz muszą podejść. Na dystans obrażenia maleją o 20%.
+- **Kontrola**: naraz jeden efekt, potem 2 tury opanowania. Powtarzane zaklęcia słabną o 40% wobec bystrych przeciwników.
+- **Rozpęd**: od 11. tury ataki przeciwnika rosną, bo symulacja wykazała, że sama obrona mogła trwać bez końca.
+- **Skalowanie**: od poziomu 3 przeciwnik ma 15% więcej zdrowia na poziom i nieco mocniejsze ataki, najwyżej przez 8 poziomów.
+- **Spotkania** (`encounters.ts`) mają zawsze co najmniej dwa wyjścia bez walki i tę samą nagrodę za każde. Nagroda jest jednorazowa.
+- **Nauka czarów** (`spellcraft.ts`): 12 nowych zaklęć wymaga konkretnej wiedzy, praktyki lub opanowania. Expulso wymaga poziomu 7, Reducto 60 i oceny P z egzaminu praktycznego.
+- Walka rozpoczęta w 0.3.0 jest uzupełniana o nowe pola przy pierwszym ruchu.
+- `src/combatSim.ts` symuluje rozsądnego gracza i powtarzanie jednego czaru. Służy testom i nie trafia do buildu.
