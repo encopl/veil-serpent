@@ -24,7 +24,7 @@ export type Enemy={
 const BEAST:readonly Status[]=['disarm','silence'],THING:readonly Status[]=['silence','confuse','unfocus'];
 /** Identyfikatory trafiają do zapisów trwających walk. */
 export const ENEMIES:Record<EnemyId,Enemy>={
- duel:{name:'Dorian Vale',tier:1,desc:'Badacz run. Myśli dwa ruchy naprzód i odbija to, co już widział.',opening:'Dorian unosi różdżkę.',hp:24,strike:7,charge:13,speed:7,wits:2,moves:{strike:4,charge:3,guard:2,counter:2},first:'charge',weak:['mind'],resist:[],immune:[]},
+ duel:{name:'Draco Malfoy',tier:1,desc:'Badacz run. Myśli dwa ruchy naprzód i odbija to, co już widział.',opening:'Draco unosi różdżkę.',hp:24,strike:7,charge:13,speed:7,wits:2,moves:{strike:4,charge:3,guard:2,counter:2},first:'charge',weak:['mind'],resist:[],immune:[]},
  cato:{name:'Cato Merrin',tier:1,desc:'Atakuje bez przerwy i rzadko się osłania.',opening:'Cato rusza, zanim opadnie chustka.',hp:28,strike:9,charge:14,speed:9,wits:0,moves:{strike:6,charge:4},first:'strike',weak:['charm'],resist:[],immune:[]},
  linnea:{name:'Linnea Frost',tier:1,desc:'Czeka za osłoną, leczy się i liczy na Twoje zmęczenie.',opening:'Linnea spokojnie kreśli krąg ochronny.',hp:30,strike:6,charge:11,speed:6,wits:1,moves:{strike:3,charge:1,guard:4,mend:2,counter:1},first:'guard',weak:['impact'],resist:['charm'],immune:[]},
  perrin:{name:'Perrin Sloane',tier:1,desc:'Woli upokorzyć niż zranić. Sypie urokami.',opening:'Perrin kłania się przesadnie nisko.',hp:26,strike:6,charge:11,speed:8,wits:2,moves:{strike:3,curse:4,charge:1,guard:1},first:'curse',curse:'confuse',weak:['water'],resist:['mind'],immune:[]},

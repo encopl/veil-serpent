@@ -1,5 +1,9 @@
-import p0 from './assets/portrait-0.webp';import p1 from './assets/portrait-1.webp';import p2 from './assets/portrait-2.webp';import p3 from './assets/portrait-3.webp';import mira from './assets/portrait-4.webp';import dorian from './assets/portrait-5.webp';import warden from './assets/portrait-6.webp';
+import type {PersonId} from './people';
+import p0 from './assets/portrait-0.webp';import p1 from './assets/portrait-1.webp';import p2 from './assets/portrait-2.webp';import p3 from './assets/portrait-3.webp';
 export const PLAYER_ART=[p0,p1,p2,p3];
-export const NPC_ART={mira,dorian,warden};
-import marrin from './assets/mentor-marrin.webp';import wray from './assets/mentor-wray.webp';import brant from './assets/mentor-brant.webp';import crewe from './assets/mentor-crewe.webp';import quill from './assets/mentor-quill.webp';
-export const MENTOR_ART={rook:warden,marrin,wray,brant,crewe,quill};
+const files=import.meta.glob<string>('./assets/people/*.webp',{eager:true,import:'default'});
+const art=(name:string)=>files['./assets/people/'+name+'.webp'];
+/** Klucze mira, dorian, warden, brant… pochodzą ze starszych zapisów; pliki noszą kanoniczne nazwiska. */
+export const NPC_ART={mira:art('neville'),dorian:art('draco'),warden:art('lupin')};
+export const MENTOR_ART={rook:NPC_ART.warden,marrin:art('flitwick'),wray:art('mcgonagall'),brant:art('sprout'),crewe:art('snape'),quill:art('binns')};
+export const personArt=(id:PersonId):string=>id in NPC_ART?NPC_ART[id as keyof typeof NPC_ART]:id in MENTOR_ART?MENTOR_ART[id as keyof typeof MENTOR_ART]:art(id);
