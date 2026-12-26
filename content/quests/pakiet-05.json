@@ -37,7 +37,7 @@
           "id": "s1",
           "location": "library",
           "title": "Puste miejsce w indeksie",
-          "text": "Draco podsuwa Ci tom, w którym brakuje strony wskazanej w indeksie. W jej miejscu tkwi nitka z innej oprawy. Hermiona pamięta sprawę pożaru i ostrzega, że nie wszystkie uszkodzenia mają wspólnego sprawcę. Draco chce odzyskać materiał bez zwracania uwagi Pince.",
+          "text": "Draco kładzie przed Tobą otwarty tom i przykrywa dłonią to, czego w nim nie ma. Indeks obiecuje stronę dwieście jedenastą. Jest dwieście dziesiąta, dwieście dwunasta i między nimi nitka, która nie pasuje do reszty. „Tylko nie mów Pince”, prosi. Hermiona wyrasta mu za plecami. „Czego nie mówić Pince?”",
           "choices": [
             {
               "title": "Sprawdź indeks za zgodą Pince",
@@ -345,7 +345,19 @@
           "id": "s1",
           "location": "hall",
           "title": "Cień pod palcami",
-          "text": "Luna zauważa znak na Twojej dłoni podczas oglądania odbicia światła w kielichu. Uważa, że reaguje na pewne kształty, ale nie przypisuje mu żadnej znanej mocy. Chce sprawdzić, czy zmiana pojawia się również przy innych źródłach światła.",
+          "text": "Słońce odbija się w kielichu Luny i pada Ci na dłoń. Luna przestaje jeść. „O”, mówi. „Masz tam coś, co nie lubi budyniu”. Znak, którego wolisz nikomu nie pokazywać, na chwilę ciemnieje. Luna nie pyta, skąd go masz. Odwraca kielich, żeby sprawdzić, czy to światło, i czeka na Twoją zgodę.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "luna": {
+                    "trust": 2
+                  }
+                }
+              },
+              "text": "Luna siada obok, bardzo blisko, tak żeby jej włosy zasłoniły stół. „Ciemnieje”, mówi szeptem i wskazuje wzrokiem Twoją dłoń. „Od wtorku. Nie mówiłam, bo czekałam, aż zechcesz”. Odsuwa kielich, od którego odbija się światło. „Ty też nie pytasz mnie o rzeczy, o które pytają wszyscy. To mogę poczekać dłużej”."
+            }
+          ],
           "choices": [
             {
               "title": "Pokaż znak Lunie",
@@ -639,7 +651,19 @@
           "id": "s1",
           "location": "court",
           "title": "Uderzenie bez dźwięku",
-          "text": "Fred i George liczą wskazania szkolnego zegara. Gdy wybija siódma, w ciszy pojawia się dodatkowe poruszenie wskazówki. Bliźniacy odkryli, że związany z nią mechanizm przenosi echo rozmów z innego miejsca. Chcą sprawdzić, czy da się to wykorzystać do dowcipu.",
+          "text": "Zegar na dziedzińcu wybija siódmą siedem razy, a potem jeszcze coś. Nie uderzenie. Szept. Fred unosi palec, George notuje. „Słychać było słowo »pasztet«”, melduje. Zza wskazówki dobiegają strzępy cudzych rozmów, z drugiego końca zamku. „Wyobraź sobie, co można z tym zrobić”, mówi Fred. Niestety, widać, że już sobie wyobraził.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "fred": {
+                    "trust": 1
+                  }
+                }
+              },
+              "text": "„Dobrze, że to Ty”, mówi Fred i podciąga Cię na murek. Komuś innemu powiedziałby pewnie, że liczą gołębie. Zegar wybija siódmą i dokłada szept: „pasztet”, a potem czyjś płacz, bardzo daleki. George przestaje notować. „Tego wczoraj nie było”, mówi. Fred patrzy na Ciebie, a nie na zegar. „I co my z tym zrobimy?”"
+            }
+          ],
           "choices": [
             {
               "title": "Oznacz moment wystąpienia",
@@ -947,7 +971,19 @@
           "id": "s1",
           "location": "court",
           "title": "Podniesiona rękawica",
-          "text": "Harry przechodzi obok zbroi, która za każdym razem podnosi rękawicę w jego kierunku. Nie atakuje, ale reakcja powtarza się przy niektórych osobach. Harry podejrzewa złośliwe zaklęcie; Nick pamięta podobny mechanizm reagujący na przyniesiony przedmiot.",
+          "text": "Harry przechodzi korytarzem i zbroja podnosi rękawicę. Zawraca. Rękawica w górę. „Ron mówi, że mnie nie lubi”, mówi Harry niepewnie. „Zbroja. Ron też chodzi naokoło”. Nick widział kiedyś coś podobnego, tylko nie pamięta, czy przed ścięciem, czy po. Żelazne palce wiszą w powietrzu i czekają.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "harry": {
+                    "trust": 2
+                  }
+                }
+              },
+              "text": "„Tobie pokażę”, mówi Harry. Rozgląda się i przechodzi korytarzem. Żelazna rękawica unosi się za nim jak na sznurku. „Nikomu nie mówiłem, że się boję”, przyznaje. „Ron myśli, że mnie to bawi”. Przechodzi jeszcze raz, wolniej. Rękawica czeka. „Pójdziesz ze mną bliżej? Sam nie chcę, ale nie chcę też, żeby szedł nauczyciel”."
+            }
+          ],
           "choices": [
             {
               "title": "Porównaj reakcję na różne osoby",
@@ -1082,7 +1118,7 @@
           "id": "s3",
           "location": "court",
           "title": "Gest zamiast ataku",
-          "text": "Zbroja pozostaje za odgrodzeniem. Harry chce dowiedzieć się, czy sygnał oznacza ostrzeżenie, czy tylko potwierdzenie obecności. Lupin proponuje zatrzymać mechanizm, zbadać go później albo pozostawić zabezpieczony do oceny specjalisty.",
+          "text": "Zbroja stoi za sznurem, z ręką w pół drogi. Harry staje przed nią i nie cofa się, choć to dla niego nowość. „Jeśli to ostrzeżenie, to przed czym?”, pyta. Lupin ma trzy możliwości: wyłączyć, zbadać albo zabrać to, na co reaguje. „Żadna nie jest głupia”, mówi. „To rzadki luksus”.",
           "choices": [
             {
               "title": "Wyłącz mechanizm pod nadzorem",
@@ -1126,7 +1162,7 @@
           "id": "s3-win",
           "location": "court",
           "title": "Po ostatnim uderzeniu",
-          "text": "Zbroja nieruchomieje, lecz na jej napierśniku nadal widać ślad dawnego zaklęcia. Lupin nie pozwala go usuwać. Zwycięstwo dowodzi, że można powstrzymać mechanizm, nie wyjaśnia jednak, kto go uruchomił.",
+          "text": "Zbroja klęka i zastyga. Na napierśniku dymi ślad Twojego ostatniego zaklęcia, a pod nim widać drugi, bardzo stary. „Nie ruszać”, mówi Lupin. Harry pomaga Ci otrzepać rękaw. „Z meblem też trzeba umieć wygrać”, mówi Ron i brzmi to jak podziw. Kto ją kiedyś obudził, nadal nie wiadomo.",
           "choices": [
             {
               "title": "Wyłącz mechanizm z Lupinem",
@@ -1146,7 +1182,7 @@
           "id": "s3-lose",
           "location": "court",
           "title": "Próba przerwana",
-          "text": "Lupin powstrzymuje zbroję, zanim dojdzie do kolejnego ataku. Odstawia ją za barierę i pyta o to, co udało się zauważyć przed przerwaniem ćwiczenia. Nie musisz podejmować ponownej próby, aby zakończyć sprawę.",
+          "text": "Miecz zatrzymuje się nad Twoją głową. Lupin trzyma go samym spojrzeniem i jednym palcem. „Wystarczy”, mówi do zbroi, a potem do Ciebie, znacznie łagodniej: „Wystarczy”. Odprowadza ją za sznur. „A teraz najważniejsze pytanie”, dodaje i podaje Ci czekoladę. „Co było widać z dołu?”",
           "choices": [
             {
               "title": "Opisz moment utraty kontroli",
@@ -1315,7 +1351,7 @@
           "id": "s1",
           "location": "crypt",
           "title": "Puste miejsce w inskrypcji",
-          "text": "Lupin zatrzymuje Cię przed napisem. Jedno miejsce zostało wygładzone, lecz ślady po obu stronach wskazują, że kiedyś znajdowało się tam imię. Profesor nie pozwala uruchamiać pieczęci, interesuje go wyłącznie czytelna część kamienia. Prosi o zapis kształtów.",
+          "text": "„Proszę czytać na głos”, mówi Lupin i unosi latarnię. Czytasz: „…strażnik progu…”, a potem palce trafiają na gładkie miejsce. Ktoś wymazał tu imię tak dokładnie, że kamień wydaje się wypolerowany. „No właśnie”, mówi profesor. Stoi tyłem do pieczęci i ani na chwilę nie przestaje jej słuchać.",
           "choices": [
             {
               "title": "Przepisz widoczne znaki",
@@ -1357,7 +1393,7 @@
           "id": "s2",
           "location": "library",
           "title": "Imię czy funkcja",
-          "text": "Hermiona odnajduje wzmiankę o strażnikach, z których część podpisywała się imieniem, a część tytułem. Binns przypomina, że stare zapisy nierzadko zawierają skróty. Autor wykazu opisuje podobny znak, lecz nie podaje, kogo dotyczył.",
+          "text": "„Raz piszą imię, raz tylko »strażnik«”, mówi Hermiona i przerzuca strony coraz szybciej. „Jakby im było wszystko jedno, kto to”. Binns zawisa nad stołem. „Skracano, bo atrament był drogi”, wyjaśnia. „Albo ludzie tani”. Zapada cisza. Duch wygląda na zawstydzonego tym, co powiedział.",
           "choices": [
             {
               "title": "Zestaw znaczenia źródeł",

@@ -23,6 +23,28 @@
           "location": "hall",
           "title": "Koperta z nazwiskiem",
           "text": "Koperta ma rodową pieczęć, a list w środku nie ma podpisu. „Zachowaj dla nas to, co wiesz o drugim znaku”, czyta Draco. „Dla nas”, powtarza. „Mój ojciec nigdy nie pisze »dla nas«”. Kładzie kopertę między półmiskami, pieczęcią do dołu. „Nie pokazuj jej nikomu. Jeszcze nie. Najpierw chcę wiedzieć, czyj jestem”.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "dorian": {
+                    "trust": 4
+                  }
+                }
+              },
+              "text": "Draco siada obok Ciebie, a nie naprzeciwko, i podaje Ci kopertę pod stołem. „Czytaj”, mówi. Pieczęć Malfoyów, w środku żadnego podpisu: „Zachowaj dla nas to, co wiesz o drugim znaku”. Komu innemu powiedziałby, że to rodzinna sprawa. „Ojciec nigdy nie pisze »dla nas«”, szepcze. „Powiedz, że też to widzisz. Że to nie tylko ja”."
+            },
+            {
+              "when": {
+                "relMax": {
+                  "dorian": {
+                    "trust": -1
+                  }
+                }
+              },
+              "text": "Draco kładzie kopertę na stole i trzyma na niej dwa palce. „Pokazuję Ci to, bo też wiesz o drugim znaku”, mówi. „Nie dlatego, że Ci ufam”. Pieczęć jest rodowa, podpisu nie ma. „Zachowaj dla nas to, co wiesz”, czytasz do góry nogami. „Ojciec nigdy nie pisze »dla nas«”, dodaje Draco. I od razu wygląda, jakby żałował, że to powiedział."
+            }
+          ],
           "choices": [
             {
               "title": "Sprawdź pochodzenie z Draco",

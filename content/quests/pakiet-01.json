@@ -20,7 +20,7 @@
           "id": "s1",
           "location": "library",
           "title": "Słodycz spalenizny",
-          "text": "Hermiona czeka przy osmalonym regale z trzema mapkami biblioteki. Na każdej zaznacza inne miejsce. Jedna księga spłonęła od środka, choć sąsiednie tomy ocalały. „Nie chodzi mi o karę. Chcę wiedzieć, czy ktoś próbował zniszczyć informacje”. Pince odwraca klepsydrę na biurku.",
+          "text": "Regał jest czarny od środka na wysokości Twojej twarzy. Hermiona ma trzy mapki biblioteki i na każdej krzyżyk w innym miejscu. „Spłonęła jedna księga”, mówi. „Sąsiednie nawet się nie zagrzały. Ogień tak nie robi”. Pani Pince odwraca na biurku klepsydrę. Macie tyle czasu, ile ma piasek.",
           "choices": [
             {
               "title": "Zabezpiecz osmaloną kartę",
@@ -109,7 +109,7 @@
           "id": "s3",
           "location": "library",
           "title": "Niewłaściwa księga",
-          "text": "Parvati przyznaje, że próbowała zniszczyć notatkę o nieuczciwej ocenie, która mogła zaszkodzić Lavender. Ogień przeniósł się na księgę. Hermiona patrzy na pustą półkę. „Chcę, żeby ktoś naprawił szkodę, nie żebyśmy mieli kolejną ofiarę”.",
+          "text": "„Chciałam spalić jedną kartkę”, mówi Parvati i patrzy na pustą półkę. „Nie książkę”. Kartka mogła zaszkodzić Lavender. Ogień tego nie wiedział. Hermiona długo szuka właściwego zdania. „Chcę, żeby ktoś to naprawił”, mówi w końcu. „Nie chcę, żeby teraz spłonął ktoś inny”.",
           "choices": [
             {
               "title": "Zachęć Parvati do przyznania się",
