@@ -7,11 +7,12 @@ import {MENTORS,addTrust,type MentorId} from './mentors';
 import {schoolStatus} from './school';
 import {monthOpen,yearOf} from './year';
 import {THIRD_SCENES} from './thirdTerm';
+import {FOURTH_SCENES} from './fourthTerm';
 import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
 type Effect={xp:number;/** Punkty domu, zapisywane raz pod stałym kluczem. */points?:number;coins?:number;tonic?:number;moral?:readonly [Moral,number][];rel?:readonly [Npc,keyof Relation,number][];mentor?:readonly [MentorId,number][];mastery?:readonly SpellId[];trace?:readonly [number,number];flags?:readonly string[]};
 type Need=(p:Player)=>string|null;
 export type TermChoice={title:string;desc:string;need?:Need;/** Zużywa energię i wymaga znajomości. */spell?:SpellId;result:string;effect:Effect};
-export type TermScene={kind:'event'|'class'|'challenge'|'mission';title:string;/** Brak oznacza pierwszy rok. */year?:2|3;text:string|((p:Player)=>string);location:Location;when:(p:Player)=>boolean;periods?:number;choices:readonly TermChoice[]};
+export type TermScene={kind:'event'|'class'|'challenge'|'mission';title:string;/** Brak oznacza pierwszy rok. */year?:2|3|4;text:string|((p:Player)=>string);location:Location;when:(p:Player)=>boolean;periods?:number;choices:readonly TermChoice[]};
 const has=(...f:string[])=>(p:Player)=>f.some(x=>p.flags.includes(x));
 const need=(ok:(p:Player)=>boolean,text:string):Need=>p=>ok(p)?null:'Wymaga: '+text+'.';
 const attr=(k:keyof Player['attrs'],n:number,name:string)=>need(p=>p.attrs[k]>=n,name+' '+n);
@@ -129,7 +130,8 @@ export const TERM_SCENES={
   {title:'Zamknij pieczęć i oddaj klucz Lupinowi',desc:'Bezpieczeństwo zamku · 12 punktów domu',result:'Drzwi zamknęły się z westchnieniem. Lupin schował klucz i powiedział: „Nikt się nie dowie, co zrobiłeś. Ja będę wiedział”.',effect:{xp:35,points:12,rel:[['warden','trust',4]],moral:[['sacrifice',3]],flags:['knot-done','knot-sealed']}},
   {title:'Podzielcie klucz na trzy części',desc:'Zaufanie Neville’a 6+',need:need(p=>p.rels.mira.trust>=6,'zaufanie Neville’a 6'),result:'Jedna część dla Neville’a, jedna dla Draco, jedna dla Ciebie. Żadne z Was nie otworzy tych drzwi w pojedynkę.',effect:{xp:35,points:8,rel:[['mira','trust',3],['dorian','trust',3]],moral:[['loyalty',3]],flags:['knot-done','knot-shared']}},
   {title:'Zatrzymaj klucz',desc:'Potęga i ślad na różdżce',result:'Klucz pasuje do Twojej dłoni, jakby na nią czekał. Zza drzwi dobiega coś, co mogłoby być śmiechem.',effect:{xp:35,coins:15,moral:[['power',4]],trace:[5,0],flags:['knot-done','knot-kept']}}]},
- ...THIRD_SCENES
+ ...THIRD_SCENES,
+ ...FOURTH_SCENES
 } as const satisfies Record<string,TermScene>;
 export type TermSceneId=keyof typeof TERM_SCENES;
 export const TERM_IDS=Object.keys(TERM_SCENES) as TermSceneId[];

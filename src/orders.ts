@@ -4,7 +4,7 @@ import type {Relation} from './engine';
 import type {PotionId} from './craft';
 import type {Acquaintance} from './social';
 export type OrderEffects={rel?:readonly (readonly [Acquaintance,keyof Relation,number])[];moral?:readonly (readonly [Moral,number])[]};
-export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2|3;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
+export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2|3|4;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
 export const ORDERS=[
  {id:'ron-tonic',who:'ron',title:'Trening bez śniadania',monthFrom:0,potion:'tonic',n:1,pay:7,
   text:'Ron zaspał na śniadanie, a za godzinę ma latać. „Mam siedem sykli i pół kanapki. Kanapki nie oddam”.',
@@ -103,6 +103,31 @@ export const ORDERS=[
  {id:'y3-harry-wit',who:'harry',title:'Mapa z dziurą',year:3,monthFrom:7,potion:'wit',n:1,pay:26,
   text:'Harry rozkłada stary plan zamku i pokazuje miejsce, w którym dwa korytarze się nie schodzą. „Patrzę na to od miesiąca. Potrzebuję głowy, która widzi, a nie tylko patrzy. Może być moja, tylko lepsza”.',
   paid:{result:'Harry płaci i siedzi nad planem do nocy. Dziura okazuje się schowkiem na miotły, w którym od lat nikt nie sprzątał. „Też odkrycie”, mówi z godnością.',rel:[['harry','respect',2]]},
-  gift:{label:'Przejdźcie te korytarze razem',result:'Mierzycie krokami, on z jednej strony, Ty z drugiej. Spotykacie się przy schowku na miotły i długo nie możecie przestać się śmiać. Eliksir zostaje na wypadek prawdziwej tajemnicy.',rel:[['harry','trust',3]],moral:[['loyalty',1]]}}
+  gift:{label:'Przejdźcie te korytarze razem',result:'Mierzycie krokami, on z jednej strony, Ty z drugiej. Spotykacie się przy schowku na miotły i długo nie możecie przestać się śmiać. Eliksir zostaje na wypadek prawdziwej tajemnicy.',rel:[['harry','trust',3]],moral:[['loyalty',1]]}},
+ // Czwarty rok.
+ {id:'y4-luna-calm',who:'luna',title:'Herbata dla schodów',year:4,monthFrom:0,potion:'calm',n:1,pay:22,
+  text:'Luna twierdzi, że schody na czwartym piętrze są w tym roku nerwowe. „Odjeżdżają, zanim ktoś wejdzie. Myślę, że ktoś je kiedyś zostawił w połowie i teraz wolą być pierwsze”.',
+  paid:{result:'Luna płaci i wylewa eliksir na poręcz, po kropli. Schody dygoczą, wzdychają i stają. Filch przychodzi zapytać, czy robi też okna.',rel:[['luna','respect',2]]},
+  gift:{label:'Przejdźcie się po nich razem',result:'Wchodzicie i schodzicie jedenaście razy, bardzo powoli. Za dwunastym schody czekają na Was same. Luna głaszcze poręcz. „Widzisz? Wróciliśmy”.',rel:[['luna','trust',3]],moral:[['compassion',1]]}},
+ {id:'y4-ron-wit',who:'ron',title:'Szachownica dziadka',year:4,monthFrom:1,potion:'wit',n:1,pay:24,
+  text:'Ron ma do rozegrania partię z figurami, które pamiętają jego dziadka i mają o nim lepsze zdanie. „Komentują każdy ruch. Goniec wzdycha. Potrzebuję tylko raz ich zaskoczyć”.',
+  paid:{result:'Ron płaci i wygrywa w dwudziestu dwóch ruchach. Goniec milczy przez całą dobę. Potem pyta, czy zagrają jeszcze raz.',rel:[['ron','respect',2]]},
+  gift:{label:'Usiądź po drugiej stronie planszy',result:'Przegrywasz siedem razy, za każdym razem inaczej. Przy ósmej partii figury zaczynają kibicować Ronowi. On udaje, że tego nie słyszy, i czerwienią mu się uszy.',rel:[['ron','trust',3]],moral:[['loyalty',1]]}},
+ {id:'y4-neville-wiggen',who:'mira',title:'Ogrodnik też choruje',year:4,monthFrom:2,potion:'wiggen',n:2,pay:36,
+  text:'Neville ma rękę na temblaku i drugą po łokieć w donicy. „To nic. Tojad się przestraszył. Bardziej martwię się o niego”. Tojad rzeczywiście wygląda na wstrząśniętego.',
+  paid:{result:'Jedna porcja dla Neville’a, druga, rozcieńczona, dla tojadu. Obaj czują się lepiej do piątku. Neville płaci i wystawia Ci rachunek za ziemię z butów.',rel:[['mira','respect',2]]},
+  gift:{label:'Podlej resztę za niego',result:'Dostajesz listę: kogo podlać, komu tylko opowiedzieć o pogodzie, a do kogo nie odwracać się plecami. Wieczorem Neville sprawdza wszystko i nie poprawia ani jednej doniczki.',rel:[['mira','trust',3]],moral:[['compassion',1]]}},
+ {id:'y4-draco-boils',who:'dorian',title:'Prezent, którego nie zamawiał',year:4,monthFrom:4,potion:'boils',n:1,pay:20,
+  text:'Draco trzyma dłonie w kieszeniach. Ktoś przysłał mu rękawiczki posypane czymś, po czym skóra puchnie. „Podpisali się. Cały trzeci stolik od okna. Przynajmniej w tym roku są uczciwi”.',
+  paid:{result:'Draco płaci, smaruje dłonie i odsyła rękawiczki wyprane, z uprzejmym liścikiem. Trzeci stolik od okna przez tydzień nie wie, co ze sobą zrobić.',rel:[['dorian','respect',2]]},
+  gift:{label:'Zjedz z nim śniadanie, na widoku',result:'Siadacie dokładnie naprzeciwko trzeciego stolika. Po pięciu minutach dosiada się Neville, po dziesięciu Ginny. Draco nie mówi ani słowa. Nakłada Ci za to dżemu, i to tego dobrego.',rel:[['dorian','trust',3]],moral:[['loyalty',1]]}},
+ {id:'y4-lupin-sleep',who:'warden',title:'Trzy noce pod rząd',year:4,monthFrom:5,potion:'sleep',n:1,pay:28,
+  text:'Lupin sprawdza wypracowania na stojąco, bo gdyby usiadł, toby zasnął. „To nic poważnego. Bywają takie tygodnie. Zapłacę jak każdy, bardzo proszę się nie kłócić”.',
+  paid:{result:'Lupin odlicza monety co do sztuki i dziękuje jak klient. Rano ma mniej szarą twarz, a w Twoim wypracowaniu jest dopisek: „Interpunkcja też odpoczęła”.',rel:[['warden','respect',2]]},
+  gift:{label:'Zabierz mu te wypracowania',result:'Poprawiasz przecinki do północy przy jego biurku, a on śpi w fotelu z otwartą książką. Przed świtem budzi się, patrzy na równy stosik i długo szuka słów. „Czekolada jest w drugiej szufladzie”, znajduje w końcu.',rel:[['warden','trust',3]],moral:[['compassion',1]]}},
+ {id:'y4-dumbledore-tonic',who:'dumbledore',title:'Dyrektor biegnie',year:4,monthFrom:7,potion:'tonic',n:2,pay:20,
+  text:'Dumbledore postanowił wystartować w wyścigu dookoła jeziora. „Regulamin nie wspomina o górnej granicy wieku. Sprawdziłem, bo sam go pisałem. Poproszę o coś na kolana. Na oba”.',
+  paid:{result:'Dyrektor płaci i dobiega trzeci od końca, wymachując brodą. Na mecie żąda medalu z papieru. Nosi go do końca tygodnia, także na radzie nauczycieli.',rel:[['dumbledore','respect',2]]},
+  gift:{label:'Pobiegnij obok niego',result:'Biegniecie bardzo wolno i rozmawiacie o wszystkim oprócz ważnych rzeczy. W połowie drogi okazuje się, że to właśnie one. „Dziękuję za tempo”, mówi na mecie. „Mało kto umie je dobrać”.',rel:[['dumbledore','trust',3]],moral:[['loyalty',1]]}}
 ] as const satisfies readonly Order[];
 export type OrderId=typeof ORDERS[number]['id'];
