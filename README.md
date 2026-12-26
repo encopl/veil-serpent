@@ -1,4 +1,4 @@
-# Veil of the Serpent · v0.3.0
+# Veil of the Serpent · v0.4.0
 
 Grywalne dwa oryginalne rozdziały nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -17,14 +17,16 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 ## Wersja
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
-- Szkoła: kalendarz roku I oparty na czynnościach, 6 przedmiotów, 18 lekcji z decyzjami, nauka własna, nadrabianie zaległości, egzamin teoretyczny i praktyczny z poprawkami, Puchar Domów.
-- 12 kanonicznych zaklęć, 8 lokalizacji, 3 NPC, 4 przedmioty.
-- 2 ukończone rozdziały z rozgałęzieniami, odmiennymi konsekwencjami i finałem bez walki.
-- Cztery różne jednorazowe wydarzenia domów, osobiste punkty domu, reputacja wśród uczniów i nauczycieli, szlaban za wykrytą klątwę, trzy zajęcia dodatkowe z wersji 0.2.0.
-- Walka turowa, opanowanie czarów, rozwój poziomu, punkty atrybutów, energia, zasoby, czynności i czas gry.
-- Wiele zapisów postaci w Dexie/IndexedDB, automatyczny zapis, import/eksport JSON, kontrola danych.
-- PWA manifest i wersjonowane cache zasobów.
-- Testy silnika i automatyczny test mobilny Chromium i WebKit.
+- 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
+- 24 kanoniczne zaklęcia z wymaganiami, opanowaniem, kontrami i interakcjami.
+- Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami; 12 przeciwników i boss o trzech obliczach. Każde spotkanie fabularne ma wyjścia bez walki.
+- Cały rok szkolny: 6 przedmiotów, 30 lekcji, egzaminy z poprawkami, Puchar Domów, 16 wydarzeń, 6 zajęć specjalizacyjnych, 4 wyzwania, turniej pojedynków i misja „Druga pieczęć”.
+- 6 nauczycieli, którzy mogą zostać mentorami, oraz zakazana magia z osobno liczoną wiedzą, śladem i podejrzeniami.
+- 2 rozdziały z rozgałęzieniami, reputacja, szlaban i konsekwencje.
+- Wiele zapisów w Dexie/IndexedDB, automatyczny zapis, import/eksport JSON, zgodność z zapisami od 0.1.0.
+- PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
+
+`npm run sim` wypisuje symulacje walki i Pucharu Domów. Raport wydania: [docs/RAPORT-0.4.0.md](docs/RAPORT-0.4.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md).
 
 ## Architektura
 
@@ -34,6 +36,12 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - src/curriculum.ts — treść: przedmioty, lekcje, plan tygodnia, zestawy egzaminacyjne.
 - src/education.ts — reguły nauki, ocen i nagród oraz walidacja rekordu szkoły.
 - src/cup.ts — tabela i rozstrzygnięcie Pucharu Domów.
+- src/advanced.ts, src/secondTerm.ts, src/tournament.ts — drugi semestr: lekcje, wydarzenia, misja i turniej.
+- src/mentors.ts, src/darkArts.ts — relacje z nauczycielami oraz zakazana magia.
+- src/specializations.ts, src/talents.ts — biegłości wyliczane ze stanu, kamienie milowe i talenty.
+- src/combat.ts, src/combatEffects.ts, src/enemies.ts, src/enemyAI.ts, src/encounters.ts, src/spellcraft.ts — walka, statusy, przeciwnicy, spotkania i nauka czarów.
+- src/combatSim.ts, scripts/sim.mjs — symulacje balansu, poza buildem gry.
+- src/PathScreen.tsx, src/DuelScreen.tsx, src/SpellBook.tsx, src/TermScreen.tsx — ekrany bez własnych reguł.
 - src/SchoolScreen.tsx — ekran szkoły, lekcji i egzaminów (bez własnych reguł).
 - src/data.ts — definicje świata, zaklęć, ekwipunku, domów, postaci.
 - src/engine.ts — stan gry, operacje, reguły, walka, progresja, warunki narracji.

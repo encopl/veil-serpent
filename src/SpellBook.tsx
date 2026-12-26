@@ -3,6 +3,7 @@ import {SPELLS,type SpellId} from './data';
 import {SPELL_TAG,TAGS} from './enemies';
 import {STUDIES,STUDY_TIME,studyBlocked} from './spellcraft';
 import {hasTalent,pathBlocked} from './talents';
+import {DarkPanel} from './TermScreen';
 import type {Player} from './engine';
 const FILTERS=['Znane','Do nauki','Wszystkie'] as const;
 export function SpellBook({p,run,train}:{p:Player;run:(a:string)=>void;train:(k:SpellId)=>void}){
@@ -15,5 +16,5 @@ export function SpellBook({p,run,train}:{p:Player;run:(a:string)=>void;train:(k:
    {v!==undefined&&<div className="meter"><div><span>Opanowanie</span><b>{v}/100</b></div><div className="track"><i style={{width:v+'%',background:'#c7ac75'}}/></div></div>}
    {on&&<dl><dt>Nauka</dt><dd>{s.unlock}</dd>{SPELL_TAG[k]&&<><dt>Rodzaj</dt><dd>{TAGS[SPELL_TAG[k]!]}</dd></>}<dt>Kontra</dt><dd>{s.counter}</dd><dt>Interakcje</dt><dd>{s.links}</dd>{s.use&&<><dt>Poza walką</dt><dd>{s.use}</dd></>}<dt>Opanowanie</dt><dd>Co 25 punktów wzmacnia efekt. Rośnie przez użycie i ćwiczenia.</dd></dl>}
    {v===undefined?(STUDIES[k]?<button className="secondary" disabled={why!==null} onClick={()=>run('spell:'+k)}>{why??'Naucz się · '+STUDY_TIME}</button>:<small>Poznasz: {s.unlock}</small>):<button className="secondary" disabled={p.location!=='court'||!!p.combat||k==='veil'||p.mana<s.cost||v>=100} onClick={()=>train(k)}>{k==='veil'?'Zakazane na dziedzińcu':v>=100?'Opanowane w pełni':p.location!=='court'?'Ćwiczenia: Dziedziniec':'Ćwicz zaklęcie'}</button>}
-   {k==='mend'&&v!==undefined&&hasTalent(p,'soothing')&&<button className="secondary" disabled={mend!==null} onClick={()=>run('path:mend')}>{mend??'Ulecz się poza walką · '+s.cost+' EM'}</button>}</article>})}{!list.length&&<p className="muted">Nie ma tu już żadnych zaklęć.</p>}</section>;
+   {k==='mend'&&v!==undefined&&hasTalent(p,'soothing')&&<button className="secondary" disabled={mend!==null} onClick={()=>run('path:mend')}>{mend??'Ulecz się poza walką · '+s.cost+' EM'}</button>}</article>})}{!list.length&&<p className="muted">Nie ma tu już żadnych zaklęć.</p>}{p.stage>=1&&<DarkPanel p={p} run={run}/>}</section>;
 }

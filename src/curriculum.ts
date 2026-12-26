@@ -1,12 +1,13 @@
 import type {Attribute,Location,Npc,SpellId} from './data';
+import {ADVANCED} from './advanced';
 export const SUBJECT_IDS=['charms','defence','transfiguration','herbology','potions','history'] as const;
 export type SubjectId=typeof SUBJECT_IDS[number];
 export type Question={text:string;answers:readonly [string,string,string];correct:0|1|2;explain:string};
 export type Lesson={title:string;intro:string;question:Question;task:string;partner:Npc;spell?:SpellId;tonic?:boolean};
-export type Subject={name:string;icon:string;teacher:string;location:Location;attr:Attribute;practical:boolean;lessons:readonly [Lesson,Lesson,Lesson]};
+export type Subject={name:string;icon:string;teacher:string;location:Location;attr:Attribute;practical:boolean;lessons:readonly Lesson[]};
 
 /** Identyfikatory przedmiotów i kolejność lekcji trafiają do zapisów: nie zmieniaj ich i nie przestawiaj. */
-export const SUBJECTS:Record<SubjectId,Subject>={
+const FIRST_TERM:Record<SubjectId,Subject>={
  charms:{name:'Zaklęcia',icon:'✦',teacher:'prof. Isolde Marrin',location:'classroom',attr:'control',practical:true,lessons:[
   {title:'Ruch i intencja',intro:'Na każdej ławce leży białe pióro. Profesor Marrin zabrania dotykać różdżek, dopóki cała klasa nie powtórzy samego ruchu nadgarstka.',
    question:{text:'Pióro drży, ale się nie unosi. Co poprawisz najpierw?',answers:['Siłę, z jaką ściskasz różdżkę','Dokładność ruchu i akcent w formule','Głośność zaklęcia'],correct:1,explain:'Zaklęcia zawodzą zwykle przez niedokładny ruch lub akcent, a nie przez brak siły.'},task:'Unieś pióro i utrzymaj je nad płomieniem świecy.',partner:'mira'},
@@ -50,6 +51,8 @@ export const SUBJECTS:Record<SubjectId,Subject>={
   {title:'Źródło i plotka',intro:'Quill rozdaje dwa odpisy tej samej kroniki. W jednym wieża runęła, w drugim nigdy jej nie było.',
    question:{text:'Dwa rejestry podają różne daty tego samego wydarzenia. Co robisz?',answers:['Wybierasz datę z ładniejszego rejestru','Wyciągasz średnią z obu dat','Porównujesz je z trzecim, niezależnym źródłem'],correct:2,explain:'Sprzeczność rozstrzyga niezależne źródło, a nie autorytet ani wygląd dokumentu.'},task:'Wskaż w odpisie zdanie dodane przez późniejszego kopistę.',partner:'mira'}]}
 };
+
+export const SUBJECTS=Object.fromEntries(SUBJECT_IDS.map(id=>[id,{...FIRST_TERM[id],lessons:[...FIRST_TERM[id].lessons,...ADVANCED[id]]}])) as unknown as Record<SubjectId,Subject>;
 
 /** Plan tygodnia: [dzień, pora]. Każdy przedmiot ma dwa stałe terminy, wieczory i weekendy są wolne. */
 export const TIMETABLE:Record<SubjectId,readonly (readonly [number,number])[]>={

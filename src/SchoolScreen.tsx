@@ -2,8 +2,9 @@ import React,{useState} from 'react';
 import {ATTRS,HOUSES,LOCATIONS,NPCS,SPELLS,type Location} from './data';
 import {DAY,MONTHS,PERIODS,WEEKDAYS,YEAR,calendar,periodsLabel,slotLabel} from './calendar';
 import {EXAM_IDS,PRACTICAL_SETS,SUBJECTS,SUBJECT_IDS,THEORY_SETS,TIMETABLE,type ExamId,type SubjectId} from './curriculum';
-import {EXAM_NAMES,LESSONS_PER_SUBJECT,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,drillMana,examSession,gradeOf,lessonMana,studyGain,lessonNow,missedLessons,nextExamTime,nextLessonTime,partnerOf,practiceNeed,progress,repeatGain,schoolOf,type Report} from './education';
-import {cupTable} from './cup';
+import {EXAM_NAMES,LESSONS_PER_SUBJECT,programBlocked,secondTerm,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,drillMana,examSession,gradeOf,lessonMana,studyGain,lessonNow,missedLessons,nextExamTime,nextLessonTime,partnerOf,practiceNeed,progress,repeatGain,schoolOf,type Report} from './education';
+import {FINALS,cupShare,cupTable} from './cup';
+import {MentorList,SceneList} from './TermScreen';
 import {schoolStatus} from './school';
 import type {Player} from './engine';
 type Props={p:Player;run:(action:string)=>void;go:(l:Location)=>void};
@@ -43,17 +44,19 @@ export function LocationStudies({p,run,openSchool}:{p:Player;run:(a:string)=>voi
   {p.location==='hall'&&EXAM_IDS.filter(e=>blocked(p,'school:exam:'+e)===null).map(e=><Action key={e} p={p} run={run} action={'school:exam:'+e} title={EXAM_NAMES[e]} desc="Sesja trwa · 1 pora dnia"/>)}
   <button className="choice" onClick={openSchool}><span><b>Plan i nauka</b><small>Kalendarz, przedmioty, egzaminy i Puchar Domów</small></span><i>›</i></button></>;
 }
-const TABS=[['plan','Plan'],['subjects','Przedmioty'],['exams','Egzaminy'],['cup','Puchar']] as const;
+const TABS=[['plan','Plan'],['subjects','Przedmioty'],['exams','Egzaminy'],['cup','Puchar'],['mentors','Mentorzy']] as const;
 export function SchoolScreen({p,run,go}:Props){
  const [view,setView]=useState<typeof TABS[number][0]>('plan');const s=schoolOf(p),c=calendar(p.time);
  const goTo=(l:Location)=>p.location===l?null:<button className="secondary" onClick={()=>go(l)}>Przejdź: {LOCATIONS[l].name}</button>;
  const plan=()=>{const now=lessonNow(p.time),dayStart=p.time-c.period,exam=nextExamTime(p);
   return <><h2>{WEEKDAYS[c.weekday]}, {PERIODS[c.period].toLowerCase()}</h2><p>{MONTHS[c.month]}, semestr {c.semester}. Dzień {c.day}.{c.extended?' Rok szkolny dobiegł końca, ale możesz spokojnie dokończyć naukę i egzaminy.':''}</p>
-   <div className="day-plan">{PERIODS.map((name,i)=>{const id=lessonNow(dayStart+i),exams=examSession(dayStart+i),done=id&&s.subjects[id].lessons>=LESSONS_PER_SUBJECT;return <div key={name} className={i===c.period?'now':i<c.period?'past':''} aria-current={i===c.period?'time':undefined}><small>{name}</small><b>{id?SUBJECTS[id].name:exams?'Sesja egzaminów':'Czas wolny'}</b><small>{id?(done?'Program ukończony':LOCATIONS[SUBJECTS[id].location].name):exams?'Wielka Sala':'Nauka własna lub odpoczynek'}</small></div>})}</div>
-   {now&&s.subjects[now].lessons<LESSONS_PER_SUBJECT&&<><Action p={p} run={run} action={'school:lesson:'+now} title={'Weź udział: '+SUBJECTS[now].name} desc={SUBJECTS[now].lessons[s.subjects[now].lessons].title+' · 1 pora dnia'}/>{p.stage>=1&&goTo(SUBJECTS[now].location)}</>}
+   <div className="day-plan">{PERIODS.map((name,i)=>{const id=lessonNow(dayStart+i),exams=examSession(dayStart+i),done=id&&programBlocked(p,id)!==null;return <div key={name} className={i===c.period?'now':i<c.period?'past':''} aria-current={i===c.period?'time':undefined}><small>{name}</small><b>{id?SUBJECTS[id].name:exams?'Sesja egzaminów':'Czas wolny'}</b><small>{id?(done?(s.subjects[id].lessons>=LESSONS_PER_SUBJECT?'Program ukończony':'Ciąg dalszy w lutym'):LOCATIONS[SUBJECTS[id].location].name):exams?'Wielka Sala':'Nauka własna lub odpoczynek'}</small></div>})}</div>
+   {now&&!programBlocked(p,now)&&<><Action p={p} run={run} action={'school:lesson:'+now} title={'Weź udział: '+SUBJECTS[now].name} desc={SUBJECTS[now].lessons[s.subjects[now].lessons].title+' · 1 pora dnia'}/>{p.stage>=1&&goTo(SUBJECTS[now].location)}</>}
    <Action p={p} run={run} action="school:wait" title="Poczekaj" desc="Mija 1 pora dnia, bez odpoczynku i nagród"/>
+   {!secondTerm(p.time)&&blocked(p,'school:wait:term')===null&&<Action p={p} run={run} action="school:wait:term" title="Przejdź do drugiego semestru" desc="Czas płynie do lutego, bez nagród i odpoczynku"/>}
+   <SceneList p={p} go={go}/>
    <h3>Najbliższe terminy</h3>
-   {SUBJECT_IDS.filter(id=>s.subjects[id].lessons<LESSONS_PER_SUBJECT&&nextLessonTime(p.time,id)!==p.time).sort((a,b)=>nextLessonTime(p.time,a)-nextLessonTime(p.time,b)).slice(0,3).map(id=>{const t=nextLessonTime(p.time,id);return <Action key={id} p={p} run={run} action={'school:wait:'+id} title={SUBJECTS[id].name+' · '+slotLabel(t)} desc={'Poczekaj do zajęć · '+periodsLabel(t-p.time)}/>})}
+   {SUBJECT_IDS.filter(id=>!programBlocked(p,id)&&nextLessonTime(p.time,id)!==p.time).sort((a,b)=>nextLessonTime(p.time,a)-nextLessonTime(p.time,b)).slice(0,3).map(id=>{const t=nextLessonTime(p.time,id);return <Action key={id} p={p} run={run} action={'school:wait:'+id} title={SUBJECTS[id].name+' · '+slotLabel(t)} desc={'Poczekaj do zajęć · '+periodsLabel(t-p.time)}/>})}
    {exam!==p.time&&<Action p={p} run={run} action="school:wait:exam" title={'Sesja egzaminów · '+slotLabel(exam)} desc={'Poczekaj do sesji · '+periodsLabel(exam-p.time)}/>}
    <h3>Plan tygodnia</h3><div className="week">{WEEKDAYS.slice(0,5).map((d,i)=><div key={d} className={i===c.weekday?'now':''}><b>{d}</b><small>{SUBJECT_IDS.flatMap(id=>TIMETABLE[id].filter(([w])=>w===i).map(([,t])=>({t,id}))).sort((a,b)=>a.t-b.t).map(x=>PERIODS[x.t]+': '+SUBJECTS[x.id].name).join(' · ')}</small></div>)}</div>
    <p className="muted">Czas płynie tylko wtedy, gdy wykonujesz czynność z podanym kosztem. Przechodzenie między miejscami nic nie kosztuje. Jeden tydzień w grze to jeden miesiąc roku szkolnego.</p></>};
@@ -74,7 +77,7 @@ export function SchoolScreen({p,run,go}:Props){
  const cup=()=>{const rows=cupTable(p),own=schoolStatus(p).housePoints,most=Math.max(1,...rows.map(r=>r.total));return <><p>{s.cup?'Puchar Domów rozstrzygnięty. '+(s.cup.won?'Twój dom zwyciężył!':'Tym razem zwyciężył inny dom.'):'Tabela zmienia się z każdym dniem fabularnym. Rozstrzygnięcie nastąpi po czerwcu, w dniu '+(YEAR/DAY+1)+'.'}</p>
   {rows.map(r=><div className={'cup-row '+(r.house===p.house?'own':'')} key={r.house}><span>{r.place}.</span><div><b style={{color:HOUSES[r.house].color}}>{HOUSES[r.house].symbol} {HOUSES[r.house].name}</b><div className="track"><i style={{width:Math.max(0,100*r.total/most)+'%',background:HOUSES[r.house].color}}/></div>{r.house===p.house&&<small>Inni uczniowie {r.others} · Ty {r.player>0?'+':''}{r.player}</small>}</div><b>{r.total}</b></div>)}
   <div className="school-metrics"><div><small>Twój osobisty wkład</small><b>{own}</b></div><div><small>Lekcje</small><b>{schoolStatus(p).lessons}/{TOTAL_LESSONS+3}</b></div></div>
-  <p className="muted">Osobisty wkład to punkty za Twoje decyzje, lekcje i egzaminy. Wynik domu to Twój wkład oraz punkty innych uczniów. Wszystkie domy zdobywają je według tych samych zasad.</p></>};
- return <section><div className="eyebrow">ROK I · {MONTHS[c.month].toUpperCase()}</div><h1>Szkoła</h1><div className="segments" role="tablist">{TABS.map(([k,l])=><button key={k} role="tab" aria-selected={view===k} className={view===k?'active':''} onClick={()=>setView(k)}>{l}</button>)}</div><SchoolReport report={s.report} run={run}/>{view==='plan'?plan():view==='subjects'?subjects():view==='exams'?exams():cup()}</section>;
+  <p className="muted">Osobisty wkład to punkty za Twoje decyzje, lekcje i egzaminy. Wynik domu to Twój wkład oraz punkty innych uczniów. Wszystkie domy zdobywają je według tych samych zasad. Do Pucharu liczy się w całości pierwsze 40 Twoich punktów, następne 60 w połowie, a reszta w jednej piątej: teraz {cupShare(own)}. W drugim semestrze sobotnie zawody są warte {FINALS} punktów.</p></>};
+ return <section><div className="eyebrow">ROK I · {MONTHS[c.month].toUpperCase()}</div><h1>Szkoła</h1><div className="segments" role="tablist">{TABS.map(([k,l])=><button key={k} role="tab" aria-selected={view===k} className={view===k?'active':''} onClick={()=>setView(k)}>{l}</button>)}</div><SchoolReport report={s.report} run={run}/>{view==='plan'?plan():view==='subjects'?subjects():view==='exams'?exams():view==='cup'?cup():<MentorList p={p} run={run} go={go}/>}</section>;
 }
 function Bar({label,value,color}:{label:string;value:number;color:string}){return <div className="meter"><div><span>{label}</span><b>{value}/100</b></div><div className="track"><i style={{width:value+'%',background:color}}/></div></div>}

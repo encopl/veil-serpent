@@ -28,7 +28,7 @@ function sit(p:Player,id:ExamId,pick:(i:number,set:number)=>number){
  for(let i=0;schoolOf(p).active;i++){const a=schoolOf(p).active;p=run(p,'school:answer:'+pick(i,a?.kind==='exam'?a.set:0))}return p;
 }
 const correct=(i:number,set:number)=>THEORY_SETS[set][i].correct;
-function graduate(p:Player,approach='practice'){for(let n=0;n<3;n++)for(const s of SUBJECT_IDS)p=attend(p,s,approach);return p}
+function graduate(p:Player,approach='practice',lessons=3){for(let n=0;n<lessons;n++)for(const s of SUBJECT_IDS)p=attend(p,s,approach);return p}
 
 describe('0.3 kalendarz',()=>{
  it('wynika wyłącznie z licznika czynności i zachowuje cztery pory dnia',()=>{
@@ -55,9 +55,9 @@ describe('0.3 lekcje',()=>{
   expect(move(p,'hall')).toBe(p);expect(act(p,'library-study')).toBe(p);expect(train(p,'spark')).toBe(p);expect(startCombat(p,'duel')).toBe(p);expect(validateSave(p)).toBe(true);
  });
  it('każda lekcja daje nagrodę dokładnie raz',()=>{
-  let p=graduate(make());expect(schoolStatus(p).lessons).toBe(18);const ledger=Object.keys(schoolOf(p).ledger);expect(ledger.length).toBe(18);
+  let p=graduate({...make(),time:5*WEEK},'practice',5);expect(schoolStatus(p).lessons).toBe(30);const ledger=Object.keys(schoolOf(p).ledger);expect(ledger.length).toBe(30);
   for(const s of SUBJECT_IDS){const at=move({...p,time:nextLessonTime(p.time,s)},SUBJECTS[s].location);expect(act(at,'school:lesson:'+s)).toBe(at);expect(act(at,'school:makeup:'+s)).toBe(at)}
-  expect(p.spells.dispel).toBeDefined();expect(p.spells.flame).toBeDefined();expect(p.spells.mend).toBeDefined();expect(p.items.tonic).toBe(3);
+  expect(p.spells.dispel).toBeDefined();expect(p.spells.flame).toBeDefined();expect(p.spells.mend).toBeDefined();expect(p.items.tonic).toBe(6);
  });
  it('odpowiedź, atrybuty i relacje zmieniają wynik bez losowania',()=>{
   const good=attend(make(),'history','solo',true),bad=attend(make(),'history','solo',false);expect(progress(good,'history').knowledge).toBeGreaterThan(progress(bad,'history').knowledge);
