@@ -25,6 +25,10 @@ export function second(source:Player,at=0):Player{
  const p=structuredClone(source),subject=()=>({knowledge:0,practice:0,lessons:0}),start=YEAR;p.time=start+at;p.stage=10;p.school=emptySchool();
  p.years={year:2,start,base:0,first:{subjects:Object.fromEntries(SUBJECT_IDS.map(s=>[s,subject()])) as never,exams:Object.fromEntries(EXAM_IDS.map(e=>[e,null])) as never,points:0,won:false,tournament:0}};return p;
 }
+/** Ta sama postać w trzecim roku. */
+export function third(source:Player,at=0):Player{
+ const p=second(source),start=2*YEAR;p.time=start+at;p.years={...p.years!,year:3,start,second:structuredClone(p.years!.first)};return p;
+}
 /** Idzie na miejsce. Jeśli jest zamknięte, czeka na porę, w której się otwiera. */
 export function reach(p:Player,l:Location):Player{
  if(placeShut(p,l)===null)return move(p,l);const q=structuredClone(p);if(l==='village'&&!permitted(q))q.flags.push('permit-home');for(let i=0;placeShut(q,l)!==null&&i<30;i++)q.time++;return move(q,l);

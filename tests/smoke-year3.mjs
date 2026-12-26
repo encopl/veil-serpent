@@ -14,9 +14,11 @@ await page.getByText('WAKACJE · 1/3').waitFor();await shot('summer-1');await pa
 // Zamknięcie gry w środku wakacji: ta sama scena i kopia z końca drugiego roku na liście.
 await page.getByText('WAKACJE · 2/3').waitFor();await page.getByText('Zapisano lokalnie').waitFor();await page.reload();await page.locator('.save').nth(1).waitFor();assert.equal(await page.getByText('kopia z końca roku').count(),1);await page.locator('.save > button',{hasNotText:'kopia'}).first().click();
 await page.getByText('WAKACJE · 2/3').waitFor();await page.locator('.aside img').waitFor();await shot('summer-2');await page.locator('.choice').nth(1).click();await page.getByText('WAKACJE · 3/3').waitFor();await shot('summer-3');await page.locator('.choice').nth(2).click();
-await page.getByText('Zaczynasz trzeci rok',{exact:false}).waitFor();await page.getByText('Rok III · Nowy semestr').waitFor();await shot('return');await button('Rozumiem').click();
+await page.getByText('Zaczynasz trzeci rok',{exact:false}).waitFor();await page.getByText('Rozdział V · Izba Pożegnań').waitFor();await shot('return');await button('Rozumiem').click();
 // Pierwsze wydarzenie roku.
-await page.getByText('Kufer większy od właścicielki').first().scrollIntoViewIfNeeded();await shot('tilly');await button(/Zaprowadź ją pod same drzwi/).click();await page.getByText('Trasa zajmuje trzy razy dłużej',{exact:false}).waitFor();await button('Rozumiem').click();await reopen();
+await page.getByText('Kufer większy od właścicielki').first().scrollIntoViewIfNeeded();await shot('nell');await button(/Zaprowadź ją pod same drzwi/).click();await page.getByText('Trasa zajmuje trzy razy dłużej',{exact:false}).waitFor();await button('Rozumiem').click();await reopen();
+// Rozdział V zaczyna się pierwszego dnia, a wybór przetrwa ponowne otwarcie gry.
+await page.getByText('Zdanie w pół słowa').first().waitFor();await page.getByText('Zdanie w pół słowa').first().scrollIntoViewIfNeeded();await shot('chapter-5');
 await page.getByRole('button',{name:'Otwórz plan szkolny'}).click();await page.getByText('ROK III',{exact:false}).first().waitFor();for(const t of ['Plan','Przedmioty','Egzaminy','Puchar']){await page.getByRole('tab',{name:t}).click();await shot('tab-'+t)}
 await page.getByRole('tab',{name:'Egzaminy'}).click();for(const y of ['pierwszego','drugiego'])await page.getByText('Świadectwo '+y+' roku').click();await page.getByText('Świadectwo drugiego roku').scrollIntoViewIfNeeded();await shot('certificates');
 await tab('Magia');await page.getByRole('tab',{name:'Wszystkie'}).click();const row=page.locator('.spell',{hasText:'Vulnera Sanentur'}).first();await row.locator('.spell-toggle').click();await row.getByText('Trzeci rok.',{exact:false}).first().scrollIntoViewIfNeeded();await shot('vulnera');
