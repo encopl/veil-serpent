@@ -12,7 +12,8 @@
     "test:smoke": "node tests/smoke.mjs",
     "sim": "node scripts/sim.mjs",
     "sim:year": "node scripts/year.mjs",
-    "audit:quests": "node scripts/audit.mjs"
+    "audit:quests": "node scripts/audit.mjs",
+    "freeze:quests": "node scripts/freeze.mjs"
   },
   "dependencies": {
     "dexie": "^4.0.11",
