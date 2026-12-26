@@ -2,6 +2,10 @@
 
 Grywalne dwa oryginalne rozdziały nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
+## Zagraj
+
+Po włączeniu GitHub Pages gra jest dostępna pod adresem https://encopl.github.io/veil-serpent/. Każde scalenie do main przechodzi testy i publikuje nową wersję. Postacie zostają na urządzeniu.
+
 ## Uruchomienie
 
 ```sh

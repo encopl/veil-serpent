@@ -1,0 +1,51 @@
+name: Publikacja
+# Publiczna wersja gry na GitHub Pages. Zgoda właściciela projektu: 26 grudnia 2026.
+# Wymaga ustawienia Settings → Pages → Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Test przeglądarkowy tego samego buildu, który trafi na stronę
+        env:
+          BASE_URL: http://127.0.0.1:4173/veil-serpent/
+        run: |
+          npm run preview -- --port 4173 --strictPort --base /veil-serpent/ &
+          for i in $(seq 1 30); do curl -sf "$BASE_URL" >/dev/null && break; sleep 1; done
+          npm run test:smoke
+          BROWSER=webkit npm run test:smoke
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
