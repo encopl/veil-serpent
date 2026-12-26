@@ -10,7 +10,8 @@
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1",
     "test:smoke": "node tests/smoke.mjs",
-    "sim": "node scripts/sim.mjs"
+    "sim": "node scripts/sim.mjs",
+    "sim:year": "node scripts/year.mjs"
   },
   "dependencies": {
     "dexie": "^4.0.11",
