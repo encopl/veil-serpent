@@ -73,5 +73,11 @@
 | 67 | 1.1.0-beta: przejdź rozdział VI do końca | Nagłówek zmienia się na „Rok III · Po Izbie Pożegnań” |
 | 68 | 1.1.0-beta: wyrusz w październiku na „Stację bez pociągu” | Pamiątka trafia do Plecaka |
 | 69 | 1.1.0-beta: powtórz punkty 64–68 w trybie samolotowym | Wszystko działa bez sieci |
+| 70 | 1.2.0-alpha: po rozdziale VI i czerwcu zakończ trzeci rok | Trzy sceny wakacji, potem „Rok IV · Wrzesień” i kopia postaci na liście |
+| 71 | 1.2.0-alpha: zamknij grę w połowie trzecich wakacji i wróć | Ta sama scena, bez utraty wyborów |
+| 72 | 1.2.0-alpha: Wielka Sala, wydarzenie „Ktoś za kufrem” | Nell pamięta czerwcową rozmowę |
+| 73 | 1.2.0-alpha: Szkoła → Egzaminy | Trzy świadectwa, każde się rozwija |
+| 74 | 1.2.0-alpha: w lutym zacznij turniej | Pierwszym rywalem jest Ron, w finale czeka Lupin |
+| 75 | 1.2.0-alpha: powtórz punkty 70–73 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

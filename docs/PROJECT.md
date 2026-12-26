@@ -201,3 +201,13 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Quest „Rzecz, którą trzeba przywieźć” nie dotyczy nadawcy listów Dracona.** List w nim jest podpisany przez ojca. Tajemnica z drugiego roku pozostaje otwarta.
 - **Pierwszoroczna z wydarzeń trzeciego roku nazywa się Nell Marsh.** Tilly z drugiego roku ma teraz rok więcej i prowadzi Klub Zgubionych.
 - **Późne wyprawy są tanie albo darmowe**, żeby gracz bez alchemii nie tracił ich przez brak sykli.
+
+## 21. Decyzje 1.2.0, etapy A–D: czwarty rok szkolny
+
+- **Rekord `years` dostaje `third`** (świadectwo trzeciego roku), wymagane dokładnie od czwartego roku. Starsze zapisy nie wymagają migracji.
+- **Trzeci wyjazd wymaga ukończonego rozdziału VI.** Ostatni wieczór wakacji zależy od jego zakończenia. Flagi mają przedrostek `summer3-`.
+- **Czwarty rok nie ma jeszcze rozdziałów, questów ani wypraw** (`chapterStep` zwraca „Rok IV · Nowy semestr”). Imię osoby z trzynastej ławki czeka na decyzję Enca, więc wakacje i wydarzenia niczego nie podpowiadają. Pilnuje tego test.
+- **Wydarzenia są w `src/fourthTerm.ts`.** Nell Marsh pomaga pierwszorocznemu Jasperowi Finchowi i pamięta czerwcową rozmowę z trzeciego roku.
+- **Finał turnieju to walka z Lupinem.** Ma bystrość 3, więc przewiduje każde powtórzone zaklęcie. W turnieju postać Neville’a ma klucz `neville`, a Lupina `lupin`, żeby nie mylić przeciwników z kluczami relacji `mira` i `warden`.
+- **Zagrożenie w czwartym roku** rośnie z poziomem do 20.
+- **Oppugno działa w parze z Avis**, dlatego uczy go lekcja, na której jedna osoba przywołuje ptaki, a druga nimi kieruje.

@@ -1,4 +1,4 @@
-# Veil of the Serpent · v1.1.0-beta.1
+# Veil of the Serpent · v1.2.0-alpha.1
 
 Grywalne sześć oryginalnych rozdziałów nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -36,7 +36,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - Trzeci rok szkolny (wersja alfa, bez rozdziałów fabularnych): drugie wakacje, 30 lekcji, 8 zaklęć, 10 wydarzeń, 6 zamówień i nowa drabinka turnieju.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
-`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią i wyjazdami, `npm run sim:year2` symulację drugiego roku, `npm run sim:duels2` walki drugiego roku, `npm run sim:year3` i `npm run sim:duels3` to samo dla trzeciego, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-1.1.0-A-D.md](docs/RAPORT-1.1.0-A-D.md), [docs/RAPORT-1.0.0-A-D.md](docs/RAPORT-1.0.0-A-D.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
+`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią i wyjazdami, `npm run sim:year2` symulację drugiego roku, `npm run sim:duels2` walki drugiego roku, `npm run sim:year3` i `npm run sim:duels3` to samo dla trzeciego, `npm run sim:year4` i `npm run sim:duels4` dla czwartego, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-1.2.0-A-D.md](docs/RAPORT-1.2.0-A-D.md), [docs/RAPORT-1.1.0-A-D.md](docs/RAPORT-1.1.0-A-D.md), [docs/RAPORT-1.0.0-A-D.md](docs/RAPORT-1.0.0-A-D.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
 
 ## Architektura
 
