@@ -31,7 +31,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - Wiele zapisów w Dexie/IndexedDB, automatyczny zapis, import/eksport JSON, zgodność z zapisami od 0.1.0.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
-`npm run sim` wypisuje symulacje walki i Pucharu Domów. Raport wydania: [docs/RAPORT-0.5.0.md](docs/RAPORT-0.5.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md).
+`npm run sim` wypisuje symulacje walki i Pucharu Domów. Raport wydania: [docs/RAPORT-0.5.0.md](docs/RAPORT-0.5.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
 
 ## Architektura
 
@@ -66,6 +66,6 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 ## Ograniczenia
 
-Wersja 0.3.0 nie jest pełną grą. Szkoła obejmuje fragment roku I: po trzy lekcje z każdego przedmiotu i dwa egzaminy. Kolejne lata, system talentów, rozbudowana alchemia, towarzysze, rozbudowany system wydarzeń, migracja z przyszłych wersji i warstwa lokalizacji językowej wymagają dalszych prac. Portrety mają oryginalne grafiki, lecz nie zmieniają się jeszcze wraz z wiekiem ani wyposażeniem; część ikon ma formę znaków. Nie przeprowadzono prób na fizycznym iPhonie ani Androidzie. Zmiany czasu wyłącznie w odpowiedzi na czynności; brak postępu podczas nieobecności.
+Wersja 0.3.0 nie jest pełną grą. Szkoła obejmuje fragment roku I: po trzy lekcje z każdego przedmiotu i dwa egzaminy. Kolejne lata, system talentów, rozbudowana alchemia, towarzysze, rozbudowany system wydarzeń, migracja z przyszłych wersji i warstwa lokalizacji językowej wymagają dalszych prac. Portrety mają oryginalne grafiki, lecz nie zmieniają się jeszcze wraz z wiekiem ani wyposażeniem; część ikon ma formę znaków. Nie przeprowadzono prób na fizycznym Androidzie. Zmiany czasu wyłącznie w odpowiedzi na czynności; brak postępu podczas nieobecności.
 
 Zgodność zapisów: identyfikatory (np. veyr, spark) zachowano z 0.1.0. Zapisy z 0.1.0 można wczytać, a historyczne teksty dziennika są wyświetlane z aktualnym nazewnictwem. Zapisy 0.1.0 i 0.2.0 działają w 0.3.0 bez migracji. Zapis 0.3.0 nie jest przeznaczony do otwierania w starszych wersjach. Nieoficjalny projekt fanowski; nowe historie, NPC i grafika nie kopiują istniejących gier.

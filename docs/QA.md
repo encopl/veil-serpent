@@ -12,7 +12,7 @@
 - Test przeglądarkowy obejmuje też: drzewka talentów, księgę zaklęć, pojedynek do końca, spotkanie i ucieczkę, wydarzenie, mentorów, turniej przerwany zamknięciem gry, dochodzenie oraz przerwane czynności z 0.3.0.
 - `src/campaign.test.ts` rozgrywa cały rok każdym domem wyłącznie przez akcje gracza.
 - `npm run sim` odtwarza symulacje walki i Pucharu Domów. Wyniki i ograniczenia: [RAPORT-0.4.0.md](RAPORT-0.4.0.md).
-- Fizyczny telefon: niesprawdzony. Lista: [TEST-IPHONE.md](TEST-IPHONE.md).
+- Fizyczny iPhone: właściciel potwierdził poprawne działanie 26 grudnia 2026. Lista: [TEST-IPHONE.md](TEST-IPHONE.md).
 
 # Raport QA 0.3.0 (archiwum)
 
