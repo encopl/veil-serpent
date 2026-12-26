@@ -90,3 +90,15 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Nauka czarów** (`spellcraft.ts`): 12 nowych zaklęć wymaga konkretnej wiedzy, praktyki lub opanowania. Expulso wymaga poziomu 7, Reducto 60 i oceny P z egzaminu praktycznego.
 - Walka rozpoczęta w 0.3.0 jest uzupełniana o nowe pola przy pierwszym ruchu.
 - `src/combatSim.ts` symuluje rozsądnego gracza i powtarzanie jednego czaru. Służy testom i nie trafia do buildu.
+
+## 11. Decyzje 0.4.0: drugi semestr, mentorzy, zakazana magia i Puchar
+
+- **Lekcje 4 i 5** każdego przedmiotu otwierają się w lutym (dzień 36). Kto ukończył pierwszy program wcześniej, może przejść do lutego jednym przyciskiem.
+- **Sceny drugiego semestru** są danymi w `secondTerm.ts`. Wybór zapisuje flaga `sc:<id>:<numer>`, a punkty domu trafiają do księgi pod stałym kluczem. Każda scena ma wybór bez wymagań i jest nieobowiązkowa.
+- **Misja „Druga pieczęć”**: znak, imię strażnika, echo w krypcie, strażnik, klucz. Pominięcie przygotowania nie zamyka drogi. `stage` pozostaje w zakresie 0–10, żeby starsze reguły działały bez zmian.
+- **Turniej**: cztery rundy, jedno podejście dziennie, porażka niczego nie zamyka. Kto nie walczy, może pomóc przy arenie.
+- **Mentorzy**: zapis przechowuje tylko wspólną historię. Resztę zaufania wylicza się z lekcji, charakteru i podejrzeń, dzięki czemu stary zapis dostaje uczciwy wynik. Najwyżej dwoje naraz.
+- **Zakazana magia**: wiedza, nauka, ćwiczenie i użycie są osobne. Użycie zostawia ślad, a podejrzenia tworzą dopiero świadkowie, nielegalne czytanie i lekcja Obrony z wyraźnym śladem. Przy 10 podejrzeniach Rook prosi o rozmowę. Kara ma jeden klucz w księdze i się nie sumuje. Szlaban z rozdziału II zeruje ślad, a czyny już ukarane w rozmowie nie uruchamiają kary w rozdziale II.
+- **Puchar, zasada 2**: w drugim semestrze sobotnie zawody są warte 60 punktów. Z wkładu gracza liczy się w całości pierwsze 40 punktów, następne 60 w połowie, reszta w jednej piątej. Puchar rozstrzygnięty w 0.3.0 nie ma pola `rule` i zachowuje dawne wyliczenie. W trwającym roku tabela przechodzi na nową zasadę.
+- **Odbicie** działa tylko, gdy Protego nie powtarza się z rzędu. Symulacja pokazała, że samo powtarzanie osłony wygrywało wcześniej z bossem.
+- **Ilustracje** sal są renderami autorskich scen 3D. Portrety pięciorga nauczycieli są sylwetkami pod światło, narysowanymi kodem.

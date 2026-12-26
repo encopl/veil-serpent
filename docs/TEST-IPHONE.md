@@ -1,0 +1,22 @@
+# Test ręczny na iPhonie 15 Pro Max
+
+Tych testów nikt jeszcze nie wykonał na fizycznym urządzeniu. Automaty sprawdzają tylko silniki przeglądarek w rozmiarze 430×932. Przed testem wyeksportuj kopie swoich postaci.
+
+| Nr | Co zrobić | Oczekiwany wynik |
+|---|---|---|
+| 1 | Otwórz grę w Safari, dodaj do ekranu początkowego i uruchom z ikony | Pełny ekran, nic nie chowa się pod Dynamic Island ani paskiem gestów |
+| 2 | Włącz tryb samolotowy, zamknij grę i uruchom ją ponownie | Gra startuje, a postacie są na liście |
+| 3 | Utwórz postać i wpisz imię | Klawiatura nie zasłania pola ani przycisku „Dalej”, ekran się nie przybliża |
+| 4 | Zaktualizuj grę z 0.3.0 na 0.4.0 pod tym samym adresem | Stare postacie mają tę samą historię, poziom i relacje |
+| 5 | Zacznij pojedynek, zamknij aplikację gestem w połowie tury, otwórz ponownie | Ta sama tura, zdrowie i zapowiedź przeciwnika |
+| 6 | Powtórz punkt 5 podczas lekcji i egzaminu | Wracasz do tego samego pytania |
+| 7 | Rozegraj pojedynek kciukiem jednej ręki | Przyciski ruchów trafia się bez pomyłek, a zapowiedź jest widoczna |
+| 8 | Postać → Ścieżki: rozwiń każde drzewko i poznaj talent | Brak przewijania w bok, liczba punktów maleje |
+| 9 | Magia → Wszystkie: rozwiń kilka zaklęć i panel „Zakazana magia” | Tekst jest czytelny i nic nie jest ucięte |
+| 10 | Szkoła → Mentorzy: przewiń listę | Pięć zakładek mieści się w wierszu, portrety są ostre |
+| 11 | Odwiedź Salę Zaklęć, Szklarnie i Salę Eliksirów | Nowe ilustracje pasują jakością do Biblioteki i Krypty |
+| 12 | Wyeksportuj postać do Plików, zaimportuj ją | Powstaje druga, identyczna postać |
+| 13 | Zostaw grę na noc bez zamykania | Czas w grze się nie zmienił |
+| 14 | Włącz większy tekst i VoiceOver na ekranie walki | Przyciski mają nazwy, a powody blokady są odczytywane |
+
+Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
