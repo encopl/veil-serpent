@@ -1,5 +1,5 @@
 /** Silnik questów z pakietów `content/quests`. Treść jest danymi, a ten moduł jako jedyny zmienia stan questa. */
-import {ATTRS,LOCATIONS,MORALS,NPCS,SPELLS,type Attribute,type House,type Location,type Moral,type Npc,type SpellId} from './data';
+import {ATTRS,LOCATIONS,MORALS,SPELLS,type Attribute,type House,type Location,type Moral,type SpellId} from './data';
 import {DAY,WEEK} from './calendar';
 import {beginCombat} from './combat';
 import {SUBJECTS,type SubjectId} from './curriculum';
@@ -7,16 +7,17 @@ import {darkOf} from './darkArts';
 import {ensureSchool,progress} from './education';
 import {ENEMIES,type EnemyId} from './enemies';
 import {armed} from './encounters';
-import {busy,clamp,flag,moral,note,rel,step as pass,xp,type Player,type Relation} from './engine';
+import {busy,clamp,flag,moral,note,step as pass,xp,type Player,type Relation} from './engine';
 import {MENTORS,addTrust,mentorTrust,type MentorId} from './mentors';
 import type {PersonId} from './people';
+import {changeRelation,nameOf,relationOf,type Acquaintance} from './social';
 import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
 import {TALENTS,hasTalent,type TalentId} from './talents';
 /** Rozwój postaci: gracz widzi te progi, dlatego niespełniona opcja jest pokazana razem z powodem. */
 export type Growth={attr?:Partial<Record<Attribute,number>>;levelMin?:number;lessons?:Partial<Record<SubjectId,number>>;knowledge?:Partial<Record<SubjectId,number>>;practice?:Partial<Record<SubjectId,number>>;/** Wymaga znajomości czaru, także przy progu 0. */mastery?:Partial<Record<SpellId,number>>;talent?:TalentId;affinity?:Partial<Record<SpecId,number>>;mentorTrust?:Partial<Record<MentorId,number>>};
 /** Wszystkie pola naraz (AND). Alternatywy zapisuje `any`. */
-export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};rel?:Partial<Record<Npc,Partial<Relation>>>;any?:readonly Condition[]};
-export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Npc,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>};
+export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
+export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Acquaintance,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>};
 export type QuestChoice={title:string;desc:string;result:string;next?:string;fight?:{enemy:EnemyId;win:string;lose:string};need?:Condition;spell?:SpellId;effects?:QuestEffects};
 export type QuestStep={id:string;location:Location;title:string;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
 export type QuestEnding={id:string;title:string;text:string;effects?:QuestEffects};
@@ -60,7 +61,8 @@ function storyMet(p:Player,c:Condition):boolean{
   &&(!c.house||c.house.includes(p.house))&&(!c.flagsAll||c.flagsAll.every(f=>p.flags.includes(f)))&&(!c.flagsAny||c.flagsAny.some(f=>p.flags.includes(f)))
   &&(!c.flagsNone||!c.flagsNone.some(f=>p.flags.includes(f)))&&each(c.moral).every(([k,n])=>p.morals[k]>=n)
   &&(!c.quest||questRecord(p,c.quest.id)?.ending===c.quest.ending)
-  &&(!c.rel||(Object.entries(c.rel) as [Npc,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>p.rels[who][k]>=v)));
+  &&(!c.rel||(Object.entries(c.rel) as [Acquaintance,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>relationOf(p,who)[k]>=v)))
+  &&(!c.relMax||(Object.entries(c.relMax) as [Acquaintance,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>relationOf(p,who)[k]<=v)));
 }
 export const meets=(p:Player,c:Condition|undefined):boolean=>!c||(storyMet(p,c)&&!growthGaps(p,c).length&&(!c.any||c.any.some(x=>meets(p,x))));
 /** Powód niespełnienia: null, gdy warunek jest spełniony, `hidden`, gdy zdradziłby fabułę, a w pozostałych przypadkach tekst progów. */
@@ -103,7 +105,7 @@ function apply(q:Player,quest:string,e:QuestEffects|undefined):string[]{
  // Rozstrzygnięty Puchar jest historią, więc późniejsze questy nie dopisują punktów.
  if(e.points&&!q.school?.cup){const l=ensureSchool(q).ledger,k='quest:'+quest;l[k]=clamp((l[k]??0)+e.points,-50,50);out.push('punkty domu '+signed(e.points))}
  for(const [k,v] of Object.entries(e.moral??{}) as [Moral,number][]){moral(q,k,v);out.push(MORALS[k].toLowerCase()+' '+signed(v))}
- for(const [who,r] of Object.entries(e.rel??{}) as [Npc,Partial<Relation>][])for(const [k,v] of Object.entries(r) as [keyof Relation,number][]){rel(q,who,k,v);out.push(({trust:'zaufanie',respect:'respekt',fear:'strach'})[k]+': '+NPCS[who].name+' '+signed(v))}
+ for(const [who,r] of Object.entries(e.rel??{}) as [Acquaintance,Partial<Relation>][])for(const [k,v] of Object.entries(r) as [keyof Relation,number][]){changeRelation(q,who,k,v);out.push(({trust:'zaufanie',respect:'respekt',fear:'strach'})[k]+': '+nameOf(who)+' '+signed(v))}
  for(const [m,v] of Object.entries(e.mentor??{}) as [MentorId,number][]){addTrust(q,m,v);out.push('zaufanie: '+MENTORS[m].name+' '+signed(v))}
  return out;
 }

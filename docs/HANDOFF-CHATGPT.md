@@ -1,6 +1,6 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 26 grudnia 2026, wersja 0.6.0 (czeka na akceptację Enco). Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. Starsze dokumenty `HANDOFF-*` są archiwum.
+Stan na 26 grudnia 2026, wersja 0.7.0 (czeka na akceptację Enco, opublikowana jest 0.6.0). Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. Starsze dokumenty `HANDOFF-*` są archiwum.
 
 - Gra: https://encopl.github.io/veil-serpent/
 - Repozytorium: https://github.com/encopl/veil-serpent
@@ -19,10 +19,12 @@ Mobilna gra fabularna w przeglądarce, po polsku, bez serwera i bez internetu. G
 | 0.4.0 | 6 specjalizacji, 30 talentów, walka, drugi semestr, mentorzy, turniej, misja „Druga pieczęć” |
 | 0.5.0 | Postacie kanoniczne, 40 questów, wieloetapowa nauka 24 zaklęć |
 | 0.6.0 | 16 questów zależnych od rozwoju i wcześniejszych decyzji, walidator treści, symulacja roku |
+| 0.7.0 | Pierwsze 40 questów napisane od nowa i rozgałęzione, zastosowania wszystkich 22 czarów pierwszego roku, relacje z każdą osobą, dziennik ze śledzeniem |
 
 - **Czas:** dzień ma 4 pory, miesiąc szkolny to 7 dni, a rok od września do czerwca ma 280 pór. Jeden wybór w queście zajmuje jedną porę. Nic nie zależy od prawdziwego zegara.
 - **Zaklęcia:** nowa postać zna tylko Lumos. Pozostałe poznaje przez lekcje i ćwiczenia według `content/spell-progression.json`. Quest nigdy nie uczy zaklęcia.
-- **Raport z liczbami:** [RAPORT-0.6.0.md](RAPORT-0.6.0.md).
+- **Relacje:** każda osoba ma własne zaufanie, respekt i strach. Dziennik pokazuje jej ostatnią istotną reakcję.
+- **Raport z liczbami:** [RAPORT-0.7.0.md](RAPORT-0.7.0.md).
 
 ### Fabuła główna
 
@@ -34,14 +36,20 @@ Mobilna gra fabularna w przeglądarce, po polsku, bez serwera i bez internetu. G
 
 ## 2. Propozycje dalszego rozwoju
 
-Wybór należy do Enco. Kolejność według wartości dla gracza:
+Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Przygotuj plan dopiero po decyzji Enco.
 
-1. **Pogłębić pierwsze 40 questów.** Mają jeden wybór z zaklęciem, jedną walkę i żadnego progu rozwoju, a wiele wariantów dopisuje tylko zdanie. Wystarczy dopisać nowe wybory na końcu listy w scenie. Nie wolno zmieniać identyfikatorów ani kolejności istniejących wyborów, bo zapisy graczy przechowują ich numery.
-2. **Wykorzystać dziesięć pominiętych zaklęć:** Stupefy, Rictusempra, Accio, Impedimenta, Riddikulus, Petrificus Totalus, Confundo, Glacius, Flagrate i Reducto. Najpóźniejsze gracz poznaje w maju i czerwcu, więc dziś prawie nie zdąży ich użyć poza walką.
-3. **Dalszy ciąg nowych decyzji.** Czekają listy do Dracona (`line`, `guard`, `deal`), siódmy znak Luny, siedemnaście ukrytych zeznań z archiwum, dług wobec Perrina (`hide`) i wybór z rozmowy z Dumbledore’em (`mentor`, `own`, `secret`).
-4. **Porządek w liście questów.** Gracz, który je odkłada, zobaczy nawet 10 w jednym miejscu. Można pokazywać najwyżej trzy nowe w lokacji, a resztę w Planie.
-5. **Równowaga nauki i fabuły.** Gracz, który zawsze wybiera quest przed nauką, poznaje 4–6 zaklęć zamiast 9–10. Możliwa zmiana: lekcja przedmiotu liczy się jako pierwsze ćwiczenie jednego zaklęcia. Wymaga symulacji i zgody Enco.
-6. **Drugi rok nauki.** Dopiero po decyzji Enco. Wymaga planu lekcji, nowych zaklęć, przeniesienia postaci i osobnego projektu fabuły.
+1. **Redakcja prozy 0.7.0.** Nowe teksty czytał dotąd tylko Claude. Najcenniejsza pomoc to lista konkretnych zdań do poprawy z podaniem questa i sceny. Teksty wolno zmieniać bez ryzyka dla zapisów.
+2. **0.8.0: handel, alchemia i wyposażenie.** Monety i przedmioty już istnieją, ale mają mało zastosowań. Plan musi objąć ceny, składniki i zabezpieczenie przed nadużyciami.
+3. **0.9.0: wyjazdy i nowe miejsca**, w tym czas poza szkołą.
+4. **1.0.0: drugi rok nauki.** Wymaga planu lekcji, nowych zaklęć, przeniesienia postaci i osobnego projektu fabuły.
+5. **Dalszy ciąg zakończeń, których jeszcze nic nie czyta:** wszystkie zakończenia `sealed`, `shared`, `kept`, `mark` i `memories`, trzy z `reputation` (`rebuild`, `distance`, `watch`), `v6-headmaster/own` i `v6-stone/public`. To naturalne wejścia do drugiego roku.
+
+**Zamknięte tematy.** Nauka na lekcjach jako pierwsza sesja czaru została zbadana i Claude zaleca ją odrzucić ([wyniki](EKSPERYMENT-NAUKA-0.7.0.md)). Ścieżka fabularna poznaje 5–6 czarów, bo oddaje czas questom. Nie proponuj obniżania progów nauki bez decyzji Enco.
+
+### Zmiany w istniejących questach
+
+- Wolno zmieniać teksty, dodawać sceny, zakończenia, warianty oraz wybory **na końcu listy**.
+- Nie wolno zmieniać identyfikatorów, kolejności wyborów, przejść, skutków ani warunków z wydanej wersji. Zapisy graczy przechowują numery wyborów. Pilnuje tego kontrakt, który zatrzymuje budowanie gry.
 
 ## 3. Jak pisać questy
 
@@ -101,7 +109,8 @@ Wszystkie podane pola muszą być spełnione. Alternatywę zapisuje `"any": [war
 | `house` | `["sol"]` | Jeden z domów |
 | `flagsAll`, `flagsAny`, `flagsNone` | `["reported"]` | Wszystkie, dowolna, żadna z flag |
 | `quest` | `{"id": "clock", "ending": "off"}` | Quest skończył się tym zakończeniem |
-| `rel` | `{"mira": {"trust": 4}}` | `trust`, `respect` lub `fear` co najmniej |
+| `rel` | `{"luna": {"trust": 4}}` | `trust`, `respect` lub `fear` co najmniej |
+| `relMax` | `{"harry": {"trust": -2}}` | To samo, ale najwyżej tyle |
 | `moral` | `{"honesty": 3}` | Charakter co najmniej, −20 do 20 |
 | `suspicionMin` | `6` | Podejrzenia o czarną magię |
 | `attr` | `{"empathy": 5}` | Cecha co najmniej; start 3–4, wysoka 6 |
@@ -123,7 +132,7 @@ Nowa flaga ma postać `q-<id questa>-<nazwa>`. Ktoś musi ją czytać albo `note
 ## 5. Dozwolone identyfikatory
 
 - **Osoby (`giver`):** `mira` Neville, `dorian` Draco, `rook` Lupin, `marrin` Flitwick, `wray` McGonagall, `brant` Sprout, `crewe` Snape, `quill` Binns, `hermione`, `harry`, `ron`, `ginny`, `fred`, `percy`, `cho`, `cedric`, `luna`, `pomfrey`, `nick`, `dumbledore`, `hagrid`, `dobby`.
-- **Relacje (`rel`):** `mira`, `dorian`, `warden` (Lupin). **Mentorzy:** `rook`, `marrin`, `wray`, `brant`, `crewe`, `quill`.
+- **Relacje (`rel`, `relMax`), od −20 do 20:** `mira`, `dorian`, `warden` (Lupin), `harry`, `hermione`, `ron`, `ginny`, `fred`, `luna`, `cedric`, `cho`, `dumbledore`. Strach jest osobną wartością, a nie brakiem zaufania. **Mentorzy:** `rook`, `marrin`, `wray`, `brant`, `crewe`, `quill`.
 - **Lokacje:** `hall` Wielka Sala, `library` Biblioteka, `court` Dziedziniec, `crypt` Krypta (wymaga `stageMin` 3), `dorm` Pokój wspólny, `classroom` Sala Zaklęć, `greenhouse` Szklarnie, `dungeon` Sala Eliksirów.
 - **Domy:** `veyr` Slytherin, `aster` Ravenclaw, `thorn` Gryffindor, `sol` Hufflepuff.
 - **Cechy:** `power` Moc, `control` Kontrola, `mind` Intelekt, `resolve` Determinacja, `empathy` Empatia, `perception` Percepcja.
@@ -151,13 +160,14 @@ Nowa flaga ma postać `q-<id questa>-<nazwa>`. Ktoś musi ją czytać albo `note
 
 **Flagi fabuły głównej:** `reported`, `peaceful`, `shadow-defeated`, `council-truth`, `council-secret`, `chapter2-truth`, `chapter2-secret`, `chapter2-friend`, `house-virtue`, `house-temptation`, `dark-used`, `dark-exposed`, `detention-served`, `dorian-letter`, `second-sign`, `sentinel-name`, `rook-hint`, `library-arson`, `knot-rook`, `knot-alone`, `knot-friends`, `knot-done`, `knot-sealed`, `knot-shared`, `knot-kept`, `duel-win`, `tour-won`, `mentor-graduate`, `runes-read`. Quest może je czytać, ale nie może ich ustawiać.
 
-Identyfikatory i zakończenia wszystkich 56 questów są w `content/quests`. Wzorem jakości są pakiety 11–14. Dobry punkt odniesienia dla długiego questa to `v6-neville-trust`.
+Identyfikatory i zakończenia wszystkich 56 questów są w `content/quests`. Wzorem jakości są pakiety 01–14 w wersji 0.7.0. Dobry punkt odniesienia dla długiego questa to `v6-neville-trust`.
 
 ## 6. Jak oddać pracę
 
 1. Najpierw plan: osoba, pragnienie, dylemat, odkrycie i powiązania każdego questa. Zatwierdza go Enco.
 2. Potem pakiety po 4 questy, każdy w osobnej gałęzi i Pull Requeście z samym plikiem JSON. Niczego nie scalaj.
-3. Sprawdzenie treści: `npm run check:quests`. Pełny test: `npm test`. Zestawienie: `npm run audit:quests`.
+3. Do każdego nowego questa podaj kategorię dziennika: główna historia, tajemnice, towarzysze, dom albo poboczne, oraz po jednym zdaniu na zakończenie, które osoba zapamięta (ekran Relacje).
+4. Sprawdzenie treści: `npm run check:quests`. Pełny test: `npm test`. Zestawienie: `npm run audit:quests`.
 
 Przed oddaniem sprawdź:
 

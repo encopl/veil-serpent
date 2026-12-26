@@ -1,10 +1,11 @@
 /** Walidator pakietów questów. Uruchamia go `npm run build` i testy, do paczki gry nie trafia. Zwraca listę problemów po polsku. */
-import {ATTRS,HOUSES,LOCATIONS,MORALS,NPCS,SPELLS,type SpellId} from './data';
+import {ATTRS,HOUSES,LOCATIONS,MORALS,SPELLS,type SpellId} from './data';
 import {SUBJECT_IDS} from './curriculum';
 import {ENEMIES} from './enemies';
 import {MENTOR_IDS} from './mentors';
 import {PEOPLE} from './people';
 import {RULES,SCHOOL_YEAR} from './spellcraft';
+import {ACQUAINTANCES} from './social';
 import {SPEC_IDS} from './specializations';
 import {TALENT_IDS} from './talents';
 import type {Condition,Quest,QuestEffects} from './quests';
@@ -14,10 +15,20 @@ export const LIMITS={title:40,choice:45,desc:60,text:[200,600],result:[100,350]}
 /** Najwięcej punktów domu, jakie może dać jedna droga przez quest. */
 export const MAX_PATH_POINTS=10;
 const DATA_KEYS={quest:['id','title','size','giver','summary','start','first','entries','steps','endings','notes'],step:['id','location','title','text','variants','choices'],choice:['title','desc','result','next','fight','need','spell','effects'],ending:['id','title','text','effects']};
-const CONDITION_KEYS=['stageMin','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','rel','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust'];
+const CONDITION_KEYS=['stageMin','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','rel','relMax','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust'];
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
-export function questProblems(quests:readonly Quest[],strictFrom='v6-'):string[]{
+/** Questy z 0.5.0 rozbudowane w 0.7.0. Obowiązują je te same wymagania co questy z 0.6.0. */
+export const EXTENDED:readonly string[]=[
+ 'ash','portrait','page','clock','armour','name','memories','mark','chronicle','letter',
+ 'courage','privilege','knowledge','justice','duel','shield','fear','chess','prefect','table',
+ 'wound','seed','recipe','flitwick','transfiguration','diagnosis','repair','margin','creature','plants',
+ 'prank','rat','book','shoes','dobby','surname','sealed','shared','kept','reputation',
+];
+export const isStrict=(id:string)=>/^v\d+-/.test(id)||EXTENDED.includes(id);
+/** Najkrótsza i najdłuższa dozwolona droga w scenach. */
+export const PATH_SCENES={short:[1,2],medium:[3,4],long:[5,7]} as const;
+export function questProblems(quests:readonly Quest[]):string[]{
  const out:string[]=[],byId=new Map(quests.map(q=>[q.id,q])),made=new Map<string,string>(),used=new Set<string>();
  const say=(at:string,text:string)=>void out.push(at+': '+text);
  const extra=(at:string,o:unknown,keys:readonly string[])=>{if(!obj(o)){say(at,'to nie jest obiekt');return false}for(const k of Object.keys(o))if(!keys.includes(k))say(at,'nieznane pole '+k);return true};
@@ -37,20 +48,20 @@ export function questProblems(quests:readonly Quest[],strictFrom='v6-'):string[]
   scale(at,'mastery',c.mastery,Object.keys(SPELLS),0,100);for(const k of Object.keys(c.mastery??{}))taught(at,k);
   scale(at,'affinity',c.affinity,SPEC_IDS,1,100);scale(at,'mentorTrust',c.mentorTrust,MENTOR_IDS,-10,20);
   if(c.talent!==undefined&&!(TALENT_IDS as readonly string[]).includes(c.talent))say(at,'nieznany talent '+c.talent);
-  if(c.rel!==undefined){if(!obj(c.rel))say(at,'rel musi być obiektem');else for(const [n,r] of Object.entries(c.rel)){if(!Object.hasOwn(NPCS,n))say(at,'rel: nieznana postać '+n);scale(at,'rel.'+n,r,['trust','respect','fear'],-20,20)}}
+  for(const key of ['rel','relMax'] as const){const list=c[key];if(list===undefined)continue;if(!obj(list))say(at,key+' musi być obiektem');else for(const [n,r] of Object.entries(list)){if(!(ACQUAINTANCES as readonly string[]).includes(n))say(at,key+': nieznana postać '+n);scale(at,key+'.'+n,r,['trust','respect','fear'],-20,20)}}
   if(c.any!==undefined){if(!Array.isArray(c.any)||!c.any.length)say(at,'any musi być niepustą listą');else c.any.forEach((x,i)=>condition(at+' any['+i+']',x))}
  }
  function effects(at:string,q:Quest,e:QuestEffects|undefined){
   if(e===undefined||!extra(at,e,['flags','points','moral','rel','mentor']))return;
   if(e.points!==undefined&&!int(e.points,-MAX_PATH_POINTS,MAX_PATH_POINTS))say(at,'points poza zakresem');
   scale(at,'moral',e.moral,Object.keys(MORALS),-3,3);scale(at,'mentor',e.mentor,MENTOR_IDS,-3,3);
-  for(const [n,r] of Object.entries(e.rel??{})){if(!Object.hasOwn(NPCS,n))say(at,'rel: nieznana postać '+n);scale(at,'rel.'+n,r,['trust','respect','fear'],-3,3)}
+  for(const [n,r] of Object.entries(e.rel??{})){if(!(ACQUAINTANCES as readonly string[]).includes(n))say(at,'rel: nieznana postać '+n);scale(at,'rel.'+n,r,['trust','respect','fear'],-3,3)}
   for(const f of e.flags??[]){if(!f.startsWith('q-'+q.id+'-'))say(at,'flaga spoza przestrzeni questa: '+f);made.set(f,q.id)}
  }
  const text=(at:string,v:unknown,max:number,min=1)=>{const n=typeof v==='string'?[...v].length:0;if(n<min||n>max)say(at,'długość '+n+' poza zakresem '+min+'..'+max)};
  if(byId.size!==quests.length)say('questy','powtórzony identyfikator');
  for(const q of quests){
-  const strict=q.id.startsWith(strictFrom);extra(q.id,q,DATA_KEYS.quest);if(!/^[a-z0-9-]+$/.test(q.id))say(q.id,'niedozwolony identyfikator');
+  const strict=isStrict(q.id);extra(q.id,q,DATA_KEYS.quest);if(!/^[a-z0-9-]+$/.test(q.id))say(q.id,'niedozwolony identyfikator');
   text(q.id+' title',q.title,LIMITS.title);text(q.id+' summary',q.summary,220);if(!Object.hasOwn(PEOPLE,q.giver))say(q.id,'nieznana osoba '+q.giver);if(!['short','medium','long'].includes(q.size))say(q.id,'nieznany rozmiar');
   condition(q.id+' start',q.start);const steps=new Map(q.steps.map(s=>[s.id,s])),ends=new Set(q.endings.map(e=>e.id));
   if(steps.size!==q.steps.length||ends.size!==q.endings.length)say(q.id,'powtórzona scena albo zakończenie');
@@ -58,7 +69,7 @@ export function questProblems(quests:readonly Quest[],strictFrom='v6-'):string[]
   const roots=[q.first,...(q.entries??[]).map(e=>e.step)];roots.forEach(r=>{if(!steps.has(r))say(q.id,'nieznana pierwsza scena '+r)});(q.entries??[]).forEach((e,i)=>{extra(q.id+' entries['+i+']',e,['when','step']);condition(q.id+' entries['+i+']',e.when)});
   for(const s of q.steps){
    const at=q.id+'/'+s.id;extra(at,s,DATA_KEYS.step);if(!Object.hasOwn(LOCATIONS,s.location))say(at,'nieznana lokacja '+s.location);if(s.location==='crypt'&&!((q.start.stageMin??0)>=3))say(at,'krypta wymaga stageMin 3');
-   text(at+' title',s.title,LIMITS.title);text(at+' text',s.text,LIMITS.text[1],LIMITS.text[0]);s.variants?.forEach((v,i)=>{extra(at+' variant '+i,v,['when','text']);condition(at+' variant '+i,v.when);text(at+' variant '+i,v.text,LIMITS.text[1],LIMITS.text[0])});
+   text(at+' title',s.title,LIMITS.title);text(at+' text',s.text,LIMITS.text[1],LIMITS.text[0]);s.variants?.forEach((v,i)=>{extra(at+' variant '+i,v,['when','text']);condition(at+' variant '+i,v.when);text(at+' variant '+i,v.text,LIMITS.text[1],LIMITS.text[0]);if(strict&&v.text.includes(s.text.slice(0,120)))say(at+' variant '+i,'powtarza tekst sceny zamiast go zastąpić')});
    if(s.choices.length<2||s.choices.length>(strict?4:5))say(at,'liczba wyborów: '+s.choices.length);if(!s.choices.some(c=>!c.need&&!c.spell&&!c.fight))say(at,'brak wyboru bez warunków');
    s.choices.forEach((c,i)=>{const w=at+' wybór '+i;extra(w,c,DATA_KEYS.choice);text(w+' title',c.title,LIMITS.choice);text(w+' desc',c.desc,LIMITS.desc);text(w+' result',c.result,LIMITS.result[1],LIMITS.result[0]);if(c.need)condition(w,c.need);effects(w,q,c.effects);
     if(c.spell!==undefined){if(!Object.hasOwn(SPELLS,c.spell))say(w,'nieznane zaklęcie '+c.spell);else taught(w,c.spell)}
@@ -73,12 +84,12 @@ export function questProblems(quests:readonly Quest[],strictFrom='v6-'):string[]
    for(const c of steps.get(t)?.choices??[])for(const n of c.fight?[c.fight.win,c.fight.lose]:c.next?[c.next]:[])walk(n,[...path,t],points+(c.effects?.points??0))};
   roots.forEach(r=>walk(r,[],0));for(const s of q.steps)if(!seen.has(s.id))say(q.id,'nieosiągalna scena '+s.id);for(const e of ends)if(!seen.has('end:'+e))say(q.id,'nieosiągalne zakończenie '+e);
   if(strict){
-   if(q.endings.length<3)say(q.id,'mniej niż trzy zakończenia');const [a,b]=q.size==='long'?[5,7]:[3,4];if(span[0]<a||span[1]>b)say(q.id,'droga ma '+span.join('–')+' scen zamiast '+a+'–'+b);
-   if(!q.steps.some(s=>!s.choices.some(c=>c.next?.startsWith('end:'))&&new Set(s.choices.flatMap(c=>c.fight?[c.fight.win,c.fight.lose]:[c.next])).size>1))say(q.id,'brak rzeczywistego rozgałęzienia');
+   if(q.endings.length<(q.size==='short'?2:3))say(q.id,'za mało zakończeń');const [a,b]=PATH_SCENES[q.size];if(span[0]<a||span[1]>b)say(q.id,'droga ma '+span.join('–')+' scen zamiast '+a+'–'+b);
+   if(q.size!=='short'&&!q.steps.some(s=>!s.choices.some(c=>c.next?.startsWith('end:'))&&new Set(s.choices.flatMap(c=>c.fight?[c.fight.win,c.fight.lose]:[c.next])).size>1))say(q.id,'brak rzeczywistego rozgałęzienia');
   }
  }
  for(const f of used)if(!made.has(f))say('flagi','nikt nie ustawia '+f);
- for(const [f,id] of made)if(id.startsWith(strictFrom)&&!used.has(f)&&!byId.get(id)!.notes?.includes(f))say(id,'flaga '+f+' nie ma odbiorcy ani opisu w notes');
+ for(const [f,id] of made)if(isStrict(id)&&!used.has(f)&&!byId.get(id)!.notes?.includes(f))say(id,'flaga '+f+' nie ma odbiorcy ani opisu w notes');
  // Cykl zależności: quest, który pośrednio czeka na własne zakończenie, nigdy się nie zacznie.
  const waits=(c:Condition):string[]=>[...(c.quest?[c.quest.id]:[]),...(c.any??[]).flatMap(waits),...[...(c.flagsAll??[]),...(c.flagsAny??[])].flatMap(f=>made.has(f)?[made.get(f)!]:[])];
  const chain=(id:string,path:readonly string[]):void=>{if(path.includes(id)){say(path[0],'cykl zależności: '+[...path,id].join(' → '));return}const q=byId.get(id);if(q)for(const x of new Set(waits(q.start)))chain(x,[...path,id])};
