@@ -1,20 +1,27 @@
 /** Silnik questów z pakietów `content/quests`. Treść jest danymi, a ten moduł jako jedyny zmienia stan questa. */
-import {LOCATIONS,MORALS,NPCS,SPELLS,type House,type Location,type Moral,type Npc,type SpellId} from './data';
+import {ATTRS,LOCATIONS,MORALS,NPCS,SPELLS,type Attribute,type House,type Location,type Moral,type Npc,type SpellId} from './data';
 import {DAY,WEEK} from './calendar';
 import {beginCombat} from './combat';
+import {SUBJECTS,type SubjectId} from './curriculum';
 import {darkOf} from './darkArts';
-import {ensureSchool} from './education';
-import type {EnemyId} from './enemies';
+import {ensureSchool,progress} from './education';
+import {ENEMIES,type EnemyId} from './enemies';
+import {armed} from './encounters';
 import {busy,clamp,flag,moral,note,rel,step as pass,xp,type Player,type Relation} from './engine';
-import {MENTORS,addTrust,type MentorId} from './mentors';
+import {MENTORS,addTrust,mentorTrust,type MentorId} from './mentors';
 import type {PersonId} from './people';
-export type Condition={stageMin?:number;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};rel?:Partial<Record<Npc,Partial<Relation>>>;any?:readonly Condition[]};
+import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
+import {TALENTS,hasTalent,type TalentId} from './talents';
+/** Rozwój postaci: gracz widzi te progi, dlatego niespełniona opcja jest pokazana razem z powodem. */
+export type Growth={attr?:Partial<Record<Attribute,number>>;levelMin?:number;lessons?:Partial<Record<SubjectId,number>>;knowledge?:Partial<Record<SubjectId,number>>;practice?:Partial<Record<SubjectId,number>>;/** Wymaga znajomości czaru, także przy progu 0. */mastery?:Partial<Record<SpellId,number>>;talent?:TalentId;affinity?:Partial<Record<SpecId,number>>;mentorTrust?:Partial<Record<MentorId,number>>};
+/** Wszystkie pola naraz (AND). Alternatywy zapisuje `any`. */
+export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};rel?:Partial<Record<Npc,Partial<Relation>>>;any?:readonly Condition[]};
 export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Npc,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>};
 export type QuestChoice={title:string;desc:string;result:string;next?:string;fight?:{enemy:EnemyId;win:string;lose:string};need?:Condition;spell?:SpellId;effects?:QuestEffects};
 export type QuestStep={id:string;location:Location;title:string;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
 export type QuestEnding={id:string;title:string;text:string;effects?:QuestEffects};
 export type QuestSize='short'|'medium'|'long';
-export type Quest={id:string;title:string;size:QuestSize;giver:PersonId;summary:string;start:Condition;first:string;steps:readonly QuestStep[];endings:readonly QuestEnding[];notes?:string};
+export type Quest={id:string;title:string;size:QuestSize;giver:PersonId;summary:string;start:Condition;first:string;/** Inna pierwsza scena zależna od przeszłości. Pierwszy spełniony wpis zastępuje `first`. */entries?:readonly {when:Condition;step:string}[];steps:readonly QuestStep[];endings:readonly QuestEnding[];notes?:string};
 /** `step` wskazuje bieżącą scenę, a null oznacza ukończenie. `choices` to `<krok>:<numer>`. Dni liczone od 1. */
 export type QuestRecord={step:string|null;choices:string[];ending?:string;started:number;day:number};
 export type QuestRecords=Record<string,QuestRecord>;
@@ -27,24 +34,54 @@ export const questRecord=(p:Player,id:string):QuestRecord|undefined=>p.quests&&O
 export const QUEST_XP:Record<QuestSize,number>={short:8,medium:16,long:30};
 /** Walka w queście nosi identyfikator wyboru, więc zapisany pojedynek zna swoją kontynuację. */
 const FIGHT='q:';
-export function meets(p:Player,c:Condition|undefined):boolean{
- if(!c)return true;
+const each=<K extends string>(r:Partial<Record<K,number>>|undefined)=>Object.entries(r??{}) as [K,number][];
+/** Progi rozwoju z warunku, gotowe do pokazania graczowi. Wyłącznie odczyt istniejącego stanu. */
+function growth(p:Player,c:Growth):{ok:boolean;text:string}[]{
+ const out:{ok:boolean;text:string}[]=[],need=(ok:boolean,text:string)=>void out.push({ok,text});
+ for(const [k,n] of each(c.attr))need(p.attrs[k]>=n,ATTRS[k]+' '+n);
+ if(c.levelMin!==undefined)need(p.level>=c.levelMin,'poziom '+c.levelMin);
+ for(const [k,n] of each(c.lessons))need(progress(p,k).lessons>=n,'lekcje: '+SUBJECTS[k].name+' '+n);
+ for(const [k,n] of each(c.knowledge))need(progress(p,k).knowledge>=n,'wiedza: '+SUBJECTS[k].name+' '+n);
+ for(const [k,n] of each(c.practice))need(progress(p,k).practice>=n,'praktyka: '+SUBJECTS[k].name+' '+n);
+ for(const [k,n] of each(c.mastery))need(p.spells[k]!==undefined&&p.spells[k]!>=n,p.spells[k]===undefined?'poznane zaklęcie '+SPELLS[k].name+(n?' i opanowanie '+n:''):'opanowanie '+SPELLS[k].name+' '+n);
+ if(c.talent)need(hasTalent(p,c.talent),'talent '+TALENTS[c.talent].name);
+ for(const [k,n] of each(c.affinity))need(affinity(p,k)>=n,'biegłość: '+SPECIALIZATIONS[k].name+' '+n);
+ for(const [k,n] of each(c.mentorTrust))need(mentorTrust(p,k)>=n,'zaufanie: '+MENTORS[k].name+' '+n);
+ return out;
+}
+const growthGaps=(p:Player,c:Growth)=>growth(p,c).flatMap(g=>g.ok?[]:[g.text]);
+/** Cechy i umiejętności, dzięki którym opcja jest otwarta. Dla spełnionej alternatywy tylko te z niej. */
+export function strengths(p:Player,c:Condition|undefined):string[]{
+ if(!c||!meets(p,c))return [];const best=c.any?.find(x=>meets(p,x));return [...growth(p,c).map(g=>g.text),...strengths(p,best)];
+}
+/** Warunki fabularne: przeszłość, charakter i relacje. O ich niespełnieniu gracz się nie dowiaduje. */
+function storyMet(p:Player,c:Condition):boolean{
  return (c.stageMin===undefined||p.stage>=c.stageMin)&&(c.monthFrom===undefined||p.time>=c.monthFrom*WEEK)&&(c.suspicionMin===undefined||darkOf(p).suspicion>=c.suspicionMin)
   &&(!c.house||c.house.includes(p.house))&&(!c.flagsAll||c.flagsAll.every(f=>p.flags.includes(f)))&&(!c.flagsAny||c.flagsAny.some(f=>p.flags.includes(f)))
-  &&(!c.quest||questRecord(p,c.quest.id)?.ending===c.quest.ending)&&(!c.any||c.any.some(x=>meets(p,x)))
+  &&(!c.flagsNone||!c.flagsNone.some(f=>p.flags.includes(f)))&&each(c.moral).every(([k,n])=>p.morals[k]>=n)
+  &&(!c.quest||questRecord(p,c.quest.id)?.ending===c.quest.ending)
   &&(!c.rel||(Object.entries(c.rel) as [Npc,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>p.rels[who][k]>=v)));
 }
+export const meets=(p:Player,c:Condition|undefined):boolean=>!c||(storyMet(p,c)&&!growthGaps(p,c).length&&(!c.any||c.any.some(x=>meets(p,x))));
+/** Powód niespełnienia: null, gdy warunek jest spełniony, `hidden`, gdy zdradziłby fabułę, a w pozostałych przypadkach tekst progów. */
+export function whyNot(p:Player,c:Condition|undefined):string|null|typeof HIDDEN{
+ if(!c||meets(p,c))return null;if(!storyMet(p,c))return HIDDEN;
+ const gaps=growthGaps(p,c);if(c.any&&!c.any.some(x=>meets(p,x))){const open=c.any.map(x=>whyNot(p,x)).filter((x):x is string=>typeof x==='string');if(!open.length)return HIDDEN;gaps.push(open.join(' albo '))}
+ return gaps.join(', ');
+}
+export const HIDDEN=Symbol('hidden');
 export type QuestStatus='hidden'|'available'|'active'|'finished';
 export function questStatus(p:Player,q:Quest):QuestStatus{
  const r=questRecord(p,q.id);if(r)return r.step===null?'finished':'active';
  return meets(p,q.start)?'available':'hidden';
 }
 export const questsWith=(p:Player,status:QuestStatus)=>QUESTS.filter(q=>questStatus(p,q)===status);
+export const entryStep=(p:Player,q:Quest)=>q.entries?.find(e=>meets(p,e.when))?.step??q.first;
 /** Scena do rozegrania: bieżąca albo pierwsza, jeżeli quest dopiero czeka. */
-export function questScene(p:Player,q:Quest):QuestStep|undefined{const s=questStatus(p,q);return s==='available'?stepOf(q,q.first):s==='active'?stepOf(q,questRecord(p,q.id)!.step!):undefined}
+export function questScene(p:Player,q:Quest):QuestStep|undefined{const s=questStatus(p,q);return s==='available'?stepOf(q,entryStep(p,q)):s==='active'?stepOf(q,questRecord(p,q.id)!.step!):undefined}
 export const sceneText=(p:Player,s:QuestStep)=>s.variants?.find(v=>meets(p,v.when))?.text??s.text;
-/** Opcja z niespełnionym warunkiem jest dodatkiem, o którym gracz nie wie, więc UI jej nie pokazuje. */
-export const choiceVisible=(p:Player,c:QuestChoice)=>meets(p,c.need);
+/** Opcja z niespełnionym warunkiem fabularnym jest ukryta. Opcja, której brakuje tylko rozwoju, jest widoczna z powodem blokady. */
+export const choiceVisible=(p:Player,c:QuestChoice)=>whyNot(p,c.need)!==HIDDEN;
 /** Akcja `q:<quest>:<krok>:<numer wyboru>`. Krok w akcji sprawia, że powtórzone dotknięcie nic nie robi. */
 function parse(action:string){const [,id,step,n]=action.split(':'),q=questOf(id??''),s=q&&stepOf(q,step??'');return {q,s,n,c:s&&/^\d$/.test(n??'')?s.choices[Number(n)]:undefined}}
 export function questBlocked(p:Player,action:string):string|null{
@@ -53,15 +90,18 @@ export function questBlocked(p:Player,action:string):string|null{
  const status=questStatus(p,q);if(status==='finished')return 'Quest ukończony.';if(status==='hidden')return 'Jeszcze niedostępne.';
  if(questScene(p,q)!==s)return 'Ta scena już minęła.';if(!choiceVisible(p,c))return 'Jeszcze niedostępne.';
  if(p.location!==s.location)return 'Udaj się: '+LOCATIONS[s.location].name+'.';
- if(c.spell){if(p.spells[c.spell]===undefined)return 'Nie znasz zaklęcia '+SPELLS[c.spell].name+'.';if(p.mana<SPELLS[c.spell].cost)return 'Wymaga '+SPELLS[c.spell].cost+' EM.'}
- return c.fight&&p.hp<1?'Najpierw odpocznij.':null;
+ const gap=whyNot(p,c.need);if(gap)return 'Wymaga: '+String(gap)+'.';
+ if(c.spell){if(p.spells[c.spell]===undefined)return 'Nie znasz zaklęcia '+SPELLS[c.spell].name+'.';if(p.mana<SPELLS[c.spell].cost)return 'Za mało energii: '+SPELLS[c.spell].name+' wymaga '+SPELLS[c.spell].cost+' EM, masz '+p.mana+'.'}
+ if(c.fight){if(p.hp<1)return 'Najpierw odpocznij.';if(ENEMIES[c.fight.enemy].tier>1&&!armed(p))return 'Najpierw poznaj zaklęcie, które rani.'}
+ return null;
 }
 const signed=(n:number)=>(n>0?'+':'−')+Math.abs(n);
 /** Wykonuje skutki i zwraca ich opis. Flagi zostają ukryte. */
 function apply(q:Player,quest:string,e:QuestEffects|undefined):string[]{
  const out:string[]=[];if(!e)return out;
  for(const f of e.flags??[])flag(q,f);
- if(e.points){const l=ensureSchool(q).ledger,k='quest:'+quest;l[k]=clamp((l[k]??0)+e.points,-50,50);out.push('punkty domu '+signed(e.points))}
+ // Rozstrzygnięty Puchar jest historią, więc późniejsze questy nie dopisują punktów.
+ if(e.points&&!q.school?.cup){const l=ensureSchool(q).ledger,k='quest:'+quest;l[k]=clamp((l[k]??0)+e.points,-50,50);out.push('punkty domu '+signed(e.points))}
  for(const [k,v] of Object.entries(e.moral??{}) as [Moral,number][]){moral(q,k,v);out.push(MORALS[k].toLowerCase()+' '+signed(v))}
  for(const [who,r] of Object.entries(e.rel??{}) as [Npc,Partial<Relation>][])for(const [k,v] of Object.entries(r) as [keyof Relation,number][]){rel(q,who,k,v);out.push(({trust:'zaufanie',respect:'respekt',fear:'strach'})[k]+': '+NPCS[who].name+' '+signed(v))}
  for(const [m,v] of Object.entries(e.mentor??{}) as [MentorId,number][]){addTrust(q,m,v);out.push('zaufanie: '+MENTORS[m].name+' '+signed(v))}

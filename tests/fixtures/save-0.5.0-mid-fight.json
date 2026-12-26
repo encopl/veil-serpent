@@ -1,0 +1,219 @@
+{
+ "format": "veil-save",
+ "version": 1,
+ "player": {
+  "schema": 1,
+  "id": "fixture-050-walka",
+  "name": "Zapis walka",
+  "portrait": 1,
+  "house": "sol",
+  "origin": "ordinary",
+  "wand": "ash",
+  "level": 6,
+  "xp": 40,
+  "points": 0,
+  "attrs": {
+   "power": 3,
+   "control": 4,
+   "mind": 4,
+   "resolve": 3,
+   "empathy": 4,
+   "perception": 4
+  },
+  "morals": {
+   "compassion": 0,
+   "ambition": 0,
+   "honesty": 3,
+   "loyalty": 0,
+   "cruelty": 0,
+   "law": 0,
+   "power": 0,
+   "sacrifice": 0
+  },
+  "rels": {
+   "mira": {
+    "trust": 0,
+    "respect": 1,
+    "fear": 0
+   },
+   "dorian": {
+    "trust": 0,
+    "respect": 0,
+    "fear": 0
+   },
+   "warden": {
+    "trust": 0,
+    "respect": 0,
+    "fear": 0
+   }
+  },
+  "hp": 45,
+  "mana": 36,
+  "coins": 25,
+  "time": 205,
+  "location": "court",
+  "stage": 10,
+  "route": "none",
+  "spells": {
+   "light": 45,
+   "levitate": 20,
+   "flame": 15,
+   "ward": 30,
+   "repair": 30,
+   "spark": 5
+  },
+  "flags": [
+   "crypt-open",
+   "reported",
+   "chapter2-truth",
+   "knot-sealed",
+   "knot-done",
+   "library-arson",
+   "library-arson",
+   "q-ash-2",
+   "q-portrait-1",
+   "q-portrait-2",
+   "q-armour-1"
+  ],
+  "items": {
+   "robe": 1,
+   "tonic": 1
+  },
+  "combat": {
+   "hp": 35,
+   "max": 35,
+   "turn": 1,
+   "intent": "strike",
+   "guard": false,
+   "log": [
+    "Lupin odsuwa pozostałych od zbroi i ustala miejsce przerwania próby. Zbroja unosi miecz; walka zaczyna się, zanim zdąży wykonać pierwszy ruch.",
+    "Przyłbica opada z trzaskiem."
+   ],
+   "kind": "armour",
+   "once": [],
+   "foe": {},
+   "me": {},
+   "focus": 1,
+   "far": false,
+   "shell": 20,
+   "power": 2,
+   "seed": 3288780962,
+   "hidden": false,
+   "history": [],
+   "past": [],
+   "encounter": "q:armour:s2:2"
+  },
+  "journal": [
+   "Quest „Portret, który zapomniał”: Ostrożna notatka.",
+   "Quest „Popiół w bibliotece”: Naprawiona półka.",
+   "Profesor Lupin polecił Ci zbadać zaginioną księgę i nauczył Cię oświetlać drogę: Lumos.",
+   "Poznano: Lumos",
+   "Przybycie do Hogwartu."
+  ],
+  "updated": 1790000000000,
+  "study": {
+   "light": {
+    "sessions": 1,
+    "day": 1,
+    "found": true
+   }
+  },
+  "quests": {
+   "ash": {
+    "step": null,
+    "choices": [
+     "s1:1",
+     "s2:0",
+     "s3:0"
+    ],
+    "started": 50,
+    "day": 51,
+    "ending": "amends"
+   },
+   "portrait": {
+    "step": null,
+    "choices": [
+     "s1:0",
+     "s2:0",
+     "s3:0"
+    ],
+    "started": 51,
+    "day": 51,
+    "ending": "note"
+   },
+   "armour": {
+    "step": "s2",
+    "choices": [
+     "s1:0",
+     "s2:2"
+    ],
+    "started": 52,
+    "day": 52
+   }
+  },
+  "school": {
+   "subjects": {
+    "charms": {
+     "knowledge": 0,
+     "practice": 0,
+     "lessons": 0,
+     "studies": 0,
+     "drills": 0
+    },
+    "defence": {
+     "knowledge": 0,
+     "practice": 0,
+     "lessons": 0,
+     "studies": 0,
+     "drills": 0
+    },
+    "transfiguration": {
+     "knowledge": 0,
+     "practice": 0,
+     "lessons": 0,
+     "studies": 0,
+     "drills": 0
+    },
+    "herbology": {
+     "knowledge": 0,
+     "practice": 0,
+     "lessons": 0,
+     "studies": 0,
+     "drills": 0
+    },
+    "potions": {
+     "knowledge": 0,
+     "practice": 0,
+     "lessons": 0,
+     "studies": 0,
+     "drills": 0
+    },
+    "history": {
+     "knowledge": 0,
+     "practice": 0,
+     "lessons": 0,
+     "studies": 0,
+     "drills": 0
+    }
+   },
+   "exams": {
+    "theory": {
+     "attempts": 0,
+     "best": null,
+     "last": null
+    },
+    "practical": {
+     "attempts": 0,
+     "best": null,
+     "last": null
+    }
+   },
+   "ledger": {
+    "quest:ash": 3
+   },
+   "active": null,
+   "report": null,
+   "cup": null
+  }
+ }
+}

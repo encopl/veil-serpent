@@ -1,0 +1,30 @@
+/** Postacie do testów questów: rozwinięta i ustawiona pod konkretny warunek. */
+import {SUBJECT_IDS} from '../src/curriculum';
+import {ATTRS,SPELLS,type Attribute,type SpellId} from '../src/data';
+import {darkOf} from '../src/darkArts';
+import {ensureSchool} from '../src/education';
+import {maxHP,maxMana,type Player} from '../src/engine';
+import {mentorOf,type MentorId} from '../src/mentors';
+import {questOf,type Condition,type Quest} from '../src/quests';
+import {RULES,SCHOOL_YEAR} from '../src/spellcraft';
+/** Późny, dobrze rozwinięty uczeń pierwszego roku: spełnia progi atrybutów, nauki i zaklęć. */
+export function grown(source:Player):Player{
+ const p=structuredClone(source);p.level=12;for(const a of Object.keys(ATTRS) as Attribute[])p.attrs[a]=7;for(const s of Object.keys(SPELLS) as SpellId[])if(RULES[s].yearMin<=SCHOOL_YEAR)p.spells[s]=60;
+ const school=ensureSchool(p);for(const s of SUBJECT_IDS)school.subjects={...school.subjects,[s]:{...school.subjects[s],lessons:5,knowledge:80,practice:s==='history'?0:80}};p.hp=maxHP(p);p.mana=maxMana(p);return p;
+}
+/** Doprowadza postać do stanu, w którym warunek jest spełniony. Z `any` wybiera wskazaną gałąź. */
+export function satisfy(p:Player,c:Condition,branch=0):void{
+ if(c.quest){for(const e of questOf(c.quest.id)!.endings)p.flags=p.flags.filter(f=>!e.effects?.flags?.includes(f));(p.quests??={})[c.quest.id]={step:null,choices:[],ending:c.quest.ending,started:1,day:1};p.flags.push(...questOf(c.quest.id)!.endings.find(e=>e.id===c.quest!.ending)!.effects?.flags??[])}
+ p.flags.push(...(c.flagsAll??[]),...(c.flagsAny??[]).slice(0,1));p.flags=p.flags.filter(f=>!c.flagsNone?.includes(f));
+ if(c.house)p.house=c.house[0];for(const [k,v] of Object.entries(c.moral??{}))p.morals[k as keyof Player['morals']]=v;for(const [n,r] of Object.entries(c.rel??{}))Object.assign(p.rels[n as keyof Player['rels']],r);
+ if(c.suspicionMin!==undefined)p.dark={...darkOf(p),suspicion:c.suspicionMin};for(const [m,v] of Object.entries(c.mentorTrust??{}))(p.mentors??={})[m as MentorId]={...mentorOf(p,m as MentorId),trust:v};
+ if(c.talent)p.path={talents:[c.talent]};if(c.any)satisfy(p,c.any[branch]??c.any[0]);
+}
+/** Stany gry, które razem powinny pokazać każdą opcję i każdy wariant questa. */
+export function contexts(q:Quest,base:Player):Player[]{
+ const conditions=[...(q.entries??[]).map(e=>e.when),...q.steps.flatMap(s=>[...(s.variants??[]).map(v=>v.when),...s.choices.flatMap(c=>c.need?[c.need]:[])])];
+ // Warunki połączone: wejście do questa razem z późniejszym wariantem.
+ const roots=[undefined,...(q.entries??[]).map(e=>e.when)],out:Player[]=[];
+ for(const root of roots)for(const c of [undefined,...conditions])for(let i=0;i<(c?.any?.length??1);i++){const p=structuredClone(base);if(root)satisfy(p,root);if(c)satisfy(p,c,i);out.push(p)}
+ return out;
+}
