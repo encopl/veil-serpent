@@ -1,0 +1,9 @@
+Questy: 56, dane poprawne.
+ RUN  v5.1.2 /home/user/veil-serpent
+
+
+ Test Files  11 passed (11)
+      Tests  445 passed (445)
+   Start at  06:43:10
+   Duration  20.33s (tests 96%, transform 3%, import 2%)
+
