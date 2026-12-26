@@ -1,0 +1,1306 @@
+{
+ "package": 11,
+ "quests": [
+  {
+   "id": "v6-corridor",
+   "title": "Zakazany korytarz",
+   "size": "medium",
+   "giver": "harry",
+   "summary": "Za arkadą na dziedzińcu jest przejście, a w nim coś uderza. Harry chce wiedzieć co, zanim dowie się o tym cała szkoła.",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Trzy uderzenia i przerwa",
+     "text": "Harry odsuwa bluszcz za ostatnią arkadą. Pod nim jest szczelina, a w szczelinie chłód. „Posłuchaj”, mówi. Trzy uderzenia, przerwa, trzy uderzenia. „Ron twierdzi, że to coś, co prosi, żeby je wypuścić. Hermiona, że Ron za dużo je przed snem”. Harry próbuje się uśmiechnąć, ale nie zdejmuje ręki z różdżki. Najwyraźniej stoi tu nie pierwszy wieczór.",
+     "choices": [
+      {
+       "title": "Zapytaj Lupina o stare przejścia",
+       "desc": "Dorosły będzie wiedzieć, że tu jesteście",
+       "result": "Harry krzywi się na słowo „nauczyciel”, ale idzie z Tobą. Po drodze układa zdanie, które brzmi jak przypadkowe pytanie. Do Wielkiej Sali ma już trzy wersje i żadna nie brzmi przypadkowo.",
+       "next": "s2-hall"
+      },
+      {
+       "title": "Poszukaj planu tego skrzydła",
+       "desc": "Zamek ktoś kiedyś narysował",
+       "result": "Harry zasłania szczelinę bluszczem tak starannie, że od razu widać, gdzie jest. Poprawiasz jedną gałąź. Biblioteka zamyka się za godzinę, a plany leżą na najniższej półce, tam gdzie nikt się nie schyla.",
+       "next": "s2-lib"
+      },
+      {
+       "title": "Oświetl wnętrze szczeliny",
+       "desc": "Światło sięgnie dalej niż ręka",
+       "result": "Blask ślizga się po ścianie i zatrzymuje na znaku: młotek, fala i data. Nikt nie ryje daty na więzieniu. To podpis rzemieślnika. Harry wypuszcza powietrze, które trzymał chyba od poniedziałku.",
+       "next": "s2-lib",
+       "spell": "light",
+       "effects": {
+        "flags": [
+         "q-v6-corridor-sign"
+        ]
+       }
+      },
+      {
+       "title": "Przyjrzyj się progowi",
+       "desc": "Kurz bywa lepszym świadkiem niż uszy",
+       "result": "Kurz leży wszędzie poza wąską ścieżką przy ścianie. Małe stopy, zawsze te same, i krople wosku co dwa kroki. Ktoś tu przychodzi ze świecą i nie boi się uderzeń. Harry pierwszy raz mówi szeptem z grzeczności.",
+       "next": "s2-hall",
+       "need": {
+        "attr": {
+         "perception": 5
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v6-corridor-tracks"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-hall",
+     "location": "hall",
+     "title": "Lupin odkłada widelec",
+     "text": "Lupin słucha do końca, co u nauczycieli zdarza się rzadziej, niż powinno. „Trzy uderzenia i przerwa”, powtarza. „Rury grzewcze starego skrzydła tak robiły, kiedy ktoś zostawił zawór w pół obrotu. Potem przestały robić cokolwiek, bo pękły”. Patrzy na Harry’ego, potem na Ciebie. „Kto z was wchodził do środka?”",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-corridor-tracks"
+        ]
+       },
+       "text": "Lupin słucha o uderzeniach spokojnie. Dopiero przy śladach odkłada widelec. „Uderzenia to zawór ogrzewania, zostawiony w pół obrotu. Zna go każdy, kto uczył się tu dość dawno”, mówi. „Ale świeca i wydeptana ścieżka to coś innego. Zawór nie zapala świec”. Harry patrzy w stronę stołu pierwszorocznych i zaczyna liczyć, kogo nie ma na kolacji."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Powiedz, że jeszcze nikt",
+       "desc": "Prawda, choć niepełna: zamierzaliście",
+       "result": "„Jeszcze”, powtarza Lupin i prawie się uśmiecha. Rysuje na serwetce kratę i uchwyt, który trzeba obrócić do oporu. „Sprawdźcie tylko, czy to on. I wróćcie mi o tym powiedzieć”. Serwetka zostaje u Ciebie.",
+       "next": "s3",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        },
+        "flags": [
+         "q-v6-corridor-lupin"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj, dlaczego przejście zamknięto",
+       "desc": "Zanim odpowiesz, chcesz znać powód",
+       "result": "„Bo prowadziło dokładnie tam, dokąd uczniowie chcieli dojść po ciszy nocnej”, mówi Lupin. Zna tę trasę zaskakująco dobrze. Harry otwiera usta. Lupin wraca do zupy i pytanie zostaje niezadane.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-v6-corridor-lupin"
+        ]
+       }
+      },
+      {
+       "title": "Powiedz o śladach małych stóp",
+       "desc": "Ktoś może tam przychodzić sam",
+       "result": "Lupin odsuwa talerz. „Świeca i zawsze ta sama ścieżka”, mówi cicho. „Czyli nie wyprawa, tylko kryjówka”. Prosi, żebyście przed naprawą zostawili przy wejściu kartkę. Cokolwiek zrobicie, tamta osoba powinna dowiedzieć się pierwsza.",
+       "next": "s3",
+       "need": {
+        "flagsAll": [
+         "q-v6-corridor-tracks"
+        ]
+       },
+       "effects": {
+        "mentor": {
+         "rook": 1
+        },
+        "moral": {
+         "compassion": 1
+        },
+        "flags": [
+         "q-v6-corridor-lupin",
+         "q-v6-corridor-note"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-lib",
+     "location": "library",
+     "title": "Plan, którego nikt nie oddał",
+     "text": "Plan skrzydła ma w rogu pieczątkę „do zwrotu” i termin sprzed czterdziestu lat. Za arkadą biegnie wąski korytarz, a wzdłuż niego niebieska linia. Hermiona, która pojawiła się dokładnie wtedy, gdy padło słowo „plan”, stuka w nią palcem. „Ogrzewanie. A tu krata i uchwyt. Tylko że według tego rysunku korytarz jest zasypany”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-corridor-sign"
+        ]
+       },
+       "text": "Młotek, fala i data: znak ze szczeliny jest też na rogu planu. Hermiona prowadzi palcem po niebieskiej linii. „Cech instalatorów. Krata, uchwyt, zawór ogrzewania. Wasz potwór ma numer seryjny”. Potem marszczy brwi. Dopisek ołówkiem mówi, że zawór trzeba domykać co rok. Ostatnia kreska w rubryce ma cztery lata i nikt nie wie, ile jeszcze wytrzyma rura."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zaufaj planowi i szukaj uchwytu",
+       "desc": "Jeśli to zawór, da się go domknąć",
+       "result": "Przerysowujesz kratę i uchwyt. Harry wygląda na rozczarowanego przez dwie sekundy, a potem na kogoś, kto prześpi noc. „Rura”, mówi. „Boję się rury”. Hermiona taktownie szuka czegoś w torbie.",
+       "next": "s3"
+      },
+      {
+       "title": "Sprawdź, kto ostatni oglądał plan",
+       "desc": "Karta wypożyczeń zna nazwiska",
+       "result": "Na karcie nie ma nazwiska, tylko ołówkowy rysunek świecy, zrobiony niedawno. Ktoś szukał tego miejsca i nie chciał się podpisać. Harry prosi o pióro i dopisuje: „Idziemy naprawić zawór. Nie chcemy Cię wygonić”. Kartkę zabieracie, żeby położyć ją na miejscu.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-v6-corridor-note"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "court",
+     "title": "Uchwyt za kratą",
+     "text": "Szczelina wpuszcza Was bokiem. Po kilkunastu krokach korytarz kończy się kratą, a za nią drży żelazny uchwyt: trzy uderzenia, przerwa. Z łączenia rury kapie. Pod ścianą leży złożony koc, świeca i książka z biblioteki. Harry patrzy na koc dłużej niż na zawór. „Jak to zakręcimy, zrobi się tu cicho”, mówi. „I nikt nie będzie miał powodu tu nie wchodzić”.",
+     "choices": [
+      {
+       "title": "Otwórz kłódkę zaklęciem",
+       "desc": "Zwyczajny zamek, żadnych pieczęci",
+       "result": "Kłódka puszcza z westchnieniem kogoś, kto długo czekał na zmianę. We dwoje obracacie uchwyt do oporu. Uderzenia cichną. Zostaje kapanie, koc i cisza, w której słychać, że Harry już o czymś myśli.",
+       "next": "s4",
+       "spell": "unlock"
+      },
+      {
+       "title": "Zatrzymaj uchwyt tak jak zegar",
+       "desc": "Unieruchom mechanizm, nie rusz kłódki",
+       "result": "Z zegarem bliźniaków poszło tak samo: najpierw klin, potem szukanie sprężyny. Wsuwasz między pręty złożony plan i uchwyt staje w połowie uderzenia. Harry gwiżdże z uznaniem. Kłódka może sobie wisieć dalej.",
+       "next": "s4",
+       "need": {
+        "quest": {
+         "id": "clock",
+         "ending": "off"
+        }
+       }
+      },
+      {
+       "title": "Wezwij Percy’ego z kluczem",
+       "desc": "Prefekt ma klucze i dużo pytań",
+       "result": "Percy przychodzi z pękiem kluczy i miną człowieka, który od dawna czeka na taki korytarz. Zawór domyka w minutę. Potem zauważa koc. Wyjmuje notes, patrzy na Ciebie i jeszcze niczego nie zapisuje.",
+       "next": "s4-percy"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "court",
+     "title": "Co się robi z ciszą",
+     "text": "Zawór milczy. „Mógłbym tędy dojść do szklarni w cztery minuty”, mówi Harry niby do siebie. Słychać kroki. W świetle różdżki staje mała Puchonka ze świecą, widzi Was i natychmiast zaczyna przepraszać. Tłumaczy się, że w dormitorium jest głośno, a rura uderzała tak równo, że dało się przy niej czytać.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-corridor-note"
+        ]
+       },
+       "text": "Zawór milczy. Przy kocu leży Wasza kartka, a pod nią dopisana odpowiedź: „Dziękuję, że ktoś zapytał. Przychodzę tu czytać. W dormitorium jest głośno. Proszę nie mówić, że płaczę, bo nie płaczę”. Autorka stoi parę kroków dalej, mała Puchonka ze świecą. Nie ucieka. Harry czyta kartkę dwa razy i przestaje mówić o skrócie do szklarni."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-corridor-lupin"
+        ]
+       },
+       "text": "Zawór milczy. „Cztery minuty do szklarni”, mówi Harry rozmarzony, a potem przypomina sobie serwetkę Lupina. „Prosił, żeby mu powiedzieć”. W tej chwili w świetle różdżki staje mała Puchonka ze świecą i natychmiast zaczyna przepraszać. W dormitorium jest głośno, a przy tej rurze dało się czytać. Harry patrzy na Ciebie. Lupin spyta, co znaleźliście, a rura to już nie jest cała odpowiedź."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zanieś sprawę Lupinowi",
+       "desc": "Przejście zamknięte, dziewczynka wysłuchana",
+       "result": "Harry godzi się dopiero, gdy proponujesz, że to Puchonka powie, czego jej trzeba. Ona namyśla się nad tym bardzo poważnie. „Ciszy”, decyduje. „I żeby nikt nie pytał, czy mi smutno”.",
+       "next": "end:teacher"
+      },
+      {
+       "title": "Zapisz trasę tylko dla siebie",
+       "desc": "Nikt nie zyska skrótu, nikt nie straci kryjówki",
+       "result": "Obiecujesz, że od Ciebie nikt się nie dowie. Harry obiecuje to samo o sekundę za późno. Dziewczynka sprawdza wzrokiem Was oboje i rozkłada koc z miną gospodyni, która przyjmuje gości wyjątkowo.",
+       "next": "end:secret"
+      },
+      {
+       "title": "Pozwól Harry’emu korzystać ze skrótu",
+       "desc": "Pod warunkiem, że uzgodni to z Puchonką",
+       "result": "Negocjacje trwają kwadrans. Harry dostaje poniedziałki i czwartki, ona resztę tygodnia oraz prawo do powiedzenia „nie”. Podają sobie ręce z wielką powagą. O Lupinie nikt nie wspomina.",
+       "next": "end:harry"
+      }
+     ]
+    },
+    {
+     "id": "s4-percy",
+     "location": "court",
+     "title": "Notes Percy’ego",
+     "text": "„Nieużywany korytarz, nieszczelna rura, otwarty ogień”, wylicza Percy. Za jego plecami pojawia się mała Puchonka ze świecą i zamiera. Percy odwraca się. Przez chwilę widać, jak przegląda w pamięci regulamin i nie znajduje w nim punktu na taką okazję. „To Twoja książka?”, pyta wreszcie. „Dobra. Czytałem”. Notes wciąż jest otwarty.",
+     "choices": [
+      {
+       "title": "Poproś, by poszedł z tym do Lupina",
+       "desc": "Niech decyzja nie zależy od notesu",
+       "result": "Percy wyraźnie oddycha z ulgą, że nie musi decydować sam. W notesie zapisuje tylko: „zawór, naprawiony”. Koc składa osobiście, równo w kostkę, i oddaje dziewczynce razem z książką.",
+       "next": "end:teacher"
+      },
+      {
+       "title": "Namów go, by nie widział koca",
+       "desc": "Zawór trafi do raportu, człowiek nie",
+       "result": "„Prosisz prefekta, żeby czegoś nie zauważył”, mówi Percy powoli. Patrzy na świecę, na książkę i na zegarek. „Zrobiło się późno. O tej porze widzę bardzo słabo”. Uszy ma czerwone aż po czubki.",
+       "next": "end:secret",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "law": -1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "teacher",
+     "title": "Czytelnia przy rurze",
+     "text": "Lupin zamyka przejście i załatwia Puchonce klucz do małej czytelni nad kuchnią, gdzie rury mruczą całą zimę. Harry traci skrót. Tydzień później sam zanosi jej tam koc i udaje, że było mu po drodze.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "law": 1,
+       "compassion": 1
+      },
+      "mentor": {
+       "rook": 1
+      }
+     }
+    },
+    {
+     "id": "secret",
+     "title": "Notatka bez adresu",
+     "text": "Trasa istnieje w jednym egzemplarzu, w Twoich zapiskach. Zawór milczy, świeca pali się dalej. Czasem przy śniadaniu mała Puchonka unosi do Ciebie kubek, a Harry pyta, skąd się znacie. Wie skąd. Po prostu lubi pytać.",
+     "effects": {
+      "points": 1,
+      "moral": {
+       "loyalty": 1,
+       "law": -1
+      }
+     }
+    },
+    {
+     "id": "harry",
+     "title": "Poniedziałki i czwartki",
+     "text": "Umowa działa, dopóki Harry nie wraca z niej z błotem na szacie prosto na Lupina. Profesor pyta o drogę, Harry kręci, a Lupin patrzy nie na niego, tylko na Ciebie. Niczego nie zakazuje. Od tej pory pyta Cię o wszystko dwa razy.",
+     "effects": {
+      "moral": {
+       "loyalty": 2,
+       "law": -1
+      },
+      "mentor": {
+       "rook": -2
+      }
+     }
+    }
+   ],
+   "notes": "Zakończenie mówi, kto zna trasę: teacher (Lupin), secret (tylko gracz i Puchonka), harry (Harry, Lupin podejrzewa). Czyta je v6-guardian. Uderzenia to zawór ogrzewania, bez związku z Głosem."
+  },
+  {
+   "id": "v6-whisper-books",
+   "title": "Księgi, które szepczą",
+   "size": "medium",
+   "giver": "hermione",
+   "summary": "Książki w bibliotece powtarzają cudze zdania. Jedno z nich wystarczyło, by wskazać winnego.",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Zdanie cudzym głosem",
+     "text": "„Wiem, kto zabrał klucz”, mówi atlas gwiazd głosem Padmy Patil i zamyka się z trzaskiem. Hermiona nawet nie drgnie. „Od wczoraj. Słyszały to cztery osoby, a do obiadu wszyscy wiedzieli, że chodzi o Terry’ego Boota, bo siedział najbliżej”. Terry siedzi teraz sam przy oknie i od kwadransa nie przewrócił strony. Klucz do działu map nadal się nie znalazł.",
+     "choices": [
+      {
+       "title": "Zapytaj Padmę, co naprawdę mówiła",
+       "desc": "Głos jest jej, więc zdanie też",
+       "result": "Hermiona ma na liście siedem hipotez i ani razu nie wpisała „zapytać Padmę”. Patrzy na kartkę z urazą, po czym dopisuje to na samej górze i podkreśla. Dwa razy.",
+       "next": "s2-hall"
+      },
+      {
+       "title": "Spisz, co mówią inne tomy",
+       "desc": "Jedno zdanie to plotka, dziesięć to ślad",
+       "result": "Siadacie przy półce i czekacie. Zielnik narzeka głosem Snape’a na jakość pergaminu. Słownik pyta głosem Rona, czy to się je. Hermiona zapisuje wszystko, także to, z porządną datą i godziną.",
+       "next": "s2-shelf"
+      },
+      {
+       "title": "Posłuchaj, gdzie zdania się urywają",
+       "desc": "Echo też ma swoje zwyczaje",
+       "result": "Każde zdanie kończy się po tylu samych uderzeniach serca, w pół słowa albo w pół myśli. To nie wyznania, tylko ścinki: urok ma krótką pamięć. Hermiona patrzy na Ciebie jak na wyjątkowo udany przypis.",
+       "next": "s2-shelf",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "mind": 5
+          }
+         },
+         {
+          "knowledge": {
+           "charms": 25
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-whisper-books-cut"
+        ]
+       }
+      },
+      {
+       "title": "Unieś atlas ponad półkę",
+       "desc": "Sprawdź, czy mówi z dala od reszty",
+       "result": "Atlas odpływa w górę i milknie w połowie słowa. Opuszczasz go i natychmiast kończy zdanie. To nie książka mówi. Mówi półka, a książki tylko ruszają okładkami. Hermiona zagląda pod deskę i znajduje szczelinę.",
+       "next": "s2-shelf",
+       "spell": "levitate",
+       "effects": {
+        "flags": [
+         "q-v6-whisper-books-shelf"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-hall",
+     "location": "hall",
+     "title": "Reszta zdania",
+     "text": "Padma słucha z rosnącym przerażeniem. „Powiedziałam: wiem, kto zabrał klucz, Filch, wczoraj, do naprawy zamka. Mówiłam to do siostry”. Odkłada łyżkę. „Czyli Terry od wczoraj…” Nie kończy, bo tym razem naprawdę nie wie, jak skończyć. Po drugiej stronie stołu trzy osoby nagle bardzo interesują się owsianką.",
+     "choices": [
+      {
+       "title": "Zaproś Padmę do biblioteki",
+       "desc": "Niech Terry usłyszy całe zdanie od niej",
+       "result": "Padma wstaje od razu. Przy oknie mówi Terry’emu wszystko, łącznie z Filchem, a potem jeszcze raz, głośniej, w stronę sąsiednich stolików. Terry przewraca stronę. Pierwszą od rana.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "flags": [
+         "q-v6-whisper-books-padma"
+        ]
+       }
+      },
+      {
+       "title": "Obiecaj nie podawać jej nazwiska",
+       "desc": "Wyjaśnisz sprawę bez cytowania Padmy",
+       "result": "Padma dziękuje, ale nie wygląda na szczęśliwszą. „To i tak mój głos”, mówi. „Będzie to powtarzać każdemu, kto przejdzie”. Ma rację. Obietnica jej nie wystarczy, dopóki półka gada, a półką rządzi Pince.",
+       "next": "s3-pince",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-shelf",
+     "location": "library",
+     "title": "Pod deską",
+     "text": "Pod półką jest skrytka, a w niej stary rejestr i mosiężna płytka, która drga przy każdym głosie. Dostać się do niej trudno. Gdy tylko sięgasz głębiej, wszystkie tomy zaczynają mówić naraz: cudze sekrety, cudze przepisy, cudze „nie mów nikomu”. Kilka głów odwraca się od stolików. Hermiona zatyka uszy, żeby nie słyszeć tego, czego nie powinna.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-whisper-books-shelf"
+        ]
+       },
+       "text": "Szczelina pod półką prowadzi do skrytki. Widać w niej rejestr i mosiężną płytkę, która drga przy każdym głosie. Gdyby odsunąć wszystkie księgi, półka by umilkła, ale jest ich dwieście, a Pince liczy je wzrokiem. Przy zbliżeniu ręki tomy zaczynają mówić naraz: cudze sekrety i cudze „nie mów nikomu”. Hermiona zatyka uszy, żeby nie słyszeć tego, co nie do niej."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-whisper-books-cut"
+        ]
+       },
+       "text": "Wiesz już, że półka pamięta tylko kilka uderzeń serca. Pod deską znajdujecie mosiężną płytkę, która drga przy każdym głosie, i rejestr zapisany drobnym pismem. To nie szpieg, to notes o bardzo krótkiej pamięci. Mimo to przy zbliżeniu ręki wszystkie tomy zaczynają mówić naraz, a przy stolikach nadstawiają uszu ci, którzy jeszcze nie znają tej różnicy."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Poproś Pince o zamknięcie czytelni",
+       "desc": "Oficjalnie, powoli i pod jej nadzorem",
+       "result": "Pince wyprasza wszystkich jednym spojrzeniem, Was prawie też. Zostajecie, bo ktoś musi wskazać szczelinę. Bibliotekarka patrzy na płytkę bez zdziwienia. To dziwi Was znacznie bardziej niż gadający atlas.",
+       "next": "s3-pince"
+      },
+      {
+       "title": "Wycisz półkę zaklęciem",
+       "desc": "Cisza uchroni też tych, których nagrano",
+       "result": "Gwar gaśnie jak zdmuchnięty. Okładki jeszcze kłapią, ale żaden sekret nie wychodzi na salę. Sięgasz po płytkę bez pośpiechu. Hermiona odejmuje dłonie od uszu i mówi: „To było uprzejme”. Nie wiadomo, czy o Tobie, czy o ciszy.",
+       "next": "s3",
+       "spell": "silence",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Sięgnij do skrytki mimo ksiąg",
+       "desc": "Rój nie lubi rąk pod swoją deską",
+       "result": "Trzy słowniki zrywają się z półki i biorą rozpęd. Hermiona krzyczy, żeby uważać na oprawy. Nie jest jasne, czy ostrzega Ciebie, czy słowniki.",
+       "fight": {
+        "enemy": "books",
+        "win": "s3-win",
+        "lose": "s3-pince"
+       }
+      },
+      {
+       "title": "Porównaj z katalogiem właściciela notatek",
+       "desc": "Zgoda, o którą kiedyś prosiliście, działa",
+       "result": "Właściciel tamtej książki pozwolił Hermionie korzystać ze swojego katalogu i nigdy tego nie cofnął. Jest w nim rysunek płytki, nazwisko jej twórcy i prosty sposób wyjmowania. Uprzejmość okazuje się szybsza od wytrycha.",
+       "next": "s3",
+       "need": {
+        "quest": {
+         "id": "book",
+         "ending": "permission"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "library",
+     "title": "Dla kogoś, kto słuchał",
+     "text": "Rejestr prowadził dawny bibliotekarz. Płytkę zrobił dla ucznia, który tracił wzrok: książka powtarzała mu ostatnie zdanie lektora, dopóki go nie zapamiętał. Uczeń skończył szkołę, lektor odszedł, płytka została i z braku lektora zaczęła słuchać wszystkich. Na ostatniej stronie ktoś dopisał: „Jaka szkoda, że nie umie zapominać”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-whisper-books-padma"
+        ]
+       },
+       "text": "Padma i Terry zostają, żeby zobaczyć, co ich poróżniło. Pod półką leży płytka i rejestr. Dawny bibliotekarz zrobił ją dla ucznia tracącego wzrok: powtarzała ostatnie zdanie lektora, aż je zapamiętał. „Czyli to miało pomagać”, mówi Terry po długiej chwili. Padma patrzy na płytkę bez sympatii. Półka powtarza jego słowa jej głosem i oboje parskają śmiechem, trochę wbrew sobie."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Wyłącz płytkę i wymaż zachowane głosy",
+       "desc": "Cudze zdania nie należą do nikogo z Was",
+       "result": "Hermiona prosi, żeby najpierw przepisać historię ucznia. Tylko ją. Potem obracasz płytkę o ćwierć obrotu i dwieście ksiąg wzdycha jednocześnie. Terry podnosi głowę. Zrobiło się tak cicho, jak tu być powinno.",
+       "next": "end:off"
+      },
+      {
+       "title": "Opisz przypadek i oddaj go Pince",
+       "desc": "Bez nazwisk, bez rozgłosu, z wyjaśnieniem",
+       "result": "Powstaje jedna strona: co to jest, jak działa, dlaczego nie wolno wierzyć pojedynczym zdaniom. Nazwiska zastępujecie literami. Hermiona walczy o prawo do przypisu i dostaje jeden, bardzo krótki.",
+       "next": "end:record"
+      },
+      {
+       "title": "Przekaż płytkę Flitwickowi",
+       "desc": "Z całą pamięcią, bo bez niej nic nie zbada",
+       "result": "Flitwick będzie zachwycony, to pewne. Mniej pewne jest, co usłyszy, zanim znajdzie mechanizm. Hermiona owija płytkę w szal, jakby mogło jej być zimno, i przez całą drogę niesie ją z dala od uszu.",
+       "next": "end:research"
+      }
+     ]
+    },
+    {
+     "id": "s3-win",
+     "location": "library",
+     "title": "Mechanizm w biegu",
+     "text": "Słowniki leżą spokojnie, a jeden mruczy jeszcze przez sen. Dzięki zamieszaniu widzisz to, czego nie ma w żadnym rejestrze: płytka chwyta głos tylko wtedy, gdy książka jest otwarta. Kto ją zamyka, ten ucina zdanie w połowie. Hermiona zbiera kartki z podłogi. „Czyli wystarczyłoby odkładać książki zamknięte”, mówi. „Zatem jesteśmy zgubieni”.",
+     "choices": [
+      {
+       "title": "Wyłącz płytkę na dobre",
+       "desc": "Żadnych głosów, żadnych połówek zdań",
+       "result": "Obracasz płytkę i półka milknie. Hermiona sprawdza dla pewności pięć tomów i każdy zachowuje się jak książka. Przy oknie Terry rozgląda się ostrożnie, jakby ktoś zdjął mu z pleców kartkę.",
+       "next": "end:off"
+      },
+      {
+       "title": "Napisz instrukcję zamiast sprawozdania",
+       "desc": "Jak odkładać książki, żeby nie plotkowały",
+       "result": "Instrukcja ma trzy zdania i rysunek zamkniętej książki. Pince wiesza ją nad półką i przez cały dzień pilnuje, czy działa. O Terrym nie ma w niej ani słowa, za to jest mowa o tym, że urwane zdanie kłamie.",
+       "next": "end:record"
+      }
+     ]
+    },
+    {
+     "id": "s3-pince",
+     "location": "library",
+     "title": "Lista Pince",
+     "text": "„Wiedziałam o płytce”, mówi Pince. „Nikomu nie wadziła, dopóki uczniowie nie zaczęli jej słuchać”. Kładzie na stole arkusz: przez dwa dni zapisywała, co mówią półki i czyim głosem. Trzydzieści zdań, trzydzieści nazwisk. „Ktoś ukradł klucz. Może to tu jest”. Klucz ma Filch, lecz arkusz zawiera znacznie więcej niż odpowiedź na jedno pytanie.",
+     "choices": [
+      {
+       "title": "Poproś, by zniszczyć arkusz",
+       "desc": "Klucz się znalazł, reszta jej nie dotyczy",
+       "result": "Mówisz o Filchu i zamku. Pince milczy na tyle długo, że zielnik zdąża skomentować ciszę. Potem drze arkusz na równe paski i każe Ci wyłączyć płytkę, zanim się rozmyśli.",
+       "next": "end:off",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj opis bez nazwisk",
+       "desc": "Zostanie wiedza o uroku, znikną ludzie",
+       "result": "Pince liczy litery w Twoim opisie i znajduje jeden błąd. Arkusz składa na czworo i chowa do kieszeni, nie do katalogu. „Niech będzie”, mówi. U niej to brzmi niemal jak pochwała.",
+       "next": "end:record"
+      },
+      {
+       "title": "Dołącz arkusz do badania uroku",
+       "desc": "Trzydzieści przykładów to dobra próbka",
+       "result": "Hermiona chce zaprotestować i jednocześnie bardzo chce zobaczyć wyniki. Arkusz ląduje w teczce dla Flitwicka. Dopiero na schodach mówi cicho, że jej nazwisko jest na nim trzy razy.",
+       "next": "end:research"
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "off",
+     "title": "Półka, która zapomniała",
+     "text": "Biblioteka znów szepcze tylko w zwyczajny sposób. Terry dostaje przeprosiny od trzech osób i jedną czekoladową żabę bez podpisu. Hermiona zachowuje historię ucznia, który słuchał. Cudze zdania przepadły i nikt za nimi nie tęskni.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "record",
+     "title": "Urwane zdanie kłamie",
+     "text": "Opis wisi nad półką w małej ramce. Plotka o Terrym gaśnie powoli, bo sprostowania zawsze chodzą wolniej. Za to przez resztę roku, gdy ktoś powtarza coś zasłyszanego, zawsze znajdzie się osoba, która pyta: „A reszta zdania?”.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    },
+    {
+     "id": "research",
+     "title": "Trzydzieści przykładów",
+     "text": "Flitwick rozgryza urok w dwa dni i jest oczarowany. W trzeci ktoś z siódmej klasy cytuje przy kolacji zdanie, które padło kiedyś przy półce z zielnikami. Autorka wychodzi z sali. Wynik badań jest znakomity i Hermiona nie chce go czytać.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "compassion": -1,
+       "ambition": 1
+      },
+      "mentor": {
+       "marrin": 1
+      }
+     }
+    }
+   ],
+   "notes": "Zakończenia off, record i research mówią, co stało się z cudzymi głosami. Czyta je v6-forbidden-knowledge (jak gracz obchodzi się z cudzymi informacjami)."
+  },
+  {
+   "id": "v6-stone",
+   "title": "Ślad na kamieniu",
+   "size": "medium",
+   "giver": "luna",
+   "summary": "Luna zbiera odbitki znaków z murów. Część z nich jest młodsza, niż udaje.",
+   "start": {
+    "stageMin": 3,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Jedenaście odbitek",
+     "text": "Luna rozkłada na ławce jedenaście odbitek i przyciska je kasztanami. „Siedem jest zmęczonych”, mówi. „A cztery udają”. Dla każdego innego wszystkie wyglądają tak samo: kreska, łuk, haczyk, jak znak z krypty, o którym plotkuje połowa szkoły. Pod murem stoi już kilkanaście osób. Ktoś zapala świeczkę, a ktoś mówi, że nowych znaków przybywa nocą.",
+     "choices": [
+      {
+       "title": "Poobserwuj ludzi przy murze",
+       "desc": "Znaki są ciekawe, widownia bywa ciekawsza",
+       "result": "Siadacie z Luną na ławce i patrzycie w drugą stronę niż wszyscy. Po dziesięciu minutach zauważasz, że jedna osoba w ogóle nie ogląda znaków. Ogląda oglądających i liczy ich na palcach.",
+       "next": "s2-court"
+      },
+      {
+       "title": "Porównaj odbitki z kroniką murów",
+       "desc": "Stary znak powinien mieć starą wzmiankę",
+       "result": "Luna zwija odbitki w rulon i przewiązuje własną wstążką. Kasztany zostawia na ławce. „Dla następnej osoby, która będzie coś przyciskać”, wyjaśnia, a Ty odkrywasz, że to właściwie rozsądne.",
+       "next": "s2-lib"
+      },
+      {
+       "title": "Oświetl mur z boku",
+       "desc": "Płytkie rysy rzucają inny cień",
+       "result": "Prowadzisz światło tuż przy kamieniu. Siedem znaków tonie w cieniu, cztery ledwie go rzucają. Pod jednym z nich widać drugi rysunek: szkic, poprawiany trzy razy. Starożytne moce rzadko robią szkice.",
+       "next": "s2-lib",
+       "spell": "light",
+       "effects": {
+        "flags": [
+         "q-v6-stone-draft"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj o skrzynkę rzeczy znalezionych",
+       "desc": "Luna zna każdego, kto coś tam zostawił",
+       "result": "Od sprawy z butami Luna zagląda do skrzynki codziennie. „We wtorek był tam rylec”, przypomina sobie. „Ktoś po niego wrócił i bardzo nie chciał, żebym go znalazła pierwsza. Zostawił ślady kredy. I okruchy”.",
+       "next": "s2-box",
+       "need": {
+        "quest": {
+         "id": "shoes",
+         "ending": "prevention"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-court",
+     "location": "court",
+     "title": "Dwa sykle za klątwę",
+     "text": "Liczącym jest Zachariasz Smith. Za dwa sykle prowadzi chętnych pod mur i ściszonym głosem opowiada o znaku, który „pojawił się, kiedy nikt nie patrzył”. Mówi świetnie. Pierwszoroczni wstrzymują oddech, on także, trochę dłużej niż trzeba. Na mankiecie ma biały pył. U jego stóp leży stłuczona kamienna tabliczka, „znaleziona dziś o świcie”.",
+     "choices": [
+      {
+       "title": "Poproś go o rozmowę w środku",
+       "desc": "Bez widowni może powie coś innego",
+       "result": "Zachariasz oddaje komuś kapelusz z monetami i idzie z Tobą. W progu ogląda się na kolejkę. Dopiero teraz widzisz, że nie patrzy na kapelusz. Sprawdza, czy tamci na niego poczekają.",
+       "next": "s3-hall"
+      },
+      {
+       "title": "Kup miejsce i wysłuchaj do końca",
+       "desc": "Dobra opowieść zdradza swojego autora",
+       "result": "Płacą wszyscy, więc i Ty wyciągasz rękę z monetą, ale on macha dłonią: dla Luny i jej znajomych za darmo. Opowieść ma trzy zwroty i idealną pauzę. W połowie rozpoznajesz szczegół, który był tylko na odbitkach Luny.",
+       "next": "s3-hall",
+       "effects": {
+        "flags": [
+         "q-v6-stone-listened"
+        ]
+       }
+      },
+      {
+       "title": "Złóż stłuczoną tabliczkę",
+       "desc": "Zaklęcie połączy tylko to, co tu leży",
+       "result": "Kawałki wskakują na miejsce. Jednego rogu brakuje i brakuje go nadal, ale reszta daje się odczytać: „Ćwiczenie z rylca, grupa druga, proszę nie wynosić”. Kilka osób w kolejce prosi o zwrot dwóch sykli.",
+       "next": "s3-lib",
+       "spell": "repair",
+       "effects": {
+        "flags": [
+         "q-v6-stone-tablet"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-lib",
+     "location": "library",
+     "title": "Kronika i kreda",
+     "text": "Kronika murów wymienia siedem znaków, każdy z rokiem i nazwiskiem kamieniarza. O pozostałych czterech milczy. Luna nie wygląda na zawiedzioną. „Czyli siedem osób chciało, żeby je zapamiętano, a jedna, żeby jej słuchano”, mówi. Na marginesie przy siódmym znaku kronikarz dopisał coś jeszcze: „Ten był tu przed murem”. Bez roku i bez nazwiska.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-stone-draft"
+        ]
+       },
+       "text": "Szkic spod światła masz przerysowany na kartce i już nie musisz pytać, czy cztery znaki są nowe. Kronika murów potwierdza tylko siedem pozostałych. Teraz ciekawsze jest co innego. Szkicujący trzy razy poprawiał haczyk, żeby wyszedł jak na siódmym, najstarszym. A przy siódmym kronikarz dopisał: „Ten był tu przed murem”. Luna czyta to zdanie na głos i zniża głos przy ostatnim słowie."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Rozdziel znaki według sposobu cięcia",
+       "desc": "Ręka kamieniarza zostawia swój charakter",
+       "result": "Stare linie schodzą głęboko i wracają. Nowe są płytkie, zrobione w pośpiechu, przez kogoś leworęcznego. Układasz dwa stosy bez wahania. Luna dokłada na drugi kasztan. „Żeby się nie rozbiegły”.",
+       "next": "s3-lib",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "perception": 5
+          }
+         },
+         {
+          "knowledge": {
+           "history": 25
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-stone-hand"
+        ]
+       }
+      },
+      {
+       "title": "Zapisz tylko to, co potwierdza kronika",
+       "desc": "Siedem pewnych, cztery bez opinii",
+       "result": "Lista jest krótka i nudna, więc zapewne prawdziwa. Przy czterech znakach stawiasz znak zapytania. Luna obrysowuje każdy z nich, żeby pytajniki nie czuły się gorsze od odpowiedzi.",
+       "next": "s3-lib"
+      },
+      {
+       "title": "Zapytaj na dziedzińcu, kto to rozgłasza",
+       "desc": "Kronika nie zna plotek, ludzie tak",
+       "result": "Wystarczy pytanie rzucone w kolejkę. Wszystkie palce wskazują Zachariasza Smitha, który właśnie opowiada o klątwie i ma na mankiecie kredę. Milknie, gdy widzi rulon odbitek pod pachą Luny.",
+       "next": "s3-hall"
+      }
+     ]
+    },
+    {
+     "id": "s2-box",
+     "location": "hall",
+     "title": "Świadectwo ze skrzynki",
+     "text": "Skrzynka stoi pod schodami, tam gdzie wyznaczył ją prefekt. Luna wyjmuje z niej rękawiczkę, trzy guziki i kartkę ze swoim starannym pismem. Od tygodni notuje, kto i jak odbiera zguby. „Zachariasz wziął rylec we wtorek. Przed nim nikt się nie śmiał. Po nim przy murze zawsze stoi tłum”. Podaje Ci kartkę. „Nie wiem, czy to dowód. Wiem, że to wtorek”.",
+     "choices": [
+      {
+       "title": "Pokaż mu kartkę i zapytaj wprost",
+       "desc": "Bez tłumu, za to z datą",
+       "result": "Zachariasz czyta datę i siada na schodach. Nie zaprzecza. Pyta tylko, czy ktoś jeszcze widział tę kartkę, i wygląda na zdziwionego, gdy Luna odpowiada, że nikt, bo nikt nie zapytał.",
+       "next": "s3-hall",
+       "effects": {
+        "flags": [
+         "q-v6-stone-asked"
+        ]
+       }
+      },
+      {
+       "title": "Porównaj daty z odbitkami",
+       "desc": "Najpierw pewność, potem rozmowa",
+       "result": "Cztery młode odbitki mają daty po wtorku. Siedem starych Luna zrobiła wcześniej. Jedna kolumna, jedna granica. Luna mówi, że to najładniejszy smutny rysunek, jaki widziała w tym tygodniu.",
+       "next": "s3-lib",
+       "effects": {
+        "flags": [
+         "q-v6-stone-hand"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-hall",
+     "location": "hall",
+     "title": "Dobry opowiadacz",
+     "text": "„Cztery”, przyznaje Zachariasz. „Pierwszy dla żartu. Potem ktoś zapytał, co będzie dalej, i nie umiałem powiedzieć, że nic”. Nie prosi o litość, raczej o wskazówkę. „Przez dwa lata nikt nie słuchał, co mówię. Teraz przesuwają się na ławce”. Luna przygląda mu się z uwagą. Na dziedzińcu czeka kolejka na przedstawienie o piątej.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-stone-listened"
+        ]
+       },
+       "text": "„Rozpoznałaś odbitki”, mówi Zachariasz do Luny, zanim ktokolwiek zdąży zapytać. Wie, który szczegół go zdradził. „Bez niego historia się sypała”. Przyznaje się do czterech znaków. Pierwszy był żartem, a potem ktoś zapytał, co będzie dalej. „Dobrze opowiadasz”, mówi Luna szczerze. To zbija go z tropu bardziej niż oskarżenie. O piątej czeka na niego kolejka."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-stone-asked"
+        ]
+       },
+       "text": "Zachariasz trzyma kartkę Luny za sam róg, jakby parzyła. „Od dwóch lat nikt nie zanotował niczego, co zrobiłem”, mówi. „I od razu to”. Przyznaje się do rylca i do czterech znaków. Pierwszy był żartem, przy drugim ktoś zapytał o dalszy ciąg. Luna pyta, czy może zostawić sobie kartkę, skoro on nie chce. Zachariasz po namyśle chowa ją do kieszeni. O piątej czeka na niego kolejka."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Niech sam to sprostuje o piątej",
+       "desc": "Ta sama widownia, inna historia",
+       "result": "Zachariasz blednie, a potem pyta, czy wolno mu zostawić pauzę. Luna uważa, że pauza jest najlepszą częścią i że prawda też jej potrzebuje. O piątej stoicie w pierwszym rzędzie.",
+       "next": "end:public",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Spisz fakty bez jego nazwiska",
+       "desc": "Cztery znaki nowe, siedem starych, koniec",
+       "result": "Kartka trafia pod mur. Zachariasz zwraca monety, tłumacząc to chorobą gardła. Nikt nie pyta o autora czterech znaków. Trochę go to boli. Widać to po sposobie, w jaki czyta kartkę.",
+       "next": "end:record"
+      },
+      {
+       "title": "Zatrzymaj sprawę między Wami",
+       "desc": "Znaki zostaną, a Ty będziesz szukać dalej",
+       "result": "Umawiacie się: żadnych nowych rys i żadnych opowieści za pieniądze. Reszta zostaje w notesie Luny. Zachariasz oddycha z ulgą. Pod murem świeczki palą się dalej.",
+       "next": "end:private",
+       "effects": {
+        "moral": {
+         "honesty": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-lib",
+     "location": "library",
+     "title": "Dwa stosy",
+     "text": "Na stole leżą dwa stosy: siedem i cztery. Mniejszy ma już wyjaśnienie, kredowe i leworęczne. Większy ma nazwiska kamieniarzy, wszystkie oprócz jednego. Znak „sprzed muru” jest podobny do tego z krypty, choć podobny nie znaczy ten sam. Luna przykrywa go dłonią. „Jeśli powiemy o wszystkich naraz, ten też wezmą za żart”, mówi. „A jeśli o żadnym, tamte cztery zaczną być prawdziwe”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-stone-tablet"
+        ]
+       },
+       "text": "Złożona tabliczka leży na stole z napisem „proszę nie wynosić” i brakującym rogiem. Po niej nikt już nie wierzy w cztery nowe znaki. Problem w tym, że wielu przestało wierzyć we wszystkie. „Wylali starą wodę razem z nową”, wzdycha Luna i przykrywa dłonią siódmą odbitkę. Kronika mówi o niej: „Ten był tu przed murem”. To jedyny znak, o który nikt dziś nie zapytał."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-stone-hand"
+        ]
+       },
+       "text": "Podział jest pewny. Cztery znaki wyciął ktoś leworęczny, w pośpiechu, w tym miesiącu. Na sześciu starych poznajesz trzech różnych kamieniarzy. Siódmy nie pasuje do nikogo: linia nie ma początku, jakby rylec nigdy nie dotknął kamienia po raz pierwszy. Luna nie jest zaskoczona. „Tego się nie bój”, radzi. „Tylko nie mów o nim jednym tchem z tamtymi, bo się obrazi”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Ogłoś wynik razem z listą",
+       "desc": "Cztery fałszywe, sześć znanych, jeden otwarty",
+       "result": "Wywieszasz oba stosy obok siebie i zapraszasz do porównania. Ludzie naprawdę porównują. Zachariasz Smith przechodzi obok trzy razy, zanim podchodzi i pokazuje palcem: „Ten wyszedł mi najlepiej”.",
+       "next": "end:public",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Oddaj Binnsowi pełną dokumentację",
+       "desc": "Niech decyduje ktoś, kto lubi przypisy",
+       "result": "Binns przyjmuje teczkę i natychmiast zapomina, kto mu ją dał. Za to o siódmym znaku mówi przez całą następną lekcję. Dwie osoby nie zasypiają. Luna uznaje to za przełom w badaniach.",
+       "next": "end:record",
+       "effects": {
+        "mentor": {
+         "quill": 1
+        }
+       }
+      },
+      {
+       "title": "Zbadaj siódmy znak na własną rękę",
+       "desc": "Fałszywe zostawiasz bez komentarza",
+       "result": "Chowasz odbitkę do książki. Luna patrzy, jak to robisz, i nie protestuje, ale pyta, co powie tym, którzy boją się czterech pozostałych. Masz na to kilka odpowiedzi. Żadnej nie mówisz głośno.",
+       "next": "end:private",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "public",
+     "title": "Przedstawienie o piątej",
+     "text": "Prawda przyciąga mniejszą widownię, ale ta zostaje dłużej. Pierwszoroczni przestają chodzić na dziedziniec parami. Zachariasz dostaje propozycję czytania komunikatów przy śniadaniu i robi w nich pauzy. Siódmy znak zostaje pytaniem.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    },
+    {
+     "id": "record",
+     "title": "Teczka z pytajnikiem",
+     "text": "W archiwum przybywa teczka: cztery znaki młode, sześć znanych, jeden bez daty. Plotka pod murem zamiera sama, z nudów. Luna co jakiś czas dokłada do teczki kasztan, a archiwista co jakiś czas go wyjmuje.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "law": 1
+      }
+     }
+    },
+    {
+     "id": "private",
+     "title": "Odbitka w książce",
+     "text": "Masz siódmy znak i nikogo, z kim można o nim rozmawiać poza Luną. Pod murem przybywa świeczek, a mały Krukon przestaje sypiać. Luna siada przy nim wieczorami i liczy z nim znaki. Zawsze zatrzymuje się na siedmiu.",
+     "effects": {
+      "moral": {
+       "honesty": -1,
+       "ambition": 1
+      }
+     }
+    }
+   ],
+   "notes": "Siódmy znak pozostaje niewyjaśniony i nie wskazuje Głosu ani osoby za pieczęcią. Zakończenie private czyta v6-forbidden-knowledge."
+  },
+  {
+   "id": "v6-guardian",
+   "title": "Strażnik bez rozkazu",
+   "size": "medium",
+   "giver": "rook",
+   "summary": "Zbroja w bocznej wnęce nikogo nie wpuszcza do starej skrzyni. Lupin chce wiedzieć, czyj rozkaz jeszcze wykonuje.",
+   "start": {
+    "stageMin": 3,
+    "monthFrom": 5
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Trzy kroki od skrzyni",
+     "text": "Lupin trzyma rękę na temblaku i prosi, żeby nie robić z tego historii. „Oparłem się o skrzynię”, mówi. „Zbroja uznała, że za bardzo”. Stoi we wnęce za Wielką Salą, z tarczą przed sobą, i nie rusza się, dopóki ktoś nie zrobi trzeciego kroku. Skrzynia za nią nie ma podpisu. „Ktoś jej kazał pilnować. Chciałbym wiedzieć kto, zanim odwołam rozkaz”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "v6-corridor",
+         "ending": "harry"
+        }
+       },
+       "text": "Lupin ma rękę na temblaku. „Zanim zaczniemy”, mówi spokojnie, „chcę, żeby tym razem nikt nie dowiadywał się o niczym z błota na cudzej szacie”. Pamięta korytarz Harry’ego. Dopiero gdy kiwasz głową, pokazuje wnękę: zbroja, tarcza, za nią skrzynia bez podpisu. Kto zrobi trzeci krok, tego odpycha. „Ktoś jej kazał pilnować. Proszę ustalić kto. I powiedzieć mi, choćby odpowiedź była niewygodna”."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "v6-corridor",
+         "ending": "teacher"
+        }
+       },
+       "text": "„Zawór udał się Wam tak dobrze, że mam coś trudniejszego”, mówi Lupin. Rękę ma na temblaku i nie chce o tym mówić. We wnęce za Wielką Salą stoi zbroja, za nią skrzynia bez podpisu. Kto zrobi trzeci krok, tego odpycha, bez złości i bardzo skutecznie. „Tamta rura czekała tylko na kogoś, kto ją domknie. Może i ona na coś czeka. Wolę zapytać, zanim zacznę ją rozbierać”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Sprawdź, kogo zbroja przepuszcza",
+       "desc": "Skrzata tak, profesora nie. Dlaczego?",
+       "result": "Skrzat z miotłą przechodzi pod samą tarczą, kot też. Uczeń z różdżką w kieszeni nie. Bez różdżki nadal nie. Lupin notuje lewą ręką, krzywo. „Nie chodzi o groźnych”, mówi powoli. „Chodzi o ciekawych”.",
+       "next": "s2"
+      },
+      {
+       "title": "Porównaj ją z tamtą zbroją",
+       "desc": "Znasz już jeden stary mechanizm",
+       "result": "Tamta reagowała na osobę, ta na odległość. Plakietka jest inna, kucie też, ale zapis poprzedniej próby się przydaje: wiesz, że najpierw patrzy się na kolana, a dopiero potem na miecz. Lupin z ulgą oddaje Ci notes.",
+       "next": "s2",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "armour",
+           "ending": "off"
+          }
+         },
+         {
+          "quest": {
+           "id": "armour",
+           "ending": "study"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-guardian-notes"
+        ],
+        "mentor": {
+         "rook": 1
+        }
+       }
+      },
+      {
+       "title": "Zajrzyj do listy starych zgłoszeń",
+       "desc": "Może ktoś już o nią pytał",
+       "result": "Lupin sam wskazuje półkę. Zgłoszenia o zbroi są cztery, co jakieś dziesięć lat, i każde kończy się tak samo: „odłożyć do powrotu profesora”. Którego profesora, nikt nie uznał za potrzebne dopisać.",
+       "next": "s2-list"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Trzeci krok",
+     "text": "Pierwszy krok: nic. Drugi: hełm obraca się o szerokość palca. Trzeciego jeszcze nie ma. Z bliska widać, że tarcza jest cała w rysach, ale miecz ani razu nie był używany. Zbroja od dziesięcioleci tylko odpycha. Lupin stoi z boku ze zdrową ręką na różdżce. „Cokolwiek wybierzesz, ona zaczyna z tego samego miejsca”, mówi. „To jedyna rzecz, której jestem pewien”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-guardian-notes"
+        ]
+       },
+       "text": "Według Twoich notatek najpierw warto patrzeć na kolana. Zbroja przenosi ciężar na lewe, zanim ruszy, i to jest całe ostrzeżenie. Drugi krok: hełm obraca się o palec. Tarcza jest cała w rysach, a miecz nietknięty. Tamta zbroja reagowała na Harry’ego, ta pilnuje odległości od skrzyni, nie człowieka. „Zatem to skrzynia, nie Ty”, mówi Lupin z wyraźną ulgą i staje z boku."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Osłoń się i zrób trzeci krok",
+       "desc": "Protego przyjmie pchnięcie zamiast Ciebie",
+       "result": "Tarcza uderza w tarczę. Osłona wygina się, Ty też, ale stopy zostają na miejscu. Zbroja napiera jeszcze chwilę, po czym zatrzymuje się, jakby ktoś, kto nie ustąpił, wymagał przemyślenia. Skrzynia jest na wyciągnięcie ręki.",
+       "next": "s3",
+       "spell": "ward"
+      },
+      {
+       "title": "Wejdź w rytm jej kroków",
+       "desc": "Odpychaj dokładnie tyle, ile ona",
+       "result": "Krok, pauza, obrót. Zbroja porusza się jak warta, więc idziesz z nią, o pół taktu z tyłu. Gdy kończy obchód, stoicie ramię w ramię przed skrzynią. Lupin mówi, że takiej musztry nie widział od lat.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "control": 5
+          }
+         },
+         {
+          "mastery": {
+           "ward": 30
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-guardian-step"
+        ],
+        "mentor": {
+         "rook": 1
+        }
+       }
+      },
+      {
+       "title": "Przyjmij walkę ze zbroją",
+       "desc": "Rozbij pancerz, zanim Cię wypchnie",
+       "result": "„Kolana, nie hełm”, rzuca Lupin i odsuwa się pod ścianę. Trzeci krok. Hełm podnosi się, a tarcza zaczyna opadać powoli jak brama.",
+       "fight": {
+        "enemy": "armour",
+        "win": "s3-win",
+        "lose": "s3-report"
+       }
+      },
+      {
+       "title": "Cofnij się i poszukaj papierów",
+       "desc": "Nie każdy strażnik musi przegrać",
+       "result": "Dwa kroki w tył i hełm wraca na miejsce. Przez moment masz wrażenie, że zbroja jest zadowolona. Lupin kiwa głową. „Ktoś jej wreszcie posłuchał”, mówi i zaprasza Cię do biblioteki.",
+       "next": "s3-report",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-list",
+     "location": "library",
+     "title": "Cztery zgłoszenia",
+     "text": "Cztery kartki, cztery charaktery pisma, jeden wniosek: zbroja nie robi nikomu krzywdy, dopóki nikt nie rusza skrzyni. Na najstarszej jest dopisek skrzata: „Skrzatom wolno zamiatać za zbroją. Zbroja podnosi stopy”. Lupin czyta to z rosnącym szacunkiem. „Czyli przez pół wieku przechodził tamtędy ktoś z miotłą, a my piszemy raporty”.",
+     "choices": [
+      {
+       "title": "Przejdź za skrzatem z miotłą",
+       "desc": "Kto sprząta, ten nie zagląda",
+       "result": "Skrzat zgadza się pod warunkiem, że naprawdę zamieciesz. Zamiatasz. Zbroja podnosi najpierw jedną stopę, potem drugą i przepuszcza Cię bez słowa. Lupin stoi w progu i nie śmie się poruszyć ze śmiechu.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Ustal, którego profesora dotyczą",
+       "desc": "Rozkaz musiał wydać ktoś z nazwiskiem",
+       "result": "Nazwisko jest na liście inwentarza, przy skrzyni i przy słowie „zeszyty”. Lupin siada. Znał je z tabliczki w swoim gabinecie, tej, której nigdy nie zdjął. „Uczył tu obrony”, mówi. „Przede mną”.",
+       "next": "s3-report",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Wieko bez zamka",
+     "text": "Zbroja stoi obok i patrzy na skrzynię razem z Tobą. Wieko nie ma zamka, tylko ciepłą w dotyku smugę zaklęcia, tego samego, które każe jej wstawać. Na boku ktoś wyrył paznokciem albo piórem: „do mojego powrotu”. Lupin czyta to dwa razy. „Znam to pismo”, mówi. „Uczył tu obrony przede mną. Bardzo dawno przede mną. Nie wrócił”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-guardian-step"
+        ]
+       },
+       "text": "Stoicie ramię w ramię jak dwie warty przy jednej bramie. Zbroja nie protestuje nawet wtedy, gdy kładziesz dłoń na wieku. Nie ma tu zamka, tylko ciepła smuga zaklęcia i napis wyryty na boku: „do mojego powrotu”. Lupin czyta to dwa razy. „Znam to pismo. Uczył tu obrony, bardzo dawno przede mną. Nie wrócił”. Patrzy na Was oboje. „Ona chyba myśli, że przyszła zmiana”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zdejmij zaklęcie ze skrzyni",
+       "desc": "Finite kończy rozkaz, zbroja zostaje cała",
+       "result": "Ciepło gaśnie. Zbroja opuszcza tarczę po raz pierwszy od nie wiadomo ilu lat, powoli, jakby bolało. Lupin kłania się jej, trochę żartem, a trochę nie. Wieko daje się unieść jedną ręką.",
+       "next": "s4",
+       "spell": "dispel"
+      },
+      {
+       "title": "Poproś Lupina o formalne zwolnienie",
+       "desc": "Nowy nauczyciel obrony może odwołać wartę",
+       "result": "Lupin prostuje się i mówi głośno: „Profesor wrócił. Dziękuję za służbę”. Nic się nie dzieje. Potem zbroja robi krok w bok. Tylko jeden. Lupin długo szuka chusteczki w niewłaściwej kieszeni.",
+       "next": "s4",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        },
+        "moral": {
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-win",
+     "location": "hall",
+     "title": "Pęknięty znak",
+     "text": "Zbroja siedzi pod ścianą z tarczą na kolanach, bardziej zmęczona niż pokonana. Na napierśniku pękła blaszka i widać pod nią znak wycięty od środka: litery nauczyciela obrony sprzed wielu lat i słowa „do mojego powrotu”. Lupin klęka przy niej, mimo temblaka. „Nie wrócił”, mówi. „Pokonaliśmy kogoś, kto czekał”. Skrzyni nikt już nie broni.",
+     "choices": [
+      {
+       "title": "Napraw blaszkę, zanim zajrzysz",
+       "desc": "Najpierw strażnik, potem skrzynia",
+       "result": "Znak składa się w całość. Zbroja wstaje, salutuje w niewłaściwą stronę i staje przy drzwiach zamiast przy skrzyni. Lupin mówi, że to chyba awans. Wieko czeka i nikt się już nie spieszy.",
+       "next": "s4",
+       "spell": "repair",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Otwórz skrzynię razem z Lupinem",
+       "desc": "Po to tu jesteście",
+       "result": "Wieko skrzypi. W środku nie ma złota ani run, tylko zeszyty, związane sznurkiem po dziesięć. Lupin bierze pierwszy i od razu zamyka. „Nie tutaj”, mówi, patrząc na uczniów w drzwiach.",
+       "next": "s4"
+      }
+     ]
+    },
+    {
+     "id": "s3-report",
+     "location": "library",
+     "title": "Raport zamiast wnęki",
+     "text": "Lupin odgrodził wnękę sznurem i postawił tabliczkę „Nie”. Bez reszty zdania działa zaskakująco dobrze. Zostają papiery. Z czterech zgłoszeń i jednej listy inwentarza wynika, że zbroja pilnuje zeszytów z ćwiczeń dawnego nauczyciela obrony. Opisywał w nich, czego boi się każdy uczeń, żeby wiedzieć, jak uczyć. Imię i nazwisko, a obok strach.",
+     "choices": [
+      {
+       "title": "Zostaw zbroi jej zadanie",
+       "desc": "Zmień tylko granicę, żeby nikogo nie raniła",
+       "result": "Lupin przesuwa sznur o dwa kroki i dopisuje do rejestru powód. Zbroja nie zauważa zmiany albo jest zbyt uprzejma, by o niej mówić. Zeszyty zostają tam, gdzie ktoś obiecał je chronić.",
+       "next": "end:secure"
+      },
+      {
+       "title": "Zaproponuj próbę pod nadzorem",
+       "desc": "Niech klasa nauczy się mijać strażnika",
+       "result": "Lupin wymyśla ćwiczenie w pięć minut: kto przejdzie obok zbroi, nie zmuszając jej do ruchu. Neville udaje się to za pierwszym razem. Tłumaczy, że po prostu nie chciał jej przeszkadzać.",
+       "next": "end:trial",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś o otwarcie dla nauczycieli",
+       "desc": "Metoda może się przydać, jeśli nazwiska znikną",
+       "result": "Lupin długo obraca pióro. Zgadza się pod warunkiem, że sam zaklei wszystkie nazwiska. Zajmuje mu to trzy wieczory. Przy jednym zatrzymuje się dłużej, ale nie mówi czyje jest.",
+       "next": "end:share"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "classroom",
+     "title": "Czego się bali",
+     "text": "Zeszyty leżą na ławkach. Dawny nauczyciel zapisywał, czego boi się każdy uczeń, i jak go tego oduczyć: małe kroki, żadnej widowni, zawsze wolno wyjść. Metoda jest świetna. Nazwiska są pełne. Lupin czyta kilka stron i zamyka zeszyt. „Dwoje z nich ma dziś w tej szkole wnuki”, mówi. „Rozumiem, dlaczego postawił przy tym kogoś, kto nie umie czytać”.",
+     "choices": [
+      {
+       "title": "Schowaj zeszyty i odnów wartę",
+       "desc": "Strach z nazwiskiem to nie podręcznik",
+       "result": "Skrzynia wraca do wnęki. Lupin wydaje zbroi nowy rozkaz, krótszy i łagodniejszy: odpychać dopiero, gdy ktoś podniesie wieko. Zbroja staje prosto. Rysy na tarczy wyglądają nagle jak ordery.",
+       "next": "end:secure",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Wypróbujcie metodę na sobie",
+       "desc": "Bez cudzych nazwisk, pod okiem Lupina",
+       "result": "Lupin zaczyna od siebie i mówi, czego się bał w Twoim wieku. Tylko pół zdania, ale na sali robi się cicho. Potem przychodzi kolej na chętnych. Drzwi są otwarte, zgodnie z zeszytem.",
+       "next": "end:trial",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Przekaż metodę innym nauczycielom",
+       "desc": "Opłaci się wielu, zaboli może kilku",
+       "result": "McGonagall chce kopię, Flitwick dwie. Lupin zakleja nazwiska, ale opisy zostają, a niektóre lęki są w tym zamku łatwe do rozpoznania. „Zrobiliśmy to starannie”, mówi. Brzmi jak ktoś, kto chciałby mieć pewność.",
+       "next": "end:share",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "secure",
+     "title": "Krótszy rozkaz",
+     "text": "Zbroja pilnuje dalej, ale nikogo już nie rani. Lupin zdejmuje temblak i czasem mówi jej „dobranoc”. Zeszyty czekają na kogoś, kto będzie miał prawo je otworzyć. Na wszelki wypadek nie zapisano, kto to ma być.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "law": 1
+      }
+     }
+    },
+    {
+     "id": "trial",
+     "title": "Zawsze wolno wyjść",
+     "text": "Ćwiczenie wchodzi do planu zajęć. Nikt nie musi mówić, czego się boi, a jednak mówią. Zbroja stoi w kącie sali i ani razu nie podnosi tarczy. Lupin twierdzi, że to najlepsza asystentka, jaką miał, i że nie prosi o urlop.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "compassion": 1
+      },
+      "mentor": {
+       "rook": 1
+      }
+     }
+    },
+    {
+     "id": "share",
+     "title": "Zaklejone nazwiska",
+     "text": "Metoda pomaga w trzech klasach naraz. W czwartej ktoś rozpoznaje w opisie własną babcię i przestaje przychodzić na obronę. Lupin idzie z nią porozmawiać. Wraca późno, a następnego dnia usuwa z kopii dwie strony.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "ambition": 1,
+       "compassion": -1
+      }
+     }
+    }
+   ],
+   "notes": "To inna zbroja i inna plakietka niż w queście armour. Zakończenie corridor zmienia ton Lupina w pierwszej scenie."
+  }
+ ]
+}
