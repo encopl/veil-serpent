@@ -1,4 +1,12 @@
-# Raport QA 0.3.0
+# Raport QA 0.4.0
+
+- Vitest 196/196, TypeScript, build, Chromium: PASS. WebKit działa wyłącznie w GitHub Actions; wynik podaje Pull Request.
+- Test przeglądarkowy obejmuje też: drzewka talentów, księgę zaklęć, pojedynek do końca, spotkanie i ucieczkę, wydarzenie, mentorów, turniej przerwany zamknięciem gry, dochodzenie oraz przerwane czynności z 0.3.0.
+- `src/campaign.test.ts` rozgrywa cały rok każdym domem wyłącznie przez akcje gracza.
+- `npm run sim` odtwarza symulacje walki i Pucharu Domów. Wyniki i ograniczenia: [RAPORT-0.4.0.md](RAPORT-0.4.0.md).
+- Fizyczny telefon: niesprawdzony. Lista: [TEST-IPHONE.md](TEST-IPHONE.md).
+
+# Raport QA 0.3.0 (archiwum)
 
 ## Stan bazowy 0.2.0 (426196d), sprawdzony przed zmianami
 - Vitest 22/22, TypeScript i build: PASS.
