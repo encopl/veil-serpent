@@ -23,6 +23,7 @@ export const EXTENDED:readonly string[]=[
  'ash','portrait','page','clock','armour','name','memories','mark','chronicle','letter',
  'courage','privilege','knowledge','justice','duel','shield','fear','chess','prefect','table',
  'wound','seed','recipe','flitwick','transfiguration','diagnosis','repair','margin','creature','plants',
+ 'prank','rat','book','shoes','dobby','surname','sealed','shared','kept','reputation',
 ];
 export const isStrict=(id:string)=>/^v\d+-/.test(id)||EXTENDED.includes(id);
 /** Najkrótsza i najdłuższa dozwolona droga w scenach. */

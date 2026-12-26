@@ -706,6 +706,25 @@
               "desc": "Zostaw możliwość dalszej poprawy",
               "result": "Hermiona odkłada tekst do konsultacji, a Flitwick poprawia wymagania egzaminacyjne. Nie ogłasza się jeszcze ostatecznej wersji opracowania.",
               "next": "end:consult"
+            },
+            {
+              "title": "Zapytaj, kogo ta reguła mogła skrzywdzić",
+              "desc": "Tak jak pytaliście przy tamtej książce",
+              "result": "Hermiona nieruchomieje. „Ktoś na ostatnim sprawdzianie dostał za to zero”, mówi. Znajdujecie go w kwadrans. Flitwick przeprasza chłopca osobiście i prosi, żeby to on pokazał klasie, w którym miejscu reguła pęka.",
+              "next": "end:crack",
+              "need": {
+                "quest": {
+                  "id": "v6-forbidden-knowledge",
+                  "ending": "teacher"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -1106,6 +1125,20 @@
               "desc": "Na dziś wystarczy",
               "result": "Wieko opada z hukiem. Neville opuszcza różdżkę wolno, trochę z ulgą, trochę nie. „Może innym razem”, mówi. Pansy podaje mu nóż trzonkiem do przodu. Dotąd zawsze kładła go na stole.",
               "next": "s3"
+            },
+            {
+              "title": "Unieruchom to, co wychodzi z obrusa",
+              "desc": "Petrificus Totalus: obrona, nie popis",
+              "result": "Kształt zastyga w połowie: ani kaczki, ani człowiek. Nikt nie jest ranny i nikt się nie śmieje. Neville obchodzi go dookoła, z bliska, ze wszystkich stron. „On jest głównie z materiału”, mówi z niedowierzaniem.",
+              "next": "s3-hands",
+              "spell": "petrify",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },

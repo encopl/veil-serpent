@@ -871,7 +871,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Żart, który poszedł za daleko",
-          "text": "Fred i George ustawiają na stole trzy pióra, które dopisują dowcipne zakończenia do prac domowych. Percy oddał właśnie własne wypracowanie profesorowi i żart może trafić do oficjalnej oceny. Bliźniacy chcą odzyskać pióra, zanim sprawa stanie się większa niż zamierzali.",
+          "text": "„To miał być drobiazg”, mówi Fred. Trzy pióra leżą na stole i drżą z radości. Dopisują do cudzych prac własne zakończenia. Percy oddał przed chwilą wypracowanie z historii i nikt jeszcze nie wie, że kończy się słowami: „…a poza tym Binns chrapie”. George liczy minuty na palcach. „Dziesięć. Może osiem”.",
           "choices": [
             {
               "title": "Pomóż naprawić zaklęcie",
@@ -884,6 +884,54 @@
               "desc": "Daj mu szansę naprawić pracę",
               "result": "Percy najpierw sprawdza własne notatki, potem oddaje pióra bliźniakom z jasnym poleceniem: muszą wyjaśnić sytuację profesorowi.",
               "next": "end:truth"
+            },
+            {
+              "title": "Połaskocz pióra, aż wypuszczą atrament",
+              "desc": "Rictusempra: zadziała na wszystko, co ma humor",
+              "result": "Pióra zwijają się ze śmiechu i plują atramentem na sufit. Dopisane zdania zsuwają się z kartek i chichoczą po stole. Jedno ucieka. George podnosi obrus. „Poszło do Binnsa”, mówi z podziwem.",
+              "next": "s2",
+              "spell": "tickle",
+              "effects": {
+                "rel": {
+                  "fred": {
+                    "respect": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Zdanie na wolności",
+          "text": "Zdanie ma siedem słów i jest bardzo szybkie. Przemyka po grzbietach książek, skacze na zielnik i w końcu siada na pracy Percy’ego, dokładnie tam, skąd przyszło. Percy stoi obok i patrzy na nie. „…a poza tym Binns chrapie”, czyta powoli. Fred zamyka oczy. Kącik ust Percy’ego drga. Tylko raz.",
+          "choices": [
+            {
+              "title": "Niech bliźniacy powiedzą mu prawdę teraz",
+              "desc": "Kącik ust to dobry znak",
+              "result": "„To my”, mówi Fred. „To my”, mówi George. Percy długo wygładza kartkę. „Chrapie”, przyznaje wreszcie. „W cis-moll”. Po raz pierwszy od września wszyscy trzej śmieją się z tego samego.",
+              "next": "end:snore",
+              "effects": {
+                "rel": {
+                  "fred": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Złap zdanie w pustą książkę",
+              "desc": "I oddaj Percy’emu czystą pracę",
+              "result": "Klap. W środku coś jeszcze przez chwilę się wierci. Percy dostaje pracę bez skazy i nie dowiaduje się, jak blisko było. Bliźniacy przepisują trzy pozostałe wypracowania do północy, bez jednego żartu. Prawie bez jednego.",
+              "next": "end:repair",
+              "effects": {
+                "rel": {
+                  "fred": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -903,6 +951,16 @@
           "id": "truth",
           "title": "Dowcip na własny koszt",
           "text": "Percy przyjmuje przeprosiny, ale zabiera bliźniaków na rozmowę z profesorem. George obiecuje, że następny żart będzie miał jasną instrukcję zatrzymania.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "snore",
+          "title": "W cis-moll",
+          "text": "Percy oddaje wypracowanie bez dopisku, za to na odwrocie, małymi literami, zostawia: „patrz: chrapanie”. Binns, który czyta wszystko, tego nie zauważa. Fred twierdzi, że to najlepszy żart roku i że boli go, że nie jest jego.",
           "effects": {
             "moral": {
               "honesty": 1

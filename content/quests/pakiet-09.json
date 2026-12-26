@@ -22,7 +22,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Koperta z nazwiskiem",
-          "text": "Draco pokazuje Ci kopertę z odciśniętą rodową pieczęcią. W środku znajduje się prośba o zachowanie informacji o drugim znaku i przekazanie ich później. Draco uważa, że list pochodzi z domu, ale podpis nie jest pełny. Nie chce, żeby pokazywać go nauczycielom bez jego zgody.",
+          "text": "Koperta ma rodową pieczęć, a list w środku nie ma podpisu. „Zachowaj dla nas to, co wiesz o drugim znaku”, czyta Draco. „Dla nas”, powtarza. „Mój ojciec nigdy nie pisze »dla nas«”. Kładzie kopertę między półmiskami, pieczęcią do dołu. „Nie pokazuj jej nikomu. Jeszcze nie. Najpierw chcę wiedzieć, czyj jestem”.",
           "choices": [
             {
               "title": "Sprawdź pochodzenie z Draco",
@@ -69,7 +69,7 @@
           "id": "s2",
           "location": "library",
           "title": "Katalog korespondencji",
-          "text": "Hermiona pomaga sprawdzić publicznie dostępne oznaczenia starych rodów, nie czytając prywatnego listu. Okazuje się, że pieczęć można odtworzyć z dokumentów przeznaczonych dla wielu osób. Draco nie ma już pewności, czy osoba prosząca o informacje jest jego ojcem.",
+          "text": "Hermiona kładzie na stole wzornik pieczęci. Znak Malfoyów widnieje na stronie jedenastej, w pełnym rozmiarze, i każdy, kto ma nóż i ziemniaka, mógłby go podrobić. Draco dotyka strony. „Czyli może to napisać ktokolwiek”, mówi. „Ktokolwiek, kto wie, że posłucham”. Hermiona, wyjątkowo, nie ma nic do dodania.",
           "choices": [
             {
               "title": "Poproś Draco o potwierdzenie u ojca",
@@ -87,6 +87,23 @@
               "desc": "Oceń żądanie, nie rodzinę",
               "result": "Lupin otrzymuje anonimowy opis prośby i radzi nie przekazywać chronionej informacji, zanim nie będzie wiadomo, do czego ma służyć.",
               "next": "s3"
+            },
+            {
+              "title": "Zdejmij lakową pieczęć w całości",
+              "desc": "Diffindo: między woskiem a papierem",
+              "result": "Wosk odchodzi jak skorupka. Pod spodem odcisnęło się drugie słowo, od innego stempla: „sala”. Ktoś lakował ten list na czymś szkolnym albo chciał, żeby tak to wyglądało. Draco odsuwa się od stołu z krzesłem.",
+              "next": "s3-inside",
+              "spell": "diffindo",
+              "effects": {
+                "flags": [
+                  "q-surname-inside"
+                ],
+                "rel": {
+                  "dorian": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -96,7 +113,7 @@
                   "q-surname-fair"
                 ]
               },
-              "text": "Hermiona pomaga sprawdzić publicznie dostępne oznaczenia starych rodów, nie czytając prywatnego listu. Okazuje się, że pieczęć można odtworzyć z dokumentów przeznaczonych dla wielu osób. Draco nie ma już pewności, czy osoba prosząca o informacje jest jego ojcem. Draco dobrowolnie dołącza kopertę do porównania, zachowując prawo decydowania o jej treści."
+              "text": "Draco kładzie kopertę na wzorniku sam, bez proszenia. „Skoro zasady mają być równe dla wszystkich, to dla pieczęci też”, mówi i nawet się przy tym nie krzywi. Pasuje co do kreski. Pasowałaby każda: strona jedenasta, pełny rozmiar. Hermiona patrzy na niego z niechętnym szacunkiem. „Podrobić to może każdy”, stwierdza."
             },
             {
               "when": {
@@ -104,7 +121,7 @@
                   "q-surname-1"
                 ]
               },
-              "text": "Hermiona pomaga sprawdzić publicznie dostępne oznaczenia starych rodów, nie czytając prywatnego listu. Okazuje się, że pieczęć można odtworzyć z dokumentów przeznaczonych dla wielu osób. Draco nie ma już pewności, czy osoba prosząca o informacje jest jego ojcem. Porównanie ujawnia, że wcześniejsze listy z domu miały inny sposób podpisywania, choć pieczęć jest taka sama. Hermiona proponuje zweryfikować prośbę niezależnie od znaku."
+              "text": "Trzy dawne listy z domu, czwarty z koperty. Pieczęć jest taka sama. Podpisy są różne: Lucjusz zawsze stawia kropkę za nazwiskiem, jakby zamykał drzwi. W czwartym nie ma ani podpisu, ani kropki. Hermiona pokazuje wzornik, stronę jedenastą. „Każdy mógł to odbić”, mówi. Draco długo patrzy na miejsce, w którym powinna być kropka."
             }
           ]
         },
@@ -112,7 +129,7 @@
           "id": "s3",
           "location": "court",
           "title": "Odpowiedź bez potwierdzenia",
-          "text": "Draco przynosi odpowiedź z domu. Lucjusz potwierdza, że interesują go informacje szkolne, ale nie rozstrzyga autorstwa tajemniczej prośby. Draco dostrzega, że może spełnić oczekiwania ojca bez ujawniania chronionego znaku albo podjąć bardziej niezależną decyzję.",
+          "text": "Odpowiedź z domu przychodzi szybko. Zbyt szybko. „Interesuje mnie wszystko, co dzieje się w szkole”, pisze Lucjusz. Nie pisze „tak”. Nie pisze „nie”. Draco stoi na dziedzińcu, a wiatr próbuje mu wyrwać kartkę. „On chce, żebym się domyślił”, mówi. „Zawsze chce, żebym się domyślił, a potem mówi, że źle”.",
           "choices": [
             {
               "title": "Zaproponuj odpowiedź ogólną",
@@ -130,6 +147,27 @@
               "desc": "Pozwól mu odmówić samodzielnie",
               "result": "Draco zapisuje, że nie przekaże informacji dotyczących innych osób ani zabezpieczeń szkoły, dopóki nie ustali celu prośby.",
               "next": "s4"
+            },
+            {
+              "title": "Wyślijcie fałszywy ślad i patrzcie",
+              "desc": "Niech sam się zdradzi",
+              "result": "Draco rysuje znak, którego nie ma: zgrabny, tajemniczy, trochę przypominający beczkę. „Tylko nadawca się na to złapie”, mówi. Jego oczy błyszczą. Sowa odlatuje. Po raz pierwszy to nie on czeka na polecenie.",
+              "next": "s4-answer",
+              "need": {
+                "attr": {
+                  "mind": 6
+                }
+              },
+              "effects": {
+                "flags": [
+                  "q-surname-trap"
+                ],
+                "rel": {
+                  "dorian": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -139,7 +177,7 @@
                   "q-surname-2"
                 ]
               },
-              "text": "Draco przynosi odpowiedź z domu. Lucjusz potwierdza, że interesują go informacje szkolne, ale nie rozstrzyga autorstwa tajemniczej prośby. Draco dostrzega, że może spełnić oczekiwania ojca bez ujawniania chronionego znaku albo podjąć bardziej niezależną decyzję. Po zapytaniu Draco otrzymuje ogólną odpowiedź, która nie potwierdza konkretnego listu. Rozpoznaje, że rodzinne oczekiwania i rzeczywiste autorstwo prośby to dwie osobne kwestie."
+              "text": "„Czy to Ty?”, zapytał Draco ojca w jednym zdaniu. W odpowiedzi dostał cztery akapity o ocenach i żadnego „tak”. Czyta je na dziedzińcu, na wietrze. „Zapytałem wprost”, mówi. „Pierwszy raz w życiu. A on napisał o eliksirach”. Składa kartkę wzdłuż starego zgięcia. „Może nie wie. Może to jest gorsze”."
             }
           ]
         },
@@ -147,7 +185,7 @@
           "id": "s4",
           "location": "library",
           "title": "Notatka niezależna od domu",
-          "text": "Hermiona odnajduje dawny zapis wskazujący, że podobny znak mógł mieć kilka zastosowań. Draco dostrzega, że przekazanie pojedynczego szkicu jako pewnej informacji mogłoby prowadzić do fałszywych wniosków. Nadal nie wiadomo, kto jest autorem pierwotnego listu.",
+          "text": "Hermiona znajduje dawny zapis: ten sam znak służył kiedyś trzem różnym celom, w tym oznaczaniu beczek. „Gdybym im go wysłał, uznaliby, że wiem, o co chodzi”, mówi Draco. „A ja mógłbym im sprzedać beczkę”. Śmieje się krótko. To pierwszy raz od przyjścia koperty. Potem poważnieje i patrzy na świecę.",
           "choices": [
             {
               "title": "Zachowaj wspólną kartę badań",
@@ -165,16 +203,44 @@
               "desc": "Nie przejmuj jego sprawy",
               "result": "Draco otrzymuje tylko własne informacje oraz wskazane publiczne źródło. Sam może zdecydować o dalszej korespondencji bez angażowania innych.",
               "next": "s5"
+            },
+            {
+              "title": "Zapytaj, co podpisałby bez nazwiska",
+              "desc": "Znacie się już na tyle",
+              "result": "Draco bierze czystą kartkę. Pisze „Draco” i zatrzymuje pióro. Kropka. „Wygląda na krótkie”, mówi. Po chwili: „Wygląda na moje”. Chowa ją do wewnętrznej kieszeni i niczego nie wyjaśnia.",
+              "next": "s5-name",
+              "need": {
+                "rel": {
+                  "dorian": {
+                    "trust": 5
+                  }
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
             {
               "when": {
                 "flagsAll": [
+                  "q-surname-inside"
+                ]
+              },
+              "text": "Szkolny stempel ma każda klasa, każdy woźny i połowa prefektów. Draco spisał ich wszystkich, a potem przekreślił listę. „Mógł go też ukraść ktoś z zewnątrz”, mówi. „Wiemy tyle, co przedtem, tylko boję się bardziej”. Hermiona znajduje dawny zapis: ten sam znak widniał kiedyś na beczkach. Draco patrzy na nią długo i wreszcie parska."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-surname-3"
                 ]
               },
-              "text": "Hermiona odnajduje dawny zapis wskazujący, że podobny znak mógł mieć kilka zastosowań. Draco dostrzega, że przekazanie pojedynczego szkicu jako pewnej informacji mogłoby prowadzić do fałszywych wniosków. Nadal nie wiadomo, kto jest autorem pierwotnego listu. Ogólna odpowiedź przygotowana przez Draco nie zawiera sekretu. Hermiona zostawia mu kopię źródła, która pozwala omówić wieloznaczność znaku bez podawania miejsca."
+              "text": "List do domu poszedł: oceny, pogoda, quidditch. Ani słowa o znaku. Draco czeka teraz, aż coś się stanie, i nie dzieje się nic, co znosi najgorzej. Hermiona podsuwa mu dawny zapis: ten sam znak widniał kiedyś na beczkach. „Mogli wziąć nas za bednarzy”, mówi Draco i kącik ust mu drga."
             }
           ]
         },
@@ -182,7 +248,7 @@
           "id": "s5",
           "location": "hall",
           "title": "Własny podpis",
-          "text": "Draco układa dwie kartki: jedną przeznaczoną do domu, drugą do wspólnego rejestru. Nie chce publicznego konfliktu z rodziną, ale wie już, że niepotwierdzona prośba nie musi określać jego działania. Pyta, czy wesprzesz go w wybranym sposobie odpowiedzi.",
+          "text": "Przed Draconem leżą dwie kartki. Jedna do domu, druga do Was. Na obu jest już data i na żadnej nie ma podpisu. Wielka Sala opustoszała, tylko ktoś zbiera świece. „Całe życie wiedziałem, jak to się podpisuje”, mówi Draco. Obraca pióro w palcach. „Zostaniesz, dopóki nie skończę?”",
           "choices": [
             {
               "title": "Poprzyj odmowę ujawnienia",
@@ -207,10 +273,127 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-surname-trap"
+                ]
+              },
+              "text": "Na stole leżą dwie kartki, a trzecia, z beczką, poszła już w świat. Draco co chwilę zerka na sowy pod sklepieniem. „Jeśli ktoś zapyta mnie o bednarstwo”, mówi, „będę wiedział, kto to”. Świece gasną po kolei. Teraz trzeba jeszcze odpisać do domu, i to już nie jest żart. Draco macza pióro i nie zaczyna."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-surname-4"
                 ]
               },
-              "text": "Draco układa dwie kartki: jedną przeznaczoną do domu, drugą do wspólnego rejestru. Nie chce publicznego konfliktu z rodziną, ale wie już, że niepotwierdzona prośba nie musi określać jego działania. Pyta, czy wesprzesz go w wybranym sposobie odpowiedzi. Draco pokazuje podpisaną kartę badań, która nie zawiera prywatnych danych ani dokładnego położenia znaków. Rodzinna korespondencja pozostaje osobną sprawą."
+              "text": "Karta badań ma trzy podpisy i środkowy należy do Draco. Bez pieczęci, zwykłym atramentem. Obok leży kartka do domu, jeszcze niepodpisana. Draco przenosi wzrok z jednej na drugą, jakby pisały je dwie osoby. „Tamtą podpisałem od razu”, mówi zdziwiony. Wielka Sala pustoszeje. Ktoś zbiera świece i omija Waszą."
+            }
+          ]
+        },
+        {
+          "id": "s3-inside",
+          "location": "dungeon",
+          "title": "Ktoś ze szkoły",
+          "text": "„Sala” i kawałek koła. Takim stemplem znakuje się szkolne przybory. Draco idzie szybko i nie ogląda się. W lochach, przy szafce z woskiem, stoi Cato i odkłada coś na półkę o sekundę za szybko. „Zgubiłeś ojca, Malfoy?”, pyta. Może nic nie wie. Może tylko tak się wydaje. Draco sięga po różdżkę.",
+          "choices": [
+            {
+              "title": "Stań między nimi i przyjmij pojedynek",
+              "desc": "Cato i tak szuka okazji",
+              "result": "Cato uśmiecha się szeroko, bo właśnie dostał, czego chciał. Draco cofa się o krok i pilnuje korytarza. „Lewa noga”, rzuca cicho. „Zawsze zaczyna od lewej”.",
+              "fight": {
+                "enemy": "cato",
+                "win": "s4-answer",
+                "lose": "s4"
+              }
+            },
+            {
+              "title": "Poproś, by pokazał wosk",
+              "desc": "Zwyczajnym głosem",
+              "result": "Cato wzrusza ramionami i otwiera dłoń. Wosk jest zielony. Ten z koperty był czarny. „Pół szkoły bierze stąd wosk”, mówi. „I co?” Nic. Draco chowa różdżkę powoli, jakby ważyła więcej niż zwykle.",
+              "next": "s4"
+            },
+            {
+              "title": "Zapamiętaj stempel i zabierz Dracona",
+              "desc": "To nie jest miejsce na odpowiedź",
+              "result": "Trzymasz go za rękaw, dopóki nie skręcicie za róg. Oddycha ciężko. „Chciałem, żeby to był on”, mówi. „Byłoby prościej”. Stempel ma każda klasa w zamku, sprawdzacie to jeszcze tego wieczoru.",
+              "next": "s4",
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4-answer",
+          "location": "library",
+          "title": "Odpowiedź, której nie było",
+          "text": "Trzy dni nic. Czwartego dnia na poduszce Draco leży karteczka bez pieczęci: „Sprytne. Tak samo próbował Twój dziadek”. Nikt nie widział, kto ją zostawił. Hermiona czyta ją i odkłada bardzo ostrożnie. Draco siedzi prosto jak na portrecie. „To znaczy, że mnie znają”, mówi. „I że się pomyliłem co do tego, kto na kogo poluje”.",
+          "choices": [
+            {
+              "title": "Zanieście karteczkę Lupinowi, teraz",
+              "desc": "Była na jego poduszce",
+              "result": "Lupin czyta i wstaje, zanim skończy. Tej nocy pod drzwiami dormitorium stoi krzesło, a na krześle profesor z książką, której ani razu nie przewraca. Draco udaje, że go to denerwuje. Zasypia przed północą.",
+              "next": "s5",
+              "effects": {
+                "mentor": {
+                  "rook": 1
+                }
+              }
+            },
+            {
+              "title": "Zapytaj, co zrobił jego dziadek",
+              "desc": "Karteczka chyba na to liczy",
+              "result": "Draco milczy bardzo długo. „Podpisał”, mówi. „Tak mi zawsze opowiadano. Że wreszcie zmądrzał i podpisał”. Bierze karteczkę i drze ją na pół, a potem układa połówki obok siebie. „Ja nie muszę”.",
+              "next": "s5-name",
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5-name",
+          "location": "hall",
+          "title": "Draco. Kropka.",
+          "text": "Wielka Sala jest pusta, a świece już zebrano, została jedna, Wasza. Draco pisze do domu. Pisze długo i nie skreśla. Kiedy kończy, odsuwa rękę i widzisz podpis: samo imię. „Ojciec pomyśli, że zapomniałem”, mówi. „Matka będzie wiedzieć”. Trzyma list nad płomieniem, żeby roztopić wosk. Pieczęć leży obok.",
+          "choices": [
+            {
+              "title": "Podaj mu wosk, ale nie pieczęć",
+              "desc": "Zrozumie",
+              "result": "Draco patrzy na Twoją rękę. Potem przyciska wosk kciukiem i syczy, bo gorący. Na liście zostają jego własne linie papilarne. „Tego nikt nie podrobi ziemniakiem”, mówi.",
+              "next": "end:thumb",
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zapytaj, czy na pewno dziś",
+              "desc": "Listy mogą poczekać do rana",
+              "result": "Draco waha się. Wkłada list do kieszeni razem z tym drugim, z samym imieniem. „Rano”, zgadza się. „Ale nie zmienię ani słowa”. Rano nie zmienia ani słowa. Nie wysyła też jeszcze, i mówi Ci o tym sam.",
+              "next": "end:choice"
+            },
+            {
+              "title": "Dopisz się pod spodem jako świadek",
+              "desc": "Niech wiedzą, że nie jest sam",
+              "result": "Dwa podpisy, jeden pod drugim. Draco czyta list ostatni raz i kiwa głową. „Teraz mają powód, żeby się zdenerwować”, mówi z satysfakcją i lekkim strachem. Sowa startuje w deszcz.",
+              "next": "end:boundary",
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -253,6 +436,19 @@
                 "trust": 2
               }
             }
+          }
+        },
+        {
+          "id": "thumb",
+          "title": "Odcisk kciuka",
+          "text": "Matka odpisuje pierwsza. Jedno zdanie i też bez pieczęci. Draco nie mówi jakie, ale nosi tę kartkę zamiast koperty. Listy bez nadawcy wciąż mogą przyjść i nadal nie wiadomo, kto je pisał. Wiadomo za to, jak podpisuje się Draco: samym imieniem i z kropką na końcu.",
+          "effects": {
+            "rel": {
+              "dorian": {
+                "trust": 3
+              }
+            },
+            "points": 2
           }
         }
       ],

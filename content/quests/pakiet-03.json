@@ -1205,6 +1205,25 @@
               "desc": "Rozdziel ćwiczenia bez nierówności",
               "result": "Profesor wyznacza dwa terminy o tych samych wymaganiach i zapisuje, że opóźnienie nie było winą żadnego z uczniów.",
               "next": "end:schedule"
+            },
+            {
+              "title": "Oddaj głos temu, kto umiał ustąpić",
+              "desc": "Cedrik już raz oddał wygraną",
+              "result": "Cedrik rozumie, zanim skończysz. „Raz mogłem ustąpić sam”, mówi do Cho. „Dziś wolę nie wybierać, kto przegra”. Podaje jej rękę. Dwie osłony, jeden tor, ostatnie światło dnia. Lupin zapisuje coś w poprzek rubryk.",
+              "next": "end:joint",
+              "need": {
+                "quest": {
+                  "id": "v6-fair-win",
+                  "ending": "waive"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "cedric": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [

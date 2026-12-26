@@ -249,6 +249,25 @@
               "desc": "Uszanuj jego potrzebę prywatności",
               "result": "Neville chowa zeszyt, a Sprout przyjmuje jego decyzję. Otrzymuje wciąż możliwość konsultacji i dalszej opieki nad rośliną.",
               "next": "end:private"
+            },
+            {
+              "title": "Zapytaj, kto poprowadzi następny pokaz",
+              "desc": "Pyta się tego, kto już raz to zrobił",
+              "result": "Neville nie pyta „ja?”. Bierze doniczkę pod pachę. Mówi osiem minut o brązowym liściu i dwie o zielonym. Ktoś z tyłu wyciąga własną, jeszcze gorszą roślinę i ustawia się w kolejce.",
+              "next": "end:voice",
+              "need": {
+                "quest": {
+                  "id": "v6-neville-trust",
+                  "ending": "lead"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [

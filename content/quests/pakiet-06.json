@@ -290,7 +290,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Zaginiony Parszywek",
-          "text": "Ron jest pewien, że Parszywek został pod ławką. Fred podaje mu kartkę z rysunkiem szczura w koronie, po czym odsuwa talerz. Zwierzę znajdujesz przy zwiniętym szalu Lavender; wygląda na to, że samo znalazło sobie ciepłe miejsce, a Lavender nie wie, że tam weszło.",
+          "text": "„Nie ma go”, mówi Ron i zagląda do dzbanka. Fred podsuwa mu portret szczura w koronie: „Zaginął władca”. Ron zagląda pod ławkę, do buta i do torby Seamusa. Ty widzisz ogon. Wystaje z szala Lavender, która siedzi dwa miejsca dalej, je owsiankę i nie wie, że ma na kolanach gościa.",
           "choices": [
             {
               "title": "Oddaj Parszywka Ronowi po cichu",
@@ -303,6 +303,58 @@
               "desc": "Nie przypisuj nikomu winy",
               "result": "Ron słucha wyjaśnienia i dziękuje Lavender za nieświadome udostępnienie ciepłego miejsca. Fred rysuje kolejną koronę, tym razem na własnej kartce.",
               "next": "end:open"
+            },
+            {
+              "title": "Wywab go okruszkiem sera, bez krzyku",
+              "desc": "Trzeba zauważyć, czego się boi",
+              "result": "Parszywek nie wychodzi do sera. Wychodzi dopiero wtedy, gdy Fred odkłada pióro. Ron też to widzi. „On się chowa przed Wami”, mówi do brata i przestaje być śmiesznie.",
+              "next": "s2",
+              "need": {
+                "attr": {
+                  "perception": 4
+                }
+              },
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "trust": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "hall",
+          "title": "Władca składa skargę",
+          "text": "Fred patrzy na szczura, na koronę i na własne palce umazane tuszem. „My go tylko raz pomalowaliśmy”, mówi. „Dwa”, poprawia George. „Na zielono”, dodaje Ron zimno. Lavender dopiero teraz spogląda na swoje kolana. Ma jakieś trzy sekundy, żeby zdecydować, czy krzyczeć. Wszyscy patrzą na nią, a szczur najbardziej.",
+          "choices": [
+            {
+              "title": "Powiedz jej, że wybrał ją ze wszystkich",
+              "desc": "To przecież prawda",
+              "result": "Lavender otwiera usta i nie krzyczy. „Naprawdę?”, pyta. Bardzo ostrożnie przykrywa szczurowi grzbiet rogiem szala. Ron patrzy na nią, jakby zobaczył ją pierwszy raz w życiu.",
+              "next": "end:shawl",
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Niech Fred przeprosi szczura",
+              "desc": "Oficjalnie, z ukłonem",
+              "result": "Fred kłania się nisko. „Wasza Wysokość”, mówi, „tusz był zmywalny”. Nie był. Parszywek wspina się Ronowi na ramię i odwraca się do Freda ogonem. Lavender dowiaduje się o wszystkim ostatnia i śmieje się pierwsza.",
+              "next": "end:open",
+              "effects": {
+                "rel": {
+                  "fred": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -325,6 +377,16 @@
           "effects": {
             "moral": {
               "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "shawl",
+          "title": "Szal z lokatorem",
+          "text": "Lavender daje Ronowi stary szal, ten ciepły, „dla niego, nie dla Ciebie”. Parszywek śpi w nim od tamtej pory. Portret w koronie wisi nad łóżkiem Rona, a pod spodem ktoś dopisał tuszem, zmywalnym: „Przepraszamy. F. i G.”.",
+          "effects": {
+            "moral": {
+              "compassion": 1
             }
           }
         }

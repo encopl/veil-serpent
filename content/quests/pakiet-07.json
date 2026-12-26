@@ -17,7 +17,7 @@
           "id": "s1",
           "location": "library",
           "title": "Książka bez właściciela",
-          "text": "Hermiona znajduje książkę pozostawioną na stole. Na marginesach widnieją staranne objaśnienia trudniejszych zagadnień, których nie ma w szkolnym wydaniu. Brakuje nazwiska właściciela, lecz na karcie wypożyczeń można ustalić, kto korzystał z tomu.",
+          "text": "Na stole leży książka, która wie więcej niż jej autor. Marginesy zapisano drobnym pismem: tu wyjaśnienie, tam żart, a na stronie czterdziestej jedno zdanie, po którym Hermiona zamknęła okładkę. „Teraz rozumiem rozdział szósty”, mówi. „I czuję się, jakbym czytała czyjś pamiętnik”. Nazwiska brak.",
           "choices": [
             {
               "title": "Zostaw książkę Pince",
@@ -30,6 +30,54 @@
               "desc": "Zapytaj właściciela przez bibliotekarkę",
               "result": "Pince przekazuje prośbę bez ujawniania prywatnych informacji. Hermiona czeka na zgodę, zanim zacznie korzystać z marginesów.",
               "next": "end:permission"
+            },
+            {
+              "title": "Przywołaj zakładkę, której tu brakuje",
+              "desc": "Accio: strona pamięta jej kształt",
+              "result": "Spod regału wyfruwa zasuszony liść z dziurką i wstążką. Siada na stronie czterdziestej jak u siebie. Na odwrocie jest inicjał: „M.”. Hermiona patrzy na niego, a potem na stolik przy oknie, przy którym nikt nigdy nie siada.",
+              "next": "s2",
+              "spell": "accio",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Stolik przy oknie",
+          "text": "Przy stoliku siedzi jednak duch. To blada dziewczyna w okularach, z tych, których się nie zauważa, a jeśli już, to się je przegania. „To moje”, mówi. „Były. Zanim”. Hermiona wstaje tak gwałtownie, że przewraca krzesło. „Rozdział szósty”, wykrztusza. „Dziękuję za rozdział szósty”. Duch zdejmuje okulary i zakłada je z powrotem.",
+          "choices": [
+            {
+              "title": "Poproś ją, by dokończyła stronę ostatnią",
+              "desc": "Hermiona może pisać za nią",
+              "result": "Dyktuje godzinę i ani razu nie narzeka. Hermiona zapisuje obok jej dawnego pisma swoim własnym. Na końcu wychodzi z tego żart. Stary, okropny. Obie śmieją się z niego, każda trochę innym śmiechem.",
+              "next": "end:margin",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zapytaj, czy woli, żeby nikt nie czytał",
+              "desc": "Zmarli też mają prawo głosu",
+              "result": "Duch długo patrzy na wstążkę. „Czterdziestą zaklejcie”, mówi. „Resztę niech czytają”. Hermiona zakleja stronę sama, równiutko. Nigdy potem nie mówi, co tam było.",
+              "next": "end:permission",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -54,6 +102,16 @@
               "law": 1
             }
           }
+        },
+        {
+          "id": "margin",
+          "title": "Dwa charaktery pisma",
+          "text": "Książka wraca na półkę z nową adnotacją: „Marginesy: M., H. G.”. Pani Pince udaje, że nic nie wie. Rozdział szósty rozumie w tym roku wyjątkowo dużo osób. Przy stoliku pod oknem Hermiona zostawia czasem otwartą książkę i przychodzi sprawdzić, czy ktoś odwrócił stronę.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
         }
       ],
       "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
@@ -74,7 +132,7 @@
           "id": "s1",
           "location": "court",
           "title": "Zaginione buty Luny",
-          "text": "Luna stoi przy ławce w różnych skarpetkach. Jej buty ktoś przeniósł na półkę przy wejściu do sali Zaklęć. Cho widziała je wcześniej, ale nie wie, kto je tam odłożył. Luna chce ich zwrotu bez przypisywania winy osobie, która jedynie je widziała.",
+          "text": "Luna czeka na ławce w skarpetkach: jedna w rzodkiewki, druga w księżyce. „Buty poszły na spacer”, wyjaśnia. Stoją na najwyższej półce przy klasie zaklęć, związane sznurowadłami. Cho je widziała i jest jej głupio, że nic nie powiedziała. „To trzeci raz w tym miesiącu”, mówi. Luna liczy: „Piąty”.",
           "choices": [
             {
               "title": "Pomóż odzyskać buty",
@@ -87,6 +145,54 @@
               "desc": "Zaproponuj zabezpieczenie wspólnej przestrzeni",
               "result": "Cho pomaga poinformować prefekta o problemie bez wskazywania sprawcy. Luna zachowuje możliwość samodzielnego opowiedzenia o swoich rzeczach.",
               "next": "end:prevention"
+            },
+            {
+              "title": "Zdejmij buty z półki, tak by nie spadły",
+              "desc": "Wingardium Leviosa: powoli, bo są związane",
+              "result": "Buty spływają na ziemię krok za krokiem, jakby schodził w nich ktoś niewidzialny. Z lewego wypada karteczka: „Pomyluna”. Luna podnosi ją i czyta. „Ładne pismo”, mówi. Cho robi się czerwona ze złości.",
+              "next": "s2",
+              "spell": "levitate",
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "trust": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "court",
+          "title": "Ładne pismo",
+          "text": "„Znam to pismo”, mówi Cho. „To ktoś od nas”. Luna składa karteczkę w łódkę i stawia ją na kałuży. Łódka płynie. Zza kolumny ktoś patrzy, z karteczką numer dwa w dłoni: drobna Krukonka, która nie spodziewała się, że to będzie wyglądać tak ładnie. „Chcesz wiedzieć, jak się składa?”, woła do niej Luna.",
+          "choices": [
+            {
+              "title": "Zrób im miejsce na ławce",
+              "desc": "Luna wie, co robi",
+              "result": "Dziewczyna siada na samym brzegu. Złożenie łódki zajmuje jej trzy próby, bo trzęsą się jej ręce. „Przepraszam za buty”, mówi do kałuży. „Lubią spacery”, odpowiada Luna. „Ale wolą wracać na kolację”.",
+              "next": "end:boats",
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Niech Cho porozmawia z nią o swoim domu",
+              "desc": "Ktoś powinien był wcześniej",
+              "result": "Cho podchodzi i mówi cicho i długo. Najwięcej mówi o tym, że widziała i milczała. Następnego dnia przy wejściu stoi skrzynka na rzeczy znalezione i dwie Krukonki, które jej pilnują.",
+              "next": "end:prevention",
+              "effects": {
+                "rel": {
+                  "cho": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -108,6 +214,16 @@
           "text": "Prefekt wyznacza miejsce na znalezione rzeczy, nie wymieniając osób podejrzewanych bez dowodu. Luna odzyskuje buty i zna miejsce kolejnych zgłoszeń.",
           "effects": {
             "points": 1
+          }
+        },
+        {
+          "id": "boats",
+          "title": "Flota na kałuży",
+          "text": "Po każdym deszczu na dziedzińcu pływają papierowe łódki. Niektóre mają na burtach brzydkie słowa, ale kiedy papier namoknie, nie da się ich już odczytać. Buty Luny stoją tam, gdzie je zostawiła. Raz znalazła w nich drugą skarpetkę w rzodkiewki.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
           }
         }
       ],
@@ -207,7 +323,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Przysługa dla Zgredka",
-          "text": "Zgredek znajduje poplamiony obrus, który zabrudził podczas przenoszenia zastawy. Chce go naprawić sam, ale pani Pince użyczyła już czystej tkaniny do następnego posiłku. Zgredek pyta, czy możesz wskazać mu miejsce na odłożenie obrusu, nie wykonując całej pracy za niego.",
+          "text": "Zgredek chowa za plecami obrus wielki jak żagiel. Pośrodku jest plama w kształcie Szkocji. „Zgredek rozlał”, szepcze. „Zgredek sam naprawi. Proszę nie pomagać. Proszę pilnować, żeby nikt nie pomógł!” Uszy mu drżą. Za kwadrans ktoś zacznie nakrywać do kolacji, a obrus jest tylko jeden.",
           "choices": [
             {
               "title": "Zaoferuj tylko wskazówki",
@@ -220,6 +336,33 @@
               "desc": "Podziel zadanie zgodnie z życzeniem",
               "result": "Zgredek prosi wyłącznie o przeniesienie pustej zastawy. Zgadzasz się na ten zakres, a resztę pozostawiasz jego własnej decyzji.",
               "next": "end:together"
+            },
+            {
+              "title": "Podstaw mu czystą wodę i odejdź na krok",
+              "desc": "Aguamenti: tylko woda, reszta jest jego",
+              "result": "Woda wypełnia miednicę po brzegi. Zgredek patrzy na nią, na Ciebie i znowu na nią. „To nie jest pomoc”, orzeka po namyśle. „To jest woda”. I nurkuje z obrusem po same uszy.",
+              "next": "s2",
+              "spell": "aguamenti"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "hall",
+          "title": "Szkocja nie schodzi",
+          "text": "Szkocja blednie, ale trzyma się dzielnie. Zgredek szoruje, śpiewa i płacze na przemian. Zostało pięć minut. „Państwo dawniej by ukarało”, mówi nagle, całkiem spokojnie, i patrzy na swoje dłonie. „Teraz Zgredek ma wypłatę i nikt nie karze. Zgredek nie wie, co się robi z plamą, za którą nikt nie karze”.",
+          "choices": [
+            {
+              "title": "Powiedz mu: stawia się na niej wazon",
+              "desc": "Tak robią wszyscy",
+              "result": "Zgredek zamiera. „Wszyscy?”, pyta. „Pani profesor McGonagall?” Kiwasz głową. Wazon staje na Edynburgu. Zgredek obchodzi stół trzy razy i nie może się napatrzeć na coś tak nieprawdopodobnego.",
+              "next": "end:vase"
+            },
+            {
+              "title": "Zapytaj, co on by z nią zrobił",
+              "desc": "To jego plama",
+              "result": "Zgredek myśli tak mocno, że słychać. Potem bierze igłę i obszywa Szkocję czerwoną nitką, dookoła, z wyspami. Przy kolacji Dumbledore pyta, kto jest autorem mapy.",
+              "next": "end:alone"
             }
           ]
         }
@@ -242,6 +385,16 @@
           "effects": {
             "moral": {
               "loyalty": 1
+            }
+          }
+        },
+        {
+          "id": "vase",
+          "title": "Wazon na Edynburgu",
+          "text": "Zgredek opowiada w kuchni, że czarodzieje mają tajemnicę: pod każdym wazonem jest plama. Skrzaty nie wierzą i sprawdzają. Jest pod siedmioma na dziewięć. Od tej pory w kuchni coś się czasem stłucze i przez chwilę panuje cisza, a potem ktoś idzie po wazon.",
+          "effects": {
+            "moral": {
+              "compassion": 1
             }
           }
         }
