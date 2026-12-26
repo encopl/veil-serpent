@@ -1,0 +1,713 @@
+{
+  "package": 3,
+  "quests": [
+    {
+      "id": "flitwick",
+      "title": "Zaklęcie doskonałe",
+      "size": "medium",
+      "giver": "marrin",
+      "summary": "Flitwick prosi o udoskonalenie ćwiczenia, ale autorstwo wyniku staje się przedmiotem sporu.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 1
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "classroom",
+          "title": "Pióro pod sufitem",
+          "text": "Flitwick pokazuje pióro, które po uniesieniu obraca się zamiast stabilnie wisieć. Padma Patil zapisała obserwacje, a Seamus proponuje poprawkę. Oboje chcą przedstawić ćwiczenie profesorowi jako własny sukces, chociaż bez drugiej osoby nie osiągną wyniku.",
+          "choices": [
+            {
+              "title": "Podziel obserwacje",
+              "desc": "Zestaw wyniki obu osób",
+              "result": "Padma i Seamus zapisują, co sprawdzili oddzielnie. Ich notatki uzupełniają się, choć żadne nie daje kompletnej odpowiedzi.",
+              "effects": {
+                "flags": [
+                  "q-flitwick-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Ustal kryterium próby",
+              "desc": "Najpierw mierz efekt",
+              "result": "Flitwick wyznacza wspólny warunek: pióro ma utrzymać pozycję. Wyniki zostają podpisane, aby nie pomylić obserwacji z autorstwem.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Brakujący krok",
+          "text": "W starszym podręczniku znajduje się opis podobnej próby, ale pomija etap stabilizacji. Seamus przyznaje, że pomysł zaczerpnął z ćwiczenia Padmy, nie z książki. Padma chce, aby jego wkład również nie został zapomniany.",
+          "choices": [
+            {
+              "title": "Zaproponuj podpisy obojga",
+              "desc": "Uczciwie opisz wkład",
+              "result": "Flitwick zgadza się ocenić wkład każdego z uczniów i wspólną próbę. Padma poprawia tytuł opracowania, dopisując nazwisko Seamusa.",
+              "effects": {
+                "flags": [
+                  "q-flitwick-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poproś o osobne demonstracje",
+              "desc": "Każdy pokazuje swoją część",
+              "result": "Seamus przygotowuje pokaz swojego kroku, a Padma własnego. Profesor zastrzega, że ocena techniczna będzie oddzielona od autorstwa.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-flitwick-1"
+                ]
+              },
+              "text": "W starszym podręczniku znajduje się opis podobnej próby, ale pomija etap stabilizacji. Seamus przyznaje, że pomysł zaczerpnął z ćwiczenia Padmy, nie z książki. Padma chce, aby jego wkład również nie został zapomniany. Wspólna tabela wskazuje, że jedna obserwacja pochodzi od Padmy, a druga od Seamusa; ich kolejność ma większe znaczenie niż osobne wyniki."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "classroom",
+          "title": "Wynik przed klasą",
+          "text": "Pióro utrzymuje się w powietrzu. Flitwick prosi o wyjaśnienie sposobu pracy, nie jedynie o pokaz. Seamus chce szybko zakończyć prezentację, a Padma czeka, czy wspomnisz o jej notatkach. Profesor odkłada zegarek na katedrę.",
+          "choices": [
+            {
+              "title": "Przedstaw wspólną metodę",
+              "desc": "Uznanie dla obu wkładów",
+              "result": "Padma opisuje obserwacje, Seamus poprawkę, a Flitwick prosi klasę o odtworzenie metody bez kopiowania gotowej odpowiedzi.",
+              "next": "end:joint"
+            },
+            {
+              "title": "Oceń wkłady osobno",
+              "desc": "Każdy odpowiada za własny krok",
+              "result": "Profesor przyznaje odrębne oceny i zapisuje wspólny efekt w dokumentacji. Oboje mogą rozwinąć swoje części bez sporu o całość.",
+              "next": "end:separate"
+            },
+            {
+              "title": "Przekaż profesorowi notatki",
+              "desc": "Nie występuj za innych",
+              "result": "Flitwick przyjmuje notatki i pyta uczestników osobno o ich pracę. Nie ma wspólnej prezentacji, ale obie osoby dostają możliwość wyjaśnienia.",
+              "next": "end:record"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-flitwick-2"
+                ]
+              },
+              "text": "Pióro utrzymuje się w powietrzu. Flitwick prosi o wyjaśnienie sposobu pracy, nie jedynie o pokaz. Seamus chce szybko zakończyć prezentację, a Padma czeka, czy wspomnisz o jej notatkach. Oboje przynoszą podpisany opis swoich prób; pióro pozostaje nieruchome, a profesor prosi Cię o wskazanie tego, czego dowiedzieliście się dzięki współpracy."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "joint",
+          "title": "Dwa podpisy",
+          "text": "Opracowanie trafia do szkolnych materiałów z dwoma nazwiskami. Flitwick korzysta z niego podczas następnych zajęć, wskazując znaczenie kolejności obserwacji.",
+          "effects": {
+            "mentor": {
+              "marrin": 2
+            },
+            "points": 2
+          }
+        },
+        {
+          "id": "separate",
+          "title": "Dwa ćwiczenia",
+          "text": "Uczniowie otrzymują osobne oceny i wspólną informację zwrotną. Ich dalsze badania pozostają niezależne, choć oba wyniki są potrzebne.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "record",
+          "title": "Własne słowa",
+          "text": "Profesor rozmawia z obojgiem i nie ogłasza wspólnego autorstwa bez ich zgody. Notatki zostają zachowane do następnego ćwiczenia.",
+          "effects": {
+            "mentor": {
+              "marrin": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-flitwick-1, q-flitwick-2."
+    },
+    {
+      "id": "transfiguration",
+      "title": "Granice przemiany",
+      "size": "medium",
+      "giver": "wray",
+      "summary": "McGonagall potrzebuje wyjaśnić nieudaną przemianę, nie odbierając uczniowi prawa do naprawy błędu.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 2
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "classroom",
+          "title": "Stół z rybią łuską",
+          "text": "McGonagall zabezpiecza przedmiot, który częściowo zmienił się podczas ćwiczeń. Dean przyznaje, że poprosił Seamusa o pomoc, bo chciał skończyć pracę przed czasem. Profesor chce wiedzieć, czy błąd wynika z techniki, czy z pośpiechu.",
+          "choices": [
+            {
+              "title": "Sprawdź notatki Deana",
+              "desc": "Zrozum kolejność ćwiczenia",
+              "result": "Zapis wskazuje na przerwę między etapami i zmianę osoby trzymającej różdżkę. Dean przyznaje, że nie zapisali przekazania zadania.",
+              "effects": {
+                "flags": [
+                  "q-transfiguration-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Poproś o wyjaśnienie obu uczniów",
+              "desc": "Nie zakładaj zamiaru",
+              "result": "Oboje opisują przebieg inaczej, lecz zgadzają się co do momentu przekazania. McGonagall zaznacza, że nie będzie zgadywać przyczyn.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Wspólny błąd",
+          "text": "Hermiona odnajduje uwagę, że zmiana osoby pomiędzy etapami wymaga uprzedniego zatrzymania ćwiczenia. Okazuje się, że Seamus próbował pomóc, a Dean obawiał się ujawnienia niedokończonego zadania. Profesor ma teraz dowód, nie musi jednak rozstrzygać intencji.",
+          "choices": [
+            {
+              "title": "Skup się na bezpiecznej korekcie",
+              "desc": "Naprawa pod nadzorem",
+              "result": "McGonagall zabezpiecza przedmiot i wyznacza kolejność dalszej pracy. Obaj uczniowie mają pomóc, lecz nie wolno im działać bez jej zgody.",
+              "effects": {
+                "flags": [
+                  "q-transfiguration-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Ustal odpowiedzialność przed próbą",
+              "desc": "Uniknij powtórzenia błędu",
+              "result": "Dean i Seamus wpisują kroki do rejestru. Profesor wskazuje, że wspólna pomoc wymaga zgody, odpowiedzialności i zakończenia rozpoczętej czynności.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-transfiguration-1"
+                ]
+              },
+              "text": "Hermiona odnajduje uwagę, że zmiana osoby pomiędzy etapami wymaga uprzedniego zatrzymania ćwiczenia. Okazuje się, że Seamus próbował pomóc, a Dean obawiał się ujawnienia niedokończonego zadania. Profesor ma teraz dowód, nie musi jednak rozstrzygać intencji. Notatki Deana pozwalają odnaleźć miejsce przerwania; Hermiona potwierdza, że przekazanie ćwiczenia bez zakończenia poprzedniego etapu było kluczowe."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "classroom",
+          "title": "Przywrócona forma",
+          "text": "Po nadzorowanej korekcie przedmiot odzyskuje kształt, lecz ocena nadal czeka na decyzję. Seamus prosi, by Dean nie stracił szansy na zaliczenie, a Dean nie chce zrzucać winy na osobę, która mu pomogła.",
+          "choices": [
+            {
+              "title": "Zaproponuj indywidualną poprawę",
+              "desc": "Każdy pokaże własną umiejętność",
+              "result": "Profesor wyznacza dwie krótkie poprawki i omawia błąd bez przypisywania złych intencji. Dean zgadza się wykonać własną pracę.",
+              "next": "end:retry"
+            },
+            {
+              "title": "Zaproponuj wspólny pokaz",
+              "desc": "Sprawdź współpracę pod nadzorem",
+              "result": "McGonagall pozwala przygotować pokaz, w którym zmiana osoby jest jawna. Oceny będą osobne, ale współpraca zostanie sprawdzona.",
+              "next": "end:team"
+            },
+            {
+              "title": "Pozostaw sprawę nauczycielce",
+              "desc": "Nie naciskaj na ocenę",
+              "result": "Profesor przyjmuje rejestr i wyznacza dalsze działania. Seamus i Dean mają czas, by przygotować własne wyjaśnienia.",
+              "next": "end:teacher"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-transfiguration-2"
+                ]
+              },
+              "text": "Po nadzorowanej korekcie przedmiot odzyskuje kształt, lecz ocena nadal czeka na decyzję. Seamus prosi, by Dean nie stracił szansy na zaliczenie, a Dean nie chce zrzucać winy na osobę, która mu pomogła. Obaj uczniowie podpisują rejestr działań, zanim profesor kończy korektę; McGonagall oczekuje propozycji, jak zaliczyć ćwiczenie bez powtórzenia błędu."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "retry",
+          "title": "Dwie poprawki",
+          "text": "Dean i Seamus poprawiają zadanie oddzielnie. Każdy zachowuje szansę na zaliczenie, a profesor zapamiętuje potrzebę jasnego przerwania ćwiczenia.",
+          "effects": {
+            "mentor": {
+              "wray": 1
+            }
+          }
+        },
+        {
+          "id": "team",
+          "title": "Wspólny pokaz",
+          "text": "Klasa obserwuje bezpieczne przekazanie zadania, a obaj uczniowie opisują własne role. McGonagall wykorzystuje pokaz jako przykład organizacji pracy.",
+          "effects": {
+            "points": 3
+          }
+        },
+        {
+          "id": "teacher",
+          "title": "Rejestr bez osądu",
+          "text": "Przedmiot jest naprawiony, a sprawę oceny przejmuje profesor. Uczniowie nie muszą oskarżać się wzajemnie, by otrzymać decyzję.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-transfiguration-1, q-transfiguration-2."
+    },
+    {
+      "id": "chronicle",
+      "title": "Historia napisana na nowo",
+      "size": "medium",
+      "giver": "quill",
+      "summary": "Binns chce ustalić prawdę o sporze w kronikach Hogwartu.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "library",
+          "title": "Rozbieżność w kronice",
+          "text": "Profesor Binns przechodzi przez regał i wskazuje dwie kroniki opisujące ten sam dawny spór. Jedna przypisuje zasługę prefektowi, druga wymienia grupę uczniów. Binns pragnie mieć jasne źródło, choć nie chce usuwać żadnej relacji.",
+          "choices": [
+            {
+              "title": "Porównaj daty i autorów",
+              "desc": "Zacznij od pochodzenia źródeł",
+              "result": "Starszy zapis jest bliski wydarzeniom, ale jego autor należał do jednego domu. Drugi tekst spisano później na podstawie rozmów z uczestnikami.",
+              "effects": {
+                "flags": [
+                  "q-chronicle-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zapytaj Pince o rejestr",
+              "desc": "Ustal historię kopii",
+              "result": "Bibliotekarka odnajduje rejestr późniejszych odpisów, wskazujący, że część podpisów dopisano po wydarzeniu. Binns prosi o notowanie wątpliwości.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "hall",
+          "title": "Głosy z dawnych obrazów",
+          "text": "Prawie Bezgłowy Nick pamięta uroczystość, nie sam spór. Portret przy wejściu podaje inny porządek wydarzeń. Hermiona zauważa, że żadna z relacji nie może automatycznie rozstrzygać, kto podjął decyzję, choć obie zawierają szczegóły.",
+          "choices": [
+            {
+              "title": "Oddziel fakty od interpretacji",
+              "desc": "Zachowaj obie relacje",
+              "result": "Hermiona tworzy tabelę informacji potwierdzonych i niepewnych. Binns wskazuje, że nawet zgodność dat nie wystarczy do ustalenia motywów.",
+              "effects": {
+                "flags": [
+                  "q-chronicle-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poszukaj trzeciego źródła",
+              "desc": "Sprawdź możliwość sprostowania",
+              "result": "Pince udostępnia indeks spisów nagród. Dokument wymienia grupę uczniów, lecz nie przesądza, kto kierował działaniem.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-chronicle-1"
+                ]
+              },
+              "text": "Prawie Bezgłowy Nick pamięta uroczystość, nie sam spór. Portret przy wejściu podaje inny porządek wydarzeń. Hermiona zauważa, że żadna z relacji nie może automatycznie rozstrzygać, kto podjął decyzję, choć obie zawierają szczegóły. Porównanie dat pozwala ustalić, że Nick był na uroczystości dopiero dzień później; jego relacja wyjaśnia powstanie pochwały, nie przebieg sporu."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "library",
+          "title": "Przypis czy skreślenie",
+          "text": "Binns chce uzupełnić kronikę, ale dyrekcja nie zezwala usuwać historycznych zapisów bez dowodu ich fałszywości. Hermiona proponuje przypis; Nick uważa, że można zachować relację o uroczystości, nie przypisując jej znaczenia, którego nie ma.",
+          "choices": [
+            {
+              "title": "Dodaj jawny przypis",
+              "desc": "Pokaż źródła i ograniczenia",
+              "result": "Binns zapisuje, że udział grupy ma potwierdzenie, lecz dokładna rola prefekta pozostaje niepewna. Obie kroniki są nadal dostępne.",
+              "next": "end:footnote"
+            },
+            {
+              "title": "Otwórz dalszą kwerendę",
+              "desc": "Nie zamykaj niepewnej sprawy",
+              "result": "Profesor sporządza listę brakujących dokumentów i odkłada ostateczną ocenę. Hermiona pomaga zbudować katalog dostępnych źródeł.",
+              "next": "end:research"
+            },
+            {
+              "title": "Zachowaj zapis z ostrzeżeniem",
+              "desc": "Uznaj granice obecnej wiedzy",
+              "result": "Kronika pozostaje niezmieniona, ale przy jej opisie pojawia się informacja o rozbieżności; czytelnicy wiedzą, że nie jest to jedyna relacja.",
+              "next": "end:caution"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-chronicle-2"
+                ]
+              },
+              "text": "Binns chce uzupełnić kronikę, ale dyrekcja nie zezwala usuwać historycznych zapisów bez dowodu ich fałszywości. Hermiona proponuje przypis; Nick uważa, że można zachować relację o uroczystości, nie przypisując jej znaczenia, którego nie ma. Tabele pokazują, że obie kroniki zawierają prawdziwe części zdarzenia. Binns czeka na decyzję, czy dopisać zastrzeżenie, czy rozpocząć szerszą kwerendę."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "footnote",
+          "title": "Nowy przypis",
+          "text": "Szkolna kronika zawiera oba źródła i wyjaśnienie rozbieżności. Binns zaczyna pytać uczniów o podstawę ich odpowiedzi, nie tylko o daty.",
+          "effects": {
+            "mentor": {
+              "quill": 2
+            }
+          }
+        },
+        {
+          "id": "research",
+          "title": "Otwarte archiwum",
+          "text": "Hermiona porządkuje dalszą kwerendę. Spór nie został rozstrzygnięty, ale każdy badacz może sam sprawdzić, co pozostało niepewne.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "title": "Znak zapytania",
+          "text": "Kronika pozostaje w katalogu z ostrzeżeniem o źródłach. Binns odkłada ocenę, dopóki nie pojawią się wystarczające podstawy do zmiany.",
+          "effects": {
+            "points": 1
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-chronicle-1, q-chronicle-2."
+    },
+    {
+      "id": "duel",
+      "title": "Pojedynek bez zwycięzcy",
+      "size": "medium",
+      "giver": "harry",
+      "summary": "Harry potrzebuje pomocy w sporze, którego nie da się rozstrzygnąć samym wynikiem walki.",
+      "start": {
+        "stageMin": 2,
+        "monthFrom": 2
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "court",
+          "title": "Warunki wyrównania",
+          "text": "Harry pokazuje kartkę z ustalonym pojedynkiem. Seamus chce udowodnić, że Dean niesprawiedliwie oceniał jego ćwiczenia. Dean uważa, że wynik pojedynku nie ma związku z tym, kto miał rację. Na kartce brakuje zasad zwycięstwa.",
+          "choices": [
+            {
+              "title": "Ustal przedmiot sporu",
+              "desc": "Nie myl wyniku z prawdą",
+              "result": "Seamus przyznaje, że chce przede wszystkim sprostowania wcześniejszej oceny. Dean zgadza się omówić ją przed ewentualnym pojedynkiem.",
+              "effects": {
+                "flags": [
+                  "q-duel-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Sprawdź warunki starcia",
+              "desc": "Poproś o nadzór",
+              "result": "Harry proponuje nadzorowane ćwiczenie, które nie będzie rozstrzygać wcześniejszego sporu. Obie osoby muszą wyrazić zgodę na cel próby.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "classroom",
+          "title": "Zasady nie dla ego",
+          "text": "Flitwick proponuje ćwiczenie składające się z trzech prób obrony, zamiast rozstrzygania konfliktu pojedynkiem. Dean zauważa, że Seamusowi chodziło o sposób oceniania, nie o wynik walki. Seamus nie chce jednak wycofać się przy świadkach.",
+          "choices": [
+            {
+              "title": "Zaproponuj sprostowanie oceny",
+              "desc": "Najpierw rozwiąż przyczynę",
+              "result": "Dean dopisuje pominiętą próbę i przeprasza za niepełny zapis. Seamus może zdecydować, czy nadal potrzebuje ćwiczenia.",
+              "effects": {
+                "flags": [
+                  "q-duel-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Przeprowadź wspólne ćwiczenie",
+              "desc": "Sprawdź umiejętności obu uczniów",
+              "result": "Flitwick opracowuje trzy zadania i osobną ocenę każdego ucznia. Harry zgadza się pilnować, by wynik nie został nazwany wyrokiem.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-duel-1"
+                ]
+              },
+              "text": "Flitwick proponuje ćwiczenie składające się z trzech prób obrony, zamiast rozstrzygania konfliktu pojedynkiem. Dean zauważa, że Seamusowi chodziło o sposób oceniania, nie o wynik walki. Seamus nie chce jednak wycofać się przy świadkach. Po rozmowie Seamus pokazuje ocenioną pracę, w której Dean pominął jedną skuteczną próbę; Dean przyznaje, że nie spisał pełnego przebiegu ćwiczenia."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "court",
+          "title": "Bez wyzwania czy z regułami",
+          "text": "Seamus i Dean czekają przy wyznaczonym miejscu. Harry daje im wybór dalszego działania, ale nie chce dopuścić do pojedynku bez wspólnych zasad. W grupie pojawiają się już głosy, że osoba rezygnująca z walki przegrała.",
+          "choices": [
+            {
+              "title": "Zakończ spór rozmową",
+              "desc": "Nie potrzebuj pokonanego",
+              "result": "Obaj uczniowie potwierdzają sprostowanie i odkładają kartkę z pojedynkiem. Harry prosi widzów o pozostawienie sprawy w spokoju.",
+              "next": "end:talk"
+            },
+            {
+              "title": "Zaproponuj ćwiczenie pod nadzorem",
+              "desc": "Obie osoby mogą wygrać własny cel",
+              "result": "Flitwick przyjmuje oba zgłoszenia i ocenia trzy próby osobno, bez wskazywania zwycięzcy konfliktu. Wyniki pozostają oddzielne.",
+              "next": "end:practice"
+            },
+            {
+              "title": "Pozwól odłożyć decyzję",
+              "desc": "Nie wymuszaj pojednania",
+              "result": "Harry odwołuje dzisiejsze spotkanie bez ogłaszania przegranego. Seamus i Dean otrzymują czas na przemyślenie warunków.",
+              "next": "end:pause"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-duel-2"
+                ]
+              },
+              "text": "Seamus i Dean czekają przy wyznaczonym miejscu. Harry daje im wybór dalszego działania, ale nie chce dopuścić do pojedynku bez wspólnych zasad. W grupie pojawiają się już głosy, że osoba rezygnująca z walki przegrała. Dean przedstawia poprawiony zapis Seamusowi i prosi go o potwierdzenie. Harry zauważa, że konflikt da się już oddzielić od chęci ćwiczenia."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "talk",
+          "title": "Spór bez pojedynku",
+          "text": "Sprostowanie trafia do zeszytu, a kartka z wyzwaniem zostaje zwrócona. Harry nie musi wybierać strony w walce, która niczego nie dowodziła.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "practice",
+          "title": "Własny wynik",
+          "text": "Pod nadzorem Flitwicka obie osoby uczą się odrębnych umiejętności. Widownia rozchodzi się bez pojedynczego wyniku, którym można się pochwalić.",
+          "effects": {
+            "points": 2
+          }
+        },
+        {
+          "id": "pause",
+          "title": "Puste miejsce",
+          "text": "Spotkanie zostaje odwołane, a warunki nadal są otwarte. Harry nie pozwala opisywać rezygnacji jako przegranej żadnego z uczniów.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-duel-1, q-duel-2."
+    },
+    {
+      "id": "shield",
+      "title": "Tarcza dla rywala",
+      "size": "medium",
+      "giver": "cedric",
+      "summary": "Cedrik chce przeprowadzić ćwiczenie obronne, nie pozostawiając konkurenta bez zabezpieczenia.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 2
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "court",
+          "title": "Dwie stacje",
+          "text": "Cedrik przygotowuje ćwiczenie z osłonami. Cho ma zmierzyć własny wynik, lecz jej stanowisko stoi zbyt blisko ćwiczących sąsiadów. Cedrik obawia się, że zatwierdzenie próby teraz utrwali niebezpieczną organizację, a zmiana opóźni jego wynik.",
+          "choices": [
+            {
+              "title": "Oceń rozmieszczenie stanowisk",
+              "desc": "Zadbaj o bezpieczny dystans",
+              "result": "Zaznaczasz miejsce, w którym stacje nachodzą na siebie. Cedrik przenosi wskaźnik i prosi profesora o ocenę bezpieczeństwa ćwiczenia.",
+              "effects": {
+                "flags": [
+                  "q-shield-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Porozmawiaj z Cho",
+              "desc": "Zapytaj, czego potrzebuje",
+              "result": "Cho chce ukończyć próbę samodzielnie, ale nie zgadza się na ryzyko od sąsiadów. Proponuje zmianę kolejności bez modyfikacji oceny.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "classroom",
+          "title": "Niepełna osłona",
+          "text": "Lupin wskazuje, że ćwiczenie ocenia własną osłonę, ale organizator pozostaje odpowiedzialny za bezpieczne stanowiska. Cedrik może oddać swoją kolej lub zaproponować rozwiązanie, które nikogo nie faworyzuje. Cho nie chce dodatkowej pomocy przy wykonaniu próby.",
+          "choices": [
+            {
+              "title": "Zgłoś wspólny problem",
+              "desc": "Przerwij wszystkie próby na równych zasadach",
+              "result": "Lupin wstrzymuje ćwiczenie i przenosi stanowiska. Późniejsze oceny będą porównywalne, choć wszyscy spędzą na dziedzińcu więcej czasu.",
+              "effects": {
+                "flags": [
+                  "q-shield-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Ustal oddzielne godziny",
+              "desc": "Rozwiąż problem bez utraty prób",
+              "result": "Cedrik rozpisuje kolejkę i uzgadnia z Cho osobne stanowisko. Lupin nadzoruje zmianę i potwierdza, że warunki oceny pozostają takie same.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-shield-1"
+                ]
+              },
+              "text": "Lupin wskazuje, że ćwiczenie ocenia własną osłonę, ale organizator pozostaje odpowiedzialny za bezpieczne stanowiska. Cedrik może oddać swoją kolej lub zaproponować rozwiązanie, które nikogo nie faworyzuje. Cho nie chce dodatkowej pomocy przy wykonaniu próby. Ułożenie stanowisk potwierdza, że ochrona sąsiednia nie działa prawidłowo. Lupin zgadza się na zamianę kolejności, jeśli zachowacie te same wymagania."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "court",
+          "title": "Ostatnia kolej",
+          "text": "Próba może wreszcie ruszyć, ale zostało mniej czasu; Cedrik ma możliwość oddania swojej kolejki Cho albo przesunięcia obu prób na następny termin. Lupin wyjaśnia, że ochrona konkurenta nie powinna automatycznie oznaczać utraty własnej szansy.",
+          "choices": [
+            {
+              "title": "Przełóż obie próby",
+              "desc": "Jednakowe warunki dla rywali",
+              "result": "Lupin zapisuje wspólny termin i zachowuje wyniki poprzednich prób. Cedrik oraz Cho mogą ćwiczyć dalej bez napięcia.",
+              "next": "end:equal"
+            },
+            {
+              "title": "Ustąp kolejkę Cho",
+              "desc": "Dobrowolnie przyjmij opóźnienie",
+              "result": "Cedrik dobrowolnie przesuwa własny termin. Cho dziękuje, ale nie przyjmuje dodatkowej przewagi w ocenianiu.",
+              "next": "end:gift"
+            },
+            {
+              "title": "Poproś o dwa nadzorowane terminy",
+              "desc": "Rozdziel ćwiczenia bez nierówności",
+              "result": "Profesor wyznacza dwa terminy o tych samych wymaganiach i zapisuje, że opóźnienie nie było winą żadnego z uczniów.",
+              "next": "end:schedule"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-shield-2"
+                ]
+              },
+              "text": "Próba może wreszcie ruszyć, ale zostało mniej czasu; Cedrik ma możliwość oddania swojej kolejki Cho albo przesunięcia obu prób na następny termin. Lupin wyjaśnia, że ochrona konkurenta nie powinna automatycznie oznaczać utraty własnej szansy. Nowe stanowiska są bezpieczne, lecz harmonogram trzeba zatwierdzić. Cho proponuje, by każdy miał równą próbę, nawet jeśli oznacza to przełożenie całego ćwiczenia."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "equal",
+          "title": "Wspólny termin",
+          "text": "Oboje otrzymują tę samą szansę i bezpieczne stanowiska. Cedrik ma czas na własny trening, a Cho nie musi przyjmować niechcianej przewagi.",
+          "effects": {
+            "points": 2
+          }
+        },
+        {
+          "id": "gift",
+          "title": "Oddana kolej",
+          "text": "Cho kończy próbę tego dnia, Cedrik przychodzi w innym terminie. Nie przypisuje się mu ujemnego wyniku za dobrowolną zmianę kolejności.",
+          "effects": {
+            "moral": {
+              "sacrifice": 2
+            }
+          }
+        },
+        {
+          "id": "schedule",
+          "title": "Dwie kolejki",
+          "text": "Plan treningu otrzymuje osobne przedziały czasowe. Lupin wykorzystuje je przy następnych zajęciach z dużą liczbą uczniów.",
+          "effects": {
+            "mentor": {
+              "rook": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-shield-1, q-shield-2."
+    }
+  ]
+}
