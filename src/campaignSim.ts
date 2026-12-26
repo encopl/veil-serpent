@@ -11,19 +11,20 @@ import {tournamentBlocked} from './tournament';
 import {RULES,SCHOOL_YEAR,SPELL_IDS,studyBlocked,studyPlace} from './spellcraft';
 import {TALENT_IDS,TALENTS,pathBlocked} from './talents';
 import type {SpecId} from './specializations';
+import {GEAR,GEAR_IDS,INGREDIENTS,RECIPES,openOrders,phaseOf,potionCount,recipeGaps,rightMove,stockOf,type IngredientId} from './craft';
 import {thinking} from './combatSim';
 import type {SpellId} from './data';
 import {choiceVisible,questBlocked,questScene,questsWith,type Quest} from './quests';
 /** Cały rok rozegrany wyłącznie przez publiczne akcje, bez wstrzykiwania stanu. */
 export type Pace='calm'|'learning'|'ambitious'|'explorer';
-export const ACTIVITIES=['lekcje','ćwiczenia','zaklęcia','questy','historia','spotkania i mentorzy','egzaminy','odpoczynek i czekanie'] as const;
+export const ACTIVITIES=['lekcje','ćwiczenia','zaklęcia','alchemia','questy','historia','spotkania i mentorzy','egzaminy','odpoczynek i czekanie'] as const;
 export type Activity=typeof ACTIVITIES[number];
-export type Limits={/** Które questy zna gra: wszystkie, tylko z 0.5.0 albo żadne. */quests?:'all'|'old'|'none';/** Gracz nie uczy się zaklęć i nie używa ich w questach. */noMagic?:boolean;/** Czary, na które gracz czeka: nie zaczyna questa, w którym któryś z nich by się przydał, dopóki go nie zna. */wait?:readonly SpellId[];/** Gracz nie wydaje punktów rozwoju i nie wybiera talentów. */raw?:boolean};
+export type Limits={/** Które questy zna gra: wszystkie, tylko z 0.5.0 albo żadne. */quests?:'all'|'old'|'none';/** Gracz nie uczy się zaklęć i nie używa ich w questach. */noMagic?:boolean;/** Czary, na które gracz czeka: nie zaczyna questa, w którym któryś z nich by się przydał, dopóki go nie zna. */wait?:readonly SpellId[];/** Gracz nie wydaje punktów rozwoju i nie wybiera talentów. */raw?:boolean;/** Gracz zbiera składniki, warzy i realizuje zamówienia przed questami. `errors`: pomyłki w każdym wywarze. */craft?:{errors:0|1}};
 export type Year={p:Player;time:Record<Activity,number>;storyDay:number;/** Napotkane opcje zależne od cech, nauki albo zaklęcia oraz te, które były otwarte. */gates:{seen:number;open:number};/** Pora, w której gracz pierwszy raz użył danego czaru w queście. */cast:Partial<Record<SpellId,number>>;/** Stoczone walki. Same nie zajmują pory dnia. */fights:number};
 /** Spokojny gracz chodzi na lekcje i żyje historią, uczący się stawia na zaklęcia, ambitny próbuje wszystkiego, a odkrywca najpierw rozwiązuje cudze sprawy. */
 export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},check:(p:Player)=>void=()=>{}):Year{
  const style=STYLES[house],time=Object.fromEntries(ACTIVITIES.map(a=>[a,0])) as Record<Activity,number>,gates={seen:0,open:0},cast:Year['cast']={};let idle=0,storyDay=0,fights=0;
- const kind=(a:string):Activity=>/^school:(drill|study)/.test(a)?'ćwiczenia':/^school:wait|^rest/.test(a)?'odpoczynek i czekanie':/^school:exam/.test(a)||schoolOf(p).active?.kind==='exam'?'egzaminy':a.startsWith('school:')?'lekcje':a.startsWith('spell:')?'zaklęcia':a.startsWith('q:')?'questy':/^(sc|enc|mentor|tour|path):/.test(a)?'spotkania i mentorzy':'historia';
+ const kind=(a:string):Activity=>/^school:(drill|study)/.test(a)?'ćwiczenia':/^school:wait|^rest/.test(a)?'odpoczynek i czekanie':/^school:exam/.test(a)||schoolOf(p).active?.kind==='exam'?'egzaminy':a.startsWith('school:')?'lekcje':a.startsWith('spell:')?'zaklęcia':a.startsWith('craft:')?'alchemia':a.startsWith('q:')?'questy':/^(sc|enc|mentor|tour|path):/.test(a)?'spotkania i mentorzy':'historia';
  let p:Player=createPlayer({name:'Kampania '+house,portrait:0,house,origin:'ordinary',wand:'ash',trait:style.attr});
  const go=(a:string,at?:Player['location'])=>{const q=at?move(p,at):p,n=act(q,a);if(n===q)return false;time[kind(a)]+=n.time-p.time;p=n;if(!storyDay&&p.stage===10)storyDay=Math.floor(p.time/DAY)+1;check(p);return true};
  const duel=()=>{if(p.combat)fights++;for(let i=0;p.combat&&i<80;i++)p=battle(p,thinking(p));if(p.combat)throw Error('walka bez końca: '+p.combat.kind)};
@@ -52,6 +53,13 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
    const special=usable.filter(({c})=>c.need||c.spell||c.fight),held=usable.filter(({c})=>waits(c)),pool=held.length?held:pace==='explorer'&&special.length?special:usable;if(!pool.length)return false;
    for(const [i,c] of s.choices.entries())if(c.spell||(c.need&&choiceVisible(p,c)&&!c.need.any?.some(x=>x.quest)&&!c.need.quest&&!c.need.flagsAll)){gates.seen++;if(open(i))gates.open++}
    const chosen=pool[p.time%pool.length],when=p.time;if(!go('q:'+q.id+':'+s.id+':'+chosen.i,s.location))return false;if(chosen.c.spell)cast[chosen.c.spell]??=when;duel();return true});
+  const trade=()=>{
+   const o=openOrders(p).find(x=>!recipeGaps(p,x.potion).length);if(!limits.craft||!o)return false;if(potionCount(p,o.potion)>=o.n)return go('craft:order:'+o.id+':paid','hall');
+   const need=(Object.entries(RECIPES[o.potion].need) as [IngredientId,number][]).find(([k,n])=>stockOf(p,k)<n)?.[0];
+   if(!need){if(!go('craft:brew:'+o.potion,'dungeon'))return false;for(let i=0;i<3;i++){const right=rightMove(o.potion,i,p.craft!.brew!.signs[i]);go('craft:move:'+(i<limits.craft.errors?Object.keys(phaseOf(i).moves).find(m=>m!==right):right)+':'+i)}return true}
+   return (INGREDIENTS[need].from as readonly Player['location'][]).some(l=>go('craft:gather:'+need,l))||go('craft:buy:'+need,'hall')};
+  if(limits.craft)for(const g of GEAR_IDS)if(p.coins>=GEAR[g].price+15)go('craft:gear:'+g,'hall');
+  if(trade())continue;
   const casts=()=>SPELL_IDS.some(k=>studyBlocked(move(p,studyPlace(k)),k)===null&&go('spell:'+k,studyPlace(k)));if(pace==='explorer'&&quests())continue;if(pace!=='calm'&&!limits.noMagic&&casts())continue;
   // Trening czaru, którego opanowania wymaga następny z otwartych już miesięcy.
   const weak=SPELL_IDS.filter(k=>p.spells[k]===undefined&&RULES[k].yearMin<=SCHOOL_YEAR&&p.time>=(RULES[k].monthFrom-1)*WEEK).flatMap(k=>(Object.entries(RULES[k].mastery) as [SpellId,number][]).filter(([m,n])=>(p.spells[m]??100)<n)).map(([m])=>m)[0];

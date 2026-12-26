@@ -7,6 +7,7 @@ import {SUPERVISED} from './spellcraft';
 import {questFightDone} from './quests';
 import {darkUsed} from './darkArts';
 import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} from './engine';
+import {takeReady,wears} from './craft';
 import {combatReady,hasTalent,mendPower} from './talents';
 export type {Intent} from './enemies';
 export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean;log:string[];kind:EnemyId;
@@ -25,8 +26,8 @@ export const hasInitiative=(p:Player,kind:EnemyId)=>hasTalent(p,'first-move')||i
 /** Przeciwnicy rosną z poziomem postaci od poziomu 3, żeby trening i spotkania nie traciły sensu. */
 export const threat=(p:Player)=>clamp(p.level-2,0,8);
 export function beginCombat(q:Player,kind:EnemyId,encounter?:string){
- const e=ENEMIES[kind],base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(1+.15*threat(q))),first=hasInitiative(q,kind);
- q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:first?1:0,far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first,history:[],past:[],...(encounter?{encounter}:{})};
+ const e=ENEMIES[kind],base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(1+.15*threat(q))),first=hasInitiative(q,kind),ready=takeReady(q);
+ q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'?{carry:10}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],...(encounter?{encounter}:{})};
 }
 export function startCombat(p:Player,kind:EnemyId):Player{
  if(busy(p)||p.hp<1||!encounterEnemy(p,kind))return p;
