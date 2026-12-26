@@ -1,0 +1,506 @@
+{
+  "package": 1,
+  "quests": [
+    {
+      "id": "ash",
+      "title": "Popiół w bibliotece",
+      "size": "medium",
+      "giver": "hermione",
+      "summary": "Hermiona szuka sprawcy pożaru, nie chcąc skrzywdzić osoby bez dowodów.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 5,
+        "flagsAll": [
+          "library-arson"
+        ]
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "library",
+          "title": "Słodycz spalenizny",
+          "text": "Hermiona czeka przy osmalonym regale z trzema mapkami biblioteki. Na każdej zaznacza inne miejsce. Jedna księga spłonęła od środka, choć sąsiednie tomy ocalały. „Nie chodzi mi o karę. Chcę wiedzieć, czy ktoś próbował zniszczyć informacje”. Pince odwraca klepsydrę na biurku.",
+          "choices": [
+            {
+              "title": "Zabezpiecz osmaloną kartę",
+              "desc": "Reparo: zachowaj ślad",
+              "result": "Z fragmentów powstaje karta wypożyczeń. Wpis dotyczący pożyczonego tomu jest wydrapany, ale na brzegu pozostaje niewielka plama atramentu.",
+              "spell": "repair",
+              "effects": {
+                "flags": [
+                  "q-ash-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Porozmawiaj z panią Pince",
+              "desc": "Zacznij od zeznań",
+              "result": "Pince pamięta odgłos przewracanej drabiny i zapach olejku do piór; nie chce zgadywać nazwiska, ale pozwala Ci obejrzeć wykaz zwrotów.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "hall",
+          "title": "Dwa ślady",
+          "text": "Przy stole Ravenclawu Cho Chang ogląda pęknięte pióro. Przed pożarem oddała je Parvati. Hermiona wskazuje, że nie ma podstaw, aby kogokolwiek oskarżyć. Z boku stołu wystaje skrawek papieru zapisany niepewnym pismem.",
+          "choices": [
+            {
+              "title": "Poproś Parvati o wyjaśnienie",
+              "desc": "Rozmowa bez oskarżeń",
+              "result": "Parvati wyznaje, że pożyczyła rejestr do sprawdzenia nazwiska. Pokazuje Ci własną notatkę, ale prosi, żeby nie ujawniać jej treści przy wszystkich.",
+              "effects": {
+                "flags": [
+                  "q-ash-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Sprawdź wykaz z Hermioną",
+              "desc": "Nie naruszaj prywatności",
+              "result": "Wykaz potwierdza pożyczkę, lecz zapis o zwrocie ma inną godzinę. Hermiona dopisuje pytajnik zamiast nazwiska i oddaje kartę do biblioteki.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-ash-1"
+                ]
+              },
+              "text": "Przy stole Ravenclawu Cho Chang ogląda pęknięte pióro. Przed pożarem oddała je Parvati. Hermiona wskazuje, że nie ma podstaw, aby kogokolwiek oskarżyć. Z boku stołu wystaje skrawek papieru zapisany niepewnym pismem. Hermiona zestawia plamę atramentu z notesem Parvati, ale zauważa, że karta nosi ślad poprawki wykonanej po spaleniu; w tym momencie ktoś podrzuca pod talerz Cho resztkę tego samego papieru."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "library",
+          "title": "Niewłaściwa księga",
+          "text": "Parvati przyznaje, że próbowała zniszczyć notatkę o nieuczciwej ocenie, która mogła zaszkodzić Lavender. Ogień przeniósł się na księgę. Hermiona patrzy na pustą półkę. „Chcę, żeby ktoś naprawił szkodę, nie żebyśmy mieli kolejną ofiarę”.",
+          "choices": [
+            {
+              "title": "Zachęć Parvati do przyznania się",
+              "desc": "Naprawa szkody i prawda",
+              "result": "Parvati zgadza się opowiedzieć o ogniu bez ujawniania prywatnej notatki Lavender. Hermiona proponuje pomóc w odtworzeniu zniszczonego wykazu.",
+              "next": "end:amends"
+            },
+            {
+              "title": "Oddaj ślad pani Pince",
+              "desc": "Zostaw ocenę bibliotekarce",
+              "result": "Pince przyjmuje dowód i zapowiada formalne wyjaśnienie. Parvati milknie; wie, że może już nie mieć wpływu na sposób przedstawienia sprawy.",
+              "next": "end:formal"
+            },
+            {
+              "title": "Ustal dyskretną naprawę",
+              "desc": "Chroń sekret, weź odpowiedzialność",
+              "result": "Hermiona nie obiecuje milczenia na zawsze, ale zgadza się przyjść na odtwarzanie ksiąg, jeśli Parvati sama pokryje koszt uszkodzonych stron.",
+              "next": "end:secret"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-ash-2"
+                ]
+              },
+              "text": "Parvati przychodzi sama, trzymając notatkę, której nie udało się spalić. Hermiona dowiaduje się, że nie chodziło o zakazaną księgę, lecz o ochronę Lavender przed fałszywym oskarżeniem; mimo to rejestr został uszkodzony."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "amends",
+          "title": "Naprawiona półka",
+          "text": "Parvati przeprasza bibliotekarkę i pomaga odtworzyć księgę; Lavender nie dowiaduje się o oskarżeniu publicznie, a Hermiona zatrzymuje kopię chronologii wydarzeń.",
+          "effects": {
+            "points": 3,
+            "moral": {
+              "honesty": 2
+            }
+          }
+        },
+        {
+          "id": "formal",
+          "title": "Pieczęć na protokole",
+          "text": "Pince zgłasza sprawę nauczycielom. Parvati przestaje siadać obok Hermiony, ale w katalogu pojawia się poprawiony wykaz i notatka o pożarze.",
+          "effects": {
+            "moral": {
+              "law": 2
+            }
+          }
+        },
+        {
+          "id": "secret",
+          "title": "Praca po godzinach",
+          "text": "Księga wraca na półkę, lecz przy jej numerze wciąż widnieje znak zapytania. Parvati dziękuje Ci po cichu, a Hermiona pamięta, że sprawa nie jest zamknięta.",
+          "effects": {
+            "moral": {
+              "loyalty": 2
+            }
+          }
+        }
+      ],
+      "notes": "Jeśli flaga library-arson pochodzi z bieżącej wersji, wariant pierwszej sceny powinien uznać wcześniejsze odkrycie; quest nie zmienia sprawcy wcześniejszych wydarzeń bez audytu. Wcześniejsze zakończenie wpływa na portret i stronę. Nowe flagi: q-ash-1, q-ash-2."
+    },
+    {
+      "id": "courage",
+      "title": "Cena odwagi",
+      "size": "medium",
+      "giver": "harry",
+      "summary": "Harry chce przerwać próbę odwagi, nie niszcząc reputacji uczestników.",
+      "start": {
+        "stageMin": 1,
+        "house": [
+          "thorn"
+        ],
+        "monthFrom": 1
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "dorm",
+          "title": "Wyzwanie po ciszy nocnej",
+          "text": "Harry podaje Ci złożoną kartkę z wyzwaniem: dotknąć zaczarowanej zbroi po zgaszeniu świateł. Seamus dopisał własne nazwisko, choć jego ręce wyraźnie drżą. Harry wie, że odmowa stanie się tematem żartów przy śniadaniu.",
+          "choices": [
+            {
+              "title": "Porozmawiaj z Seamusem",
+              "desc": "Zapytaj, czego się obawia",
+              "result": "Seamus przyznaje, że nie chce wypaść z grupy. Zgadza się spotkać z Harrym przed próbą, jeśli obie strony obiecają nie wyśmiewać jego decyzji.",
+              "effects": {
+                "flags": [
+                  "q-courage-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Sprawdź zbroję z Harrym",
+              "desc": "Najpierw oceń zagrożenie",
+              "result": "Oglądacie zbroję z bezpiecznej odległości. W rękawicy tkwi kartka z podpisami, a pod stopą widnieje ślad niedawnego zaklęcia.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "court",
+          "title": "Próba zmienia zasady",
+          "text": "Na dziedzińcu Seamus i Dean spierają się, czy próba ma dowieść odwagi, czy tylko posłuszeństwa grupie. Ktoś przeniósł miejsce spotkania właśnie tutaj, by łatwiej było sprowadzić pomoc. Harry zaciska pięść na kartce, ale nie wydaje polecenia.",
+          "choices": [
+            {
+              "title": "Zaproponuj próbę bez ryzyka",
+              "desc": "Zmień znaczenie odwagi",
+              "result": "Dean układa nową próbę: każdy może odmówić i nadal uczestniczyć w spotkaniu. Seamus zgłasza się do pilnowania zasad na równych prawach.",
+              "effects": {
+                "flags": [
+                  "q-courage-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poproś starszego prefekta",
+              "desc": "Zabezpiecz uczestników",
+              "result": "Percy obiecuje przyjść, jeśli dostanie miejsce i godzinę, ale ostrzega, że po interwencji nie będzie możliwe utrzymanie całej sprawy w tajemnicy.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-courage-1"
+                ]
+              },
+              "text": "Na dziedzińcu Seamus i Dean spierają się, czy próba ma dowieść odwagi, czy tylko posłuszeństwa grupie. Ktoś przeniósł miejsce spotkania właśnie tutaj, by łatwiej było sprowadzić pomoc. Harry zaciska pięść na kartce, ale nie wydaje polecenia. Seamus sam przychodzi do Harry’ego i proponuje ujawnić, że wcale nie chciał próby; Dean jest gotów go poprzeć, pod warunkiem że nie będzie musiał publicznie wskazywać inicjatora."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "hall",
+          "title": "Śniadanie bez wyroku",
+          "text": "Przed śniadaniem rozchodzi się plotka, że Harry popsuł zabawę. Seamus nie siada przy swojej zwykłej ławce. Harry proponuje przyjąć winę za odwołanie próby; Dean mówi, że jeśli zrobi to sam, problem pojawi się za tydzień.",
+          "choices": [
+            {
+              "title": "Stań obok Seamusa",
+              "desc": "Pozwól mu opowiedzieć samemu",
+              "result": "Seamus prostuje kartkę i objaśnia zmianę zasad. Harry tylko potwierdza jego słowa; część uczniów zaczyna słuchać zamiast żartować.",
+              "next": "end:voice"
+            },
+            {
+              "title": "Wezwij prefekta",
+              "desc": "Wprowadź formalne zasady",
+              "result": "Percy zabiera listę i ustala, że podobne spotkania będą nadzorowane. Seamus ma spokój, ale organizatorzy uważają, że ktoś ich zdradził.",
+              "next": "end:rules"
+            },
+            {
+              "title": "Pozwól Harry’emu przejąć winę",
+              "desc": "Ochrona przyjaciela za cenę plotek",
+              "result": "Harry mówi, że sam odwołał próbę. Seamus odetchnął, jednak kartka wraca do kieszeni jednego z uczniów bez zmienionych zasad.",
+              "next": "end:shield"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-courage-2"
+                ]
+              },
+              "text": "Przed śniadaniem rozchodzi się plotka, że Harry popsuł zabawę. Seamus nie siada przy swojej zwykłej ławce. Harry proponuje przyjąć winę za odwołanie próby; Dean mówi, że jeśli zrobi to sam, problem pojawi się za tydzień. Seamus z Deanem przynoszą kartkę z nowymi zasadami. Kilku Gryfonów wyśmiewa pomysł, dopóki Seamus nie zaznacza, że każdy ma prawo zrezygnować, również Harry."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "voice",
+          "title": "Odwaga bez widowni",
+          "text": "Seamus wraca do stołu i następnego dnia sam odmawia kolejnego głupiego wyzwania. Dean proponuje nowe zasady dla wspólnych ćwiczeń.",
+          "effects": {
+            "points": 3,
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "rules",
+          "title": "Pod okiem prefekta",
+          "text": "Od tego dnia próby mają wyznaczone miejsce i nadzór. Seamus nie musi niczego udowadniać, lecz część Gryfonów unika rozmów przy Tobie.",
+          "effects": {
+            "moral": {
+              "law": 2
+            }
+          }
+        },
+        {
+          "id": "shield",
+          "title": "Czyjaś tarcza",
+          "text": "Harry przyjmuje żarty przez kilka dni. Seamus zachowuje reputację, ale gdy pojawia się następna kartka, znów nie wie, czy może odmówić.",
+          "effects": {
+            "moral": {
+              "loyalty": 2
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-courage-1, q-courage-2."
+    },
+    {
+      "id": "wound",
+      "title": "Nie każdą ranę widać",
+      "size": "medium",
+      "giver": "rook",
+      "summary": "Profesor Lupin prosi Cię o pomoc uczniowi, którego lęk zamienił się w szkolną rywalizację.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 0
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "court",
+          "title": "Nieruchoma różdżka",
+          "text": "Lupin obserwuje Neville’a, który przed ćwiczeniem obronnym trzy razy poprawia uchwyt różdżki. Profesor nie zamierza zmuszać go do pojedynku. „Chciałbym wiedzieć, co sprawia, że ćwiczenie zaczęło być karą”. Podaje Ci kartkę z trzema nazwiskami do rozmowy.",
+          "choices": [
+            {
+              "title": "Zapytaj Neville’a w cztery oczy",
+              "desc": "Uszanuj jego granice",
+              "result": "Neville pokazuje kartkę z tabelą wyników, którą ktoś wsunął do jego książki. Najbardziej boi się nie zaklęcia, tylko tego, że ponownie zostanie oceniony.",
+              "effects": {
+                "flags": [
+                  "q-wound-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Obserwuj ćwiczenie",
+              "desc": "Nie pytaj o prywatne sprawy",
+              "result": "Podczas ćwiczenia ktoś liczy głośno nieudane ruchy Neville’a. Lupin zauważa Twoje spojrzenie i przerywa zajęcia na krótką rozmowę z grupą.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "classroom",
+          "title": "Liczenie porażek",
+          "text": "W pustej sali Lupin kładzie na ławce tabelę wyników. Początkowo miała służyć planowaniu ćwiczeń. Teraz uczniowie przepisują ją i porównują wyniki. Neville chce się poprawić, lecz obawia się, że prośba o zmianę zasad zostanie uznana za wymówkę.",
+          "choices": [
+            {
+              "title": "Zaproponuj indywidualny cel",
+              "desc": "Praktyka bez publicznego rankingu",
+              "result": "Lupin zapisuje trzy cele: skupienie, obrona i przerwanie ćwiczenia na sygnał. Neville wybiera pierwszy z nich i zgadza się spróbować.",
+              "effects": {
+                "flags": [
+                  "q-wound-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Omów problem z grupą",
+              "desc": "Zmień zasady dla wszystkich",
+              "result": "Profesor zaprasza grupę do opisania, czego chce się nauczyć. Uczniowie odkrywają, że nie wszyscy potrzebują tego samego rodzaju rywalizacji.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-wound-1"
+                ]
+              },
+              "text": "W pustej sali Lupin kładzie na ławce tabelę wyników. Początkowo miała służyć planowaniu ćwiczeń. Teraz uczniowie przepisują ją i porównują wyniki. Neville chce się poprawić, lecz obawia się, że prośba o zmianę zasad zostanie uznana za wymówkę. Neville przynosi własną tabelę i zauważa, że notowano tylko porażki, nie postępy. Lupin prosi Cię o wspólne znalezienie takiej formy ćwiczeń, która nie odbierze mu głosu."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "court",
+          "title": "Nie wynik, lecz decyzja",
+          "text": "Neville unosi różdżkę, po czym opuszcza ją, gdy ćwiczenie staje się zbyt trudne. Jedna osoba zaczyna liczyć na głos. Lupin czeka na Twoją propozycję: czy ważniejsza jest teraz autonomia Neville’a, wspólna lekcja, czy spokojna przerwa bez dyskusji?",
+          "choices": [
+            {
+              "title": "Poprzyj samodzielny wybór Neville’a",
+              "desc": "Pomóż mu mówić za siebie",
+              "result": "Neville tłumaczy, że następna próba może być krótsza. Lupin potwierdza, że to rozsądna decyzja, a nie porażka.",
+              "next": "end:self"
+            },
+            {
+              "title": "Poproś o wspólne ćwiczenie",
+              "desc": "Przenieś uwagę na współpracę",
+              "result": "Grupa zamienia ranking na pary, które chronią się nawzajem. Neville wybiera partnera i ma prawo zakończyć ćwiczenie bez tłumaczenia.",
+              "next": "end:team"
+            },
+            {
+              "title": "Zaproponuj spokojną przerwę",
+              "desc": "Nie wymuszaj publicznej rozmowy",
+              "result": "Lupin kończy ćwiczenie bez ogłaszania przyczyny. Neville wraca po zajęciach i prosi o możliwość prywatnej praktyki.",
+              "next": "end:quiet"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-wound-2"
+                ]
+              },
+              "text": "Neville unosi różdżkę, po czym opuszcza ją, gdy ćwiczenie staje się zbyt trudne. Jedna osoba zaczyna liczyć na głos. Lupin czeka na Twoją propozycję: czy ważniejsza jest teraz autonomia Neville’a, wspólna lekcja, czy spokojna przerwa bez dyskusji? Neville rozpoznaje znak zakończenia i sam przerywa próbę. Lupin nie ocenia wyniku, tylko pyta, czy chce powiedzieć grupie, na czym polega jego własny cel."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "self",
+          "title": "Własne tempo",
+          "text": "Neville wraca na kolejne ćwiczenia z krótką listą własnych celów. Nie szuka już tabeli wyników, a Lupin opisuje postęp zamiast porażek.",
+          "effects": {
+            "mentor": {
+              "rook": 2
+            },
+            "rel": {
+              "mira": {
+                "trust": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "team",
+          "title": "Tarcze w parach",
+          "text": "Nowe ćwiczenie w parach zostaje w planie zajęć. Neville uczestniczy bez porównywania wyników, a grupa zaczyna pytać o zgodę przed starciem.",
+          "effects": {
+            "points": 3,
+            "mentor": {
+              "rook": 1
+            }
+          }
+        },
+        {
+          "id": "quiet",
+          "title": "Bez widowni",
+          "text": "Neville ćwiczy po lekcjach w wyznaczonym miejscu. Problem publicznej tabeli pozostaje, ale ma już bezpieczną drogę powrotu do nauki.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-wound-1, q-wound-2."
+    },
+    {
+      "id": "prank",
+      "title": "Żart, który poszedł za daleko",
+      "size": "short",
+      "giver": "fred",
+      "summary": "Fred i George chcą odzyskać zaczarowane pióra, zanim dowie się o nich Percy.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 0
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Żart, który poszedł za daleko",
+          "text": "Fred i George ustawiają na stole trzy pióra, które dopisują dowcipne zakończenia do prac domowych. Percy oddał właśnie własne wypracowanie profesorowi i żart może trafić do oficjalnej oceny. Bliźniacy chcą odzyskać pióra, zanim sprawa stanie się większa niż zamierzali.",
+          "choices": [
+            {
+              "title": "Pomóż naprawić zaklęcie",
+              "desc": "Praca zamiast ukrywania szkody",
+              "result": "Odwrócenie żartu wymaga pracy wszystkich trojga. Bliźniacy proponują przepisać zniszczone zdania, zamiast liczyć na szybkie zniknięcie sprawy.",
+              "next": "end:repair"
+            },
+            {
+              "title": "Powiedz Percy’emu, co się stało",
+              "desc": "Daj mu szansę naprawić pracę",
+              "result": "Percy najpierw sprawdza własne notatki, potem oddaje pióra bliźniakom z jasnym poleceniem: muszą wyjaśnić sytuację profesorowi.",
+              "next": "end:truth"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "repair",
+          "title": "Przepisane zdania",
+          "text": "Fred i George oddają poprawione prace, a Percy zachowuje ocenę. Przez tydzień korzystają wyłącznie ze zwyczajnych, wyjątkowo nudnych piór.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "truth",
+          "title": "Dowcip na własny koszt",
+          "text": "Percy przyjmuje przeprosiny, ale zabiera bliźniaków na rozmowę z profesorem. George obiecuje, że następny żart będzie miał jasną instrukcję zatrzymania.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    }
+  ]
+}
