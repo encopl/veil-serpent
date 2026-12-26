@@ -21,5 +21,11 @@
 | 15 | Zacznij quest na Dziedzińcu, zamknij grę i wróć | Quest czeka w Planie i Dzienniku na tej samej scenie |
 | 16 | Magia → W nauce: rozwiń zaklęcie | Etapy i lista wymagań mieszczą się na ekranie |
 | 17 | Otwórz postać sprzed 0.5.0 | Ma wszystkie dawne zaklęcia |
+| 18 | 0.6.0: otwórz scenę questa z opcją „Wymaga: …” | Powód jest czytelny, a zablokowanej opcji nie da się wybrać |
+| 19 | 0.6.0: użyj zaklęcia w queście, od razu zamknij grę i wróć | Następna scena, energia pobrana raz |
+| 20 | 0.6.0: zacznij walkę w queście, zamknij grę, wróć i wycofaj się | Ta sama walka, potem scena po porażce |
+| 21 | 0.6.0: przeczytaj długi quest („Zaufanie Neville’a”) | Tekst przewija się płynnie, wybory nie wciskają się przypadkiem przy przewijaniu |
+| 22 | 0.6.0: skończ quest i otwórz Dziennik | Zakończenie jest zapisane, a quest nie wraca |
+| 23 | 0.6.0: zaktualizuj grę z 0.5.0 z questem w toku | Quest czeka na tej samej scenie |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

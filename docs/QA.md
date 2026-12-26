@@ -1,3 +1,11 @@
+# Raport QA 0.6.0
+
+- TypeScript i build: PASS. Vitest: 445/445. Playwright/Chromium: PASS (393×852). WebKit: wynik w Pull Requestach.
+- Zapisy `save-0.5.0-*.json` wygenerował niezmieniony silnik 0.5.0 z `main`: jeden w połowie questa, drugi w połowie walki.
+- Znaleziono i naprawiono podczas prac: questy dopisywały punkty domu po rozstrzygnięciu Pucharu, a nieznane pole warunku było pomijane bez ostrzeżenia.
+- Nie sprawdzono 0.6.0 na fizycznym iPhonie.
+- Arkusz questów, powiązania i symulacje: [RAPORT-0.6.0.md](RAPORT-0.6.0.md).
+
 # Raport QA 0.5.0
 
 - TypeScript i build: PASS. Vitest: 295/295. Playwright/Chromium: PASS (393×852 i 430×932). WebKit: wynik w Pull Requeście.
