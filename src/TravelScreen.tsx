@@ -4,7 +4,7 @@ import {personArt} from './art';
 import {SPELLS} from './data';
 import {POTIONS} from './craft';
 import type {PersonId} from './people';
-import {VILLAGE_MONTH,WEEKEND,PERMIT_WAYS,TEA_COST,beatNow,keepsakes,permitted,teaGuests,travelBlocked,travelOf,tripWhen,tripsAhead,tripsNow,type PermitWay} from './travel';
+import {villageEarly,WEEKEND,PERMIT_WAYS,TEA_COST,beatNow,keepsakes,permitted,teaGuests,travelBlocked,travelOf,tripWhen,tripsAhead,tripsNow,type PermitWay} from './travel';
 import {WEEK,calendar} from './calendar';
 import {nameOf,type Acquaintance} from './social';
 import type {Player} from './engine';
@@ -21,7 +21,7 @@ export function TripScreen({p,run}:{p:Player;run:Run}){
   {beat.choices.map((c,i)=><Act key={c.title} title={c.title} desc={(c.spell?SPELLS[c.spell].name+' · '+SPELLS[c.spell].cost+' EM · ':c.potion?POTIONS[c.potion].name+' · ':'')+c.desc} why={travelBlocked(p,'trip:pick:'+index+':'+i)} onClick={()=>run('trip:pick:'+index+':'+i)}/>)}</>;
 }
 function Permit({p,run}:{p:Player;run:Run}){
- if(permitted(p)||p.time<VILLAGE_MONTH*WEEK)return null;
+ if(permitted(p)||villageEarly(p))return null;
  return <details className="school-event"><summary><b>Zgoda na wyjścia do Hogsmeade</b></summary><p>McGonagall trzyma w ręku formularz i wieczne pióro. „Podpis opiekuna, na dole. Bez podpisu wieś jest dla Ciebie widokiem z okna”.</p>{(Object.keys(PERMIT_WAYS) as PermitWay[]).map(w=>{const why=travelBlocked(p,'trip:permit:'+w);return <Act key={w} title={PERMIT_WAYS[w].title} desc={PERMIT_WAYS[w].desc} why={why&&!PERMIT_WAYS[w].desc.startsWith('Wymaga')?why:why?'Jeszcze nie teraz.':null} onClick={()=>run('trip:permit:'+w)}/>})}</details>;
 }
 function Trips({p,run}:{p:Player;run:Run}){

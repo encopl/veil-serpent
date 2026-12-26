@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {MILESTONES,SPEC_IDS,SPECIALIZATIONS,TIERS,affinity,earnedPoints,rankOf,type SpecId} from './specializations';
 import {COST,RESET_COINS,TALENTS,freePoints,hasTalent,pathBlocked,treeOf,type TalentId} from './talents';
+import {yearOf} from './year';
 import type {Player} from './engine';
 type Props={p:Player;run:(action:string)=>void};
 function Node({p,id,on,pick}:{p:Player;id:TalentId;on:boolean;pick:()=>void}){
@@ -20,6 +21,6 @@ export function PathScreen({p,run}:Props){
    <button className="path-head" aria-expanded={open===id} onClick={()=>setOpen(open===id?null:id)}><span aria-hidden="true">{s.icon}</span><div><b>{s.name}</b><small>{rankOf(v)}</small><div className="track"><i style={{width:v+'%',background:s.color}}/></div></div><b>{v}</b></button>
    {open===id&&<div className="path-body"><p>{s.desc}</p><small>Rozwija: {s.hint}</small><Tree p={p} run={run} spec={id}/></div>}</article>})}
   {hasTalent(p,'old-runes')&&<button className="choice" disabled={runes!==null} onClick={()=>run('path:runes')}><span><b>Zbadaj dawne runy</b><small>Jednorazowo · 1 pora dnia</small>{runes&&<small className="why">{runes}</small>}</span><i>›</i></button>}
-  <details><summary>Skąd biorą się punkty talentów</summary>{MILESTONES.map(m=><p key={m.id}>{m.done(p)?'✓':'○'} {m.label}</p>)}<p className="muted">Trening i powtórki nie dają punktów.</p></details>
+  <details><summary>Skąd biorą się punkty talentów</summary>{MILESTONES.filter(m=>!m.year||yearOf(p)>1).map(m=><p key={m.id}>{m.done(p)?'✓':'○'} {m.label}</p>)}<p className="muted">Trening i powtórki nie dają punktów.</p></details>
   <button className="choice" disabled={reset!==null} onClick={()=>run('path:reset')}><span><b>Przemyśl swoją drogę</b><small>Zwraca wszystkie punkty · 2 pory dnia · {RESET_COINS} sykli</small>{reset&&<small className="why">{reset}</small>}</span><i>›</i></button></>;
 }

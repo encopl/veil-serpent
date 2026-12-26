@@ -4,10 +4,10 @@ import {MAX_KNOWLEDGE,darkBlocked,darkOf,inquiryOpen,lieWorks,permitted} from '.
 import {ACCEPT_AT,MAX_MENTORS,MENTORS,MENTOR_IDS,mentorBlocked,mentorOf,mentorPlace,mentorTrust,pupilOf,weakest} from './mentors';
 import {KIND_NAMES,openScenes,sceneBlocked,termScene} from './secondTerm';
 import {ENEMIES} from './enemies';
-import {ROUNDS,roundOf,tournamentBlocked} from './tournament';
+import {roundOf,roundsOf,tournamentBlocked} from './tournament';
 import {periodsLabel} from './calendar';
 import {MENTOR_ART} from './art';
-import {secondTerm} from './education';
+import {inSecondTerm} from './education';
 import type {Player} from './engine';
 type Props={p:Player;run:(a:string)=>void};
 function Act({why,title,desc,onClick}:{why:string|null;title:string;desc:string;onClick:()=>void}){return <button className="choice" disabled={why!==null} onClick={onClick}><span><b>{title}</b><small>{desc}</small>{why&&<small className="why">{why}</small>}</span><i>›</i></button>}
@@ -16,11 +16,11 @@ const textOf=(p:Player,t:string|((p:Player)=>string))=>typeof t==='string'?t:t(p
 export function LocationScenes({p,run}:Props){
  return <>{inquiryOpen(p)&&<Inquiry p={p} run={run}/>}{openScenes(p).filter(id=>termScene(id)!.location===p.location).map(id=>{const s=termScene(id)!;return <article className={'school-event '+s.kind} key={id}><span className="eyebrow">{KIND_NAMES[s.kind].toUpperCase()}</span><h3>{s.title}</h3><p>{textOf(p,s.text)}</p>{(s.periods??1)>1&&<small>Trwa {periodsLabel(s.periods!)}</small>}
   {s.choices.map((c,i)=>{const a='sc:'+id+':'+i;return <Act key={a} why={sceneBlocked(p,a)} title={c.title} desc={c.desc+(c.spell?' · '+SPELLS[c.spell].cost+' EM':'')} onClick={()=>run(a)}/>})}</article>})}
-  {p.location==='court'&&secondTerm(p.time)&&p.stage>=1&&<Tournament p={p} run={run}/>}</>;
+  {p.location==='court'&&inSecondTerm(p)&&p.stage>=1&&<Tournament p={p} run={run}/>}</>;
 }
 function Tournament({p,run}:Props){
- const n=roundOf(p),r=ROUNDS[n];
- return <article className="school-event challenge"><span className="eyebrow">TURNIEJ POJEDYNKÓW</span><h3>{r?r.name:'Turniej wygrany'}</h3><ol className="rounds">{ROUNDS.map((x,i)=><li key={x.name} className={i<n?'done':i===n?'now':''}><b>{i<n?'✓':i+1}</b><small>{x.name}<br/>{ENEMIES[x.enemy].name}</small></li>)}</ol>
+ const n=roundOf(p),r=roundsOf(p)[n];
+ return <article className="school-event challenge"><span className="eyebrow">TURNIEJ POJEDYNKÓW</span><h3>{r?r.name:'Turniej wygrany'}</h3><ol className="rounds">{roundsOf(p).map((x,i)=><li key={x.name} className={i<n?'done':i===n?'now':''}><b>{i<n?'✓':i+1}</b><small>{x.name}<br/>{ENEMIES[x.enemy].name}</small></li>)}</ol>
   {r?<Act why={tournamentBlocked(p)} title={'Stań do walki: '+ENEMIES[r.enemy].name} desc="Jedno podejście dziennie · porażka nie wyklucza z turnieju" onClick={()=>run('tour:fight')}/>:<p>Twoje imię wygrawerowano na tablicy przy arenie.</p>}</article>;
 }
 function Inquiry({p,run}:Props){

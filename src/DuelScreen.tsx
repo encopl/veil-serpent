@@ -6,8 +6,9 @@ import {ENEMIES,INTENT_INFO,SENTINEL_PHASES,TAGS} from './enemies';
 import {ENCOUNTERS,ENCOUNTER_IDS,HELP_TIME,HELP_XP,TRAINING,doneEncounter,encounterBlocked,encounterOf} from './encounters';
 import {combatReady,hasTalent} from './talents';
 import {periodsLabel} from './calendar';
-import {NPC_ART} from './art';
+import {NPC_ART,personArt} from './art';
 import type {Player} from './engine';
+const FACES:Partial<Record<string,string>>={duel:NPC_ART.dorian,ginny:personArt('ginny'),cedric:personArt('cedric'),hermione:personArt('hermione')};
 const GLYPH:Record<string,string>={duel:'⚔',cato:'⚔',linnea:'◇',perrin:'∞',armour:'♜',shadow:'◈',boggart:'☁',snare:'❦',books:'▤',acromantula:'✳',echo:'≋',sentinel:'♜'};
 const GROUPS=[['Ofensywa','Magia zakazana'],['Kontrola'],['Obrona','Leczenie','Użytkowe']] as const,GROUP_NAMES=['Atak','Kontrola','Obrona i wsparcie'];
 function Effects({of,side}:{of:Statuses|undefined;side:'foe'|'me'}){
@@ -18,7 +19,7 @@ export function DuelScreen({p,cast}:{p:Player;cast:(a:BattleAction)=>void}){
  const [help,setHelp]=useState(false);const c=p.combat;if(!c)return null;const e=ENEMIES[c.kind],hide=c.hidden||c.me?.confuse,intent=INTENT_INFO[c.intent],phase=c.kind==='sentinel'?SENTINEL_PHASES[sentinelPhase(c)]:null,speed=momentum(c);
  const Move=({a,title,desc,cost}:{a:BattleAction;title:string;desc:string;cost?:string})=>{const why=moveBlocked(p,a);return <button className="move" disabled={why!==null} onClick={()=>cast(a)}><b>{title}</b><em>{cost}</em>{(help||why)&&<small className={why?'why':''}>{why??desc}</small>}</button>};
  const spells=usableSpells(p).filter(k=>combatReady(p,k)&&(k!=='riddikulus'||c.kind==='boggart'));
- return <><div className="foe"><div className="foe-face" aria-hidden="true">{c.kind==='duel'?<img src={NPC_ART.dorian} alt=""/>:GLYPH[c.kind]}</div><div><span className="eyebrow">{['TRENING','NIEBEZPIECZEŃSTWO','BOSS'][e.tier-1]} · TURA {c.turn}</span><h2>{e.name}</h2></div></div>
+ return <><div className="foe"><div className="foe-face" aria-hidden="true">{FACES[c.kind]?<img src={FACES[c.kind]} alt=""/>:GLYPH[c.kind]}</div><div><span className="eyebrow">{['TRENING','NIEBEZPIECZEŃSTWO','BOSS'][e.tier-1]} · TURA {c.turn}</span><h2>{e.name}</h2></div></div>
   <div className="meter"><div><span>Zdrowie przeciwnika</span><b>{c.hp}/{c.max}</b></div><div className="track"><i style={{width:100*c.hp/c.max+'%',background:'#c88278'}}/></div></div>
   {!!c.shell&&<p className="shell">◆ Powłoka: {c.shell}</p>}
   {phase&&<div className="phase"><b>{phase.name}{phase.name==='Żar i Szron'&&' · teraz '+sentinelAspect(c)}</b><small>{phase.tip}</small></div>}
