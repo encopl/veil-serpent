@@ -8,7 +8,7 @@ Wersja `1.1.0-alpha.1` istnieje **tylko lokalnie**. Nie ma jej na GitHubie ani n
 - **Drugie wakacje.** Nowe sceny domowe dla każdego pochodzenia i 12 nowych listów. Kufer pamięta, co trafiło do niego rok wcześniej. Ostatni wieczór ma cztery wersje, po jednej na każde zakończenie „Obchodu”.
 - **30 lekcji** z nowymi pytaniami i egzaminami. Czwarte podejście na lekcji korzysta teraz z czarów drugiego roku.
 - **Osiem zaklęć:** Sonorus, Avis, Incarcerous, Duro, Muffliato, Cave Inimicum, Vulnera Sanentur, Protego Totalum. Pięć działa w pojedynkach.
-- **Dziesięć wydarzeń.** Większość to zwykłe szkolne kłopoty, a cztery łączy pierwszoroczna Tilly Marsh, która pamięta wrzesień.
+- **Dziesięć wydarzeń.** Większość to zwykłe szkolne kłopoty, a pięć łączy pierwszoroczna Tilly Marsh, która pamięta wrzesień.
 - **Turniej** z nową drabinką: Cho, Fred, Hermiona i Harry w finale.
 - **Sześć zamówień na eliksiry** i pięć nowych kamieni milowych.
 
