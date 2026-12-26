@@ -1,6 +1,6 @@
 # Test ręczny na iPhonie 15 Pro Max
 
-Tych testów nikt jeszcze nie wykonał na fizycznym urządzeniu. Automaty sprawdzają tylko silniki przeglądarek w rozmiarze 430×932. Przed testem wyeksportuj kopie swoich postaci.
+26 grudnia 2026 właściciel projektu uruchomił wersję 0.4.0 na swoim iPhonie i potwierdził, że gra działa poprawnie. Nie podał wyników poszczególnych punktów, więc lista pozostaje przydatna przy kolejnych wydaniach. Automaty sprawdzają tylko silniki przeglądarek w rozmiarze 430×932. Przed testem wyeksportuj kopie swoich postaci.
 
 | Nr | Co zrobić | Oczekiwany wynik |
 |---|---|---|

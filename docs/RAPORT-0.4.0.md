@@ -29,7 +29,6 @@ Commit wydania: `1b998ff` w gałęzi main. Wszystkie trzy PR scalono 26 grudnia 
 
 ## Odłożone
 - Rok II, wielki finał bossa Głosu i dźwięk. Nie były częścią tej fazy.
-- Test na fizycznym iPhonie. Lista czynności: [TEST-IPHONE.md](TEST-IPHONE.md).
 
 ## Zaklęcia (24)
 Stupefy, Protego, Lumos, Expelliarmus, Episkey, Crucio, Alohomora, Reparo, Wingardium Leviosa, Silencio, Finite Incantatem, Incendio, Accio, Riddikulus, Petrificus Totalus, Impedimenta, Confundo, Reducto, Diffindo, Aguamenti, Glacius, Rictusempra, Flagrate, Expulso.
@@ -106,7 +105,7 @@ Domy różnią się między sobą najwyżej o około 1,5 punktu procentowego, cz
 | Zamknięcie gry w trakcie walki, turnieju, lekcji i egzaminu | zaliczone |
 | Aktualizacja 0.3.0 → 0.4.0 pod tym samym adresem | baza identyczna co do znaku, start offline działa |
 | Cały rok rozegrany przez program każdym z czterech domów | 30 lekcji, oba egzaminy, dwa rozdziały, 6 spotkań, misja i mentorzy, bez ślepych zaułków |
-| Fizyczny iPhone | **niesprawdzony** |
+| Fizyczny iPhone | właściciel potwierdził poprawne działanie, bez wyników poszczególnych punktów [listy](TEST-IPHONE.md) |
 
 Z 56 testów wersji 0.3.0 zmieniono jeden: test nagród za lekcje obejmuje teraz 30 lekcji zamiast 18. Pozostałe przechodzą bez zmian.
 
@@ -119,4 +118,4 @@ Zapisy z 0.1.0, 0.2.0 i 0.3.0 wczytują się bez migracji, a schemat zapisu i ba
 - Walka nie ma animacji ani dźwięku.
 
 ## Co dalej
-Najpierw test na iPhonie według listy, potem scalenie PR i decyzja o publikacji. Kolejny etap proponuję poświęcić wątkom Miry i Doriana, malowanym portretom nauczycieli i trudności spotkań w drugiej połowie roku.
+Nowe questy pisze ChatGPT według [HANDOFF-CHATGPT.md](HANDOFF-CHATGPT.md). Kolejny etap proponuję poświęcić wątkom Miry i Doriana, malowanym portretom nauczycieli i trudności spotkań w drugiej połowie roku.
