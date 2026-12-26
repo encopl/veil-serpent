@@ -57,7 +57,7 @@ describe('0.3 lekcje',()=>{
  it('każda lekcja daje nagrodę dokładnie raz',()=>{
   let p=graduate({...make(),time:5*WEEK},'practice',5);expect(schoolStatus(p).lessons).toBe(30);const ledger=Object.keys(schoolOf(p).ledger);expect(ledger.length).toBe(30);
   for(const s of SUBJECT_IDS){const at=move({...p,time:nextLessonTime(p.time,s)},SUBJECTS[s].location);expect(act(at,'school:lesson:'+s)).toBe(at);expect(act(at,'school:makeup:'+s)).toBe(at)}
-  expect(p.spells.dispel).toBeDefined();expect(p.spells.flame).toBeDefined();expect(p.spells.mend).toBeDefined();expect(p.items.tonic).toBe(6);
+  expect(p.spells).toEqual({light:0});for(const k of ['dispel','flame','mend'] as const)expect(p.study?.[k]?.found).toBe(true);expect(p.items.tonic).toBe(6);
  });
  it('odpowiedź, atrybuty i relacje zmieniają wynik bez losowania',()=>{
   const good=attend(make(),'history','solo',true),bad=attend(make(),'history','solo',false);expect(progress(good,'history').knowledge).toBeGreaterThan(progress(bad,'history').knowledge);
@@ -94,7 +94,7 @@ describe('0.3 egzaminy',()=>{
  it('egzamin praktyczny nagradza trafny pomysł i karze siłowe rozwiązania',()=>{
   const best=(i:number,set:number)=>{const o=PRACTICAL_SETS[set][i].options;return o.reduce((m,x,n)=>x.base>o[m].base&&(!x.spell||['ward','bind','flame','dispel'].includes(x.spell))?n:m,0)};
   const worst=(i:number,set:number)=>{const o=PRACTICAL_SETS[set][i].options;return o.reduce((m,x,n)=>x.base<o[m].base?n:m,0)};
-  const p={...graduate(make())};p.spells.bind=0;p.spells.repair=0;
+  const p={...graduate(make())};Object.assign(p.spells,{ward:0,dispel:0,flame:0,bind:0,repair:0});
   const w=sit(p,'practical',worst),b=sit(p,'practical',best);expect(schoolOf(w).exams.practical.best).toBeLessThan(50);expect(schoolOf(b).exams.practical.best).toBeGreaterThanOrEqual(50);
   expect(schoolOf(sit(w,'practical',best)).exams.practical.best).toBeGreaterThanOrEqual(50);
  });
@@ -122,7 +122,7 @@ describe('0.3 Puchar Domów',()=>{
   let p=run({...make(),time:YEAR-1},'school:wait');const cup=schoolOf(p).cup;expect(cup).not.toBeNull();expect(p.journal.filter(j=>j.startsWith('Puchar Domów')).length).toBe(1);const table=cupTable(p);
   p=attend(p,'history');expect(schoolOf(p).cup).toEqual(cup);expect(cupTable(p)).toEqual(table);expect(p.journal.filter(j=>j.startsWith('Puchar Domów')).length).toBe(1);expect(schoolOf(p).ledger['lesson:history:0']).toBeGreaterThanOrEqual(1);
  });
- it('rozstrzyga się także po treningu i po czynności, która przeskakuje koniec roku',()=>{expect(schoolOf(train(move({...make(),time:YEAR-1},'court'),'spark')).cup).not.toBeNull();expect(schoolOf(run({...make(),time:YEAR-2},'school:wait:charms')).cup).not.toBeNull()});
+ it('rozstrzyga się także po treningu i po czynności, która przeskakuje koniec roku',()=>{expect(schoolOf(train(move({...make(),spells:{spark:0},time:YEAR-1},'court'),'spark')).cup).not.toBeNull();expect(schoolOf(run({...make(),time:YEAR-2},'school:wait:charms')).cup).not.toBeNull()});
 });
 
 describe('0.3 zgodność zapisów',()=>{

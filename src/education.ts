@@ -4,7 +4,8 @@ import {DAY,WEEK,calendar,slotLabel} from './calendar';
 import {SUBJECTS,SUBJECT_IDS,TIMETABLE,EXAM_IDS,EXAM_SLOTS,THEORY_SETS,PRACTICAL_SETS,type ExamId,type StationOption,type SubjectId} from './curriculum';
 import {hasTalent} from './talents';
 import {noticeTrace} from './darkArts';
-import {clamp,flag,learn,moral,note,rel,step,xp,type Player} from './engine';
+import {clamp,flag,moral,note,rel,step,xp,type Player} from './engine';
+import {SUPERVISED,discover} from './spellcraft';
 
 export type SubjectRecord={knowledge:number;practice:number;lessons:number;studies:number;drills:number};
 /** `marks` to punkty za kolejne pytania lub stacje ostatniego podejścia. */
@@ -97,7 +98,8 @@ export function programBlocked(p:Player,s:SubjectId){
  const n=schoolOf(p).subjects[s].lessons;
  return n>=LESSONS_PER_SUBJECT?'Ukończono program przedmiotu.':n>=FIRST_TERM_LESSONS&&!secondTerm(p.time)?'Zajęcia zaawansowane zaczynają się w lutym.':null;
 }
-export const optionKnown=(p:Player,o:StationOption)=>!o.spell||p.spells[o.spell]!==undefined;
+/** Komisja prowadzi Stupefy i Protego osoby, która ich nie poznała, ale nie daje za to punktów opanowania. */
+export const optionKnown=(p:Player,o:StationOption)=>!o.spell||p.spells[o.spell]!==undefined||SUPERVISED.includes(o.spell);
 
 const isSubject=(s:string|undefined):s is SubjectId=>(SUBJECT_IDS as readonly string[]).includes(s??'');
 const isExam=(s:string|undefined):s is ExamId=>(EXAM_IDS as readonly string[]).includes(s??'');
@@ -191,11 +193,11 @@ function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
 function gain(r:SubjectRecord,knowledge:number,practice:number){r.knowledge=clamp(r.knowledge+knowledge,0,100);r.practice=clamp(r.practice+practice,0,100)}
 function lessonRewards(q:Player,s:SubjectId,index:number,lines:string[]){
  const l=SUBJECTS[s].lessons[index];
- if(l.spell&&q.spells[l.spell]===undefined){learn(q,l.spell);lines.push('Nowe zaklęcie: '+SPELLS[l.spell].name+'.')}
+ if(l.spell&&discover(q,l.spell).length)lines.push('Odkryte zaklęcie: '+SPELLS[l.spell].name+'. Drogę nauki znajdziesz w księdze zaklęć.');
  if(l.tonic){q.items.tonic=(q.items.tonic||0)+1;lines.push('Otrzymujesz napój regeneracyjny.')}
 }
 function optionScore(p:Player,subject:SubjectId,o:StationOption){
- const skill=o.spell?2+Math.floor((p.spells[o.spell]??0)*6/100):clamp(p.attrs[o.attr!]-2,0,8);
+ const skill=o.spell?p.spells[o.spell]===undefined?0:2+Math.floor(p.spells[o.spell]!*6/100):clamp(p.attrs[o.attr!]-2,0,8);
  return o.base+skill+Math.floor(progress(p,subject).practice*12/100);
 }
 function finishExam(q:Player,s:SchoolRecord,a:ActiveExam){

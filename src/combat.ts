@@ -3,6 +3,7 @@ import {CONTROL,STATUS,applyStatus,cure,tick,validateStatuses,type Status,type S
 import {ENEMIES,INTENTS,SPELL_TAG,type EnemyId,type Intent} from './enemies';
 import {chooseIntent,forbidden,hash} from './enemyAI';
 import {encounterEnemy,encounterWon} from './encounters';
+import {SUPERVISED} from './spellcraft';
 import {questFightDone} from './quests';
 import {darkUsed} from './darkArts';
 import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} from './engine';
@@ -50,7 +51,7 @@ export function moveBlocked(p:Player,a:BattleAction):string|null{
   if(me.root)return 'Unieruchomienie.';if(a==='dodge'&&me.slow)return 'Spowolnienie: bez uników.';
   if(c.lastMove===a)return 'Nie dwa razy z rzędu.';return a==='dodge'&&p.mana<DODGE_COST?'Wymaga '+DODGE_COST+' EM.':null;
  }
- if(p.spells[a]===undefined)return 'Nie znasz tego zaklęcia.';
+ if(!usable(p,a))return 'Nie znasz tego zaklęcia.';
  if(!combatReady(p,a))return 'To zaklęcie nie działa w walce.';
  if(a==='veil'&&ENEMIES[c.kind].tier===1)return 'Zakazane w uczniowskim pojedynku.';
  if(a==='riddikulus'&&c.kind!=='boggart')return 'Działa tylko na bogina.';
@@ -69,7 +70,13 @@ export function incoming(p:Player,c=p.combat){
  if(s.root)hit*=.6;if(s.disarm)hit*=.4;if(s.confuse)hit*=.5;if(s.slow)hit*=.75;
  if(hasTalent(p,'first-move')&&!c.hits)hit*=.5;if(c.dread)hit*=.5;return Math.floor(hit);
 }
-export const known=(p:Player,k:SpellId)=>p.spells[k]!==undefined;
+/**
+ * Dostęp pod nadzorem: w szkolnych pojedynkach, przy Cieniu i w walkach z questów nauczyciel prowadzi różdżkę,
+ * więc Stupefy i Protego działają bez opanowania. Do księgi zaklęć nic nie trafia.
+ */
+export const guided=(p:Player,k:SpellId)=>p.spells[k]===undefined&&SUPERVISED.includes(k)&&!!p.combat&&(ENEMIES[p.combat.kind].tier===1||p.combat.kind==='shadow');
+export const usable=(p:Player,k:SpellId)=>p.spells[k]!==undefined||guided(p,k);
+export const usableSpells=(p:Player)=>(Object.keys(SPELLS) as SpellId[]).filter(k=>usable(p,k));
 /** Przeciwnik o bystrości 2+ przejrzał zaklęcie użyte dwa razy z rzędu, a o bystrości 3 już po pierwszym. */
 export function adapted(c:Combat,a:SpellId){const w=ENEMIES[c.kind].wits,h=c.history??[];return w>=2&&h[0]===a&&(w===3||h[1]===a)}
 /** Uzupełnia walkę zapisaną w 0.3.0 o nowe pola. */
@@ -114,7 +121,7 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  const has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,at=q.attrs;
  const cost=spellCost(q,a),missing=Math.max(0,cost-q.mana);q.mana=Math.max(0,q.mana-cost);if(missing){q.hp-=missing*2;say('Płacisz krwią: '+missing*2+' PŻ.')}
  if(has('synthesis')&&!once.includes('synthesis'))once.push('synthesis');
- const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,foreseen=adapted(c,a);q.spells[a]=clamp((q.spells[a]||0)+6,0,100);
+ const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,foreseen=adapted(c,a);if(q.spells[a]!==undefined)q.spells[a]=clamp(q.spells[a]+6,0,100);
  let damage=0;const effects:[Status,number][]=[];
  switch(a){
  case 'spark':damage=6+at.power+m;if(c.focus===MAX_FOCUS)effects.push(['stun',1]);break;

@@ -18,5 +18,8 @@ Tych testów nikt jeszcze nie wykonał na fizycznym urządzeniu. Automaty sprawd
 | 12 | Wyeksportuj postać do Plików, zaimportuj ją | Powstaje druga, identyczna postać |
 | 13 | Zostaw grę na noc bez zamykania | Czas w grze się nie zmienił |
 | 14 | Włącz większy tekst i VoiceOver na ekranie walki | Przyciski mają nazwy, a powody blokady są odczytywane |
+| 15 | Zacznij quest na Dziedzińcu, zamknij grę i wróć | Quest czeka w Planie i Dzienniku na tej samej scenie |
+| 16 | Magia → W nauce: rozwiń zaklęcie | Etapy i lista wymagań mieszczą się na ekranie |
+| 17 | Otwórz postać sprzed 0.5.0 | Ma wszystkie dawne zaklęcia |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

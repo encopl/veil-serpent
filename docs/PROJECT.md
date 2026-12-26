@@ -102,3 +102,14 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Puchar, zasada 2**: w drugim semestrze sobotnie zawody są warte 60 punktów. Z wkładu gracza liczy się w całości pierwsze 40 punktów, następne 60 w połowie, reszta w jednej piątej. Puchar rozstrzygnięty w 0.3.0 nie ma pola `rule` i zachowuje dawne wyliczenie. W trwającym roku tabela przechodzi na nową zasadę.
 - **Odbicie** działa tylko, gdy Protego nie powtarza się z rzędu. Symulacja pokazała, że samo powtarzanie osłony wygrywało wcześniej z bossem.
 - **Ilustracje** sal są renderami autorskich scen 3D. Portrety pięciorga nauczycieli są sylwetkami pod światło, narysowanymi kodem.
+
+## 12. Decyzje 0.5.0: questy, kanon i nauka magii
+
+- **Treść to dane.** Pakiety `content/quests/*.json` ładują się statycznie. `quests.ts` jako jedyny zmienia ich stan. Akcja `q:<quest>:<krok>:<numer>` zawiera krok, więc powtórzone dotknięcie nic nie robi.
+- **Walka w queście** nosi identyfikator wyboru w `combat.encounter`, dlatego zapisany pojedynek zna swoją kontynuację. Wycofanie się prowadzi tam, gdzie porażka.
+- **Ukryte opcje.** Wybór z niespełnionym `need` nie jest pokazywany. Wybór wymagający zaklęcia jest widoczny z powodem blokady.
+- **Usunięty quest** w starym zapisie zostaje zachowany, ale nie jest wyświetlany.
+- **Zaklęcia nadaje tylko `spellcraft.ts`.** Pilnuje tego test przeszukujący źródła. Reszta gry może najwyżej wywołać `discover`.
+- **Teoria a zaliczenie.** Miesiąc, lekcje i wiedza są potrzebne już do ćwiczeń. Praktyka, poziom i opanowanie innych czarów liczą się dopiero przy zaliczeniu, żeby gracz mógł je zdobywać równolegle.
+- **Nadzór** (`SUPERVISED`): Stupefy i Protego działają bez poznania w starciach treningowych i przy Cieniu. Poza nimi trzeba znać zaklęcie, które rani, albo wybrać inne wyjście.
+- **Rok II** nie istnieje, więc `SCHOOL_YEAR` wynosi 1, a Expulso i Crucio są zablokowane dla nowych postaci. Wcześniej poznane pozostają.
