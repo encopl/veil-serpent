@@ -27,11 +27,12 @@ describe('questy: dane',()=>{
 });
 describe('questy: rozgrywka',()=>{
  it.each(QUESTS.map(q=>[q.id,q] as const))('%s: każda scena, opcja, wariant i zakończenie jest osiągalne w prawidłowym stanie gry',(_,q)=>{
+  const read=JSON.stringify([q.entries,q.steps.map(s=>[s.variants,s.choices.map(c=>c.need)])]);
   const endings=new Set<string>(),texts=new Set<string>(),taken=new Set<string>(),fights=new Set<string>();
   for(const start of contexts(q,grown(ready(q)))){
    const memo=new Set<string>();
    const walk=(p:Player)=>{
-    const r=questRecord(p,q.id),key=(r?.step??r?.ending??'')+'|'+p.flags.filter(f=>f.startsWith('q-'+q.id)).sort().join();if(memo.has(key))return;memo.add(key);expect(validateSave(JSON.parse(JSON.stringify(p)))).toBe(true);
+    const r=questRecord(p,q.id),key=(r?.step??r?.ending??'')+'|'+p.flags.filter(f=>f.startsWith('q-'+q.id)&&read.includes('"'+f+'"')).sort().join();if(memo.has(key))return;memo.add(key);expect(validateSave(JSON.parse(JSON.stringify(p)))).toBe(true);
     if(r?.step===null){endings.add(r.ending!);for(const s of q.steps)s.choices.forEach((_c,n)=>expect(act(move(p,s.location),'q:'+q.id+':'+s.id+':'+n).quests).toEqual(p.quests));return}
     const s=questScene(p,q)!;texts.add(s.id+'|'+sceneText(p,s));
     s.choices.forEach((c,n)=>{const before=rested(move(p,s.location)),a='q:'+q.id+':'+s.id+':'+n;if(questBlocked(before,a)){expect(act(before,a)).toBe(before);return}const next=act(before,a);expect(next).not.toBe(before);taken.add(s.id+':'+n);
