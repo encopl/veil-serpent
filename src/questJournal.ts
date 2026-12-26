@@ -7,11 +7,11 @@ export const CATEGORIES={story:'Główna historia',secrets:'Tajemnice',friends:'
 export type Category=keyof typeof CATEGORIES;
 /** Osobny rejestr, a nie pole questa: kategoria służy tylko dziennikowi. Test pilnuje, że nikogo tu nie brakuje. */
 const MEMBERS:Record<Category,readonly string[]>={
- story:['name','memories','mark','surname','sealed','shared','kept','v6-draco-promise','v6-headmaster'],
- secrets:['ash','portrait','page','clock','armour','chronicle','margin','v6-corridor','v6-whisper-books','v6-stone','v6-guardian','v6-forbidden-knowledge','v7-gate','v7-lamplighter'],
- friends:['wound','diagnosis','plants','reputation','duel','shield','letter','shoes','v6-duel-reputation','v6-courage-limit','v6-fair-win','v6-fred-debt','v6-neville-trust','v7-boat','v7-branch'],
+ story:['ch3','ch4','name','memories','mark','surname','sealed','shared','kept','v6-draco-promise','v6-headmaster','y2-letters','y2-page','y2-photo'],
+ secrets:['ash','portrait','page','clock','armour','chronicle','margin','v6-corridor','v6-whisper-books','v6-stone','v6-guardian','v6-forbidden-knowledge','v7-gate','v7-lamplighter','y2-corridor','y2-boggart','y2-name','y2-essay'],
+ friends:['wound','diagnosis','plants','reputation','duel','shield','letter','shoes','v6-duel-reputation','v6-courage-limit','v6-fair-win','v6-fred-debt','v6-neville-trust','v7-boat','v7-branch','y2-plant','y2-reserve','y2-bet','y2-race','y2-draw','y2-harry'],
  house:['courage','privilege','knowledge','justice'],
- side:['prank','seed','recipe','flitwick','transfiguration','repair','fear','rat','creature','chess','book','prefect','dobby','table','v6-potion','v6-precision','v6-roots','v6-transmutation','v7-lost','v7-wrappers']
+ side:['prank','seed','recipe','flitwick','transfiguration','repair','fear','rat','creature','chess','book','prefect','dobby','table','v6-potion','v6-precision','v6-roots','v6-transmutation','v7-lost','v7-wrappers','y2-small','y2-hatch','y2-flint','y2-socks','y2-night','y2-nick','y2-roots']
 };
 export const CATEGORY_OF:Readonly<Record<string,Category>>=Object.fromEntries((Object.keys(MEMBERS) as Category[]).flatMap(c=>MEMBERS[c].map(id=>[id,c])));
 export const categoryOf=(q:Quest):Category=>CATEGORY_OF[q.id]??'side';
@@ -24,9 +24,9 @@ export function track(p:Player,id:string):Player{
  const q=questOf(id);if(!q||!['active','available'].includes(questStatus(p,q)))return p;
  const next=structuredClone(p);if(trackedQuest(p)?.id===id)delete next.tracked;else next.tracked=id;return next;
 }
-/** Stała kolejność: śledzony, rozpoczęte, potem w kolejności, w jakiej otwiera je fabuła, a przy remisie tytuł i identyfikator. */
+/** Stała kolejność: śledzony, rozpoczęte, rozdział, potem w kolejności, w jakiej otwiera je fabuła, a przy remisie tytuł i identyfikator. */
 export function inOrder(p:Player,quests:readonly Quest[]):Quest[]{
- const tracked=trackedQuest(p)?.id,key=(q:Quest)=>[q.id===tracked?0:1,questStatus(p,q)==='active'?0:1,q.start.stageMin??0,q.start.monthFrom??0];
+ const tracked=trackedQuest(p)?.id,key=(q:Quest)=>[q.id===tracked?0:1,questStatus(p,q)==='active'?0:1,q.size==='chapter'?0:1,q.start.stageMin??0,q.start.monthFrom??0];
  return [...quests].sort((a,b)=>{const x=key(a),y=key(b),i=x.findIndex((v,n)=>v!==y[n]);return i>=0?x[i]-y[i]:a.title.localeCompare(b.title,'pl')||(a.id<b.id?-1:1)});
 }
 /** Questy, których bieżąca scena rozgrywa się tam, gdzie stoi postać: rozpoczęte, kilka nowych i cała reszta. */

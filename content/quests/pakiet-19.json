@@ -1,0 +1,1660 @@
+{
+ "package": 19,
+ "quests": [
+  {
+   "id": "y2-nick",
+   "title": "List do samego siebie",
+   "size": "short",
+   "giver": "nick",
+   "summary": "Nick znalazł list, który napisał do siebie za życia. Boi się go przeczytać, a sam nie potrafi go otworzyć.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Nierozcięta pieczęć",
+     "text": "Nick przepływa przez Ciebie trzy razy, zanim zdobywa się na odwagę. „Mam kłopot natury korespondencyjnej”, mówi. Za obluzowaną cegłą leży list z woskową pieczęcią: „Do Nicholasa, kiedy będzie stary”. Pismo jest jego. „Nigdy nie byłem stary”, mówi Nick cicho. „Nie wiem, czy mam prawo go otworzyć. Poza tym nie mam czym”.",
+     "choices": [
+      {
+       "title": "„Masz pięćset lat. To się liczy”",
+       "desc": "Starość to starość",
+       "result": "Nick prostuje kryzę i przez moment wygląda bardzo młodo. „Pięćset trzy”, mówi. „Rzeczywiście. Ktoś mógłby to uznać za podeszły wiek”. Podsuwa Ci list wzrokiem, bo niczym innym nie może.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Podważ wosk tak, żeby pieczęć ocalała",
+       "desc": "Alohomora w wersji dla papieru",
+       "result": "Wosk puszcza w całości, z wyraźnym odciskiem palca. Nick przykłada do niego swój, przezroczysty. Pasuje co do kreski. „To mój”, mówi zdumiony. „Zawsze miałem wrażenie, że wymyśliłem sobie, że miałem ręce”.",
+       "next": "s2",
+       "spell": "unlock",
+       "effects": {
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Kiedy będzie stary",
+     "text": "List jest krótki. „Nicholasie. Jeżeli to czytasz, to znaczy, że się udało i masz siwą brodę. Trzy pytania. Czy nauczyłeś się tańczyć? Czy przeprosiłeś brata? Czy było warto się tak wszystkim przejmować?” Nick czyta przez Twoje ramię, a potem długo przygląda się sufitowi. „Nie. Nie. I bardzo nie”, mówi.",
+     "choices": [
+      {
+       "title": "Naucz go tańczyć, tu i teraz",
+       "desc": "Czytelnia jest pusta, prawie",
+       "result": "„Bez dotykania partnera to nawet łatwiejsze”, zauważa Nick po trzecim kółku między regałami. Głowa podskakuje mu do rytmu. Bibliotekarka patrzy, otwiera usta i bardzo powoli odwraca się do katalogu.",
+       "next": "end:dance",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Napiszcie do brata",
+       "desc": "Adresat nie żyje, nadawca też nie",
+       "result": "Nick dyktuje. Dwa razy zaczyna od pogody. Trzeci raz od słowa „przepraszam”. List nie ma dokąd pójść, więc wkładacie go za tę samą cegłę. „Ktoś go znajdzie”, mówi Nick. „Za pięćset lat. My, Porpingtonowie, piszemy z wyprzedzeniem”.",
+       "next": "end:letter",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "dance",
+     "title": "Pięćset trzy",
+     "text": "Na korytarzu trzeciego piętra, późnym wieczorem, ktoś tańczy sam ze sobą i liczy na głos do trzech. Kilka portretów uczy się kroków. Na trzecie pytanie Nick wciąż odpowiada tak samo, ale coraz weselej.",
+     "effects": {
+      "points": 2
+     }
+    },
+    {
+     "id": "letter",
+     "title": "Poczta za cegłą",
+     "text": "Za cegłą leżą teraz dwa listy, jeden otwarty i jeden zaklejony. Nick mówi, że pierwszy raz od śmierci na coś czeka i że to niezwykle odświeżające. Czasem przepływa tamtędy, tylko żeby sprawdzić, czy cegła dobrze się trzyma.",
+     "effects": {
+      "points": 1,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-page",
+   "title": "Strona, której brakuje",
+   "size": "long",
+   "giver": "crewe",
+   "summary": "Ktoś wyrwał ze szkolnej księgi stronę o zaklęciu, którego nie uczy się nikogo. Snape woli, żeby nie szukał jej nikt inny.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 5
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dungeon",
+     "title": "Równe rozdarcie",
+     "text": "Snape zamyka drzwi, zanim zdążysz usiąść. Na stole leży księga z łańcuchem. Między stronami 393 i 396 brakuje kartki. „Wyrwano ją powoli”, mówi. „Z szacunkiem. To najgorszy sposób”. Nie pyta, czy to Ty. Patrzy tylko na Twoje ręce. „Dyrektor chce zawiadomić ministerstwo. Ja daję Ci trzy dni, zanim to się stanie głośne”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "flagsAll": [
+           "dark-used"
+          ]
+         },
+         {
+          "flagsAll": [
+           "dark-exposed"
+          ]
+         }
+        ]
+       },
+       "text": "Snape zamyka drzwi, zanim zdążysz usiąść. „Zapytam raz i tylko z powodu zeszłego roku”, mówi. Na stole leży księga z łańcuchem, a między stronami 393 i 396 brakuje kartki. „Nie”, odpowiadasz. Patrzy Ci w oczy tak długo, że świeca zdąży kapnąć. „Nie”, zgadza się. „W takim razie wiesz, jak myśli ktoś, kto to zrobił. Trzy dni”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapytaj, co było na tej stronie",
+       "desc": "Trzeba wiedzieć, czego się szuka",
+       "result": "„Instrukcja sprawiania bólu”, mówi Snape bez cienia dramatyzmu. „Bardzo starannie napisana. Autor był, jak mówią, znakomitym pedagogiem”. Zamyka księgę. „Każdy, kto ją przeczytał, twierdził potem, że chodziło mu o wiedzę”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "mentor": {
+         "crewe": 1
+        }
+       }
+      },
+      {
+       "title": "Obejrzyj rozdarcie",
+       "desc": "Ktoś zostawił rękę, choć nie nazwisko",
+       "result": "Rwano od dołu, lewą ręką, z przerwą w połowie. „Ktoś się zawahał”, mówisz. Snape pochyla się nad kartką i pierwszy raz widzisz, że czegoś nie zauważył. „W połowie jest rycina”, mówi powoli. „Zatem doszedł do ryciny. I rwał dalej”.",
+       "next": "s2",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "perception": 5
+          }
+         },
+         {
+          "affinity": {
+           "scholar": 25
+          }
+         }
+        ]
+       },
+       "effects": {
+        "mentor": {
+         "crewe": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Dlaczego ja?”",
+       "desc": "Snape nie prosi o pomoc",
+       "result": "„Ponieważ inni uczniowie się mnie boją i skłamią”, odpowiada. „A nauczyciele się mnie nie boją i będą dyskutować”. Poprawia mankiet. „Od Ciebie oczekuję, że się nie spodoba, co znajdziesz. To rzadka kwalifikacja”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Ten, kto pytał o rycinę",
+     "text": "Wśród kart wypożyczeń jest jedna, na której ktoś trzy razy prosił o tę samą księgę i trzy razy sam skreślił prośbę. Matylda Harrow, piąty rok, Ravenclaw. Siedzi pod oknem, prosto, z rękami w rękawach. Na ławce obok leży szalik z herbem Slytherinu, za mały na nią. „To brata”, mówi, zanim usiądziesz. „Ma jedenaście lat. Ktoś go zepchnął ze schodów”.",
+     "choices": [
+      {
+       "title": "Zapytaj najpierw o brata",
+       "desc": "Strona poczeka",
+       "result": "„Leży i mówi, że się potknął”, odpowiada Matylda. „Kłamie, bo się boi, że zrobię coś głupiego”. Ręce w rękawach zaciskają się na czymś, co szeleści. „Oboje wiemy, że nie zrobiłam”, dodaje. „Jeszcze”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Powiedz wprost, że wiesz",
+       "desc": "I że nie ma tu Snape’a",
+       "result": "Matylda nie zaprzecza. „Dziwne”, mówi. „Myślałam, że będzie mi wstyd. A jest mi tylko zimno”. Wysuwa z rękawa róg pożółkłej kartki. Rycina jest zagięta do środka. „Codziennie zaginam ją inaczej, żeby nie patrzyła”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Sprawdź, czy ktoś Was nie słucha",
+       "desc": "Homenum Revelio, zanim padnie słowo",
+       "result": "W czytelni jest pusto. Czar mimo to nie chce zgasnąć i kręci się nad kartką w jej rękawie, jak nad kimś żywym. Matylda patrzy na światełko. „Ona mówi”, szepcze. „W nocy. Bardzo uprzejmie”.",
+       "next": "s3",
+       "spell": "revelio",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Uprzejma kartka",
+     "text": "Strona leży między Wami na podłodze, rycina do dołu. Kiedy milkniecie, słychać. Nie słowa, raczej ton: ktoś rozsądny, cierpliwy, po Waszej stronie. „Sprawiedliwość”, mówi Matylda, „to jest po prostu zapłacenie rachunku. Tak mi tłumaczy”. Wtedy ton zwraca się do Ciebie. Pyta, czy nie szkoda byłoby tak rzadkiej wiedzy. Pyta, kogo chcesz ochronić.",
+     "choices": [
+      {
+       "title": "„Mojej odpowiedzi nie potrzebujesz”",
+       "desc": "Pierwszy sposób: nie rozmawiać",
+       "result": "Wstajesz i otwierasz okno. Do środka wpada mróz, wiatr i czyjś daleki śmiech z dziedzińca. Uprzejmy ton próbuje przez chwilę mówić głośniej od tego śmiechu. Nie umie. Matylda oddycha, jakby dopiero teraz sobie przypomniała jak.",
+       "next": "s4-refuse",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      },
+      {
+       "title": "„Kogo chcę chronić? Ją. Przed Tobą”",
+       "desc": "Drugi sposób: odpowiedzieć na pytanie",
+       "result": "Ton milknie, urażony. Kartka zwija się na rogach. „Do mnie nikt tak nie powiedział”, mówi Matylda po dłuższej chwili. Nie wiadomo, czy do Ciebie, czy do kartki. Naciąga szalik brata na kolana.",
+       "next": "s4-refuse",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Zakryj stronę i posłuchajcie siebie nawzajem",
+       "desc": "Silencio na papier, nie na ludzi",
+       "result": "Trzeci sposób jest najprostszy: cisza. Kartka porusza rogami jak ryba na brzegu. Matylda mówi po raz pierwszy sama, bez pomocy, i okazuje się, że wcale nie chce zemsty. Chce, żeby ktoś zapytał jej brata, co się stało.",
+       "next": "s4-refuse",
+       "spell": "silence",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Odwróć kartkę i przeczytaj",
+       "desc": "Trzeba wiedzieć, z czym się walczy",
+       "result": "Czytasz do końca. Rycina nie jest straszna i to jest w niej najgorsze. Kiedy podnosisz wzrok, Matylda siedzi o metr dalej niż przedtem. „Masz teraz taki sam wyraz twarzy”, mówi, „jak ja w lustrze”.",
+       "next": "s4-read",
+       "effects": {
+        "flags": [
+         "q-y2-page-knows"
+        ],
+        "moral": {
+         "power": 2
+        },
+        "trace": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-refuse",
+     "location": "hall",
+     "title": "Schody i świadkowie",
+     "text": "Brat Matyldy ma na imię Edwin i gips do łokcia. „Potknąłem się”, recytuje. Potem widzi siostrę i Ciebie, i to, że nikt nie krzyczy. „Oni żartowali”, mówi ciszej. „Tylko że ja nie”. Trzech chłopców przy sąsiednim stole nagle bardzo interesuje się zupą. Strona, złożona na czworo, leży w Twojej kieszeni i milczy.",
+     "choices": [
+      {
+       "title": "Podejdźcie do nich razem, bez różdżek",
+       "desc": "Cała trójka: Ty, Matylda i Edwin",
+       "result": "„Boli mnie ręka”, mówi do nich Edwin. Nic więcej. To zdanie stoi na środku stołu i nie da się go obejść. Najmłodszy z tamtych zaczyna płakać w zupę. Matylda rozluźnia dłonie, palec po palcu.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Zaprowadź Edwina do opiekuna domu",
+       "desc": "To Snape. Niech usłyszy sam",
+       "result": "Snape słucha jedenastolatka przez cztery minuty, nie przerywając, co jest rekordem świata. „Nazwiska”, mówi na końcu. Edwin podaje. „Doskonale. Teraz proszę usiąść. Jest kakao”. Nikt w tym pokoju nigdy o tym kakao nie wspomni.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "mentor": {
+         "crewe": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-read",
+     "location": "dungeon",
+     "title": "Ten sam wyraz twarzy",
+     "text": "Snape nie pyta. Widzi. Zapala drugą świecę i przysuwa Ci krzesło, na którym nikt nigdy nie siada. „Teraz będziesz wiedzieć za każdym razem, kiedy ktoś Cię zdenerwuje”, mówi. „Nie jak. Tylko że się da. To jest cała cena i płaci się ją codziennie, w drobnych”. Rozpina mankiet i zaraz go zapina. „Matylda czeka na korytarzu. Boi się wejść. Nie mnie”.",
+     "choices": [
+      {
+       "title": "Wyjdź do niej i przeproś",
+       "desc": "Za metr odległości",
+       "result": "„Myślałam, że jesteś z tych, co nie odwracają kartki”, mówi Matylda. „Ja też”, odpowiadasz. Nic mądrzejszego nie przychodzi Ci do głowy. Uśmiecha się krzywo. Odległość maleje do pół metra i na razie zostaje.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, jak on z tym żyje",
+       "desc": "Snape, nie autor księgi",
+       "result": "„Znajduje się coś, czego nie chce się zepsuć”, mówi Snape po bardzo długim milczeniu. „I przebywa się w pobliżu. Nawet jeżeli tego kogoś już nie ma”. Wygląda, jakby żałował każdego słowa. Nie cofa jednak żadnego.",
+       "next": "s5",
+       "effects": {
+        "mentor": {
+         "crewe": 2
+        },
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "dungeon",
+     "title": "Strona 394",
+     "text": "Trzeci dzień. Księga leży otwarta na stole i czeka. Snape zdjął z niej łańcuch. „Mogę ją wkleić i zamknąć za podwójnymi drzwiami. Mogę ją spalić i skłamać dyrektorowi. Mogę oddać i powiedzieć prawdę, a wtedy ktoś zapyta o nazwisko”. Matylda stoi przy drzwiach w szaliku brata. „Proszę powiedzieć”, mówi. „Moje”.",
+     "choices": [
+      {
+       "title": "Oddajcie stronę i powiedzcie prawdę razem",
+       "desc": "Trzy nazwiska zamiast jednego",
+       "result": "Dumbledore czyta raport i odkłada na bok pierwszą kartkę, tę z nazwiskami. „Wyrwano. Oddano”, mówi. „Pomiędzy było chyba coś ważnego. Czy brat ma się lepiej?” Matylda, która szykowała się na wszystko, na to pytanie się nie przygotowała.",
+       "next": "end:truth",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Spalcie ją",
+       "desc": "Niech brakuje już na zawsze",
+       "result": "Papier nie chce się palić i prosi, uprzejmie, do ostatniego rogu. Snape trzyma go w szczypcach do kociołków i nie odwraca wzroku. „W katalogu napiszemy: mole”, stwierdza. „Wyjątkowo wybredne”.",
+       "next": "end:burn",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "mentor": {
+         "crewe": 1
+        }
+       }
+      },
+      {
+       "title": "Wklejcie czystą kartkę w to miejsce",
+       "desc": "Z jednym zdaniem dla następnej osoby",
+       "result": "Matylda pisze, Snape poprawia przecinek. Strona 394 brzmi odtąd: „Jeżeli tego szukasz, ktoś Cię skrzywdził. Przyjdź do lochów. Drzwi będą otwarte”. Snape twierdzi, że „przyjdź” to błąd rzeczowy. Nie skreśla go.",
+       "next": "end:blank",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "truth",
+     "title": "Pomiędzy",
+     "text": "Matylda odpracowuje szlaban w skrzydle szpitalnym i zostaje tam na ochotnika do końca roku. Edwin podpisał wszystkim gips. W księdze jest strona 394, a przed nią zakładka z nazwiskiem Snape’a i dopiskiem: „najpierw do mnie”.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "dumbledore": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "burn",
+     "title": "Wybredne mole",
+     "text": "O stronie 394 nie wie już nikt poza trzema osobami. Czasem mijacie się na schodach i żadne z Was nic nie mówi. Popiół Snape wsypał do kociołka ze zmywaczem. Podobno nic nigdy nie czyściło tak dobrze.",
+     "effects": {
+      "points": 1,
+      "mentor": {
+       "crewe": 1
+      }
+     }
+    },
+    {
+     "id": "blank",
+     "title": "Drzwi będą otwarte",
+     "text": "Do czerwca do lochów schodzą dwie osoby, z różnych lat i z różnych powodów. Obie pytają o księgę, a wychodzą po kakao. Snape narzeka na przeciąg. Drzwi pozostają otwarte.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    }
+   ],
+   "notes": "q-y2-page-knows: gracz przeczytał stronę. Zaklęcie pozostaje niedostępne dla uczniów, a wiedza niczego nie odblokowuje. Tożsamość Głosu się nie wyjaśnia."
+  },
+  {
+   "id": "y2-race",
+   "title": "Dwa okrążenia",
+   "size": "short",
+   "giver": "cedric",
+   "summary": "Cedrik chce wygrać z własnym czasem sprzed roku i potrzebuje kogoś uczciwego z klepsydrą.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 6
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "O ułamek",
+     "text": "„Dwa okrążenia wokół wież”, mówi Cedrik. „W zeszłym roku: minuta i jedenaście. Próbuję od miesiąca. Dziś zrobiłem minutę i dwanaście”. Ma sińce pod oczami i idealnie wypastowaną miotłę. „Tata pisze codziennie. Pyta, czy już”. Podaje Ci klepsydrę. „Mierz surowo. Proszę”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-fair-win",
+           "ending": "correct"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-fair-win",
+           "ending": "waive"
+          }
+         }
+        ]
+       },
+       "text": "„Tobie ufam, że nie dodasz mi ani ziarenka”, mówi Cedrik. „Pamiętam tamtą tabliczkę”. Dwa okrążenia wokół wież, zeszłoroczny wynik: minuta i jedenaście. Próbuje od miesiąca. Dziś: minuta i dwanaście. Ma sińce pod oczami i idealnie wypastowaną miotłę. „Tata pisze codziennie. Pyta, czy już”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Mierz surowo",
+       "desc": "O to właśnie prosi",
+       "result": "„Minuta, dwanaście i pół”, mówisz. Cedrik kiwa głową i wsiada z powrotem. Po ósmym locie kiwa głową wolniej. Po jedenastym siada na trawie i patrzy na ręce, jakby czytał z nich wynik.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "cedric": {
+          "respect": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, co potem, przy minucie i dziesięciu",
+       "desc": "Dokładnie. Co wtedy?",
+       "result": "„Wtedy tata”, zaczyna Cedrik i nie kończy. Zaczyna jeszcze raz. „Wtedy zapyta o minutę i dziewięć”. Siedzicie na trawie. Miotła leży między Wami i pierwszy raz od miesiąca nikt jej nie poleruje.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "cedric": {
+          "trust": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "court",
+     "title": "Ostatni lot dnia",
+     "text": "Słońce siada na wieżach. „Jeszcze raz”, mówi Cedrik. „Ostatni. Bez względu na wynik”. Startuje. Już na pierwszym zakręcie widać, że to jest ten lot: miotła śpiewa. W połowie drugiego okrążenia Cedrik nagle zwalnia, zawisa przy zachodniej wieży i na coś patrzy. Piasek się sypie.",
+     "choices": [
+      {
+       "title": "Połóż klepsydrę na boku",
+       "desc": "Niech czas też popatrzy",
+       "result": "Leci do Ciebie dopiero po dłuższej chwili. „Mewy”, mówi. „Mają tam gniazdo. Cztery młode. Latałem obok nich od miesiąca z prędkością, przy której nic nie widać”. Nie pyta o wynik.",
+       "next": "end:view",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "cedric": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Mierz do końca i powiedz prawdę",
+       "desc": "Na to się umówiliście",
+       "result": "„Dwie minuty i trzy”, mówisz. Cedrik patrzy na Ciebie i wybucha śmiechem, aż musi trzymać się drzewca. „Najgorszy wynik w historii szkoły”, mówi z zachwytem. „Zapisz to. Koniecznie z datą”.",
+       "next": "end:time",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "view",
+     "title": "Zachodnia wieża",
+     "text": "Cedrik lata teraz dwa okrążenia dziennie, jedno szybkie i jedno wolne. O szybkim pisze ojcu. O wolnym opowiada Tobie. Młode mewy wyleciały w maju i jedna z nich o włos nie przewróciła mu miotły.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "cedric": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "time",
+     "title": "Dwie minuty i trzy",
+     "text": "Tabliczka wisi w szatni Hufflepuffu, na honorowym miejscu: „C. Diggory, 2:03, rekord w patrzeniu”. Dwa tygodnie później, całkiem przypadkiem, wykręca minutę i dziesięć. Zapomina o tym napisać do domu.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "cedric": {
+        "respect": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-draw",
+   "title": "Strategia na remis",
+   "size": "medium",
+   "giver": "cho",
+   "summary": "Cho wymyśliła, jak zakończyć mecz remisem. Pytanie brzmi, dlaczego komuś by na tym zależało.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 6
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Remis jest niemożliwy",
+     "text": "Cho rozkłada na stole arkusze pokryte strzałkami. „W quidditchu nie ma remisów”, mówi. „Złapanie znicza to sto pięćdziesiąt punktów i koniec. Ale jeśli drugi szukający złapie go razem z tobą, w tej samej chwili…”. Rysuje dwie ręce na jednej piłeczce. „W regulaminie nic o tym nie ma. Sprawdzałam trzy razy. Mecz z Hufflepuffem jest w sobotę”.",
+     "choices": [
+      {
+       "title": "„Czy Cedrik o tym wie?”",
+       "desc": "Do remisu trzeba dwojga",
+       "result": "Cho składa arkusze trochę za szybko. „Nie”, mówi. „Bo pomyśli, że chcę mu oddać połowę wygranej. A ja chcę mu oddać połowę przegranej. To jest różnica”. Zastanawia się. „To brzmiało lepiej w głowie”.",
+       "next": "s2-cedric",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "cho": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Sprawdźcie, czy to w ogóle wykonalne",
+       "desc": "Matematyka przed romantyzmem gry",
+       "result": "Znicz zmienia kierunek co półtorej sekundy. Dwie osoby musiałyby myśleć tak samo, w tym samym mgnieniu. „Szansa jedna na dziewięćset”, wylicza Cho. „Czyli raz na dziewięćset meczów”. Oczy jej błyszczą. „Czyli możliwe”.",
+       "next": "s2-math",
+       "effects": {
+        "rel": {
+         "cho": {
+          "respect": 2
+         }
+        },
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-cedric",
+     "location": "court",
+     "title": "Połowa przegranej",
+     "text": "Cedrik słucha z miotłą na ramieniu. „Dlaczego?”, pyta. Cho patrzy gdzieś obok. „Bo po każdym naszym meczu jedno z nas nie śpi”, mówi. „I drugie też nie, tylko z innego powodu”. Cedrik milczy tak długo, że nad boiskiem zdąży przelecieć cały klucz gęsi. „Nie umiem grać na niby”, odpowiada w końcu.",
+     "choices": [
+      {
+       "title": "„To nie jest na niby. To jest trudniejsze”",
+       "desc": "Trzeba być tak samo dobrym jak rywal",
+       "result": "Cedrik odwraca miotłę w rękach. „Trudniejsze niż wygrać”, powtarza, jakby sprawdzał ciężar. Cho uśmiecha się pod nosem. To słowo na niego działa i ona o tym wiedziała. Teraz wiesz też Ty.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "cedric": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Przyznaj mu rację",
+       "desc": "Uczciwy mecz jest też odpowiedzią",
+       "result": "„Masz rację”, mówi Cho po chwili, zanim zdążysz dodać coś więcej. „To chodźcie chociaż na herbatę po meczu. Kto wygra, ten stawia i ten słucha”. Cedrik podaje jej rękę. „To da się zrobić bez regulaminu”, mówi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "cedric": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-math",
+     "location": "classroom",
+     "title": "Jedna na dziewięćset",
+     "text": "Flitwick użycza klasy i dwóch zaczarowanych piórek zamiast zniczy. Cho łapie, Ty łapiesz, piórko śmieje się z Was obojga. Po dwusetnej próbie Cho przestaje liczyć. „Widzisz?”, mówi do Ciebie i do piórka. „Wychodzi tylko wtedy, kiedy nikt nie chce być pierwszy”.",
+     "choices": [
+      {
+       "title": "Zwiąż Wasze nadgarstki wstążką",
+       "desc": "Żeby ręce się nauczyły",
+       "result": "Przez kwadrans bardziej przeszkadza, niż pomaga. Potem wstążka przestaje się napinać. Piórko siada na dwóch dłoniach naraz, zdumione. Cho patrzy na nie, a później na wstążkę. „Dziewięćset pierwsza próba”, mówi. „Zapisz”.",
+       "next": "s3",
+       "effects": {
+        "rel": {
+         "cho": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Uprzedź ruch piórka zaklęciem",
+       "desc": "Impedimenta: tylko na próbę",
+       "result": "Zwolnione piórko pokazuje całą swoją tajemnicę: przed każdym skrętem zagląda tam, dokąd nie poleci. Cho przerysowuje wszystkie strzałki. „To nie jest strategia na remis”, mówi oszołomiona. „To jest strategia na wszystko”.",
+       "next": "s3",
+       "spell": "impede",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "cho": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "court",
+     "title": "Sobota",
+     "text": "Trybuny huczą. Znicz pokazuje się w siedemdziesiątej minucie, tuż nad trawą, i dwoje szukających nurkuje obok siebie, łokieć przy łokciu. Cho widzi, że Cedrik jest o dłoń bliżej. Cedrik widzi, że Cho widzi. Masz ręce zaciśnięte na barierce. Był przygotowany cały okrzyk, a teraz w głowie jest tylko jedno słowo.",
+     "choices": [
+      {
+       "title": "„RAZEM!”",
+       "desc": "Niech spróbują",
+       "result": "Dwie dłonie zamykają się na złocie. Gwizdek milczy, bo sędzia nie wie, co zagwizdać. Pani Hooch wertuje regulamin od przodu, od tyłu i do góry nogami. Trybuny wstają i nikt nie jest pewien, komu właściwie klaszcze.",
+       "next": "end:draw",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "„CHO!”",
+       "desc": "Gra to gra",
+       "result": "Cho wyciąga rękę o ten jeden palec dalej. Wygrywa. Ląduje, oddycha i od razu idzie do Cedrika, zanim ktokolwiek zdąży ją podnieść na ramiona. „Herbata”, mówi. „Stawiam. Mów wszystko”.",
+       "next": "end:win",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "cho": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Nic nie krzycz",
+       "desc": "To jest ich chwila",
+       "result": "Cedrik łapie znicz. Cho klepie go w plecy tak mocno, że prawie go upuszcza. Później oboje pytają Cię, co im się działo z twarzami tuż przed końcem. „Śmialiście się”, mówisz. Żadne nie pamięta. Oboje wierzą.",
+       "next": "end:quiet",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "draw",
+     "title": "Paragraf bez numeru",
+     "text": "Regulamin quidditcha w Hogwarcie ma nowy przypis, napisany ręką pani Hooch: „Patrz: sobota”. Obie drużyny dostały po połowie punktów i całym torcie. Cho śpi dobrze. Cedrik też.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "cho": {
+        "respect": 1
+       },
+       "cedric": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "win",
+     "title": "Kto wygra, ten słucha",
+     "text": "Zwyczaj się przyjął. Po każdym meczu zwycięzca stawia herbatę i milczy, a przegrany mówi. Bliźniacy Weasley przegrali kiedyś celowo, bo mieli bardzo dużo do opowiedzenia.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "cho": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "quiet",
+     "title": "Śmialiście się",
+     "text": "Na wspólnym zdjęciu z tego meczu, zrobionym ułamek sekundy przed końcem, dwoje szukających wyciąga ręce po to samo i oboje się śmieją. Cho trzyma odbitkę w notesie ze strategiami, na stronie „inne”.",
+     "effects": {
+      "points": 1,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-roots",
+   "title": "Korzenie pod murem",
+   "size": "medium",
+   "giver": "brant",
+   "summary": "Korzeń ze szklarni wrósł pod zamek i nie chce wracać. Sprout uważa, że coś tam znalazł.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 6,
+    "flagsNone": [
+     "q-ch4-empty"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "greenhouse",
+     "title": "Korzeń, który pokazuje",
+     "text": "Sprout odsuwa donice i pokazuje dziurę w posadzce. Zwykły powój, posadzony we wrześniu, wypuścił jeden korzeń długości trzech pięter. „W dół”, mówi. „Tam nie ma wody ani światła. Rośliny nie robią takich rzeczy bez powodu”. Kładzie dłoń na korzeniu. Drga lekko, raz na cztery oddechy.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-roots",
+           "ending": "save"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-roots",
+           "ending": "isolate"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-roots",
+           "ending": "report"
+          }
+         }
+        ]
+       },
+       "text": "„Z korzeniami mamy już doświadczenie”, mówi Sprout i odsuwa donice. W posadzce jest dziura, a w niej zwykły powój, który od września wypuścił jeden korzeń długości trzech pięter. „Tamte szukały ziemi. Ten szuka kogoś”. Kładziesz dłoń na korzeniu obok jej dłoni. Drga lekko, raz na cztery oddechy."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Idź wzdłuż korzenia po piwnicach",
+       "desc": "Zobacz, dokąd doszedł",
+       "result": "Korzeń mija spiżarnię, omija kocioł i skręca przy lochach, z wyraźnym obrzydzeniem. Na każdym zakręcie ma mały pąk, jakby zostawiał sobie znaki na drogę powrotną. Kończy się w szczelinie muru, nad kryptą.",
+       "next": "s2-down",
+       "effects": {
+        "mentor": {
+         "brant": 1
+        },
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj roślinę, czego jej trzeba",
+       "desc": "Zielarstwo to też słuchanie",
+       "result": "Liście są zdrowe, ziemia dobra. Brakuje tylko jednego: ktoś odciął boczne pędy, wszystkie, i zostawił główny. „Nie ktoś”, mówi Sprout, oglądając cięcia. „Sam je zrzucił. Żeby starczyło na ten jeden”.",
+       "next": "s2-care",
+       "need": {
+        "any": [
+         {
+          "knowledge": {
+           "herbology": 60
+          }
+         },
+         {
+          "attr": {
+           "empathy": 5
+          }
+         }
+        ]
+       },
+       "effects": {
+        "mentor": {
+         "brant": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-down",
+     "location": "dungeon",
+     "title": "Szczelina",
+     "text": "Korzeń wchodzi w szczelinę nie grubszą niż palec. Z drugiej strony wieje chłodem i czymś jeszcze, świeżym, zupełnie nie na miejscu. Przykładasz oko. Widać kawałek ciemności, a w niej jeden biały kwiat powoju. Ktoś ułożył wokół niego kamyki, w równe kółko. Bardzo starannie, jak dziecko albo ogrodnik.",
+     "choices": [
+      {
+       "title": "Wsuń przez szczelinę nasiona",
+       "desc": "Niech ma wybór",
+       "result": "Trzy nasiona turlają się w ciemność. Jest cisza, a potem szuranie, ostrożne, na kolanach. Ktoś zbiera je po jednym. „Dziękuję”, słychać tak cicho, że mogło to być tylko drapanie korzenia. Sprout zapewnia, że korzenie nie dziękują.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Oświetl szczelinę",
+       "desc": "Lumos: niech kwiat zobaczy dzień",
+       "result": "Kwiat obraca się do światła i otwiera do końca. Ktoś po drugiej stronie wciąga powietrze. Trzymasz różdżkę, aż ręka drętwieje, a potem druga. Sprout zmienia Cię bez słowa i bez słowa wyciera nos w fartuch.",
+       "next": "s3",
+       "spell": "light",
+       "effects": {
+        "mentor": {
+         "brant": 1
+        }
+       }
+      },
+      {
+       "title": "Rozluźnij uścisk muru na korzeniu",
+       "desc": "Relashio, najdelikatniej",
+       "result": "Kamienie puszczają o grubość włosa i korzeń prostuje się z ulgą, którą widać. Przez poszerzoną szczelinę ktoś ostrożnie wysuwa jeden kamyk z kółka i zostawia go po Twojej stronie. Sprout wkłada go do kieszeni i co chwilę sprawdza, czy jest.",
+       "next": "s3",
+       "spell": "relashio",
+       "effects": {
+        "mentor": {
+         "brant": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-care",
+     "location": "greenhouse",
+     "title": "Wszystko na jeden pęd",
+     "text": "Powój oddaje wszystko temu, co rośnie na dole. Górą zaczyna żółknąć. „Mogę go uciąć i uratować roślinę”, mówi Sprout. „Mogę nie ciąć i będzie z niego kwiat, tylko że tam, gdzie nikt go nie zobaczy”. Bawi się sekatorem. „Trzydzieści lat ogrodnictwa i nadal tego nie lubię”.",
+     "choices": [
+      {
+       "title": "Dokarm ją eliksirem",
+       "desc": "Wzmacniający, trzy krople dziennie",
+       "result": "Po trzeciej kropli liście prostują się jak na baczność. Po tygodniu powój ma siłę i na górę, i na dół, a przy okazji zajął dwa sąsiednie stoły. Sprout odkłada sekator na najwyższą półkę.",
+       "next": "s3",
+       "potion": "vigor",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Postawcie obok drugą roślinę",
+       "desc": "Niech ciągną we dwie",
+       "result": "Drugi powój przez dwa dni udaje, że nie rozumie. Trzeciego jego korzeń dotyka pierwszego, pod ziemią, i żółknięcie ustaje. „Oczywiście”, mówi Sprout i uderza się w czoło, zostawiając na nim ślad ziemi. „Oczywiście, że we dwie”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "mentor": {
+         "brant": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "greenhouse",
+     "title": "Co rośnie po drugiej stronie",
+     "text": "Zbliża się wiosna. Sprout musi zalepić posadzkę, zanim ktoś wpadnie do dziury, a wpadło już dwoje. Korzeń można przeciąć, można go wypuścić w ogród przy wschodnim murze albo zostawić dziurę i postawić przy niej barierkę. „Decyduj”, mówi. „Ty masz lepsze stosunki z rzeczami, które stukają”.",
+     "choices": [
+      {
+       "title": "Zostawcie dziurę i barierkę",
+       "desc": "Kwiat ma do kogo wracać",
+       "result": "Barierkę robi Neville, z trzema tabliczkami: „Uwaga”, „Dziura” i „Dzień dobry”. Ta ostatnia wisi od wewnątrz, tekstem w dół. Korzeń owija się wokół niej jeszcze przed weekendem.",
+       "next": "end:hole",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Poprowadźcie korzeń do ogrodu",
+       "desc": "Niech połączy dół z górą",
+       "result": "Zajmuje to miesiąc i całą linę bliźniaków. Kiedy korzeń dotyka wreszcie nagrzanego muru, przez całą jego długość idzie dreszcz. W piwnicach pachnie potem trawą. Skrzaty myślą, że to nowe mydło, i proszą o więcej.",
+       "next": "end:garden",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "mentor": {
+         "brant": 1
+        }
+       }
+      },
+      {
+       "title": "Zbierzcie nasiona z dolnego kwiatu",
+       "desc": "Jeśli kiedyś trzeba będzie zacząć od nowa",
+       "result": "Pod drzwi krypty ktoś wysunął złożoną kartkę, a w niej jedenaście nasion i pytanie, wypisane drżąco: „Wystarczy?”. Sprout liczy je dwa razy, chowa do słoika podpisanego „bezcenne” i odpisuje: „Wystarczy na sto lat”.",
+       "next": "end:seeds",
+       "need": {
+        "flagsNone": [
+         "q-ch4-empty"
+        ],
+        "quest": {
+         "id": "ch3",
+         "ending": "friends"
+        }
+       },
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "hole",
+     "title": "Dzień dobry",
+     "text": "Szklarnia numer trzy ma w podłodze dziurę, z której nikt nie żartuje. W cieplejsze dni wychodzi z niej zapach kwiatów. Sprout mówi do niej, podlewając, i twierdzi, że odpowiada jej powój.",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "brant": 1
+      }
+     }
+    },
+    {
+     "id": "garden",
+     "title": "Od piwnic po mur",
+     "text": "Wschodni mur kwitnie na biało, od samej ziemi. Pod nim, trzy piętra niżej, kwitnie dokładnie to samo. Uczniowie zrywają kwiaty na szczęście przed egzaminem, a Sprout, wyjątkowo, udaje ślepą.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "ambition": 1
+      }
+     }
+    },
+    {
+     "id": "seeds",
+     "title": "Słoik „bezcenne”",
+     "text": "Słoik stoi w gabinecie Sprout, między trofeum a kaktusem. Raz w tygodniu ktoś z Was wysypuje nasiona na dłoń, liczy i wsypuje z powrotem. Jest ich jedenaście. Zawsze jedenaście. To bardzo uspokaja.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-harry",
+   "title": "Rzeczy, które pamiętam dobrze",
+   "size": "medium",
+   "giver": "harry",
+   "summary": "Harry zbiera cudze dobre wspomnienia, bo własnych ma za mało do ćwiczenia pewnego zaklęcia.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 7
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "lake",
+     "title": "Lista na jedną stronę",
+     "text": "Harry siedzi nad wodą z notesem. „Lupin mówi, że potrzebne jest szczęśliwe wspomnienie. Porządne”, tłumaczy. „Zrobiłem listę. Zajmuje pół strony i dwa razy jest na niej to samo śniadanie”. Uśmiecha się, żeby Ci ulżyło. „Pomyślałem, że zapytam ludzi, jak wyglądają takie wspomnienia. Żebym wiedział, czego szukać. Masz jakieś?”",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "letter",
+           "ending": "quill-friend"
+          }
+         },
+         {
+          "quest": {
+           "id": "letter",
+           "ending": "privacy"
+          }
+         },
+         {
+          "quest": {
+           "id": "duel",
+           "ending": "friends"
+          }
+         }
+        ]
+       },
+       "text": "Harry siedzi nad wodą z notesem i przesuwa się, żeby zrobić Ci miejsce. „Zrobiłem listę szczęśliwych wspomnień. Lupin mówi, że potrzebne jest jedno porządne”, mówi. „Jest na niej pół strony, dwa razy to samo śniadanie i Ty. Zeszły rok, tamta sprawa”. Zamyka notes. „Chcę zapytać ludzi, jak wyglądają takie wspomnienia. Od kogo zacząć?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "Podziel się swoim",
+       "desc": "Zwykłym, a nie największym",
+       "result": "Opowiadasz o czymś, co trwało może dwie minuty. Harry pisze, a potem przestaje pisać i tylko słucha. „Tam się nic nie wydarzyło”, mówi na końcu, zdumiony. „Nie”, przyznajesz. „Właśnie”. Zakreśla w notesie śniadanie.",
+       "next": "s2-small",
+       "effects": {
+        "rel": {
+         "harry": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Przejdźcie po zamku i pytajcie",
+       "desc": "Każdemu to samo pytanie",
+       "result": "„Rower”, mówi Seamus. „Kiedy babcia się pomyliła i powiedziała, że jest ze mnie dumna”, mówi Neville. „Wtorek”, mówi Luna i nie dodaje nic więcej. Hermiona prosi o trzy dni na odpowiedź i o definicję szczęścia.",
+       "next": "s2-ask",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "harry": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-ask",
+     "location": "hall",
+     "title": "Trzydzieści siedem odpowiedzi",
+     "text": "Notes jest pełny. Trzydzieści siedem osób i ani jednego triumfu. Nikt nie wspomniał o wygranej, o medalu, o oklaskach. Są za to: kanapka, śnieg, czyjś śpiący pies, zepsuta winda. Zostało ostatnie nazwisko na liście. Lupin odkłada sztućce. „Moje?”, pyta. „Och. Trzech idiotów, jedna peleryna, za mało miejsca”. I milknie.",
+     "choices": [
+      {
+       "title": "Poproś, żeby opowiedział dalej",
+       "desc": "Harry nie odważy się sam",
+       "result": "Lupin zerka na Harry’ego i bardzo ostrożnie, jak ktoś, kto niesie szkło, mówi: „Twój ojciec stał mi na stopie. Całą drogę. I nie przestawał się śmiać”. Harry nie notuje. Siedzi z piórem w powietrzu, dopóki atrament nie kapnie na „kanapkę”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Odczytajcie całą listę na głos",
+       "desc": "Tak, żeby słyszeli ją wszyscy",
+       "result": "Harry czyta cicho, potem głośniej. Przy „zepsutej windzie” ktoś się śmieje. Przy „psie” ktoś wyciera oczy. Pod koniec cała Wielka Sala dorzuca następne, przez stoły, bez kolejki, i Harry musi pożyczyć od Ciebie rękaw do pisania.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-small",
+     "location": "dorm",
+     "title": "Dwie minuty",
+     "text": "„To chodzi o te małe”, mówi Harry i sprawdza swoją listę od nowa, na dywanie, z lupą. „Mam ich więcej. Tylko nie wiedziałem, że się liczą”. Dopisuje: Hagrid z tortem. Ron podsuwający kanapkę, której sam nie lubi. Pierwsza noc tutaj, kiedy nikt nie zamknął drzwi. Przy tym ostatnim pióro zatrzymuje się na bardzo długo.",
+     "choices": [
+      {
+       "title": "Zapytaj o te drzwi",
+       "desc": "Jeżeli chce mówić",
+       "result": "Mówi krótko, faktami, jak o kimś innym. Schowek. Zamek po złej stronie. Dziesięć lat. „I leżałem tu, i było ciemno, a drzwi były po prostu zamknięte na klamkę. Można było wyjść”. Wzrusza ramionami. „Nie wyszedłem. Ale można było”.",
+       "next": "s3",
+       "effects": {
+        "rel": {
+         "harry": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Ćwiczcie od razu, na tych drzwiach",
+       "desc": "Zanim się rozmyśli",
+       "result": "Pierwszy raz wychodzi mgła. Drugi raz mgła, która ma zamiar. Za trzecim po dywanie przebiega coś srebrnego, sprawdza klamkę i znika. Ron siada na łóżku. „Co to było?”, pyta. „Śniadanie”, mówi Harry, uśmiechnięty od ucha do ucha.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "harry": {
+          "respect": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "lake",
+     "title": "Jedno porządne",
+     "text": "Zmierzch, woda jak szkło. Harry stoi z różdżką na brzegu, a notes leży na trawie. „Lupin powiedział, że mam wybrać jedno”, mówi. „A mi się wydaje, że one trzymają się za ręce”. Patrzy na Ciebie. „Zrobisz to ze mną? Nie musi wyjść. Tylko niech to nie będzie w pojedynkę”.",
+     "choices": [
+      {
+       "title": "Przywołajcie Patronusy razem",
+       "desc": "Dwa światła na jednej wodzie",
+       "result": "Najpierw nic. Potem jezioro zapala się od spodu na srebrno i po wodzie biegną dwa kształty, wcale do siebie niepodobne. Okrążają się, jakby wymieniały ploty. Harry śmieje się na głos. „Też mi ktoś stoi na stopie”, mówi.",
+       "next": "end:silver",
+       "spell": "patronum",
+       "effects": {
+        "rel": {
+         "harry": {
+          "trust": 2
+         }
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Stój obok i trzymaj notes otwarty",
+       "desc": "Na stronie z drzwiami",
+       "result": "„Expecto”, zaczyna Harry i zerka na stronę. „Patronum”. Mgła, światło, coś dużego i spokojnego, co stoi chwilę w płytkiej wodzie i patrzy na Was oboje. Potem gaśnie. Harry siada w trawie, jak siada ktoś, kto doszedł.",
+       "next": "end:page",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj, że dziś wystarczy posiedzieć",
+       "desc": "To też może być takie wspomnienie",
+       "result": "Siadacie. Żaby zaczynają próbę orkiestry. Harry rzuca kamyk, trafia w żabę i przeprasza ją. Nie dzieje się nic, dokładnie przez dwie minuty, potem przez następne dwie. Kiedy wstajecie, Harry otwiera notes i bez słowa coś dopisuje.",
+       "next": "end:evening",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "harry": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "silver",
+     "title": "Też mi ktoś stoi na stopie",
+     "text": "Srebrny blask było widać z okien. Trzydzieści siedem osób twierdzi, że rozpoznało w nim coś swojego: windę, psa, kanapkę. Harry mówi, że wszyscy mają rację, i że notes się skończył, więc zaczyna następny.",
+     "effects": {
+      "rel": {
+       "harry": {
+        "trust": 1
+       }
+      },
+      "points": 1
+     }
+    },
+    {
+     "id": "page",
+     "title": "Można było wyjść",
+     "text": "Notes leży teraz w pokoju wspólnym, otwarty, i każdy może coś dopisać. Na pierwszej stronie Harry przekreślił tytuł „Szczęśliwe wspomnienia” i napisał nad nim: „Rzeczy, które pamiętam dobrze”.",
+     "effects": {
+      "rel": {
+       "harry": {
+        "respect": 2
+       }
+      },
+      "points": 1
+     }
+    },
+    {
+     "id": "evening",
+     "title": "Dwie minuty nad wodą",
+     "text": "Jakiś czas później na zajęciach u Lupina Harry zamyka oczy i od razu mu się udaje. „Które wybrałeś?”, pyta Lupin. „Żabę”, mówi Harry. Lupin patrzy na Ciebie pytająco. Wzruszasz ramionami. Trzeba było tam być.",
+     "effects": {
+      "rel": {
+       "harry": {
+        "trust": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-photo",
+   "title": "Zdjęcie całej szkoły",
+   "size": "long",
+   "giver": "dumbledore",
+   "summary": "Dumbledore chce jednego zdjęcia, na którym będą wszyscy. Nie udało się to jeszcze nigdy w historii szkoły.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 8
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Nigdy wszyscy",
+     "text": "Na ścianie gabinetu wisi sto zdjęć szkoły i na każdym kogoś brakuje. „Tu ktoś chorował. Tu ktoś się obraził. Tu, obawiam się, zapomnieliśmy wysłać zaproszenie Hufflepuffowi”, mówi Dumbledore. „Pomyślałem, że w tym roku, po tylu nocach pukania, chciałbym zobaczyć wszystkich naraz. Sam nie potrafię. Do mnie ludzie przychodzą na zdjęcia, bo muszą”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "ch4",
+           "ending": "watch"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch4",
+           "ending": "word"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch4",
+           "ending": "seal"
+          }
+         }
+        ]
+       },
+       "text": "„Sto zdjęć i na każdym kogoś brakuje”, mówi Dumbledore i pokazuje ścianę gabinetu. „Na tym najstarszym jest ktoś, kto w piątek poszedł na służbę i nie wrócił do pozowania. Znasz go już”. Poprawia okulary. „Po tym, co stało się pod nami, chciałbym choć raz zobaczyć wszystkich. Do mnie ludzie przychodzą na zdjęcia, bo muszą. Tobie może uwierzą”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zacznij od tych, którzy nigdy nie przychodzą",
+       "desc": "Reszta przyjdzie sama",
+       "result": "Lista ma dziewiętnaście nazwisk i jedno „Snape”. Przy każdym dyrektor zna powód, a żaden z powodów nie jest głupi. „Ten nie lubi swojego nosa”, mówi. „Ta myśli, że nikt nie zauważy”. Oddaje Ci listę obiema rękami.",
+       "next": "s2-absent",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zacznij od tych, którzy się nie znoszą",
+       "desc": "Zdjęcie musi pomieścić też to",
+       "result": "„Rozsądnie”, mówi Dumbledore. „Ostatnim razem fotograf stracił kapelusz, a szkoła fotografa”. Wręcza Ci plan ustawienia, na którym ktoś czerwonym atramentem narysował osiemnaście strzałek z napisem „NIE OBOK”.",
+       "next": "s2-feud",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-absent",
+     "location": "court",
+     "title": "Ta, która myśli, że nikt nie zauważy",
+     "text": "Ma na imię Wren, jest z trzeciego roku i siedzi za kotłownią z książką. „Byłam na zeszłorocznym”, mówi. „Stałam z brzegu. Obcięli mnie razem z krzakiem”. Pokazuje odbitkę. Rzeczywiście: kawałek krzaka i pół rękawa. „Nikt się nie zorientował. Krzak dostał za to własne zdjęcie, do gazetki”.",
+     "choices": [
+      {
+       "title": "„Staniesz w środku. Z krzakiem”",
+       "desc": "Doniczka się znajdzie",
+       "result": "Wren śmieje się, zanim zdąży się powstrzymać. Krzak ma na imię Godfryd i pozuje chętnie. „Tylko nie róbcie z tego wielkiej sprawy”, prosi. Nie robicie. Godfryd dostaje muszkę i na tym koniec.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytaj, koło kogo chciałaby stać",
+       "desc": "Może nigdy nikt nie pytał",
+       "result": "Zastanawia się bardzo długo. „Jest taka dziewczyna z Ravenclawu, która zawsze odkłada książki na miejsce”, mówi w końcu. Idziecie zapytać. Dziewczyna z Ravenclawu rumieni się. „Ta, która czyta za kotłownią?”, pyta. „Zawsze się zastanawiałam co”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-feud",
+     "location": "hall",
+     "title": "NIE OBOK",
+     "text": "Przy jednym stole siedzi wszystkie osiemnaście strzałek. Ron nie patrzy na Draco. Draco nie patrzy na Rona tak ostentacyjnie, że nabawi się skurczu. Marcus Flint i Oliver Wood trzymają łyżki jak miotły. „Długo jeszcze?”, pyta ktoś. Herbata stygnie w trzydziestu sześciu filiżankach.",
+     "choices": [
+      {
+       "title": "Niech każdy powie, za co ceni sąsiada",
+       "desc": "Jedno zdanie. Prawdziwe",
+       "result": "Cisza jest epicka. „Dobrze broni”, warczy Flint. „Fair fauluje”, odwarkuje Wood. „Gra w szachy”, mówi Draco do cukiernicy. „Nie najgorzej”. Ron krztusi się herbatą. „Ma… czyste buty”, wydusza. To wystarczy. Ledwo, ale wystarczy.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "dorian": {
+          "respect": 1
+         },
+         "ron": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Ustawcie się według wzrostu, nie domów",
+       "desc": "Matematyka nie ma wrogów",
+       "result": "Okazuje się, że Draco i Ron są co do centymetra równi. Mierzą się plecami, trzy razy, bo żaden nie wierzy. „Włosy się nie liczą!”, krzyczy Ron. Ktoś zaczyna się śmiać i nie daje się tego zatrzymać aż do deseru.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "lake",
+     "title": "Fotograf",
+     "text": "Fotograf ma sto lat, aparat ma dwieście i oba skrzypią. „Mieszczę dwieście osób”, mówi. „Jest Was dwieście osiemdziesiąt. I pies”. Na brzegu jeziora zbiera się tłum we wszystkich czterech kolorach. Nadciąga chmura. Percy ma gwizdek i nie boi się go użyć.",
+     "choices": [
+      {
+       "title": "Przesuń amfiteatr z ławek",
+       "desc": "Locomotor na trzydzieści siedzisk",
+       "result": "Ławki maszerują w dół zbocza rzędami, jak kaczki, i układają się w półkole. Jedna się spóźnia i przeprasza skrzypnięciem. Fotograf zdejmuje czapkę. „Dwieście lat”, mówi, „i nikt nie pomyślał, żeby przestawić ławki”.",
+       "next": "s4",
+       "spell": "locomotor",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Zmniejsz odległość, a nie ludzi",
+       "desc": "„Bliżej! Jeszcze bliżej!”",
+       "result": "Trzeba stanąć tak blisko, że nie wiadomo, gdzie kończy się czyj szalik. Przez chwilę jest niezręcznie. Potem ktoś kicha, a siedem osób mówi „na zdrowie” i tak już zostaje. Fotograf mieści wszystkich i psa.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Osłoń wszystkich przed deszczem",
+       "desc": "Impervius nad całym brzegiem",
+       "result": "Chmura pęka dokładnie nad Wami i rozchodzi się na boki jak kurtyna. Dwieście osiemdziesiąt osób patrzy w górę na wodę, która spływa po niczym. Fotograf robi zdjęcie samych twarzy. Powie potem, że to było najlepsze w jego życiu.",
+       "next": "s4",
+       "spell": "impervius",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "lake",
+     "title": "Kogo jeszcze nie ma",
+     "text": "„Uwaga”, mówi fotograf. „Chwila”, mówi Dumbledore. Liczy. Dwieście osiemdziesiąt. Zgadza się. Mimo to widzisz, że patrzy w stronę zamku. Są nauczyciele, duchy, skrzaty na skrzynce po dyniach, Snape w ostatnim rzędzie z miną zakładnika. A jednak w samym środku, nikt nie wie czemu, ludzie zostawili jedno puste miejsce.",
+     "choices": [
+      {
+       "title": "„Zostawmy je”",
+       "desc": "Każdy wie, dla kogo",
+       "result": "Nikt nie pyta dla kogo i okazuje się, że każdy ma własną odpowiedź. Lupin patrzy na nie krótko. Harry dłużej. Ktoś kładzie tam szalik, żeby nie wiało. Fotograf ustawia ostrość właśnie na ten szalik.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-y2-photo-empty"
+        ],
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Przyprowadź tego, kto stoi za drzewem",
+       "desc": "Filch z miotłą udaje, że zamiata las",
+       "result": "„Ja nie jestem ze szkoły”, warczy Filch. „Ja jestem od szkoły”. Dwieście osiemdziesiąt osób czeka. Pani Norris idzie pierwsza i siada pośrodku, na pustym miejscu. Filch zdejmuje czapkę, wkłada ją i zdejmuje z powrotem.",
+       "next": "s5",
+       "need": {
+        "any": [
+         {
+          "flagsAny": [
+           "q-ch3-alone",
+           "q-ch3-circle",
+           "q-ch3-told"
+          ]
+         },
+         {
+          "quest": {
+           "id": "v7-lamplighter",
+           "ending": "watch"
+          }
+         },
+         {
+          "quest": {
+           "id": "v7-lamplighter",
+           "ending": "named"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Stań tam",
+       "desc": "Puste miejsce może być też Twoje",
+       "result": "Dopiero kiedy tam stajesz, zauważasz, że wszyscy czekali właśnie na to. Ktoś przesuwa się o pół stopy. Ktoś poprawia Ci kołnierz. „No”, mówi Ron, jakby mówił o czymś oczywistym. „Teraz komplet”.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "lake",
+     "title": "Trzy, dwa",
+     "text": "„Nie ruszać się”, prosi fotograf, co przy magicznym zdjęciu jest czystym optymizmem. „Dwieście lat robię to samo zdjęcie i zawsze ludzie pytają, jaką zrobić minę”. Odwraca się do Ciebie, bo stoisz najbliżej. „No więc? Jaką?”",
+     "choices": [
+      {
+       "title": "„Taką, jaką macie, kiedy nikt nie patrzy”",
+       "desc": "Wtedy wszyscy są najpiękniejsi",
+       "result": "Przez jedno mgnienie nikt nie pozuje. Snape prawie się uśmiecha. McGonagall ma okulary na czole, Percy zgubił gwizdek. Błysk. „Mam”, mówi fotograf głosem, jakim mówi się w bibliotece. „Naprawdę mam”.",
+       "next": "end:true",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "„Powiedzcie: DYNIOWY PASZTET!”",
+       "desc": "Klasyka jest klasyką",
+       "result": "Połowa mówi „dyniowy”, połowa „pasztet”, a bliźniacy coś zupełnie innego. Na odbitce dwieście osiemdziesiąt osób śmieje się do dziś, z krótkimi przerwami na oddech. Jeżeli przyłożyć ucho do ramki, słychać.",
+       "next": "end:laugh",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "fred": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Popatrzcie na siebie, nie na niego”",
+       "desc": "Aparat i tak zdąży",
+       "result": "Głowy odwracają się w lewo, w prawo, do tyłu. Ktoś kogoś dopiero teraz zauważa. Fotograf naciska spust i mamrocze, że to pierwsze zdjęcie w jego życiu, na którym nikt nie patrzy w obiektyw i nikt nie jest osobno.",
+       "next": "end:each",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "true",
+     "title": "Kiedy nikt nie patrzy",
+     "text": "Sto pierwsze zdjęcie wisi w Wielkiej Sali, a nie w gabinecie. Dumbledore liczy na nim osoby w każdą niedzielę. Zawsze wychodzi mu o jedną więcej, niż powinno, i nigdy nie sprawdza, kto to.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "dumbledore": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "laugh",
+     "title": "Dyniowy pasztet",
+     "text": "Zdjęcie trzeba było powiesić na korytarzu, bo w Wielkiej Sali zagłuszało kolację. Ktoś z następnego rocznika zapyta kiedyś, z czego się tak śmieją. Nikt już nie będzie pamiętał. Nikomu nie będzie to przeszkadzać.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    },
+    {
+     "id": "each",
+     "title": "W lewo, w prawo",
+     "text": "Na zdjęciu nikt nie patrzy na oglądającego, więc każdy, kto przed nim staje, ma wrażenie, że wszedł w środek czegoś dobrego. Dumbledore mówi, że o to właśnie chodzi w szkole. Pasztetu nie było.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    }
+   ],
+   "notes": "q-y2-photo-empty: na zdjęciu zostawiono puste miejsce."
+  }
+ ]
+}

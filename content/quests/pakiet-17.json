@@ -1,0 +1,1606 @@
+{
+ "package": 17,
+ "quests": [
+  {
+   "id": "y2-small",
+   "title": "Ktoś mniejszy",
+   "size": "short",
+   "giver": "percy",
+   "summary": "Percy szuka dla zgubionej pierwszorocznej kogoś, kto pamięta, jak to jest nie wiedzieć nic.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "flagsNone": [
+     "q-ch4-empty"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Regulamin dla zgubionych",
+     "text": "Percy trzyma za rękaw bardzo małą osobę z bardzo dużym kufrem. „To jest Tilly”, mówi. „Tilly zgubiła się cztery razy od śniadania, a regulamin przewiduje najwyżej trzy”. Tilly patrzy na Twoje buty. „Czy to prawda”, pyta je szeptem, „że tu coś puka i nikt nie mówi co?”",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "courage",
+           "ending": "open"
+          }
+         },
+         {
+          "quest": {
+           "id": "courage",
+           "ending": "voice"
+          }
+         }
+        ]
+       },
+       "text": "Percy trzyma za rękaw bardzo małą osobę z bardzo dużym kufrem. „Tilly szuka kogoś, kto powiesił listę rzeczy, których się boi”, mówi sztywno. „Podobno to Ty”. Lista z zeszłego roku wciąż krąży po szkole. Tilly wyciąga ołówek. „Mogę coś dopisać? Coś tu puka i nikt nie chce powiedzieć co”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Powiedz jej prawdę: nie wiesz, ale słuchasz",
+       "desc": "Szczerość na wysokości jej oczu",
+       "result": "Tilly zastanawia się nad tym bardzo poważnie. „To już dwie osoby”, stwierdza. Puszcza rękaw Percy’ego i łapie Twój. Percy zapisuje w notesie: „problem rozwiązany”, a po chwili dodaje znak zapytania.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Narysuj jej mapę z trzech punktów",
+       "desc": "Łóżko, jedzenie, ktoś znajomy",
+       "result": "Trzy kropki i dwie kreski. „A reszta zamku?”, pyta Tilly. „Reszta się przyda dopiero w listopadzie”. Percy ogląda mapę znad jej ramienia i widać, że żałuje, że nikt nie narysował mu takiej siedem lat temu.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Poprowadź kufer przed sobą",
+       "desc": "Locomotor i trochę teatru",
+       "result": "Kufer dyga i rusza jak piesek na spacerze. Tilly zapomina się bać i biegnie za nim aż do schodów. „Wabi się Kufer”, oświadcza po drodze. Percy przygląda się temu i nie znajduje na to paragrafu.",
+       "next": "s2",
+       "spell": "locomotor",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "dorm",
+     "title": "Czwarta w nocy",
+     "text": "O czwartej nad ranem Tilly siedzi na najniższym stopniu schodów, w płaszczu, z kufrem. „Nie uciekam”, zaznacza. „Sprawdzam tylko, czy by się dało”. Z dołu dobiega pukanie, jedno na cztery oddechy. Tilly liczy je na palcach i za każdym razem kończą jej się palce.",
+     "choices": [
+      {
+       "title": "Usiądź obok i licz razem z nią",
+       "desc": "Czasem to wystarcza",
+       "result": "Przy dwusetnym stuknięciu Tilly opiera głowę o kufer. „To jest właściwie jak zegar”, mruczy. „Tylko że ktoś go trzyma w ręku”. Zasypia, zanim zdążysz odpowiedzieć. Pukanie trwa, uprzejmie ciche.",
+       "next": "end:count",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "„Jutro zgubimy się celowo”",
+       "desc": "Zamek mniej straszy, kiedy się go szuka",
+       "result": "Następnego dnia gubicie się w sposób zaplanowany. Tilly prowadzi. Odkrywacie schowek na kapelusze, krótszą drogę na Eliksiry i portret, który twierdzi, że jest schodami. Na kolację wracacie przed czasem.",
+       "next": "end:lost",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Napiszcie razem list do domu",
+       "desc": "Nie „jest dobrze”, tylko jak jest",
+       "result": "List ma jedno zdanie prawdy, dwa żarty i rysunek kufra. Tilly długo wybiera, w którym miejscu postawić kropkę. „Teraz to jest wysłane”, mówi, chociaż sowiarnia otwiera się dopiero o ósmej, i idzie spać.",
+       "next": "end:count",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "count",
+     "title": "Dwa stuknięcia za dużo",
+     "text": "Od tej nocy Tilly liczy pukanie zamiast owiec i twierdzi, że działa lepiej, bo owce się nie starają. Na drugim końcu stołu macha do Ciebie łyżką. Percy zakreśla w notesie znak zapytania i stawia kropkę.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    },
+    {
+     "id": "lost",
+     "title": "Klub Zgubionych",
+     "text": "W październiku Klub Zgubionych ma dziewięcioro członków i jeden kufer. Zbiórka jest w innym miejscu za każdym razem i nikt nie wie w którym. Percy nazywa to „kontrolowaną nieobecnością” i podpisuje im zgodę.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-plant",
+   "title": "Doniczka zza szopy",
+   "size": "medium",
+   "giver": "mira",
+   "summary": "Neville wyhodował przez lato roślinę, która odwraca się od kłamstwa. Teraz wszyscy chcą ją pożyczyć.",
+   "start": {
+    "year": 2,
+    "stageMin": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "greenhouse",
+     "title": "Odwraca się",
+     "text": "Roślina ma jeden liść, szeroki jak dłoń, i zwraca go w stronę każdego, kto mówi. „Powiedz coś nieprawdziwego”, prosi Neville. „Uwielbiam owsiankę”, mówisz. Liść obraca się do Ciebie plecami, z wyraźnym niesmakiem. „Babcia nazywa ją Augusta Druga”, wyznaje Neville. Liść ani drgnie.",
+     "choices": [
+      {
+       "title": "Zapytajcie roślinę o coś ważnego",
+       "desc": "„Czy ten rok będzie dobry?”",
+       "result": "Liść nie rusza się wcale. „Ona nie zna odpowiedzi”, mówi Neville. „Ona zna tylko nas”. Potem, bardzo szybko, zanim się rozmyśli, dodaje: „Nie boję się już Snape’a”. Liść odwraca się powoli, jakby ze współczuciem.",
+       "next": "s2-self",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zaprowadź tu profesor Sprout",
+       "desc": "To może być coś nowego dla nauki",
+       "result": "Sprout obchodzi doniczkę trzy razy i nie dotyka. „Wspaniałe”, mówi roślinie. „Okropne”, mówi Neville’owi. „Proszę nikomu nie pokazywać”. Do kolacji wie o tym cała szkoła, bo Sprout powiedziała tylko Flitwickowi.",
+       "next": "s2-queue",
+       "effects": {
+        "mentor": {
+         "brant": 2
+        },
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Sprawdź, co jej szkodzi",
+       "desc": "Zielarstwo podpowiada, że liść jest za ciężki",
+       "result": "Każde kłamstwo zostawia na ogonku cienką, siną obrączkę. Jest ich jedenaście. „Dziesięć było moich”, mówi Neville cicho. „Mówiłem jej, że sobie radzę”. Podpierasz łodygę patykiem. Robi to lepiej niż jakiekolwiek słowa.",
+       "next": "s2-self",
+       "need": {
+        "knowledge": {
+         "herbology": 60
+        }
+       },
+       "effects": {
+        "rel": {
+         "mira": {
+          "respect": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-queue",
+     "location": "greenhouse",
+     "title": "Kolejka",
+     "text": "Przed szklarnią stoi kolejka. Ktoś chce sprawdzić chłopaka, ktoś kolegę z drużyny, ktoś przyniósł listę pytań do młodszej siostry. Pierwszy w kolejce jest prefekt Slytherinu, z ciastem. Augusta Druga ma już tylko dwa zielone pasma. Neville stoi w drzwiach z konewką i mówi „przepraszam” do każdego z osobna.",
+     "choices": [
+      {
+       "title": "Zamknij drzwi i zostań po złej stronie",
+       "desc": "Niech krzyczą na Ciebie",
+       "result": "Krzyczą kwadrans. Potem ktoś z tyłu mówi: „W sumie mogę go po prostu zapytać”, i odchodzi zawstydzony. Kolejka topnieje. Ciasto zostaje na progu. Jest niezłe i zjadacie je we troje, licząc roślinę.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        },
+        "rel": {
+         "mira": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Niech każdy najpierw sam odpowie",
+       "desc": "Pytanie za pytanie",
+       "result": "„Zanim zapytacie o kogoś, ona zapyta o Was”, ogłaszasz. Na ścieżce robi się bardzo dużo miejsca. Zostaje jedna dziewczyna, która mówi do liścia: „Chcę, żeby skłamał”. Liść patrzy na nią długo i nie odwraca się.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zmniejszcie doniczkę do kieszeni",
+       "desc": "Reducio: znikła, i tyle",
+       "result": "„Jaka roślina?”, pyta Neville kolejkę i czerwienieje aż po uszy. W kieszeni czuje obrót liścia. Wszyscy wierzą, bo Neville nigdy nie kłamie. To będzie mu się śniło przez tydzień.",
+       "next": "s3",
+       "spell": "reducio"
+      }
+     ]
+    },
+    {
+     "id": "s2-self",
+     "location": "greenhouse",
+     "title": "Jedenasta obrączka",
+     "text": "Zostajecie po zajęciach. Neville siada przed doniczką jak przed lustrem. „Codziennie mówię komuś, że wszystko w porządku”, zaczyna. Liść się odwraca. „Nie zawsze jest”. Liść wraca. „To głupie, że łatwiej mi powiedzieć to roślinie”. Liść stoi prosto. Neville patrzy na Ciebie. „Teraz Ty”, mówi. „Tylko jeśli chcesz”.",
+     "choices": [
+      {
+       "title": "Powiedz jej prawdę, którą nosisz od roku",
+       "desc": "Neville nie będzie komentował",
+       "result": "Mówisz. Jest krótka i zajmuje mniej miejsca, niż się wydawało. Liść kiwa się lekko, jak na wietrze, chociaż okna są zamknięte. Neville podaje Ci konewkę. „Teraz się ją podlewa”, tłumaczy. „To pomaga obu stronom”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "rel": {
+         "mira": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Powiedz, że wolisz nie",
+       "desc": "To też jest prawda",
+       "result": "Liść zwraca się w Twoją stronę całą powierzchnią. „Widzisz?”, cieszy się Neville. „Ona lubi, jak ktoś mówi nie. Ja też się tego uczę”. Ćwiczycie do kolacji. Neville odmawia wszystkiego, łącznie z deserem, i zaraz tego żałuje.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "mira": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "greenhouse",
+     "title": "Zanim opadnie",
+     "text": "Przed zimą trzeba zdecydować. Liść ma siedemnaście obrączek i jest ciężki. Sprout może wysłać roślinę do instytutu, gdzie będą jej kłamać zawodowo. Można ją przesadzić za szklarnię, gdzie nikt nie mówi. „Albo niech zostanie u mnie”, mówi Neville. „Ale wtedy musiałbym już nigdy, no wiesz”.",
+     "choices": [
+      {
+       "title": "Niech zostanie u Neville’a",
+       "desc": "Będzie musiał mówić, jak jest",
+       "result": "„Dobrze”, mówi Neville do liścia. „Boję się Snape’a. Dalej. Ale trochę mniej”. Liść stoi. „I nie wiem, czy dam radę”. Liść stoi. Neville oddycha głęboko, jakby ktoś zdjął mu z pleców kufer.",
+       "next": "end:honest",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Posadźcie ją tam, gdzie jest cicho",
+       "desc": "Zasłużyła na odpoczynek",
+       "result": "Wybieracie miejsce między dwoma głuchymi kamieniami. Neville kopie, Ty trzymasz lampę. Przed odejściem obejmuje doniczkę i nic nie mówi. Liść i tak odwraca się w jego stronę, jeszcze zza zakrętu.",
+       "next": "end:quiet",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Oddajcie ją do badań, ale z warunkami",
+       "desc": "Lista zasad na pierwszej stronie",
+       "result": "Neville pisze warunki sam. Pierwszy: „Nie kłamać dla zabawy”. Drugi: „Powiedzieć jej dzień dobry”. Sprout czyta listę, wyjmuje chusteczkę i twierdzi, że to pyłki. Odpowiedź z instytutu jest adresowana do „profesora Longbottoma”.",
+       "next": "end:science",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "mentor": {
+         "brant": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "honest",
+     "title": "Augusta Druga",
+     "text": "Na parapecie w dormitorium stoi doniczka, przy której nikt nie mówi „nic mi nie jest”. Zaczęło się od Neville’a. Teraz przychodzą tu inni i rozmawiają zupełnie szczerze, udając, że podlewają kwiatek.",
+     "effects": {
+      "rel": {
+       "mira": {
+        "respect": 1
+       }
+      },
+      "points": 2
+     }
+    },
+    {
+     "id": "quiet",
+     "title": "Za szklarnią",
+     "text": "Wiosną w cichym miejscu wyrasta drugi liść, odwrócony do pierwszego. Neville zagląda tam czasem i siada bez słowa. Mówi, że to jedyna rozmowa w tygodniu, przed którą nie bolą go ręce.",
+     "effects": {
+      "moral": {
+       "compassion": 1
+      },
+      "points": 1
+     }
+    },
+    {
+     "id": "science",
+     "title": "Profesor Longbottom",
+     "text": "W gablocie przed szklarnią wisi list z instytutu. Napisano w nim, że roślina ma się dobrze, rośnie i że cały zespół zaczął mówić sobie prawdę, co bardzo wydłużyło zebrania. Neville zna go na pamięć.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "mira": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-hatch",
+   "title": "Coś, co się wykluło",
+   "size": "medium",
+   "giver": "hagrid",
+   "summary": "Hagrid znalazł jajo przy furtce do Lasu. Wykluło się z niego coś, czego nie ma w żadnej książce.",
+   "start": {
+    "year": 2,
+    "stageMin": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "forest",
+     "title": "To nie jest kura",
+     "text": "„To nie jest kura”, mówi Hagrid na powitanie. W kapeluszu siedzi coś szarego, z łapami jak rękawiczki i oczami jak dwa guziki. Kicha i na kapeluszu wyrasta mech. „Jajo leżało przy furtce. Ciepłe. Myślałem, że ktoś zgubił”. Stworzenie patrzy na Ciebie i powtarza kichnięcie, tym razem celowo.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v7-gate",
+           "ending": "stable"
+          }
+         },
+         {
+          "quest": {
+           "id": "v7-gate",
+           "ending": "latch"
+          }
+         },
+         {
+          "quest": {
+           "id": "v7-gate",
+           "ending": "known"
+          }
+         }
+        ]
+       },
+       "text": "„Ta sama furtka”, mówi Hagrid. „Ta, co ją wtedy razem oglądaliśmy. Znowu ktoś przez nią przyszedł, tylko tym razem w jajku”. W kapeluszu siedzi coś szarego, z łapami jak rękawiczki i oczami jak guziki. Kicha i na rondzie wyrasta mech. Potem patrzy na Ciebie, jakby też pamiętało tę furtkę."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Weź je na ręce",
+       "desc": "Rękawiczki do rękawiczek",
+       "result": "Waży tyle co bułka. Rozgląda się po Twojej dłoni, znajduje linię życia i zasypia wzdłuż niej. Na mankiecie masz już trzy gatunki mchu. „Mnie też tak zrobiło”, szepcze Hagrid. „Mam całą brodę”.",
+       "next": "s2-warm",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Obejrzyj skorupę",
+       "desc": "Może powie więcej niż to, co z niej wyszło",
+       "result": "Skorupa jest z kamienia. Cienkiego, wygładzonego od środka, z drobnymi rysami, jak na kamieniach w starym murze. „To nie ptak zniósł”, mówi Hagrid powoli. „To zniósł zamek?”. Stworzenie kicha na potwierdzenie albo na kurz.",
+       "next": "s2-shell",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Sprawdź, czy ktoś się tu ukrywa",
+       "desc": "Homenum Revelio wokół furtki",
+       "result": "Czar nie znajduje człowieka, tylko ślad po kimś, kto dawno temu codziennie opierał się o słupek. Dokładnie w tym miejscu leżało jajo. „Grzało się”, mówi Hagrid. „Tyle lat, od jednego opierania się”.",
+       "next": "s2-shell",
+       "spell": "revelio",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-warm",
+     "location": "court",
+     "title": "Mech na wszystkim",
+     "text": "Po trzech dniach mech rośnie na bucie Hagrida, na schodach i na Kle, który wygląda na zadowolonego. Pani Pomfrey zaleca „natychmiastowe odmszenie”. Stworzenie chodzi za Tobą, a kiedy przystajesz, opiera się o Twoją kostkę i nieruchomieje. Od tego opierania się mur pod arkadami przestał się kruszyć.",
+     "choices": [
+      {
+       "title": "Pokaż McGonagall, że ono naprawia mury",
+       "desc": "Pożytek przekona ją szybciej niż oczy",
+       "result": "McGonagall ogląda mur, potem stworzenie, potem jeszcze raz mur. „Trzydzieści lat piszę podania o kamieniarza”, mówi. Stworzenie kicha jej na pantofel. Profesor udaje, że niczego nie zauważa, ale pantofla nie czyści.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "mentor": {
+         "wray": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Zbudujcie mu gniazdo z dala od ludzi",
+       "desc": "Zanim ktoś je naprawdę odmszy",
+       "result": "Hagrid znosi kapelusze. Wybiera ten po dziadku. Siedzicie przy gnieździe do zmroku, a stworzenie obraca się w środku siedem razy, zanim uzna, że tak może być. „Jak ja w fotelu”, mówi Hagrid i pociąga nosem.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-shell",
+     "location": "library",
+     "title": "Czego nie ma w książkach",
+     "text": "Nie ma go w spisie stworzeń, nie ma go w spisie szkodników ani w spisie omyłek. Hermiona zwróciła już cztery atlasy, z notatkami. Dopiero w rachunkach kamieniarza sprzed wieków jest dopisek: „Murownik. Lęgnie się tam, gdzie ktoś długo trzyma ścianę. Nie płoszyć”. Pod spodem kleks w kształcie łapy.",
+     "choices": [
+      {
+       "title": "Zapytaj, kto trzyma ścianę tak długo",
+       "desc": "Jest jedna osoba, która puka",
+       "result": "Hermiona zamyka księgę bardzo delikatnie. „Czyli gdzieś pod nami musi być ich więcej”, mówi. Hagrid patrzy na kapelusz i na podłogę. „Trzeba mu powiedzieć, że nie siedzi tam sam. Temu, co puka. Pewnie nie wie”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Dopisz hasło do atlasu",
+       "desc": "Z rysunkiem i ostrzeżeniem o kichaniu",
+       "result": "„Murownik zamkowy”, pisze Hermiona pod dyktando. „Usposobienie:”. Zastanawiacie się długo. Hagrid proponuje „kochane”. Hermiona wpisuje „łagodne”, a kiedy Hagrid odchodzi, skreśla i poprawia na „kochane”.",
+       "next": "s3",
+       "effects": {
+        "rel": {
+         "hermione": {
+          "respect": 2
+         }
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "forest",
+     "title": "Gdzie jest dom",
+     "text": "Murownik jest już wielkości bochenka i coraz częściej patrzy na zamek, jakby słyszał, że ktoś go woła. Hagrid drapie go za uchem, które może być kolanem. „Mogę go trzymać u siebie”, mówi. „Bardzo bym chciał. To dlatego pytam Ciebie, a nie siebie”.",
+     "choices": [
+      {
+       "title": "Niech wybierze mur, który lubi",
+       "desc": "Drzwi otwarte, kapelusz na progu",
+       "result": "Idzie powoli i ogląda się dwa razy. Przy murze pod arkadami opiera się, wzdycha i zostaje. Hagrid stawia kapelusz obok. „Na wszelki wypadek”, tłumaczy. Rano kapelusz jest zielony i zajęty.",
+       "next": "end:wall",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zanieście go do krypty",
+       "desc": "Ktoś tam trzyma ścianę od dawna",
+       "result": "Murownik podchodzi do pieczęci, opiera się o nią i zamyka guziki. Z drugiej strony ktoś mówi zdumiony: „Coś ciepłego”. I po chwili, ciszej: „Pamiętam je. Kichały na pastora”. Hagrid musi wyjść na schody.",
+       "next": "end:crypt",
+       "need": {
+        "flagsNone": [
+         "q-ch4-empty"
+        ],
+        "any": [
+         {
+          "quest": {
+           "id": "ch3",
+           "ending": "friends"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch3",
+           "ending": "teacher"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch3",
+           "ending": "secret"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Niech zostanie z Hagridem",
+       "desc": "Chata też ma ściany",
+       "result": "Hagrid nie odpowiada, bo nie może. Kiwa głową tyle razy, że z brody sypie się mech. Chata, która od dziesięciu lat przechylała się na lewo, do końca tygodnia stoi prosto. Hagrid trochę się w niej gubi.",
+       "next": "end:hut",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "wall",
+     "title": "Mur, który kicha",
+     "text": "Pod arkadami nie kruszy się już żaden kamień. W deszczowe dni uczniowie siadają przy najcieplejszym miejscu muru i nie wiedzą, czemu jest ciepłe. Czasem mur kicha. Wszyscy odpowiadają „na zdrowie”, z rozpędu.",
+     "effects": {
+      "points": 2
+     }
+    },
+    {
+     "id": "crypt",
+     "title": "Coś ciepłego",
+     "text": "Ktoś za pieczęcią ma teraz o co się oprzeć. Hagrid schodzi tam w środy z kapeluszem pełnym listków i opowiada im obu, co słychać w Lesie. Mówi, że to najlepsza publiczność, jaką miał. Nikt nie wychodzi.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "hut",
+     "title": "Prosta chata",
+     "text": "Przy kominku Hagrida leży drugi koc, bardzo mały. Kieł udaje, że mu to przeszkadza. Kiedy wieczorem wszyscy troje opierają się o siebie, chata nie trzeszczy wcale, nawet w wichurę.",
+     "effects": {
+      "points": 1,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-letters",
+   "title": "Trzy listy bez nadawcy",
+   "size": "long",
+   "giver": "dorian",
+   "summary": "Draco od lata nie otwiera listów, które przychodzą bez podpisu. Czwarty przyszedł dziś i jest cieplejszy niż inne.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Czwarta koperta",
+     "text": "Sowa jest zawsze ta sama: szara, bez obrączki, i nie czeka na odpowiedź. Draco wsuwa kopertę pod talerz i kroi tost na bardzo równe kwadraty. „Nie patrz tak”, mówi. „To reklamy”. Koperta pod talerzem lekko paruje. Kiedy wstaje, zostawia tost i zabiera listy, wszystkie cztery, z wewnętrznej kieszeni.",
+     "choices": [
+      {
+       "title": "Idź za nim",
+       "desc": "Nikt nie nosi reklam przy sercu",
+       "result": "Zatrzymuje się dopiero przy trzecim zakręcie. „Umiem policzyć kroki”, mówi do ściany. „Twoje są nierówne”. Nie każe Ci jednak odejść, tylko rusza dalej, wolniej, tak żeby dało się nadążyć.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Powiedz: „Ja też kiedyś nie otwierałem”",
+       "desc": "Czyjegoś listu, ze strachu",
+       "result": "Draco patrzy na kwadraty z tosta. „I co było w środku?” Mówisz, że nadal nie wiesz. Kącik jego ust drga. „Świetna rada”, stwierdza. „Doprawdy. Bardzo pomocna”. Przesuwa się na ławie o jedno miejsce.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Złap sowę na parapecie",
+       "desc": "Accio działa na piórko, nie na ptaka",
+       "result": "Piórko ląduje Ci na dłoni, a sowa odlatuje oburzona. Szare, zwykłe, z ziarnkiem piasku przy stosinie. Draco ogląda je pod światło. „Piasek”, mówi powoli. „U nas nie ma piasku”.",
+       "next": "s2-owl",
+       "spell": "accio",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-friend",
+     "location": "hall",
+     "title": "Kufer z napisem „nieaktualne”",
+     "text": "Draco siada naprzeciwko Ciebie, a nie obok swoich. To już kosztuje go trochę ciszy z tamtej strony stołu. „Pamiętasz kufer?”, pyta. „Nie domyka się”. Kładzie przed Tobą cztery koperty bez nadawcy. Ostatnia lekko paruje. „Zeszłego roku pisali do mojego nazwiska. Te są zaadresowane do mnie”.",
+     "choices": [
+      {
+       "title": "Zapytaj, czego chce od Ciebie",
+       "desc": "Rady, świadka czy ognia?",
+       "result": "„Świadka”, mówi natychmiast. Widać, że myślał o tym od lata. „Jeżeli zrobię coś głupiego, chcę, żeby ktoś umiał powiedzieć, w którym momencie”. Bierzesz jego tost. To się liczy jako podpis.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Porównaj cztery adresy",
+       "desc": "Ręka coś zdradza, nawet cudza",
+       "result": "Pierwszy adres pisano szybko. Drugi wolniej. Czwarty starannie, z zaokrąglonym „D”. „Ktoś się ćwiczy”, mówisz. „Uczy się mojego pisma?” „Nie”, odpowiadasz. „Uczy się, jak pisać do kogoś, kogo lubisz”. Draco odsuwa koperty.",
+       "next": "s2-owl",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "perception": 5
+          }
+         },
+         {
+          "affinity": {
+           "scholar": 25
+          }
+         }
+        ]
+       },
+       "effects": {
+        "rel": {
+         "dorian": {
+          "respect": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-owl",
+     "location": "court",
+     "title": "Piasek w piórach",
+     "text": "Sowa wraca co jedenaście dni i zawsze przed świtem. Stoicie na blankach w pożyczonych pelerynach. Ptak nadlatuje nie znad lądu, tylko od strony jeziora, nisko, jakby startował ze zbyt małej łódki albo z bardzo bliska. „To nie leci z daleka”, mówi Draco. Peleryna trzęsie mu się od wiatru, tak twierdzi.",
+     "choices": [
+      {
+       "title": "Wypuść za nią płomyk, który pokaże drogę",
+       "desc": "Flagrate: kreska w powietrzu",
+       "result": "Czerwona nitka biegnie za sową nad wodę, dwa razy skręca i urywa się dokładnie nad środkiem jeziora. Nie ma tam nic. „To jest gorsze niż gdyby tam coś było”, mówi Draco. Przyznajesz mu rację.",
+       "next": "s3",
+       "spell": "flagrate",
+       "effects": {
+        "flags": [
+         "q-y2-letters-traced"
+        ],
+        "points": 2
+       }
+      },
+      {
+       "title": "Zapisz godziny i wracajcie do ciepła",
+       "desc": "Prawidłowość jest też odpowiedzią",
+       "result": "Jedenaście dni, siedem minut przed świtem. Draco liczy coś na palcach. „Dokładnie wtedy, kiedy nikogo ze mną nie ma”, mówi. „Ktoś zna mój plan zajęć lepiej ode mnie”. Od jutra zmienia miejsce przy śniadaniu.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-y2-letters-traced"
+        ],
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "dungeon",
+     "title": "Cztery koperty na stole",
+     "text": "Pusta klasa Eliksirów, jedna świeca. Draco układa koperty w rząd i stoi nad nimi jak nad pacjentem. „Ojciec by otworzył. Matka by spaliła. Snape by powiedział, żebym sam to rozważył, i patrzył, co zrobię”. Wzrusza ramionami. „Wszyscy wiedzą, co by zrobili. Bardzo pomocne”. Świeca pochyla się ku kopertom.",
+     "choices": [
+      {
+       "title": "Zapytaj, co by zrobił Draco",
+       "desc": "Nie Malfoy. Draco",
+       "result": "Otwiera usta i milczy tak długo, że świeca zdąży kapnąć. „Nie wiem”, mówi, zdumiony. „Nikt nie pytał, więc nie sprawdzałem”. Przesuwa pierwszą kopertę o centymetr. Potem jeszcze o jeden. Wygląda to na początek.",
+       "next": "s3",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Sprawdź koperty na uroki",
+       "desc": "Finite: jeśli coś w nich śpi, niech wstanie teraz",
+       "result": "Trzy koperty leżą nieruchomo. Czwarta przestaje parować i nagle jest po prostu kartką. „Miała być ciepła”, mówi Draco. „Jakby ktoś ją dopiero co trzymał”. Wyciera palce w szatę, choć jej nie dotknął.",
+       "next": "s3",
+       "spell": "dispel",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Połóż obok swoją rękę",
+       "desc": "Nic nie mów",
+       "result": "Stoicie tak chwilę: cztery koperty, dwie dłonie, jedna świeca. „To jest śmieszne”, oznajmia Draco. Nie rusza się. „Jeżeli komuś o tym powiesz”, zaczyna, i nie kończy, bo oboje wiecie, że nie powiesz.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Co robi się z cudzym głosem",
+     "text": "Piąty list przychodzi bez sowy. Leży na poduszce Draco, w zamkniętym dormitorium. Nie ma już koperty, tylko kartkę złożoną na czworo. „Wszedł”, mówi Draco. Nie „ktoś wszedł”. „Wszedł”. Z kartki można odczytać jedno słowo, bo atrament przebił na drugą stronę: „synku”. Pismo jest jego matki. Matka nigdy tak do niego nie pisze.",
+     "choices": [
+      {
+       "title": "Przeczytaj Ty, a on niech słucha",
+       "desc": "Obcym głosem mniej boli",
+       "result": "Kartka drży, więc trzymacie ją we dwoje. To dobry list. Ciepły, mądry, cierpliwy. Pod koniec prosi o drobiazg: żeby zostawić uchylone okno. Draco siada na podłodze. „Ona by nie poprosiła”, mówi. „Ona by kazała”.",
+       "next": "s4-read",
+       "need": {
+        "any": [
+         {
+          "rel": {
+           "dorian": {
+            "trust": 3
+           }
+          }
+         },
+         {
+          "moral": {
+           "honesty": 4
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-y2-letters-read"
+        ],
+        "rel": {
+         "dorian": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Nie czytajcie. Zapytajcie matkę",
+       "desc": "Prawdziwą, zwykłą sową",
+       "result": "Draco pisze trzy słowa, dwa skreśla i zostaje: „Pisałaś?”. Wysyłacie szkolną sowę, żeby nikt nie poznał ptaka. „Jeśli odpowie »tak«, będę wyglądał jak dziecko”, mówi. „A jeśli »nie«?” Draco nie odpowiada.",
+       "next": "s4-ask",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "respect": 1
+         }
+        },
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Złóż kartkę z powrotem, tak jak leżała",
+       "desc": "Niech myśli, że nikt nie znalazł",
+       "result": "Przez dwie noce śpicie na zmianę, a kartka leży i czeka. Trzeciej nocy zagięcie jest po drugiej stronie. „Sprawdza”, szepcze Draco. Pierwszy raz widzisz, że jest nie tyle przestraszony, co wściekły.",
+       "next": "s4-ask",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "dorian": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-read",
+     "location": "dorm",
+     "title": "Uchylone okno",
+     "text": "Okno jest zamknięte na haczyk. Oboje patrzycie na haczyk. „Najgorsze”, mówi Draco, „że to jest dokładnie ten list, na który czekałem dwa lata”. Składa kartkę, rozkłada i czyta drugi raz sam, bezgłośnie, ruszając ustami. „Nienawidzę tego, kto to napisał. Bo zna mnie lepiej niż ona”.",
+     "choices": [
+      {
+       "title": "Powiedz, że to nie jest poznanie",
+       "desc": "To jest podsłuchanie",
+       "result": "Draco myśli o tym tak długo, że zdążysz sprawdzić haczyk dwa razy. „Podsłuchanie”, powtarza. Słowo mu smakuje. „Czyli ktoś stoi pod drzwiami. A stoi się pod drzwiami, kiedy nie można wejść”. Odkłada list tekstem do dołu.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Napisz mu inny. Gorszy, ale prawdziwy",
+       "desc": "Od siebie",
+       "result": "Twój list ma błąd w drugim zdaniu, plamę i nie zawiera ani jednej mądrej myśli. Kończy się na „no i tyle”. Draco czyta go raz. Potem chowa do wewnętrznej kieszeni, tam gdzie dotąd leżały tamte cztery.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "dorian": {
+          "trust": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-ask",
+     "location": "hall",
+     "title": "Odpowiedź",
+     "text": "Matka odpowiada tego samego dnia. „Nie. Dlaczego pytasz? N.” Pod spodem, po przerwie widocznej w atramencie: „Czy jesz?”. Draco czyta te dwa słowa bardzo wiele razy. „Ona nigdy tak nie pisze”, mówi. Tym razem brzmi to zupełnie inaczej. Fałszywe listy leżą obok i nagle wyglądają jak przedstawienie.",
+     "choices": [
+      {
+       "title": "Doradź, żeby odpisał jej prawdę",
+       "desc": "Choćby jedną rzecz",
+       "result": "„Jem”, pisze Draco. Patrzy na to. Dopisuje: „Ktoś się pod Ciebie podszywa. Nie boję się. To znaczy trochę”. Skreśla „trochę” i po namyśle wpisuje je z powrotem. Sowa dostaje cały tost, pokrojony na kwadraty.",
+       "next": "s5",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        },
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Zachowajcie prawdziwy list jako wzór",
+       "desc": "Żeby następnym razem mieć z czym porównać",
+       "result": "Draco wpina kartkę do notatek z Eliksirów, pod hasło „odtrutki”. „Gdyby ktoś pytał, to przepis”, mówi. Nikt nie pyta. Zagląda tam jednak przed każdym śniadaniem, kiedy myśli, że patrzysz na owsiankę.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "dorian": {
+          "respect": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "court",
+     "title": "Popiół, skrzynka albo adres",
+     "text": "Na dziedzińcu jest pusto. Draco ma w ręku pięć listów i pudełko zapałek, najzwyklejszych, od Filcha. „Mogę je spalić. Mogę je oddać Lupinowi. I mogę odpisać”. Przy ostatnim zdaniu patrzy na jezioro, a nie na Ciebie. „Wiem, że to głupie. Ale ktoś zadał sobie strasznie dużo trudu”.",
+     "choices": [
+      {
+       "title": "Spalcie je, po jednym",
+       "desc": "Zapałką, nie zaklęciem",
+       "result": "Cztery palą się jak papier. Piąty nie chce. Trzyma się Draco za palce, dopóki ten nie powie na głos: „Mam już od kogo dostawać listy”. Wtedy gaśnie od razu, bez dymu. Zapałki zostają w jego kieszeni.",
+       "next": "end:ash",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        },
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zanieście je Lupinowi",
+       "desc": "Niech ktoś dorosły też nie śpi",
+       "result": "Lupin czyta koperty, nie listy. „To dobra decyzja i bardzo trudna”, mówi do Draco, tak jakby mówił do dorosłego. Draco prostuje się o cal. Na korytarzu mruczy: „On naprawdę nie zapytał, co jest w środku”.",
+       "next": "end:warden",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "warden": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Pomóż mu odpisać jedno zdanie",
+       "desc": "„Podpisz się”",
+       "result": "Trzy sylaby na czystej kartce. Szara sowa bierze ją i pierwszy raz się waha. Jedenaście dni później nie przylatuje. Dwudziestego drugiego dnia na parapecie leży kartka bez jednego słowa. Tylko ktoś zaczął pisać pierwszą literę i przestał.",
+       "next": "end:reply",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        },
+        "rel": {
+         "dorian": {
+          "respect": 2
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "ash",
+     "title": "Od kogo dostaję listy",
+     "text": "Listy już nie przychodzą. Draco siada teraz tyłem do okna i jest to z jego strony duży gest. W pudełku po zapałkach trzyma szczyptę popiołu i twierdzi, że to składnik. Kto pisał, nie wiadomo. Komu nie zależy, wiadomo.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    },
+    {
+     "id": "warden",
+     "title": "Druga para oczu",
+     "text": "Lupin wpisuje listy do swojego rejestru, zaraz pod pukaniem, i rysuje między nimi cienką strzałkę ze znakiem zapytania. Draco dostaje do ręki kopię. Nikt dotąd nie dał mu niczego do pilnowania zamiast do odziedziczenia.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "warden": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "reply",
+     "title": "Pierwsza litera",
+     "text": "Draco oprawił pustą kartkę w ramkę. „Nie wie, jak się nazywa”, mówi. „Tyle listów i nie wie”. Brzmi to prawie jak litość. Na jeziorze nic nie widać, ale wieczorami i tak zamykacie okno na haczyk.",
+     "effects": {
+      "moral": {
+       "ambition": 1
+      },
+      "points": 1
+     }
+    }
+   ],
+   "notes": "Nadawca listów pozostaje nieznany. q-y2-letters-read: treść została przeczytana. q-y2-letters-traced: sprawdzono, skąd leci sowa.",
+   "entries": [
+    {
+     "when": {
+      "any": [
+       {
+        "quest": {
+         "id": "surname",
+         "ending": "boundary"
+        }
+       },
+       {
+        "quest": {
+         "id": "v6-draco-promise",
+         "ending": "line"
+        }
+       },
+       {
+        "quest": {
+         "id": "v6-draco-promise",
+         "ending": "guard"
+        }
+       }
+      ]
+     },
+     "step": "s1-friend"
+    }
+   ]
+  },
+  {
+   "id": "y2-reserve",
+   "title": "Miejsce na ławce",
+   "size": "medium",
+   "giver": "ginny",
+   "summary": "Ginny jest rezerwową w drużynie Gryffindoru. Nikt jej jeszcze nie wpuścił i nikt nie chce powiedzieć dlaczego.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Rezerwowa",
+     "text": "Ginny odbija kafel od muru tak mocno, że mur się krzywi. „Najlepszy czas na treningu. Najlepsza celność. I co? »Ginny, przynieś bandaże«”. Łapie piłkę jedną ręką. „Bliźniacy mówią, że to dla mojego dobra. Zapytałam, od kiedy moje dobro siedzi na ławce”. Kafel leci znowu.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "table",
+           "ending": "bench"
+          }
+         },
+         {
+          "quest": {
+           "id": "table",
+           "ending": "amends"
+          }
+         }
+        ]
+       },
+       "text": "Ginny odbija kafel od muru tak mocno, że mur się krzywi. „Z ławami mam ostatnio szczęście”, mówi na Twój widok. „Jedną przesunęliśmy razem przez pół Wielkiej Sali. A z tej nikt nie chce mnie puścić”. Najlepszy czas na treningu, najlepsza celność i co mecz to samo: „Ginny, przynieś bandaże”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapytaj braci, o co naprawdę chodzi",
+       "desc": "Fred milczy tylko z ważnych powodów",
+       "result": "„O nic”, mówi Fred. „Fred kłamie”, mówi George. „George kłamie, że kłamię”, mówi Fred. Potem obaj milkną jednocześnie, co jest u nich objawem choroby. „W zeszłym roku mało jej nie straciliśmy”, mówi wreszcie jeden z nich.",
+       "next": "s2-twins",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Policz jej wyniki i pokaż kapitanowi",
+       "desc": "Liczby się nie rumienią",
+       "result": "Trzy popołudnia z klepsydrą i zeszytem. Czterdzieści dwa rzuty, trzydzieści siedem trafień. Oliver Wood patrzy na tabelę jak na zachód słońca. „Skąd to masz?”, szepcze. „I dlaczego nikt mi nie powiedział?”",
+       "next": "s2-numbers",
+       "effects": {
+        "rel": {
+         "ginny": {
+          "respect": 1
+         }
+        },
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Stań na bramce i sprawdź to osobiście",
+       "desc": "Tylko dla nauki",
+       "result": "Bronisz cztery z dwudziestu. Piąty kafel ląduje Ci na żołądku i Ginny przeprasza, śmiejąc się tak, że musi usiąść na trawie. „Dobra”, mówi, ocierając oczy. „Teraz wiem, że nikt mnie nie oszczędza. Jeszcze raz?”",
+       "next": "s2-numbers",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "resolve": 5
+          }
+         },
+         {
+          "attr": {
+           "control": 6
+          }
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "rel": {
+         "ginny": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Podawaj kafle zaklęciem, coraz szybciej",
+       "desc": "Depulso: rywal bez litości",
+       "result": "Pierwszy kafel łapie. Dziesiąty też. Przy trzydziestym prosi: „Mocniej”. Przy czterdziestym na trybunie siada Oliver Wood z kanapką i nie donosi jej do ust. „Kto to jest?”, pyta. „Twoja rezerwowa”, odpowiadasz. Kanapka spada.",
+       "next": "s2-numbers",
+       "spell": "depulso",
+       "effects": {
+        "rel": {
+         "ginny": {
+          "respect": 2
+         }
+        },
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-twins",
+     "location": "dorm",
+     "title": "Bandaże",
+     "text": "Fred obraca w palcach bandaż, rozwija go i zwija. „Umówiliśmy się, że nic jej się już nie stanie. Mama nas nie prosiła. Sami”. George kiwa głową. „To dobry plan”, mówi. „Tylko że od miesiąca trzaska drzwiami tak, że spadają obrazy”. Obaj patrzą na Ciebie, jakby czekali na wyrok.",
+     "choices": [
+      {
+       "title": "„Pilnujecie jej czy siebie?”",
+       "desc": "Pytanie, które nie jest żartem",
+       "result": "Fred otwiera usta i wyjątkowo nic z nich nie wychodzi. „Siebie”, mówi George. „Oczywiście, że siebie”. Siadają obok siebie na schodach, bardzo rudzi i bardzo cicho. Bandaż leży między nimi, rozwinięty na całą długość.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "fred": {
+          "respect": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj, żeby powiedzieli jej to wprost",
+       "desc": "Bez kafli w pobliżu",
+       "result": "Mówią. Jeden zaczyna, drugi kończy, a w środku obaj się gubią. Ginny słucha z założonymi rękami. „Idioci”, stwierdza w końcu i przytula ich obu naraz, tak mocno, że słychać. „Ale i tak chcę grać”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "fred": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-numbers",
+     "location": "court",
+     "title": "Pół meczu",
+     "text": "Wood ma tabelę, wzór i rozdarte serce. „Mogę wpuścić ją na pół meczu”, mówi. „Z Krukonami. Kosztem Katie, która ma egzamin poprawkowy i kichnęła dziś dwa razy”. Katie stoi obok i słyszy każde słowo. Ginny patrzy na Katie. Radość znika jej z twarzy w tempie jej własnych rzutów.",
+     "choices": [
+      {
+       "title": "Zapytaj Katie, co o tym myśli",
+       "desc": "Skoro już tu stoi",
+       "result": "„Myślę, że jestem zmęczona”, mówi Katie i widać, że nikt jej o to nie zapytał od września. „I że chcę wrócić. Po egzaminie. Jako ja, a nie jako dziura w składzie”. Ginny podaje jej rękę. Wood robi notatki i trochę płacze.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "ginny": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Niech zagrają obie, na zmianę",
+       "desc": "Strategia, której nikt się nie spodziewa",
+       "result": "Ćwiczycie zmiany w locie. Za dziesiątym razem wychodzi tak gładko, że Wood siada na trawie i mówi, że widział przyszłość. Cho Chang też ją widzi, z trybun, i zapisuje coś szybko w notesie. Ma to we krwi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 2,
+        "rel": {
+         "cho": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "court",
+     "title": "Gwizdek",
+     "text": "Dzień meczu, mgła i wiatr z boku. Ginny stoi przy linii w za dużej szacie z numerem, który ktoś przefarbował nocą. „Jeśli mi się nie uda, wszyscy powiedzą, że za wcześnie. Jeśli się uda, powiedzą, że to przez Ciebie albo przez braci”. Ściska miotłę. „Powiedz coś mądrego. Szybko”.",
+     "choices": [
+      {
+       "title": "„Skręcaj w obie strony”",
+       "desc": "To jej własna sztuczka",
+       "result": "Ginny szczerzy zęby. „To nie było mądre”, mówi. „To było idealne”. Startuje w lewo, a wszyscy, łącznie z obrońcą, patrzą w lewo. Kafel wpada z prawej. Jeszcze przed końcem pierwszej kwadry nikt nie pamięta, kto jest czyją siostrą.",
+       "next": "end:flight",
+       "effects": {
+        "rel": {
+         "ginny": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "„Nie musi się udać. Musi być Twoje”",
+       "desc": "Prawda bez gwarancji",
+       "result": "Nie trafia pierwszego. Ani drugiego. Trzeci odbija się od obręczy z dźwiękiem, który słychać w bibliotece. Czwarty wchodzi. Ginny nie krzyczy z radości. Kiwa głową, jakby odhaczyła coś na bardzo długiej liście.",
+       "next": "end:own",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "ginny": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Podaj jej bandaże i mrugnij",
+       "desc": "Na szczęście",
+       "result": "Ginny patrzy na bandaże, potem na braci na trybunie, zielonych ze strachu. Owija sobie jeden wokół nadgarstka jak szarfę. „Dla równowagi”, mówi. Gra tak, że Fred gubi szalik, a George głos, którego szuka do wtorku.",
+       "next": "end:band",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "fred": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "flight",
+     "title": "W obie strony",
+     "text": "Na liście drużyny przybywa nazwisko, a na ławce wolne miejsce. Ktoś wyrył na niej małe „G.W. siedziała tu za długo”. Wood każe to polakierować, żeby następni wiedzieli.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ginny": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "own",
+     "title": "Czwarty rzut",
+     "text": "Gryffindor przegrywa o dwadzieścia. Ginny schodzi z boiska spocona, wściekła i szczęśliwa. „Następnym razem”, mówi do Krukonów. Brzmi to jak termin w kalendarzu. Cho Chang kłania się jej lekko.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    },
+    {
+     "id": "band",
+     "title": "Szarfa",
+     "text": "Od tego meczu połowa drużyny nosi bandaż na nadgarstku, choć nikomu nic nie jest. Pani Pomfrey jest wstrząśnięta. Bliźniacy noszą po dwa i przestali prosić siostrę, żeby cokolwiek przynosiła.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "fred": {
+        "trust": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-boggart",
+   "title": "Szafa na trzecim piętrze",
+   "size": "medium",
+   "giver": "rook",
+   "summary": "Lupin znalazł bogina, który przestał kogokolwiek straszyć. Zamyka się w szafie i drży.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Bogin, który się boi",
+     "text": "„Mam nietypowego pacjenta”, mówi Lupin i puka w szafę. Szafa piszczy. „Od miesiąca nie zmienił kształtu. Drzwi otwierało mu jedenaście osób i za każdym razem on cofał się pierwszy”. Uchyla drzwi na szerokość palca. W środku siedzi kłębek szarego światła i trzyma się wieszaka.",
+     "choices": [
+      {
+       "title": "Usiądź przed szafą i poczekaj",
+       "desc": "Strach nie lubi pośpiechu, także ten",
+       "result": "Po godzinie z szafy wysuwa się coś jak ręka, dotyka podłogi i cofa się. Po dwóch dotyka czubka Twojego buta. „Nauczyciel powinien robić notatki”, szepcze Lupin z sąsiedniej ławki. Nie robi żadnych.",
+       "next": "s2-wait",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "warden": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Pokaż mu, jak to się robi",
+       "desc": "Riddikulus na sobie: niech się pośmieje",
+       "result": "Celujesz w siebie i dostajesz różowe uszy królika. Szafa milknie. Potem słychać z niej coś w rodzaju kaszlu, który jest nieśmiałym chichotem. Lupin zdejmuje kapelusz. „Dwadzieścia lat praktyki”, mówi. „Nie wpadłem na to”.",
+       "next": "s2-laugh",
+       "spell": "riddikulus",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Zapytaj szkolnych duchów, co słyszały",
+       "desc": "Nick ma kuzyna w trzeciej ścianie",
+       "result": "„Od listopada w murach mieszka ktoś, kto straszy naprawdę”, mówi Nick, oglądając się przez ramię. „My, amatorzy, trzymamy się razem”. Bogin w szafie, dodaje, przyszedł z krypty. Biegł. Boginy nie biegają.",
+       "next": "s2-wait",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-wait",
+     "location": "classroom",
+     "title": "Czego boi się strach",
+     "text": "Trzeciego wieczoru kłębek wychodzi. Staje przed Tobą i zaczyna zmieniać się w to, czego się boisz, ale w połowie rezygnuje i zmienia się w coś innego. W zwykłe, zamknięte drzwi. Drzwi stukają od środka co trzy oddechy. Potem kłębek chowa się za Twoją szatę i cały się trzęsie. „Och”, mówi Lupin. „To jego bogin”.",
+     "choices": [
+      {
+       "title": "Podejdź do drzwi i nie otwieraj ich",
+       "desc": "Pokaż mu, że można stać i nie otworzyć",
+       "result": "Stajesz plecami do drzwi i opierasz się o nie. Stukają Ci w łopatki, raz, drugi, coraz ciszej. Kłębek wygląda zza biurka. Po chwili podchodzi i opiera się obok Ciebie, dokładnie w tej samej pozie.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "rel": {
+         "warden": {
+          "respect": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Narysuj na nich dzwonek",
+       "desc": "Straszne drzwi z dzwonkiem to tylko drzwi",
+       "result": "Kreda skrzypi. Dzwonek ma kokardkę. Kłębek naciska go i wydaje z siebie „dryń”, a potem przestraszony sprawdza, czy to on. To on. Naciska jeszcze czternaście razy. Lupin wychodzi po czekoladę dla wszystkich.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-laugh",
+     "location": "classroom",
+     "title": "Lekcja odwrotna",
+     "text": "Bogin ma teraz nauczyciela i traktuje to poważnie. Powtarza po Tobie królicze uszy, za duży kapelusz i minę Percy’ego. Nie straszy, tylko zbiera śmiechy, układa je w szafie i jest coraz jaśniejszy. „Jest z tego jeden kłopot”, mówi Lupin. „Mam z nim jutro klasę trzecią. A on zapomniał, jak się straszy”.",
+     "choices": [
+      {
+       "title": "Niech lekcja będzie o nim",
+       "desc": "Klasa przyniesie śmiechy, a nie strachy",
+       "result": "Klasa trzecia ustawia się w kolejce i każdy opowiada boginowi najgłupszą rzecz, jakiej się kiedyś bał. Bogin słucha oczarowany. Seamus wygrywa krasnalem ogrodowym. Nikt nie zauważa, że to była lekcja o strachu.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Naucz go jednego, małego „bu”",
+       "desc": "Zawód to zawód",
+       "result": "Ćwiczycie do północy. Pierwsze „bu” brzmi jak pytanie. Dwudzieste przewraca wazon. Bogin ogląda wazon, ogląda siebie i rośnie z dumy o pół głowy. Następnego dnia klasa trzecia piszczy uprzejmie, bo ktoś ją uprzedził.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "warden": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "classroom",
+     "title": "Szafa do wynajęcia",
+     "text": "Szafę trzeba zwrócić do składu, a bogin nie chce wracać do krypty. Stoi pośrodku klasy, szary i cichy, i zmienia się w walizkę. Potem w dwie walizki. „W programie jest rozdział »usuwanie boginów«”, mówi Lupin, jakby wyznawał coś wstydliwego. „Nie ma rozdziału »a jeżeli nie chcemy«”.",
+     "choices": [
+      {
+       "title": "Niech zostanie w klasie, na etacie",
+       "desc": "Asystent do spraw strachu",
+       "result": "Lupin wypisuje podanie. W rubryce „kwalifikacje” wpisujecie: „boi się tak samo jak wszyscy”. Dumbledore zatwierdza je zielonym atramentem i pyta, czy asystent lubi dropsy. Lubi. Zmienia się w dropsa.",
+       "next": "end:staff",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Znajdźcie mu cichy strych",
+       "desc": "Nie każdy chce występować",
+       "result": "Na strychu nad Salą Zaklęć stoi szafa z lustrem od wewnątrz. Bogin ogląda swoje odbicie i pierwszy raz widzi, jak naprawdę wygląda. Nikt więcej tego nie zobaczy, ale z miny Lupina wnosisz, że to coś ładnego.",
+       "next": "end:attic",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Poproś, żeby pilnował krypty z góry",
+       "desc": "Zna fałszywe pukanie najlepiej",
+       "result": "Bogin myśli o tym dwie doby jako filiżanka, a trzeciego dnia jako budzik. Zgadza się. Staje w niszy nad schodami do krypty i dzwoni, ilekroć ktoś puka co trzy oddechy. Dotąd zadzwonił dwa razy. Miał rację.",
+       "next": "end:guard",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "staff",
+     "title": "Asystent",
+     "text": "Na drzwiach klasy wisi nowa tabliczka: „prof. R. Lupin i Współpracownik”. Lekcje o strachu zaczynają się odtąd od pytania, czego dziś boi się bogin. Zaskakująco często tego samego, co wszyscy: kartkówki.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "warden": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "attic",
+     "title": "Szafa z lustrem",
+     "text": "Czasem nad Salą Zaklęć słychać ciche „dryń” i śmiech, jakby ktoś ćwiczył go w samotności. Lupin zostawia na schodach strychu kostkę czekolady. Rano jej nie ma, a papierek jest złożony w króliczka.",
+     "effects": {
+      "moral": {
+       "compassion": 1
+      },
+      "points": 2
+     }
+    },
+    {
+     "id": "guard",
+     "title": "Budzik nad kryptą",
+     "text": "Uczniowie skarżą się na budzik, który dzwoni w środku nocy na schodach do krypty i nie daje się wyłączyć. Lupin zapisuje wszystkie skargi, dziękuje i sprawdza zamek. Budzik po każdym dzwonku chowa się pod Twoją szatę.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  }
+ ]
+}

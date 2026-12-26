@@ -1,0 +1,1238 @@
+{
+ "package": 18,
+ "quests": [
+  {
+   "id": "y2-flint",
+   "title": "Krzesiwo",
+   "size": "short",
+   "giver": "luna",
+   "summary": "Luna uczy się krzesać ogień bez różdżki i szuka kogoś, komu też nie wychodzi.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "lake",
+     "title": "Iskra to nie płomień",
+     "text": "Luna siedzi nad wodą z krzesiwem Filcha, hubką i trzema plastrami na palcach. „Pan Filch mówi, że robię to jak ktoś, kto wie, że może wyjąć różdżkę”, wyjaśnia. „I ma rację, więc dałam ją łabędziowi”. Łabędź pływa z różdżką w dziobie i patrzy na Was wyniośle. Robi się ciemno.",
+     "choices": [
+      {
+       "title": "Odłóż swoją różdżkę i spróbuj",
+       "desc": "Oddaj ją łabędziowi",
+       "result": "Łabędź przyjmuje depozyt z godnością portiera. Pierwszych trzydzieści uderzeń nie daje nic poza dźwiękiem. „Trzydzieści jeden”, liczy Luna. „Pan Filch liczy do stu. Mówi, że ogień jest nieśmiały i trzeba udawać, że się nie patrzy”.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "luna": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, po co się tego uczyć",
+       "desc": "Przecież każdy zna Incendio",
+       "result": "„Bo któregoś dnia ktoś nie będzie mógł”, mówi Luna. „I dobrze byłoby umieć wtedy siedzieć obok tak, żeby to nie wyglądało na pomaganie”. Podaje Ci drugie krzesiwo. Miała je w kieszeni od początku.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "luna": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Osusz hubkę zaklęciem",
+       "desc": "Impervius: niech rosa ją omija",
+       "result": "„To jest oszustwo”, mówi Luna z zainteresowaniem, „ale takie małe, że może iskra nie zauważy”. Hubka szeleści jak jesień. Z ciemności, od strony ścieżki, dobiega chrząknięcie. Ktoś tam stoi z kotem i zauważył.",
+       "next": "s2",
+       "spell": "impervius",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "lake",
+     "title": "Setne uderzenie",
+     "text": "Dziewięćdziesiąte siódme. Dziewięćdziesiąte ósme. Palce masz sine, a Luna nuci, żeby ogień się nie wstydził. Na ścieżce Filch opiera się na lasce i nie podchodzi. „Kąt”, mówi w końcu, jakby ktoś wyrywał mu to słowo obcęgami. „Kąt macie do niczego”. Pani Norris kładzie się na Waszej hubce.",
+     "choices": [
+      {
+       "title": "Poproś, żeby pokazał",
+       "desc": "Mistrz jest tylko jeden",
+       "result": "Klęka z trudem i zamyka Twoją dłoń na krzesiwie. „Nie mocniej. Krócej”. Iskra spada na hubkę i nagle jest z Wami ktoś czwarty, malutki i pomarańczowy. Filch osłania go od wiatru tak, jak osłania się pisklę.",
+       "next": "end:lesson",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Uderz ostatni raz, z zamkniętymi oczami",
+       "desc": "Ogień lubi, kiedy się nie patrzy",
+       "result": "Słyszysz, że Luna przestaje nucić. Pod powiekami robi się jasno. „Nie otwieraj jeszcze”, prosi. „On się dopiero rozgląda”. Kiedy patrzysz, płomyk stoi na hubce, a w oczach Filcha odbija się podwójnie.",
+       "next": "end:spark",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "luna": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zanieście iskrę kamieniowi",
+       "desc": "W dłoniach, na zmianę",
+       "result": "Niesiecie żar w glinianym kubku, a za Wami idzie laska, stuk, stuk. Przy dwunastym kamieniu Filch sam podsuwa Wam knot. „Dobranoc, dwunasty”, mówi Luna. Świeca zapala się, jakby czekała właśnie na ten kubek.",
+       "next": "end:spark",
+       "need": {
+        "any": [
+         {
+          "flagsAny": [
+           "q-ch3-alone",
+           "q-ch3-circle",
+           "q-ch3-told"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "lesson",
+     "title": "Krócej, nie mocniej",
+     "text": "W czwartki nad jeziorem siedzi czternaście osób i stuka. Filch przechodzi między nimi z rękami na plecach i mówi „źle” z rosnącym zadowoleniem. Nikt nie zapytał go, dlaczego nie używa różdżki. Wszyscy uczą się tak, jakby to było oczywiste.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "luna": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "spark",
+     "title": "Ktoś czwarty",
+     "text": "Luna trzyma swoją pierwszą zapaloną hubkę w słoiku, czarną i zwiniętą. Podpisała ją: „setne”. Łabędź oddał obie różdżki dopiero rano, wypolerowane, i do dziś odprowadza Was wzdłuż brzegu.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "luna": {
+        "trust": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-corridor",
+   "title": "Mapa bez korytarza",
+   "size": "medium",
+   "giver": "fred",
+   "summary": "Z mapy bliźniaków zniknął korytarz. Z zamku też, a oni jako jedyni pamiętają, że tam był.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Dziura w pergaminie",
+     "text": "„Patrz”, mówi Fred. George patrzy razem z nim, choć już widział. Na odręcznej mapie bliźniaków, tej, którą rysowali od pierwszej klasy, między czwartym a piątym piętrem jest puste miejsce. „Tu był korytarz z trzema zbrojami. Uciekaliśmy nim ze sto razy. Zapytaj kogokolwiek”. Pytasz. Nikt nie pamięta żadnego korytarza.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-corridor",
+           "ending": "harry"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-corridor",
+           "ending": "teacher"
+          }
+         }
+        ]
+       },
+       "text": "„Ty znasz się na korytarzach”, mówi Fred, a George kiwa głową. „Był już taki jeden, zeszłego roku”. Na ich odręcznej mapie między czwartym a piątym piętrem zieje puste miejsce. „Tu stały trzy zbroje. Uciekaliśmy tędy ze sto razy”. Pytasz pięć osób. Nikt nie pamięta żadnego korytarza ani żadnych zbroi."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Idźcie tam, gdzie powinien być",
+       "desc": "Ściana też coś powie",
+       "result": "Ściana jest gładka i trochę zbyt nowa. George przykłada ucho. „Zbroje skrzypią”, mówi. „Słyszę Bertranda. Bertrand zawsze skrzypiał na trzy”. Fred klepie mur jak konia. „Trzymaj się, stary”.",
+       "next": "s2-wall",
+       "effects": {
+        "rel": {
+         "fred": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zbierz wszystko, co bliźniacy pamiętają",
+       "desc": "Zanim i oni zapomną",
+       "result": "Pamiętają kolor gobelinu, zapach i to, że trzeci kamień od lewej się rusza. O południu Fred nie jest już pewien gobelinu. Wieczorem George pyta: „Jaki Bertrand?”. Fred blednie tak, że widać piegi, których nikt nie widział.",
+       "next": "s2-memory",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "hermione": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-wall",
+     "location": "court",
+     "title": "Od zewnątrz",
+     "text": "Od strony dziedzińca widać okna czwartego piętra i piątego, a między nimi dwa okna, które nie należą do niczego. W jednym stoi zbroja i macha. „BERTRAND!”, wrzeszczy George. Zbroja kłania się. „On tam jest, a korytarza nie ma”, mówi Fred. Pierwszy raz widzisz, że żadnemu z nich nie jest do śmiechu.",
+     "choices": [
+      {
+       "title": "Zrób z okna drzwi",
+       "desc": "Bombarda? Nie. Reducto, ostrożnie",
+       "result": "Framuga ustępuje z westchnieniem. Do środka wpada światło i zamek jakby mruga: na ułamek sekundy wszyscy na dziedzińcu wiedzą, że był tam korytarz. Potem znów nie wiedzą. Bertrand trzyma się parapetu obiema rękawicami.",
+       "next": "s3",
+       "spell": "reducto",
+       "effects": {
+        "rel": {
+         "fred": {
+          "respect": 2
+         }
+        },
+        "moral": {
+         "law": -1
+        }
+       }
+      },
+      {
+       "title": "Opowiadajcie o korytarzu ludziom, głośno",
+       "desc": "Im więcej osób pamięta, tym mocniej istnieje",
+       "result": "Do kolacji historia o ucieczce przed Filchem ma cztery wersje i jednego smoka. Smok jest zmyślony, ale działa. W ścianie na czwartym piętrze pojawia się cienka szpara, a z niej wystaje kawałek gobelinu.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-memory",
+     "location": "library",
+     "title": "Świadkowie",
+     "text": "Hermiona zakłada kartotekę. „Jeśli zamek zapomina”, mówi, „to ktoś musi pamiętać na piśmie”. Fred dyktuje, George zaprzecza, a potem odwrotnie. O północy macie szesnaście stron i rysunek kamienia. Na ostatniej ktoś dopisał ręką, której nie znacie: „Przepraszam. Ręce mi drżą. Trzymam, jak mogę”.",
+     "choices": [
+      {
+       "title": "Odpiszcie pod spodem",
+       "desc": "„Trzymasz dobrze. Co pomaga?”",
+       "result": "Atrament schnie, blednie i układa się na nowo: „Światło. I kiedy ktoś chodzi”. Fred czyta to dwa razy. „Umiemy chodzić”, mówi. „To jest właściwie jedyna rzecz, za którą dostawaliśmy szlabany regularnie”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "fred": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zanieście kartotekę Dumbledore’owi",
+       "desc": "Szesnaście stron to dowód",
+       "result": "Dumbledore czyta wszystko, łącznie ze smokiem. „Bertrand”, mówi z namysłem. „Wysoki, na trzy?”. Bliźniacy wrzeszczą z radości. „Zapomniałem go we wtorek. Proszę, przypomnijcie mi go jeszcze raz, powoli”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "dumbledore": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Jak przywrócić korytarz",
+     "text": "Szpara w ścianie jest szeroka na dłoń. Można nią przejść, ale trzeba zdecydować jak. Bliźniacy mają kredę, pudło łajnobomb i plan. „Plan jest zły”, przyznaje George. „Ale jest nasz”, dodaje Fred. Za ścianą trzy zbroje stoją na baczność. Bertrand skrzypi na trzy.",
+     "choices": [
+      {
+       "title": "Przejdźcie tędy w sto osób",
+       "desc": "Marsz przez korytarz, którego nie ma",
+       "result": "Percy myśli, że to ewakuacja, i pilnuje porządku. Dzięki temu udaje się znakomicie. Przy setnej osobie ściana wzdycha i odsuwa się sama. Percy do dziś nie wie, w czym brał udział, i jest z siebie dumny.",
+       "next": "end:march",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Dorysuj go na mapie, atramentem",
+       "desc": "Bliźniacy kreślą, Ty podpisujesz",
+       "result": "Kiedy ostatnia kreska dotyka piątego piętra, po zamku idzie ciche „ach”, jak przy przypomnianym nazwisku. Bliźniacy nalegają, by w rogu mapy znalazł się Twój podpis. „Czwarty autor”, mówi Fred. „Trzeciego nie wymieniamy”.",
+       "next": "end:ink",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "fred": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zostawcie szparę tylko dla tych, co pamiętają",
+       "desc": "Korytarz też może mieć tajemnicę",
+       "result": "Umawiacie się na hasło, dzień i dyżur. Codziennie ktoś przechodzi, żeby korytarz nie poczuł się samotny. Bertrand dostaje szalik. Filch wie, udaje, że nie wie, i w poniedziałki zostawia tam świecę.",
+       "next": "end:gap",
+       "effects": {
+        "moral": {
+         "power": 1
+        },
+        "rel": {
+         "fred": {
+          "trust": 2
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "march",
+     "title": "Defilada",
+     "text": "Korytarz jest na miejscu i wszyscy twierdzą, że był tam zawsze. Tylko bliźniacy raz na tydzień przechodzą nim ze śpiewem, „na wszelki wypadek”. Bertrand wybija rytm. Na trzy.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "fred": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "ink",
+     "title": "Czwarty autor",
+     "text": "Mapa jest cała. W miejscu, gdzie była dziura, kreska jest trochę grubsza, jak blizna. Fred mówi, że to najładniejszy fragment. George mówi, że Fred się wzrusza. Fred mówi, że George kłamie.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "fred": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "gap",
+     "title": "Szpara",
+     "text": "Korytarz istnieje dla jedenastu osób, trzech zbroi i jednego kota. To najkrótsza droga na Eliksiry w całym zamku i jedyna, na której nikt się nigdy nie spieszy.",
+     "effects": {
+      "rel": {
+       "fred": {
+        "trust": 1
+       }
+      },
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-name",
+   "title": "Imię na wierzbowej korze",
+   "size": "medium",
+   "giver": "luna",
+   "summary": "Luna sprawdza, kto jeszcze wypadł zamkowi z pamięci. Lista jest dłuższa, niż powinna.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Ci, których nikt nie woła",
+     "text": "Luna chodzi po dziedzińcu z koszykiem kory. Na każdym kawałku jest imię. „To są ludzie, których w tym tygodniu nikt nie zawołał po imieniu”, tłumaczy. „Niektórych zapomniał zamek. Niektórych po prostu ludzie. Z zewnątrz to wygląda tak samo”. W koszyku jest dwadzieścia dziewięć imion. Jedno to Argus.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-ch3-names"
+        ]
+       },
+       "text": "„Pamiętam, jak wróciło moje”, mówi Luna i kładzie Ci na dłoni kawałek kory. „Od tamtej pory słyszę, komu brakuje”. Na każdym kawałku jest imię kogoś, kogo w tym tygodniu nikt nie zawołał. Niektórych zapomniał zamek, niektórych ludzie. W koszyku jest dwadzieścia dziewięć imion. Jedno to Argus."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Weź połowę koszyka",
+       "desc": "I zawołaj każdego osobno",
+       "result": "„Piętnaście dla Ciebie, bo umiesz głośniej”, decyduje Luna. Pierwsza osoba odwraca się tak gwałtownie, że wypuszcza książki. „Skąd wiesz, jak mam na imię?”, pyta. Nie brzmi to jak zarzut. Brzmi to jak święta.",
+       "next": "s2-call",
+       "effects": {
+        "rel": {
+         "luna": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, czy jej imię też tam było",
+       "desc": "Kto pyta za Lunę?",
+       "result": "Luna grzebie w koszyku bardzo dokładnie. „Trzy razy”, mówi. „Ale ja mam rzodkiewki, one trochę pomagają”. Patrzy na Ciebie jasno i spokojnie. „Nikt dotąd nie zapytał, kto zbiera moje”. W dłoni ma trzydziesty kawałek.",
+       "next": "s2-luna",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "luna": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-call",
+     "location": "hall",
+     "title": "Piętnaście imion",
+     "text": "Czternaście osób masz za sobą. Ktoś się rozpłakał, ktoś zaprosił Cię na partię gargulków, ktoś poprawił wymowę i zrobił to z ogromną przyjemnością. Został ostatni kawałek kory, sam środek listy. Argus Filch stoi na drabinie i skrobie wosk z żyrandola. Nikt nie mówi do niego „Argus”. Nikt nawet nie wie, czy wolno.",
+     "choices": [
+      {
+       "title": "„Dzień dobry, panie Argusie”",
+       "desc": "Trochę oficjalnie, trochę nie",
+       "result": "Drabina się chwieje. „Kto pozwolił”, zaczyna Filch i nie kończy. Skrobie dalej. Po chwili mówi do żyrandola: „Matka tak mówiła”. Kiedy odchodzisz, słyszysz, jak powtarza to sobie pod nosem, żeby sprawdzić, czy jeszcze pasuje.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytaj kotkę o zgodę",
+       "desc": "Pani Norris wie, co mu sprawi przykrość",
+       "result": "Kotka ogląda korę, wącha i zanosi mu ją w pysku na trzeci szczebel. Filch czyta. Długo. Potem chowa ją do kieszeni na piersi i warczy, że na podłodze jest pełno śmieci. Podłoga jest czysta.",
+       "next": "s3",
+       "effects": {
+        "rel": {
+         "luna": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-luna",
+     "location": "lake",
+     "title": "Trzydziesty kawałek",
+     "text": "Siedzicie na brzegu, a Luna obraca w palcach własną korę. Zgubiła już raz imię w protokole, buty, dwa razy książki. „Rzeczy się znajdują”, mówi. „Ludzie mówią, że mam pecha. Myślę, że oni mają pecha, bo nie wiedzą, gdzie ich rzeczy, a ja zawsze wiem, kogo pytać”. Milknie. „To smutne, kiedy się to powie na głos, prawda?”",
+     "choices": [
+      {
+       "title": "„Tak. Smutne”",
+       "desc": "Nie trzeba niczego poprawiać",
+       "result": "Luna kiwa głową i przez chwilę jest po prostu smutna, tak samo rzetelnie, jak bywa zdziwiona. Potem wyciera nos w rzodkiewkę. „Lepiej”, mówi. „Myślałam, że będziesz mnie pocieszać. Wszyscy tak robią i trzeba im potem dziękować”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "luna": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Wyryj jej imię w korze wierzby",
+       "desc": "Diffindo, płytko, za zgodą drzewa",
+       "result": "Wierzba nadstawia gałąź. Pięć liter, bez ozdób. „Drzewo ma bardzo dobrą pamięć”, zapewnia Luna, głaszcząc korę. „I nie robi kartkówek”. Tego wieczoru trzy osoby mówią jej „cześć, Luna” i żadna nie wie, skąd jej się to wzięło.",
+       "next": "s3",
+       "spell": "diffindo",
+       "effects": {
+        "rel": {
+         "luna": {
+          "trust": 1
+         }
+        },
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Co zrobić z koszykiem",
+     "text": "Koszyk jest pusty. „W przyszłym tygodniu znów będzie pełny”, mówi Luna. „Zawsze ktoś wypada”. Przy stole nauczycieli Flitwick, wzruszony i na dwóch poduszkach, pyta, czy szkoła może jakoś pomóc. Luna patrzy na Ciebie. „Czy to nadal będzie to samo, jeśli ktoś to zorganizuje?”",
+     "choices": [
+      {
+       "title": "Niech każdy stół ma swój koszyk",
+       "desc": "Bez list i bez dyżurnych",
+       "result": "W poniedziałek na każdym stole stoi koszyk. Nikt nie wydał polecenia. Ktoś sięga, czyta, rozgląda się i woła przez pół sali: „Ktoś zna Oswalda?”. Wstaje chłopak z drugiego końca, czerwony i zachwycony.",
+       "next": "end:baskets",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Zostawcie to między Wami dwojgiem",
+       "desc": "Zanim stanie się regulaminem",
+       "result": "„Miałam nadzieję, że tak powiesz”, mówi Luna. W piątki siadacie na schodach i wybieracie po pięć imion. Czasem do koszyka trafia ktoś, kogo wcale nie zapomniano. „Na zapas”, wyjaśnia Luna. „Ładnie, kiedy to jest na zapas”.",
+       "next": "end:two",
+       "effects": {
+        "rel": {
+         "luna": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Zanieście koszyk do krypty",
+       "desc": "Ktoś tam nie słyszał swojego od wieków",
+       "result": "„Jak masz na imię?”, pyta Luna drzwi. Pukanie gubi jeden takt. „Nie pamiętam”, odpowiada ktoś po namyśle. Luna wsuwa pod pieczęć pusty kawałek kory i ołówek. „To nie szkodzi”, mówi. „Poczekamy”.",
+       "next": "end:crypt",
+       "need": {
+        "flagsNone": [
+         "q-ch4-empty"
+        ],
+        "any": [
+         {
+          "quest": {
+           "id": "ch3",
+           "ending": "friends"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch3",
+           "ending": "teacher"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch3",
+           "ending": "secret"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "baskets",
+     "title": "Ktoś zna Oswalda?",
+     "text": "Oswald ma teraz czterech znajomych i przezwisko, którego się dorobił uczciwie. Koszyki stoją do dziś. Na dnie każdego ktoś napisał: „Luna”, tak żeby nigdy nie były puste.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "luna": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "two",
+     "title": "Piątkowe schody",
+     "text": "Nikt nie wie, dlaczego w piątki tak wiele osób słyszy na korytarzu swoje imię. Mówi się, że to zamek. Luna uważa, że to nie jest kłamstwo. „Zamek to głównie ludzie”, tłumaczy.",
+     "effects": {
+      "rel": {
+       "luna": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "crypt",
+     "title": "Czysta kora",
+     "text": "Kawałek kory wraca spod drzwi po tygodniu, z jedną literą, postawioną ręką kogoś, kto dawno nie pisał. To „O”. Luna wkłada go do koszyka, na sam wierzch, i mówi: „Dzień dobry, O.”",
+     "effects": {
+      "moral": {
+       "compassion": 1
+      },
+      "points": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-socks",
+   "title": "Skarpety na kamienie",
+   "size": "short",
+   "giver": "dobby",
+   "summary": "Zgredek usłyszał, że kamienie Obchodu marzną. Ma plan i czterdzieści osiem skarpet.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "flagsNone": [
+     "q-ch4-empty"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Dwanaście i na zapas",
+     "text": "Spod stołu wysuwa się wieża ze skarpet, a za nią Zgredek. „Zgredek słyszał, że kamienie stoją na mrozie i nikt im nie dziękuje!”, piszczy. „Zgredek robi na drutach od wtorku. Tylko że kamienie nie mają stóp, a Zgredek dowiedział się o tym dopiero przy czterdziestej ósmej”. Uszy opadają mu do ramion.",
+     "choices": [
+      {
+       "title": "„To ocieplacze na świece”",
+       "desc": "Nazwa rozwiązuje wiele spraw",
+       "result": "Zgredek zastyga. Zakłada skarpetę na świecę. Pasuje, jakby od początku o to chodziło. „Ocieplacze”, powtarza z nabożną czcią. „Zgredek jest WYNALAZCĄ”. Kłania się tak nisko, że wpada do wieży.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Powiększ jedną do rozmiaru kamienia",
+       "desc": "Engorgio, bardzo ostrożnie",
+       "result": "Skarpeta rośnie do rozmiaru namiotu, w paski, z jednym puszczonym oczkiem. Zgredek płacze ze szczęścia i próbuje w niej zamieszkać. Wynosicie ją we dwoje, a po drodze nakrywacie nią Percy’ego, zupełnie niechcący.",
+       "next": "s2",
+       "spell": "engorgio",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Zapytaj, dla kogo jest czterdziesta dziewiąta",
+       "desc": "Trzyma ją za plecami",
+       "result": "Zgredek czerwieni się aż po czubki uszu. „Ta jest dla tego, co puka”, szepcze. „Zgredek wie, jak to jest siedzieć za drzwiami, bo komuś się obiecało. Zgredek zrobił ją najcieplejszą”. Skarpeta jest zielona i bardzo krzywa.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "lake",
+     "title": "Kamień w paski",
+     "text": "Śnieg po kostki. Przy dwunastym kamieniu Zgredek stoi na Twoich ramionach i naciąga wełnę na omszały głaz. Zza drzew wychodzi Filch z latarnią. Widzi kamień w paski. Widzi Zgredka. Widzi pompon. Przez bardzo długą chwilę nikt się nie odzywa i nawet jezioro wygląda na zaniepokojone.",
+     "choices": [
+      {
+       "title": "„Niech pan dotknie. Jest ciepły”",
+       "desc": "Najlepszy argument to dowód",
+       "result": "Filch zdejmuje rękawicę i kładzie dłoń na wełnie. Trzyma ją tam dłużej, niż trzeba, żeby sprawdzić. „Pompon nieregulaminowy”, mówi. Poprawia pompon. „Przy siódmym zawsze wieje najgorzej. Tam dajcie dwie”.",
+       "next": "end:warm",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Oddaj mu ostatnią parę",
+       "desc": "Kamienie mogą poczekać, stopy nie",
+       "result": "Filch patrzy na skarpety, jakby mogły ugryźć. „To dla kamieni”, mówi. „Dla stróżów”, poprawia Zgredek i zasłania usta, przerażony własną śmiałością. Filch siada na pniu, zdejmuje but i odwraca się do Was plecami. Długo mu to zajmuje.",
+       "next": "end:pair",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "warm",
+     "title": "Dwie na siódmym",
+     "text": "Zimą wzdłuż brzegu jeziora stoi dwanaście pasiastych kamieni i na żadnym nie leży śnieg. Hogsmeade uznało to za sztukę i organizuje spacery. Zgredek oprowadza, w kapeluszu z trzech kapeluszy.",
+     "effects": {
+      "points": 2
+     }
+    },
+    {
+     "id": "pair",
+     "title": "Dla stróżów",
+     "text": "Filch nigdy o nich nie wspomniał. Ale kiedy siada na ławce i nogawka podjedzie mu do góry, widać pasek pomarańczowy i pasek fioletowy. Kuchnia od tamtej pory zostawia dla niego kakao, a on je wypija.",
+     "effects": {
+      "moral": {
+       "loyalty": 1
+      },
+      "points": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-bet",
+   "title": "Zakład o wszystko",
+   "size": "short",
+   "giver": "ron",
+   "summary": "Ron założył się z całym stołem, że w tym roku wygra Puchar Wasz dom. Albo jego. Sam już nie wie.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 4
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Tablica zakładów",
+     "text": "Ron prowadzi tablicę zakładów o Puchar Domów i wpadł w kłopoty z rachunków. „Obstawiłem Gryffindor”, tłumaczy szeptem, „ale potem Seamus dał lepszy kurs na Twój dom, więc obstawiłem też jego. A potem oba przeciwko”. Kładzie na stole woreczek. „Czyli jeżeli ktokolwiek wygra, jestem winien trzydzieści dwie czekoladowe żaby”.",
+     "choices": [
+      {
+       "title": "Policz to na spokojnie",
+       "desc": "Eliksir niepotrzebny, wystarczy kartka",
+       "result": "Rysujesz tabelkę. Wychodzi trzydzieści sześć. „To nie pomogło”, mówi Ron. „Pomogło”, odpowiadasz. „Teraz wiesz dokładnie, jak bardzo”. Ron opiera czoło o stół. Z sąsiedniego stołu Percy przygląda się tabelce z niepokojącym uznaniem.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "ron": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj zakład, który to wyrówna",
+       "desc": "Ostatni. Naprawdę ostatni",
+       "result": "„Podwójnie albo nic”, mówi Seamus. „O co?”. Rozglądacie się. Przy stole Hufflepuffu ktoś buduje wieżę z puddingu. „O to”, mówi Ron. Wieża ma już cztery piętra i patrzy na nią cała sala. Nikt nie oddycha.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "ron": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj Rona, czemu tak mu zależy",
+       "desc": "Na wygranej czy na czym?",
+       "result": "Ron skubie róg tablicy. „Bracia mieli odznaki, puchary, eksplozje”, mówi. „Pomyślałem, że jak będę miał rację w jednej rzeczy, takiej dużej, to ktoś o tym opowie w domu”. Wzrusza ramionami. „Zamiast tego będę miał żaby. Ujemne”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "ron": {
+          "trust": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Dzień spłaty",
+     "text": "Kolejka po żaby sięga drzwi. Ron ma w woreczku siedem i jedną nadgryzioną. Fred stoi pierwszy, z rachunkiem na pergaminie i czułym uśmiechem. „Rodzina ma pierwszeństwo”, mówi. Seamus stoi drugi. Na końcu stoi ktoś z pierwszego roku i trzyma swoją jedyną żabę, bo źle zrozumiał, kto komu.",
+     "choices": [
+      {
+       "title": "Niech Ron zapłaci opowieściami",
+       "desc": "Jedna żaba, jedna historia",
+       "result": "Ron opowiada o szachach, o pająku i o latającym samochodzie, z odgłosami. Przy trzeciej historii kolejka siada na podłodze. Przy dziesiątej nikt już nie pamięta o żabach. Fred zapomina się tak bardzo, że bije brawo.",
+       "next": "end:tales",
+       "effects": {
+        "rel": {
+         "ron": {
+          "trust": 1
+         }
+        },
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zrzućcie się wszyscy, którzy to znają",
+       "desc": "Bez wypominania",
+       "result": "Woreczek krąży i wraca cięższy. Nikt się nie przyznaje, kto dorzucił dziewięć. Pierwszoroczny kładzie swoją jedyną i Ron natychmiast mu ją oddaje, z odsetkami. „Bank zamknięty”, ogłasza i zmazuje tablicę rękawem.",
+       "next": "end:share",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "ron": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "tales",
+     "title": "Trzydzieści sześć historii",
+     "text": "W liście do domu Fred pisze: „Ron dziś przez dwie godziny trzymał całą salę. Nie wiem, po kim to ma”. Pani Weasley wiesza list w kuchni. Ron udaje, że nie wie, i pyta o to w każdej następnej kopercie.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "ron": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "share",
+     "title": "Bank zamknięty",
+     "text": "Na wytartej tablicy ktoś napisał kredą: „Ron W., wypłacalny”. Seamus oprawiłby ją w ramkę, gdyby było go stać. Ron nosi od tamtej pory jedną żabę w kieszeni, na wypadek, gdyby ktoś inny się przeliczył.",
+     "effects": {
+      "points": 1,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-essay",
+   "title": "Cudze zdanie",
+   "size": "medium",
+   "giver": "hermione",
+   "summary": "W wypracowaniu Hermiony jest zdanie, którego nie napisała. Jest lepsze od pozostałych i to ją przeraża.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 4
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Akapit czwarty",
+     "text": "Hermiona nie śpi od wczoraj, co widać po włosach. „Oddałam wypracowanie”, mówi. „Najwyższa ocena. Binns przeczytał na głos jedno zdanie. Jest piękne”. Podsuwa Ci pergamin i stuka w akapit czwarty. „Ja go nie napisałam. Nie pamiętam, żebym je skądś wzięła. A to znaczy, że albo oszukuję, albo oszalałam, i nie wiem, co wolę”.",
+     "choices": [
+      {
+       "title": "Zapytaj, co jest w tym zdaniu",
+       "desc": "Zanim zaczniecie szukać winnych",
+       "result": "„»Zamek pamięta tych, którzy go trzymali, a nie tych, którzy w nim rządzili«”, czyta. Głos jej się łamie na „trzymali”. „To nie jest nawet w stylu, w jakim myślę. Ja bym dodała przypis”.",
+       "next": "s2-text",
+       "effects": {
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Sprawdźcie wszystkie jej źródła",
+       "desc": "Czterdzieści jeden książek",
+       "result": "„Czterdzieści trzy”, poprawia Hermiona i pierwszy raz tego dnia się ożywia. Dzielicie stos na pół. O północy macie dwie kawy, siedem zakładek i pewność, że w żadnej książce tego nie ma. To ani trochę nie pomaga.",
+       "next": "s2-books",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "hermione": {
+          "respect": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Obejrzyj atrament w świetle różdżki",
+       "desc": "Lumos od spodu kartki",
+       "result": "Pod światło widać, że akapit czwarty jest starszy niż reszta. Dużo starszy. Atrament zbrązowiał i wsiąkł, jakby kartka czekała z tym zdaniem, aż ktoś dopisze resztę. „Kupiłam ją w tym tygodniu”, szepcze Hermiona.",
+       "next": "s2-text",
+       "spell": "light",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-text",
+     "location": "library",
+     "title": "Kto pisze w szkolnym papierze",
+     "text": "Bibliotekarka podaje Wam ryzę, z której pochodzi kartka. Pergamin robiono ze starych rejestrów, skrobanych i bielonych. „Oszczędność”, mówi sucho. „Od dwustu lat”. Hermiona gładzi czyste arkusze, jakby były żywe. Każdy z nich był kiedyś czyimś zdaniem. „Ktoś to napisał naprawdę”, mówi. „A potem wyskrobano go na moje wypracowanie”.",
+     "choices": [
+      {
+       "title": "Szukajcie następnych zdań w ryzie",
+       "desc": "Przy świecy, arkusz po arkuszu",
+       "result": "Do rana znajdujecie jedenaście słów, jedno „przepraszam” i rachunek za bochenki. Ręka jest wszędzie ta sama. „Prowadził dziennik”, mówi Hermiona. „Na służbie. Nudził się i patrzył. To najlepszy historyk, jakiego czytałam, a nie mamy nawet nazwiska”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytajcie Binnsa, czemu wybrał to zdanie",
+       "desc": "Czytał tysiące wypracowań",
+       "result": "Binns unosi się przez chwilę bez słowa. „Bo je znam”, mówi powoli. „Czytałem je, kiedy żyłem. W oryginale. Potem ktoś oddał rejestry na papier i nikt mnie nie zapytał”. Zdejmuje okulary, których nie potrzebuje od stu lat. „Dziękuję, panno Granger”.",
+       "next": "s3",
+       "effects": {
+        "mentor": {
+         "quill": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-books",
+     "location": "library",
+     "title": "Czterdzieści trzy książki",
+     "text": "W czterdziestej trzeciej książce nie ma zdania, ale jest puste miejsce: przypis, który odsyła do „rejestru, karta skrobana”. Hermiona patrzy na niego długo. „Ktoś wiedział”, mówi. „Ktoś to widział i napisał przypis donikąd, żeby chociaż przypis został”. Wyjmuje pióro, odkłada je i znowu wyjmuje. „A ja dostałam za to najwyższą ocenę”.",
+     "choices": [
+      {
+       "title": "Powiedz, że to nie jest oszustwo",
+       "desc": "Ale przemilczenie by nim było",
+       "result": "Hermiona zamyka oczy. „To najgorszy rodzaj zdania”, mówi. „Prawdziwe”. Przysuwa czysty arkusz, sprawdza go pod światło i dopiero wtedy zaczyna pisać: „Szanowny Panie Profesorze, w moim wypracowaniu jest coś, co do mnie nie należy”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "hermione": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Przypomnij jej, że reszta jest jej",
+       "desc": "Dziewiętnaście stron z dwudziestu",
+       "result": "„Dziewiętnaście i pół”, mówi odruchowo. Potem się śmieje, trochę mokro. „Wiesz, że sprawdziłam? Czy byłoby tak samo dobre bez tego zdania. Byłoby gorsze o jedno zdanie. To chyba tak już jest z dobrymi zdaniami”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "classroom",
+     "title": "Przypis donikąd",
+     "text": "Binns prosi, żeby wypracowanie trafiło do szkolnego archiwum. W rubryce „autor” jest miejsce na jedno nazwisko. Hermiona trzyma pióro nad kartką tak długo, że robi się kleks. „Jeśli wpiszę siebie, skłamię w jednym zdaniu”, mówi. „A jeżeli dopiszę kogoś bez nazwiska, uznają, że żartuję”.",
+     "choices": [
+      {
+       "title": "Wpiszcie: „H. Granger i nieznany stróż”",
+       "desc": "Rubryka musi się rozciągnąć",
+       "result": "Rubryka rozciąga się z trzaskiem, bo to jednak magiczny formularz. „»Nieznany stróż«”, czyta Binns i przesuwa się bliżej, przez katedrę. „Nareszcie. W tej szkole nieznani mają stanowczo za mało publikacji”.",
+       "next": "end:both",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "hermione": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Wytnijcie zdanie i oprawcie osobno",
+       "desc": "Należy mu się cała strona",
+       "result": "Wypracowanie traci pół punktu i Hermiona znosi to godnie, przez prawie cały wieczór. Zdanie wisi w czytelni, na wysokości oczu. Pod spodem jest tabliczka: „Autor poszukiwany”.",
+       "next": "end:frame",
+       "effects": {
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        },
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Ocalcie resztę ryzy przed wycieraniem",
+       "desc": "Dwieście arkuszy, ani jednego wypracowania",
+       "result": "Bibliotekarka oddaje ją bez pytania. Pół szkoły pisze odtąd na serwetkach, a na strychu Ravenclawu rośnie sterta odczytanych kart. Najczęściej powtarza się na nich zdanie: „W nocy spokój. Wieża cieknie”.",
+       "next": "end:ream",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "both",
+     "title": "Dwoje autorów",
+     "text": "W katalogu archiwum jest karta, której nikt nie umie poprawnie posortować: G jak Granger czy N jak Nieznany. Hermiona chodzi tam czasem sprawdzić. Za każdym razem leży pod inną literą i za każdym razem ją to cieszy.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "hermione": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "frame",
+     "title": "Autor poszukiwany",
+     "text": "Zdanie w ramce zna już na pamięć cała szkoła. Ktoś codziennie wyciera na nim kurz. Nikt nie widział kto, ale na brzegu ramki zostają odciski palców ubrudzonych woskiem.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "hermione": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "ream",
+     "title": "Wieża cieknie",
+     "text": "Z ocalonych kart składa się powoli dziennik kogoś, kto patrzył na zamek nocą i niczego nie chciał dla siebie. Hermiona nazywa go „naszym autorem”. Mówi o nim w czasie teraźniejszym i nie umie wyjaśnić dlaczego.",
+     "effects": {
+      "points": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "y2-night",
+   "title": "Nocny dyżur",
+   "size": "short",
+   "giver": "pomfrey",
+   "summary": "Pani Pomfrey ma jednego pacjenta za dużo i jedną parę rąk za mało. Pacjent jest bardzo trudny.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 4,
+    "flagsNone": [
+     "q-ch4-empty"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Pacjent, który nie choruje",
+     "text": "Pani Pomfrey łapie Cię przy schodach. „Filch”, mówi tonem, jakim inni mówią „powódź”. „Kolano zoperowane, zakaz wstawania i trzy ucieczki od śniadania. Uważa, że zdrowieją tylko ci, którzy nie mają co robić”. Wciska Ci do ręki dzwonek. „Jedna noc. Potrzebuję jednej nocy. Proszę go zatrzymać w łóżku. Nie obchodzi mnie jak”.",
+     "choices": [
+      {
+       "title": "Weź karty i dwa krzesła",
+       "desc": "Nudę da się leczyć",
+       "result": "„Nie gram”, mówi Filch. Gra. Oszukuje tak nieporadnie, że trzeba udawać, że się tego nie widzi. O północy jest Ci winien szesnaście świec i pierwszy raz od rana nie patrzy na drzwi.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Przynieś mu listę rzeczy, które ktoś zrobił",
+       "desc": "Schody, żyrandol, dwanaście świec",
+       "result": "Filch czyta listę z ołówkiem w ręku i szuka błędów. Znajduje jeden: „Piąty schodek zamiata się w lewo”. Poza tym milczy. Potem sprawdza podpisy. Przy świecach jest ich dziewiętnaście. Wygładza papier na kołdrze.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Podaj mu Eliksir Słodkiego Snu",
+       "desc": "Za wiedzą pani Pomfrey",
+       "result": "„Co to?”, pyta Filch podejrzliwie. „Coś na sen”, mówisz, bo tak jest uczciwie. Patrzy na fiolkę i na sufit. „Dwadzieścia siedem lat”, mruczy i wypija jednym haustem. Budzi się o drugiej, wypoczęty i zawstydzony.",
+       "next": "s2",
+       "potion": "sleep",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Druga w nocy",
+     "text": "O drugiej w nocy Filch siada na łóżku. „Słyszysz?”, pyta. Pukanie jest równe i ciche. „Kiedyś myślałem, że to rury. Potem, że to ja zwariowałem. Potem myślałem: dobrze, że ktoś jeszcze nie śpi”. Gniecie kołdrę w palcach, które nigdy nie trzymały różdżki. „Jak przestanę chodzić, pomyśli, że poszedłem”.",
+     "choices": [
+      {
+       "title": "Odpukaj razem z nim w ścianę",
+       "desc": "Laską, raz na cztery oddechy",
+       "result": "Filch uderza pierwszy, za mocno. Pukanie z dołu waha się i odpowiada. „No”, mówi Filch chrapliwie. „No, jestem. Leżę. Kolano”. Tłumaczy się rurom aż do trzeciej, a rury słuchają cierpliwie.",
+       "next": "end:knock",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Obiecaj, że ktoś pójdzie za niego co noc",
+       "desc": "I powiedz kto",
+       "result": "Wymieniasz nazwiska, a on przy każdym wydaje dźwięk, jakby wbijał gwóźdź. Przy Twoim nie wydaje żadnego. „Mech na ósmym”, mówi tylko. „Wiem”, odpowiadasz. Kładzie się. Śpi, zanim zdążysz zgasić lampę.",
+       "next": "end:list",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "knock",
+     "title": "Rozmowa przez rury",
+     "text": "Pani Pomfrey zastaje rano oboje śpiących: jedno w łóżku, drugie na krześle, laska między Wami. Nie budzi nikogo i odwołuje obchód lekarski. W karcie pacjenta wpisuje: „Rokowanie dobre. Ma z kim rozmawiać”.",
+     "effects": {
+      "points": 2
+     }
+    },
+    {
+     "id": "list",
+     "title": "Dyżury z nazwiskami",
+     "text": "Filch przeleżał w łóżku cały tydzień i nie zemdlał z nudów. Lista dyżurów wisi teraz w skrzydle szpitalnym, w ramce po dyplomie. Pani Pomfrey twierdzi, że dyplom i tak był krzywo napisany.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
