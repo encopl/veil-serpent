@@ -16,7 +16,7 @@ import {TALENTS,hasTalent,type TalentId} from './talents';
 /** Rozwój postaci: gracz widzi te progi, dlatego niespełniona opcja jest pokazana razem z powodem. */
 export type Growth={attr?:Partial<Record<Attribute,number>>;levelMin?:number;lessons?:Partial<Record<SubjectId,number>>;knowledge?:Partial<Record<SubjectId,number>>;practice?:Partial<Record<SubjectId,number>>;/** Wymaga znajomości czaru, także przy progu 0. */mastery?:Partial<Record<SpellId,number>>;talent?:TalentId;affinity?:Partial<Record<SpecId,number>>;mentorTrust?:Partial<Record<MentorId,number>>};
 /** Wszystkie pola naraz (AND). Alternatywy zapisuje `any`. */
-export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
+export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
 export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Acquaintance,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>};
 export type QuestChoice={title:string;desc:string;result:string;next?:string;fight?:{enemy:EnemyId;win:string;lose:string};need?:Condition;spell?:SpellId;effects?:QuestEffects};
 export type QuestStep={id:string;location:Location;title:string;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
@@ -61,7 +61,8 @@ function storyMet(p:Player,c:Condition):boolean{
   &&(!c.house||c.house.includes(p.house))&&(!c.flagsAll||c.flagsAll.every(f=>p.flags.includes(f)))&&(!c.flagsAny||c.flagsAny.some(f=>p.flags.includes(f)))
   &&(!c.flagsNone||!c.flagsNone.some(f=>p.flags.includes(f)))&&each(c.moral).every(([k,n])=>p.morals[k]>=n)
   &&(!c.quest||questRecord(p,c.quest.id)?.ending===c.quest.ending)
-  &&(!c.rel||(Object.entries(c.rel) as [Acquaintance,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>relationOf(p,who)[k]>=v)));
+  &&(!c.rel||(Object.entries(c.rel) as [Acquaintance,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>relationOf(p,who)[k]>=v)))
+  &&(!c.relMax||(Object.entries(c.relMax) as [Acquaintance,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>relationOf(p,who)[k]<=v)));
 }
 export const meets=(p:Player,c:Condition|undefined):boolean=>!c||(storyMet(p,c)&&!growthGaps(p,c).length&&(!c.any||c.any.some(x=>meets(p,x))));
 /** Powód niespełnienia: null, gdy warunek jest spełniony, `hidden`, gdy zdradziłby fabułę, a w pozostałych przypadkach tekst progów. */

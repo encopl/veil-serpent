@@ -650,6 +650,18 @@
           "location": "hall",
           "title": "Pytanie bez nazwiska",
           "text": "Dumbledore zaprasza Cię na spacer po pustej Wielkiej Sali. Idzie wolno i mówi o swoim dawnym znajomym, który miał coś bardzo cennego. „Najpierw on to trzymał”, opowiada. „Potem to trzymało jego. Nie zauważył, kiedy”. Klucz ciąży Ci w kieszeni. Dyrektor nie patrzy na nią. Patrzy bardzo uważnie na sufit.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "dumbledore": {
+                    "trust": 2
+                  }
+                }
+              },
+              "text": "„Tamte dwie kartki leżą nadal razem”, mówi Dumbledore, kiedy idziecie przez pustą Wielką Salę. „Zaglądam do nich. Dobrze zrobione”. Milknie na długość jednego stołu. „Wtedy to ja pokazałem coś Tobie. Dziś nie będę pytał, co masz w kieszeni. Opowiem Ci za to o kimś, kogo nikt nie zapytał”. Klucz ciąży."
+            }
+          ],
           "choices": [
             {
               "title": "Powiedz o swojej decyzji",

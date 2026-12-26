@@ -532,7 +532,7 @@
           "id": "s1",
           "location": "library",
           "title": "Rozbieżność w kronice",
-          "text": "Profesor Binns przechodzi przez regał i wskazuje dwie kroniki opisujące ten sam dawny spór. Jedna przypisuje zasługę prefektowi, druga wymienia grupę uczniów. Binns pragnie mieć jasne źródło, choć nie chce usuwać żadnej relacji.",
+          "text": "Binns wychodzi z regału z dwiema kronikami pod pachami, a raczej w pachach. W obu jest ten sam dawny spór. W jednej zażegnał go prefekt. W drugiej: „uczniowie”, bez nazwisk. „Uczyłem tej pierwszej”, mówi duch. „Dwieście lat. Dziś rano ktoś z tylnej ławki zapytał, skąd wiem”. Nie potrafi przestać o tym myśleć.",
           "choices": [
             {
               "title": "Porównaj daty i autorów",
@@ -809,6 +809,18 @@
           "location": "court",
           "title": "Warunki wyrównania",
           "text": "„Jutro, dziedziniec, bez nauczycieli”, czyta Harry z kartki. Pod spodem dwa podpisy: Seamus i Dean. Najlepsi przyjaciele, jeszcze w poniedziałek. Dean ocenił ćwiczenie Seamusa i napisał: „słabo”. „Nie wpisali nawet, kiedy się kończy”, mówi Harry i odwraca kartkę, jakby na drugiej stronie mogło być coś mądrzejszego.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "harry": {
+                    "trust": 2
+                  }
+                }
+              },
+              "text": "Harry siada obok i bez wstępu kładzie Ci kartkę na kolanach. „Jutro, dziedziniec, bez nauczycieli”. Seamus przeciw Deanowi. „Wszyscy mi mówią, żebym się nie wtrącał”, mówi. „Od Ciebie chcę prawdy. Powinienem?” Nie patrzy przy tym na kartkę. Poprzednim razem Twoja odpowiedź też nie była wygodna i dlatego przyszedł."
+            }
+          ],
           "choices": [
             {
               "title": "Ustal przedmiot sporu",
@@ -1086,6 +1098,43 @@
           "location": "court",
           "title": "Dwie stacje",
           "text": "Cedrik rozstawił dwa stanowiska do prób osłony i coś mu się nie podoba. Cho ma ćwiczyć przy murze, ale odbite zaklęcia z sąsiedniego toru lecą dokładnie tam. „Mogę nic nie mówić”, przyznaje Cedrik. „Mam pierwszy numer i świetny dzień”. Rozgląda się. „Tylko że to byłby jej czas, a nie mój”.",
+          "variants": [
+            {
+              "when": {
+                "any": [
+                  {
+                    "rel": {
+                      "cedric": {
+                        "trust": 1
+                      }
+                    }
+                  },
+                  {
+                    "quest": {
+                      "id": "v6-fair-win",
+                      "ending": "correct"
+                    }
+                  },
+                  {
+                    "quest": {
+                      "id": "v6-fair-win",
+                      "ending": "waive"
+                    }
+                  }
+                ]
+              },
+              "text": "„Popatrz i powiedz, że przesadzam”, prosi Cedrik zamiast powitania. Prosi właśnie Ciebie, bo wie już, że powiesz też wtedy, gdy nie przesadza. Stanowisko Cho stoi przy murze, a zaklęcia z sąsiedniego toru odbijają się prosto w nie. „Mam pierwszy numer”, dodaje. „Jeśli to zgłoszę, stracę kolejkę. Przesadzam?”"
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-fair-win",
+                  "ending": "hide"
+                }
+              },
+              "text": "Cedrik pokazuje Ci dwa stanowiska do prób osłony i mówi szybko, trochę za głośno: stanowisko Cho stoi w miejscu, w które odbijają się zaklęcia sąsiadów. „Tym razem zgłaszam to od razu”, zaznacza. „Bez względu na to, co ktoś mi doradzi”. Nie patrzy przy tym na Ciebie. Tabliczka z turnieju wciąż wisi nad wejściem."
+            }
+          ],
           "choices": [
             {
               "title": "Oceń rozmieszczenie stanowisk",
