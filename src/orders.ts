@@ -4,7 +4,7 @@ import type {Relation} from './engine';
 import type {PotionId} from './craft';
 import type {Acquaintance} from './social';
 export type OrderEffects={rel?:readonly (readonly [Acquaintance,keyof Relation,number])[];moral?:readonly (readonly [Moral,number])[]};
-export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
+export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2|3;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
 export const ORDERS=[
  {id:'ron-tonic',who:'ron',title:'Trening bez śniadania',monthFrom:0,potion:'tonic',n:1,pay:7,
   text:'Ron zaspał na śniadanie, a za godzinę ma latać. „Mam siedem sykli i pół kanapki. Kanapki nie oddam”.',
@@ -78,6 +78,31 @@ export const ORDERS=[
  {id:'y2-neville-wit',who:'mira',title:'Roślina, która pyta',year:2,monthFrom:7,potion:'wit',n:2,pay:28,
   text:'Neville przynosi doniczkę zza szopy. Wyrosła. „Ona się odwraca, kiedy ktoś kłamie. Sprawdziłem na sobie. Potrzebuję głowy na cały wieczór, a najlepiej dwóch głów”.',
   paid:{result:'Neville płaci i zamyka się w szklarni. Rano na tabliczce przy doniczce jest nazwa, długa i łacińska, a w niej jego nazwisko.',rel:[['mira','respect',3]]},
-  gift:{label:'Druga głowa będzie Twoja',result:'O północy macie jedenaście zapisanych stron i roślinę, która śpi zwrócona w Waszą stronę. „Chyba nam wierzy”, szepcze Neville.',rel:[['mira','trust',3]]}}
+  gift:{label:'Druga głowa będzie Twoja',result:'O północy macie jedenaście zapisanych stron i roślinę, która śpi zwrócona w Waszą stronę. „Chyba nam wierzy”, szepcze Neville.',rel:[['mira','trust',3]]}},
+ // Trzeci rok.
+ {id:'y3-ginny-vigor',who:'ginny',title:'Trening przed świtem',year:3,monthFrom:0,potion:'vigor',n:1,pay:18,
+  text:'Ginny ma kluczyki do szatni i plan, o którym nie wie nikt poza Tobą. „Godzina przed wszystkimi. Codziennie. Potrzebuję tylko, żeby ręce przestały spać dłużej niż reszta”.',
+  paid:{result:'Ginny płaci i wypija porcję na stojąco. Po tygodniu drużyna zauważa, że znicz jakby zwolnił. Znicz nie zwolnił.',rel:[['ginny','respect',2]]},
+  gift:{label:'Przyjdź na ten trening',result:'O piątej rano boisko jest szare i całe Wasze. Ginny lata, a Ty liczysz okrążenia na głos. Przy dwudziestym wschodzi słońce i żadne z Was nic nie mówi, bo i po co.',rel:[['ginny','trust',3]],moral:[['loyalty',1]]}},
+ {id:'y3-cho-calm',who:'cho',title:'Głos przed meczem',year:3,monthFrom:1,potion:'calm',n:1,pay:20,
+  text:'Cho ma przemówić do drużyny i od wczoraj ćwiczy przed lustrem. „Lustro mówi, że mam nie zaczynać od przeprosin. Nawet lustro”.',
+  paid:{result:'Cho płaci, wypija pół i mówi trzy zdania. Żadne nie jest przeprosinami. Drugie pół oddaje obrońcy, który jest zielony na twarzy.',rel:[['cho','respect',2]]},
+  gift:{label:'Posłuchaj jej próby do końca',result:'Za czwartym razem Cho zapomina, że słuchasz, i mówi to, co naprawdę myśli. Zapada cisza. „To. To powiem”. Fiolka zostaje na parapecie, pełna.',rel:[['cho','trust',3]],moral:[['honesty',1]]}},
+ {id:'y3-fred-boils',who:'fred',title:'Reklamacja klienta',year:3,monthFrom:2,potion:'boils',n:2,pay:24,
+  text:'Fred kładzie na stole fiolkę, w której coś chichocze. „Produkt działa bez zarzutu. Zarzuty ma klient. A właściwie jego nos. Oba nosy”.',
+  paid:{result:'Fred płaci z pudełka z napisem „nieprzewidziane, ale spodziewane”. Klient wraca po tygodniu i prosi o jeszcze jedną sztukę.',rel:[['fred','respect',2]]},
+  gift:{label:'Pomóż napisać uczciwą etykietę',result:'„Może powodować nosy”, dyktujesz. Fred zapisuje, skreśla i zapisuje znowu. Sprzedaż rośnie dwukrotnie. George każe oprawić etykietę.',rel:[['fred','trust',3]],moral:[['honesty',1]]}},
+ {id:'y3-cedric-wiggen',who:'cedric',title:'Mały pechowiec',year:3,monthFrom:3,potion:'wiggen',n:1,pay:20,
+  text:'Cedrik niesie na barana pierwszorocznego, który spadł z miotły, a potem ze schodów w drodze do skrzydła szpitalnego. „Pani Pomfrey ma dziś siedmiu takich. Pomyślałem, że spróbuję u Ciebie”.',
+  paid:{result:'Cedrik płaci, a mały pije i pyta, czy blizna zostanie. Kiedy słyszy, że nie, wygląda na rozczarowanego. Cedrik rysuje mu ją atramentem.',rel:[['cedric','respect',2]]},
+  gift:{label:'Zostań, aż przestanie się bać',result:'Mały opowiada całą trasę lotu, metr po metrze. Przy opisie upadku już się śmieje. Tydzień później macha do Was z miotły, bardzo nisko i bardzo prosto.',rel:[['cedric','trust',3]],moral:[['compassion',1]]}},
+ {id:'y3-hermione-sleep',who:'hermione',title:'Punkt trzynasty: sen',year:3,monthFrom:5,potion:'sleep',n:1,pay:22,
+  text:'Hermiona ma pod oczami cienie w kolorze atramentu. „W moim rozkładzie odpoczynku jest błąd. Odpoczynek się nie zmieścił. Nie pytaj, jak to wyszło, sprawdzałam trzykrotnie”.',
+  paid:{result:'Hermiona płaci, śpi jedenaście godzin i budzi się oburzona. Potem poprawia rozkład. Sen dostaje własną kolumnę i kolor.',rel:[['hermione','respect',2]]},
+  gift:{label:'Skreśl jej trzy punkty z listy',result:'Hermiona patrzy na skreślenia jak na zbrodnię. Potem długo szuka argumentu i żadnego nie znajduje. Zasypia nad kartką, zanim zdąży podziękować. Fiolka jest już niepotrzebna.',rel:[['hermione','trust',3]],moral:[['compassion',1]]}},
+ {id:'y3-harry-wit',who:'harry',title:'Mapa z dziurą',year:3,monthFrom:7,potion:'wit',n:1,pay:26,
+  text:'Harry rozkłada stary plan zamku i pokazuje miejsce, w którym dwa korytarze się nie schodzą. „Patrzę na to od miesiąca. Potrzebuję głowy, która widzi, a nie tylko patrzy. Może być moja, tylko lepsza”.',
+  paid:{result:'Harry płaci i siedzi nad planem do nocy. Dziura okazuje się schowkiem na miotły, w którym od lat nikt nie sprzątał. „Też odkrycie”, mówi z godnością.',rel:[['harry','respect',2]]},
+  gift:{label:'Przejdźcie te korytarze razem',result:'Mierzycie krokami, on z jednej strony, Ty z drugiej. Spotykacie się przy schowku na miotły i długo nie możecie przestać się śmiać. Eliksir zostaje na wypadek prawdziwej tajemnicy.',rel:[['harry','trust',3]],moral:[['loyalty',1]]}}
 ] as const satisfies readonly Order[];
 export type OrderId=typeof ORDERS[number]['id'];
