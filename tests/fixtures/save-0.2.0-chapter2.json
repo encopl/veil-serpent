@@ -1,0 +1,117 @@
+{
+  "format": "veil-save",
+  "version": 1,
+  "player": {
+    "schema": 1,
+    "id": "00000000-0000-4000-8000-000000000020",
+    "name": "Rowan Ashford",
+    "portrait": 1,
+    "house": "veyr",
+    "origin": "ordinary",
+    "wand": "ash",
+    "level": 4,
+    "xp": 20,
+    "points": 5,
+    "attrs": {
+      "power": 3,
+      "control": 7,
+      "mind": 4,
+      "resolve": 3,
+      "empathy": 3,
+      "perception": 4
+    },
+    "morals": {
+      "compassion": 5,
+      "ambition": 0,
+      "honesty": 13,
+      "loyalty": 3,
+      "cruelty": 0,
+      "law": 2,
+      "power": 0,
+      "sacrifice": 4
+    },
+    "rels": {
+      "mira": {
+        "trust": 8,
+        "respect": 0,
+        "fear": 0
+      },
+      "dorian": {
+        "trust": 0,
+        "respect": 1,
+        "fear": 0
+      },
+      "warden": {
+        "trust": 11,
+        "respect": 7,
+        "fear": 0
+      }
+    },
+    "hp": 45,
+    "mana": 35,
+    "coins": 27,
+    "time": 16,
+    "location": "crypt",
+    "stage": 10,
+    "route": "honest",
+    "spells": {
+      "spark": 10,
+      "ward": 0,
+      "light": 0,
+      "mend": 0,
+      "silence": 0,
+      "bind": 0,
+      "unlock": 0,
+      "repair": 15,
+      "levitate": 0
+    },
+    "flags": [
+      "library-study",
+      "lesson",
+      "utility-lesson",
+      "crypt-open",
+      "house-virtue",
+      "reported",
+      "peaceful",
+      "council-truth",
+      "investigate-open",
+      "register-restored",
+      "chapter2-truth"
+    ],
+    "items": {
+      "robe": 1,
+      "tonic": 1,
+      "book": 1
+    },
+    "combat": null,
+    "journal": [
+      "Dowody przekazano profesorowi. Hogwart może przygotować ochronę.",
+      "Osiągnięto poziom 4.",
+      "Reparo przywróciło zapis dawnego ostrzeżenia.",
+      "Profesor udostępnił zniszczony rejestr pieczęci.",
+      "Opowiedziałeś profesorowi o echem pieczęci.",
+      "Wcześniejsza uczciwość owocuje zaufaniem nauczycieli.",
+      "Pieczęć zamknięta dzięki zrozumieniu wzoru.",
+      "Osiągnięto poziom 3.",
+      "Powiadomiono profesora Rooka o niebezpieczeństwie. Osłabił pieczęć.",
+      "Atlas osłon zwiększył kontrolę.",
+      "Odpoczynek w komnacie.",
+      "Pomogłeś we własnym domu. Zdobyto 10 punktów domu.",
+      "Znak z biblioteki otworzył zejście pod wieżą.",
+      "Ukończono lekcję zaklęć użytkowych.",
+      "Poznano: Wingardium Leviosa",
+      "Poznano: Reparo",
+      "Poznano: Alohomora",
+      "Ukończono lekcję kontroli.",
+      "Osiągnięto poziom 2.",
+      "Poznano: Expelliarmus",
+      "Studium zaklęć ujawniło Silencio.",
+      "Poznano: Silencio",
+      "Pomogłeś Mirze i usłyszałeś o tajemniczej runie.",
+      "Poznano: Episkey",
+      "Profesor Rook polecił Ci zbadać zaginioną księgę.",
+      "Przybycie do Hogwartu."
+    ],
+    "updated": 1766700000000
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "format": "veil-save",
+  "version": 1,
+  "player": {
+    "schema": 1,
+    "id": "00000000-0000-4000-8000-000000000021",
+    "name": "Iris Vane",
+    "portrait": 2,
+    "house": "sol",
+    "origin": "wanderer",
+    "wand": "yew",
+    "level": 2,
+    "xp": 49,
+    "points": 2,
+    "attrs": {
+      "power": 5,
+      "control": 3,
+      "mind": 4,
+      "resolve": 3,
+      "empathy": 4,
+      "perception": 3
+    },
+    "morals": {
+      "compassion": 0,
+      "ambition": 3,
+      "honesty": 0,
+      "loyalty": 0,
+      "cruelty": 2,
+      "law": -5,
+      "power": 7,
+      "sacrifice": 0
+    },
+    "rels": {
+      "mira": {
+        "trust": 0,
+        "respect": 1,
+        "fear": 6
+      },
+      "dorian": {
+        "trust": 4,
+        "respect": 2,
+        "fear": 0
+      },
+      "warden": {
+        "trust": -7,
+        "respect": 0,
+        "fear": 0
+      }
+    },
+    "hp": 21,
+    "mana": 10,
+    "coins": 25,
+    "time": 6,
+    "location": "crypt",
+    "stage": 6,
+    "route": "shadow",
+    "spells": {
+      "spark": 6,
+      "ward": 0,
+      "light": 0,
+      "bind": 0,
+      "veil": 12
+    },
+    "flags": [
+      "crypt-open",
+      "dark-used",
+      "shadow-defeated",
+      "dark-exposed"
+    ],
+    "items": {
+      "robe": 1,
+      "tonic": 1
+    },
+    "combat": null,
+    "journal": [
+      "Profesorowie wykryli ślad klątwy. Przyznano szlaban i odjęto punkty domu.",
+      "Pokonano Cień pieczęci.",
+      "Przyjąłeś wiedzę od Głosu. Runy rozpoznały Twoje piętno.",
+      "Osiągnięto poziom 2.",
+      "Poznano: Crucio",
+      "Znak z biblioteki otworzył zejście pod wieżą.",
+      "Zawarłeś układ z Dorianem. Profesor Rook o nim nie wie.",
+      "Poznano: Expelliarmus",
+      "Profesor Rook polecił Ci zbadać zaginioną księgę.",
+      "Przybycie do Hogwartu."
+    ],
+    "updated": 1766700000000
+  }
+}

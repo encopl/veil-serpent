@@ -1,9 +1,29 @@
-# Raport QA 0.2.0
+# Raport QA 0.3.0
 
-- TypeScript i Vite: build produkcyjny poprawny.
-- Vitest: 22/22 testów silnika.
-- Playwright/Chromium i WebKit: 393×852, dotyk, tworzenie postaci Ravenclaw, przejście obu rozdziałów, wydarzenie domu, relacje, automatyczny zapis, restart offline pod aktywnym service workerem, eksport/import do osobnego slotu, brak błędów JS i poziomego przewijania.
-- Testy silnika: 4 osobne wydarzenia domów, jednorazowość nagród, ograniczenia czarów, legalna/sekretna/przyjacielska ścieżka rozdziału II, rzeczywiste zwycięstwo z użyciem Crucio oraz późniejszy szlaban i jego odpracowanie, legalność zapisów i stabilne ID z 0.1.0.
-- Na realnych urządzeniach i w trybie PWA dodanej do ekranu głównego nie testowano.
-- Nie przeprowadzono pełnego audytu balansu kampanii ani testów każdej sekwencji w UI.
-- Zasoby lokalne są w pre-cache, nie ma zewnętrznych aplikacji, fontów ani API wymaganych podczas rozgrywki.
+## Stan bazowy 0.2.0 (426196d), sprawdzony przed zmianami
+- Vitest 22/22, TypeScript i build: PASS.
+- Playwright/Chromium: FAIL na kroku restartu offline. Serwer wysyłał `Vary: Origin`, a skrypt i style mają atrybut `crossorigin`, więc service worker nie znajdował ich w cache i gra otwierała się pusta. Naprawione przez `ignoreVary` w scripts/pwa.mjs.
+
+## Wersja 0.3.0
+- TypeScript i build Vite: PASS.
+- Vitest: 56/56 (22 dotychczasowe bez zmian i 34 nowe).
+- Playwright/Chromium 393×852 z dotykiem: PASS pod adresem głównym i pod ścieżką `/veil-serpent/`. Zakres: oba rozdziały, wydarzenie domu, restart offline, eksport/import, zapis 0.2.0, plan, lekcja przerwana i wznowiona, oba egzaminy, Puchar Domów, trzy nowe lokacje, brak błędów JS i przewijania poziomego.
+- Aktualizacja 0.2.0 → 0.3.0 pod tym samym adresem (test ręcznie uruchomionym skryptem w Chromium): baza IndexedDB bez zmian, stary cache usunięty, start offline działa.
+- WebKit: uruchamiany w GitHub Actions; wynik podaje Pull Request. Lokalnie silnik był niedostępny.
+
+## Zapisy testowe
+- `save-0.2.0-*.json` wygenerował niezmieniony silnik 0.2.0.
+- `save-0.1.0-chapter1.json` jest rekonstrukcją: kodu 0.1.0 nie ma w repozytorium. Zawiera wyłącznie rozdział I i dawne nazewnictwo dziennika.
+
+## Symulacja Pucharu Domów (4000 tabel na wiersz)
+| Wkład gracza | −25 | 0 | 30 | 60 | 100 | 120 |
+|---|---|---|---|---|---|---|
+| Zwycięstwa | 13% | 27% | 47% | 67% | 89% | 95% |
+
+## Nie sprawdzono
+- Fizyczny iPhone i Android, w tym PWA na ekranie głównym.
+- Pełny balans kampanii i każda kombinacja scen w UI.
+
+## Znane ryzyka
+- `npm audit` zgłasza 3 podatności w narzędziach testowych (Vitest i jego zależności). Nie trafiają do gry; naprawa wymaga zmiany głównej wersji Vitest.
+- Ilustracje trzech nowych sal są autorskie, lecz prostsze niż malarskie tła z 0.2.0.
