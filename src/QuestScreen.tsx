@@ -29,10 +29,10 @@ export function QuestList({p,go}:{p:Player;go:(l:Location)=>void}){
  return <>{active.length>0&&<><h3>Questy w toku</h3>{active.map(q=>row(q,questScene(p,q)!.title))}</>}{open.length>0&&<><h3>Ktoś Cię szuka</h3>{open.slice(0,OFFERS).map(fresh)}{open.length>OFFERS&&<details className="training more-quests"><summary>Pozostałe sprawy ({open.length-OFFERS})</summary>{open.slice(OFFERS).map(fresh)}</details>}</>}</>;
 }
 const STATUS:[JournalStatus,string][]=[['active','W toku'],['available','Czekają'],['finished','Ukończone']];
-const EMPTY:Record<JournalStatus,string>={active:'Żadna sprawa nie jest teraz w toku. Zajrzyj do tych, które czekają.',available:'Nikt Cię teraz nie szuka. Nowe sprawy pojawią się z czasem.',finished:'Jeszcze żadna sprawa nie ma zakończenia.'};
+const EMPTY:Record<JournalStatus,string>={active:'Żadna sprawa nie jest teraz w toku.',available:'Nikt Cię teraz nie szuka. Nowe sprawy pojawią się z czasem.',finished:'Jeszcze żadna sprawa nie ma zakończenia.'};
 /** Dziennik questów. Otwieranie, filtrowanie i śledzenie nie zużywa pory dnia. */
 export function QuestJournal({p,go,track}:{p:Player;go:(l:Location)=>void;track:(id:string)=>void}){
- const [status,setStatus]=useState<JournalStatus>(countBy(p,'active')||!countBy(p,'available')?'active':'available'),[category,setCategory]=useState<Category|'all'>('all');
+ const [status,setStatus]=useState<JournalStatus>((['active','available','finished'] as const).find(s=>countBy(p,s))??'active'),[category,setCategory]=useState<Category|'all'>('all');
  if(!STATUS.some(([s])=>countBy(p,s)))return null;
  const list=journal(p,{status,category}),tracked=trackedQuest(p)?.id,present=(Object.keys(CATEGORIES) as Category[]).filter(c=>countBy(p,status,c)>0);
  return <><h2>Questy</h2><div className="segments three" role="tablist" aria-label="Stan questów">{STATUS.map(([s,label])=><button key={s} role="tab" aria-selected={status===s} className={status===s?'active':''} onClick={()=>{setStatus(s);setCategory('all')}}>{label} ({countBy(p,s)})</button>)}</div>
