@@ -1,4 +1,4 @@
-# Veil of the Serpent · v0.8.0
+# Veil of the Serpent · v0.9.0
 
 Grywalne dwa oryginalne rozdziały nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -22,9 +22,10 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
 - 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
-- 56 questów z rozgałęzieniami i 189 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
+- 62 questy z rozgałęzieniami i 207 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
 - Osobne zaufanie, respekt i strach każdej osoby oraz dziennik ze śledzeniem, kategoriami i filtrami.
 - 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
+- Miejsca poza zamkiem: Hogsmeade w weekendy, skraj Zakazanego Lasu i brzeg jeziora. Pięć wyjazdów z wybranym towarzyszem i 15 pamiątek.
 - Alchemia z obserwacją kociołka: 9 składników, 7 receptur, 12 jednorazowych zamówień, 6 rzeczy do noszenia i eliksiry używane w walce oraz w questach.
 - Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami; 12 przeciwników i boss o trzech obliczach. Każde spotkanie fabularne ma wyjścia bez walki.
 - Cały rok szkolny: 6 przedmiotów, 30 lekcji, egzaminy z poprawkami, Puchar Domów, 16 wydarzeń, 6 zajęć specjalizacyjnych, 4 wyzwania, turniej pojedynków i misja „Druga pieczęć”.
@@ -33,7 +34,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - Wiele zapisów w Dexie/IndexedDB, automatyczny zapis, import/eksport JSON, zgodność z zapisami od 0.1.0.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
-`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-0.8.0.md](docs/RAPORT-0.8.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
+`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią i wyjazdami, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-0.9.0.md](docs/RAPORT-0.9.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
 
 ## Architektura
 
@@ -41,6 +42,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - src/quests.ts — silnik questów z pakietów content/quests; src/questCheck.ts — walidator danych używany w buildzie i testach.
 - src/spellcraft.ts — jedyne miejsce, które nadaje zaklęcia; progi w content/spell-progression.json.
 - src/questContract.ts, scripts/freeze.mjs — zamrożony kontrakt wydanych questów.
+- src/travel.ts, src/trips.ts, src/TravelScreen.tsx — otwarcie miejsc, zgoda, wyjazdy, herbata i pamiątki.
 - src/craft.ts, src/orders.ts, src/CraftScreen.tsx — składniki, warzenie, zamówienia, wyposażenie i ich ekrany.
 - src/social.ts, src/reactions.ts, src/RelationsScreen.tsx — relacje z osobami, ostatnie reakcje i ich ekran.
 - src/questJournal.ts, src/QuestScreen.tsx — kolejność, kategorie, śledzenie i dziennik questów.

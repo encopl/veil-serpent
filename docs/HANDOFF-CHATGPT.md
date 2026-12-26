@@ -1,6 +1,6 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 26 grudnia 2026, wersja 0.8.0 (czeka na akceptację Enco, opublikowana jest 0.7.0). Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. Starsze dokumenty `HANDOFF-*` są archiwum.
+Stan na 26 grudnia 2026, wersja 0.9.0 (0.8.0 i 0.9.0 czekają na wspólną publikację po 1 stycznia 2027 za zgodą Enco, opublikowana jest 0.7.0). Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. Starsze dokumenty `HANDOFF-*` są archiwum.
 
 - Gra: https://encopl.github.io/veil-serpent/
 - Repozytorium: https://github.com/encopl/veil-serpent
@@ -21,11 +21,12 @@ Mobilna gra fabularna w przeglądarce, po polsku, bez serwera i bez internetu. G
 | 0.6.0 | 16 questów zależnych od rozwoju i wcześniejszych decyzji, walidator treści, symulacja roku |
 | 0.7.0 | Pierwsze 40 questów napisane od nowa i rozgałęzione, zastosowania wszystkich 22 czarów pierwszego roku, relacje z każdą osobą, dziennik ze śledzeniem |
 | 0.8.0 | Alchemia, 12 zamówień na eliksiry, kram, 6 rzeczy do noszenia, eliksiry jako wybory w 8 questach |
+| 0.9.0 | Hogsmeade, skraj Zakazanego Lasu i brzeg jeziora, zgoda na wyjścia, 5 wyjazdów z towarzyszem, pamiątki, 6 questów poza zamkiem |
 
 - **Czas:** dzień ma 4 pory, miesiąc szkolny to 7 dni, a rok od września do czerwca ma 280 pór. Jeden wybór w queście zajmuje jedną porę. Nic nie zależy od prawdziwego zegara.
 - **Zaklęcia:** nowa postać zna tylko Lumos. Pozostałe poznaje przez lekcje i ćwiczenia według `content/spell-progression.json`. Quest nigdy nie uczy zaklęcia.
 - **Relacje:** każda osoba ma własne zaufanie, respekt i strach. Dziennik pokazuje jej ostatnią istotną reakcję.
-- **Raport z liczbami:** [RAPORT-0.8.0.md](RAPORT-0.8.0.md), wcześniejszy: [RAPORT-0.7.0.md](RAPORT-0.7.0.md).
+- **Raport z liczbami:** [RAPORT-0.9.0.md](RAPORT-0.9.0.md), wcześniejsze: [0.8.0](RAPORT-0.8.0.md), [0.7.0](RAPORT-0.7.0.md).
 
 ### Fabuła główna
 
@@ -39,10 +40,9 @@ Mobilna gra fabularna w przeglądarce, po polsku, bez serwera i bez internetu. G
 
 Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Przygotuj plan dopiero po decyzji Enco.
 
-1. **Redakcja prozy 0.7.0 i 0.8.0.** Nowe teksty czytał dotąd tylko Claude. Najcenniejsza pomoc to lista konkretnych zdań do poprawy z podaniem questa i sceny. Teksty wolno zmieniać bez ryzyka dla zapisów.
-2. **0.9.0: wyjazdy i nowe miejsca**, w tym czas poza szkołą.
-3. **1.0.0: drugi rok nauki.** Wymaga planu lekcji, nowych zaklęć, przeniesienia postaci i osobnego projektu fabuły.
-4. **Dalszy ciąg zakończeń, których jeszcze nic nie czyta:** wszystkie zakończenia `sealed`, `shared`, `kept`, `mark` i `memories`, trzy z `reputation` (`rebuild`, `distance`, `watch`), `v6-headmaster/own` i `v6-stone/public`. To naturalne wejścia do drugiego roku.
+1. **Redakcja prozy od 0.7.0 do 0.9.0.** Nowe teksty czytał dotąd tylko Claude. Najcenniejsza pomoc to lista konkretnych zdań do poprawy z podaniem questa i sceny. Teksty wolno zmieniać bez ryzyka dla zapisów.
+2. **1.0.0: drugi rok nauki.** Wymaga planu lekcji, nowych zaklęć, przeniesienia postaci i osobnego projektu fabuły.
+3. **Dalszy ciąg zakończeń, których jeszcze nic nie czyta:** wszystkie zakończenia `sealed`, `shared`, `kept`, `mark` i `memories`, trzy z `reputation` (`rebuild`, `distance`, `watch`), `v6-headmaster/own` i `v6-stone/public`. To naturalne wejścia do drugiego roku.
 
 **Zamknięte tematy.** Nauka na lekcjach jako pierwsza sesja czaru została zbadana i Claude zaleca ją odrzucić ([wyniki](EKSPERYMENT-NAUKA-0.7.0.md)). Ścieżka fabularna poznaje 5–6 czarów, bo oddaje czas questom. Nie proponuj obniżania progów nauki bez decyzji Enco.
 
@@ -89,9 +89,9 @@ Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Przygotuj pla
 
 ## 4. Format danych
 
-Pakiet to plik `content/quests/pakiet-NN.json`: `{"package": 15, "quests": [ … ]}`. Pakiety 01–14 są zajęte. Nieznane pole, literówka lub zły identyfikator zatrzymują budowanie gry.
+Pakiet to plik `content/quests/pakiet-NN.json`: `{"package": 15, "quests": [ … ]}`. Pakiety 01–15 są zajęte. Nieznane pole, literówka lub zły identyfikator zatrzymują budowanie gry.
 
-- **Quest:** `id`, `title`, `size` (`short`, `medium`, `long`), `giver`, `summary`, `start` (warunek), `first`, opcjonalnie `entries`, `steps`, `endings`, opcjonalnie `notes`. Identyfikator jest niezmienny. Dla następnej wersji użyj przedrostka `v7-`.
+- **Quest:** `id`, `title`, `size` (`short`, `medium`, `long`), `giver`, `summary`, `start` (warunek), `first`, opcjonalnie `entries`, `steps`, `endings`, opcjonalnie `notes`. Identyfikator jest niezmienny. Dla następnej wersji użyj przedrostka `v8-`.
 - **`entries`:** lista `{"when": warunek, "step": "id sceny"}`. Pierwszy spełniony wpis zastępuje `first`.
 - **Scena:** `id`, `location`, `title`, `text`, opcjonalnie `variants` (lista `{"when": warunek, "text": "…"}`, wygrywa pierwszy spełniony), `choices`.
 - **Wybór:** `title`, `desc`, `result`, `next` albo `fight`, opcjonalnie `need` (warunek), `spell`, `potion`, `effects`. `potion` zużywa jedną porcję eliksiru i, tak jak `spell`, zawsze pokazuje wybór z powodem blokady. `next` to id sceny lub `"end:<id zakończenia>"`.
@@ -133,7 +133,7 @@ Nowa flaga ma postać `q-<id questa>-<nazwa>`. Ktoś musi ją czytać albo `note
 
 - **Osoby (`giver`):** `mira` Neville, `dorian` Draco, `rook` Lupin, `marrin` Flitwick, `wray` McGonagall, `brant` Sprout, `crewe` Snape, `quill` Binns, `hermione`, `harry`, `ron`, `ginny`, `fred`, `percy`, `cho`, `cedric`, `luna`, `pomfrey`, `nick`, `dumbledore`, `hagrid`, `dobby`.
 - **Relacje (`rel`, `relMax`), od −20 do 20:** `mira`, `dorian`, `warden` (Lupin), `harry`, `hermione`, `ron`, `ginny`, `fred`, `luna`, `cedric`, `cho`, `dumbledore`. Strach jest osobną wartością, a nie brakiem zaufania. **Mentorzy:** `rook`, `marrin`, `wray`, `brant`, `crewe`, `quill`.
-- **Lokacje:** `hall` Wielka Sala, `library` Biblioteka, `court` Dziedziniec, `crypt` Krypta (wymaga `stageMin` 3), `dorm` Pokój wspólny, `classroom` Sala Zaklęć, `greenhouse` Szklarnie, `dungeon` Sala Eliksirów.
+- **Lokacje:** `hall` Wielka Sala, `library` Biblioteka, `court` Dziedziniec, `crypt` Krypta (wymaga `stageMin` 3), `dorm` Pokój wspólny, `classroom` Sala Zaklęć, `greenhouse` Szklarnie, `dungeon` Sala Eliksirów, `village` Hogsmeade (wymaga `stageMin` 1 i `monthFrom` 1, otwarte w soboty i niedziele), `forest` Skraj Zakazanego Lasu (wymaga `stageMin` 1, zamknięty wieczorem), `lake` Brzeg jeziora (wymaga `stageMin` 1).
 - **Domy:** `veyr` Slytherin, `aster` Ravenclaw, `thorn` Gryffindor, `sol` Hufflepuff.
 - **Cechy:** `power` Moc, `control` Kontrola, `mind` Intelekt, `resolve` Determinacja, `empathy` Empatia, `perception` Percepcja.
 - **Charakter:** `compassion`, `ambition`, `honesty`, `loyalty`, `cruelty`, `law`, `power`, `sacrifice`.
@@ -159,9 +159,9 @@ Nowa flaga ma postać `q-<id questa>-<nazwa>`. Ktoś musi ją czytać albo `note
 | Czerwiec | `reducto` Reducto |
 | Rok II | `expulso` Expulso, `veil` Crucio. Niedozwolone w questach |
 
-**Flagi fabuły głównej:** `reported`, `peaceful`, `shadow-defeated`, `council-truth`, `council-secret`, `chapter2-truth`, `chapter2-secret`, `chapter2-friend`, `house-virtue`, `house-temptation`, `dark-used`, `dark-exposed`, `detention-served`, `dorian-letter`, `second-sign`, `sentinel-name`, `rook-hint`, `library-arson`, `knot-rook`, `knot-alone`, `knot-friends`, `knot-done`, `knot-sealed`, `knot-shared`, `knot-kept`, `duel-win`, `tour-won`, `mentor-graduate`, `runes-read`. Quest może je czytać, ale nie może ich ustawiać.
+**Flagi fabuły głównej:** `reported`, `peaceful`, `shadow-defeated`, `council-truth`, `council-secret`, `chapter2-truth`, `chapter2-secret`, `chapter2-friend`, `house-virtue`, `house-temptation`, `dark-used`, `dark-exposed`, `detention-served`, `dorian-letter`, `second-sign`, `sentinel-name`, `rook-hint`, `library-arson`, `knot-rook`, `knot-alone`, `knot-friends`, `knot-done`, `knot-sealed`, `knot-shared`, `knot-kept`, `duel-win`, `tour-won`, `mentor-graduate`, `runes-read`, `permit-home`, `permit-teacher`, `permit-secret` (jak gracz zdobył zgodę na wyjścia). Quest może je czytać, ale nie może ich ustawiać.
 
-Identyfikatory i zakończenia wszystkich 56 questów są w `content/quests`. Wzorem jakości są pakiety 01–14 w wersji 0.7.0. Dobry punkt odniesienia dla długiego questa to `v6-neville-trust`.
+Identyfikatory i zakończenia wszystkich 62 questów są w `content/quests`. Wzorem jakości są pakiety 01–14 w wersji 0.7.0. Dobry punkt odniesienia dla długiego questa to `v6-neville-trust`.
 
 ## 6. Jak oddać pracę
 

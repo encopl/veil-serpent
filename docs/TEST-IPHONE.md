@@ -41,5 +41,12 @@
 | 35 | 0.8.0: kup rzecz w Kramie, potem Postać → Plecak: zdejmij ją i załóż | Największe PŻ lub EM zmienia się od razu |
 | 36 | 0.8.0: użyj eliksiru w queście, od razu zamknij grę i wróć | Eliksir zużyty raz, następna scena |
 | 37 | 0.8.0: powtórz punkty 32–36 w trybie samolotowym | Wszystko działa bez sieci |
+| 38 | 0.9.0: zaktualizuj grę ze starszej wersji z warzeniem albo questem w toku | Ta sama scena, ten sam etap |
+| 39 | 0.9.0: Mapa: przewiń do „Poza zamkiem” | Zamknięte miejsca mają czytelny powód |
+| 40 | 0.9.0: w październiku zdobądź zgodę w Wielkiej Sali i w sobotę wejdź do Hogsmeade | Ilustracja jest ostra, herbata zabiera 5 sykli |
+| 41 | 0.9.0: zostań w Hogsmeade do końca niedzieli | Postać wraca do Wielkiej Sali, w Dzienniku jest wpis |
+| 42 | 0.9.0: w grudniu (piątek–niedziela) wybierz ferie, zamknij grę po pierwszym odcinku i wróć | Ten sam odcinek |
+| 43 | 0.9.0: skończ wyjazd i otwórz Postać → Plecak | Pamiątka rozwija się i opisuje wyjazd |
+| 44 | 0.9.0: powtórz punkty 39–43 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

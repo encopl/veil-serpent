@@ -145,3 +145,15 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Jedno pole zapisu `craft`** jest opcjonalne i powstaje przy pierwszej czynności. Napój regeneracyjny zostaje w `items.tonic`, jak od 0.1.0.
 - **Eliksir w queście** (`potion`) jest dodatkową drogą na końcu listy wyborów. Nigdy nie jest jedyną. Brak eliksiru widać jako powód blokady.
 - **Trzy miejsca na rzeczy.** Kupuje się na stałe, nosi po jednej w miejscu. Premie są małe i nie łączą się w jednym miejscu.
+
+## 16. Decyzje 0.9.0: wyjazdy i nowe miejsca
+
+- **Jedna funkcja decyduje, czy miejsce jest otwarte** (`placeShut`). Korzystają z niej ruch, mapa i dziennik, więc powód blokady jest wszędzie ten sam.
+- **Hogsmeade** działa w soboty i niedziele od października i wymaga zgody. Zgodę można zawsze dostać z domu, a droga przez Lupina i przez Freda mają własną cenę. **Las** zamyka się wieczorem, **jezioro** jest otwarte zawsze.
+- **Kto zostanie po zamknięciu, wraca do zamku.** Quest czeka na tej samej scenie. Trwająca walka najpierw się kończy.
+- **Wyjazd ma trzy odcinki i trwa cztery pory.** Towarzysza wybiera się przed drogą. Zakończenie i pamiątka zależą od charakteru wyborów, a nie od ich jakości: żadna z trzech dróg nie jest gorsza.
+- **Ferie są jednym wyborem w roku.** Dom, Nora albo pusty zamek. To zachęta do drugiej postaci, a nie kara.
+- **Terminy są w kalendarzu gry.** Nic nie zależy od prawdziwego zegara, a najbliższe wyjazdy są zapowiedziane w Wielkiej Sali.
+- **Pamiątki nie dają premii.** Są wspomnieniem w Plecaku.
+- **Herbata** jest stałym wydatkiem: 5 sykli, raz na miesiąc szkolny i raz z każdą osobą.
+- **Zapis:** jedno opcjonalne pole `travel`. Trzy nowe flagi `permit-*` mogą czytać questy.
