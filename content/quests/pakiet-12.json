@@ -180,7 +180,7 @@
       {
        "title": "Pozwól im śpiewać",
        "desc": "Zwycięstwo jest Twoje, niech wybrzmi",
-       "result": "Rymowanka ma już drugą zwrotkę. Siedzisz w środku, jest ciepło i głośno, i wszyscy znają Twoje imię. Drzwi zamykają się za Drakonem bez hałasu. Zauważa to tylko Goyle.",
+       "result": "Rymowanka ma już drugą zwrotkę. Siedzisz w środku, jest ciepło i głośno, i wszyscy znają Twoje imię. Drzwi zamykają się za Draconem bez hałasu. Zauważa to tylko Goyle.",
        "next": "s3-noise",
        "effects": {
         "moral": {

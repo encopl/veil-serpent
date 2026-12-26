@@ -1,0 +1,1266 @@
+{
+ "package": 13,
+ "quests": [
+  {
+   "id": "v6-potion",
+   "title": "Niebezpieczna receptura",
+   "size": "medium",
+   "giver": "crewe",
+   "summary": "Snape daje Ci recepturę z błędem i każe go znaleźć. Nie mówi, że błędy są dwa.",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dungeon",
+     "title": "Proszę znaleźć błąd",
+     "text": "Snape kładzie przed Tobą pergamin: „Napar Drugiego Oddechu, do użytku na zajęciach”. Dwanaście kroków, równe pismo, w rogu plamka wosku. „Jest tu błąd”, mówi. „W piątek piąta klasa ma to warzyć. Zakładam, że nikt tu nie chce tłumaczyć piątej klasie, dlaczego świecą im zęby”. Odchodzi, zanim zdążysz zapytać, czy świecenie zębów to przykład, czy wspomnienie.",
+     "choices": [
+      {
+       "title": "Porównaj kroki z podręcznikiem",
+       "desc": "Dwanaście kroków, dwanaście odnośników",
+       "result": "Podręcznik zgadza się w jedenastu miejscach. W dwunastym też, tylko strona jest z innego wydania. Pakujesz pergamin, zanim Snape zauważy, że się uśmiechasz. W jego pracowni to zwykle zły znak.",
+       "next": "s2-lib"
+      },
+      {
+       "title": "Zapytaj, kto to napisał",
+       "desc": "Pismo nie należy do Snape’a",
+       "result": "„To nie ma znaczenia”, mówi Snape z głębi sali, za szybko. Widzisz podpis pod plamką wosku: G. Farley, klasa siódma, Slytherin. Znaczenie najwyraźniej jest, i to spore.",
+       "next": "s2-gemma"
+      },
+      {
+       "title": "Oświetl drobny dopisek na brzegu",
+       "desc": "Jest mniejszy, niż powinien",
+       "result": "Przy świetle różdżki plamka okazuje się zdaniem: „mieszać do ustania szeptu, nie w trakcie”. W kroku siódmym stoi odwrotnie. Ktoś wiedział i napisał to tak drobno, jakby wstydził się poprawiać samego siebie.",
+       "next": "s2-lib",
+       "spell": "light",
+       "effects": {
+        "flags": [
+         "q-v6-potion-print"
+        ]
+       }
+      },
+      {
+       "title": "Wskaż błąd od razu",
+       "desc": "Znasz tę rodzinę naparów",
+       "result": "„Krok czwarty. Srebrny mech dodaje się po ostudzeniu”. Snape unosi brew o milimetr. „To był błąd dla Ciebie”, mówi. I po chwili, wolniej: „Skąd więc wziął się ten w siódmym?”. Bierze pergamin z powrotem i czyta go od nowa.",
+       "next": "s2-gemma",
+       "need": {
+        "knowledge": {
+         "potions": 30
+        }
+       },
+       "effects": {
+        "mentor": {
+         "crewe": 1
+        },
+        "flags": [
+         "q-v6-potion-trap"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-lib",
+     "location": "library",
+     "title": "Czwarty i siódmy",
+     "text": "Po godzinie masz dwa błędy zamiast jednego. Czwarty krok jest zły elegancko: jeden przestawiony wyraz, dokładnie taki, jaki wpisałby ktoś, kto chce sprawdzić ucznia. Siódmy jest zły zwyczajnie, jak wtedy, gdy przepisuje się coś po północy. Pierwszy zamienia napar w błoto. Drugi zamienia go w coś, czego podręcznik nie nazywa, tylko podkreśla.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-potion-print"
+        ]
+       },
+       "text": "Dopisek z brzegu przepisujesz normalną wielkością liter i od razu wygląda groźniej: „mieszać do ustania szeptu, nie w trakcie”. Czyli krok siódmy jest zły, a autor o tym wie. Podręcznik podsuwa jeszcze drugi błąd, w kroku czwartym, elegancki, jakby wpisany celowo. Jeden sprawdza Ciebie. Drugi jest czyjąś tajemnicą, zapisaną tak drobno, żeby można było powiedzieć: przecież ostrzeżenie było."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Prześledź rejestr poprawek",
+       "desc": "Wasza uwaga nadal ma tam swoją kartę",
+       "result": "Od sprawy oceny Rona rejestr jest prowadzony porządnie. Napar poprawiano dwa razy i za każdym razem ręką G. Farley. Krok siódmy zmieniła wczoraj, o pierwszej w nocy. Obok godziny ktoś narysował kawę.",
+       "next": "s3",
+       "need": {
+        "quest": {
+         "id": "recipe",
+         "ending": "review"
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v6-potion-night"
+        ]
+       }
+      },
+      {
+       "title": "Przelicz, co zrobi krok siódmy",
+       "desc": "Nie ma go w książce, ale liczby są",
+       "result": "Liczysz dwa razy. Szept w kociołku to para, która jeszcze nie uszła. Mieszana za wcześnie wróci na dno i poczeka na kogoś, kto podniesie pokrywkę. Piąta klasa podnosi pokrywki bez przerwy.",
+       "next": "s3",
+       "need": {
+        "attr": {
+         "mind": 5
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v6-potion-steam"
+        ]
+       }
+      },
+      {
+       "title": "Zaznacz oba kroki i idź do pracowni",
+       "desc": "Nie wiesz wszystkiego, wiesz dość",
+       "result": "Dwa kółka ołówkiem, dwa znaki zapytania. Snape uczy, że niepewność jest wadą, ale kociołków nie oszuka się pewnością siebie. W lochu ktoś już przygotowuje palnik na jutro.",
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s2-gemma",
+     "location": "hall",
+     "title": "G. Farley, klasa siódma",
+     "text": "Gemma Farley ma odznakę prefekta, atrament na policzku i stos listów z Munga. „Snape obiecał rekomendację, jeśli napar wejdzie do programu”, mówi. „Przepisywałam go w nocy”. Bierze pergamin i czyta. Przy czwartym kroku prycha: „To nie moje, to jego sztuczka”. Przy siódmym przestaje prychać. „A to moje”, mówi cicho. „Piątek jest pojutrze”.",
+     "choices": [
+      {
+       "title": "Zaproponuj, że pójdziecie tam razem",
+       "desc": "Jej błąd, jej poprawka, Twoje towarzystwo",
+       "result": "Gemma ściera atrament i rozmazuje go na drugi policzek. Po drodze trzy razy mówi, że zrobi to sama. Za trzecim razem zwalnia, żebyście weszli do pracowni równocześnie.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "flags": [
+         "q-v6-potion-together"
+        ]
+       }
+      },
+      {
+       "title": "Sprawdź to na stanowisku pokazowym",
+       "desc": "Niech kociołek pokaże, jak poważna to sprawa",
+       "result": "Gemma daje Ci swój zeszyt i klucz do szafki. „Pusty kociołek, sama para”, prosi. „Nic więcej”. Ręka jej drży, gdy oddaje klucz. Udajesz, że go oglądasz.",
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dungeon",
+     "title": "Stanowisko pokazowe",
+     "text": "Na stanowisku stoi pusty kociołek z podwójną ścianką. Między ściankami powinna być woda, żeby naczynie nie pękło od pary. Nie ma jej, wyschła. Napary można sprawdzać dopiero, gdy to naprawisz, ale nie wolno niczego dolewać do środka. Pokrywka szepcze już od samego ciepła palnika. Teraz rozumiesz, o jakim szepcie mówi przepis.",
+     "variants": [
+      {
+       "when": {
+        "flagsAny": [
+         "q-v6-potion-night",
+         "q-v6-potion-steam"
+        ]
+       },
+       "text": "Wiesz już, gdzie tkwi drugi błąd i skąd się wziął, więc nie musisz zgadywać. Pusty kociołek na stanowisku szepcze od samego ciepła palnika. Para krąży pod pokrywką i nie ma dokąd uciec, bo z podwójnej ścianki wyschła woda. Gdyby ktoś zaczął teraz mieszać, szept wróciłby na dno. Przepis każe zrobić dokładnie to. Trzeba tylko pokazać różnicę tak, żeby zrozumiała ją także piąta klasa."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Napełnij płaszcz kociołka wodą",
+       "desc": "Tylko między ścianki, ani kropli do środka",
+       "result": "Strumień jest cienki jak nitka. Ścianki stygną, szept cichnie równo i do końca. Tak właśnie ma to brzmieć przed mieszaniem. Zapisujesz to jednym zdaniem i jest to jedyne zdanie, którego tu brakowało.",
+       "next": "s4",
+       "spell": "aguamenti",
+       "effects": {
+        "flags": [
+         "q-v6-potion-shown"
+        ]
+       }
+      },
+      {
+       "title": "Zgaś palnik i poczekaj, aż ucichnie",
+       "desc": "Cierpliwość nic nie kosztuje poza czasem",
+       "result": "Szept trwa siedem minut. W piątej przychodzi ochota, żeby zajrzeć pod pokrywkę. Nie zaglądasz. Teraz wiesz też, co zrobi piąta klasa, której nikt nie ostrzeże. Zapisujesz czas grubym ołówkiem.",
+       "next": "s4"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "dungeon",
+     "title": "Dwa nazwiska pod przepisem",
+     "text": "Snape czeka z założonymi rękami. „Krok czwarty”, mówi. „To był Twój sprawdzian”. Gdy pokazujesz siódmy, milczy dłużej. „Tego błędu nie wpisałem ja”. W drzwiach staje Gemma. Na biurku leży gotowy list polecający, jeszcze bez podpisu, a obok pusta rubryka: „poprawki naniósł”. Pióro leży dokładnie w połowie drogi między Tobą a nią.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-potion-shown"
+        ]
+       },
+       "text": "Stawiasz przed Snape’em pusty kociołek ze stanowiska. Raz szepcze i milknie, raz szepcze i wraca na dno. Nie trzeba nic mówić. „Krok siódmy”, stwierdza Snape po długiej chwili. „Czwarty wpisałem ja, dla Ciebie. Tego nie wpisałem”. Nachyla się, słucha jeszcze raz i odsuwa pokrywkę od siebie. W drzwiach staje Gemma. Na biurku leży list polecający bez podpisu, a obok pusta rubryka: „poprawki naniósł”."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-potion-together"
+        ]
+       },
+       "text": "Gemma wchodzi pierwsza i mówi pierwsza: „Krok siódmy. Przepisywałam po nocy. Mój błąd”. Snape patrzy na nią, potem na Ciebie, jakby szukał osoby, która ją do tego zmusiła. Nie znajduje. „A czwarty?”, pyta. „Pana”, odpowiadacie jednocześnie. Na biurku leży list polecający bez podpisu i pusta rubryka „poprawki naniósł”. Snape odkręca kałamarz i odsuwa się od biurka."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-potion-trap"
+        ]
+       },
+       "text": "„Czwarty był dla Ciebie”, przypomina Snape. „Siódmy umknął mnie”. Mówi to spokojnie, ale rękawy ma podwinięte i przepis leży przed nim cały w ołówku. Czytał go w nocy. Gemma stoi w drzwiach z zeszytem przyciśniętym do szaty. Na biurku czeka list polecający bez podpisu. „Dwie osoby napisały ten przepis i dwie go sprawdziły”, mówi Snape. „Rubryka jest jedna. Słucham”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Poprawcie przepis razem z Gemmą",
+       "desc": "Ona zna napar, Ty znasz jego błąd",
+       "result": "Gemma skreśla krok siódmy i pisze go od nowa, normalną wielkością liter. Ty dopisujesz ostrzeżenie. Snape czyta i nie znajduje czego skreślić, co wyraźnie psuje mu popołudnie.",
+       "next": "end:author"
+      },
+      {
+       "title": "Poproś o odwołanie piątkowych zajęć",
+       "desc": "Najpierw spokojna próba, potem uczniowie",
+       "result": "„Odwołać”, powtarza Snape, jakby to było słowo w obcym języku. Potem gasi palnik palcami. „W piątek będzie teoria. Piąta klasa podziękuje Ci osobiście”. To nie brzmi jak obietnica.",
+       "next": "end:halt",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Wpisz do rubryki tylko siebie",
+       "desc": "To Ty masz rację i możesz to pokazać",
+       "result": "Pióro jest lżejsze, niż myślisz. Snape patrzy na podpis, potem na Gemmę, potem na list. Listu nie podpisuje. Gemma mówi „jasne” takim tonem, jakim mówi się „żegnaj”, i zabiera swój zeszyt.",
+       "next": "end:credit",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "author",
+     "title": "Krok siódmy, wersja druga",
+     "text": "Napar wchodzi do programu z dopiskiem o szepcie. Gemma dostaje list, a w nim zdanie: „umie przyznać się do błędu”. Snape twierdzi, że to nie była pochwała. Przysyła Ci pustą recepturę z notatką: „Jest tu błąd”. Szukasz go przez tydzień. Nie ma.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "honesty": 1
+      },
+      "mentor": {
+       "crewe": 2
+      }
+     }
+    },
+    {
+     "id": "halt",
+     "title": "Piątek z teorią",
+     "text": "Piąta klasa przez dwie godziny opisuje parę wodną i zna już Twoje nazwisko. Gemma czeka na rekomendację miesiąc dłużej, ale pierwsza próba kończy się bez jednego świecącego zęba. Snape zamyka szafkę na klucz i drugi klucz daje jej.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "law": 1,
+       "compassion": 1
+      },
+      "mentor": {
+       "crewe": 1
+      }
+     }
+    },
+    {
+     "id": "credit",
+     "title": "Jedna rubryka",
+     "text": "Twoje nazwisko wisi pod przepisem. Snape zleca Ci odtąd trudniejsze zadania i ani razu nie zostawia Cię bez nadzoru z cudzymi notatkami. Gemma pisze do Munga bez listu. Dostaje się. Odpowiedź czyta na głos przy całym stole i patrzy przy tym na Ciebie.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "ambition": 1,
+       "honesty": -2
+      },
+      "mentor": {
+       "crewe": -1
+      }
+     }
+    }
+   ],
+   "notes": "Receptura jest fikcyjna i nie opisuje rzeczywistych substancji ani proporcji. Zakończenie nie zalicza eliksirów ani niczego nie uczy."
+  },
+  {
+   "id": "v6-precision",
+   "title": "Zaklęcie pod kontrolą",
+   "size": "medium",
+   "giver": "marrin",
+   "summary": "Flitwick przygotował trzy stanowiska. Moc na żadnym z nich się nie liczy.",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Pióro na sykl",
+     "text": "Flitwick stoi na stosie książek i jest zachwycony. „Trzy stanowiska! Pióro ma wylądować na syklu. Nie obok. Nie z hukiem”. Zerka na osmalony sufit, a potem na Seamusa. „Kto nie zna zaklęcia, niech przygotuje stanowisko, dobry asystent widzi więcej niż trzech czarodziejów”. Pióro na ławce drży od samego oddechu.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "v6-fred-debt",
+         "ending": "cover"
+        }
+       },
+       "text": "Flitwick wita wszystkich, a przy Tobie otwiera kajecik. „Pudło, które nie ćwierkało”, czyta i zamyka go. „Szafę ze sprzętem otworzę dziś sam”. Mówi to uprzejmie i to jest najgorsze. Na ławkach leżą trzy zadania: pióro, ramka, skrzynka. „Moc się nie liczy”, przypomina klasie. „Liczy się, czy można komuś powierzyć coś kruchego”. Pióro drży od samego oddechu."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-fred-debt",
+           "ending": "broken"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-fred-debt",
+           "ending": "changed"
+          }
+         }
+        ]
+       },
+       "text": "Flitwick podaje Ci klucz do szafy ze sprzętem, zwyczajnie, przy wszystkich. „Słyszałem o ptakach”, mówi. „Kto wie, kiedy zatrzymać żart, ten zatrzyma też pióro”. W szafie są trzy zestawy: pióro i sykl, pęknięta ramka oraz skrzynka bez okien. „Dziś moc się nie liczy, wyłącznie precyzja”, ogłasza klasie i zerka na osmalony sufit. Rozstawiasz stanowiska, a pióro drży od samego oddechu."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "flitwick",
+         "ending": "record"
+        }
+       },
+       "text": "„Osoba, która zapisuje, kto co zrobił!”, wita Cię Flitwick. Pamięta tamten spór o autorstwo. „Dziś przyda się rejestr. Każdy pracuje, a na koniec podpisuje wyłącznie to, co wyszło spod jego ręki”. Kładzie na ławce czysty arkusz i pióro, które drży od samego oddechu. Pióro ma wylądować na syklu, bez huku. Seamus pyta, czy huk też się podpisuje. Flitwick uważa, że zwłaszcza huk."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Unieś pióro i opuść na monetę",
+       "desc": "Powoli, jeszcze wolniej, teraz",
+       "result": "Pióro wisi, zastanawia się i siada na syklu z godnością starszej damy. Flitwick klaszcze bezgłośnie, żeby go nie zdmuchnąć. „Druga ławka”, szepcze. „Ramka. Proszę oddychać”.",
+       "next": "s2-frame",
+       "spell": "levitate",
+       "effects": {
+        "flags": [
+         "q-v6-precision-feather"
+        ]
+       }
+      },
+      {
+       "title": "Zatrzymaj pióro palec nad monetą",
+       "desc": "Opuścić umie wielu, zawisnąć mało kto",
+       "result": "Pióro staje w powietrzu i nie drży. Liczysz do dziesięciu. Flitwick schodzi z książek, żeby obejrzeć to z dołu, z boku i jeszcze raz z dołu. „Tego nie było w ćwiczeniu”, mówi z zachwytem.",
+       "next": "s2-frame",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "control": 5
+          }
+         },
+         {
+          "mastery": {
+           "levitate": 20
+          }
+         }
+        ]
+       },
+       "effects": {
+        "mentor": {
+         "marrin": 1
+        },
+        "flags": [
+         "q-v6-precision-feather"
+        ]
+       }
+      },
+      {
+       "title": "Rozpisz ruch nadgarstka na kartce",
+       "desc": "Cztery kreski zamiast czterech prób",
+       "result": "Rysujesz łuk, zatrzymanie, łuk, opadanie. Trzy osoby zaglądają Ci przez ramię, a czwarta prosi o kopię. Flitwick wiesza kartkę na tablicy i dopiero wtedy przypomina sobie, żeby zapytać o zgodę.",
+       "next": "s2-pair",
+       "need": {
+        "talent": "quick-notes"
+       },
+       "effects": {
+        "mentor": {
+         "marrin": 1
+        },
+        "flags": [
+         "q-v6-precision-chart"
+        ]
+       }
+      },
+      {
+       "title": "Przygotuj stanowisko i obserwuj",
+       "desc": "Moneta, pióro, okno zamknięte",
+       "result": "Zamykasz okno, przecierasz monetę, odsuwasz Seamusa o jedną ławkę. Pierwsze trzy próby udają się wszystkim. „Widzą państwo, po co jest asystent?”, pyta Flitwick całą klasę i nikogo.",
+       "next": "s2-pair"
+      }
+     ]
+    },
+    {
+     "id": "s2-frame",
+     "location": "classroom",
+     "title": "Cienka ramka",
+     "text": "Na drugiej ławce leży ramka ze zdjęciem trzech uczniów, pęknięta w rogu. „Zwykłe drewno, zwykłe szkło”, uprzedza Flitwick. „Za dużo zaklęcia i szkło zetnie się jak mleko”. Hannah Abbott stoi obok i mnie rękaw. Jej pióro leży na podłodze, trzy ławki od monety. Patrzy na Twoje stanowisko i nie prosi o pomoc, ale bardzo głośno nie prosi.",
+     "choices": [
+      {
+       "title": "Napraw ramkę jednym ruchem",
+       "desc": "Dokładnie tyle, ile trzeba",
+       "result": "Róg schodzi się bez szwu. Zdjęcie nawet nie mruga, za to jedna z osób na nim oddycha z ulgą. „Tyle, ile trzeba”, mówi Flitwick i prowadzi Cię do trzeciej ławki, tej przykrytej suknem.",
+       "next": "s3-box",
+       "spell": "repair",
+       "effects": {
+        "flags": [
+         "q-v6-precision-frame"
+        ]
+       }
+      },
+      {
+       "title": "Podejdź do Hannah",
+       "desc": "Ramka poczeka, ona chyba nie",
+       "result": "Hannah myśli, że pióro jej nie lubi. Prosisz, żeby pokazała ruch. Jest dobry, tylko kończy go za wcześnie, jakby z góry przepraszała. Za czwartym razem nie przeprasza. Pióro trafia w sykl.",
+       "next": "s3-pair",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Przytrzymaj ramkę, niech klei Flitwick",
+       "desc": "Uczysz się także, patrząc",
+       "result": "Trzymasz róg, a Flitwick mówi, co robi i dlaczego nie więcej. Widzisz moment, w którym przestaje, choć mógłby dalej. To wygląda na najtrudniejszą część całego zaklęcia.",
+       "next": "s3-box"
+      }
+     ]
+    },
+    {
+     "id": "s2-pair",
+     "location": "classroom",
+     "title": "Seamus i sufit",
+     "text": "Do Twojej ławki trafia Seamus Finnigan, bo wszystkie inne poprosiły o kogoś innego. „Nie musisz stać tak blisko”, mówi i sam odsuwa się od monety. Zna zaklęcie doskonale. Jego pióro leci pod sufit i wraca w płomieniach. „Za mocno”, stwierdza bez zdziwienia. „Zawsze za mocno. Jak myślę »delikatnie«, to myślę o tym bardzo mocno”. Zostały mu trzy pióra i ostatnia ławka.",
+     "choices": [
+      {
+       "title": "Niech rzuca, patrząc na Ciebie",
+       "desc": "Liczysz na głos, on kończy na „dwa”",
+       "result": "Na „trzy” zawsze wybucha, więc kończycie na „dwa”. Pióro podskakuje, przechyla się i spada na sykl. Krzywo, ale spada. Seamus boi się poruszyć. „To się liczy?”, pyta, nie otwierając ust.",
+       "next": "s3-pair",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "flags": [
+         "q-v6-precision-seamus"
+        ]
+       }
+      },
+      {
+       "title": "Zamieńcie się: on opisuje, Ty robisz",
+       "desc": "Zobaczy z zewnątrz to, czego nie czuje",
+       "result": "Seamus opisuje Twój ruch z dokładnością kogoś, kto wiele razy sprzątał sufit. W połowie milknie. „O. Ty tam nic nie robisz. Tam w środku”, mówi. Właśnie w środku on zawsze robi wszystko.",
+       "next": "s3-pair",
+       "effects": {
+        "flags": [
+         "q-v6-precision-seamus"
+        ]
+       }
+      },
+      {
+       "title": "Poproś Flitwicka, żeby na niego spojrzał",
+       "desc": "Trzy pióra to mało na zgadywanie",
+       "result": "Flitwick patrzy raz. „Pan rzuca zaklęcie na pióro”, mówi Seamusowi. „Proszę je rzucić na powietrze pod nim”. Seamus mruga. Nikt mu dotąd nie powiedział, że jest jakieś powietrze.",
+       "next": "s3-box",
+       "effects": {
+        "mentor": {
+         "marrin": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-box",
+     "location": "classroom",
+     "title": "Skrzynka bez okien",
+     "text": "Trzecie stanowisko to czarna skrzynka z otworem na różdżkę. W środku jest instrukcja, a litery uciekają przed światłem. „Za jasno i schowają się w rogach, za ciemno i nic nie widać”, mówi Flitwick. „Większość czarodziejów świeci tak, jakby chciała kogoś oślepić”. Zostało kilka minut lekcji. Ktoś przysuwa krzesło, żeby widzieć Twoją dłoń.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-precision-feather",
+         "q-v6-precision-frame"
+        ]
+       },
+       "text": "Pióro i ramka za Tobą, więc przy trzeciej ławce robi się tłoczno. Czarna skrzynka ma otwór na różdżkę, a w środku litery, które uciekają przed światłem. „Dwa stanowiska bez jednej poprawki”, mówi Flitwick półgłosem. „To czasem przeszkadza. Człowiek zaczyna się pilnować zamiast patrzeć”. Hannah stoi z tyłu na palcach. Do dzwonka zostało kilka minut i tylko jedna osoba zdąży."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapal światło nie większe od iskry",
+       "desc": "I pokaż, co tam jest napisane",
+       "result": "Litery najpierw kulą się, a potem podchodzą, jedna po drugiej, ciekawe. „Kto to czyta, ten umie przestać”, odczytujesz. Flitwick zeskakuje z książek. Zapomniał, że są trzy, i ląduje o jedną za nisko.",
+       "next": "end:solo",
+       "spell": "light"
+      },
+      {
+       "title": "Zaproś kogoś, kto jeszcze nie próbował",
+       "desc": "Cztery oczy, jedna mała iskra",
+       "result": "Hannah trzyma różdżkę, a Ty dłoń przy otworze, żeby zasłonić to, co za jasne. Czytacie na zmianę, po jednym słowie. Zdanie wychodzi trochę bez sensu, ale jest Wasze i kończycie je przed dzwonkiem.",
+       "next": "end:together"
+      },
+      {
+       "title": "Zapytaj, jak on by to zrobił",
+       "desc": "Lepiej poprosić, niż wypłoszyć litery",
+       "result": "„Wszyscy pytają na końcu”, mówi Flitwick i zamyka drzwi po dzwonku. Pokazuje trzy razy, za każdym razem gorzej, celowo. Dopiero przy najgorszej próbie rozumiesz, na co patrzeć.",
+       "next": "end:consult"
+      }
+     ]
+    },
+    {
+     "id": "s3-pair",
+     "location": "classroom",
+     "title": "Dwie osoby, jedna moneta",
+     "text": "Trzecie stanowisko, czarna skrzynka z uciekającymi literami, jest zajęte, więc Flitwick stawia przed Wami ostatnie zadanie: jedno pióro i jedna moneta, ale dwie osoby naraz. „Jedna unosi, druga mówi kiedy”, wyjaśnia. „Nie wolno się zamienić w połowie”. Klasa cichnie. Zawsze cichnie, gdy ktoś ma szansę coś podpalić albo komuś zaufać.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-precision-chart"
+        ]
+       },
+       "text": "Twoja kartka z tablicy krąży po sali i wraca z trzema poprawkami i jednym rysunkiem smoka. Flitwick daje Wam ostatnie zadanie: jedno pióro, jedna moneta, dwie osoby naraz. „Jedna unosi, druga mówi kiedy. Według schematu!”. Seamus wpatruje się w cztery kreski jak w mapę skarbu. „Czyli tutaj nie robię nic”, upewnia się, z palcem na środkowej. Klasa cichnie i odsuwa krzesła, na wszelki wypadek."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-precision-seamus"
+        ]
+       },
+       "text": "Seamus stoi przy monecie sztywno jak przed egzaminem. Ma jedno pióro, ostatnie, i brwi, które ledwie odrosły. Flitwick proponuje zadanie dla dwojga: jedna osoba unosi, druga mówi kiedy. „Ja nie mogę mówić kiedy”, uprzedza Seamus. „Ja zawsze myślę, że teraz”. Ktoś z tyłu zasłania pergaminem podręczniki. Seamus widzi to i udaje, że nie. Patrzy na Ciebie."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Prowadź głosem, niech rzuca druga osoba",
+       "desc": "Twoje „teraz” i cudza różdżka",
+       "result": "Mówisz „teraz” ciszej, niż planujesz, i dokładnie wtedy, kiedy trzeba. Pióro siada. Przez sekundę nikt nie wie, komu gratulować. Potem wszyscy gratulują obojgu i to jest właściwa odpowiedź.",
+       "next": "end:together"
+      },
+      {
+       "title": "Poproś o jeszcze jedną próbę z nauczycielem",
+       "desc": "Bez publiczności i bez dzwonka",
+       "result": "Zostajecie po lekcji we troje. Flitwick przysuwa sobie krzesło, wchodzi na nie i jest dokładnie Waszego wzrostu. „Teraz wolno psuć”, oznajmia. Psucie idzie Wam świetnie, a po kwadransie coraz gorzej.",
+       "next": "end:consult"
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "solo",
+     "title": "Umie przestać",
+     "text": "Flitwick opowiada o Twojej iskrze w pokoju nauczycielskim i pokazuje palcami, jaka była mała. Przez tydzień kilka osób ćwiczy ciszej niż zwykle. Na suficie nie przybywa plam. Prosi, by moneta została u Ciebie, „na wypadek pióra”.",
+     "effects": {
+      "points": 4,
+      "mentor": {
+       "marrin": 2
+      }
+     }
+    },
+    {
+     "id": "together",
+     "title": "Teraz",
+     "text": "Od tej lekcji w klasie działa zasada dwojga: jedno rzuca, drugie mówi kiedy. Seamus znajduje w niej swoje miejsce, a sufit swoje. Hannah przychodzi na następne zajęcia przed czasem i zajmuje krzesło w pierwszym rzędzie.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      },
+      "mentor": {
+       "marrin": 1
+      }
+     }
+    },
+    {
+     "id": "consult",
+     "title": "Teraz wolno psuć",
+     "text": "Popołudniowe próby zostają w planie Flitwicka na stałe, w czwartki, bez ocen. Przychodzi coraz więcej osób. Najpierw te, którym nie wychodzi, potem te, którym wychodzi zbyt łatwo. Drzwi mają nową tabliczkę: „Proszę pytać na początku”.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "honesty": 1
+      },
+      "mentor": {
+       "marrin": 1
+      }
+     }
+    }
+   ],
+   "notes": "Zakończenie nie zalicza egzaminu. Opanowanie rośnie tylko tak jak przy każdym rzuceniu zaklęcia. Reakcja na v6-fred-debt dotyczy zaufania do sprzętu, nie oceny."
+  },
+  {
+   "id": "v6-roots",
+   "title": "Zatrute korzenie",
+   "size": "medium",
+   "giver": "brant",
+   "summary": "Połowa sadzonek choruje i wszyscy szukają truciciela. Neville szuka pomyłki.",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 4
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "greenhouse",
+     "title": "Dwadzieścia cztery doniczki",
+     "text": "Dwanaście sadzonek srebrnika stoi prosto. Dwanaście leży. Ktoś napisał kredą na drzwiach szklarni „TRUCICIEL” i dodał strzałkę, na szczęście w stronę konewki. Neville chodzi wzdłuż stołu i dotyka każdej łodygi, jakby sprawdzał gorączkę. „Nikt ich nie zatruł”, mówi do Ciebie bardzo cicho. „Tak myślę. Tylko jeśli nie ktoś, to coś. A opiekuję się nimi ja”.",
+     "choices": [
+      {
+       "title": "Obejrzyjcie korzenie",
+       "desc": "Liście kłamią, korzenie rzadko",
+       "result": "Neville wyjmuje sadzonkę z ziemi tak, jak wyjmuje się śpiące dziecko z fotela. Korzenie są miękkie, a ziemia ciężka od wody. „Tyle samo jak zdrowym”, mówi. „Podlewam wszystkie tyle samo”.",
+       "next": "s2-roots"
+      },
+      {
+       "title": "Poświeć na łodygi od spodu",
+       "desc": "Chora roślina przepuszcza światło inaczej",
+       "result": "Pod światłem widać to, czego nie widać w dzień: połowa łodyg ma srebrne żyłki, a połowa cienki meszek. Neville nachyla się tak blisko, że kicha. „To nie są te same rośliny”, mówi powoli.",
+       "next": "s2-roots",
+       "spell": "light",
+       "effects": {
+        "flags": [
+         "q-v6-roots-two"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj, czego się boi",
+       "desc": "Mówi o roślinach, ale nie tylko",
+       "result": "Neville długo wyciera ręce. „Że to ja”, mówi. „Wszyscy szukają kogoś złego. A jak się okaże, że to był ktoś, kto się bardzo starał?”. Napis na drzwiach wygląda nagle na większy.",
+       "next": "s2-neville",
+       "need": {
+        "attr": {
+         "empathy": 5
+        }
+       },
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Sprawdź zachowane próbki i rejestr",
+       "desc": "Neville prowadzi go od tamtej sprawy",
+       "result": "W rejestrze Neville’a jest wszystko: data, woda, światło, a nawet nastrój rośliny. Na stronie z października wklejone są dwa suche listki. Miały być takie same. Nie są i widać to teraz bardzo wyraźnie.",
+       "next": "s2-neville",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "seed",
+           "ending": "joint"
+          }
+         },
+         {
+          "quest": {
+           "id": "plants",
+           "ending": "mentor"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-roots-two"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-roots",
+     "location": "greenhouse",
+     "title": "Za siatką",
+     "text": "Najgorzej wygląda sześć doniczek za siatką, w części, gdzie Sprout trzyma Diabelskie Sidła. Ktoś je tam odstawił jako „beznadziejne”. Bez próbki z tamtych sześciu trudno powiedzieć, co dzieje się z resztą. Neville patrzy na siatkę. „One nie lubią, kiedy się wchodzi”, mówi o Sidłach, tonem, jakim mówi się o wymagającej cioci.",
+     "choices": [
+      {
+       "title": "Odetnij oznaczoną, martwą część",
+       "desc": "Tylko tam, gdzie Neville zawiązał nitkę",
+       "result": "Neville zawiązuje czerwoną nitkę dokładnie nad granicą zdrowej tkanki. Jedno cięcie i miękka część odpada, a reszta prostuje się o włos. Na przekroju lśni srebrna żyłka. Zdrowe jej nie mają. „To dwa różne srebrniki”, mówi.",
+       "next": "s3",
+       "spell": "diffindo",
+       "effects": {
+        "flags": [
+         "q-v6-roots-two"
+        ]
+       }
+      },
+      {
+       "title": "Rozpoznaj gatunek po korzeniu",
+       "desc": "Lekcje Sprout miały jednak sens",
+       "result": "„Chory jest srebrnik nocny, pustynny. Powinien stać w suchym piasku”, mówisz. „A te zdrowe to mszysty, jego bagienny kuzyn”. Neville zamiera z konewką w ręku. Podlewał je codziennie. Wzorowo.",
+       "next": "s3",
+       "need": {
+        "knowledge": {
+         "herbology": 30
+        }
+       },
+       "effects": {
+        "mentor": {
+         "brant": 1
+        },
+        "flags": [
+         "q-v6-roots-two"
+        ]
+       }
+      },
+      {
+       "title": "Wejdź za siatkę po próbkę",
+       "desc": "Sidła też mają tam swoje zdanie",
+       "result": "Neville otwiera siatkę i mówi do Sideł „przepraszam na chwilę”. Sidła nie przyjmują przeprosin. Pierwsze pnącze chwyta Cię za kostkę dość delikatnie, jak na nie.",
+       "fight": {
+        "enemy": "snare",
+        "win": "s3",
+        "lose": "s3-sprout"
+       }
+      },
+      {
+       "title": "Porównaj ziemię z obu rzędów",
+       "desc": "Bez cięcia i bez wchodzenia za siatkę",
+       "result": "Rozcieracie ziemię na dwóch kartkach. W obu rzędach jest taka sama i tak samo mokra. Neville kładzie na nich po liściu. Dopiero wtedy, obok siebie, przestają wyglądać jak rodzeństwo.",
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s2-neville",
+     "location": "greenhouse",
+     "title": "Październikowe etykietki",
+     "text": "„W październiku pomagałem Sprout przesadzać”, mówi Neville. „Były dwie skrzynki, spadły mi z wózka. Podpisałem doniczki z pamięci. Wszystkie: srebrnik nocny”. Wyjmuje z kieszeni zapasową etykietkę, z ładnymi, równymi literami. „Połowa to pewnie mszysty. On potrzebuje wody, a nocny od niej gnije. Lałem wszystkim tyle samo. Bo byłem taki sprawiedliwy”.",
+     "choices": [
+      {
+       "title": "Stań obok, gdy powie to Sprout",
+       "desc": "Mówi on, Ty tylko nie odchodzisz",
+       "result": "Stoisz o krok z boku. Neville zaczyna trzy razy. Za czwartym mówi całość na jednym oddechu i zostaje w szklarni, zamiast uciec. Dopiero potem zauważasz, że przez cały czas zasłania Cię doniczką, a nie odwrotnie.",
+       "next": "s3-sprout",
+       "need": {
+        "talent": "guardian"
+       },
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1,
+          "respect": 1
+         }
+        },
+        "flags": [
+         "q-v6-roots-told"
+        ]
+       }
+      },
+      {
+       "title": "Rozdzielcie sadzonki, zanim zgniją",
+       "desc": "Najpierw rośliny, potem wyjaśnienia",
+       "result": "Dwie skrzynki, dwa rodzaje ziemi, nowe etykietki. Tym razem Neville podpisuje je, patrząc na liść, a nie w pamięć. Przy każdej mówi pod nosem „przepraszam”. Jest ich dwadzieścia cztery.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-v6-roots-two"
+        ]
+       }
+      },
+      {
+       "title": "Idźcie razem do Sprout",
+       "desc": "Im wcześniej, tym więcej się uratuje",
+       "result": "Neville idzie tak szybko, że gubi rękawicę. Sprout słucha, trzymając w zębach sznurek, i nie przerywa. Potem wyjmuje sznurek i pyta tylko: „Ile dni?”. To jest pytanie o rośliny. Neville o mało nie płacze z ulgi.",
+       "next": "s3-sprout",
+       "effects": {
+        "flags": [
+         "q-v6-roots-told"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "greenhouse",
+     "title": "Dwa gatunki, jedna konewka",
+     "text": "Teraz to widać bez wątpliwości: dwanaście roślin bagiennych, dwanaście pustynnych, a wszystkie z tą samą etykietką i tą samą porcją wody. Chore toną. Na ratunek jest może kilka godzin i brakuje miejsca, żeby ratować wszystkie naraz. Na drzwiach nadal widnieje „TRUCICIEL”. Neville bierze gąbkę, patrzy na napis i odkłada gąbkę. „Najpierw one”, mówi.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-roots-two"
+        ]
+       },
+       "text": "Wiecie już, że to dwa gatunki. Dwanaście doniczek mszystego pije jak na bagnie i ma się świetnie. Dwanaście nocnego, który lubi suchy piasek, tonie od października, codziennie i w równych porcjach. Neville liczy na głos, ile razy je podlewał, i przestaje przy stu. Na ratunek zostało parę godzin, a miejsca nie starczy dla wszystkich. Kreda na drzwiach nadal krzyczy „TRUCICIEL”. „Napis poczeka”, mówi Neville. „One nie”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Podlej tylko te, które tego chcą",
+       "desc": "Bagienne mogą pić, pustynne nie dostaną ani kropli",
+       "result": "Cienki strumień trafia dokładnie w dwanaście doniczek i ani w jedną więcej. Neville tymczasem przesadza tonące w suchy piasek. Pracujecie bez słowa. Koło północy pierwsza z leżących łodyg unosi się o palec.",
+       "next": "end:save",
+       "spell": "aguamenti"
+      },
+      {
+       "title": "Ratujcie tonące całą noc",
+       "desc": "Przesadzanie w piasek, jedna po drugiej",
+       "result": "Palce macie szare, a Neville zasypia na stojąco z łopatką w dłoni. Budzi się i sadzi dalej od tego samego miejsca. O świcie stoją cztery z dwunastu. Potem pięć.",
+       "next": "end:save",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Oddziel zdrowe i odpuść resztę",
+       "desc": "Dwanaście pewnych zamiast dwudziestu czterech może",
+       "result": "Przenosicie zdrowe na drugi koniec szklarni. Neville zostaje przy tych, które leżą, i siedzi z nimi do dzwonka. „Ktoś powinien”, wyjaśnia. Nie próbujesz mu tego wybić z głowy.",
+       "next": "end:isolate"
+      },
+      {
+       "title": "Opiszcie pomyłkę i podpiszcie się",
+       "desc": "Napis zniknie dopiero, gdy pojawi się prawda",
+       "result": "Neville pisze raport sam. Jedno zdanie skreśla i zaczyna od nowa: nie „zdarzyła się pomyłka”, tylko „pomyliłem się”. Ty dopisujesz, jak rozpoznać oba gatunki. Kartka wisi teraz tam, gdzie był napis.",
+       "next": "end:report",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-sprout",
+     "location": "greenhouse",
+     "title": "Sprout podwija rękawy",
+     "text": "Sprout wyciąga najpierw to, co trzeba wyciągnąć, potem ogląda korzenie, a dopiero potem Was. „W dwudziestym trzecim roku pracy przesadziłam trujący bluszcz do pokoju nauczycielskiego”, mówi. „Z podpisem: paproć”. Neville patrzy na nią z otwartymi ustami. „Połowa stoi w złej ziemi. Miejsca na leczenie mam na sześć doniczek. Reszta zależy od tego, co wolicie: ratować, chronić czy tłumaczyć”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-roots-told"
+        ]
+       },
+       "text": "Neville powiedział już najtrudniejsze, więc teraz tylko podaje doniczki. „W dwudziestym trzecim roku pracy przesadziłam trujący bluszcz do pokoju nauczycielskiego”, odzywa się Sprout znad stołu. „Z podpisem: paproć. Wiesz, co zrobiłam? Zmieniłam podpis”. Neville parska śmiechem i sam się tego przestrasza. Na leczenie jest miejsce dla sześciu sadzonek. Sprout odsuwa się od stołu i patrzy na niego. Decyzja ma być jego i Twoja."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Wybierzcie sześć i ratujcie je",
+       "desc": "Reszta trafi na kompost, uczciwie",
+       "result": "Neville wybiera sam. Nie najładniejsze, tylko te, które mają szansę. Sprout patrzy, jak to robi, i odkłada własną rękawicę na jego półkę. Rozmiar się nie zgadza, ale nikt o tym nie wspomina.",
+       "next": "end:save",
+       "effects": {
+        "mentor": {
+         "brant": 1
+        }
+       }
+      },
+      {
+       "title": "Zabezpieczcie dwanaście zdrowych",
+       "desc": "Zgnilizna lubi podróżować",
+       "result": "Sprout zamyka chorą część na klucz. Neville pyta, czy może tam zaglądać. Dostaje pozwolenie i harmonogram, w którym słowo „zaglądać” jest zapisane trzy razy dziennie.",
+       "next": "end:isolate"
+      },
+      {
+       "title": "Niech szkoła dowie się, co się stało",
+       "desc": "Bo szukają truciciela, a to krzywdzi",
+       "result": "Sprout proponuje, że podpisze się pierwsza, bo to jej szklarnia. Neville kręci głową i podpisuje się nad nią. „Tak będzie po kolei”, mówi. Pióro mu drży, ale litery są równe.",
+       "next": "end:report",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "save",
+     "title": "Pół centymetra",
+     "text": "Część srebrników stoi dziś na parapecie szklarni, niższa od reszty i pochylona. Neville mierzy je co rano. Kredowy napis zmył deszcz. Gdy ktoś pyta, kto był trucicielem, Neville odpowiada: „Konewka”, i jest to zdanie, które ćwiczył.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "compassion": 1
+      },
+      "rel": {
+       "mira": {
+        "trust": 2
+       }
+      },
+      "mentor": {
+       "brant": 1
+      }
+     }
+    },
+    {
+     "id": "isolate",
+     "title": "Dwanaście pewnych",
+     "text": "Zdrowe sadzonki rosną, jakby nigdy nic. Pustych doniczek Neville nie chowa. Ustawia je osobno i na każdej pisze właściwą nazwę. Do końca roku nikt w szklarni nie podpisuje niczego z pamięci, a Sprout sama pyta go dwa razy.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "law": 1
+      },
+      "rel": {
+       "mira": {
+        "respect": 1
+       }
+      },
+      "mentor": {
+       "brant": 1
+      }
+     }
+    },
+    {
+     "id": "report",
+     "title": "Pomyliłem się",
+     "text": "Przez kilka dni ktoś na korytarzu robi gest podlewania, gdy Neville przechodzi. Neville czerwienieje i idzie dalej. Potem pierwszoroczna przynosi mu doniczkę i pyta, czy to na pewno to, co jest napisane. Nie jest. Ma już trzy takie doniczki.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "honesty": 2
+      },
+      "rel": {
+       "mira": {
+        "respect": 2
+       }
+      },
+      "mentor": {
+       "brant": 1
+      }
+     }
+    }
+   ],
+   "notes": "Srebrnik nocny i mszysty są zmyślone. Zakończenia save, isolate i report czyta v6-neville-trust."
+  },
+  {
+   "id": "v6-transmutation",
+   "title": "Cena przemiany",
+   "size": "medium",
+   "giver": "wray",
+   "summary": "Pulpit w klasie transmutacji mruczy. McGonagall chce wiedzieć, kto nie dokończył przemiany.",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Pulpit, który oddycha",
+     "text": "McGonagall stoi przed pulpitem i patrzy na niego tak, jak zwykle patrzy na bliźniaków. Pulpit mruczy. Ma cztery drewniane nogi, dębowy blat i nieco futra w miejscu, gdzie nikt nie zagląda. „Ktoś zamienił go w kota i nie zamienił z powrotem do końca”, mówi. „Jutro ma na nim stać kałamarz. Dziś rano próbował go wypić”. Seamus i Dean wyglądają na winnych. Oni zawsze tak wyglądają.",
+     "choices": [
+      {
+       "title": "Przenieś pulpit bez dotykania",
+       "desc": "Lewitacja nie zmieni tego, czym jest",
+       "result": "Pulpit wisi w powietrzu i przebiera nogami. Gdy opuszczasz go na matę, zwija się na tyle, na ile pozwala dębowe drewno. Pod spodem widać pękniętą listwę i coś jeszcze: cienką warstwę ciszy, jak kurz.",
+       "next": "s2-class",
+       "spell": "levitate",
+       "effects": {
+        "flags": [
+         "q-v6-transmutation-hush"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj klasę, od kiedy mruczy",
+       "desc": "Bez pytania o to, kto",
+       "result": "„Od środy”, mówi ktoś. „Od wtorku”, mówi ktoś inny. Seamus otwiera usta, Dean nadeptuje mu na stopę. McGonagall udaje, że poprawia okulary. Ma w tej chwili doskonałą widoczność.",
+       "next": "s2-class"
+      },
+      {
+       "title": "Sprawdź, kto ćwiczył na tym pulpicie",
+       "desc": "Plan zajęć pamięta lepiej niż ludzie",
+       "result": "McGonagall daje Ci dziennik klasy bez wahania. Potem prosi, żeby czytać go w bibliotece. Dopiero na schodach wydaje Ci się dziwne, że osoba tak dokładna nie zajrzała do niego sama.",
+       "next": "s2-lib"
+      },
+      {
+       "title": "Poproś o protokół z podobnego przypadku",
+       "desc": "Taki pulpit to nie pierwsza niedokończona rzecz",
+       "result": "Protokół leży na wierzchu, wypełniony Twoim charakterem pisma. Pierwszy punkt: ustalić godzinę, nie winnego. McGonagall czyta go razem z Tobą i zatrzymuje się na tym punkcie chwilę dłużej.",
+       "next": "s2-lib",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "transfiguration",
+           "ending": "teacher"
+          }
+         },
+         {
+          "quest": {
+           "id": "repair",
+           "ending": "safe"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "mentor": {
+         "wray": 1
+        },
+        "flags": [
+         "q-v6-transmutation-hour"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-class",
+     "location": "classroom",
+     "title": "Warstwa ciszy",
+     "text": "Na macie pulpit przeciąga się i skrzypi. Listwa pod blatem jest pęknięta, zwyczajnie, od kopnięcia. Oprócz tego ktoś rzucił na mebel osobny urok, świeży i niezdarny, który miał stłumić mruczenie. „To my”, wyrzuca z siebie Seamus. „Ale tylko ciszę. On mruczał, zanim przyszliśmy. Baliśmy się, że będzie na nas”. McGonagall unosi brew. Pulpit liże jej but.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-transmutation-hush"
+        ]
+       },
+       "text": "Ta cienka warstwa ciszy to osobny urok, świeży i niezdarny. „To my”, przyznaje Dean, zanim zdążysz zapytać. „Mruczał we wtorek rano, zanim ktokolwiek wszedł. Seamus kopnął go ze strachu, a potem go uciszyliśmy, żeby nikt nie pomyślał…”. Nie kończy, bo wszyscy właśnie tak pomyśleli. McGonagall patrzy na dębowy ogon. Pulpit leży na macie i bardzo ostrożnie, żeby nie skrzypnąć, przebiera jedną nogą przez sen."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zdejmij urok tłumiący",
+       "desc": "Finite skończy ciszę, nie przemianę",
+       "result": "Mruczenie wraca, znacznie głośniejsze i całkiem zadowolone. Teraz słychać w nim rytm: krótko, długo, krótko. McGonagall sztywnieje. „To mój kot pokazowy”, mówi. „Z poniedziałku”.",
+       "next": "s3",
+       "spell": "dispel",
+       "effects": {
+        "flags": [
+         "q-v6-transmutation-monday"
+        ]
+       }
+      },
+      {
+       "title": "Sklej pękniętą listwę",
+       "desc": "Chociaż mebel w tym meblu nie będzie cierpiał",
+       "result": "Drewno schodzi się, futro zostaje. Pulpit przestaje kuleć i ociera się o Twoje kolano kantem. Seamus przysięga, że kopnął go tylko raz, ze strachu, i że już przeprosił. Dean potwierdza: na głos.",
+       "next": "s3",
+       "spell": "repair",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Wyczuj, gdzie kończy się kot",
+       "desc": "Przemiana ma szew, trzeba go znaleźć",
+       "result": "Zamykasz oczy i prowadzisz dłoń nad blatem. Dąb, dąb, dąb, kot. Granica jest równa i spokojna, bez śladu pośpiechu. Uczeń tak nie czaruje. Tak czaruje ktoś, kto robi to od czterdziestu lat i raz był zmęczony.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "control": 5
+          }
+         },
+         {
+          "practice": {
+           "transfiguration": 25
+          }
+         },
+         {
+          "talent": "makeshift"
+         }
+        ]
+       },
+       "effects": {
+        "mentor": {
+         "wray": 1
+        },
+        "flags": [
+         "q-v6-transmutation-monday"
+        ]
+       }
+      },
+      {
+       "title": "Wysłuchaj chłopców do końca",
+       "desc": "Kto zaczął od „to my”, ten powie resztę",
+       "result": "Opowiadają na zmianę, wpadając sobie w słowo. Pulpit mruczał we wtorek o ósmej, przed pierwszą lekcją. Czyli stało się to w poniedziałek. McGonagall sięga po dziennik i nagle go nie otwiera.",
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s2-lib",
+     "location": "library",
+     "title": "Poniedziałek, czwarta lekcja",
+     "text": "Dziennik jest wzorowy. Poniedziałek, czwarta lekcja: „Pokaz: pulpit w kota i z powrotem. Prowadząca: M. McGonagall”. Potem dzwonek, a po dzwonku dopisek: „skrócono z powodu wezwania do Dyrektora”. Wtorek, ósma rano: mruczenie. Seamus i Dean pojawiają się dopiero w środę. Kartka między wtorkiem a środą jest lekko zagnieciona, jakby ktoś ją już otwierał i zamknął.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-transmutation-hour"
+        ]
+       },
+       "text": "„Ustalić godzinę, nie winnego”. Trzymasz się tego i godzina wychodzi od razu: poniedziałek, czwarta lekcja, pokaz przerwany w połowie, bo prowadzącą wezwano do Dyrektora. Prowadziła McGonagall. We wtorek o ósmej pulpit już mruczał. Seamus i Dean trafili do klasy w środę. Szukając godziny, masz teraz także winnego, i to takiego, który sam napisał wzór tego protokołu."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Wróć i pokaż jej tę stronę",
+       "desc": "Na osobności, bez triumfu",
+       "result": "McGonagall nie bierze dziennika. „Wiem, co tam jest”, mówi. „Miałam nadzieję, że przeczyta to ktoś inny i powie mi, że się mylę”. Zdejmuje okulary, a bez nich wygląda na bardzo zmęczoną.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "flags": [
+         "q-v6-transmutation-monday"
+        ]
+       }
+      },
+      {
+       "title": "Najpierw powiedz chłopcom, że są czyści",
+       "desc": "Od środy noszą cudzą winę",
+       "result": "Dean siada na schodach. „Ale my go uciszyliśmy”, mówi Seamus, jakby bał się, że to unieważnia dobrą wiadomość. „To też powiemy”, decyduje Dean. Idą z Tobą, żeby powiedzieć to sami.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "flags": [
+         "q-v6-transmutation-monday"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "classroom",
+     "title": "Punkty dla nikogo",
+     "text": "„Przerwałam przemianę w połowie i nie wróciłam, żeby ją sprawdzić”, mówi McGonagall. Klasa milczy, bo nie wie, że wolno oddychać. „Uczniowi odjęłabym za to dziesięć punktów”. Pulpit śpi na macie. Można go oddać do pracowni, można odstawić i poczekać, aż resztka kota wygaśnie sama, a można dokończyć przemianę teraz, wspólnie. McGonagall po raz pierwszy w tym roku pyta klasę o zdanie.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-transmutation-monday"
+        ]
+       },
+       "text": "McGonagall mówi to, zanim ktokolwiek musi: „W poniedziałek przerwałam pokaz i nie wróciłam go dokończyć. To moja niedbałość”. Seamus patrzy na Ciebie, jakby to Twoja sprawka, że nauczyciele się mylą. „Panowie Finnigan i Thomas zostali niesłusznie podejrzani, głównie przeze mnie”, dodaje. Pulpit ziewa szufladą. „Pracownia, kominek albo dokończymy to teraz. Pytam o zdanie klasy. Proszę się nie przyzwyczajać”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zgłoście to zwyczajną drogą",
+       "desc": "Taki sam formularz jak dla każdego",
+       "result": "McGonagall wypełnia formularz stojąc. W rubryce „sprawca” wpisuje siebie, w rubryce „świadek” Ciebie. Odejmuje dziesięć punktów własnemu domowi, a potem, po namyśle, patrzy surowo na Seamusa, który zaczął klaskać.",
+       "next": "end:report",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Odstawcie go i dajcie mu czas",
+       "desc": "Nikomu nie szkodzi, a nic go nie boli",
+       "result": "Pulpit dostaje miejsce przy kominku i kartkę „nie stawiać kałamarzy”. McGonagall sprawdza go co wieczór, oficjalnie ze względu na bezpieczeństwo. Przynosi mu spodeczek. Też ze względu na bezpieczeństwo.",
+       "next": "end:isolate",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Dokończcie przemianę razem",
+       "desc": "Prowadzi ona, a klasa trzyma rytm",
+       "result": "Dwadzieścia różdżek i jeden spokojny głos. McGonagall mówi, w którym miejscu się pomyliła, i pokazuje to dwa razy. Pulpit mruczy coraz ciszej. Ostatni znika ogon. Ktoś mówi mu „cześć”.",
+       "next": "end:joint"
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "report",
+     "title": "Rubryka: sprawca",
+     "text": "Formularz wisi w gablocie obok wszystkich innych. Uczniowie chodzą go oglądać parami. Pulpit wraca z pracowni sztywny i milczący. Seamus przyznaje się tego samego tygodnia do dwóch rzeczy, o które nikt go nie pytał, a McGonagall skreśla jedną.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "law": 1,
+       "honesty": 1
+      },
+      "mentor": {
+       "wray": 1
+      }
+     }
+    },
+    {
+     "id": "isolate",
+     "title": "Miejsce przy kominku",
+     "text": "Kot wygasa powoli, przez trzy tygodnie. Klasa odrabia przy nim lekcje, bo jest ciepły. Pewnego ranka to już tylko pulpit. Nikt nie stawia na nim kałamarza aż do wakacji, a kartka „nie stawiać” nadal wisi, trochę zmięta i bardzo potrzebna.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      },
+      "mentor": {
+       "wray": 1
+      }
+     }
+    },
+    {
+     "id": "joint",
+     "title": "Dwadzieścia różdżek",
+     "text": "McGonagall wpisuje do programu nową lekcję: „Jak wrócić do przerwanej pracy”. Zaczyna ją zawsze od poniedziałku i pulpitu. Uczniowie słuchają uważniej niż zwykle, bo mało kto słyszał, jak nauczyciel mówi „tu się pomyliłam”, i widział, że nic się nie wali.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "honesty": 1
+      },
+      "mentor": {
+       "wray": 2
+      }
+     }
+    }
+   ],
+   "notes": "Odpowiada za to McGonagall, a nie uczniowie. Żadne zaklęcie gracza nie odwraca przemiany samodzielnie."
+  }
+ ]
+}

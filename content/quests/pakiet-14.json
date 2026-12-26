@@ -1,0 +1,2088 @@
+{
+ "package": 14,
+ "quests": [
+  {
+   "id": "v6-draco-promise",
+   "title": "Obietnica Dracona",
+   "size": "long",
+   "giver": "dorian",
+   "summary": "Przyszła kolejna koperta bez nadawcy. Tym razem Draco musi odpowiedzieć, a odpowiedzi domaga się nie tylko list.",
+   "start": {
+    "stageMin": 10,
+    "monthFrom": 5
+   },
+   "first": "s1",
+   "entries": [
+    {
+     "when": {
+      "quest": {
+       "id": "surname",
+       "ending": "boundary"
+      }
+     },
+     "step": "s1-boundary"
+    },
+    {
+     "when": {
+      "quest": {
+       "id": "surname",
+       "ending": "report"
+      }
+     },
+     "step": "s1-report"
+    },
+    {
+     "when": {
+      "quest": {
+       "id": "surname",
+       "ending": "choice"
+      }
+     },
+     "step": "s1-choice"
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Trzecia koperta",
+     "text": "Draco czeka na schodach do Pokoju wspólnego i udaje, że wiąże but. But jest zapinany. „Dostaję listy”, mówi, jakby wyznawał chorobę. „Bez podpisu. Ten jest trzeci”. W środku jedno zdanie: „Do końca miesiąca oddasz to, co widzieliście pod wieżą”. Pieczęć przypomina herb Malfoyów, ale wąż patrzy w złą stronę. „Nikomu nie mówiłem. Tobie mówię. Nie wiem, czemu to brzmi jak przysługa”.",
+     "choices": [
+      {
+       "title": "Zapytaj, czego się boi bardziej",
+       "desc": "Nadawcy czy tego, że to rodzina",
+       "result": "„Że to ojciec”, odpowiada Draco natychmiast. Potem, znacznie wolniej: „Albo że nie. Wtedy ktoś obcy zna nasz herb i wie, gdzie śpię”. Chowa kopertę głęboko i dwa razy sprawdza, czy tam jest.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Obejrzyjcie pieczęć jeszcze raz",
+       "desc": "Wąż patrzy w złą stronę nie bez powodu",
+       "result": "Odbity w szybie herb wygląda dobrze. Ktoś zrobił odcisk z odcisku, więc miał w ręku list Malfoyów, a nie ich pieczęć. Draco nie wie, czy odetchnąć. W końcu wzdycha i to musi wystarczyć.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-v6-draco-promise-seal"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-boundary",
+     "location": "court",
+     "title": "Granica przyjęta do wiadomości",
+     "text": "Draco znajduje Cię na dziedzińcu, w deszczu, bez parasola i bez miny. „Napisałem im wtedy »nie«”, przypomina. „Ładnie to brzmiało. Odpisali”. Podaje Ci kopertę. W środku: „Granica przyjęta do wiadomości. Termin upływa z końcem miesiąca”. Bez podpisu. „Tego się nie robi”, mówi oburzony. „Kiedy ktoś stawia granicę, tamten powinien przestać. Tak mówiliśmy”.",
+     "choices": [
+      {
+       "title": "Przypomnij, że granica nadal stoi",
+       "desc": "To, że ktoś ją deptał, jej nie znosi",
+       "result": "Draco patrzy na kopertę, potem na mokre buty. „Czyli teraz trzeba jej pilnować”, mówi z niesmakiem człowieka, któremu obiecano, że wystarczy raz. Składa list dokładnie na pół i oddaje go Tobie na przechowanie.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        },
+        "flags": [
+         "q-v6-draco-promise-line"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj, kto znał treść odpowiedzi",
+       "desc": "Ktoś ją przeczytał, zanim odpisał",
+       "result": "Draco wysłał ją rodzinną sową. „Do domu”, mówi. „Nikt poza domem nie powinien…”. Milknie. Deszcz robi się głośniejszy. To nie dowód, ale pytanie, które zostaje, kiedy list już schowacie.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-v6-draco-promise-seal"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-report",
+     "location": "library",
+     "title": "Odpowiedź z domu",
+     "text": "Draco siada naprzeciw Ciebie i kładzie dwa listy jeden obok drugiego. „Napisałem do ojca, bez szczegółów, tak jak ustaliliśmy”, mówi. „Odpisał, że nigdy nie wysyłał mi listu o żadnym znaku. I że mam nie zadawać takich pytań na piśmie”. Drugi list przyszedł godzinę później, bez podpisu: „Do końca miesiąca oddasz to, co widzieliście pod wieżą”. Draco odsuwa je od siebie jak dwa niezgodne wyniki.",
+     "choices": [
+      {
+       "title": "Uznaj, że ojciec mówi prawdę",
+       "desc": "I zobacz, co z tego wynika",
+       "result": "Skoro nie on, to ktoś, kto zna herb i godzinę poczty. „Wolałem, żeby to był ojciec”, przyznaje Draco. „Z nim przynajmniej wiem, kiedy przestać mówić”. Zapisuje obie daty na wierzchu zeszytu.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-v6-draco-promise-seal"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj, dlaczego nie na piśmie",
+       "desc": "To zdanie martwi Cię bardziej od gróźb",
+       "result": "Draco czyta je jeszcze raz. „Bo listy ktoś czyta”, mówi. Kładzie rękę na kopercie, jakby chciał ją zasłonić przed półkami. Od tej chwili mówicie szeptem, choć Pince jest na obiedzie.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-choice",
+     "location": "hall",
+     "title": "Kartka, której nie wysłał",
+     "text": "Draco napisał wtedy dwie odpowiedzi i sam zdecydował, którą wyśle. Nie powiedział Ci którą. Teraz kładzie przed Tobą kopertę. W środku jest ta druga, niewysłana, z jego własnym pismem, a pod spodem obcą ręką: „Ta była szczersza. Termin z końcem miesiąca”. Draco mówi bardzo spokojnie: „Trzymałem ją w kufrze. W zamkniętym kufrze”. Ktoś przy sąsiednim stole prosi o sól i oboje podskakujecie.",
+     "choices": [
+      {
+       "title": "Zapytaj, co było w tej kartce",
+       "desc": "Skoro ktoś już ją czytał, przestaje być sekretem",
+       "result": "Draco podsuwa ją bez słowa. „Nie chcę wybierać między Wami a nimi”, brzmi jedyne zdanie. Pierwszy raz widzisz jego pismo bez zawijasów. Oddajesz kartkę. Składa ją mniejszą, niż była.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Sprawdź zamek kufra",
+       "desc": "Ktoś był w dormitorium, i to z kluczem",
+       "result": "Zamek jest cały. Goyle przypomina sobie skrzata z praniem, sowę, która weszła przez okno, i starszego ucznia „z jakąś paczką”. Trzy tropy, każdy niewinny. Draco od dziś śpi z kufrem pod nogami.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-v6-draco-promise-seal"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Komu powiedzieć",
+     "text": "„Znam trzy sposoby na taki list”, mówi Draco. „Zignorować, zapłacić albo znaleźć kogoś większego”. Liczy na palcach i zatrzymuje się przy trzecim. Lupin siedzi przy stole nauczycielskim i smaruje grzankę z powagą człowieka, który ma czas. Draco odwraca wzrok. „Jak powiem jemu, to powiem wszystkim. Jak nie powiem, to zostajesz Ty. Bez obrazy, ale to pierwsza klasa kontra ktoś, kto kradnie herby”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "v6-duel-reputation",
+         "ending": "humiliate"
+        }
+       },
+       "text": "Draco nie patrzy na Ciebie, tylko obok. „Przychodzę, bo nikt inny nie widział znaku”, zaznacza. „Tamtej rymowanki nie zapomniałem”. Potem liczy sposoby na list: zignorować, zapłacić, znaleźć kogoś większego. Zerka na stół nauczycielski, gdzie Lupin smaruje grzankę. „Gdybym mu powiedział, przynajmniej by się nie śmiał”, mówi. Nie da się na to odpowiedzieć szybko, więc przez chwilę nie odpowiadasz."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-duel-reputation",
+           "ending": "respect"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-duel-reputation",
+           "ending": "rules"
+          }
+         }
+        ]
+       },
+       "text": "„Wpisałem to do tabeli”, mówi Draco i naprawdę ma na myśli Waszą tabelę wyników. „Do uwag. Napisałem: list, trzeci, nie radzę sobie”. Po tamtym sporze umiecie mówić sobie rzeczy, których nie mówi się przy ludziach. Zna trzy sposoby: zignorować, zapłacić, znaleźć kogoś większego. Lupin smaruje grzankę przy stole nauczycielskim. „A co stanęłoby w Twojej kolumnie?”, pyta."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Idźcie razem do Lupina",
+       "desc": "Ma czas i umie nie pytać o wszystko",
+       "result": "Draco idzie dwa kroki za Tobą, żeby w razie czego móc skręcić. Nie skręca. Lupin odkłada grzankę i odsuwa sobie krzesło, a potem drugie. Trzecie zostawia Draconowi do samodzielnego odsunięcia.",
+       "next": "s2-lupin"
+      },
+      {
+       "title": "Sprawdźcie to najpierw sami",
+       "desc": "Zanim urośnie, dowiedzcie się, co to jest",
+       "result": "„Dobrze”, mówi Draco zbyt szybko. Ulga trwa tyle, ile droga do biblioteki. Pod drzwiami pyta, co zrobicie, jeśli Wam się uda. Dotąd oboje myśleliście tylko o tym, co będzie, jeśli nie.",
+       "next": "s2-alone"
+      }
+     ]
+    },
+    {
+     "id": "s2-lupin",
+     "location": "classroom",
+     "title": "Krzesło odsunięte samodzielnie",
+     "text": "Lupin czyta list i nie robi miny. „Trzy rzeczy wiem na pewno”, mówi. „Ktoś chce, żeby się Pan spieszył. Ktoś chce, żeby był Pan sam. A herb jest odbity”. Oddaje kopertę Draconowi, nie Tobie. „Nie zabiorę jej. To Pańska korespondencja. Mogę natomiast być w pobliżu, kiedy będzie Pan odpowiadał”. Draco szuka w tym haczyka i nie znajduje. To go wyraźnie niepokoi.",
+     "choices": [
+      {
+       "title": "Zapytaj, jak bezpiecznie ją zbadać",
+       "desc": "Tak, żeby niczego nie uruchomić",
+       "result": "Lupin wymienia trzy rzeczy, których nie wolno robić, i jedną, którą można: patrzeć. „Większość głupstw popełnia się po pierwszym spojrzeniu, a przed drugim”, dodaje. Draco zapisuje to, choć udaje, że rysuje.",
+       "next": "s3",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        },
+        "flags": [
+         "q-v6-draco-promise-lupin"
+        ]
+       }
+      },
+      {
+       "title": "Poproś, by nie informował rodziców",
+       "desc": "Jeszcze nie. Najpierw Draco",
+       "result": "Lupin zastanawia się uczciwie i długo. „Do końca tygodnia”, mówi. „Potem będę musiał. Mówię to teraz, żeby nikt nie poczuł się oszukany”. Draco kiwa głową. Z terminem, który ktoś podał otwarcie, daje się żyć.",
+       "next": "s3",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        },
+        "flags": [
+         "q-v6-draco-promise-lupin"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-alone",
+     "location": "library",
+     "title": "Plan dla dwojga",
+     "text": "Plan jest prosty: sprawdzić papier, pismo i pieczęć, nikomu nie mówić, nie dać się złapać. Draco rozpisuje role i sobie daje lepszą. Potem ją skreśla i oddaje Tobie. „Jeśli to ktoś z mojego domu, rozpozna mnie z daleka”, mówi. „Ciebie nie. Ciebie nikt się nie spodziewa”. Brzmi to jak obelga, ale z jego strony to chyba najdłuższy komplement w tym roku.",
+     "choices": [
+      {
+       "title": "Ustalcie, kiedy przerywacie",
+       "desc": "Dobry plan ma też miejsce, w którym się kończy",
+       "result": "Zapisujecie trzy warunki: ktoś zaczyna grozić, ktoś trzeci ma kłopoty, któreś z Was mówi „dość”. Draco podpisuje się pod trzecim najwyraźniej. Dotąd nikt go nie zapytał, czy wolno mu to powiedzieć.",
+       "next": "s3",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        },
+        "flags": [
+         "q-v6-draco-promise-stop"
+        ]
+       }
+      },
+      {
+       "title": "Obiecajcie sobie pełne milczenie",
+       "desc": "Im mniej osób, tym mniej listów",
+       "result": "Podajecie sobie ręce nad atlasem. Draco ściska mocno. Obietnica jest prosta i ciężka, i od razu dotyczy wielu rzeczy, o których żadne z Was teraz nie myśli. Koperta leży między Wami i słucha.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "flags": [
+         "q-v6-draco-promise-silence"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "library",
+     "title": "Papier nie zna nadawcy",
+     "text": "Trzy listy leżą na stole pod lampą. Papier jest dobry, z tych, których nie sprzedaje się na sztuki. Pismo proste, bez charakteru, jakby ktoś bardzo się starał nie mieć żadnego. Trzecia koperta jest tekturową okładką po czymś innym, naddartą na grzbiecie. „Szukamy nazwiska”, mówi Draco. Patrzysz na okładkę i myślisz, że może wystarczy znaleźć kłamstwo.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-draco-promise-lupin"
+        ]
+       },
+       "text": "„Najpierw patrzeć”, powtarza Draco za Lupinem i siada na własnych rękach. Profesor zajął stolik przy drzwiach i czyta gazetę, zawsze tę samą stronę. Trzy listy leżą pod lampą. Pismo jest proste, starannie pozbawione charakteru, a trzecia koperta to stara tekturowa okładka z naddartym grzbietem. „Gdyby ktoś chciał być anonimowy, wziąłby zwykłą kopertę”, mówi Draco po trzeciej minucie patrzenia. Zza gazety dobiega pomruk uznania."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-draco-promise-seal"
+        ]
+       },
+       "text": "Pieczęć jest odbita z odbicia, więc nadawca trzymał w ręku prawdziwy list Malfoyów. To wiecie. Reszta leży pod lampą: dobry papier, pismo bez charakteru i trzecia koperta, zrobiona ze starej tekturowej okładki z naddartym grzbietem. „Ktoś mnie podrabia”, mówi Draco. Po chwili dodaje: „To znaczy ich. To znaczy nas”. Nie wie, które słowo pasuje, i pierwszy raz pozwala, żeby było to widać."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Oświetl grzbiet okładki",
+       "desc": "Wytarty napis zostawia rowki",
+       "result": "W ukośnym świetle wychodzą litery wytłoczone dawno i wytarte palcami: „Protokoły Rady Nadzorczej”. Takie teczki mają nauczyciele, członkowie Rady i każdy, kto umie sięgnąć na półkę. Zakres zawęził się do połowy zamku. Zawsze coś.",
+       "next": "s4",
+       "spell": "light",
+       "effects": {
+        "flags": [
+         "q-v6-draco-promise-trace"
+        ]
+       }
+      },
+      {
+       "title": "Napraw naddartą okładkę",
+       "desc": "Tylko ją. Brakująca treść nie wróci",
+       "result": "Grzbiet zrasta się i znów da się go otworzyć na płasko. Wnętrze jest puste, z jaśniejszym prostokątem po kartkach. Ktoś wyjął dokumenty i użył opakowania. Śpieszył się albo chciał, żebyście to zobaczyli.",
+       "next": "s4",
+       "spell": "repair",
+       "effects": {
+        "flags": [
+         "q-v6-draco-promise-trace"
+        ]
+       }
+      },
+      {
+       "title": "Porównaj zdania, nie pismo",
+       "desc": "Każdy ma ulubiony szyk słów",
+       "result": "Litery można udawać, przecinki trudniej. Pierwszy list i trzeci pisały dwie różne osoby. Druga naśladuje pierwszą i robi to o jedno słowo za grzecznie. Draco czyta to dwa razy. „Czyli ktoś podszywa się pod kogoś, kto się podszywa”.",
+       "next": "s4",
+       "need": {
+        "attr": {
+         "mind": 5
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v6-draco-promise-trace"
+        ]
+       }
+      },
+      {
+       "title": "Zapisz, czego nie wiecie",
+       "desc": "Uczciwa lista bywa dłuższa od dowodów",
+       "result": "Nie wiecie kto, nie wiecie skąd, nie wiecie, czego dokładnie chce. Wiecie, że nie wolno na to odpowiadać w pośpiechu. Draco podkreśla ostatnie zdanie linijką. Lista jest krótka, a jednak spokojniej się przy niej oddycha.",
+       "next": "s4"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "hall",
+     "title": "Pan Malfoy przyjeżdża na zebranie",
+     "text": "Lucjusz Malfoy stoi pośrodku Wielkiej Sali, jakby ją wynajmował. Ma zebranie Rady i dziesięć minut dla syna. „Słyszałem, że rozpytujesz o korespondencję”, mówi. „Nie ja to pisałem”. Draco oddycha. „Ale odpowiesz tak, jakby pisał to ktoś z rodziny”, kończy ojciec. „Nazwisko nie może wyglądać na bezradne”. Potem zauważa Ciebie, z góry na dół, a Draco robi pół kroku w bok. Nie wiesz jeszcze, w którą stronę.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-draco-promise-trace"
+        ]
+       },
+       "text": "Lucjusz Malfoy przyjechał na zebranie Rady. Pod pachą trzyma tekturową teczkę z grzbietem, który znasz: taką samą jak koperta z listem. W zamku jest ich pewnie sto. „Nie ja to pisałem”, mówi synowi, zanim ten zapyta. „Odpowiesz jednak tak, jakby pisała to rodzina. Nazwisko nie może wyglądać na bezradne”. Draco patrzy na teczkę, na ojca i na Ciebie. Pyta wzrokiem, czy widzisz to samo."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Stań obok Dracona",
+       "desc": "Zna Cię na tyle, że to zrozumie",
+       "result": "Nie mówisz nic. Stajesz przy nim, ramię w ramię. Draco prostuje się o centymetr. „Odpowiem po swojemu, ojcze”, mówi. Głos załamuje mu się na trzecim słowie, ale czwarte i piąte wychodzą równe.",
+       "next": "s5",
+       "need": {
+        "rel": {
+         "dorian": {
+          "trust": 4
+         }
+        }
+       },
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        },
+        "flags": [
+         "q-v6-draco-promise-stood"
+        ]
+       }
+      },
+      {
+       "title": "Przyznaj, że to Ty zadajesz pytania",
+       "desc": "Weź na siebie jego gniew, prawdy nie zmieniaj",
+       "result": "„To były moje pytania”, mówisz. W połowie to prawda. Pan Malfoy zapamiętuje Twoją twarz z wyraźną starannością. Draco otwiera usta, żeby zaprotestować, i zamyka je. Jesteś teraz na czyjejś liście. On o jedną linijkę niżej.",
+       "next": "s5",
+       "need": {
+        "moral": {
+         "loyalty": 3
+        }
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1,
+          "respect": 1
+         }
+        },
+        "flags": [
+         "q-v6-draco-promise-stood"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj, dlaczego go to nie dziwi",
+       "desc": "Obcy używa jego herbu, a on mówi o nazwisku",
+       "result": "Cisza trwa o sekundę dłużej, niż powinna. „Dzieci zadają pytania”, mówi pan Malfoy do nikogo. „Dorośli wiedzą, kiedy przestać”. Odchodzi. Draco patrzy za nim. „On wie, kto to”, szepcze. „Albo boi się, że wie”.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Cofnij się i daj im rozmawiać",
+       "desc": "To jego ojciec, nie Twój",
+       "result": "Odchodzisz pod okno. Słów nie słychać, widać tylko dłoń na ramieniu Dracona, ciężką jak pieczęć. Kiedy wracasz, Draco mówi, że wszystko ustalone, i brzmi zupełnie jak ojciec. Trwa to do pierwszego zakrętu.",
+       "next": "s5-rumour"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "court",
+     "title": "Odpowiedź w jednym egzemplarzu",
+     "text": "Draco pisze na murku, z kartką na kolanie. Wieczorem przyjdzie sowa po odpowiedź. „Pod wieżą widzieliśmy coś, co nie należy do nikogo z nas”, mówi. „Mogę im napisać, że nie dostaną nic. Mogę to oddać komuś dorosłemu. Mogę też odpisać tak, żeby dali mi spokój na miesiąc, i nikt się nie dowie”. Skreśla nagłówek. „Każda z tych rzeczy jest obietnicą. Tylko komu innemu”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "knot-kept"
+        ]
+       },
+       "text": "„Chcą klucza”, mówi Draco bez wstępu. „A klucz masz Ty”. Pisze na murku z kartką na kolanie i co chwilę zerka na Twoją kieszeń, choć wie, że go tam nie nosisz. „Nie napiszę im, kto go ma. Nawet w skreśleniach”. Wieczorem przyjdzie sowa. Może odmówić, oddać sprawę dorosłym albo obiecać milczenie za miesiąc spokoju. „To pierwszy sekret, który trzymam dla kogoś, a nie przed kimś”, dodaje."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "knot-shared"
+        ]
+       },
+       "text": "Draco kładzie na murku swoją część klucza i patrzy na nią, pisząc. „Jedna trzecia”, mówi. „Nawet gdybym chciał im ustąpić, mam jedną trzecią tego, czego chcą. To był chyba najmądrzejszy podział w moim życiu”. Wieczorem przyjdzie sowa po odpowiedź. Może odmówić, oddać sprawę dorosłym albo obiecać milczenie. „Tyle że to nie tylko moja obietnica. Jest też Twoja i Neville’a”. Chowa kawałek do wewnętrznej kieszeni."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "knot-sealed"
+        ]
+       },
+       "text": "„Klucz jest oddany, pieczęć zamknięta, a oni piszą, jakbym mógł to cofnąć”, mówi Draco. Pisze na murku, z kartką na kolanie. „Czyli nie wiedzą. Czyli jest coś, czego nie wiedzą”. Pierwszy raz od rana wygląda jak on sam. Wieczorem przyjdzie sowa. Może odmówić, oddać sprawę dorosłym albo obiecać milczenie w zamian za spokój. „I za każdym razem obiecuję coś komuś innemu”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Napiszcie krótko: „nie”",
+       "desc": "Bez tłumaczenia i bez obelg",
+       "result": "Słowo ma trzy litery, a zajmuje pół godziny. Draco podpisuje się pełnym nazwiskiem, z zawijasem. „Skoro ma wyglądać na silne, to niech wygląda”, mówi. Sowa bierze list i patrzy na niego, jakby czekała na resztę.",
+       "next": "end:line",
+       "effects": {
+        "flags": [
+         "q-v6-draco-promise-signed"
+        ]
+       }
+      },
+      {
+       "title": "Zanieście wszystko Lupinowi",
+       "desc": "Listy, okładkę i daty. Razem z Wami",
+       "result": "Draco niesie teczkę sam. Lupin otwiera drzwi, zanim zapukacie. Na stole stoją trzy kubki, jeden z dużą ilością cukru. „Nie wiem, jak długo by to czekało”, mówi, „ale wystygnąć nie zdążyło”.",
+       "next": "end:guard",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        }
+       }
+      },
+      {
+       "title": "Odpiszcie, że zgadzacie się milczeć",
+       "desc": "Miesiąc spokoju w zamian za jedno zdanie",
+       "result": "„Nikt się nie dowie”, pisze Draco i to zdanie wygląda na papierze jak przysięga. Sowa zabiera je natychmiast. Rano leży nowa koperta. Tylko dwa słowa: „Dobry początek”.",
+       "next": "end:deal",
+       "effects": {
+        "moral": {
+         "honesty": -1
+        }
+       }
+      },
+      {
+       "title": "Najpierw powiedzcie to jego domowi",
+       "desc": "Zanim zrobi to ktoś inny, gorzej",
+       "result": "Draco uważa to za najgorszy pomysł, jaki słyszał, i wstaje. Przy stole Slytherinu mówi całość w czterech zdaniach. Zapada cisza. Pansy przygląda mu się, po czym podaje mu półmisek z ziemniakami.",
+       "next": "s6",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "flags": [
+         "q-v6-draco-promise-table"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5-rumour",
+     "location": "hall",
+     "title": "Kolacja z komentarzem",
+     "text": "Plotka jest szybsza niż półmiski. „Malfoy dostaje listy od czarnoksiężnika”, „Malfoy donosi”, „Malfoy płacze w łazience”. Tylko ostatnie jest prawdą, ale nikt w nie nie wierzy. Goyle zajął mu miejsce i trzyma je łokciem. Pansy pyta głośno, co jest w tych listach. Cały stół Slytherinu odkłada sztućce. Draco stoi z talerzem w ręku i szuka Cię wzrokiem ponad głowami dwóch innych domów.",
+     "choices": [
+      {
+       "title": "Podejdź i usiądź obok niego",
+       "desc": "Inny dom, ten sam stół",
+       "result": "Droga przez salę trwa sto lat. Goyle odsuwa łokieć i robi miejsce dla dwojga. „Listy są bez podpisu i ktoś chce mnie nimi nastraszyć”, mówi Draco głośno. „To wszystko”. Pansy podaje mu ziemniaki. To wszystko.",
+       "next": "s6",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        },
+        "moral": {
+         "loyalty": 1
+        },
+        "flags": [
+         "q-v6-draco-promise-table"
+        ]
+       }
+      },
+      {
+       "title": "Odwróć uwagę całej sali",
+       "desc": "Niech patrzą na coś innego",
+       "result": "Twój puchar spada z hukiem, za nim półmisek i pół porcji groszku. Patrzą wszyscy. Kiedy przestają się śmiać, Draco już siedzi, a Pansy pyta Goyle’a o coś zupełnie innego. Groszek znajdujesz w kapturze jeszcze w czwartek.",
+       "next": "s6",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zostań na miejscu i obserwuj",
+       "desc": "Może ktoś zdradzi się, że wie za dużo",
+       "result": "Nikt się nie zdradza. Widzisz za to, jak Draco odstawia talerz i wychodzi, a sala wraca do jedzenia. Goyle patrzy na Ciebie przez dwa stoły. Nie ma w tym złości, tylko pytanie.",
+       "next": "s6",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": -1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "location": "court",
+     "title": "Sowa czeka na parapecie",
+     "text": "Sowa przyleciała wcześniej. Siedzi na murku i patrzy na Dracona jak ktoś, komu płacą od godziny. On trzyma pióro. „Cała szkoła już coś myśli”, mówi. „To nawet wygodne. Nie muszę udawać, że wszystko w porządku”. Kartka jest pusta. „Zostało mi tylko zdecydować, co jest prawdą. Reszta i tak się rozniesie”. Podaje Ci atrament do potrzymania. To rola, której nie dostaje byle kto.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-draco-promise-table"
+        ]
+       },
+       "text": "Goyle odprowadził Was aż na dziedziniec, a potem taktownie zaczął oglądać mur. Sowa już czeka. „Pansy podała mi ziemniaki”, mówi Draco, wciąż oszołomiony. „Powiedziałem prawdę przy trzydziestu osobach i ktoś podał mi ziemniaki”. Trzyma pióro nad pustą kartką, ale nie tak kurczowo jak rano. „Zdaje się, że list działał tylko wtedy, kiedy byłem z nim sam”. Podaje Ci atrament do potrzymania."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Niech odmówi własnymi słowami",
+       "desc": "Ty trzymasz atrament, on pisze",
+       "result": "Pisze szybko, z jednym skreśleniem. „Nie jestem Waszą skrzynką pocztową”. Uznajecie, że „Waszą” wielką literą to już przesadna uprzejmość. Przepisuje małą. Sowa odlatuje obrażona, choć pewnie zawsze tak lata.",
+       "next": "end:line"
+      },
+      {
+       "title": "Oddajcie sprawę pod opiekę Lupina",
+       "desc": "Plotkę zna już cała sala, niech zna też fakty",
+       "result": "Lupin siedział przy kolacji i widział wszystko, także to, czego nauczycielowi nie wypada komentować. Nie wypomina, że mogliście przyjść wcześniej. Pyta, od czego zacząć, i czeka, aż powie to Draco.",
+       "next": "end:guard",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        }
+       }
+      },
+      {
+       "title": "Obiecajcie nadawcy spokój za spokój",
+       "desc": "Plotka ucichnie, listy może też",
+       "result": "Draco pisze jedno zdanie i od razu zakrywa je dłonią. Rano listy ustają. Pojawia się za to prośba, bardzo uprzejma, o drobną informację. Potem druga. Draco odpowiada na nie sam i mówi Ci dopiero o trzeciej.",
+       "next": "end:deal",
+       "effects": {
+        "moral": {
+         "honesty": -1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "line",
+     "title": "Pełnym nazwiskiem",
+     "text": "Listy nie ustają od razu, ale Draco przestaje je otwierać w nocy. Układa je w kufrze według dat, z naklejką „nieaktualne”. Ojciec pisze chłodniej, matka częściej. Nikt nadal nie wie, kto pisał. Draco mówi, że to teraz kłopot tamtego kogoś.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "honesty": 1
+      },
+      "rel": {
+       "dorian": {
+        "trust": 2,
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "guard",
+     "title": "Trzy kubki",
+     "text": "Lupin sprawdza każdą nową kopertę i oddaje ją z krótką notatką. Nadawcy nie znajduje, choć zaczyna szukać staranniej, niż mówi. Draco wpada na herbatę „w sprawie listów” także w tygodniach, gdy żadne nie przychodzą.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "law": 1
+      },
+      "rel": {
+       "dorian": {
+        "trust": 2
+       }
+      },
+      "mentor": {
+       "rook": 1
+      }
+     }
+    },
+    {
+     "id": "deal",
+     "title": "Dobry początek",
+     "text": "Panuje spokój, za który co jakiś czas trzeba dopłacić: nazwiskiem, godziną, drobiazgiem. Draco robi się uprzejmy i ma podkrążone oczy. Oboje wiecie, że to się nie zatrzyma samo. Gdy pytasz, ile już oddał, odpowiada: „Nic ważnego”. Tak samo mówił ojciec.",
+     "effects": {
+      "moral": {
+       "honesty": -1,
+       "loyalty": 1
+      },
+      "rel": {
+       "dorian": {
+        "trust": 1,
+        "fear": 1
+       }
+      }
+     }
+    }
+   ],
+   "notes": "Nadawca listów pozostaje nieznany. Quest nie zmienia rozstrzygnięcia klucza. Flagi q-v6-draco-promise-line, q-v6-draco-promise-stop, q-v6-draco-promise-silence, q-v6-draco-promise-stood i q-v6-draco-promise-signed zapisują sposób działania na potrzeby dalszego ciągu wątku listów; zakończenia line, guard i deal czyta v6-headmaster."
+  },
+  {
+   "id": "v6-neville-trust",
+   "title": "Zaufanie Neville’a",
+   "size": "long",
+   "giver": "mira",
+   "summary": "Neville chce poprowadzić własną prezentację. Dzień przed nią ktoś przypisuje mu cudzy błąd.",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 4
+   },
+   "first": "s1",
+   "entries": [
+    {
+     "when": {
+      "quest": {
+       "id": "plants",
+       "ending": "voice"
+      }
+     },
+     "step": "s1-voice"
+    },
+    {
+     "when": {
+      "quest": {
+       "id": "plants",
+       "ending": "mentor"
+      }
+     },
+     "step": "s1-mentor"
+    },
+    {
+     "when": {
+      "quest": {
+       "id": "plants",
+       "ending": "private"
+      }
+     },
+     "step": "s1-private"
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "location": "greenhouse",
+     "title": "Piętnaście minut o mandragorze",
+     "text": "„Sprout dała mi piętnaście minut”, mówi Neville, jakby chodziło o wyrok. „W piątek. Przed dwiema klasami”. Trzyma plik kartek, z których górna jest już miękka od trzymania. Zgłosił się sam. Potem przez trzy noce sprawdzał, czy można się odzgłosić. „Nie chcę, żeby ktoś zrobił to za mnie”, dodaje szybko. „Chcę tylko, żeby ktoś był obok. Trochę. Nie za blisko, ale tak, żeby było widać”.",
+     "choices": [
+      {
+       "title": "Zaproponuj wspólne próby",
+       "desc": "Będziesz widownią, która nie ucieka",
+       "result": "Neville rozstawia doniczki jako drugą klasę. Mandragora w pierwszym rzędzie wygląda na najbardziej krytyczną. „Dzień dobry”, zaczyna do niej. Mandragora ziewa. Uznajecie to za dobry znak.",
+       "next": "s2-together",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, co woli zrobić bez Ciebie",
+       "desc": "„Trochę” ma jakieś granice",
+       "result": "Neville rozjaśnia się. Prezentację chce napisać sam, od pierwszego do ostatniego zdania. Prosi tylko o jedno: żeby ktoś sprawdził w bibliotece trzy daty, bo daty mylą mu się ze wzrostu.",
+       "next": "s2-apart",
+       "effects": {
+        "rel": {
+         "mira": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-voice",
+     "location": "hall",
+     "title": "Neville zaczyna pierwszy",
+     "text": "To Neville podchodzi do Ciebie, w pełnej Wielkiej Sali, i mówi dość głośno: „Mam prezentację. W piątek. Zgłosiłem się”. Od czasu, gdy opowiedział klasie o swojej roślinie, mówi takie rzeczy na głos, zanim zdąży się rozmyślić. „Tamto trwało trzy minuty. To ma trwać piętnaście. Mam już wstęp i zakończenie. Brakuje mi środka i odwagi na środek”.",
+     "choices": [
+      {
+       "title": "Zaproponuj wspólne próby środka",
+       "desc": "Wstęp i zakończenie zostają jego",
+       "result": "Neville kiwa głową tak energicznie, że gubi pióro. W szklarni ustawia doniczki zamiast klasy i od razu mówi wstęp, z pamięci, bez jednego „yyy”. Potem dochodzi do środka i patrzy na Ciebie z paniką.",
+       "next": "s2-together",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Powiedz, że środek też umie sam",
+       "desc": "Wystarczy, że sprawdzisz mu trzy daty",
+       "result": "„Tak myślisz?”, pyta. „Na pewno tak myślisz, czy mówisz tak, żeby było miło?” Odpowiadasz, że na pewno. Neville długo sprawdza to na Twojej twarzy, po czym wyciąga listę dat i idzie pisać.",
+       "next": "s2-apart",
+       "effects": {
+        "rel": {
+         "mira": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-mentor",
+     "location": "greenhouse",
+     "title": "Sprout ma warunek",
+     "text": "Rozmowę zaczyna Sprout, z workiem ziemi na ramieniu. „Longbottom prowadzi od miesięcy najlepszy rejestr w tej szklarni”, mówi. „W piątek opowie o nim dwóm klasom. Piętnaście minut”. Neville stoi za nią i macha rękami, że wcale nie. „Zgodziłeś się w środę”, przypomina mu profesor. „W środę piątek był daleko”, odpowiada Neville. Sprout patrzy na Ciebie. „Warunek jest jeden. Mówi on. Reszta jest do ustalenia”.",
+     "choices": [
+      {
+       "title": "Zostań na próby w szklarni",
+       "desc": "Mówi on, Ty słuchasz",
+       "result": "Sprout przydziela Wam stół, osiem doniczek i godzinę. W drzwiach odwraca się jeszcze. „Jak mu coś podpowiesz, usłyszę”, ostrzega. Macie wrażenie, że naprawdę usłyszy. Mandragora też wygląda na dobrze poinformowaną.",
+       "next": "s2-together",
+       "effects": {
+        "mentor": {
+         "brant": 1
+        }
+       }
+      },
+      {
+       "title": "Pomóż z tego, co poza szklarnią",
+       "desc": "Daty i tytuły, bez dotykania treści",
+       "result": "Neville daje Ci trzy pytania na karteczce i zatrzymuje resztę. „Rejestr mam tu”, mówi, dotykając czoła, a potem, dla pewności, zeszytu. Sprout zrzuca worek i mruczy, że jutro przyniesie większy stół.",
+       "next": "s2-apart",
+       "effects": {
+        "rel": {
+         "mira": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-private",
+     "location": "dorm",
+     "title": "Rozmowa przy zgaszonej lampie",
+     "text": "Neville czeka, aż w Pokoju wspólnym zrobi się pusto. „Tamtej rośliny nikomu nie pokazałem i dobrze zrobiłem”, zaczyna. „Potrzebowała spokoju. Ja też”. Obraca w palcach guzik. „Ale teraz chcę coś pokazać. Sam z siebie. Sprout dała mi piętnaście minut w piątek i nikt o tym nie wie, poza nią i Tobą”. Mówi szeptem, a jednak pierwszy raz brzmi jak ktoś, kto coś ogłasza.",
+     "choices": [
+      {
+       "title": "Zaproponuj ciche próby",
+       "desc": "Po lekcjach, bez niczyich komentarzy",
+       "result": "Umawiacie się po kolacji, gdy szklarnia jest pusta. Neville wchodzi, sprawdza kąty i zasłania najbliższe okno. Potem je odsłania. „W piątek i tak nie będzie zasłon”, mówi i kaszle na próbę.",
+       "next": "s2-together",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Obiecaj tajemnicę i pomoc z daleka",
+       "desc": "Nikt się nie dowie, dopóki on nie powie",
+       "result": "Neville wręcza Ci trzy daty do sprawdzenia, złożone jak list szpiega. „Jak ktoś zapyta, to na historię”, prosi. Nikt nie pyta. Kto by przypuszczał, że Neville Longbottom coś planuje.",
+       "next": "s2-apart",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1,
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-together",
+     "location": "greenhouse",
+     "title": "Osiem doniczek i środek",
+     "text": "Przy trzeciej próbie Neville mówi już do doniczek jak do ludzi. Przy piątej jak do przyjaciół. Potem dochodzi do miejsca, w którym ma pokazać korzeń, wyciąga go zbyt szybko i tłucze szkiełko. Na palcu ma krótkie, płytkie skaleczenie. Patrzy na nie z rezygnacją. „W piątek też się to stanie”, mówi. „Wiem to. Zawsze coś się dzieje, dokładnie w środku”.",
+     "choices": [
+      {
+       "title": "Zalecz skaleczenie",
+       "desc": "Drobna rzecz, w sam raz na małe zaklęcie",
+       "result": "Skóra zamyka się i nie zostaje ślad. „Gdyby tak dało się ze środkiem”, wzdycha Neville. Potem spogląda na palec i na korzeń. „A gdybym go wyjął wolno i powiedział dlaczego?” Właśnie znalazł środek.",
+       "next": "s3",
+       "spell": "mend",
+       "effects": {
+        "flags": [
+         "q-v6-neville-trust-middle"
+        ]
+       }
+      },
+      {
+       "title": "Weź go za rękę i oddychajcie",
+       "desc": "Najpierw niech przestanie się trząść",
+       "result": "Liczycie razem do czterech, kilka razy. Neville owija palec chusteczką. „Babcia mówi, że jak się trzęsą ręce, to trzeba je czymś zająć”, przypomina sobie. Podajesz mu konewkę. Środek mówi, podlewając.",
+       "next": "s3",
+       "need": {
+        "talent": "soothing"
+       },
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        },
+        "flags": [
+         "q-v6-neville-trust-middle"
+        ]
+       }
+      },
+      {
+       "title": "Podaj plaster i zapytaj o korzeń",
+       "desc": "O roślinach mówi bez zająknięcia",
+       "result": "„To mandragora drugoroczna, więc nie krzyczy, tylko narzeka”, zaczyna i mówi przez sześć minut, zawijając palec. Potem milknie. „To był środek”, mówisz. Neville szuka na podłodze kartki, której wcale nie użył.",
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s2-apart",
+     "location": "library",
+     "title": "Trzy daty",
+     "text": "Dwie daty znajdujesz od razu. Trzecia nie zgadza się w dwóch księgach. Neville podał jeszcze inną i to on ma rację, bo podręcznik przepisał błąd z podręcznika. Między stronami trafiasz też na zeszyt Klubu Zielarskiego: „Piątek, sadzonki klubu odsunąć od okna, zamek nie domyka. E. Macmillan”. Nikt tego nie odhaczył. Teraz to tylko szczegół z cudzej listy.",
+     "choices": [
+      {
+       "title": "Przepisz daty i jego poprawkę",
+       "desc": "Niech wie, że podręcznik się mylił",
+       "result": "Neville czyta kartkę trzy razy. „Czyli dobrze pamiętałem?”, pyta. „Lepiej niż książka”. Nie mówi nic więcej, ale kartkę wkłada do wewnętrznej kieszeni, a nie do pliku. To chyba nie jest kartka z datami.",
+       "next": "s3",
+       "effects": {
+        "rel": {
+         "mira": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapamiętaj wpis o oknie",
+       "desc": "Nie Twoja sprawa. Na razie",
+       "result": "Zapisujesz na marginesie: okno, zamek, Ernie, piątek. Przydaje się to rzadko, a gdy się przydaje, zwykle jest już za późno, by żałować tych pięciu sekund. Księgę odkładasz na właściwe miejsce.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-v6-neville-trust-window"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Cudze okno",
+     "text": "Dzień przed piątkiem Ernie Macmillan wchodzi do Wielkiej Sali z martwą sadzonką w ręku. „Ktoś zostawił w nocy otwarte okno w szklarni. Cały projekt klubu zmarzł”, mówi. „A ostatni był tam Longbottom. Zawsze jest tam ostatni”. Neville wstaje. Był tam. Okno zamknął, sprawdził dwa razy, tak jak wszystko. Widać, że już zaczyna w to wątpić. Ktoś pyta głośno, czy to on ma jutro prowadzić zajęcia.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-roots",
+           "ending": "report"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-roots",
+           "ending": "save"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-roots",
+           "ending": "isolate"
+          }
+         }
+        ]
+       },
+       "text": "Ernie Macmillan wchodzi z martwą sadzonką w ręku. „Okno w szklarni było w nocy otwarte. Projekt klubu zmarzł, a ostatni był tam Longbottom”. Ktoś mruczy: „Znowu on”. Wszyscy pamiętają srebrniki. Neville wstaje. „Wtedy to byłem ja i powiedziałem, że ja”, mówi. „Tym razem okno zamknąłem”. Głos ma cichy, ale nie drży. Patrzy po twarzach i widzi, że prawda powiedziana raz nie wystarcza na zawsze."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-neville-trust-middle"
+        ]
+       },
+       "text": "Neville właśnie opowiada Ci środek, ten nowy, z palcem, gdy do sali wchodzi Ernie Macmillan z martwą sadzonką. „Ktoś zostawił w nocy otwarte okno. Projekt klubu zmarzł. A ostatni był tam Longbottom, z kimś jeszcze”. „Z kimś jeszcze” to Ty. Pamiętasz, jak Neville domykał okno i sprawdzał je dwa razy. On też pamięta, ale zaczyna w to wątpić, bo wątpi mu się łatwo. Jutro jest piątek."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Powiedz, że mu wierzysz, i usiądź z nim",
+       "desc": "Zanim sprawdzisz cokolwiek",
+       "result": "Mówisz to zwyczajnie, bez podnoszenia głosu. Neville patrzy na Ciebie, jakby coś ważnego właśnie wylądowało na jego talerzu. „Ja też”, mówi po chwili i sam się temu dziwi. „Ja też sobie wierzę. Chodźmy to sprawdzić”.",
+       "next": "s4",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        },
+        "flags": [
+         "q-v6-neville-trust-believed"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj Erniego o zamek w oknie",
+       "desc": "Czytasz czasem cudze listy zadań",
+       "result": "„Jaki zamek?”, pyta Ernie, a potem przypomina sobie jaki. Jego własne pismo, jego własny punkt, nieodhaczony. Czerwienieje od kołnierza w górę. „Miałem to zrobić w piątek”, mówi znacznie ciszej. „Myślałem, że będzie ciepło”.",
+       "next": "s4",
+       "need": {
+        "flagsAll": [
+         "q-v6-neville-trust-window"
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-neville-trust-believed"
+        ]
+       }
+      },
+      {
+       "title": "Odpowiedz Erniemu zamiast Neville’a",
+       "desc": "Ktoś musi, a on stoi i milczy",
+       "result": "Mówisz świetnie: krótko, ostro i na temat. Sala przyznaje Ci rację. Neville też tu jest, tylko nikt już na niego nie patrzy. „Miałem to powiedzieć”, odzywa się, gdy jest po wszystkim. „Prawie już mówiłem”.",
+       "next": "s4-over",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "mira": {
+          "trust": -1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "greenhouse",
+     "title": "Zamek, który nie domyka",
+     "text": "W szklarni jest prawie ciemno, a zimno ciągnie od okna, które wygląda na zamknięte. Neville kładzie dłoń na ramie i okno samo odskakuje o dwa palce. „Zamknąłem je”, mówi. „Tylko ono nie wie, że jest zamknięte”. Ernie stoi w progu i nie bardzo wie, co zrobić z sadzonką. Jego projekt miał być jutro obok prezentacji. Na stole została jedna żywa roślina klubu, wsunięta przypadkiem za piec.",
+     "choices": [
+      {
+       "title": "Poświeć na zamek",
+       "desc": "Trzeba to pokazać, a nie tylko powiedzieć",
+       "result": "W świetle różdżki widać starty ząbek i świeże rysy od wiatru. Ernie ogląda to z bliska, bardzo długo. „To było na mojej liście”, mówi do zamka, a potem do Neville’a. „Na mojej, nie Twojej”.",
+       "next": "s5",
+       "spell": "light",
+       "effects": {
+        "flags": [
+         "q-v6-neville-trust-proof"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj Neville’a, co chce z tym zrobić",
+       "desc": "To jego nazwisko padło na całą salę",
+       "result": "Neville myśli tak długo, że Ernie zaczyna przestępować z nogi na nogę. „Chcę uratować tę zza pieca”, mówi w końcu. „A potem zobaczymy”. Ernie bez słowa podwija rękawy. We troje przesadzacie ją do północy.",
+       "next": "s5",
+       "need": {
+        "attr": {
+         "empathy": 5
+        }
+       },
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1,
+          "respect": 1
+         }
+        },
+        "flags": [
+         "q-v6-neville-trust-three"
+        ]
+       }
+      },
+      {
+       "title": "Naprawcie okno i zanieście je we troje",
+       "desc": "Ernie, Neville i Ty, wspólny młotek",
+       "result": "Ernie trzyma, Neville przybija, Ty podajesz gwoździe. Okno zamyka się i zostaje zamknięte. Trzy razy sprawdza je Neville, dwa razy Ernie. „Ty też sprawdzasz po dwa?”, pyta Neville z nadzieją.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-v6-neville-trust-three"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-over",
+     "location": "court",
+     "title": "Prawie już mówiłem",
+     "text": "Neville siedzi na murku i kopie piętą w kamień, równo i nie mocno. „Mama Seamusa mówi za Seamusa. Babcia mówi za mnie”, wylicza. „Profesorowie mówią o mnie do siebie nawzajem, kiedy stoję obok”. Nie jest zły, i to najgorsze. „Ty mówisz lepiej ode mnie. Każdy mówi. Tylko że jutro mam piętnaście minut, a oni już wiedzą, że ktoś mnie obroni”.",
+     "choices": [
+      {
+       "title": "Przeproś i oddaj mu tę rozmowę",
+       "desc": "Ernie jest w szklarni. Niech Neville pójdzie pierwszy",
+       "result": "Neville idzie, a Ty zostajesz za drzwiami. Przez szybę widać, jak zaczyna, urywa i zaczyna jeszcze raz. Ernie coś pokazuje na oknie. Po kwadransie wychodzą obaj z tą samą ziemią na rękawach.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "mira": {
+          "trust": 2
+         }
+        },
+        "flags": [
+         "q-v6-neville-trust-three"
+        ]
+       }
+      },
+      {
+       "title": "Wytłumacz, że tak było szybciej",
+       "desc": "Plotkę trzeba było ugasić od razu",
+       "result": "„Pewnie tak”, zgadza się Neville. On zawsze się zgadza. Wstaje, otrzepuje szatę i mówi, że musi jeszcze powtórzyć środek. Nie proponuje, żeby pójść z nim. Długo widać go na ścieżce, bo idzie bardzo powoli.",
+       "next": "s5"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "greenhouse",
+     "title": "Piątek, za kwadrans trzecia",
+     "text": "Dwie klasy hałasują za drzwiami. Neville ma na sobie czystą szatę i jeden brudny mankiet. „Ernie powie, że okno to jego wina, jeśli go poproszę”, mówi. „Albo mogę po prostu wejść i zacząć. Albo…” Patrzy na kartki, na drzwi i na Ciebie. „Mógłbym też poprosić Sprout, żeby przyszło mniej osób. Zrobiłaby to. Nie wiem, co jest odważne, a co głupie. Podobno to się poznaje dopiero później”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-neville-trust-three"
+        ]
+       },
+       "text": "Uratowana roślina stoi pośrodku stołu, w doniczce z trzema odciskami palców. Za drzwiami hałasują dwie klasy. „Ernie chce powiedzieć o oknie sam”, mówi Neville. „Powiedziałem, że po mnie. Że najpierw rośliny”. Jest blady i zdecydowany jednocześnie. Kartki zwija w rulon i rozwija. „Mogę wejść i zacząć. Mogę też poprosić, żeby ktoś był blisko, na wypadek środka. Nie wiem tylko, czy to się jeszcze liczy jako samodzielnie”."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-neville-trust-proof"
+        ]
+       },
+       "text": "Zepsuty zamek leży na stole obok mandragory, z karteczką „dowód”, podpisaną przez Erniego. „Sam ją przyniósł”, mówi Neville, wciąż zdumiony. „Powiedział, że to na wypadek, gdyby ktoś pytał”. Za drzwiami hałasują dwie klasy, w których pół osób słyszało oskarżenie, a może trzy sprostowanie. „Mogę zacząć od zamka. Mogę od rośliny. Albo ktoś może im powiedzieć, zanim wejdę”. Kartki drżą mu tylko na rogach."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Niech wejdzie sam, bez zapowiedzi",
+       "desc": "Zajmujesz miejsce w ostatnim rzędzie",
+       "result": "Neville podaje Ci kartki. Wszystkie. „Nie będą mi potrzebne”, mówi i wygląda, jakby zaraz miał je odebrać. Nie odbiera. Drzwi zamykają się za nim. Słychać „dzień dobry”, a potem, po sekundzie, śmiech, ten dobry.",
+       "next": "end:lead"
+      },
+      {
+       "title": "Umówcie się na znak",
+       "desc": "Gdy się zgubi, podniesiesz kubek",
+       "result": "Gubi się raz, dokładnie w środku. Podnosisz kubek. Neville widzi go, wyciąga korzeń powoli i mówi dlaczego. Nikt poza Wami nie wie, co się stało. Mandragora narzeka w idealnym momencie.",
+       "next": "end:quiet",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Wyjdź pierwszy krok przed nim",
+       "desc": "Powiesz klasom prawdę o oknie, zanim zaczną szeptać",
+       "result": "Mówisz, że Neville jest niewinny i że każdy, kto twierdził inaczej, powinien się wstydzić. Klasa milknie. Ernie patrzy w podłogę. Neville wchodzi w tę ciszę jak w za duży płaszcz.",
+       "next": "end:defend",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj go, komu on ufa",
+       "desc": "Tyle razy pytał o to innych",
+       "result": "„Tobie”, mówi Neville od razu. „Sprout. Trevorowi”. Potem długo nic. „I chyba sobie. Trochę. Od czwartku”. Prostuje brudny mankiet i nie próbuje go schować. „Dobra. Trochę wystarczy na piętnaście minut”.",
+       "next": "end:lead",
+       "need": {
+        "rel": {
+         "mira": {
+          "trust": 4
+         }
+        }
+       },
+       "effects": {
+        "rel": {
+         "mira": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "lead",
+     "title": "Piętnaście minut",
+     "text": "Trwa to dwadzieścia dwie minuty, bo są pytania. Na ostatnie Neville odpowiada „nie wiem, sprawdzę” i nikt się nie śmieje. Potem długo stoi przy stole i dotyka liści. „Chciałbym jeszcze raz”, mówi. W Klubie Zielarskim ktoś dopisuje go do listy prowadzących.",
+     "effects": {
+      "points": 4,
+      "rel": {
+       "mira": {
+        "trust": 2,
+        "respect": 3
+       }
+      },
+      "mentor": {
+       "brant": 1
+      }
+     }
+    },
+    {
+     "id": "quiet",
+     "title": "Podniesiony kubek",
+     "text": "Klasa zapamiętuje mandragorę, a Ty znak. Neville używa go jeszcze dwa razy w tym roku: raz na eliksirach i raz, podnosząc własny kubek, kiedy to Ty gubisz wątek przed całą salą. Nikt inny nie zauważa. O to chodziło.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      },
+      "rel": {
+       "mira": {
+        "trust": 3
+       }
+      }
+     }
+    },
+    {
+     "id": "defend",
+     "title": "Za duży płaszcz",
+     "text": "Prezentacja idzie poprawnie. Nikt nie szepcze i nikt nie pyta. Neville dziękuje Ci uprzejmie i szczerze, a potem dodaje: „Następnym razem najpierw zapytaj, dobrze?”. To bardzo spokojne zdanie. Dopiero wieczorem dociera do Ciebie, ile go kosztowało.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "loyalty": 1
+      },
+      "rel": {
+       "mira": {
+        "trust": -1,
+        "respect": 1
+       }
+      }
+     }
+    }
+   ],
+   "notes": "Flaga q-v6-neville-trust-believed zapisuje, czy gracz stanął po stronie Neville’a przed dowodem; może wrócić w dalszym ciągu relacji. Zakończenia lead, quiet i defend czyta v6-headmaster."
+  },
+  {
+   "id": "v6-forbidden-knowledge",
+   "title": "Wiedza, której nie powinno być",
+   "size": "medium",
+   "giver": "hermione",
+   "summary": "Hermiona znalazła opis uroku, którego nikt nie powinien był opisać. Nie wie, komu może o tym powiedzieć.",
+   "start": {
+    "stageMin": 5,
+    "monthFrom": 6
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Książka o niczym",
+     "text": "„Nie dotykaj”, mówi Hermiona, choć sama trzyma. Książka nazywa się „Uprawa rzepy w klimacie wilgotnym” i nikt jej nie wypożyczył od sześćdziesięciu lat. W środku, między rzepą a wilgocią, jest rozdział innym pismem: co robi z człowiekiem pewien niedozwolony urok. Nie jak go rzucić, tylko co zostaje potem. „To jest straszne”, mówi Hermiona. „I bardzo dobrze napisane. Nie wiem, co mnie bardziej niepokoi”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "flagsAll": [
+           "dark-used"
+          ]
+         },
+         {
+          "quest": {
+           "id": "reputation",
+           "ending": "isolated"
+          }
+         }
+        ]
+       },
+       "text": "Hermiona zamyka książkę, gdy tylko podchodzisz. Potem widzisz, że żałuje, a potem, że jednak nie. „Powiem Ci, co znalazłam”, mówi ostrożnie, „ale najpierw muszę zapytać, po co miałoby Ci to być potrzebne”. O tym, co się o Tobie mówi, nie wspomina ani słowem. „Uprawa rzepy”, czytasz na okładce. W środku jest rozdział o skutkach niedozwolonego uroku. Hermiona nie zdejmuje z niego ręki przez całą rozmowę."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapytaj, czego ona chce",
+       "desc": "Znalazła to rano, jest wieczór",
+       "result": "Hermiona otwiera usta i zamyka je. „Chcę wiedzieć, kto to napisał”, mówi. „I chcę nigdy tego nie przeczytać. I chcę mieć pewność, że nikt nie zrobi z tego użytku”. Liczy na palcach. „To są trzy różne rzeczy, prawda?”",
+       "next": "s2"
+      },
+      {
+       "title": "Odsłoń zatarty dopisek światłem",
+       "desc": "Na marginesie ktoś coś wycierał",
+       "result": "W blasku różdżki wychodzi jedno zdanie, dopisane drżącą ręką: „Spisane przez tego, komu to zrobiono, żeby nikt nie mógł powiedzieć, że nie wiedział”. Hermiona siada. Książka robi się jakby cięższa.",
+       "next": "s2",
+       "spell": "light",
+       "effects": {
+        "flags": [
+         "q-v6-forbidden-knowledge-witness"
+        ]
+       }
+      },
+      {
+       "title": "Sięgnij do archiwum zakazanych stron",
+       "desc": "Tamta strona zostawiła Wam drogę",
+       "result": "Od sprawy zakazanej strony wiecie, gdzie szukać: w katalogu rzeczy, których oficjalnie nie ma. Rzepa figuruje w nim pod literą W jak „wyjęte”. Obok widnieje symbol, który już raz przerysowywaliście, i podpis archiwisty.",
+       "next": "s2-archive",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "page",
+           "ending": "public"
+          }
+         },
+         {
+          "quest": {
+           "id": "page",
+           "ending": "investigate"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj Dracona o prywatne notatki",
+       "desc": "Dał Ci je przeczytać, bo dotrzymujesz słowa",
+       "result": "Draco przynosi kopertę i siada tak, żeby Hermiona widziała, że nie patrzy. „Dziadek zbierał takie rzeczy”, mówi sztywno. „Nie dlatego, że mu się nie podobały”. W kopercie jest lista tytułów. Rzepa jest na niej trzecia.",
+       "next": "s2-archive",
+       "need": {
+        "quest": {
+         "id": "page",
+         "ending": "private"
+        }
+       },
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Rozdział między rzepą a wilgocią",
+     "text": "Pod okładką tyka małe zaczarowane urządzenie, które przy każdym przewróceniu strony czyta ją na głos, bardzo wyraźnie, dla każdego w zasięgu dwóch stolików. „Ktoś chciał, żeby to usłyszano”, mówi Hermiona i przyciska książkę do szaty. Grzbiet pęka jej w rękach. Do rozdziału zostało sześć stron, a przy sąsiednim stole pierwszoroczni uczą się nazw gwiazd.",
+     "choices": [
+      {
+       "title": "Wycisz urządzenie",
+       "desc": "Reszta sali nie prosiła o tę wiedzę",
+       "result": "Głos urywa się w pół słowa. Stolik obok wraca do gwiazd. Czytacie w ciszy, na zmianę, i zatrzymujecie się, kiedy któreś z Was prosi. Raz prosi Hermiona. Raz Ty. Książka czeka cierpliwie.",
+       "next": "s3",
+       "spell": "silence",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "flags": [
+         "q-v6-forbidden-knowledge-quiet"
+        ]
+       }
+      },
+      {
+       "title": "Zabezpiecz pęknięty grzbiet",
+       "desc": "Zwykła okładka, zwykłe zaklęcie",
+       "result": "Grzbiet trzyma. Urządzenie przestaje tykać, gdy książka leży równo: zdaje się, że krzyczało tylko dlatego, że było krzywo. „To takie…”, zaczyna Hermiona i nie znajduje słowa. „Ludzkie”, podpowiadasz.",
+       "next": "s3",
+       "spell": "repair"
+      },
+      {
+       "title": "Ustal, kiedy i kto mógł to napisać",
+       "desc": "Styl, atrament i daty ważniejsze od treści",
+       "result": "Takich „ż” nie pisano od sprawy, o której Binns mówi raz do roku, bardzo szybko. Autor był świadkiem w procesie, w którym mu nie uwierzono. Rozdział jest odpowiedzią. Hermiona zapisuje to i podkreśla drżącym piórem.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "mind": 6
+          }
+         },
+         {
+          "knowledge": {
+           "history": 35
+          }
+         }
+        ]
+       },
+       "effects": {
+        "mentor": {
+         "quill": 1
+        },
+        "flags": [
+         "q-v6-forbidden-knowledge-witness"
+        ]
+       }
+      },
+      {
+       "title": "Zamknij książkę i zaprowadź ją do Lupina",
+       "desc": "Nie wszystko trzeba czytać do końca",
+       "result": "Książka protestuje przez całą drogę, na szczęście pod peleryną. Hermiona co kilka kroków powtarza, że nie ucieka przed wiedzą. „Tylko z nią idziesz”, mówisz. Tak jej się podoba znacznie bardziej.",
+       "next": "s3-lupin",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-archive",
+     "location": "library",
+     "title": "Pod literą W",
+     "text": "W dziale „wyjęte” leży osiemnaście tytułów, wszystkie nudne: rzepa, drenaż, historia guzika. W każdym ktoś ukrył jeden rozdział. „To nie jest zbiór klęsk ani klątw”, mówi powoli Hermiona. „To są zeznania. Ktoś je schował, żeby przetrwały”. W teczce archiwisty jest formularz zwrotu, pusty od sześćdziesięciu lat. W rubryce „odbiorca” ołówkiem: „ktoś, kto zapyta”.",
+     "choices": [
+      {
+       "title": "Przeczytajcie tylko ten jeden rozdział",
+       "desc": "Osiemnaście to za dużo na jeden wieczór",
+       "result": "Umawiacie się na rozdział o rzepie i ani strony więcej. Trudno się oderwać i trudno czytać dalej. Hermiona zakłada stronę wstążką w miejscu, w którym autor pisze, że jednak znowu lubi śniadania.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-v6-forbidden-knowledge-witness"
+        ]
+       }
+      },
+      {
+       "title": "Zapytajcie Lupina o archiwistę",
+       "desc": "Ktoś ukrywał to latami i miał powód",
+       "result": "Lupin zna nazwisko z formularza. „Uczyła mnie”, mówi. „Mówiła, że są książki, które trzeba chronić przed czytelnikami, i tacy czytelnicy, których trzeba chronić przed książkami. Nigdy nie powiedziała, którym byłem ja”.",
+       "next": "s3-lupin",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "library",
+     "title": "Co się robi z prawdą",
+     "text": "Rozdział nie uczy niczego, co dałoby się rzucić. Opisuje tylko skutki: bezsenność, wstyd, ludzi odsuwających krzesła. Hermiona płacze jednym okiem i jest o to zła. „W rękach nauczyciela pomoże”, mówi. „W katalogu znajdzie go ktoś za pięćdziesiąt lat. A gdy zostanie u nas…” Nie kończy. U Was byłby bezpieczny. I byłby tylko Wasz, co kusi w sposób, który nie bardzo Ci się podoba.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "v6-whisper-books",
+         "ending": "research"
+        }
+       },
+       "text": "Hermiona zamyka książkę i trzyma na niej obie dłonie. „Przy szepczących księgach też myśleliśmy, że badanie wszystko usprawiedliwia”, mówi. „A potem ktoś zacytował przy kolacji cudze zdanie”. Rozdział opisuje skutki uroku, słowo po słowie, bez ani jednej wskazówki, jak go rzucić. Autor ma imię, tylko go nie podał. „Tym razem chcę najpierw zapytać, co by wolał ten, kto to napisał”, mówi Hermiona. „Nauczyciel, rejestr czy szuflada?”"
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "v6-stone",
+         "ending": "private"
+        }
+       },
+       "text": "„Tylko nie chowaj tego do książki, jak tamtego znaku”, mówi Hermiona. Luna jej powiedziała. Luna mówi ludziom różne rzeczy, zwykle prawdziwe. Rozdział opisuje skutki uroku i nie uczy, jak go rzucić. Autor pisał go, żeby ktoś się dowiedział. „Mogę to zanieść Lupinowi. Mogę opisać w rejestrze. Mogę Ci też zaufać”, wylicza Hermiona. Przy ostatnim zdaniu patrzy na Ciebie uważnie, jakby sprawdzała tłumaczenie."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-forbidden-knowledge-witness"
+        ]
+       },
+       "text": "Wiecie już, że nie napisał tego sprawca ani uczony, lecz ktoś, komu to zrobiono i komu potem nie uwierzono. Od tej chwili nie da się mówić o „materiale”. „On chciał, żeby ktoś się dowiedział”, mówi Hermiona. „Ale nie, żeby każdy mógł sobie poczytać”. Przewraca do ostatniej strony. Autor pisze tam, że znowu lubi śniadania, zwłaszcza grzanki. Hermiona wyciera nos i pyta, komu byście to oddali na jego miejscu."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Oddajcie rozdział Lupinowi",
+       "desc": "Komuś, kto wie, jak o tym rozmawiać",
+       "result": "Lupin czyta na stojąco, a potem siada. „Dwoje uczniów w tej szkole powinno wiedzieć, że ktoś przez to przeszedł i lubi śniadania”, mówi. Nie mówi którzy. Hermiona nie pyta, choć kosztuje ją to wyraźny wysiłek.",
+       "next": "end:teacher",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        }
+       }
+      },
+      {
+       "title": "Wpiszcie go do rejestru z ostrzeżeniem",
+       "desc": "Dostępny dla badaczy, za zgodą, z podpisem",
+       "result": "Hermiona układa ostrzeżenie: co jest w środku, dla kogo i że wolno przestać. Czwarta wersja ma dwa zdania. Pince przybija pieczęć bez komentarza, a potem sama wypożycza książkę o rzepie. Na jedną noc.",
+       "next": "end:register",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Zatrzymaj odpis dla siebie",
+       "desc": "Wiedza to przewaga, nawet taka",
+       "result": "Mówisz, że oddasz go jutro. Hermiona patrzy na Ciebie o chwilę za długo. „Do czego Ci to?”, pyta. Masz trzy odpowiedzi i każda brzmi rozsądnie. Ona wybiera czwartą, której nie mówisz.",
+       "next": "end:hide",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "honesty": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-lupin",
+     "location": "classroom",
+     "title": "Lupin zamyka drzwi",
+     "text": "Lupin przegląda rozdział, nie czytając na głos ani słowa. „Wiem, co to jest”, mówi. „I wiem, że ktoś z Was chce zapytać skąd”. Hermiona natychmiast patrzy w sufit. „Mogę to zabrać i zamknąć. Mogę pomóc Wam to opisać tak, żeby nie zraniło nikogo, kto trafi na to przypadkiem”. Kładzie książkę na środku ławki. „Rzepa”, mówi. „Doskonały pomysł. Nikt nigdy nie zagląda do rzepy”.",
+     "choices": [
+      {
+       "title": "Zostawcie rozdział u niego",
+       "desc": "Wróci do kogoś, komu się przyda",
+       "result": "Lupin wkłada książkę do szuflady, w której trzyma czekoladę. „Obok lekarstwa”, wyjaśnia. Hermiona dostaje jedną kostkę, Ty drugą. Trzecią kładzie na okładce, sam nie wie po co.",
+       "next": "end:teacher",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        }
+       }
+      },
+      {
+       "title": "Opiszcie go razem dla archiwum",
+       "desc": "Trzy pióra, jedno ostrożne zdanie",
+       "result": "Najdłużej kłócicie się o słowo „ofiara”. Skreślacie je. Zostaje „autor”. Lupin podpisuje się jako trzeci i dopisuje godziny, w których można do niego przyjść po lekturze. Hermiona uważa, że to najlepszy przypis, jaki widziała.",
+       "next": "end:register",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "teacher",
+     "title": "Obok czekolady",
+     "text": "Pod koniec miesiąca z gabinetu Lupina wychodzi ktoś ze starszej klasy, z czerwonymi oczami i lżejszym krokiem. Nie wiesz kto i nie pytasz. Hermiona znajduje następną książkę o rzepie i odkłada ją na miejsce, na razie.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "compassion": 1
+      },
+      "mentor": {
+       "rook": 1
+      }
+     }
+    },
+    {
+     "id": "register",
+     "title": "Wolno przestać",
+     "text": "Rozdział ma sygnaturę, ostrzeżenie i dwa podpisy. Do czerwca zagląda do niego jedna osoba, siedzi godzinę i zostawia na formularzu słowo „dziękuję”. Hermiona dopisuje w swoim planie na przyszłość: „guzik, drenaż”. Zostało jeszcze siedemnaście.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "honesty": 1,
+       "law": 1
+      },
+      "mentor": {
+       "quill": 1
+      }
+     }
+    },
+    {
+     "id": "hide",
+     "title": "Trzy rozsądne odpowiedzi",
+     "text": "Odpis leży na dnie kufra. Nie uczy Cię niczego poza tym, że umiesz skłamać Hermionie. Ona przestaje pokazywać Ci to, co znajduje. Nadal mówi „cześć”, nadal pożycza notatki. Czasem w nocy wydaje Ci się, że słyszysz, jak coś czyta na głos.",
+     "effects": {
+      "moral": {
+       "power": 1,
+       "honesty": -1
+      }
+     }
+    }
+   ],
+   "notes": "Tekst opisuje wyłącznie skutki i nie zawiera instrukcji ani nazwy uroku. Quest nie uczy zaklęć i nie wyjaśnia, kim jest Głos. Zakończenia teacher, register i hide czyta v6-headmaster. Flaga q-v6-forbidden-knowledge-quiet zapisuje ochronę postronnych."
+  },
+  {
+   "id": "v6-headmaster",
+   "title": "Rozmowa z dyrektorem",
+   "size": "medium",
+   "giver": "dumbledore",
+   "summary": "Dumbledore zaprasza Cię na rozmowę o minionym roku. Nie ma listy pytań. To niepokoi bardziej niż lista.",
+   "start": {
+    "stageMin": 10,
+    "monthFrom": 8
+   },
+   "first": "s1",
+   "entries": [
+    {
+     "when": {
+      "flagsAll": [
+       "knot-kept"
+      ]
+     },
+     "step": "s1-kept"
+    },
+    {
+     "when": {
+      "flagsAll": [
+       "knot-shared"
+      ]
+     },
+     "step": "s1-shared"
+    },
+    {
+     "when": {
+      "flagsAll": [
+       "knot-sealed"
+      ]
+     },
+     "step": "s1-sealed"
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Pusta sala i dwa kubki",
+     "text": "Wielka Sala jest pusta. Dumbledore siedzi przy końcu stołu Twojego domu, na zwykłej ławce, z dwoma kubkami kakao. „Lubię to miejsce, kiedy nikt w nim nie musi być uprzejmy”, mówi. „Słyszałem o Tobie w tym roku od siedmiu osób. Każda opowiadała o kimś trochę innym”. Podsuwa Ci kubek. „Pomyślałem, że zapytam ósmą. Co się właściwie wydarzyło?”",
+     "choices": [
+      {
+       "title": "Opowiedz od początku, z pomyłkami",
+       "desc": "Kakao jest gorące, czasu nie brakuje",
+       "result": "Zaczynasz od księgi, która zginęła, i nie omijasz miejsc, w których dało się postąpić lepiej. Dumbledore nie przerywa. Raz tylko unosi palec, żeby zapytać o groszek, albo o coś, co usłyszał jako groszek.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, co mówiło tamtych siedem osób",
+       "desc": "Wolisz wiedzieć, na czym stoisz",
+       "result": "„Że słuchasz”, mówi Dumbledore. „Że nie słuchasz. Że zawsze wiesz lepiej i że nigdy nie wiesz, kiedy przestać”. Dmucha na kakao. „Trzy z tych zdań powiedziała ta sama osoba, w różne dni”.",
+       "next": "s2-mirror"
+      }
+     ]
+    },
+    {
+     "id": "s1-sealed",
+     "location": "crypt",
+     "title": "Drzwi, które milczą",
+     "text": "Dumbledore czeka pod wieżą, przed zamkniętą pieczęcią, na składanym krześle w kwiaty. Drugie stoi obok. „Zamykasz drzwi i oddajesz klucz”, mówi. „Większość ludzi umie jedno albo drugie”. Kamień milczy. Milczy tak, jak milczy ktoś, kto słucha. „Nie zapytam, czy żałujesz. Zapytam, czy przychodzisz tu czasem sprawdzić”. Krzesło skrzypi. Oboje patrzycie na drzwi, za którymi ktoś kiedyś zapukał.",
+     "choices": [
+      {
+       "title": "Przyznaj, że przychodzisz",
+       "desc": "Raz w tygodniu, dla pewności",
+       "result": "„Ja w niedziele”, mówi Dumbledore. „Dziwne, że nie wpadliśmy na siebie”. Milczycie we troje, licząc drzwi. Potem profesor pyta o ten rok, o ludzi, nie o kamienie, i widać, że to jest prawdziwe pytanie.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, kto pukał",
+       "desc": "Ktoś powinien w końcu zapytać",
+       "result": "„Nie wiem”, mówi Dumbledore. Nie brzmi to jak wymówka, raczej jak wyznanie. „Mam cztery przypuszczenia. Każde mówi więcej o mnie niż o drzwiach. A Twoje?” Teraz już nie wypada nie odpowiedzieć.",
+       "next": "s2-mirror"
+      }
+     ]
+    },
+    {
+     "id": "s1-shared",
+     "location": "hall",
+     "title": "Trzy talerze",
+     "text": "Przy stole czekają trzy nakrycia, ale przyszło Was tylko dwoje: Ty i dyrektor. „Panowie Longbottom i Malfoy byli już przed Tobą, każdy osobno”, mówi Dumbledore. „Każdy przyniósł swoją część klucza i każdy zapytał, czy pozostali też przynieśli”. Uśmiecha się do trzeciego talerza. „Ciekawa rzecz, podzielony sekret. Zamiast ważyć trzy razy mniej, waży trzy razy inaczej. Jak bardzo ciąży Tobie?”",
+     "choices": [
+      {
+       "title": "Powiedz, że lżej niż w pojedynkę",
+       "desc": "Są jeszcze dwie osoby, które pytają",
+       "result": "„Pan Malfoy użył słowa »nieznośnie«, ale przyszedł z zeszytem, w którym zapisał Wasze zasady”, mówi Dumbledore. „Pan Longbottom przyniósł ciastka”. Częstuje Cię jednym. Jest w nim odrobina ziemi, uczciwej, ze szklarni.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, czy powinien o tym wiedzieć",
+       "desc": "Umowa była na troje",
+       "result": "„Nie powinienem”, zgadza się dyrektor. „I nie wiem, gdzie schowaliście swoje części. Nie pytałem. Zauważyłem tylko, że trójka uczniów zaczęła siadać przy jednym stole”. Trzeci talerz znika bez dźwięku.",
+       "next": "s2-mirror"
+      }
+     ]
+    },
+    {
+     "id": "s1-kept",
+     "location": "court",
+     "title": "Ławka naprzeciw wieży",
+     "text": "Dumbledore karmi ptaki na dziedzińcu i nie patrzy na Twoją kieszeń. To, jak bardzo na nią nie patrzy, jest właściwie rozmową. „Masz coś, co można było oddać”, odzywa się. „Znam to zdanie. Mówiłem je sobie wiele razy”. „Rzeczy, które trzymamy, robią się z czasem cięższe. Albo to nam słabną ręce. Nie proszę o klucz. Chcę wiedzieć, jak Ci się z nim sypia”.",
+     "choices": [
+      {
+       "title": "Przyznaj, że niezbyt dobrze",
+       "desc": "Klucz bywa ciepły, kiedy nie powinien",
+       "result": "Dumbledore rozsypuje resztę okruchów. „Dziękuję”, mówi. Nie wyciąga ręki. „Gdy pierwszy raz zatrzymałem coś takiego, minęło wiele lat, zanim powiedziałem to na głos. Tobie poszło szybciej”. Ptaki nie odlatują.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Powiedz, że to Twoja odpowiedzialność",
+       "desc": "I że nikt inny nie wziąłby jej na siebie",
+       "result": "„To prawda”, mówi dyrektor. „Brzmi też dokładnie jak zdanie, które słyszę zwykle o rok za późno”. Nie jest zły. Wygląda jak ktoś, kto rozpoznaje pismo na kopercie, i to nie jest cudze pismo.",
+       "next": "s2-mirror",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Rok w cudzych słowach",
+     "text": "Idziecie przez bibliotekę, bo Dumbledore lubi rozmawiać, chodząc. Wymienia ludzi, nie wydarzenia: kto się odezwał, kto przestał się bać, kto przestał przychodzić. O kryptę nie pyta ani razu. „Niebezpieczne rzeczy są mniej ciekawe, niż się o nich mówi”, stwierdza. „Prawie zawsze chcą tego samego. Ludzie za to potrafią zaskoczyć”. Zatrzymuje się przy oknie. „Komu warto jeszcze coś powiedzieć, zanim skończy się rok? Pytam każdego, siebie też”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "v6-draco-promise",
+         "ending": "deal"
+        }
+       },
+       "text": "Dumbledore zatrzymuje się przy oknie, z którego widać sowiarnię. „Pan Malfoy dużo ostatnio pisze”, mówi. „Mało kto pisze tyle listów i tak rzadko się uśmiecha”. Nie pyta, co o tym wiesz. Czeka, a czekać umie długo. „Umowy zawarte ze strachu mają ciekawą cechę. Każda następna wydaje się mniejsza od poprzedniej”. Na parapecie leży szare pióro. „Komu warto jeszcze coś powiedzieć, zanim skończy się rok?”"
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "v6-forbidden-knowledge",
+         "ending": "hide"
+        }
+       },
+       "text": "„Panna Granger wypożyczyła w tym miesiącu trzy książki o rzepie”, mówi Dumbledore, prowadząc Cię między półkami. „Spytałem, czy polubiła ogrodnictwo. Odpowiedziała, że sprawdza, czego jeszcze brakuje”. Idzie dalej, jakby to była anegdota. „Są rzeczy, których się nie oddaje, bo są cenne. I takie, których się nie oddaje, bo musielibyśmy powiedzieć, że je mamy”. Staje przy oknie. „Komu warto jeszcze coś powiedzieć, zanim skończy się rok?”"
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-forbidden-knowledge",
+           "ending": "teacher"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-forbidden-knowledge",
+           "ending": "register"
+          }
+         }
+        ]
+       },
+       "text": "Dumbledore zatrzymuje się przy dziale rolniczym i głaszcze grzbiet „Uprawy rzepy”. „Znałem autora tego rozdziału”, mówi. „Myślał, że nikt go nie znajdzie, i trochę na to liczył, a trochę nie”. Odsuwa się, żeby ktoś mógł przejść. „Dwoje pierwszorocznych zrobiło z nim to, czego kilku dorosłych nie umiało. Nie dziękuję za to, bo wtedy brzmiałoby jak przysługa”. Potem pyta: „Komu warto jeszcze coś powiedzieć, zanim skończy się rok?”"
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-neville-trust",
+           "ending": "lead"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-neville-trust",
+           "ending": "quiet"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-neville-trust",
+           "ending": "defend"
+          }
+         }
+        ]
+       },
+       "text": "Przez okno biblioteki widać szklarnie. Neville tłumaczy coś dwojgu młodszym i nie patrzy w ziemię. „Rok temu pan Longbottom przepraszał drzwi, że przez nie przechodzi”, mówi Dumbledore. „Dziś rano poprosił mnie, żebym nie deptał grządki”. Nie ukrywa, że go to cieszy. „Nie wiem, ile w tym Twojej zasługi. On też nie wie, a pytałem. Uważa, że sporo jego”. Odwraca się od okna. „Komu warto jeszcze coś powiedzieć, zanim skończy się rok?”"
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-draco-promise",
+           "ending": "line"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-draco-promise",
+           "ending": "guard"
+          }
+         }
+        ]
+       },
+       "text": "„Lucjusz Malfoy skarżył się Radzie, że szkoła uczy jego syna odpowiadać »nie«”, mówi Dumbledore między regałami. „Obiecałem zbadać, na którym to jest przedmiocie”. Uśmiecha się do okładek. Od listów, które przychodzą bez podpisu, nie uchyla się wcale: wie, że są, i nie wie, od kogo. „To rzadkie. Zwykle przynajmniej udaję”. Staje przy oknie. „Komu warto jeszcze coś powiedzieć, zanim skończy się rok?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "Wymień imię i powiedz dlaczego",
+       "desc": "Jedno. Pierwsze, które przychodzi do głowy",
+       "result": "Mówisz imię, którego nie zapowiadałaby żadna z siedmiu opowieści. Dumbledore powtarza je, żeby zapamiętać. „Do czerwca zostało kilka tygodni”, zauważa. „To dużo, jeśli chodzi o jedno zdanie”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Powiedz, co nie wyszło",
+       "desc": "Bez usprawiedliwień i bez biczowania",
+       "result": "Wyliczasz trzy rzeczy. Przy drugiej głos trochę Ci siada. Dumbledore kiwa głową przy każdej, jak ktoś, kto odhacza listę na własnej kartce. „Cztery”, mówi potem. „U mnie w tym roku cztery”.",
+       "next": "s3",
+       "need": {
+        "moral": {
+         "honesty": 3
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v6-headmaster-honest"
+        ]
+       }
+      },
+      {
+       "title": "Opowiedz o Draconie",
+       "desc": "Jego sprawa jeszcze się nie skończyła",
+       "result": "Mówisz tyle, ile wolno: że są listy, że ktoś pisze cudzym herbem i że Draco nie był z tym sam. Dumbledore nie zapisuje niczego. „Pan Malfoy powiedział mi to samo o Tobie”, mówi. „Tylko z większą liczbą przymiotników”.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-draco-promise",
+           "ending": "line"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-draco-promise",
+           "ending": "guard"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-draco-promise",
+           "ending": "deal"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-headmaster-people"
+        ]
+       }
+      },
+      {
+       "title": "Opowiedz o piętnastu minutach Neville’a",
+       "desc": "Najlepsza lekcja tego roku",
+       "result": "„Stałem za drzwiami”, przyznaje Dumbledore. „Pani Sprout też. Weszlibyśmy, ale nie wypada wchodzić w połowie dobrego zdania. Mieliśmy tylko jeden dobry otwór w zamku”. Wygląda na bardzo zadowolonego.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-neville-trust",
+           "ending": "lead"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-neville-trust",
+           "ending": "quiet"
+          }
+         },
+         {
+          "quest": {
+           "id": "v6-neville-trust",
+           "ending": "defend"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-headmaster-people"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-mirror",
+     "location": "court",
+     "title": "Pytanie, które wraca",
+     "text": "Na dziedzińcu Dumbledore proponuje grę. Zada Ci pytanie, ale najpierw sam na nie odpowie. „Co zrobiłem w tym roku ze strachu?”, zaczyna i liczy chmury. „Nie powiedziałem kilku osobom, że się martwię. Mówiłem, że czuwam. Brzmi lepiej”. Nie wygląda na dumnego ani na skruszonego. Wygląda jak ktoś, kto mówi prawdę dla wprawy. „Twoja kolej. Możesz pominąć. Ja też raz pominąłem”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "v6-fair-win",
+         "ending": "hide"
+        }
+       },
+       "text": "„Pan Sloane siada ostatnio obok Ciebie”, zauważa Dumbledore na dziedzińcu. „Odnoszę wrażenie, że coś mu się należy, albo że on tak uważa”. Potem proponuje grę: zada pytanie, ale sam odpowie na nie pierwszy. „Co zrobiłem w tym roku ze strachu? Mówiłem, że czuwam, kiedy się martwiłem”. Czeka. Po drugiej stronie dziedzińca Perrin Sloane podnosi rękę, żeby Ci pomachać, i nie opuszcza jej zbyt długo. „Twoja kolej. Możesz pominąć”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Odpowiedz i nie spuszczaj wzroku",
+       "desc": "Trudne zdanie, powiedziane do końca",
+       "result": "Mówisz. Zdanie jest krótsze, niż się wydawało, i nic się po nim nie wali. Dumbledore odczekuje, żeby miało trochę miejsca dla siebie. „Dziękuję”, mówi. „Większość dorosłych pomija”.",
+       "next": "s3",
+       "need": {
+        "attr": {
+         "resolve": 5
+        }
+       },
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "flags": [
+         "q-v6-headmaster-honest"
+        ]
+       }
+      },
+      {
+       "title": "Zaproponuj wspólną zasadę",
+       "desc": "Sekret ma mieć osobę, która wie, że jest",
+       "result": "Rozkładasz to jak spór przy stole: kto wie, kto może zapytać, kiedy wolno odmówić. Dumbledore słucha z rosnącym zainteresowaniem. „Zwykle to ja proponuję zasady”, mówi. „To nadzwyczaj odświeżające”.",
+       "next": "s3",
+       "need": {
+        "talent": "peacemaker"
+       },
+       "effects": {
+        "flags": [
+         "q-v6-headmaster-honest"
+        ]
+       }
+      },
+      {
+       "title": "Powiedz, że pomijasz",
+       "desc": "Masz do tego prawo, sam tak ustalił",
+       "result": "Dumbledore kłania się lekko. „Uczciwie pominięte pytanie jest warte więcej niż ładna odpowiedź”, mówi. Idziecie dalej. Pytanie idzie z Wami, trochę z tyłu, i nie wygląda na obrażone.",
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Zanim zgasną świece",
+     "text": "Wracacie do Wielkiej Sali. Świece przygasają po jednej, choć nikt ich nie dotyka. „Nie dam Ci odznaki ani zadania”, mówi Dumbledore. „Chcę tylko wiedzieć, jak wolisz iść dalej. Można mieć kogoś, komu się mówi. Można nieść swoje samemu i odpowiadać za to głośno. A można milczeć i liczyć, że wystarczy”. Zostają trzy świece. „Każdą z tych dróg szedłem. Nie powiem, która była najkrótsza”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-headmaster-honest"
+        ]
+       },
+       "text": "W Wielkiej Sali świece przygasają po jednej. Po tym, co padło, nie trzeba już ładnych zdań, i Dumbledore ich nie używa. „Powiedziałem dziś dwie rzeczy, których nie planowałem”, przyznaje. „To Twoja wina. Dziękuję”. Zostają trzy świece. „Pytanie jest proste. Chcesz, żeby ktoś szedł z Tobą i pytał? Chcesz iść i odpowiadać? Czy wolisz, żebym przestał pytać? To ostatnie też potrafię, choć wychodzi mi najsłabiej”."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-headmaster-people"
+        ]
+       },
+       "text": "„Zauważ”, mówi Dumbledore, siadając na ławce, „że pytałem o Ciebie, a przez godzinę słuchałem o innych”. Świece gasną po jednej. „To mi właściwie odpowiada na pytanie. Zostało ostatnie”. Trzy płomienie chwieją się nad stołem. „Kto w przyszłym roku będzie słuchał o Tobie? Ktoś wyznaczony, z kim ustalisz zasady? Wszyscy, bo będziesz odpowiadać głośno? Czy nikt? Pytam bez podstępu. Nikt też bywa odpowiedzią, tylko trudną”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Poproś o stałe rozmowy z Lupinem",
+       "desc": "Jasne zasady, kto wie i co się wtedy dzieje",
+       "result": "Dumbledore zapisuje to na serwetce i podpisuje się pod spodem, Ty też. „Umowa działa w obie strony”, uprzedza. „Profesor Lupin będzie czasem prosił o radę Ciebie”. Serwetka ma plamę po kakao. Podobno to dodaje jej mocy prawnej.",
+       "next": "end:mentor",
+       "effects": {
+        "mentor": {
+         "rook": 1
+        }
+       }
+      },
+      {
+       "title": "Powiedz, że poniesiesz to samodzielnie",
+       "desc": "I że będziesz odpowiadać na pytania, gdy padną",
+       "result": "„Głośno?”, upewnia się Dumbledore. „Głośno”. Podaje Ci rękę jak komuś dorosłemu, krótko i bez uśmiechu, a uśmiech pojawia się dopiero potem. Gasną dwie świece. Trzecia zostaje, uparta.",
+       "next": "end:own",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zachowaj to, czego nie chcesz powiedzieć",
+       "desc": "Rozmowa była miła, sekrety są Twoje",
+       "result": "„Rozumiem”, mówi dyrektor i wierzysz mu, i to jest najgorsze. Dopija kakao. Przy drzwiach odwraca się, jakby chciał coś dodać, i nie dodaje. Oboje umiecie to robić znakomicie.",
+       "next": "end:secret",
+       "effects": {
+        "moral": {
+         "honesty": -1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "mentor",
+     "title": "Umowa na serwetce",
+     "text": "W czwartki o piątej drzwi Lupina są otwarte. Czasem mówisz Ty, czasem on, a czasem gracie w szachy i nikt nic nie mówi. Sekretów nie jest mniej. Mają tylko adres, pod który można z nimi przyjść, zanim zrobi się późno.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "law": 1
+      },
+      "mentor": {
+       "rook": 2
+      }
+     }
+    },
+    {
+     "id": "own",
+     "title": "Głośno",
+     "text": "Gdy ktoś pyta, odpowiadasz. Nie zawsze wszystko, ale zawsze prawdę, także wtedy, gdy wolałoby się wyjść. W czerwcu trzy osoby przychodzą z własnymi kłopotami. Nie dlatego, że znasz rozwiązanie. Dlatego, że nie udajesz.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "honesty": 1,
+       "sacrifice": 1
+      }
+     }
+    },
+    {
+     "id": "secret",
+     "title": "Uparta świeca",
+     "text": "Nikt nie naciska. Dumbledore kłania Ci się na korytarzu tak samo jak wcześniej. Lupin przestaje zostawiać uchylone drzwi, a Ty zauważasz to dopiero po tygodniu. Wszystkie Twoje tajemnice są bezpieczne. W tym tkwi cały kłopot.",
+     "effects": {
+      "points": 0,
+      "moral": {
+       "power": 1,
+       "honesty": -1
+      },
+      "mentor": {
+       "rook": -1
+      }
+     }
+    }
+   ],
+   "notes": "Rozmowa podsumowuje rok, ale nie kończy gry ani nie otwiera roku II. Nie zmienia flag knot-*. Zakończenia mentor, own i secret mają kształtować relacje w kolejnej wersji."
+  }
+ ]
+}
