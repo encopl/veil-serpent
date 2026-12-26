@@ -64,3 +64,15 @@ Punkty z nauki mieszczą się w `school.ledger` pod stałymi kluczami, które s�
 
 ### Zaklęcia
 Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi. Incendio pozwala rozłożyć obrażenia w czasie i rozwiązać stację z Diabelskimi Sidłami. Episkey można teraz poznać także na Zielarstwie, więc wybór innej drogi niż pomoc Mirze nie zamyka leczenia.
+
+## 9. Decyzje 0.4.0-alpha.1: specjalizacje i talenty
+
+- **Biegłość jest wyliczana, nie zapisywana** (`specializations.ts`): zaklęcia do 40, nauka do 30, atrybut do 15, czyny i charakter do 45, razem najwyżej 100. Stopnie: Nowicjusz 10, Adept 25, Znawca 40, Mistrz 60. Dom nie występuje we wzorze.
+- **Punkty talentów** pochodzą z zamkniętej listy jednorazowych kamieni milowych (poziomy 2–8, rozdziały, ukończone przedmioty, egzaminy, pierwszy pojedynek). Trening ich nie daje. Stary zapis ma tyle punktów, ile nowa postać po tych samych osiągnięciach, bez migracji.
+- **Koszt** talentu to 1, 1, 2 i 3 punkty według stopnia. Wszystkie 30 talentów kosztuje 54 punkty, a lista daje mniej niż połowę tej liczby.
+- **Wybory rozłączne** są na stopniu Znawca. Reset w Pokoju wspólnym kosztuje 2 pory dnia i 10 sykli.
+- `Player.path` jest polem opcjonalnym. Schemat zapisu i Dexie pozostają bez zmian.
+- Warunki rozwiązań fabularnych (`canNegotiate`, `canPick`, `canLift`) i ruchów w walce (`moveBlocked`) mają jedno źródło w silniku, z którego korzysta też UI.
+
+### Audyt zależności
+`npm audit` zgłaszał trzy pozycje: Vitest, @vitest/mocker (odczyt plików i wstrzyknięcie kodu przez serwer testowy) i tinypool (prototype pollution w opcjach workerów). Dotyczyły tylko maszyny uruchamiającej testy; żaden z tych pakietów nie trafia do `dist`. Aktualizacja do Vitest 5.1.2 usuwa wszystkie, a dotychczasowe testy przechodzą bez zmian.

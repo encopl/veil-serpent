@@ -1,0 +1,211 @@
+{
+  "format": "veil-save",
+  "version": 1,
+  "player": {
+    "schema": 1,
+    "id": "00000000-0000-4000-8000-000000000030",
+    "name": "Nora Blackwood",
+    "portrait": 1,
+    "house": "veyr",
+    "origin": "ordinary",
+    "wand": "ash",
+    "level": 4,
+    "xp": 108,
+    "points": 5,
+    "attrs": {
+      "power": 3,
+      "control": 7,
+      "mind": 4,
+      "resolve": 3,
+      "empathy": 3,
+      "perception": 4
+    },
+    "morals": {
+      "compassion": 5,
+      "ambition": 0,
+      "honesty": 13,
+      "loyalty": 3,
+      "cruelty": 0,
+      "law": 2,
+      "power": 0,
+      "sacrifice": 4
+    },
+    "rels": {
+      "mira": {
+        "trust": 8,
+        "respect": 0,
+        "fear": 0
+      },
+      "dorian": {
+        "trust": 0,
+        "respect": 1,
+        "fear": 0
+      },
+      "warden": {
+        "trust": 11,
+        "respect": 7,
+        "fear": 0
+      }
+    },
+    "hp": 45,
+    "mana": 42,
+    "coins": 27,
+    "time": 94,
+    "location": "library",
+    "stage": 10,
+    "route": "honest",
+    "spells": {
+      "spark": 10,
+      "ward": 0,
+      "light": 0,
+      "mend": 0,
+      "silence": 0,
+      "bind": 0,
+      "unlock": 0,
+      "repair": 15,
+      "levitate": 0,
+      "dispel": 0,
+      "flame": 0
+    },
+    "flags": [
+      "library-study",
+      "lesson",
+      "utility-lesson",
+      "crypt-open",
+      "house-virtue",
+      "reported",
+      "peaceful",
+      "council-truth",
+      "investigate-open",
+      "register-restored",
+      "chapter2-truth"
+    ],
+    "items": {
+      "robe": 1,
+      "tonic": 2,
+      "book": 1
+    },
+    "combat": null,
+    "journal": [
+      "Ukończono lekcję: Eliksiry, „Kamień z żołądka kozy”. Punkty domu: +3.",
+      "Ukończono lekcję: Zielarstwo, „Diabelskie Sidła”. Punkty domu: +1.",
+      "Poznano: Incendio",
+      "Ukończono lekcję: Transmutacja, „Prawo Gampa”. Punkty domu: +1.",
+      "Ukończono lekcję: Obrona przed Czarną Magią, „Rozpraszanie czarów”. Punkty domu: +1.",
+      "Poznano: Finite Incantatem",
+      "Ukończono lekcję: Zaklęcia, „Światło na zawołanie”. Punkty domu: +3.",
+      "Ukończono lekcję: Historia Magii, „Czworo założycieli”. Punkty domu: +3.",
+      "Ukończono lekcję: Eliksiry, „Kolejność składników”. Punkty domu: +3.",
+      "Ukończono lekcję: Zielarstwo, „Sadzonki mandragory”. Punkty domu: +3.",
+      "Ukończono lekcję: Transmutacja, „Zapałka i igła”. Punkty domu: +3.",
+      "Ukończono lekcję: Obrona przed Czarną Magią, „Postawa obronna”. Punkty domu: +3.",
+      "Ukończono lekcję: Zaklęcia, „Ruch i intencja”. Punkty domu: +3.",
+      "Dowody przekazano profesorowi. Hogwart może przygotować ochronę.",
+      "Osiągnięto poziom 4.",
+      "Reparo przywróciło zapis dawnego ostrzeżenia.",
+      "Profesor udostępnił zniszczony rejestr pieczęci.",
+      "Opowiedziałeś profesorowi o echem pieczęci.",
+      "Wcześniejsza uczciwość owocuje zaufaniem nauczycieli.",
+      "Pieczęć zamknięta dzięki zrozumieniu wzoru.",
+      "Osiągnięto poziom 3.",
+      "Powiadomiono profesora Rooka o niebezpieczeństwie. Osłabił pieczęć.",
+      "Atlas osłon zwiększył kontrolę.",
+      "Odpoczynek w komnacie.",
+      "Pomogłeś we własnym domu. Zdobyto 10 punktów domu.",
+      "Znak z biblioteki otworzył zejście pod wieżą.",
+      "Ukończono lekcję zaklęć użytkowych.",
+      "Poznano: Wingardium Leviosa",
+      "Poznano: Reparo",
+      "Poznano: Alohomora",
+      "Ukończono lekcję kontroli.",
+      "Osiągnięto poziom 2.",
+      "Poznano: Expelliarmus",
+      "Studium zaklęć ujawniło Silencio.",
+      "Poznano: Silencio",
+      "Pomogłeś Mirze i usłyszałeś o tajemniczej runie.",
+      "Poznano: Episkey",
+      "Profesor Rook polecił Ci zbadać zaginioną księgę.",
+      "Przybycie do Hogwartu."
+    ],
+    "updated": 1766800000000,
+    "school": {
+      "subjects": {
+        "charms": {
+          "knowledge": 32,
+          "practice": 40,
+          "lessons": 2,
+          "studies": 0,
+          "drills": 0
+        },
+        "defence": {
+          "knowledge": 32,
+          "practice": 33,
+          "lessons": 2,
+          "studies": 0,
+          "drills": 0
+        },
+        "transfiguration": {
+          "knowledge": 32,
+          "practice": 33,
+          "lessons": 2,
+          "studies": 0,
+          "drills": 0
+        },
+        "herbology": {
+          "knowledge": 32,
+          "practice": 33,
+          "lessons": 2,
+          "studies": 0,
+          "drills": 0
+        },
+        "potions": {
+          "knowledge": 32,
+          "practice": 40,
+          "lessons": 2,
+          "studies": 0,
+          "drills": 0
+        },
+        "history": {
+          "knowledge": 30,
+          "practice": 0,
+          "lessons": 1,
+          "studies": 0,
+          "drills": 0
+        }
+      },
+      "exams": {
+        "theory": {
+          "attempts": 0,
+          "best": null,
+          "last": null
+        },
+        "practical": {
+          "attempts": 0,
+          "best": null,
+          "last": null
+        }
+      },
+      "ledger": {
+        "lesson:charms:0": 3,
+        "lesson:defence:0": 3,
+        "lesson:transfiguration:0": 3,
+        "lesson:herbology:0": 3,
+        "lesson:potions:0": 3,
+        "lesson:history:0": 3,
+        "lesson:charms:1": 3,
+        "lesson:defence:1": 1,
+        "lesson:transfiguration:1": 1,
+        "lesson:herbology:1": 1,
+        "lesson:potions:1": 3
+      },
+      "active": {
+        "kind": "lesson",
+        "subject": "history",
+        "lesson": 1,
+        "answer": null
+      },
+      "report": null,
+      "cup": null
+    }
+  }
+}
