@@ -73,6 +73,23 @@
                 ]
               },
               "next": "s2"
+            },
+            {
+              "title": "Przetnij obcą nitkę",
+              "desc": "Diffindo: jeden szew, ani włosa dalej",
+              "result": "Nitka pęka z cichym „tik”. Oprawa rozchyla się o palec i widać, że pod wyklejką ktoś wszył kopertę z cienkiego papieru. Draco wciąga powietrze. Hermiona odruchowo ogląda się na biurko Pince, a potem, o dziwo, zasłania Was plecami.",
+              "next": "s2-seam",
+              "spell": "diffindo",
+              "effects": {
+                "flags": [
+                  "q-page-thread"
+                ],
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -80,7 +97,7 @@
           "id": "s2",
           "location": "classroom",
           "title": "Odpis zamiast oryginału",
-          "text": "Flitwick wyjaśnia, że pozornie brakująca strona opisuje zaklęcie działające wyłącznie w połączeniu z przypisem na następnej karcie. Pince przeniosła ją do osobnego zbioru, ponieważ uszkodzony oryginał wymagał naprawy. Draco liczył na sekret, a nie zabieg archiwalny.",
+          "text": "Flitwick wskakuje na krzesło, żeby zajrzeć do tomu, i zaczyna się śmiać. Strona nie zginęła. Pince zabrała ją do naprawy pół roku temu, bo bez przypisu z następnej karty zaklęcie działa „wyłącznie na brwi rzucającego”. Draco nie śmieje się wcale. Szukał sekretu, a znalazł pokwitowanie z pracowni.",
           "choices": [
             {
               "title": "Poproś o odpis dla wszystkich",
@@ -98,6 +115,24 @@
               "desc": "Sprawdź, czy istnieje związek",
               "result": "Hermiona znajduje podobny symbol stosowany w katalogowaniu starych ksiąg. Nie potwierdza to jego związku z Głosem ani z drugą pieczęcią.",
               "next": "s3"
+            },
+            {
+              "title": "Pokaż, czemu zaklęcie zawodzi",
+              "desc": "Zrozum przypis, zanim zrobi to Flitwick",
+              "result": "Rysujesz ruch różdżki tak, jak każe tekst, i zatrzymujesz się w miejscu, gdzie brakuje drugiej ręki. Flitwick klaszcze. „Właśnie! To czar dla dwojga!” Draco patrzy na rysunek, potem na Hermionę, i szybko odwraca wzrok.",
+              "next": "s3-pair",
+              "need": {
+                "knowledge": {
+                  "charms": 30
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -107,7 +142,7 @@
                   "q-page-verified"
                 ]
               },
-              "text": "Flitwick wyjaśnia, że pozornie brakująca strona opisuje zaklęcie działające wyłącznie w połączeniu z przypisem na następnej karcie. Pince przeniosła ją do osobnego zbioru, ponieważ uszkodzony oryginał wymagał naprawy. Draco liczył na sekret, a nie zabieg archiwalny. Zachowana chronologia ogranicza liczbę możliwych interpretacji; Hermiona nie musi polegać na pogłoskach."
+              "text": "Hermiona rozkłada swoją chronologię obok księgi. Trzy daty wystarczą: strona zniknęła przed pożarem, więc Parvati nie miała z nią nic wspólnego. „Do naprawy”, odczytuje Flitwick z rejestru i chichocze, bo bez przypisu to zaklęcie przypala tylko brwi. Draco prostuje się powoli. „Mówiliście, że nie będziecie szukać winnych”, rzuca. „I nie szukaliśmy”, odpowiada Hermiona."
             },
             {
               "when": {
@@ -115,7 +150,7 @@
                   "q-page-1"
                 ]
               },
-              "text": "Flitwick wyjaśnia, że pozornie brakująca strona opisuje zaklęcie działające wyłącznie w połączeniu z przypisem na następnej karcie. Pince przeniosła ją do osobnego zbioru, ponieważ uszkodzony oryginał wymagał naprawy. Draco liczył na sekret, a nie zabieg archiwalny. Pince pokazuje rejestr przeniesień i pozwala obejrzeć bezpieczny odpis. Draco zauważa, że znać sam tekst to nie to samo, co potrafić rzucić opisane zaklęcie."
+              "text": "Pince prowadzi Was między regałami i otwiera rejestr na właściwej stronie, jakby przez cały czas czekała, aż ktoś zapyta wprost. Karta leży w pracowni. Flitwick dorzuca, że bez przypisu to zaklęcie działa „wyłącznie na brwi”. Draco ogląda odpis z odległości, z jakiej ogląda się cudzy prezent. „To wszystko?”, pyta. „Wystarczyło spytać?”"
             }
           ]
         },
@@ -123,7 +158,7 @@
           "id": "s3",
           "location": "library",
           "title": "Kto zatrzyma notatkę",
-          "text": "Pince odkłada oryginał do naprawy. Draco chce zachować odpis na własność, Hermiona proponuje udostępnić go po sprawdzeniu treści. Okazuje się, że najcenniejsza informacja to ograniczenie zaklęcia, którego sam tekst nie uczy.",
+          "text": "Pince kładzie oryginał między dwiema deskami i dokręca prasę. Na stole zostaje odpis. Draco trzyma palec na jego rogu, Hermiona na przeciwnym, i oboje udają, że tak wygodniej czytać. Najważniejsze zdanie stoi na samym dole: „nie próbować bez drugiej osoby”. Draco czyta je dwa razy.",
           "choices": [
             {
               "title": "Zostaw odpis w bibliotece",
@@ -148,10 +183,111 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-page-thread"
+                ]
+              },
+              "text": "Draco kładzie na stole przecięte nitki, ułożone równo jak zapałki. Pod nimi leży karta, której nikt poza Wami jeszcze nie czytał. „Wszyta do niewłaściwej książki”, mówi Pince głosem, od którego sąsiedni stolik pakuje torby. Nie jest zła na Was. Jest zła na kogoś, kto szył to czterdzieści lat temu. Zostaje pytanie, co teraz z odpisem."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-page-2"
                 ]
               },
-              "text": "Pince odkłada oryginał do naprawy. Draco chce zachować odpis na własność, Hermiona proponuje udostępnić go po sprawdzeniu treści. Okazuje się, że najcenniejsza informacja to ograniczenie zaklęcia, którego sam tekst nie uczy. Flitwick potwierdza zawartość odpisu, ale nie uznaje go za zgodę na samodzielną praktykę. Draco pyta, czy kopia pozostanie prywatna, czy trafi do biblioteki."
+              "text": "Odpis ma już parafę Flitwicka i jego dopisek: „ćwiczyć tylko we dwoje”. Pince trzyma w ręku stempel biblioteki, ale go nie przystawia, bo Draco patrzy na kartkę, jakby ktoś miał mu ją zaraz zabrać. Hermiona to widzi. Pierwszy raz dzisiaj nie mówi, co byłoby słuszne."
+            }
+          ]
+        },
+        {
+          "id": "s2-seam",
+          "location": "library",
+          "title": "Koperta pod wyklejką",
+          "text": "W kopercie nie ma zaklęcia. Jest lista: sześć nazwisk uczniów sprzed lat i przy każdym słowo „zwrócono”. Przy siódmym słowa brakuje, a nazwisko brzmi: Malfoy. Draco czyta je bez mrugnięcia. „Dziadek”, mówi. „On niczego nie zwracał”. Hermiona czeka. Zza regału słychać kroki Pince.",
+          "choices": [
+            {
+              "title": "Podaj listę Pince, zanim zapyta",
+              "desc": "To jej biblioteka i jej zaległość",
+              "result": "Pince czyta i robi coś niespotykanego: siada. Tej strony szukała od pierwszego dnia pracy. „Pański dziadek”, mówi do Draco, „jest winien szkole książkę i czterdzieści lat kary”. Draco odpowiada, że przekaże.",
+              "next": "s3"
+            },
+            {
+              "title": "Zapytaj Draco, co chce z tym zrobić",
+              "desc": "Zaufanie, które już macie",
+              "result": "Draco składa kartkę na pół, rozkłada i składa znowu. „Oddam książkę”, mówi w końcu. „Stoi u nas w gabinecie. Myślałem, że jest nasza”. Nie prosi o milczenie. Zauważasz to dopiero później.",
+              "next": "s3-pair",
+              "need": {
+                "rel": {
+                  "dorian": {
+                    "trust": 3
+                  }
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Wsuń kopertę z powrotem",
+              "desc": "Cudza rodzina, cudzy wstyd",
+              "result": "Hermiona otwiera usta i nic nie mówi. Draco dociska wyklejkę kciukiem. Kiedy nadchodzi Pince, wszyscy troje oglądacie indeks z miną ludzi, których indeksy naprawdę interesują.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  },
+                  "hermione": {
+                    "trust": -1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-pair",
+          "location": "classroom",
+          "title": "Czar dla dwojga",
+          "text": "Flitwick zapala dwie świece i odsuwa się pod ścianę. Zaklęcie z brakującej strony gasi jedną, jeśli druga osoba w tej samej chwili podtrzyma drugą. Nikt nie zrobi tego w pojedynkę i właśnie dlatego kartę wyjęto: zbyt wielu próbowało. Draco potrzebuje pary. Hermiona patrzy na niego. Nikt się nie rusza.",
+          "choices": [
+            {
+              "title": "Stań do próby z Draconem",
+              "desc": "Jedna świeca gaśnie, druga zostaje",
+              "result": "Za trzecim razem wychodzi. Draco śmieje się krótko, zaskoczony, i natychmiast przestaje. Dostaje od Flitwicka własne notatki z próby. Nie wie tylko, gdzie je włożyć, bo nigdy nie miał niczego, co należy do dwojga.",
+              "next": "end:private",
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zaproponuj, by spróbował z Hermioną",
+              "desc": "Odważniej, niż wygląda",
+              "result": "„Na trzy”, mówi Hermiona. „Nie rozkazuj”, odpowiada Draco. Świeca gaśnie na dwa i pół. Oboje mówią, że to wina drugiej strony, i oboje podpisują się pod odpisem, który Pince wystawia dla wszystkich.",
+              "next": "end:public",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  },
+                  "dorian": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zapytaj o symbol pod przypisem",
+              "desc": "Świece poczekają",
+              "result": "Pod drobnym drukiem widać znak, którego Flitwick nie zna. Hermiona kiedyś go przerysowała i nie pamięta skąd. Świece dopalają się same, a Wy siedzicie nad kartką we troje, dopóki nie zabraknie światła.",
+              "next": "end:investigate"
             }
           ]
         }
@@ -227,6 +363,23 @@
               "desc": "Zachowaj znak dla siebie",
               "result": "Opisujesz tylko momenty, w których znak był widoczny. Luna zgadza się sprawdzić podobne kształty, nie domagając się oglądania dłoni.",
               "next": "s2"
+            },
+            {
+              "title": "Odrysuj znak ogniem w powietrzu",
+              "desc": "Flagrate: kontur, nie skóra",
+              "result": "Trzymasz różdżkę z dala od dłoni i kreślisz to, co widzisz. Linie płoną spokojnie nad kielichem. Luna obchodzi je dookoła. „Z tej strony to jest pytanie”, mówi. „A z tamtej ktoś na nie odpowiada”.",
+              "next": "s2-fire",
+              "spell": "flagrate",
+              "effects": {
+                "flags": [
+                  "q-mark-fire"
+                ],
+                "rel": {
+                  "luna": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -234,7 +387,7 @@
           "id": "s2",
           "location": "library",
           "title": "Nie jedna interpretacja",
-          "text": "W katalogu Hermiona odnajduje trzy podobne znaki, z których każdy opisuje coś innego. Luna wskazuje, że jeden odwrócono przy druku. Profesor Lupin radzi nie używać żadnego zaklęcia na własnej dłoni podczas poszukiwań.",
+          "text": "Hermiona znajduje w katalogu trzy podobne znaki. Pierwszy oznacza dom, drugi dług, a trzeci to pomyłka drukarza. „Czyli może masz na ręce pomyłkę”, mówi Luna pocieszająco. Lupin, oparty o regał, prosi tylko o jedno: żadnych zaklęć na własnej skórze. Mówi to tonem kogoś, kto wie, jak się takie próby kończą.",
           "choices": [
             {
               "title": "Poproś Lupina o kontrolę",
@@ -252,6 +405,35 @@
               "desc": "Nie ujawniaj dodatkowych danych",
               "result": "Luna porównuje katalogi, a Hermiona sporządza listę możliwości. Żadna nie próbuje przypisywać znakowi konkretnej mocy bez dowodu.",
               "next": "s3"
+            },
+            {
+              "title": "Zaufaj spostrzeżeniu Luny",
+              "desc": "Posłuchaj, zanim sprawdzisz",
+              "result": "Luna uważa, że znak pojawia się, kiedy ktoś w pobliżu kłamie. Brzmi to niedorzecznie. Hermiona parska i mówi, że wcale nie jest dziś zmęczona. Znak ciemnieje. Przez dłuższą chwilę nikt nie ma ochoty nic powiedzieć.",
+              "next": "s3-lie",
+              "need": {
+                "any": [
+                  {
+                    "rel": {
+                      "luna": {
+                        "respect": 1
+                      }
+                    }
+                  },
+                  {
+                    "attr": {
+                      "perception": 6
+                    }
+                  }
+                ]
+              },
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "trust": 2
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -261,7 +443,7 @@
                   "q-mark-1"
                 ]
               },
-              "text": "W katalogu Hermiona odnajduje trzy podobne znaki, z których każdy opisuje coś innego. Luna wskazuje, że jeden odwrócono przy druku. Profesor Lupin radzi nie używać żadnego zaklęcia na własnej dłoni podczas poszukiwań. Szkic Luny ujawnia, że znak zmienia orientację w odbiciu; Hermiona potwierdza, że odwrócone oznaczenie może mieć inne znaczenie niż oryginał."
+              "text": "Szkic Luny i znak w katalogu różnią się jednym haczykiem. Luna przykłada kartkę do szyby, od tyłu, i haczyk wskakuje na miejsce. „Odbicie”, mówi zadowolona. Hermiona przełyka ślinę. Odwrócony znak ma w katalogu osobne hasło, a pod nim jest tylko odsyłacz do karty, której nie ma. Lupin czyta to przez Twoje ramię i nic nie mówi."
             }
           ]
         },
@@ -269,7 +451,7 @@
           "id": "s3",
           "location": "hall",
           "title": "Luka w rozpoznaniu",
-          "text": "Luna przynosi trzy szkice i odrzuca ten najbardziej pasujący wizualnie, ponieważ jego opis przeczy obserwacji. Nie wie, czy znak jest śladem działania, czy odbiciem czegoś innego. Lupin oferuje dalszą obserwację, ale decyzja o ujawnieniu należy do Ciebie.",
+          "text": "Na stole leżą trzy szkice. Luna wybiera ten najbardziej podobny i odwraca go tekstem do dołu. „Za ładnie pasuje”, tłumaczy. „Prawdziwe rzeczy zawsze trochę odstają”. Znak na Twojej dłoni jest dziś ledwie widoczny. Lupin zostawił otwarte drzwi i herbatę dla trzech osób. Nikt Cię nie popędza.",
           "choices": [
             {
               "title": "Zaufaj Lupinowi",
@@ -294,10 +476,115 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-mark-fire"
+                ]
+              },
+              "text": "Ognisty kontur wciąż wisi nad stołem i trochę przygasa, kiedy oddychasz. Obok niego Luna położyła trzy szkice z katalogu. Żaden nie pasuje. Za to Twój znak odpowiada konturowi lekkim ciepłem, jak ktoś, kto usłyszał swoje imię w cudzej rozmowie. Lupin zauważa, że cofasz rękę. „Wystarczy”, mówi. „Decyzja jest Twoja”."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-stone",
+                  "ending": "record"
+                }
+              },
+              "text": "Luna przynosi teczkę z archiwum, tę z kasztanem. Siódmy znak z muru kładzie obok Twojego szkicu. Nie są takie same. Są jak dwa słowa napisane przez jedną osobę. „Nie powiem, że to ta sama ręka”, mówi Luna. „Powiem, że tak samo się spieszyła”. Lupin prosi, by nikt nie dotykał kartek naraz."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-mark-2"
                 ]
               },
-              "text": "Luna przynosi trzy szkice i odrzuca ten najbardziej pasujący wizualnie, ponieważ jego opis przeczy obserwacji. Nie wie, czy znak jest śladem działania, czy odbiciem czegoś innego. Lupin oferuje dalszą obserwację, ale decyzja o ujawnieniu należy do Ciebie. Lupin potwierdza, że nie ma podstaw do rozstrzygnięcia pochodzenia znaku. Luna odkłada błędne dopasowanie i prosi, byście zapisali tylko sprawdzone cechy."
+              "text": "Lupin ogląda znak z daleka, z rękami splecionymi za plecami, żeby nikt nie pomyślał, że chce go dotknąć. „Nie wiem, co to jest”, mówi. „Wolę to powiedzieć od razu”. Luna odkreśla w notesie rubrykę „ktoś dorosły wie”. Zostawia puste miejsce i podaje Ci ołówek."
+            }
+          ]
+        },
+        {
+          "id": "s2-fire",
+          "location": "hall",
+          "title": "Kontur nad kielichem",
+          "text": "Płonący znak obraca się powoli, choć nie ma przeciągu. Gdy ustawia się bokiem, staje się zwykłą kreską. Gdy wraca, masz wrażenie, że ma o jeden haczyk więcej. Kilka osób przy sąsiednim stole przestaje jeść. Luna zasłania im widok całkiem rzeczowo, za pomocą czasopisma.",
+          "choices": [
+            {
+              "title": "Zgaś kontur i chodźcie do biblioteki",
+              "desc": "Za dużo oczu",
+              "result": "Zdmuchujesz linie jak świeczkę. Luna przerysowuje ostatnią z pamięci. „Lubi, jak się na niego patrzy”, mówi o znaku. „Ja bym mu na to nie pozwalała”.",
+              "next": "s3"
+            },
+            {
+              "title": "Policz haczyki przy trzech obrotach",
+              "desc": "Trzeba nie mrugać",
+              "result": "Pięć, sześć, pięć. Szósty pojawia się tylko wtedy, gdy do sali wchodzi ktoś, kto udaje, że Was nie widzi. Luna macha do niego serdecznie. Tamten potyka się o ławkę i wychodzi.",
+              "next": "s3-lie",
+              "need": {
+                "attr": {
+                  "perception": 5
+                }
+              }
+            },
+            {
+              "title": "Pokaż kontur Lupinowi",
+              "desc": "Od tego są dorośli",
+              "result": "Lupin patrzy na ogień o sekundę za długo. „Ładna kreska”, mówi. „Proszę jej nie powtarzać, dopóki nie sprawdzę jednej rzeczy”. Nie mówi jakiej. Zapisuje za to godzinę.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "warden": {
+                    "trust": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-lie",
+          "location": "library",
+          "title": "Ktoś tu nie mówi prawdy",
+          "text": "Próbujecie jeszcze raz, już na poważnie. Hermiona oświadcza, że jest trollem, i nic. Luna mówi: „Wcale mi nie przeszkadza, jak chowają mi buty”. Znak ciemnieje. Albo to tylko świeca. „Raz to jeszcze nie reguła”, upiera się Hermiona, ale mówi to coraz ciszej. Luna patrzy na Twoją dłoń bez urazy. „Och”, mówi. „Niewygodne. Nawet jeśli to przypadek”.",
+          "choices": [
+            {
+              "title": "Powiedz Lunie, że już ich nie schowają",
+              "desc": "Obietnica, którą trzeba będzie spełnić",
+              "result": "Znak nie drgnął. Luna sprawdza to pierwsza. „No proszę”, mówi i uśmiecha się do Twojej ręki, nie do Ciebie. Umawiacie się, że nikt więcej nie usłyszy o tej próbie, dopóki nie uda się jej powtórzyć. Hermiona przysięga pierwsza.",
+              "next": "end:private",
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Oddaj obserwację pod opiekę Lupina",
+              "desc": "To za duże na trzy osoby",
+              "result": "Lupin słucha i staje do próby. „Czuję się dziś świetnie”, mówi. Znak ani drgnie, choć profesor ledwo trzyma się na nogach. „Czyli albo kłamię lepiej, niż sądziłem, albo wciąż nic nie wiemy”, uśmiecha się krzywo. Zapisuje jedno i drugie.",
+              "next": "end:mentor",
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Nie sprawdzaj już nikogo",
+              "desc": "Nie chcesz wiedzieć takich rzeczy",
+              "result": "Naciągasz rękaw. Luna kiwa głową, jakby właśnie na to czekała. „Mój tata mówi, że kto zawsze zna prawdę, ten jada sam”, mówi i dzieli się z Tobą budyniem.",
+              "next": "end:pause",
+              "effects": {
+                "moral": {
+                  "compassion": 1
+                },
+                "rel": {
+                  "luna": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -370,6 +657,23 @@
               "desc": "Zabezpiecz prywatność",
               "result": "Fred zakrywa mechanizm i zgadza się nie podsłuchiwać. George niechętnie przyznaje, że żart mógłby ujawnić informacje bez zgody rozmówców.",
               "next": "s2"
+            },
+            {
+              "title": "Zatrzymaj wskazówkę szronem",
+              "desc": "Glacius: mechanizm, nie szkło",
+              "result": "Szron obejmuje oś i siódme uderzenie urywa się w połowie. W ciszy słychać jeszcze pół zdania, czyjś śmiech, a potem tylko kapanie. George zapisuje porę. Fred patrzy na Ciebie z zawodowym podziwem.",
+              "next": "s2-stopped",
+              "spell": "glacius",
+              "effects": {
+                "flags": [
+                  "q-clock-frost"
+                ],
+                "rel": {
+                  "fred": {
+                    "respect": 2
+                  }
+                }
+              }
             }
           ]
         },
@@ -377,7 +681,7 @@
           "id": "s2",
           "location": "library",
           "title": "Wspólny mechanizm",
-          "text": "Hermiona odnajduje opis mechanizmu synchronizującego zegary, który nie miał przenosić rozmów. George odkrywa przyczynę: przy zegarze pozostawiono element ćwiczenia z przesyłaniem dźwięku. Nie wiadomo, kto go tam położył ani czy było to celowe.",
+          "text": "„To łapie rozmowy”, szepcze George, i dopiero teraz brzmi to nieprzyjemnie. Hermiona ma na stole schemat szkolnych zegarów: powinny przekazywać sobie godzinę i nic więcej. Tymczasem między trybami tkwi mosiężna muszla z ćwiczeń z przesyłania dźwięku. Ktoś ją tam zostawił. Może przez roztargnienie. Może nie.",
           "choices": [
             {
               "title": "Zabezpiecz mechanizm z Flitwickiem",
@@ -395,6 +699,26 @@
               "desc": "Wykorzystaj odkrycie za zgodą",
               "result": "Bliźniacy tworzą plan demonstracji wyłącznie z wymyśloną wiadomością i uczestnikami, którzy zgadzają się na próbę.",
               "next": "s3"
+            },
+            {
+              "title": "Zostaw muszlę i zobacz, kto po nią przyjdzie",
+              "desc": "Żart, który zna Fred",
+              "result": "Fred zna trzy dobre kryjówki przy zegarze i jedną świetną. Siedzicie w świetnej. Tuż przed siódmą ktoś przystawia drabinę. Nie widać twarzy, tylko ciężki kłębek kluczy i bardzo stare buty.",
+              "next": "s3-filch",
+              "need": {
+                "rel": {
+                  "fred": {
+                    "trust": 1
+                  }
+                }
+              },
+              "effects": {
+                "rel": {
+                  "fred": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -404,7 +728,7 @@
                   "q-clock-1"
                 ]
               },
-              "text": "Hermiona odnajduje opis mechanizmu synchronizującego zegary, który nie miał przenosić rozmów. George odkrywa przyczynę: przy zegarze pozostawiono element ćwiczenia z przesyłaniem dźwięku. Nie wiadomo, kto go tam położył ani czy było to celowe. Zapis pory pozwala dopasować anomalię do sygnału synchronizacji. Hermiona zaznacza, że nie potrzeba słuchać cudzych rozmów, by ustalić drogę przekazywania dźwięku."
+              "text": "Wasza tabelka jest nudna i dlatego działa. Siedem pomiarów, siedem razy ta sama minuta. Hermiona przykłada ją do schematu i trafia palcem w jeden tryb. Jest tam mosiężna muszla z ćwiczeń z przesyłania dźwięku. „Nie musieliśmy słuchać ani słowa”, mówi z satysfakcją. George patrzy na tabelkę, jakby wolał, żeby była mniej przekonująca."
             }
           ]
         },
@@ -412,7 +736,7 @@
           "id": "s3",
           "location": "court",
           "title": "Ostatnie uderzenie",
-          "text": "Mechanizm można odłączyć, a Flitwick oferuje nadzorowany pokaz z dobrowolnymi uczestnikami. Fred wciąż uważa, że anomalia to świetny materiał na żart, ale George proponuje wykorzystać ją do wspólnej zabawy bez ukrytego podsłuchiwania.",
+          "text": "Fred trzyma muszlę dwoma palcami, jak coś, co może ugryźć. „Najlepszy żart, jakiego nigdy nie zrobimy”, wzdycha. „Chyba że zrobimy go porządnie”, mówi George. Flitwick stoi na dolnym stopniu z kluczem do mechanizmu i daje im tyle czasu, ile potrzebuje wskazówka, żeby dojść do siódmej.",
           "choices": [
             {
               "title": "Odłącz mechanizm",
@@ -437,10 +761,120 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-clock-frost"
+                ]
+              },
+              "text": "Szron schodzi z trybów wolno, kropla po kropli. Zegar stoi od kwadransa i cały zamek zaczyna się spóźniać: na schodach ktoś biegnie, ktoś inny wraca, a Peeves ogłasza, że czas odwołano. Flitwick wyjmuje muszlę bez trudu. „Imponujące”, mówi do Ciebie. „Proszę następnym razem uprzedzić kuchnię”. Bliźniacy czekają, co dalej."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-fred-debt",
+                  "ending": "changed"
+                }
+              },
+              "text": "Fred kładzie muszlę na stopniu i sam odsuwa od niej ręce. „Najpierw pytamy”, mówi, zanim zdążysz otworzyć usta. „Tak jak przy ptakach”. George ma już kartkę z listą chętnych. Flitwick patrzy na to z klucza w ręku i wygląda na człowieka, który doczekał się cudu i boi się kichnąć."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-clock-2"
                 ]
               },
-              "text": "Mechanizm można odłączyć, a Flitwick oferuje nadzorowany pokaz z dobrowolnymi uczestnikami. Fred wciąż uważa, że anomalia to świetny materiał na żart, ale George proponuje wykorzystać ją do wspólnej zabawy bez ukrytego podsłuchiwania. Flitwick lokalizuje element ćwiczenia i przygotowuje jego odłączenie. Bliźniacy przynoszą kartkę z żartem przeznaczonym wyłącznie dla osób, które zgłoszą się do pokazu."
+              "text": "Flitwick obejrzał rysunek Freda i pogratulował mu kreski, co Freda wyraźnie zawstydziło. Muszla da się wyjąć jednym obrotem klucza. George ma w kieszeni kartkę z żartem i listę ośmiu osób, które zgodziły się go usłyszeć. „Osiem”, powtarza. „Przy zegarze byłoby osiemdziesiąt”. Wskazówka zbliża się do siódmej."
+            }
+          ]
+        },
+        {
+          "id": "s2-stopped",
+          "location": "court",
+          "title": "Zamek bez siódmej",
+          "text": "Kiedy zegar milknie, milknie też szmer, do którego wszyscy już przywykli. W trybach błyszczy mosiężna muszla. Pod drabiną zbiera się kilka osób i patrzy na nieruchome wskazówki. Jedna z nich nie patrzy w górę, tylko na Was, i mocno ściska pęk kluczy.",
+          "choices": [
+            {
+              "title": "Poślij George’a po Flitwicka",
+              "desc": "Póki trzyma szron",
+              "result": "George biegnie, Fred pilnuje drabiny i opowiada zebranym, że zegar ma katar. Kiedy wracają, człowieka z kluczami już nie ma. Na bruku został tylko ślad mokrych butów.",
+              "next": "s3"
+            },
+            {
+              "title": "Podejdź do człowieka z kluczami",
+              "desc": "Spokojny głos, żadnych oskarżeń",
+              "result": "Filch nie ucieka. „Chciałem wiedzieć, co o mnie gadają”, mówi i zaraz żałuje. Pani Norris siada Ci na bucie. Fred po raz pierwszy w życiu nie ma na podorędziu żadnej uwagi.",
+              "next": "s3-filch",
+              "need": {
+                "any": [
+                  {
+                    "attr": {
+                      "empathy": 5
+                    }
+                  },
+                  {
+                    "moral": {
+                      "compassion": 4
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Wyjmij muszlę i schowaj do kieszeni",
+              "desc": "Potem się zobaczy, co z nią zrobić",
+              "result": "Jest ciepła i lekko mruczy. Fred unosi brew. „No, no”, mówi. Przez całą drogę na schody masz wrażenie, że kieszeń słucha. Wyjmujesz ją przy Flitwicku z ulgą, do której się nie przyznajesz.",
+              "next": "s3",
+              "effects": {
+                "moral": {
+                  "honesty": -1
+                },
+                "rel": {
+                  "fred": {
+                    "respect": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-filch",
+          "location": "court",
+          "title": "O czym mówią, kiedy wychodzę",
+          "text": "Filch siedzi na najniższym szczeblu drabiny. Muszlę znalazł po zajęciach i wetknął w zegar, żeby słyszeć, co uczniowie mówią o nim, kiedy skręci za róg. Słyszał. Przez trzy tygodnie. George gapi się na własne buty, bo zna co najmniej cztery z tych zdań. Dwa sam wymyślił.",
+          "choices": [
+            {
+              "title": "Niech George powie mu to w twarz",
+              "desc": "To najtrudniejszy żart w jego życiu",
+              "result": "George przeprasza za „miotłę z wąsami”. Filch mruczy, że „zgniły ogórek” był gorszy. To Fred. Muszlę wyjmujecie razem, w ciszy, w której tym razem naprawdę nikt nikogo nie podsłuchuje.",
+              "next": "end:off",
+              "effects": {
+                "rel": {
+                  "fred": {
+                    "trust": 1
+                  }
+                },
+                "moral": {
+                  "compassion": 1
+                }
+              }
+            },
+            {
+              "title": "Przekaż muszlę Flitwickowi bez nazwisk",
+              "desc": "Zegar ma być zegarem",
+              "result": "„Znaleziona w trybach”, piszesz w rejestrze i to prawda. Filch odchodzi pierwszy. Przez resztę tygodnia bliźniacy omijają go szerokim łukiem i ani razu nie mówią dlaczego.",
+              "next": "end:teacher"
+            },
+            {
+              "title": "Zaproś go na zapowiedziany pokaz",
+              "desc": "Jedno krzesło w pierwszym rzędzie",
+              "result": "Przychodzi z panią Norris i siada z brzegu. Fred opowiada żart o dozorcy, który zawsze wie. Zapada okropna cisza. Potem Filch wydaje dźwięk, którego nikt w Hogwarcie jeszcze nie słyszał, i cała sala oddycha.",
+              "next": "end:show",
+              "effects": {
+                "rel": {
+                  "fred": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -551,6 +985,23 @@
                 ]
               },
               "next": "s2"
+            },
+            {
+              "title": "Spowolnij uniesioną rękawicę",
+              "desc": "Impedimenta: zobacz cały gest",
+              "result": "Rękawica zwalnia tak, że widać każdy staw. Nie zaciska się. Otwiera się palec po palcu, aż pokazuje pustą dłoń. Ron wychodzi zza filaru. „To ona nam macha?”, pyta głosem człowieka, któremu ktoś coś zepsuł.",
+              "next": "s2-salute",
+              "spell": "impede",
+              "effects": {
+                "flags": [
+                  "q-armour-slow"
+                ],
+                "rel": {
+                  "harry": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -558,7 +1009,7 @@
           "id": "s2",
           "location": "court",
           "title": "Tajemnica plakietki",
-          "text": "Nick odnajduje opis dawnego sygnału zbroi, a Hermiona porównuje go z dokumentami. Reakcja nie dotyczy nazwiska Harry’ego, lecz starego oznaczenia na plakietce, którą otrzymał podczas ćwiczeń. Nie ma pewności, dlaczego mechanizm znów się uruchomił.",
+          "text": "Nick przypomina sobie zbroję, która dawniej witała członków szkolnego klubu szermierki. Hermiona przynosi rysunek ich plakietki. Harry sięga do kieszeni i wyjmuje identyczną: dostał ją na ćwiczeniach, używaną, z cudzą rysą. Rękawica w głębi korytarza unosi się natychmiast. „Ona nie patrzy na mnie”, mówi Harry powoli. „Ona się wita”.",
           "choices": [
             {
               "title": "Porównaj symbole z rejestrem",
@@ -586,6 +1037,26 @@
                 "win": "s3-win",
                 "lose": "s3-lose"
               }
+            },
+            {
+              "title": "Zapytaj Harry’ego, czy chce odpowiedzieć",
+              "desc": "Tylko jeśli Wam ufa",
+              "result": "Harry milczy, a potem wyciąga różdżkę i trzyma ją pionowo, jak na starej rycinie. Zbroja zastyga. Bardzo powoli robi to samo. Lupin opuszcza rękę, którą miał w pogotowiu. Nikt nie mówi ani słowa.",
+              "next": "s3-salute",
+              "need": {
+                "rel": {
+                  "harry": {
+                    "trust": 2
+                  }
+                }
+              },
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -595,7 +1066,7 @@
                   "q-armour-witness"
                 ]
               },
-              "text": "Nick odnajduje opis dawnego sygnału zbroi, a Hermiona porównuje go z dokumentami. Reakcja nie dotyczy nazwiska Harry’ego, lecz starego oznaczenia na plakietce, którą otrzymał podczas ćwiczeń. Nie ma pewności, dlaczego mechanizm znów się uruchomił. Lupin dołącza do zapisu słowa Nicka i wstrzymuje samodzielne eksperymenty."
+              "text": "Lupin czyta notatkę Nicka na głos, a zbroja przy słowie „klub” prostuje się z chrzęstem. Wszyscy cofają się o krok. Dawni szermierze nosili plakietki i pozdrawiali ją po treningu. Ostatni wyszedł sto lat temu. Harry kładzie swoją plakietkę na dłoni, a Lupin prosi, by nikt nie robił niczego bez niego. Mówi to łagodnie i dwa razy."
             },
             {
               "when": {
@@ -603,7 +1074,7 @@
                   "q-armour-1"
                 ]
               },
-              "text": "Nick odnajduje opis dawnego sygnału zbroi, a Hermiona porównuje go z dokumentami. Reakcja nie dotyczy nazwiska Harry’ego, lecz starego oznaczenia na plakietce, którą otrzymał podczas ćwiczeń. Nie ma pewności, dlaczego mechanizm znów się uruchomił. Obserwacje wskazują, że rękawica reaguje na plakietkę zamiast na osobę. Nick potwierdza, że dawny system używał podobnych sygnałów przy ćwiczeniach."
+              "text": "Ron przechodzi z plakietką: rękawica w górę. Ron przechodzi bez plakietki: nic. Neville próbuje trzy razy, za każdym razem kłaniając się na wszelki wypadek. Nick wzrusza się głośno. Tak żegnano kiedyś szermierzy po treningu. Harry oddycha tak, jakby od tygodnia czekał, aż ktoś mu powie, że tym razem nie chodzi o niego."
             }
           ]
         },
@@ -636,10 +1107,18 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-armour-slow"
+                ]
+              },
+              "text": "Teraz wiadomo, co robi rękawica, kiedy nie ma dokąd się spieszyć: otwiera się. Pokazuje pustą dłoń. „To jest salut”, mówi Harry. „Myśleliśmy, że się zamierza”. Lupin zapisuje to zdanie dosłownie. Ron oddaje plakietkę z miną kogoś, kto przez tydzień chodził naokoło przez trzy piętra. Trzeba zdecydować, co dalej ze zbroją."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-armour-2"
                 ]
               },
-              "text": "Zbroja pozostaje za odgrodzeniem. Harry chce dowiedzieć się, czy sygnał oznacza ostrzeżenie, czy tylko potwierdzenie obecności. Lupin proponuje zatrzymać mechanizm, zbadać go później albo pozostawić zabezpieczony do oceny specjalisty. Kontrolowana próba wykazuje, że gest powtarza się nawet wtedy, gdy plakietka leży na stole. Harry przestaje uważać reakcję za osobisty atak."
+              "text": "Plakietka leży sama na stole. Rękawica unosi się, czeka i opada, unosi się, czeka i opada. Nikt nie odpowiada. Harry patrzy na to długo i nie jest już przestraszony, tylko trochę smutny. Lupin ma trzy pomysły na zakończenie sprawy i prosi, żeby to Harry wybrał któryś z Twoją pomocą."
             }
           ]
         },
@@ -679,6 +1158,105 @@
               "title": "Zostaw dalsze badania nauczycielowi",
               "desc": "Nie powtarzaj niebezpiecznej próby",
               "result": "Lupin przejmuje mechanizm i zapowiada kontrolę bez udziału uczniów. Sprawa nie wymaga kolejnej walki ani odwetu na zbroi.",
+              "next": "end:return"
+            }
+          ]
+        },
+        {
+          "id": "s2-salute",
+          "location": "court",
+          "title": "Pusta dłoń",
+          "text": "Zaklęcie puszcza i zbroja prostuje się z ulgą, z którą prostuje się ktoś po długim staniu. Potem zauważa plakietkę Rona, robi krok i wyciąga rękę, za szybko i za mocno. Ron nie zdąży odskoczyć. Harry już sięga po różdżkę.",
+          "choices": [
+            {
+              "title": "Odciągnij Rona i odłóż plakietkę",
+              "desc": "Najprostsza rzecz, jaka przyjdzie do głowy",
+              "result": "Lądujecie razem na bruku. Plakietka brzęczy, toczy się i zbroja idzie za nią jak pies za kijem, po czym staje nad nią na baczność. Harry pomaga Wam wstać. „Dobra”, mówi. „To było głupie i zadziałało”.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "trust": 1
+                  },
+                  "harry": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Porazić zbroję na trzy oddechy",
+              "desc": "Petrificus Totalus: zanim dosięgnie Rona",
+              "result": "Metal zastyga centymetr od kołnierza Rona. Raz, dwa, trzy: tyle wystarcza, żeby go wyciągnąć. Zbroja rusza, trafia w powietrze i sama wygląda na przestraszoną. Lupin zjawia się biegiem i najpierw liczy uczniów.",
+              "next": "s3-salute",
+              "spell": "petrify",
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zostań w miejscu i podaj jej rękę",
+              "desc": "Silne nerwy",
+              "result": "Żelazna dłoń zamyka się na Twojej, zimna i ostrożna. Potrząsa nią dwa razy i puszcza. Ron oddycha tak głośno, że odpowiada mu echo. „Nigdy więcej”, mówi, a potem: „Jak to zrobić?”.",
+              "next": "s3-salute",
+              "need": {
+                "attr": {
+                  "resolve": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "respect": 1
+                  },
+                  "harry": {
+                    "respect": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-salute",
+          "location": "court",
+          "title": "Ostatni szermierz",
+          "text": "Zbroja stoi z podniesioną dłonią i czeka. Nick mówi, że klub zamknięto w środku roku i nikt jej nie powiedział. Sto lat wita uczniów, którzy uciekają. Harry obraca plakietkę w palcach. „Można ją wyłączyć”, mówi Lupin. „Można ją też pożegnać. To nie wyklucza się tak bardzo, jak się wydaje”.",
+          "choices": [
+            {
+              "title": "Pożegnajcie ją i niech odpocznie",
+              "desc": "Salut, a potem cisza",
+              "result": "Stajecie w rzędzie: Harry, Ron, Nick z głową pod pachą i Ty. Salutujecie. Rękawica opada i już się nie podnosi. Lupin zdejmuje kapelusz, choć nie miał go na głowie. Harry mówi, że to od wiatru.",
+              "next": "end:off",
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Niech stoi i wita, ale za barierką",
+              "desc": "Ktoś musi spisać zasady",
+              "result": "Hermiona pisze instrukcję: plakietka, dwa kroki, dłoń. Pod spodem Ron dopisuje: „i nie krzyczeć”. Pierwszoroczni ustawiają się w kolejce. Zbroja nigdy nie miała tylu szermierzy.",
+              "next": "end:study",
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Oddaj jej plakietkę",
+              "desc": "Należy do klubu, a klub to ona",
+              "result": "Harry wpina plakietkę w napierśnik. Rękawica dotyka jej, sprawdza i opada na serce, którego tam nie ma. Od tej pory zbroja nie wita już nikogo. Nie musi. Lupin wpisuje do rejestru: „zwrócono właścicielowi”.",
               "next": "end:return"
             }
           ]
@@ -755,6 +1333,23 @@
               "desc": "Nie badaj pieczęci samodzielnie",
               "result": "Lupin poleca sprawdzić archiwum, zamiast próbować przywracać napis zaklęciem. Zaznacza, że nawet prawdziwe imię nie dowodzi tożsamości Głosu.",
               "next": "s2"
+            },
+            {
+              "title": "Poświeć płasko, wzdłuż kamienia",
+              "desc": "Lumos: cień pokaże to, czego nie widać na wprost",
+              "result": "Światło kładzie się po skale i wydobywa z niej rysy cieńsze niż włos. Imienia nie widać. Widać za to narzędzie: równe, spokojne pociągnięcia, biegnące w poprzek starszego pęknięcia. Zdjęto je długo po zamknięciu krypty.",
+              "next": "s2-chisel",
+              "spell": "light",
+              "effects": {
+                "flags": [
+                  "q-name-late"
+                ],
+                "rel": {
+                  "warden": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -780,6 +1375,24 @@
               "desc": "Sprawdź, kiedy zmieniono opis",
               "result": "Hermiona bada różnice w odpisach. Część pochodzi z różnych lat, więc nie da się ustalić daty wymazania bez dodatkowego źródła.",
               "next": "s3"
+            },
+            {
+              "title": "Policz, ile liter się zmieści",
+              "desc": "Cierpliwość archiwisty",
+              "result": "Odstępy między znakami są równe, więc puste miejsce ma swoją długość. Pięć liter, najwyżej sześć. Binns zamiera w pół zdania. Hermiona wykreśla z listy strażników wszystkich poza trzema i przygryza pióro.",
+              "next": "s3-three",
+              "need": {
+                "knowledge": {
+                  "history": 35
+                }
+              },
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -789,7 +1402,7 @@
                   "q-name-1"
                 ]
               },
-              "text": "Hermiona odnajduje wzmiankę o strażnikach, z których część podpisywała się imieniem, a część tytułem. Binns przypomina, że stare zapisy nierzadko zawierają skróty. Autor wykazu opisuje podobny znak, lecz nie podaje, kogo dotyczył. Szkic odpowiada fragmentowi starszego katalogu, jednak usunięto z niego dokładnie to samo miejsce. Hermiona zapisuje, że powtarzalność wymazania nie jest dowodem wspólnego sprawcy."
+              "text": "Kładziesz szkic obok starego katalogu i Hermiona milknie w pół słowa. W katalogu ktoś wyskrobał dokładnie to samo miejsce, tą samą ręką albo tym samym pomysłem. Binns przenika przez stół, żeby zajrzeć z drugiej strony. „Strażnicy podpisywali się imieniem”, mówi, „albo urzędem. Wymazywano raczej urzędy. Imion nikt się nie bał”."
             }
           ]
         },
@@ -797,7 +1410,7 @@
           "id": "s3",
           "location": "crypt",
           "title": "Imię pozostaje nieznane",
-          "text": "Lupin przyjmuje szkic i wyniki kwerendy. Na kamieniu wciąż nie ma żadnego nowego znaku; profesor pyta, czy przekazać materiał archiwistom, zachować jako poszlakę, czy odłożyć badanie, by nie opierać kolejnych działań na domysłach.",
+          "text": "Światło latarni wciąż omija puste miejsce na kamieniu, jakby i ono wiedziało, że nie ma tam nic do pokazania. Lupin przegląda Wasze notatki, stojąc tyłem do pieczęci, i nie robi tego przypadkiem. „Mamy trzy uczciwe wyjścia”, mówi. „W żadnym z nich nie dowiemy się dziś, kto to był”.",
           "choices": [
             {
               "title": "Oddaj materiał do archiwum",
@@ -822,10 +1435,83 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-name-late"
+                ]
+              },
+              "text": "„Wymazane później”, powtarza Lupin i przesuwa latarnię tak, żeby samemu to zobaczyć. Dłuto szło z góry na dół, spokojnie, bez pośpiechu. Nikt nie niszczył napisu w gniewie. Ktoś go zdjął, jak zdejmuje się tabliczkę z drzwi po kimś, kto się wyprowadził. Albo po kimś, kto miał zostać zapomniany."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-name-2"
                 ]
               },
-              "text": "Lupin przyjmuje szkic i wyniki kwerendy. Na kamieniu wciąż nie ma żadnego nowego znaku; profesor pyta, czy przekazać materiał archiwistom, zachować jako poszlakę, czy odłożyć badanie, by nie opierać kolejnych działań na domysłach. Przyniesione zestawienie pozwala odrzucić najprostsze dopasowanie, ale nie rozstrzyga wymazanego imienia. Lupin daje Ci możliwość zachowania notatki bez dalszego naruszania krypty."
+              "text": "Zestawienie zajmuje jedną stronę i ma więcej skreśleń niż zdań. Lupin kiwa głową przy każdym skreśleniu. „Wiemy już, kim to nie był”, mówi. „To rzadkie szczęście”. Stawia latarnię na posadzce, z dala od pieczęci, i składa szkic wzdłuż pustego miejsca, tak żeby go nie zagiąć."
+            }
+          ]
+        },
+        {
+          "id": "s2-chisel",
+          "location": "crypt",
+          "title": "Spokojna ręka",
+          "text": "Lupin klęka przy kamieniu i długo ogląda rysy. „Znam ten rodzaj spokoju”, mówi. „Tak pracuje ktoś, kto ma pozwolenie”. Pod inskrypcją leży odrobina jasnego pyłu, choć nikt tu nie zamiatał od stuleci. Od strony pieczęci ciągnie chłodem. Profesor nie odwraca się w tamtą stronę.",
+          "choices": [
+            {
+              "title": "Zbierz pył do koperty",
+              "desc": "Niech obejrzy go ktoś mądrzejszy",
+              "result": "Pył jest młodszy, niż powinien. Sprout stwierdza to bez wahania: siadły na nim zarodniki z tego stulecia. Ktoś wracał do kamienia, kiedy wszyscy byli pewni, że nikt już nie pamięta drogi.",
+              "next": "s3"
+            },
+            {
+              "title": "Obrysuj rysy ogniem na tablicy",
+              "desc": "Flagrate: na łupku, nie na kamieniu",
+              "result": "Na tablicy Lupina rozżarzają się linie dłuta, jedna po drugiej. Kiedy układ jest pełny, widać przerwę. Rzeźbiarz zatrzymał się raz, nad pierwszą literą. Zawahał się. „A więc jednak znał to imię”, mówi Lupin cicho.",
+              "next": "s3-three",
+              "spell": "flagrate"
+            },
+            {
+              "title": "Wyjdźcie stąd na dzisiaj",
+              "desc": "Lupin wygląda na bardzo zmęczonego",
+              "result": "Profesor chce zaprotestować, a potem przyjmuje Twoje ramię na schodach. Na górze łamie czekoladę na pół. „Nie wszystko, co pyta z ciemności, zasługuje na odpowiedź jeszcze dziś”, mówi.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "warden": {
+                    "trust": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-three",
+          "location": "library",
+          "title": "Trzy krótkie imiona",
+          "text": "Na kartce zostały trzy imiona. Pierwszy strażnik umarł w łóżku. Drugi wyjechał i pisał wesołe listy. Przy trzecim nie ma nic: ani daty, ani nagrody, ani kary, jakby pewnego dnia przestał przychodzić na śniadanie. Hermiona trzyma pióro nad trzecim i nie dotyka papieru. Lupin mówi: „To nadal nie jest dowód”.",
+          "choices": [
+            {
+              "title": "Oddajcie Binnsowi wszystkie trzy",
+              "desc": "Z trzema pytajnikami",
+              "result": "Binns układa kartkę między dwiema innymi, na których też są pytajniki, i wydaje się z tego powodu szczęśliwy. Trzecie imię wymawia przy tym dobrze, choć zawsze wszystko przekręca. Nikt tego nie komentuje.",
+              "next": "end:archive"
+            },
+            {
+              "title": "Zachowaj kartkę i nie mów imienia na głos",
+              "desc": "Lupin prosi o jedno i drugie",
+              "result": "Składasz kartkę na czworo. „Imiona mają to do siebie, że ktoś może na nie odpowiedzieć”, mówi Lupin lekko, jakby żartował. Potem odprowadza Cię aż pod drzwi pokoju wspólnego. Nigdy tego nie robi.",
+              "next": "end:keep"
+            },
+            {
+              "title": "Spal listę, zostaw tylko szkic",
+              "desc": "Domysł potrafi skrzywdzić",
+              "result": "Trzy imiona zwijają się w popiół. Hermiona patrzy na to z bólem, ale podaje Ci zapałki. „Gdyby się okazało, że się mylimy”, mówi, „ktoś mógłby go nienawidzić za nic przez następne sto lat”.",
+              "next": "end:wait",
+              "effects": {
+                "moral": {
+                  "compassion": 1
+                }
+              }
             }
           ]
         }

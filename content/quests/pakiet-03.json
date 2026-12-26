@@ -320,6 +320,21 @@
               "desc": "Ustal historię kopii",
               "result": "Bibliotekarka odnajduje rejestr późniejszych odpisów, wskazujący, że część podpisów dopisano po wydarzeniu. Binns prosi o notowanie wątpliwości.",
               "next": "s2"
+            },
+            {
+              "title": "Podświetl zeskrobany margines",
+              "desc": "Lumos: pergamin nie zapomina atramentu",
+              "result": "Pod światłem wyłaniają się blade litery: siedem nazwisk, zeskrobanych nożykiem. Pierwsze należy do dziewczyny z drugiego roku. Binns nachyla się tak nisko, że znika do pasa w stole. „Ja ją znałem”, mówi.",
+              "next": "s2-scraped",
+              "spell": "light",
+              "effects": {
+                "flags": [
+                  "q-chronicle-names"
+                ],
+                "mentor": {
+                  "quill": 1
+                }
+              }
             }
           ]
         },
@@ -327,7 +342,7 @@
           "id": "s2",
           "location": "hall",
           "title": "Głosy z dawnych obrazów",
-          "text": "Prawie Bezgłowy Nick pamięta uroczystość, nie sam spór. Portret przy wejściu podaje inny porządek wydarzeń. Hermiona zauważa, że żadna z relacji nie może automatycznie rozstrzygać, kto podjął decyzję, choć obie zawierają szczegóły.",
+          "text": "Nick pamięta ucztę: toasty, indyka i prefekta, który przemawiał za długo. O sporze nie wie nic. Portret przy drzwiach twierdzi, że uczta była przed sporem, a nie po nim. „Oboje byli na miejscu i oboje opowiadają co innego”, mówi Hermiona. Nick jest dotknięty. „Ja byłem w dwóch kawałkach, a i tak pamiętam indyka”.",
           "choices": [
             {
               "title": "Oddziel fakty od interpretacji",
@@ -345,6 +360,22 @@
               "desc": "Sprawdź możliwość sprostowania",
               "result": "Pince udostępnia indeks spisów nagród. Dokument wymienia grupę uczniów, lecz nie przesądza, kto kierował działaniem.",
               "next": "s3"
+            },
+            {
+              "title": "Znajdź błąd w datowaniu uczty",
+              "desc": "Trzeba dobrze znać dawny kalendarz",
+              "result": "Święto wypadało wtedy jedenaście dni później niż dziś. Przeliczasz i wszystko wskakuje na miejsce: spór, uczta, przemowa. Nick wzdycha z ulgą, bo jednak nie zwariował. Portret mówi, że on to wiedział od początku.",
+              "next": "s3-cage",
+              "need": {
+                "knowledge": {
+                  "history": 40
+                }
+              },
+              "effects": {
+                "mentor": {
+                  "quill": 1
+                }
+              }
             }
           ],
           "variants": [
@@ -354,7 +385,7 @@
                   "q-chronicle-1"
                 ]
               },
-              "text": "Prawie Bezgłowy Nick pamięta uroczystość, nie sam spór. Portret przy wejściu podaje inny porządek wydarzeń. Hermiona zauważa, że żadna z relacji nie może automatycznie rozstrzygać, kto podjął decyzję, choć obie zawierają szczegóły. Porównanie dat pozwala ustalić, że Nick był na uroczystości dopiero dzień później; jego relacja wyjaśnia powstanie pochwały, nie przebieg sporu."
+              "text": "Z Waszych dat wynika, że Nick przyszedł na ucztę dzień po sporze. Nick liczy na palcach i przygasa. „Czyli klaskałem człowiekowi, o którym nic nie wiedziałem”. Prefekt przemawiał, bo umiał przemawiać. Uczniowie, którzy zażegnali spór, siedzieli na końcu stołu i nikt nie poprosił ich o głos. Portret przy drzwiach mówi, że widział ich nazwiska."
             }
           ]
         },
@@ -362,7 +393,7 @@
           "id": "s3",
           "location": "library",
           "title": "Przypis czy skreślenie",
-          "text": "Binns chce uzupełnić kronikę, ale dyrekcja nie zezwala usuwać historycznych zapisów bez dowodu ich fałszywości. Hermiona proponuje przypis; Nick uważa, że można zachować relację o uroczystości, nie przypisując jej znaczenia, którego nie ma.",
+          "text": "Binns krąży nad stołem z dwiema kronikami i jednym listem od dyrekcji. List mówi: nic nie wykreślać. Hermiona proponuje przypis. Nick chciałby, żeby zachować indyka. „Przez dwieście lat uczyłem tej wersji”, odzywa się nagle Binns i zawisa w miejscu. „Jeśli jest zła, to ilu osobom muszę to powiedzieć?”",
           "choices": [
             {
               "title": "Dodaj jawny przypis",
@@ -387,10 +418,114 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-chronicle-names"
+                ]
+              },
+              "text": "Siedem nazwisk schnie na osobnej kartce. Binns czyta je po kolei i nie myli żadnego. To się nigdy nie zdarza, więc Hermiona aż przestaje pisać. „Uczyłem ich”, mówi duch cicho. „Siedzieli z tyłu. Myślałem, że nie słuchają”. Przez dwieście lat opowiadał na lekcjach o niewłaściwym człowieku."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-whisper-books",
+                  "ending": "record"
+                }
+              },
+              "text": "Nad stołem wisi ramka z opisem „urwanego zdania”. Binns czyta ją co rano i bardzo ją polubił. „A reszta zdania?”, pyta teraz starszą kronikę, surowo, jak ucznia. Reszta jest w młodszej: „…przy pomocy siedmiorga innych”. Ktoś po prostu skończył przepisywać o linijkę za wcześnie. Trzeba zdecydować, co z tym zrobić."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-chronicle-2"
                 ]
               },
-              "text": "Binns chce uzupełnić kronikę, ale dyrekcja nie zezwala usuwać historycznych zapisów bez dowodu ich fałszywości. Hermiona proponuje przypis; Nick uważa, że można zachować relację o uroczystości, nie przypisując jej znaczenia, którego nie ma. Tabele pokazują, że obie kroniki zawierają prawdziwe części zdarzenia. Binns czeka na decyzję, czy dopisać zastrzeżenie, czy rozpocząć szerszą kwerendę."
+              "text": "Tabela Hermiony ma dwie kolumny: „wiemy” i „bardzo byśmy chcieli”. Druga jest dłuższa. Binns czyta ją z rosnącym zachwytem, jakby odkrył nowy gatunek motyla. „Obie kroniki mają rację”, ogłasza. „Każda w połowie. Dlaczego nikt mi nie powiedział, że tak można?” Pióro czeka nad marginesem."
+            }
+          ]
+        },
+        {
+          "id": "s2-scraped",
+          "location": "library",
+          "title": "Siedem zeskrobanych nazwisk",
+          "text": "Kiedy odczytujesz ostatnie nazwisko, na zamkniętej półce coś szarpie łańcuch. To trzeci tom, ten, którego Pince nie wypożycza. „Ach”, mówi Binns pogodnie, „on nie lubi, gdy poprawia się pierwszy”. Łańcuch pęka. Kilka cieńszych ksiąg zrywa się razem z nim i leci prosto na Was.",
+          "choices": [
+            {
+              "title": "Schowajcie się pod stołem z notatkami",
+              "desc": "Nazwiska są ważniejsze niż duma",
+              "result": "Siedzicie pod blatem ramię w ramię z Hermioną, a nad Wami trzaskają okładki. Pince uspokaja je jednym spojrzeniem i drabinką. Kartka z nazwiskami jest cała, choć ma odcisk Twojego łokcia.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Stań między księgami a Binnsem",
+              "desc": "Duch nic nie poczuje, ale to nieważne",
+              "result": "Binns nie rozumie, dlaczego go zasłaniasz, i jest wzruszony. Hermiona łapie kartkę i rzuca się w bok. Pierwsza księga rozwiera okładki jak szczęki. Masz jedną chwilę na wyciągnięcie różdżki.",
+              "fight": {
+                "enemy": "books",
+                "win": "s3-cage",
+                "lose": "s3"
+              }
+            },
+            {
+              "title": "Odczytaj im głośno siedem nazwisk",
+              "desc": "Może o to właśnie chodzi",
+              "result": "Przy czwartym nazwisku księgi zwalniają. Przy siódmym siadają na stole jak kury. Trzeci tom otwiera się sam na stronie, z której ktoś próbował je kiedyś wyrwać. Hermiona szepcze: „On ich bronił”.",
+              "next": "s3-cage",
+              "need": {
+                "attr": {
+                  "resolve": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-cage",
+          "location": "library",
+          "title": "Trzeci tom",
+          "text": "Trzeciej kroniki nikt nie wypożyczał, bo gryzła. Teraz leży spokojnie i pozwala się czytać. Spór zakończyło siedmioro uczniów, w tym troje z domu, który oficjalnie go wywołał. Prefekt poprosił ich o milczenie. „Dla dobra szkoły”, zapisano. Binns czyta to na głos i pierwszy raz od śmierci nie usypia nikogo.",
+          "choices": [
+            {
+              "title": "Wpiszcie siedem nazwisk do przypisu",
+              "desc": "Bez oceny prefekta",
+              "result": "Binns dyktuje, Hermiona pisze. Następnego dnia zaczyna lekcję słowami: „Muszę coś sprostować”. Kilka osób z wrażenia robi notatki. Ktoś z tylnej ławki pyta, jak miała na imię ta z drugiego roku. Binns wie.",
+              "next": "end:footnote",
+              "effects": {
+                "mentor": {
+                  "quill": 1
+                }
+              }
+            },
+            {
+              "title": "Poszukajcie, co stało się z siedmiorgiem",
+              "desc": "Mieli przecież dalszy ciąg",
+              "result": "Dwoje zostało uzdrowicielami, jedno piekarzem, a jedno nauczyło się w końcu przemawiać. O reszcie nic nie wiadomo. Hermiona zakłada siedem kart. Trzy są prawie puste i te ogląda najczęściej.",
+              "next": "end:research",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Dołączcie trzeci tom i ostrzeżenie",
+              "desc": "Niech każdy przeczyta sam",
+              "result": "Na półce stają trzy kroniki obok siebie, a przy nich kartka: „Czytać wszystkie. Trzecia gryzie”. Pince pozwala na to pod warunkiem, że to Ty będziesz tłumaczyć pierwszoroczniakom, gdzie jest bandaż.",
+              "next": "end:caution"
             }
           ]
         }

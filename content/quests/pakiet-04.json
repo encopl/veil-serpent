@@ -684,6 +684,18 @@
                 ]
               },
               "next": "s2"
+            },
+            {
+              "title": "Przywołaj brakujący pasek płótna",
+              "desc": "Accio: coś wystaje zza sąsiedniej ramy",
+              "result": "Zza ramy rycerza wysuwa się wąski, zwinięty pasek płótna i wpada Ci w dłoń. Namalowano na nim kawałek okna, zegar i kota. Rycerz robi się purpurowy. „Pilnowałem”, mruczy. Pani z portretu wyciąga rękę, jakby ktoś oddawał jej rękaw.",
+              "next": "s2-strip",
+              "spell": "accio",
+              "effects": {
+                "flags": [
+                  "q-portrait-strip"
+                ]
+              }
             }
           ]
         },
@@ -691,7 +703,7 @@
           "id": "s2",
           "location": "library",
           "title": "Wspomnienie pożyczone",
-          "text": "Nick dowiaduje się, że portret po pożarze przepowiadał historię zasłyszaną od sąsiedniego obrazu, nie własną. Parvati ma już swoją wersję wydarzeń, ale nie chce, aby cudza, niepewna relacja ją zastąpiła. Hermiona proponuje zaznaczyć pochodzenie informacji.",
+          "text": "Pani z portretu opowiada o pożarze pięknie i bez zająknięcia. Zbyt pięknie. Nick orientuje się pierwszy: takimi samymi słowami opisywał to rano rycerz z sąsiedniej ramy. Ona nie wspomina, ona powtarza. A po drugiej stronie czytelni siedzi Parvati i słyszy, jak ktoś obcy opowiada jej najgorszy dzień.",
           "choices": [
             {
               "title": "Oznacz relację jako pośrednią",
@@ -709,6 +721,24 @@
               "desc": "Uszanuj wcześniejsze rozstrzygnięcie",
               "result": "Parvati może skomentować wyłącznie opis wydarzeń, który sama chce potwierdzić. Zastrzega, że nie zgadza się na powtórne przesłuchanie prywatnych spraw.",
               "next": "s3"
+            },
+            {
+              "title": "Zapytaj o szczegół, którego plotka nie zna",
+              "desc": "Wiedza o tym, jak bada się źródła",
+              "result": "Pytasz, która była godzina na zegarze. Rycerz opowiadał o wszystkim oprócz tego. Portret otwiera usta i zamyka. „Nie wiem”, mówi i w jej głosie słychać ulgę. Nick zapisuje pierwsze zdanie tego dnia, które należy tylko do niej.",
+              "next": "s3-own",
+              "need": {
+                "knowledge": {
+                  "history": 20
+                }
+              },
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -718,7 +748,7 @@
                   "q-portrait-private-meeting"
                 ]
               },
-              "text": "Nick dowiaduje się, że portret po pożarze przepowiadał historię zasłyszaną od sąsiedniego obrazu, nie własną. Parvati ma już swoją wersję wydarzeń, ale nie chce, aby cudza, niepewna relacja ją zastąpiła. Hermiona proponuje zaznaczyć pochodzenie informacji. Parvati pozostaje w pobliżu i dobrowolnie odpowiada na pytania Nicka; obietnica z biblioteki ma dla niej znaczenie."
+              "text": "Nick zamyka drzwi czytelni od środka, przechodząc przez nie. Są tylko cztery osoby i jedna rama. Parvati mówi pierwsza, cicho i krótko, a portret słucha jej tak, jak słucha się czegoś, co powinno się pamiętać. „Ja tego nie widziałam”, przyznaje w końcu pani z obrazu. „Opowiedział mi rycerz obok. Tak bardzo chciałam wam pomóc”."
             },
             {
               "when": {
@@ -726,7 +756,7 @@
                   "q-portrait-1"
                 ]
               },
-              "text": "Nick dowiaduje się, że portret po pożarze przepowiadał historię zasłyszaną od sąsiedniego obrazu, nie własną. Parvati ma już swoją wersję wydarzeń, ale nie chce, aby cudza, niepewna relacja ją zastąpiła. Hermiona proponuje zaznaczyć pochodzenie informacji. Portret sam przyznaje, że fragment dotyczący pożaru zasłyszał od innego obrazu; Nick prosi, by nie przedstawiać go jako świadectwa bezpośredniego."
+              "text": "„O twarzach miałam nie mówić”, przypomina portret, „więc powiem o sobie”. Pani na płótnie wygładza rękaw. Zapach dymu zna z opowieści rycerza obok. Sama spała. Nick zdejmuje głowę z szyi, jak zawsze, gdy jest wzruszony. Od rana wszyscy powtarzali za nią słowa, których nigdy nie przeżyła."
             }
           ]
         },
@@ -759,10 +789,88 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-portrait-strip"
+                ]
+              },
+              "text": "Pasek wrócił na miejsce i okno na obrazie znów ma prawą połowę. Kot wskoczył na parapet, jakby wyszedł tylko na chwilę. Pani pamięta teraz swoje popołudnia, słońce i nudę, ale ani jednej iskry. Dniem pożaru był dla niej ten, w którym rycerz obok nagle zaczął mówić głośniej niż zwykle. Hermiona czeka z piórem."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-portrait-2"
                 ]
               },
-              "text": "Portret rozpoznaje już część własnych wspomnień, ale nie odzyskuje dokładnego zapisu pożaru. Nick rekomenduje odpoczynek; Hermiona ma wystarczająco źródeł, by nie traktować niepełnych wspomnień jako nowego dowodu. Wciąż można zachować ich fragmenty. Nick oddziela własne słowa od relacji portretu. Parvati potwierdza tylko to, co wcześniej ujawniła, a Hermiona proponuje zakończyć poszukiwania bez wymuszania szczegółów."
+              "text": "Na ramie wisi karteczka: „słyszane, nie widziane”. Pani z portretu poprosiła o nią sama i co chwilę sprawdza, czy nie spadła. Przypomina sobie za to coś innego: imię malarza i to, że nie lubił niebieskiego. Nick jest wniebowzięty. Hermiona trzyma pióro nad pustą rubryką i pyta wzrokiem, co z tym zrobić."
+            }
+          ]
+        },
+        {
+          "id": "s2-strip",
+          "location": "hall",
+          "title": "Kot, zegar i połowa okna",
+          "text": "Rycerz tłumaczy się długo. Pasek odkleił się latem, a on go schował, bo pani obok „i tak wszystko myliła”. Od tamtej pory opowiadał jej własne historie, żeby nie zauważyła braku. Nick jest oburzony. Pani z portretu patrzy na kota i mówi cicho: „Czyli to nie ja zapominałam”.",
+          "choices": [
+            {
+              "title": "Poproś Hermionę o klej introligatorski",
+              "desc": "Bez magii, powoli, za zgodą portretu",
+              "result": "Klejenie trwa całe popołudnie. Pani wskazuje palcem, gdzie kończy się rama okna. Kiedy kot przeskakuje przez szew, Nick klaszcze bezgłośnie, a rycerz odwraca się do ściany.",
+              "next": "s3"
+            },
+            {
+              "title": "Zespól płótno zaklęciem",
+              "desc": "Reparo: brzegi do siebie pasują",
+              "result": "Nitki odnajdują się same. Przez moment widać szew, a potem już tylko słońce na parapecie. „Reparo nie odda mi lata”, mówi portret. „Ale teraz wiem, że je miałam”. Rycerz bąka coś, co mogło być przeprosinami.",
+              "next": "s3-own",
+              "spell": "repair"
+            },
+            {
+              "title": "Niech rycerz opowie, co zmyślił",
+              "desc": "Najpierw trzeba oddać cudze słowa",
+              "result": "Rycerz wylicza to na palcach rękawicy i palców nie starcza. Pożar też był jego: patrzył z dala i dopowiedział resztę. Hermiona skreśla pół strony notatek. „To najpożyteczniejsza rzecz, jaką dziś słyszałam”, mówi.",
+              "next": "s3",
+              "effects": {
+                "moral": {
+                  "honesty": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-own",
+          "location": "hall",
+          "title": "Własne popołudnie",
+          "text": "„Było za jasno”, mówi portret. „Malarz mrużył oczy. Bolała mnie szyja”. To drobiazgi i nikt poza nią nie mógłby ich znać. Nick słucha jak zaczarowany. O pożarze pani nie wie nic i pierwszy raz mówi to bez wstydu. Pod ścianą stoi już kolejka obrazów, które też chciałyby coś sobie przypomnieć.",
+          "choices": [
+            {
+              "title": "Zapisz tylko to, co należy do niej",
+              "desc": "Krótka notatka, dwa podpisy",
+              "result": "Notatka ma cztery linijki: światło, malarz, szyja, kot. Portret każe sobie przeczytać ją na głos i poprawia jedno słowo. Hermiona wkłada kartkę do teczki o pożarze jako jedyną, w której nie ma żadnego ognia.",
+              "next": "end:note"
+            },
+            {
+              "title": "Zostawcie ją z tym popołudniem",
+              "desc": "Nie wszystko musi trafić do teczki",
+              "result": "Odchodzicie na palcach. Za plecami słychać, jak pani opowiada kotu, co było dalej. Nick mówi, że po pięciuset latach człowiek docenia ludzi, którzy umieją przestać pytać.",
+              "next": "end:peace",
+              "effects": {
+                "moral": {
+                  "compassion": 1
+                }
+              }
+            },
+            {
+              "title": "Zapytaj kolejkę obrazów, co pamiętają",
+              "desc": "Każdy ma własną ramę i własne słowa",
+              "result": "Do kolacji macie jedenaście popołudni, dwie bitwy i przepis na zupę. O pożarze nie mówi nikt. Hermiona zakłada nową teczkę i podpisuje ją: „Rzeczy, o które nikt nie pytał”.",
+              "next": "end:archive",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         }

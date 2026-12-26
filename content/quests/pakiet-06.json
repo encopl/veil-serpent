@@ -82,7 +82,7 @@
           "id": "s2",
           "location": "library",
           "title": "Słowo o strażniku",
-          "text": "Binns odnajduje wykaz, który używa słowa strażnik jako określenia funkcji. Hermiona przypomina Twoje wcześniejsze badanie wymazanego napisu. Okazuje się, że obie relacje mogą dotyczyć różnych osób, lecz nadal nie ma potwierdzenia ich tożsamości.",
+          "text": "Binns przywozi wykaz strażników na bibliotecznym wózku, którego nie może pchać, więc pchasz Ty. „Strażnik to nie człowiek”, oznajmia. „Strażnik to krzesło. Siadały na nim różne osoby”. Hermiona aż wstaje. Jeśli ma rację, obie kartki mogą mówić prawdę, tylko o dwóch różnych ludziach.",
           "choices": [
             {
               "title": "Zapisz kilka hipotez",
@@ -100,6 +100,31 @@
               "desc": "Nie rozstrzygaj sporu z dwóch odpisów",
               "result": "Binns otwiera dodatkowy katalog. Nie ma w nim rozstrzygającego źródła, ale zapamiętuje brakujące daty i miejsca.",
               "next": "s3"
+            },
+            {
+              "title": "Zapytaj, kto zlecił odpisy",
+              "desc": "Spójrz na dowód od tyłu",
+              "result": "Hermiona wyciąga księgę wydatków. Jest. Dwie kopie, jedno zlecenie, zapłacono z góry. Zamiast nazwiska widnieje słowo „strażnik”. Ktoś, kto miał zniknąć, zostawił po sobie dwie prawdy, żeby choć jedną ktoś kiedyś sprawdził.",
+              "next": "s3-order",
+              "need": {
+                "attr": {
+                  "mind": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dumbledore": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Prześwietl odpisy Lumosem",
+              "desc": "Papier też coś pamięta",
+              "result": "W świetle wychodzi znak wodny. Oba odpisy powstały na papierze z jednej ryzy. Binns przestaje mówić w pół zdania, co zdarza mu się raz na dekadę. „To znaczy”, szepcze Hermiona, „że ktoś chciał zachować obie wersje. Celowo”.",
+              "next": "s3-order",
+              "spell": "light"
             }
           ],
           "variants": [
@@ -109,7 +134,7 @@
                   "q-memories-source"
                 ]
               },
-              "text": "Binns odnajduje wykaz, który używa słowa strażnik jako określenia funkcji. Hermiona przypomina Twoje wcześniejsze badanie wymazanego napisu. Okazuje się, że obie relacje mogą dotyczyć różnych osób, lecz nadal nie ma potwierdzenia ich tożsamości. Dokument z archiwum pozostaje dostępny do porównania, ale nadal nie ujawnia tożsamości Głosu."
+              "text": "Zachowany zapis ze sprawy kamienia leży między dwiema kartkami jak rozjemca. Binns porównuje daty i nagle przestaje mówić „strażnik”, a zaczyna mówić „strażnicy”. To był urząd, nie osoba. Hermiona sprawdza to jeszcze raz, bo za dobrze pasuje. W rubryce z nazwiskiem w obu wypadkach jest ta sama, starannie pusta kreska."
             },
             {
               "when": {
@@ -117,7 +142,7 @@
                   "q-memories-1"
                 ]
               },
-              "text": "Binns odnajduje wykaz, który używa słowa strażnik jako określenia funkcji. Hermiona przypomina Twoje wcześniejsze badanie wymazanego napisu. Okazuje się, że obie relacje mogą dotyczyć różnych osób, lecz nadal nie ma potwierdzenia ich tożsamości. Chronologia ujawnia lukę między opisami. Binns wyjaśnia, że w tym okresie tytuł strażnika mógł przechodzić na inną osobę; nadal nie daje to jednej odpowiedzi."
+              "text": "Na Twojej osi czasu zieje dziura: dwa dni, o których żadna z kartek nie wspomina. Binns przelatuje przez nią palcem. „Zmiana warty”, mówi beztrosko. „Jeden kończył, drugi zaczynał”. Hermiona powoli odkłada pióro. Dwie sprzeczne relacje przestają być sprzeczne, jeśli piszą je dwie osoby o dwóch różnych ludziach."
             }
           ]
         },
@@ -125,7 +150,7 @@
           "id": "s3",
           "location": "hall",
           "title": "Nie taka odpowiedź",
-          "text": "Dumbledore pyta, co zmieniłoby Twoją ocenę dwóch dokumentów. Nie oczekuje wskazania tajemniczej osoby; bardziej interesuje go, czy przyjmiesz możliwość błędu własnej teorii. Przed Tobą leżą notatki i niepełny zapis z kamienia.",
+          "text": "W gabinecie pachnie herbatą i cytryną. Dumbledore kładzie obie kartki na stole, jedną na drugiej, i podnosi je pod światło, aż dwa charaktery pisma splatają się w jeden. „Co musiałoby się wydarzyć”, pyta, „żeby zmienić zdanie w tej sprawie? Pytam o Ciebie. Kartki zdania nie zmieniają”.",
           "choices": [
             {
               "title": "Przekaż hipotezy do dalszych badań",
@@ -149,11 +174,70 @@
           "variants": [
             {
               "when": {
+                "quest": {
+                  "id": "chronicle",
+                  "ending": "footnote"
+                }
+              },
+              "text": "Dumbledore ma na biurku szkolną kronikę, otwartą na nowym przypisie. „Czytałem”, mówi. „Najuczciwsze sześć linijek w tej księdze”. Potem kładzie obok obie sprzeczne kartki i czeka, wyraźnie ciekaw, czy z nimi zrobisz to samo. Fawkes śpi. Herbata paruje. Pytanie wisi w powietrzu: co zmieniłoby Twoje zdanie?"
+            },
+            {
+              "when": {
                 "flagsAll": [
                   "q-memories-2"
                 ]
               },
-              "text": "Dumbledore pyta, co zmieniłoby Twoją ocenę dwóch dokumentów. Nie oczekuje wskazania tajemniczej osoby; bardziej interesuje go, czy przyjmiesz możliwość błędu własnej teorii. Przed Tobą leżą notatki i niepełny zapis z kamienia. Dumbledore ogląda listę hipotez i zauważa, że ich największą zaletą jest możliwość sprawdzenia. Nadal nie wiadomo, kto pukał za pieczęcią ani kim jest Głos."
+              "text": "Dumbledore czyta trzy hipotezy i przy każdej dolewa komuś herbaty. „Najbardziej podoba mi się ta trzecia”, mówi. „Ma dopisane, co by ją zabiło”. Odsuwa kartki tak, żeby leżały bliżej Ciebie niż niego. Za oknem robi się ciemno, a on nie zapala lampy, jakby czekał, czy ktoś o nią poprosi."
+            }
+          ]
+        },
+        {
+          "id": "s3-order",
+          "location": "hall",
+          "title": "Dwie prawdy na zamówienie",
+          "text": "Dumbledore słucha i ani razu nie sięga po cukierka. „Ktoś zamawia dwa opisy, które sobie przeczą”, powtarza. „Kłamca zamówiłby jeden”. Podchodzi do okna. „Myślę, że ta osoba nie ufała nikomu na tyle, by powiedzieć prawdę, a ufała komuś na tyle, by zostawić pytanie. Nieznajomemu, który kiedyś zapyta”. Długo milczy.",
+          "choices": [
+            {
+              "title": "Zostawcie obie kartki razem, z wyjaśnieniem",
+              "desc": "Tak jak ktoś sobie życzył",
+              "result": "Dumbledore sam pisze etykietę i trzy razy zaczyna od nowa. W końcu brzmi ona: „Nie rozdzielać”. Hermiona mówi, że to najkrótszy katalogowy opis w historii biblioteki. I że jest dobry.",
+              "next": "end:open",
+              "effects": {
+                "rel": {
+                  "dumbledore": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Powiedz, co naprawdę podejrzewasz",
+              "desc": "Szczerze i bez pewności",
+              "result": "Mówisz na głos to, czego nie ma w żadnej notatce. Dumbledore nie potwierdza ani nie zaprzecza. „Proszę to zapisać”, mówi. „Dla siebie. I schować tam, gdzie będzie trzeba po to wrócić”. Pierwszy raz wygląda staro.",
+              "next": "end:private",
+              "effects": {
+                "rel": {
+                  "dumbledore": {
+                    "trust": 1
+                  }
+                },
+                "moral": {
+                  "honesty": 1
+                }
+              }
+            },
+            {
+              "title": "Uznaj, że pytanie ma jeszcze poczekać",
+              "desc": "Nie każda cisza jest pusta",
+              "result": "„Dobrze”, mówi Dumbledore, z ulgą albo z żalem. Trudno powiedzieć. Odkłada kartki do szuflady, której nie zamyka na klucz, i pokazuje Ci, że jej nie zamyka.",
+              "next": "end:wait",
+              "effects": {
+                "rel": {
+                  "dumbledore": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -276,6 +360,66 @@
               "desc": "Ustal pochodzenie bez naruszania treści",
               "result": "Pince rozpoznaje datę zwrotu notatek i przekazuje kopertę Harry’emu. Drugą zabezpiecza, nie pokazując zawartości nikomu przy regale.",
               "next": "end:record"
+            },
+            {
+              "title": "Przywołaj list, o którym Harry myśli",
+              "desc": "Accio: bez zaglądania do środka",
+              "result": "Obie koperty drgają, ale leci tylko jedna. Po drodze zahacza rogiem o kałamarz, pęka i wysuwa z siebie pół kartki. Harry blednie. Na widocznym kawałku jest jedno słowo, a Ty stoisz dokładnie po tej stronie, z której można je przeczytać.",
+              "next": "s2",
+              "spell": "accio"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Pół kartki",
+          "text": "To słowo to „Kochani”. Nic więcej. Harry łapie kartkę i wciska ją z powrotem, trochę krzywo. Uszy ma czerwone. „Wiem, że nie ma dokąd tego wysłać”, mówi do regału. „Czasem po prostu piszę”. Pince, która słyszy wszystko, zaczyna z wielkim hałasem układać karty.",
+          "choices": [
+            {
+              "title": "Nic nie mów i podaj mu nową kopertę",
+              "desc": "Pince ma całe pudełko",
+              "result": "Harry wkłada list i długo wygładza brzeg. „Dzięki”, mówi. Nie dodaje za co. Kiedy wychodzicie, idzie wolniej niż zwykle i trzyma drzwi, dopóki przez nie nie przejdziesz.",
+              "next": "end:privacy",
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Napraw rozdarty róg",
+              "desc": "Reparo: zagięcie, nie treść",
+              "result": "Papier zrasta się po cichu, ze słowem w środku. Trzymasz kopertę tak, żeby widział Twoje ręce. Harry sprawdza róg kciukiem. „Mama Rona też tak robi z rzeczami”, mówi. „Naprawia i nie pyta”.",
+              "next": "end:privacy",
+              "spell": "repair",
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Powiedz, że też piszesz takie listy",
+              "desc": "To kosztuje więcej niż zaklęcie",
+              "result": "Harry patrzy na Ciebie pierwszy raz tak, jakby naprawdę tu Cię widział. „I co z nimi robisz?”, pyta. Siedzicie na schodku drabiny, aż Pince gasi połowę lamp. Drugą zostawia.",
+              "next": "end:quill-friend",
+              "need": {
+                "attr": {
+                  "empathy": 4
+                }
+              },
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "trust": 3
+                  }
+                }
+              }
             }
           ]
         }
@@ -300,6 +444,11 @@
               "law": 1
             }
           }
+        },
+        {
+          "id": "quill-friend",
+          "title": "Listy bez adresu",
+          "text": "Czasem w Twojej książce tkwi złożona kartka z jednym słowem: „Napisane”. Odkładasz ją z powrotem i dorzucasz swoją. Żadne z Was nie czyta listów drugiego. To najlepsza korespondencja w całym zamku, choć nie wysłano z niej ani zdania."
         }
       ],
       "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."

@@ -39,6 +39,23 @@
               "desc": "Zacznij od zeznań",
               "result": "Pince pamięta odgłos przewracanej drabiny i zapach olejku do piór; nie chce zgadywać nazwiska, ale pozwala Ci obejrzeć wykaz zwrotów.",
               "next": "s2"
+            },
+            {
+              "title": "Poświeć pod regałem",
+              "desc": "Lumos: sprawdź to, czego nikt nie sprzątał",
+              "result": "Światło ślizga się po podłodze i zatrzymuje na trzech kroplach wosku. Biegną od regału do wnęki przy oknie, coraz rzadsze. Ktoś niósł świecę i bardzo się spieszył. Pince mówi tylko: „W mojej bibliotece nie ma świec”.",
+              "next": "s2-wax",
+              "spell": "light",
+              "effects": {
+                "flags": [
+                  "q-ash-wax"
+                ],
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -46,7 +63,7 @@
           "id": "s2",
           "location": "hall",
           "title": "Dwa ślady",
-          "text": "Przy stole Ravenclawu Cho Chang ogląda pęknięte pióro. Przed pożarem oddała je Parvati. Hermiona wskazuje, że nie ma podstaw, aby kogokolwiek oskarżyć. Z boku stołu wystaje skrawek papieru zapisany niepewnym pismem.",
+          "text": "Przy stole Ravenclawu Cho Chang obraca w palcach pęknięte pióro. Dzień przed pożarem pożyczyła je Parvati. Z drugiej strony stołu ktoś już szepcze, że Cho „zawsze siedziała przy tym regale”. Hermiona zakrywa ręką swoją mapkę. „Jeszcze nikogo nie szukamy”, mówi głośno. „Szukamy kolejności”.",
           "choices": [
             {
               "title": "Poproś Parvati o wyjaśnienie",
@@ -64,6 +81,17 @@
               "desc": "Nie naruszaj prywatności",
               "result": "Wykaz potwierdza pożyczkę, lecz zapis o zwrocie ma inną godzinę. Hermiona dopisuje pytajnik zamiast nazwiska i oddaje kartę do biblioteki.",
               "next": "s3"
+            },
+            {
+              "title": "Spytaj Cho o to, czego nie chce powiedzieć",
+              "desc": "Zauważ, że kogoś chroni",
+              "result": "Cho długo milczy. Potem mówi, że Lavender płakała tamtego dnia w łazience, a Parvati stała pod drzwiami i nikogo nie wpuszczała. „To nie jest dowód”, dodaje. „To jest coś, o co trzeba zapytać po cichu”.",
+              "next": "s3-lavender",
+              "need": {
+                "attr": {
+                  "empathy": 5
+                }
+              }
             }
           ],
           "variants": [
@@ -73,7 +101,7 @@
                   "q-ash-1"
                 ]
               },
-              "text": "Przy stole Ravenclawu Cho Chang ogląda pęknięte pióro. Przed pożarem oddała je Parvati. Hermiona wskazuje, że nie ma podstaw, aby kogokolwiek oskarżyć. Z boku stołu wystaje skrawek papieru zapisany niepewnym pismem. Hermiona zestawia plamę atramentu z notesem Parvati, ale zauważa, że karta nosi ślad poprawki wykonanej po spaleniu; w tym momencie ktoś podrzuca pod talerz Cho resztkę tego samego papieru."
+              "text": "Sklejona karta leży między półmiskami, a plama na jej brzegu ma ten sam granatowy odcień co pióro w ręku Cho. Cho bladnie. Pióro pożyczyła Parvati. Kiedy Hermiona sięga po kartę, spod talerza Cho wysuwa się drugi osmalony skrawek. Nie było go tam przed chwilą. Ktoś przy tym stole bardzo chce, żeby zagadka już się skończyła."
             }
           ]
         },
@@ -106,10 +134,101 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-ash-wax"
+                ]
+              },
+              "text": "Parvati przychodzi do biblioteki, zanim ktokolwiek po nią pośle, i od razu patrzy na podłogę, w miejsce, gdzie był wosk. „Świeca stała tu, bo ręce mi się trzęsły”, mówi. Chciała spalić jedną kartkę: notatkę, która mogła zaszkodzić Lavender. Księga zajęła się sama. Hermiona odkłada mapki. „Czyli to był wypadek. I nikt o nim nie powiedział”."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-ash-2"
                 ]
               },
-              "text": "Parvati przychodzi sama, trzymając notatkę, której nie udało się spalić. Hermiona dowiaduje się, że nie chodziło o zakazaną księgę, lecz o ochronę Lavender przed fałszywym oskarżeniem; mimo to rejestr został uszkodzony."
+              "text": "Parvati nie zaprzecza. Mówi szybko, jakby zdania mogły jej uciec: notatka dotyczyła Lavender, świeca stała za blisko, a potem było już tylko gorąco. Nikt nie pytał, więc nikomu nie powiedziała. Rejestr leży między Wami, czarny na brzegach. „Mogę przeprosić książkę”, próbuje zażartować. Hermiona odsuwa pióro. Co dalej, zależy teraz od Was."
+            }
+          ]
+        },
+        {
+          "id": "s2-wax",
+          "location": "library",
+          "title": "Trzy krople wosku",
+          "text": "Wnęka przy oknie jest pusta, ale na parapecie ktoś zdrapał wosk paznokciem. Niedbale, bo zostało pół odcisku. Hermiona wyciąga lupę i zaraz ją chowa. „Jeśli to zmierzymy, będziemy mieć winnego przed kolacją”, mówi. „A ja wciąż nie wiem, dlaczego ta książka paliła się od środka”.",
+          "choices": [
+            {
+              "title": "Zostaw odcisk i poczekaj we wnęce",
+              "desc": "Kto coś zgubił, ten wraca",
+              "result": "Przez godzinę czytacie w dwie strony ten sam rozdział. Potem ktoś zagląda do wnęki, widzi Was i nie ucieka. To Parvati. W ręku ma szmatkę i całe pudełko przeprosin, których jeszcze nie ułożyła.",
+              "next": "s3"
+            },
+            {
+              "title": "Porównaj odcisk z kartą wypożyczeń",
+              "desc": "Drobne linie, dużo cierpliwości",
+              "result": "Odcisk pasuje do smugi na karcie, tyle że obok jest drugi, mniejszy. Przy świecy stały dwie osoby. Jedna trzymała, druga próbowała wyrwać. Hermiona zapisuje to bez nazwisk i po raz pierwszy wygląda na zmartwioną, a nie zaciekawioną.",
+              "next": "s3-lavender",
+              "need": {
+                "attr": {
+                  "perception": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Oddaj wszystko pani Pince",
+              "desc": "Dowód w ręce gospodyni",
+              "result": "Pince ogląda krople z bliska, a potem Was z jeszcze bliższa. „Jutro przepytam każdego, kto był w tej alejce”, mówi. Hermiona wychodzi pierwsza. Do wieczora trzeba porozmawiać z kimś, kto na pewno będzie na tej liście.",
+              "next": "s3",
+              "effects": {
+                "moral": {
+                  "law": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-lavender",
+          "location": "hall",
+          "title": "To była moja kartka",
+          "text": "Lavender siada naprzeciwko, zanim zdążysz ją znaleźć. „Notatka była o mnie”, mówi. „Ktoś napisał, że oddałam cudze wypracowanie. Oddałam”. Parvati chciała ją spalić, Lavender chciała ją zatrzymać i szarpnęły świecę obie. Od tygodnia każda myśli, że chroni drugą. Hermiona nie ma na to żadnej rubryki.",
+          "choices": [
+            {
+              "title": "Niech pójdą do Pince razem",
+              "desc": "Jedna szkoda, dwa głosy",
+              "result": "Stoją przed biurkiem ramię w ramię i wchodzą sobie w słowo. Pince słucha, marszczy brwi i wręcza im dwie igły introligatorskie. O wypracowaniu Lavender mówi nauczycielowi sama, następnego ranka, bez niczyjej pomocy.",
+              "next": "end:needles",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Opowiedz o świecy, przemilcz wypracowanie",
+              "desc": "Prawda, ale nie cała",
+              "result": "Lavender oddycha z ulgą, Parvati nie. Obie przychodzą wieczorem kleić strony. „Nie skłamaliśmy”, mówi Hermiona na schodach takim tonem, jakby sprawdzała, czy to zdanie w ogóle się trzyma.",
+              "next": "end:secret",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "respect": -1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Oddaj Pince spisany przebieg",
+              "desc": "Fakty bez Waszej oceny",
+              "result": "Protokół ma jedenaście zdań i ani jednego przymiotnika. Pince przybija pieczęć. Lavender czyta kopię dwa razy i mówi, że wygląda w niej na kogoś, kogo sama by nie polubiła.",
+              "next": "end:formal"
             }
           ]
         }
@@ -143,6 +262,17 @@
           "effects": {
             "moral": {
               "loyalty": 2
+            }
+          }
+        },
+        {
+          "id": "needles",
+          "title": "Dwie igły",
+          "text": "Rejestr ma nowy grzbiet, zszyty dwoma różnymi ściegami, i każdy w bibliotece umie wskazać, który jest czyj. Lavender powtarza wypracowanie. Parvati siedzi obok i nie pomaga, co kosztuje ją więcej niż cała ta naprawa.",
+          "effects": {
+            "points": 3,
+            "moral": {
+              "honesty": 2
             }
           }
         }

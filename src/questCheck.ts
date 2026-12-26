@@ -19,7 +19,9 @@ const CONDITION_KEYS=['stageMin','monthFrom','suspicionMin','house','flagsAll','
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
 /** Questy z 0.5.0 rozbudowane w 0.7.0. Obowiązują je te same wymagania co questy z 0.6.0. */
-export const EXTENDED:readonly string[]=[];
+export const EXTENDED:readonly string[]=[
+ 'ash','portrait','page','clock','armour','name','memories','mark','chronicle','letter',
+];
 export const isStrict=(id:string)=>/^v\d+-/.test(id)||EXTENDED.includes(id);
 /** Najkrótsza i najdłuższa dozwolona droga w scenach. */
 export const PATH_SCENES={short:[1,2],medium:[3,4],long:[5,7]} as const;
