@@ -61,5 +61,11 @@
 | 55 | 1.0.0-beta: przejdź rozdział IV do końca | Nagłówek zmienia się na „Rok II · Po Obchodzie” |
 | 56 | 1.0.0-beta: wyrusz w listopadzie na „Noc z latarnią” | Ilustracja jest ostra, pamiątka trafia do Plecaka |
 | 57 | 1.0.0-beta: powtórz punkty 52–56 w trybie samolotowym | Wszystko działa bez sieci |
+| 58 | 1.1.0-alpha: po rozdziale IV i końcu czerwca zakończ drugi rok | Przed wyjazdem widać listę strat, potem na liście jest kopia postaci |
+| 59 | 1.1.0-alpha: zamknij grę w połowie drugich wakacji i wróć | Ta sama scena |
+| 60 | 1.1.0-alpha: wrzesień trzeciego roku → Wielka Sala | Wydarzenie „Kufer większy od właścicielki” |
+| 61 | 1.1.0-alpha: Szkoła → Egzaminy → oba świadectwa | Tabele mieszczą się na ekranie |
+| 62 | 1.1.0-alpha: Magia → Wszystkie → Vulnera Sanentur | Znak zaklęcia i wymagania są czytelne |
+| 63 | 1.1.0-alpha: powtórz punkty 58–62 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

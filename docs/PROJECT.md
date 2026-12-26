@@ -180,3 +180,14 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Ślad na różdżce** może być skutkiem wyboru w queście (`trace`), a gra mówi o tym od razu.
 - **Wyprawy drugiego roku** są w `src/trips2.ts` i mają ten sam kształt co pierwsze. Nie wykluczają się nawzajem.
 - **Kontrakt questów nie jest jeszcze zamrożony.** `npm run freeze:quests` uruchamiamy przy publikacji, żeby do tego czasu można było poprawiać wybory.
+
+## 19. Decyzje 1.1.0, etapy A–D: trzeci rok szkolny
+
+- **Rekord `years` rośnie, a nie zmienia kształtu.** Trzeci rok dodaje `second` (świadectwo drugiego roku). Walidacja wymaga go od trzeciego roku i zabrania w drugim. Zapisy drugiego roku nie wymagają migracji.
+- **`progress` sumuje wszystkie świadectwa i bieżący rok.** Egzamin z konkretnego roku czyta `examInYear`, dlatego punkty talentów z drugiego roku nie znikają po wakacjach.
+- **Tegoroczne czary liczą tylko tegoroczną naukę**, a zaległe całą dotychczasową. W trzecim roku zaległe są też czary drugiego roku.
+- **Drugi wyjazd wymaga końca roku i ukończonego rozdziału IV.** Ostatni wieczór wakacji zależy od jego zakończenia. Flagi mają przedrostek `summer2-`.
+- **Trzeci rok nie ma jeszcze rozdziałów.** `chapterStep` pokazuje „Rok III · Nowy semestr” i nie obiecuje dalszego ciągu.
+- **Wydarzenia trzeciego roku** są w `src/thirdTerm.ts`. Nie dotykają zagadki Głosu, więc nie ograniczą wyboru fabuły.
+- **Zagrożenie w trzecim roku** rośnie z poziomem do 16.
+- **Suma punktów talentów** z trzech lat przekracza połowę kosztu wszystkich talentów, ale pozostaje poniżej 60%.
