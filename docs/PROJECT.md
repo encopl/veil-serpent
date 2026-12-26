@@ -187,7 +187,17 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **`progress` sumuje wszystkie świadectwa i bieżący rok.** Egzamin z konkretnego roku czyta `examInYear`, dlatego punkty talentów z drugiego roku nie znikają po wakacjach.
 - **Tegoroczne czary liczą tylko tegoroczną naukę**, a zaległe całą dotychczasową. W trzecim roku zaległe są też czary drugiego roku.
 - **Drugi wyjazd wymaga końca roku i ukończonego rozdziału IV.** Ostatni wieczór wakacji zależy od jego zakończenia. Flagi mają przedrostek `summer2-`.
-- **Trzeci rok nie ma jeszcze rozdziałów.** `chapterStep` pokazuje „Rok III · Nowy semestr” i nie obiecuje dalszego ciągu.
+- **Rozdziały trzeciego roku** doszły w etapach E–G (sekcja 20).
 - **Wydarzenia trzeciego roku** są w `src/thirdTerm.ts`. Nie dotykają zagadki Głosu, więc nie ograniczą wyboru fabuły.
 - **Zagrożenie w trzecim roku** rośnie z poziomem do 16.
 - **Suma punktów talentów** z trzech lat przekracza połowę kosztu wszystkich talentów, ale pozostaje poniżej 60%.
+
+## 20. Decyzje 1.1.0, etapy E–G: skąd wziął się Głos
+
+- **Enco wybrał 26 grudnia 2026 temat „Skąd wziął się Głos”.** Rozdziały V i VI (`ch5`, `ch6`) wyjaśniają pochodzenie Głosu. Imię osoby, która oddała mu własny głos, zostaje na rok czwarty. Każde zakończenie rozdziału VI kończy się tym pytaniem.
+- **Kanon:** za drzwiami była Izba Pożegnań. Każdy mógł usłyszeć w niej jedno zdanie głosem osoby, za którą tęskni. Ktoś przychodził codziennie i prosił o więcej, więc Izba zaczęła zbierać cudze głosy, aż dostała jego własny. Głos nie jest człowiekiem, duchem ani więźniem.
+- **Izba ma dwoje drzwi.** Dlatego rozdział V działa także po zakończeniu „Nowa pieczęć”, w którym drzwi w krypcie stały się ścianą. Zakończenia `seal` i `open` mają własną pierwszą scenę, `watch` własny wariant drugiej.
+- **`monthFrom` sceny liczy się w roku jej questa**, a nie zawsze w drugim. `Condition.year` i `Trip.year` przyjmują 2 albo 3.
+- **Quest „Rzecz, którą trzeba przywieźć” nie dotyczy nadawcy listów Dracona.** List w nim jest podpisany przez ojca. Tajemnica z drugiego roku pozostaje otwarta.
+- **Pierwszoroczna z wydarzeń trzeciego roku nazywa się Nell Marsh.** Tilly z drugiego roku ma teraz rok więcej i prowadzi Klub Zgubionych.
+- **Późne wyprawy są tanie albo darmowe**, żeby gracz bez alchemii nie tracił ich przez brak sykli.

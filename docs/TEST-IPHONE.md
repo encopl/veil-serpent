@@ -67,5 +67,11 @@
 | 61 | 1.1.0-alpha: Szkoła → Egzaminy → oba świadectwa | Tabele mieszczą się na ekranie |
 | 62 | 1.1.0-alpha: Magia → Wszystkie → Vulnera Sanentur | Znak zaklęcia i wymagania są czytelne |
 | 63 | 1.1.0-alpha: powtórz punkty 58–62 w trybie samolotowym | Wszystko działa bez sieci |
+| 64 | 1.1.0-beta: wrzesień trzeciego roku → Wielka Sala | „Rozdział V: Izba Pożegnań” stoi nad innymi sprawami |
+| 65 | 1.1.0-beta: zagraj pierwszą scenę rozdziału V, zamknij grę i wróć | Druga scena czeka i podaje miesiąc |
+| 66 | 1.1.0-beta: w styczniu dokończ rozdział V | W lutym pojawia się rozdział VI |
+| 67 | 1.1.0-beta: przejdź rozdział VI do końca | Nagłówek zmienia się na „Rok III · Po Izbie Pożegnań” |
+| 68 | 1.1.0-beta: wyrusz w październiku na „Stację bez pociągu” | Pamiątka trafia do Plecaka |
+| 69 | 1.1.0-beta: powtórz punkty 64–68 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
