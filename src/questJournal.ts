@@ -1,0 +1,48 @@
+/** Porządek w dzienniku: kategorie, kolejność, filtry i śledzenie. Czyta stan questów i nigdy ich nie zmienia ani nie przesuwa czasu. */
+import {SPELLS} from './data';
+import type {Player} from './engine';
+import {QUESTS,choiceVisible,questOf,questScene,questStatus,questsWith,whyNot,type Quest} from './quests';
+export const CATEGORIES={story:'Główna historia',secrets:'Tajemnice',friends:'Towarzysze',house:'Dom',side:'Poboczne'} as const;
+export type Category=keyof typeof CATEGORIES;
+/** Osobny rejestr, a nie pole questa: kategoria służy tylko dziennikowi. Test pilnuje, że nikogo tu nie brakuje. */
+const MEMBERS:Record<Category,readonly string[]>={
+ story:['name','memories','mark','surname','sealed','shared','kept','v6-draco-promise','v6-headmaster'],
+ secrets:['ash','portrait','page','clock','armour','chronicle','margin','v6-corridor','v6-whisper-books','v6-stone','v6-guardian','v6-forbidden-knowledge'],
+ friends:['wound','diagnosis','plants','reputation','duel','shield','letter','shoes','v6-duel-reputation','v6-courage-limit','v6-fair-win','v6-fred-debt','v6-neville-trust'],
+ house:['courage','privilege','knowledge','justice'],
+ side:['prank','seed','recipe','flitwick','transfiguration','repair','fear','rat','creature','chess','book','prefect','dobby','table','v6-potion','v6-precision','v6-roots','v6-transmutation']
+};
+export const CATEGORY_OF:Readonly<Record<string,Category>>=Object.fromEntries((Object.keys(MEMBERS) as Category[]).flatMap(c=>MEMBERS[c].map(id=>[id,c])));
+export const categoryOf=(q:Quest):Category=>CATEGORY_OF[q.id]??'side';
+/** Ile nowych spraw pokazać od razu w jednym miejscu. */
+export const OFFERS=3;
+/** Śledzony quest albo undefined, gdy jest ukończony, ukryty lub nie istnieje. Sam zapis zostaje nietknięty. */
+export function trackedQuest(p:Player):Quest|undefined{const q=p.tracked===undefined?undefined:questOf(p.tracked);return q&&['active','available'].includes(questStatus(p,q))?q:undefined}
+/** Włącza albo wyłącza śledzenie. Jedno na postać, bez czasu, wpisu w historii i wpływu na questa. */
+export function track(p:Player,id:string):Player{
+ const q=questOf(id);if(!q||!['active','available'].includes(questStatus(p,q)))return p;
+ const next=structuredClone(p);if(trackedQuest(p)?.id===id)delete next.tracked;else next.tracked=id;return next;
+}
+/** Stała kolejność: śledzony, rozpoczęte, potem w kolejności, w jakiej otwiera je fabuła, a przy remisie tytuł i identyfikator. */
+export function inOrder(p:Player,quests:readonly Quest[]):Quest[]{
+ const tracked=trackedQuest(p)?.id,key=(q:Quest)=>[q.id===tracked?0:1,questStatus(p,q)==='active'?0:1,q.start.stageMin??0,q.start.monthFrom??0];
+ return [...quests].sort((a,b)=>{const x=key(a),y=key(b),i=x.findIndex((v,n)=>v!==y[n]);return i>=0?x[i]-y[i]:a.title.localeCompare(b.title,'pl')||(a.id<b.id?-1:1)});
+}
+/** Questy, których bieżąca scena rozgrywa się tam, gdzie stoi postać: rozpoczęte, kilka nowych i cała reszta. */
+export function questsHere(p:Player):{active:Quest[];offers:Quest[];rest:Quest[]}{
+ const here=(s:'active'|'available')=>inOrder(p,questsWith(p,s).filter(q=>questScene(p,q)!.location===p.location)),open=here('available');return {active:here('active'),offers:open.slice(0,OFFERS),rest:open.slice(OFFERS)};
+}
+export type JournalStatus='active'|'available'|'finished';
+export type JournalFilter={status:JournalStatus;category:Category|'all'};
+/** Ukończone od najnowszych, pozostałe w stałej kolejności. */
+export function journal(p:Player,f:JournalFilter):Quest[]{
+ const list=questsWith(p,f.status).filter(q=>f.category==='all'||categoryOf(q)===f.category);
+ return f.status==='finished'?list.sort((a,b)=>p.quests![b.id].day-p.quests![a.id].day||a.title.localeCompare(b.title,'pl')):inOrder(p,list);
+}
+export const countBy=(p:Player,status:JournalStatus,category:Category|'all'='all')=>journal(p,{status,category}).length;
+/** Czego brakuje do widocznych opcji bieżącej sceny. Opcje ukryte przez fabułę nie są zdradzane. */
+export function hints(p:Player,q:Quest):string[]{
+ const s=questScene(p,q);if(!s)return [];
+ return [...new Set(s.choices.filter(c=>choiceVisible(p,c)).flatMap(c=>{const gap=whyNot(p,c.need);return [...(typeof gap==='string'?[gap]:[]),...(c.spell&&p.spells[c.spell]===undefined?['zaklęcie '+SPELLS[c.spell].name]:[])]}))];
+}
+export const allCategorised=()=>QUESTS.every(q=>Object.hasOwn(CATEGORY_OF,q.id))&&Object.values(MEMBERS).flat().length===QUESTS.length;

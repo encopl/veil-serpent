@@ -17,7 +17,7 @@ export function grown(source:Player):Player{
 export function satisfy(p:Player,c:Condition,branch=0):void{
  if(c.quest){for(const e of questOf(c.quest.id)!.endings)p.flags=p.flags.filter(f=>!e.effects?.flags?.includes(f));(p.quests??={})[c.quest.id]={step:null,choices:[],ending:c.quest.ending,started:1,day:1};p.flags.push(...questOf(c.quest.id)!.endings.find(e=>e.id===c.quest!.ending)!.effects?.flags??[])}
  p.flags.push(...(c.flagsAll??[]),...(c.flagsAny??[]).slice(0,1));p.flags=p.flags.filter(f=>!c.flagsNone?.includes(f));
- if(c.house)p.house=c.house[0];for(const [k,v] of Object.entries(c.moral??{}))p.morals[k as keyof Player['morals']]=v;for(const [n,r] of Object.entries(c.rel??{}))for(const k of RELATION_KEYS)if(r[k]!==undefined)changeRelation(p,n as Acquaintance,k,r[k]-relationOf(p,n as Acquaintance)[k]);
+ if(c.house)p.house=c.house[0];for(const [k,v] of Object.entries(c.moral??{}))p.morals[k as keyof Player['morals']]=v;for(const [n,r] of [...Object.entries(c.rel??{}),...Object.entries(c.relMax??{})])for(const k of RELATION_KEYS)if(r[k]!==undefined)changeRelation(p,n as Acquaintance,k,r[k]-relationOf(p,n as Acquaintance)[k]);
  if(c.suspicionMin!==undefined)p.dark={...darkOf(p),suspicion:c.suspicionMin};for(const [m,v] of Object.entries(c.mentorTrust??{}))(p.mentors??={})[m as MentorId]={...mentorOf(p,m as MentorId),trust:v};
  if(c.talent)p.path={talents:[c.talent]};if(c.any)satisfy(p,c.any[branch]??c.any[0]);
 }
