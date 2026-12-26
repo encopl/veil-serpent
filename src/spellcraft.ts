@@ -77,6 +77,19 @@ export function studySpell(q:Player,id:string):boolean{
 export function discover(q:Player,...spells:SpellId[]):SpellId[]{
  return spells.filter(k=>{if(q.spells[k]!==undefined||studyOf(q,k).found)return false;record(q,k).found=true;return true});
 }
+/**
+ * Eksperyment z 0.7.0, wyłączony dla gracza. Włączają go tylko symulacja i testy; wersja produkcyjna wymaga osobnej zgody autora gry.
+ */
+export const experiments={lessonSession:false};
+/**
+ * Wzorowo wykonane ćwiczenie z lekcji jako pierwsza sesja jednego czaru. Wymaga pełnej teorii i nie daje niczego poza samą sesją:
+ * nagrody lekcji już policzono. Kolejne sesje, dni i zaliczenie zostają. Czary dozwolone pod okiem nauczyciela pozostają pokazem.
+ */
+export function creditLesson(q:Player,k:SpellId):string|null{
+ const s=studyOf(q,k);if(!experiments.lessonSession||q.stage<1||SUPERVISED.includes(k)||s.sessions||s.day===today(q)||spellStage(q,k)!=='practice')return null;
+ Object.assign(record(q,k),{sessions:1,day:today(q)});const left=missing(q,k,false);
+ return 'To ćwiczenie liczy się jako pierwsza sesja: '+SPELLS[k].name+' (1/'+RULES[k].sessions+'). Następna najwcześniej jutro.'+(left?' '+left:'');
+}
 /** Lumos: jedyny czar pokazany i ćwiczony podczas samego wprowadzenia, więc rozmowa z Lupinem jest jego sesją. */
 export function introduction(q:Player){if(q.spells.light!==undefined)return;Object.assign(record(q,'light'),{sessions:RULES.light.sessions,day:today(q),found:true});learn(q,'light')}
 /** Zdanie o drodze nauki dla księgi zaklęć, tworzone z tych samych danych co wymagania. */

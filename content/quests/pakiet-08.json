@@ -18,6 +18,18 @@
           "location": "greenhouse",
           "title": "Doniczka z domu",
           "text": "Doniczka przyjechała owinięta w gazetę i trzy szaliki. „Od babci”, mówi Neville. Liście zwisają jak mokre skarpetki. „Rosła u nas w kuchni, odkąd pamiętam. Napisała, że skoro tak dobrze mi idzie zielarstwo, to dam sobie radę”. Zasłania doniczkę sobą, kiedy mija Was Sprout. „Nie mów jej. Proszę”.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "mira": {
+                    "trust": 5
+                  }
+                }
+              },
+              "text": "Neville czeka na Ciebie przy szklarni z czymś zawiniętym w trzy szaliki. „Nikomu innemu nie pokazałem”, mówi i odwija. Liście zwisają jak mokre skarpetki. „Od babci. Rosła w naszej kuchni. Napisała, że skoro tak dobrze mi idzie…” Nie kończy. „Tobie uwierzę. Czy ona umiera?” Zza szyby nadchodzi Sprout."
+            }
+          ],
           "choices": [
             {
               "title": "Zapytaj, czego oczekuje sam Neville",
@@ -249,6 +261,25 @@
               "desc": "Uszanuj jego potrzebę prywatności",
               "result": "Neville chowa zeszyt, a Sprout przyjmuje jego decyzję. Otrzymuje wciąż możliwość konsultacji i dalszej opieki nad rośliną.",
               "next": "end:private"
+            },
+            {
+              "title": "Zapytaj, kto poprowadzi następny pokaz",
+              "desc": "Pyta się tego, kto już raz to zrobił",
+              "result": "Neville nie pyta „ja?”. Bierze doniczkę pod pachę. Mówi osiem minut o brązowym liściu i dwie o zielonym. Ktoś z tyłu wyciąga własną, jeszcze gorszą roślinę i ustawia się w kolejce.",
+              "next": "end:voice",
+              "need": {
+                "quest": {
+                  "id": "v6-neville-trust",
+                  "ending": "lead"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [

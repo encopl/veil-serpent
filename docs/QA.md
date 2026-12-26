@@ -1,3 +1,10 @@
+# Raport QA 0.7.0
+
+- TypeScript i build: PASS. Vitest: 547 z 547. Playwright/Chromium: PASS (393×852). WebKit: wynik w Pull Requestach.
+- `saves-0.6.0.json` i `contract-0.6.0.json` wygenerował niezmieniony silnik 0.6.0 z `main`. `contract-0.7.0.json` zamraża bieżącą treść.
+- Nie sprawdzono 0.7.0 na fizycznym iPhonie.
+- Zakres, tabela 40 questów i symulacje: [RAPORT-0.7.0.md](RAPORT-0.7.0.md).
+
 # Raport QA 0.6.0
 
 - TypeScript i build: PASS. Vitest: 445/445. Playwright/Chromium: PASS (393×852). WebKit: wynik w Pull Requestach.

@@ -310,6 +310,18 @@
           "location": "classroom",
           "title": "Ramka z dodatkiem",
           "text": "Ramka miała być prosta, dębowa. Po nieudanej przemianie świeci na brzegach kolorem, którego nikt nie umie nazwać, i rysunek Luny w środku wygląda przez to lepiej. „To błąd”, mówi McGonagall. „To akurat ten kolor, którego mi brakowało”, mówi Luna. Ramka cicho trzeszczy, jakby miała własne zdanie.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "luna": {
+                    "trust": 1
+                  }
+                }
+              },
+              "text": "„Przyszłam po Ciebie, zanim poszłam do profesor”, mówi Luna i ciągnie Cię za rękaw do klasy transmutacji. „Ty patrzysz na rzeczy, zanim je naprawisz”. Na stole świeci ramka: miała być zwyczajna, a wyszedł jej kolor, którego nikt nie umie nazwać. Rysunek w środku wygląda w nim lepiej. „To błąd”, mówi McGonagall. Ramka trzeszczy."
+            }
+          ],
           "choices": [
             {
               "title": "Sprawdź rysunek z Luną",
@@ -590,6 +602,28 @@
           "location": "library",
           "title": "Równanie z wyjątkiem",
           "text": "„Flitwick się pomylił”, mówi Hermiona tak cicho, jakby zgłaszała włamanie. Na lekcji podał regułę. W książce ta sama reguła ma gwiazdkę, a pod gwiazdką warunek, o którym nie wspomniał. „Albo to uproszczenie, albo błąd”, dodaje. „Jeśli powiem to przy klasie, a się mylę, umrę”. Nie wygląda, jakby żartowała.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "hermione": {
+                    "trust": 3
+                  }
+                }
+              },
+              "text": "Hermiona ciągnie Cię między regały i dopiero tam wypuszcza powietrze. „Tobie mogę powiedzieć, zanim będę pewna”, szepcze i widać, jak bardzo tego nie lubi: mówić, zanim jest pewna. „Flitwick pominął na lekcji warunek. Jest pod gwiazdką. Albo to uproszczenie, albo błąd. Jeśli się mylę, Ty mi to powiesz, a nie cała klasa”."
+            },
+            {
+              "when": {
+                "relMax": {
+                  "hermione": {
+                    "trust": -1
+                  }
+                }
+              },
+              "text": "„Mam pytanie do pani Pince, nie do Ciebie”, mówi Hermiona, ale książki nie zamyka. Po chwili wzdycha. „Dobrze. Ktoś i tak musi to sprawdzić”. Flitwick podał na lekcji regułę bez warunku, który tu stoi pod gwiazdką. „Źródło jest na wierzchu”, dodaje. „Sprawdź na własne oczy. Żebym nie musiała nikomu wierzyć na słowo”."
+            }
+          ],
           "choices": [
             {
               "title": "Sprawdź przykład z podręcznika",
@@ -706,6 +740,25 @@
               "desc": "Zostaw możliwość dalszej poprawy",
               "result": "Hermiona odkłada tekst do konsultacji, a Flitwick poprawia wymagania egzaminacyjne. Nie ogłasza się jeszcze ostatecznej wersji opracowania.",
               "next": "end:consult"
+            },
+            {
+              "title": "Zapytaj, kogo ta reguła mogła skrzywdzić",
+              "desc": "Tak jak pytaliście przy tamtej książce",
+              "result": "Hermiona nieruchomieje. „Ktoś na ostatnim sprawdzianie dostał za to zero”, mówi. Znajdujecie go w kwadrans. Flitwick przeprasza chłopca osobiście i prosi, żeby to on pokazał klasie, w którym miejscu reguła pęka.",
+              "next": "end:crack",
+              "need": {
+                "quest": {
+                  "id": "v6-forbidden-knowledge",
+                  "ending": "teacher"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -890,6 +943,26 @@
           "location": "dungeon",
           "title": "Milcząca grupa",
           "text": "Snape układa na biurku dwa kociołki, trzy noże i jedno zdanie: „Są osoby, przy których sala cichnie. Ciekawi mnie, czy się wtedy uczy”. Pansy nie chce pracować z Neville’em. Neville nie chce pracować z nikim, jeśli stoi przy tym Snape. „Proszę to rozwiązać”, mówi profesor. „Będę patrzył”.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "mira": {
+                    "fear": 3
+                  }
+                }
+              },
+              "text": "Snape układa na biurku kociołki i mówi, nie podnosząc wzroku: „Longbottom przesiadł się dziś trzy razy. Za każdym razem dalej od Ciebie”. Neville słyszy i czerwienieje. Pansy nie chce z nim pracować. On nie chce pracować z nikim, kto stoi obok Ciebie. „Skuteczne”, stwierdza profesor. „Proszę mi teraz pokazać, czy także użyteczne”."
+            },
+            {
+              "when": {
+                "mentorTrust": {
+                  "crewe": 9
+                }
+              },
+              "text": "„Oszczędzę nam obojgu wstępu”, mówi Snape. Od pewnego czasu mówi do Ciebie pełnymi zdaniami, co w tym lochu uchodzi za wyróżnienie. „Parkinson odmawia pracy z Longbottomem. Longbottom oddycha tylko wtedy, gdy wychodzę. Mógłbym ich zmusić w minutę”. Odkłada nóż idealnie równo. „Interesuje mnie, co zrobi ktoś, kto umie więcej niż minutę”."
+            }
+          ],
           "choices": [
             {
               "title": "Zapytaj Pansy o konkret",
@@ -1106,6 +1179,20 @@
               "desc": "Na dziś wystarczy",
               "result": "Wieko opada z hukiem. Neville opuszcza różdżkę wolno, trochę z ulgą, trochę nie. „Może innym razem”, mówi. Pansy podaje mu nóż trzonkiem do przodu. Dotąd zawsze kładła go na stole.",
               "next": "s3"
+            },
+            {
+              "title": "Unieruchom to, co wychodzi z obrusa",
+              "desc": "Petrificus Totalus: obrona, nie popis",
+              "result": "Kształt zastyga w połowie: ani kaczki, ani człowiek. Nikt nie jest ranny i nikt się nie śmieje. Neville obchodzi go dookoła, z bliska, ze wszystkich stron. „On jest głównie z materiału”, mówi z niedowierzaniem.",
+              "next": "s3-hands",
+              "spell": "petrify",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -1296,7 +1383,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Pusta ramka",
-          "text": "Prawie Bezgłowy Nick wskazuje portret, który pamięta wygląd biblioteki, lecz nie potrafi przypomnieć sobie dnia pożaru. Postać na obrazie powtarza opis zniszczonego tomu. Nick chce pomóc, a nie zmusić ją do wyjawienia wszystkich wspomnień.",
+          "text": "Nick szepcze, bo rama słucha. „Ona wisiała naprzeciwko regału, który spłonął”, mówi i wskazuje damę w bladej sukni. „I nic nie pamięta. Za to opowiada”. Dama uśmiecha się do Was i zaczyna od początku, słowo w słowo tak jak przed chwilą. W rogu płótna brakuje wąskiego paska.",
           "choices": [
             {
               "title": "Zapytaj portret o zgodę",
@@ -1414,7 +1501,7 @@
           "id": "s3",
           "location": "hall",
           "title": "Czy portret musi pamiętać",
-          "text": "Portret rozpoznaje już część własnych wspomnień, ale nie odzyskuje dokładnego zapisu pożaru. Nick rekomenduje odpoczynek; Hermiona ma wystarczająco źródeł, by nie traktować niepełnych wspomnień jako nowego dowodu. Wciąż można zachować ich fragmenty.",
+          "text": "„Pamiętam światło”, mówi portret. „Pamiętam, że komuś było przykro. Reszta jest cudza”. Nick proponuje odpoczynek i widać, że sam by odpoczął. Hermiona ma otwarty notes i zamknięte pióro. Można to spisać takie, jakie jest. Można dać spokój. Można też zapytać resztę obrazów.",
           "choices": [
             {
               "title": "Zachowaj opis z zastrzeżeniem",

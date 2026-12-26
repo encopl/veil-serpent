@@ -20,7 +20,7 @@
           "id": "s1",
           "location": "crypt",
           "title": "Odbicie klucza",
-          "text": "Lupin zauważa, że na krawędzi zamkniętej pieczęci zmienia się odbicie latarni. Klucz został wcześniej oddany i nic nie wskazuje na ponowne otwarcie drzwi. Profesor chce ustalić, czy zmiana pojawia się również w innych miejscach, bez żadnego eksperymentu na pieczęci.",
+          "text": "Lupin zatrzymuje latarnię na trzecim stopniu od końca. Pieczęć jest zamknięta. Klucz oddany. Wszystko jest tak, jak ma być, poza jednym: w metalu odbija się latarnia i odbija się Lupin, tylko że w odbiciu profesor stoi pół kroku bliżej. „Proszę mi powiedzieć, że nie tylko ja to widzę”, mówi cicho.",
           "choices": [
             {
               "title": "Zapisz odbicie i warunki",
@@ -38,6 +38,21 @@
               "desc": "Najpierw potwierdź stan zabezpieczeń",
               "result": "Profesor przegląda rejestr zamknięcia i potwierdza, że nikt nie zgłaszał otwarcia. Przenosi latarnię bez zbliżania się do drzwi.",
               "next": "s2"
+            },
+            {
+              "title": "Zdejmij kurz z odłamka przy progu",
+              "desc": "Reducto: w luźny gruz, nigdy w pieczęć",
+              "result": "Lupin sam wskazuje, gdzie wolno. Gruz rozpryskuje się i odsłania stopień, którego nie było na planie. Fragment starego napisu na jednym z kamieni kruszy się przy tym w pył. „To był koszt”, mówi profesor. „Zapiszmy go”.",
+              "next": "s2-step",
+              "spell": "reducto",
+              "effects": {
+                "flags": [
+                  "q-sealed-step"
+                ],
+                "mentor": {
+                  "rook": -1
+                }
+              }
             }
           ]
         },
@@ -45,7 +60,7 @@
           "id": "s2",
           "location": "library",
           "title": "Odbicie w innych miejscach",
-          "text": "Hermiona znajduje opis podobnego zjawiska w dokumentach o magicznej architekturze, ale nie jest on pewnym wyjaśnieniem. Nick przypomina oznaczenia z portretów. Dwie teorie pasują do części danych; żadna nie wyjaśnia, kto pukał za drzwiami.",
+          "text": "W dziale magicznej architektury jest jedno zdanie, które pasuje: „Zamknięte odbija to, czego pilnuje”. Hermionie się nie podoba. „To brzmi jak przysłowie, nie jak źródło”. Nick wspomina, że portrety z tamtego skrzydła od tygodnia patrzą w bok. Dwie poszlaki i żadna nie mówi, kto wtedy pukał.",
           "choices": [
             {
               "title": "Porównaj z wcześniejszymi poszlakami",
@@ -63,6 +78,17 @@
               "desc": "Priorytetem jest stabilność zabezpieczeń",
               "result": "Profesor wyznacza kontrolę stanu pieczęci bez zdejmowania zabezpieczeń. Hermiona przekazuje opisy do archiwum jako niepotwierdzone hipotezy.",
               "next": "s3"
+            },
+            {
+              "title": "Porozmawiaj z portretem, który patrzy w bok",
+              "desc": "Trzeba zobaczyć, na co nie chce patrzeć",
+              "result": "Pani z koronkowym kołnierzem długo udaje, że Cię nie słyszy. „Kiedy pukał, wszyscy patrzyliśmy”, mówi w końcu do ramy. „Teraz nie puka. Teraz słucha. Wolałam, jak pukał”.",
+              "next": "s3-listen",
+              "need": {
+                "attr": {
+                  "perception": 7
+                }
+              }
             }
           ],
           "variants": [
@@ -72,7 +98,7 @@
                   "q-sealed-1"
                 ]
               },
-              "text": "Hermiona znajduje opis podobnego zjawiska w dokumentach o magicznej architekturze, ale nie jest on pewnym wyjaśnieniem. Nick przypomina oznaczenia z portretów. Dwie teorie pasują do części danych; żadna nie wyjaśnia, kto pukał za drzwiami. Wykaz warunków pozwala wykluczyć najprostszą zmianę położenia latarni, lecz nie potwierdza aktywności zza drzwi. Hermiona zapisuje wątpliwość."
+              "text": "Twoje notatki mają godzinę, kąt i wysokość płomienia. Hermiona ustawia według nich świecę przed lustrem w bibliotece i nic. Latarnia odbija się jak latarnia. „Czyli to nie światło”, mówi. „To tamto miejsce”. Znajduje jeszcze zdanie w starym tomie: „Zamknięte odbija to, czego pilnuje”. Wolałaby go nie znaleźć."
             }
           ]
         },
@@ -80,7 +106,7 @@
           "id": "s3",
           "location": "crypt",
           "title": "Zamknięte drzwi",
-          "text": "Lupin potwierdza, że zamknięcie nadal jest skuteczne w zakresie dotychczasowych kontroli. Odbicie pozostaje nietypowe, ale nie ma podstaw do otwarcia pieczęci. Możesz zostać przy badaniach, pozostawić sprawę opiekunom albo powiadomić Dumbledore’a.",
+          "text": "Pieczęć trzyma. Lupin sprawdził to siedem razy i siedem razy zapisał to tym samym zdaniem. W odbiciu jest już tylko latarnia. „Albo się skończyło, albo nauczyło się nas nie pokazywać”, mówi i od razu widać, że tego żałuje. Na schodach czeka Hermiona. Nie zeszła. Prosiła, żeby o tym nie mówić.",
           "choices": [
             {
               "title": "Przekaż notatki Lupinowi",
@@ -105,10 +131,90 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-sealed-step"
+                ]
+              },
+              "text": "Nowy stopień przykryto deską, a na desce Lupin postawił latarnię. „Nie prowadzi donikąd”, powtarza. „Sprawdziłem”. Pieczęć trzyma, siedem pomiarów na siedem. Obok leży woreczek z pyłem po napisie, którego już nikt nie przeczyta. Profesor patrzy na niego częściej niż na drzwi. „Następnym razem”, mówi, „najpierw przerysujemy”."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-sealed-2"
                 ]
               },
-              "text": "Lupin potwierdza, że zamknięcie nadal jest skuteczne w zakresie dotychczasowych kontroli. Odbicie pozostaje nietypowe, ale nie ma podstaw do otwarcia pieczęci. Możesz zostać przy badaniach, pozostawić sprawę opiekunom albo powiadomić Dumbledore’a. Porównanie zapisów pozwala oddzielić stan zabezpieczenia od nietypowego efektu świetlnego. Lupin proponuje utrzymać pieczęć zamkniętą, niezależnie od wyboru dalszego badania."
+              "text": "Na mapie Hermiony jest jedenaście kresek i tylko dwie się przecinają. „Można by z tego zrobić straszną historię”, mówi Lupin. „Albo rzetelną. Rzetelna jest krótsza”. Pieczęć trzyma, siedem pomiarów na siedem. W metalu widać latarnię i trzy osoby. Liczysz jeszcze raz. Trzy. Tyle, ile powinno być."
+            }
+          ]
+        },
+        {
+          "id": "s2-step",
+          "location": "crypt",
+          "title": "Stopień, którego nie było",
+          "text": "Stopień jest suchy i czysty, jakby ktoś go używał. Kończy się na ścianie. Lupin przykłada do niej dłoń i cofa ją natychmiast. „Ciepła”, mówi. Pieczęć za Waszymi plecami milczy. A potem coś w ciemnym kącie powtarza jego głosem: „Ciepła”. Dokładnie jego głosem. Profesor nie otwierał ust.",
+          "choices": [
+            {
+              "title": "Odpowiedz echu różdżką",
+              "desc": "Zanim nauczy się także Twojego głosu",
+              "result": "Lupin staje między echem a schodami. „Nie w stronę pieczęci!”, ostrzega. Echo powtarza i to, z małym opóźnieniem, jakby smakowało słowa. Potem mówi coś, czego żadne z Was nie powiedziało.",
+              "fight": {
+                "enemy": "echo",
+                "win": "s3-listen",
+                "lose": "s3"
+              }
+            },
+            {
+              "title": "Milczcie i wycofajcie się po schodach",
+              "desc": "Echo potrzebuje głosu",
+              "result": "Idziecie tyłem, stopień po stopniu, z palcem na ustach. Na górze Lupin czeka całą minutę, zanim odetchnie. „Doskonale”, mówi szeptem. Z dołu nie odpowiada nic. To dobrze. Chyba.",
+              "next": "s3",
+              "effects": {
+                "mentor": {
+                  "rook": 1
+                }
+              }
+            },
+            {
+              "title": "Ucisz kąt zaklęciem",
+              "desc": "Silencio: tylko ciemny kąt, nie ściana",
+              "result": "Cisza opada jak koc. Echo porusza czymś, co mogłoby być ustami, i nic nie słychać. Lupin ogląda je z bliska, blady i zafascynowany. „To się uczyło mówić”, stwierdza. „Bardzo długo i bardzo samotnie”.",
+              "next": "s3-listen",
+              "spell": "silence",
+              "effects": {
+                "mentor": {
+                  "rook": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-listen",
+          "location": "crypt",
+          "title": "Po drugiej stronie ktoś słucha",
+          "text": "Siadacie na schodach, daleko od pieczęci. Lupin gasi latarnię do połowy. Nikt nie puka. Ale cisza jest taka, jaka zapada w pokoju, gdy ktoś stoi za drzwiami i wstrzymuje oddech. Hermiona chwyta Cię za rękaw. „Nie otwieramy”, mówi Lupin. „To nie podlega dyskusji. Pytanie, czy udajemy, że nie wiemy”.",
+          "choices": [
+            {
+              "title": "Powiedz do drzwi: „Wiemy, że słuchasz”",
+              "desc": "I nic więcej. Żadnych pytań",
+              "result": "Mówisz to spokojnie. Nic się nie dzieje. Tylko w metalu, na jedno mrugnięcie, odbija się latarnia, która jest przecież zgaszona. Lupin zapisuje godzinę. Ręka mu nie drży i widać, ile go to kosztuje.",
+              "next": "end:heard"
+            },
+            {
+              "title": "Wejdźcie na górę i zawiadomcie dyrektora",
+              "desc": "Trzy osoby to za mało na taką ciszę",
+              "result": "Dumbledore słucha i nie częstuje nikogo cukierkami. „Dziękuję”, mówi. „Od dziś nikt nie schodzi tam w pojedynkę. Ja również”. To ostatnie zdanie Hermiona powtarza potem przez całą drogę.",
+              "next": "end:head"
+            },
+            {
+              "title": "Zapiszcie to jednym zdaniem i nic nie róbcie",
+              "desc": "Czasem opieka to czekanie",
+              "result": "„Zamknięte. Cicho. Ktoś jest”, pisze Lupin. Ostatnie dwa słowa skreśla i pisze od nowa. Odtąd schodzi tam co tydzień i siada na trzecim stopniu od końca. Nie mówi po co.",
+              "next": "end:keeper",
+              "effects": {
+                "mentor": {
+                  "rook": 1
+                }
+              }
             }
           ]
         }
@@ -141,6 +247,19 @@
               "honesty": 1
             }
           }
+        },
+        {
+          "id": "heard",
+          "title": "Wiemy, że słuchasz",
+          "text": "Pieczęć pozostaje zamknięta i nikt nie zamierza tego zmieniać. Portrety ze skrzydła znowu patrzą przed siebie. W rejestrze Lupina przybywa krótkich wpisów: „cicho”, „cicho”, „cicho”. Przy jednym profesor dopisał ołówkiem: „inaczej cicho” i zakreślił datę.",
+          "effects": {
+            "mentor": {
+              "rook": 1
+            },
+            "moral": {
+              "honesty": 1
+            }
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-sealed-1, q-sealed-2."
@@ -164,7 +283,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Trzy miejsca przy stole",
-          "text": "Neville i Draco spotykają się z Tobą, każdy z informacją dotyczącą swojej części klucza. Neville chce ograniczyć ryzyko, Draco pragnie mieć możliwość dalszego badania. Nie ma pewności, czy części muszą pozostać razem, a żadna osoba nie chce utracić głosu.",
+          "text": "Trzy części klucza, trzy osoby, jeden stół i żadnej wspólnej myśli. Neville trzyma swoją w pudełku po landrynkach, owiniętą w watę. Draco swoją ma w kieszeni i co chwilę sprawdza. „Gdybyśmy je złożyli na minutę”, zaczyna. „Nie”, mówi Neville tak szybko, że aż sam się dziwi. Obaj patrzą na Ciebie.",
           "choices": [
             {
               "title": "Ustal zasady wspólnej opieki",
@@ -204,6 +323,26 @@
                 ]
               },
               "next": "s2"
+            },
+            {
+              "title": "Wypal na każdej części znak właściciela",
+              "desc": "Flagrate: na brzegu, bez łączenia",
+              "result": "Neville wybiera listek. Draco literę, po namyśle bez ozdób. Ostatni znak jest Twój. Kiedy gaśnie trzeci, wszystkie trzy części dźwięczą cicho, jednym tonem, jakby się przedstawiały. Draco chowa rękę za plecy.",
+              "next": "s2-tone",
+              "spell": "flagrate",
+              "effects": {
+                "flags": [
+                  "q-shared-marked"
+                ],
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  },
+                  "dorian": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -211,7 +350,7 @@
           "id": "s2",
           "location": "library",
           "title": "Niepełna notatka Draco",
-          "text": "Hermiona porównuje publiczne zapisy o przedmiotach dzielonych na części i zauważa, że nie opisują waszego konkretnego klucza. Draco otrzymał wcześniejszą prośbę o informacje, Neville obawia się presji. Możliwość wspólnego rejestru wymaga ustalenia dostępu.",
+          "text": "Hermiona ma osiem książek o dzielonych przedmiotach i żadnej o Waszym. „We wszystkich opowieściach jest jedno wspólne”, mówi i waha się. „Zawsze ktoś kłamie, że swoją część zgubił”. Zapada cisza. Draco wyjmuje rękę z kieszeni. „Ktoś mnie pytał o klucz”, mówi. „Listownie. Nie odpisałem. Jeszcze”.",
           "choices": [
             {
               "title": "Zaproponuj wspólny rejestr",
@@ -229,6 +368,32 @@
               "desc": "Zabezpieczenie przez nauczyciela",
               "result": "Lupin proponuje bezpieczne warunki przechowywania bez odbierania uczestnikom informacji o ich wcześniejszej decyzji. Nie wprowadza zmian bez uzgodnienia.",
               "next": "s3"
+            },
+            {
+              "title": "Odpiszcie na ten list we troje",
+              "desc": "Oni pytają jednego, odpowie im trójka",
+              "result": "„Zgubiłem”, dyktuje Draco i patrzy na Hermionę, która jęczy. Neville dopisuje: „W jeziorze”. Ty dodajesz: „Przez kałamarnicę”. Draco kaligrafuje całość z najwyższą powagą. Neville śmieje się tak, że musi wyjść z biblioteki.",
+              "next": "s3-key",
+              "need": {
+                "rel": {
+                  "dorian": {
+                    "trust": 3
+                  },
+                  "mira": {
+                    "trust": 3
+                  }
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  },
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -238,7 +403,7 @@
                   "q-shared-boundary"
                 ]
               },
-              "text": "Hermiona porównuje publiczne zapisy o przedmiotach dzielonych na części i zauważa, że nie opisują waszego konkretnego klucza. Draco otrzymał wcześniejszą prośbę o informacje, Neville obawia się presji. Możliwość wspólnego rejestru wymaga ustalenia dostępu. Draco przyjmuje zasadę wspólnej zgody przed przekazaniem jakichkolwiek informacji."
+              "text": "„Nikt poza naszą trójką”, przypomina Draco, zanim Hermiona otworzy pierwszą książkę, i sam wykłada na stół list: ktoś pytał go o klucz. Bez podpisu. Neville czyta i podaje dalej. „Pokazałeś nam”, mówi. „No przecież taka jest zasada”, odburkuje Draco i rozgląda się, czy nikt nie widział, jak się czerwieni."
             },
             {
               "when": {
@@ -246,7 +411,7 @@
                   "q-shared-1"
                 ]
               },
-              "text": "Hermiona porównuje publiczne zapisy o przedmiotach dzielonych na części i zauważa, że nie opisują waszego konkretnego klucza. Draco otrzymał wcześniejszą prośbę o informacje, Neville obawia się presji. Możliwość wspólnego rejestru wymaga ustalenia dostępu. Wstępne zasady pozwalają odrzucić propozycję badania bez zgody którejkolwiek osoby. Hermiona proponuje oddzielić obserwacje od przypuszczeń i określić, komu wolno je udostępnić."
+              "text": "Zasady leżą na środku stołu, na serwetce: nie łączyć, nie wynosić, nie ukrywać. Hermiona czyta trzecią i zagląda do swoich ośmiu książek. „We wszystkich ktoś w końcu ukrywa”, mówi. Draco milczy o jedno uderzenie serca za długo. „Dostałem list”, przyznaje. „Pytają o klucz”. Neville bez słowa przysuwa mu serwetkę."
             }
           ]
         },
@@ -254,7 +419,7 @@
           "id": "s3",
           "location": "hall",
           "title": "Wspólna decyzja",
-          "text": "Draco prosi o zatwierdzenie dostępu do dalszych źródeł, a Neville chce gwarancji, że części nie zostaną połączone pod presją. Hermiona podkreśla, że dotychczasowej decyzji nie wolno odwracać bez zgody każdej osoby. Lupin czeka na wynik rozmowy.",
+          "text": "Siedzicie przy końcu stołu, a Lupin dwa miejsca dalej kroi jabłko i udaje, że nie słucha. „Chcę wiedzieć, do czego to jest”, mówi Draco. „Chcę, żeby nikt przez to nie umarł”, odpowiada Neville. Po raz pierwszy nikt się nie śmieje, bo oba zdania brzmią jak to samo, powiedziane z dwóch stron.",
           "choices": [
             {
               "title": "Zachowaj trójstronne zasady",
@@ -273,16 +438,140 @@
               "desc": "Pozostaw dotychczasowy stan",
               "result": "Draco i Neville akceptują czas na przemyślenie zasad. Nie dochodzi do łączenia ani przekazywania części pod presją, a rozmowa zostaje zapisana.",
               "next": "end:pause"
+            },
+            {
+              "title": "Niech Draco zaproponuje zasady",
+              "desc": "Od tamtych listów zna się na odmowie",
+              "result": "„Pełnym nazwiskiem”, mówi Draco. „Kto chce coś zrobić z kluczem, prosi pełnym nazwiskiem i czeka na dwie odpowiedzi. A kto się boi, kładzie coś na talerzu”. Neville sięga po pudełko. „Landrynkę”, decyduje.",
+              "next": "end:signal",
+              "need": {
+                "quest": {
+                  "id": "v6-draco-promise",
+                  "ending": "line"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
             {
               "when": {
                 "flagsAll": [
+                  "q-shared-marked"
+                ]
+              },
+              "text": "Trzy części leżą na stole i na każdej, przy samym brzegu, widać wypalony ślad: listek, literę D i Twój znak. Można je teraz położyć obok siebie i nikt nie pomyli, czyja jest czyja. „Chcę wiedzieć, do czego to jest”, mówi Draco. „Chcę, żebyśmy mieli czas się dowiedzieć”, odpowiada Neville. Lupin kroi jabłko i słucha."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-draco-promise",
+                  "ending": "guard"
+                }
+              },
+              "text": "Na stole stoją trzy kubki i dopiero po chwili dociera do Was, że przyniósł je Draco. „Lupin tak robi, kiedy trzeba o czymś pomówić”, mówi do ściany. Profesor dwa miejsca dalej o mało nie upuszcza jabłka. Neville kładzie obok kubka pudełko po landrynkach. Otwarte. „To mówmy”, zgadza się."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-draco-promise",
+                  "ending": "deal"
+                }
+              },
+              "text": "Draco ma podkrążone oczy i odpowiada za szybko. Neville to widzi. „Ile już im dałeś?”, pyta cicho. Draco sięga do kieszeni, wyjmuje swoją część i kładzie ją na stole. Jest cała. „Tego nie”, mówi. „Tego jeszcze nie”. Lupin odkłada nóż. Neville przysuwa krzesło bliżej, a nie dalej."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-shared-2"
                 ]
               },
-              "text": "Draco prosi o zatwierdzenie dostępu do dalszych źródeł, a Neville chce gwarancji, że części nie zostaną połączone pod presją. Hermiona podkreśla, że dotychczasowej decyzji nie wolno odwracać bez zgody każdej osoby. Lupin czeka na wynik rozmowy. Wspólny rejestr zawiera już warunki dostępu. Neville i Draco potrafią wskazać, z czym nie muszą się zgadzać, nie rozstrzygając od razu dalszego przechowywania."
+              "text": "W rejestrze widnieją trzy kolumny i w każdej ktoś już raz napisał „nie”. Neville odmówił składania, Draco oddania. Ty swoje „nie” też masz. „To działa”, mówi Neville zaskoczony. „Każdy się nie zgodził i dalej siedzimy przy jednym stole”. Lupin kroi jabłko na cztery części i podsuwa Wam talerz."
+            }
+          ]
+        },
+        {
+          "id": "s2-tone",
+          "location": "library",
+          "title": "Jeden ton",
+          "text": "Kiedy leżą daleko od siebie, milczą. Kiedy dzieli je szerokość stołu, nucą. Hermiona przesuwa je linijką i notuje odległości. Nagle zza regału odpowiada im coś niższego, spóźnionego o sekundę. „Echo”, mówi Draco. „W bibliotece nie ma echa”, odpowiada Hermiona i odkłada linijkę.",
+          "choices": [
+            {
+              "title": "Rozsuńcie je natychmiast",
+              "desc": "Zanim ktoś jeszcze usłyszy",
+              "result": "Każde z Was biegnie w inną stronę ze swoją częścią w garści. Spotykacie się zdyszani na schodach. Cisza. „Nie robimy tego więcej”, mówi Neville. Draco kiwa głową. A to Draco.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Poszukaj za regałem źródła dźwięku",
+              "desc": "Cicho i z ręką na różdżce",
+              "result": "Za regałem jest nisza, a w niej stary dzwonek bez serca. Drży za każdym razem, gdy części nucą. Kiedyś wzywał bibliotekarza. Hermiona wypuszcza powietrze, a Draco śmieje się o wiele za głośno. Wszyscy myśleliście o tym samym.",
+              "next": "s3-key",
+              "need": {
+                "attr": {
+                  "resolve": 6
+                }
+              }
+            },
+            {
+              "title": "Zapytaj Lupina, czy wiedział",
+              "desc": "Prosto w oczy",
+              "result": "Lupin odkłada książkę. „Podejrzewałem”, mówi. „Nie powiedziałem, bo nie miałem dowodu, a wy mieliście dość zmartwień”. Draco zauważa kwaśno, że tak samo tłumaczy się jego ojciec. Profesor kiwa głową. „Uczciwa uwaga”.",
+              "next": "s3-key",
+              "effects": {
+                "mentor": {
+                  "rook": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-key",
+          "location": "hall",
+          "title": "Trzy klucze do niczego",
+          "text": "Neville otwiera pudełko po landrynkach i stawia je na środku stołu. „Boję się, że kiedyś któreś z nas zostanie z tym samo”, mówi. „Wtedy zrobi głupstwo. Nie ze złości, tylko ze strachu”. Draco nie żartuje. Wyjmuje swoją część i długo trzyma ją nad pudełkiem. Nie wkłada. Nie chowa.",
+          "choices": [
+            {
+              "title": "Umówcie się na sygnał",
+              "desc": "Kiedy ktoś się boi, przychodzą pozostali",
+              "result": "Sygnałem zostaje landrynka na talerzu. Działa już w tym samym tygodniu: znajduje ją Neville, od Draco. Siedzicie wtedy do północy we troje i rozmawiacie o wszystkim oprócz klucza.",
+              "next": "end:signal",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  },
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Wpiszcie do rejestru prawo do „nie”",
+              "desc": "Jedno wystarczy, żeby zatrzymać resztę",
+              "result": "Draco pisze, Neville sprawdza, Ty podpisujesz ostatnim piórem, jakie zostało. „To najbardziej irytujący dokument, pod jakim się podpisałem”, mówi Draco. „Każdy może mi zabronić”. Podpisuje się dwa razy, dla pewności.",
+              "next": "end:agreement"
+            },
+            {
+              "title": "Poproś Lupina, by przechował pudełko",
+              "desc": "Puste. Części zostają u Was",
+              "result": "Lupin przyjmuje puste pudełko po landrynkach z powagą, na jaką zasługuje. „A jeśli kiedyś wrócą tu wszystkie trzy?”, pyta. „To znaczy, że jest bardzo źle”, mówi Neville. Profesor stawia je na widoku.",
+              "next": "end:supervision"
             }
           ]
         }
@@ -322,6 +611,21 @@
               "loyalty": 1
             }
           }
+        },
+        {
+          "id": "signal",
+          "title": "Landrynka na talerzu",
+          "text": "Części pozostają rozdzielone. Czasem przy śniadaniu na czyimś talerzu leży landrynka i wieczorem trzy osoby siadają w jednym miejscu. Hermiona chce wiedzieć, o co chodzi. „O słodycze”, mówi Draco i jest to najgorsze kłamstwo w jego życiu.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "trust": 2
+              },
+              "dorian": {
+                "trust": 2
+              }
+            }
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-shared-1, q-shared-boundary, q-shared-2."
@@ -345,7 +649,19 @@
           "id": "s1",
           "location": "hall",
           "title": "Pytanie bez nazwiska",
-          "text": "Dumbledore prosi Cię o rozmowę o przedmiotach, które w rękach jednej osoby zyskują nieproporcjonalne znaczenie. Nie żąda oddania klucza ani nie twierdzi, że zna jego pochodzenie. Chce wiedzieć, czy posiadanie przedmiotu daje Ci możliwość odpowiedzialnej decyzji.",
+          "text": "Dumbledore zaprasza Cię na spacer po pustej Wielkiej Sali. Idzie wolno i mówi o swoim dawnym znajomym, który miał coś bardzo cennego. „Najpierw on to trzymał”, opowiada. „Potem to trzymało jego. Nie zauważył, kiedy”. Klucz ciąży Ci w kieszeni. Dyrektor nie patrzy na nią. Patrzy bardzo uważnie na sufit.",
+          "variants": [
+            {
+              "when": {
+                "rel": {
+                  "dumbledore": {
+                    "trust": 2
+                  }
+                }
+              },
+              "text": "„Tamte dwie kartki leżą nadal razem”, mówi Dumbledore, kiedy idziecie przez pustą Wielką Salę. „Zaglądam do nich. Dobrze zrobione”. Milknie na długość jednego stołu. „Wtedy to ja pokazałem coś Tobie. Dziś nie będę pytał, co masz w kieszeni. Opowiem Ci za to o kimś, kogo nikt nie zapytał”. Klucz ciąży."
+            }
+          ],
           "choices": [
             {
               "title": "Powiedz o swojej decyzji",
@@ -363,6 +679,36 @@
               "desc": "Nie ujawniaj jeszcze przedmiotu",
               "result": "Dyrektor rozmawia o odpowiedzialności i granicach posiadania. Nie domaga się odpowiedzi, ale wskazuje możliwość późniejszego skorzystania z pomocy.",
               "next": "s2"
+            },
+            {
+              "title": "Połóż klucz na stole i powiedz prawdę",
+              "desc": "Trzeba do tego odwagi albo uczciwości",
+              "result": "Metal dzwoni o drewno głośniej, niż powinien. Dumbledore przestaje patrzeć w sufit. „Dziękuję”, mówi. I po chwili: „Mój znajomy nigdy tego nie zrobił. Nazywał się tak samo jak ja”.",
+              "next": "s2-friend",
+              "need": {
+                "any": [
+                  {
+                    "moral": {
+                      "honesty": 6
+                    }
+                  },
+                  {
+                    "attr": {
+                      "resolve": 7
+                    }
+                  }
+                ]
+              },
+              "effects": {
+                "flags": [
+                  "q-kept-table"
+                ],
+                "rel": {
+                  "dumbledore": {
+                    "trust": 2
+                  }
+                }
+              }
             }
           ]
         },
@@ -370,7 +716,7 @@
           "id": "s2",
           "location": "library",
           "title": "Zapis o przechowywaniu",
-          "text": "Hermiona znajduje opis przedmiotów wymagających kontroli warunków przechowywania, lecz żaden zapis nie dotyczy bezpośrednio klucza. Draco chce wyjaśnić jego właściwości, Neville radzi nie podejmować prób bez nadzoru. Nie ma rozstrzygającej nowej informacji.",
+          "text": "Hermiona nie znajduje nic o kluczu, za to dużo o ludziach, którzy trzymali podobne rzeczy. „Wszyscy przestali spać”, mówi. „Śpisz?” Draco chce znać jego działanie. Neville radzi, żeby go nie dotykać. Mówią to wszystko, patrząc na Twoją rękę. Dopiero wtedy zauważasz, że jest w kieszeni.",
           "choices": [
             {
               "title": "Ustal bezpieczne granice badania",
@@ -388,6 +734,13 @@
               "desc": "Odpowiedzialność bez przymusowego oddania",
               "result": "Dumbledore oferuje konsultację sposobu przechowywania i możliwość przyszłej decyzji. Klucz nie jest zabierany podczas rozmowy.",
               "next": "s3"
+            },
+            {
+              "title": "Skrusz skałkę, na której klucz drży",
+              "desc": "Reducto: w próbkę kamienia, nie w klucz",
+              "result": "Odłamek z krypty, który Hermiona trzymała w słoiku, pęka na pół. W środku jest gładki odcisk ząbków klucza. Pył osypuje się i połowa odcisku znika na zawsze. „Szkoda”, mówi Hermiona. „I zarazem… zobacz”.",
+              "next": "s3-imprint",
+              "spell": "reducto"
             }
           ],
           "variants": [
@@ -397,7 +750,7 @@
                   "q-kept-1"
                 ]
               },
-              "text": "Hermiona znajduje opis przedmiotów wymagających kontroli warunków przechowywania, lecz żaden zapis nie dotyczy bezpośrednio klucza. Draco chce wyjaśnić jego właściwości, Neville radzi nie podejmować prób bez nadzoru. Nie ma rozstrzygającej nowej informacji. Rozmowa z dyrektorem pozwala odnotować dotychczasowe obserwacje bez powtarzania ich w krypcie. Hermiona nie znajduje źródła potwierdzającego, że klucz wywołuje reakcję Głosu."
+              "text": "„Dobrze, że już o tym wie”, wzdycha Neville z ulgą, kiedy opowiadasz o rozmowie. Hermiona ma listę ludzi, którzy trzymali podobne rzeczy. Pierwszy błąd był zawsze ten sam: nikomu nie powiedzieli. „Ten masz z głowy”, mówi i odhacza. Potem czyta drugi: „przestali spać”. I patrzy na Ciebie pytająco."
             }
           ]
         },
@@ -405,7 +758,7 @@
           "id": "s3",
           "location": "hall",
           "title": "Posiadanie nie oznacza wiedzy",
-          "text": "Dumbledore pyta, czy chcesz zachować klucz przy dotychczasowych zasadach, przedstawić go do dobrowolnej kontroli, czy pozostawić temat otwarty. Nie obiecuje nowych informacji o Głosie, ponieważ brak dowodów nadal uniemożliwia rozstrzygnięcie tajemnicy.",
+          "text": "„Nie powiem Ci, że wiem, do czego służy”, mówi Dumbledore. „To byłoby kłamstwo i to z gatunku wygodnych”. Klucz leży na stole między Wami. Kładziesz go tam po raz pierwszy i stół wydaje się przez to większy. Dyrektor trzyma dłonie na kolanach. Czeka, aż zabierzesz go z powrotem. Albo nie.",
           "choices": [
             {
               "title": "Zaproś nauczyciela do kontroli",
@@ -424,16 +777,139 @@
               "desc": "Nie podejmuj decyzji pod presją",
               "result": "Dyrektor kończy rozmowę, zostawiając możliwość powrotu do niej. Klucz pozostaje tam, gdzie był, a żadne zabezpieczenie nie zostaje zmienione.",
               "next": "end:later"
+            },
+            {
+              "title": "Zaproponuj, by klucz też miał swoje czwartki",
+              "desc": "Umowa z serwetki działa. Czemu nie dla klucza",
+              "result": "Dumbledore śmieje się cicho. „Dyżury”, mówi. „Mój znajomy miał laboratorium, wieżę i zero dyżurów”. Hermiona robi grafik jeszcze tego wieczoru, w trzech kolorach. Pierwszej nocy klucz śpi u Neville’a, w wacie.",
+              "next": "end:turns",
+              "need": {
+                "quest": {
+                  "id": "v6-headmaster",
+                  "ending": "mentor"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dumbledore": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
             {
               "when": {
                 "flagsAll": [
+                  "q-kept-table"
+                ]
+              },
+              "text": "Klucz leży na stole i leży tam nie pierwszy raz. Dźwięk metalu o drewno już nikogo nie zaskakuje. „Za pierwszym razem to odwaga”, mówi Dumbledore. „Za drugim przyzwyczajenie. Liczę na przyzwyczajenie”. Trzyma dłonie na kolanach. Nie wie, do czego klucz służy, i nie udaje, że wie. Czeka, aż powiesz, co dalej."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-headmaster",
+                  "ending": "secret"
+                }
+              },
+              "text": "Dumbledore wita Cię tak samo jak wtedy, gdy nie było o czym mówić. „Widzę, że tym razem jest”, zauważa. Klucz leży na stole. Położenie go tam zajęło Ci trzy wieczory i jedną świecę, tę upartą. Dyrektor nie sięga po niego. „Tajemnice źle znoszą samotność”, mówi. „Ludzie, którzy je mają, jeszcze gorzej”."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-headmaster",
+                  "ending": "mentor"
+                }
+              },
+              "text": "„Czwartek”, mówi Dumbledore i zerka na zegar. „Czy to nie dzień Lupina?” To był jego pomysł, żeby tu przyjść, i jego serwetka z umową leży teraz pod kluczem jak podstawka. Dyrektor czyta serwetkę bez okularów. „A zatem”, uśmiecha się, „pierwszy krok już za nami. Zostaje drugi, trochę cięższy”."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-kept-2"
                 ]
               },
-              "text": "Dumbledore pyta, czy chcesz zachować klucz przy dotychczasowych zasadach, przedstawić go do dobrowolnej kontroli, czy pozostawić temat otwarty. Nie obiecuje nowych informacji o Głosie, ponieważ brak dowodów nadal uniemożliwia rozstrzygnięcie tajemnicy. Spis granic badania przypomina, że samo posiadanie przedmiotu nie wyjaśnia jego działania. Dumbledore pozwala Ci wybrać formę dalszej odpowiedzialności bez zmiany wcześniejszego wyniku misji."
+              "text": "Zasady zapisane ręką Hermiony leżą obok klucza: nie używać, nie nosić przy sobie w nocy, powiedzieć komuś, gdy zacznie mówić. „Gdy zacznie mówić?”, powtarza Dumbledore. „Na wszelki wypadek”, wyjaśniasz. Dyrektor czyta jeszcze raz trzeci punkt. „Mój znajomy”, mówi, „oddałby wiele za tak mądrą koleżankę”."
+            }
+          ]
+        },
+        {
+          "id": "s2-friend",
+          "location": "hall",
+          "title": "Nazywał się tak samo jak ja",
+          "text": "Dyrektor siada na ławie Hufflepuffu, bo jest najbliżej. Opowiada krótko i bez nazwisk. Było dwóch chłopców i coś, co miało naprawić świat. Zostało po tym puste krzesło przy stole. „Mądrość”, mówi, „jest zwykle tym, co zostaje po rzeczach, których się nie odłożyło na czas”. Wygląda na zmęczonego.",
+          "choices": [
+            {
+              "title": "Zapytaj, kto siedział na tym krześle",
+              "desc": "Tylko jeśli chce powiedzieć",
+              "result": "„Ktoś młodszy”, mówi Dumbledore. Nic więcej. Zdejmuje okulary i przez chwilę jest po prostu starym człowiekiem na ławce. Potem podaje Ci klucz, za kółko, nie za ząbki. „Teraz Ty wiesz, dlaczego pytam”.",
+              "next": "s3-imprint",
+              "need": {
+                "attr": {
+                  "empathy": 6
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dumbledore": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Powiedz, że boisz się go oddać",
+              "desc": "Bo to prawda",
+              "result": "„Doskonale”, mówi Dumbledore i brzmi to szczerze. „Gdyby strachu nie było, prosiłbym o klucz natychmiast”. Wstaje, a kolana mu trzeszczą. „Porozmawiajmy, co z tym strachem zrobić”.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "dumbledore": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Schowaj klucz i podziękuj za opowieść",
+              "desc": "Każdy ma swoje krzesło",
+              "result": "Klucz wraca do kieszeni. Dumbledore nie protestuje. Odprowadza Cię do drzwi i dopiero tam mówi: „On też mi podziękował”. Nie wiadomo, o kim mowa.",
+              "next": "s3"
+            }
+          ]
+        },
+        {
+          "id": "s3-imprint",
+          "location": "library",
+          "title": "Odcisk",
+          "text": "Odcisk pasuje do ząbków. Może klucz był tu już kiedyś, a może pasowałby każdy klucz z tamtych lat. „Nie zapiszę tego jako dowodu”, mówi Hermiona i zapisuje jako pytanie. Klucz leży na stole i jest zupełnie zwyczajny. Łapiesz się na tym, że od godziny nie masz go w kieszeni. I że od godziny jest Ci lżej.",
+          "choices": [
+            {
+              "title": "Zostaw go dziś w szufladzie Hermiony",
+              "desc": "Jedna noc. Na próbę",
+              "result": "Śpisz osiem godzin. Rano Hermiona oddaje Ci go przy śniadaniu, z podkrążonymi oczami. „Nie, nic nie mówił”, uspokaja. „Po prostu cały czas o nim wiedziałam”. Od tej pory wymieniacie się co noc.",
+              "next": "end:turns",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Pokaż odcisk Lupinowi i poproś o kontrolę",
+              "desc": "Ktoś powinien to zmierzyć",
+              "result": "Lupin mierzy odcisk, klucz i Twoje cienie pod oczami. Tylko dwa pierwsze zapisuje. „Proszę przynosić go w czwartki”, mówi. „Klucz może zostać tam, gdzie jest. Ważne, żeby ktoś przychodził”.",
+              "next": "end:inspect"
+            },
+            {
+              "title": "Zachowaj go i zapisz, od czego chcesz zacząć",
+              "desc": "Wiedza bez pośpiechu",
+              "result": "Lista ma trzy pytania. Dumbledore czyta je i dopisuje czwarte: „Kto na to czeka?”. Klucz zostaje u Ciebie. Lista też i to do niej częściej zaglądasz.",
+              "next": "end:responsibility"
             }
           ]
         }
@@ -466,6 +942,24 @@
           "effects": {
             "moral": {
               "ambition": 1
+            }
+          }
+        },
+        {
+          "id": "turns",
+          "title": "Nocna zmiana",
+          "text": "Klucz jest nadal Twój, a co druga noc należy do kogoś innego: Hermiony, Neville’a, raz nawet Draco, który oddał go rano bez jednej uwagi. Nie wiadomo, do czego służy. Wiadomo, że w pojedynkę waży więcej. Dumbledore, kiedy to słyszy, bardzo długo czyści okulary.",
+          "effects": {
+            "rel": {
+              "dumbledore": {
+                "trust": 1
+              },
+              "hermione": {
+                "trust": 1
+              }
+            },
+            "moral": {
+              "sacrifice": 1
             }
           }
         }
@@ -505,7 +999,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Miejsce pozostawione puste",
-          "text": "Neville wskazuje miejsce, które uczniowie przestali zajmować, gdy dochodzi do sporów. Nie wie, czy boją się Twoich czynów, plotek, czy przewidywanych konsekwencji odmowy. Chce odzyskać możliwość zwykłej rozmowy, bez przymuszania innych do kontaktu.",
+          "text": "Obok Ciebie przy stole są dwa wolne miejsca. Wczoraj też były. „Zauważyłem”, mówi Neville i siada naprzeciwko, choć widać, że musiał to sobie najpierw postanowić. „Ludzie się Ciebie boją. Niektórzy przez plotki. Niektórzy nie przez plotki”. Dolewa sobie soku i rozlewa. „Ja trochę też. Dlatego przyszedłem”.",
           "choices": [
             {
               "title": "Zapytaj Neville’a o konkret",
@@ -545,6 +1039,25 @@
                 ]
               },
               "next": "s2"
+            },
+            {
+              "title": "Odwróć uwagę szepczących zaklęciem",
+              "desc": "Confundo: zapomną, o czym mówili",
+              "result": "Dwie osoby obok mrugają i milkną. „O czym my…?”, pyta jedna. Jest cicho. Neville patrzy na Twoją różdżkę pod stołem. „To już druga rzecz, której się dzisiaj będą bać”, mówi i nie dopija soku.",
+              "next": "s2-worse",
+              "spell": "confundo",
+              "effects": {
+                "moral": {
+                  "power": 1,
+                  "honesty": -1
+                },
+                "rel": {
+                  "mira": {
+                    "trust": -1,
+                    "fear": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -552,7 +1065,7 @@
           "id": "s2",
           "location": "court",
           "title": "Nie każde milczenie to zgoda",
-          "text": "Cedrik opowiada o ćwiczeniu, podczas którego jedna osoba przyjęła niechcianą rolę, ponieważ obawiała się sprzeciwu. Neville proponuje jasne zasady: uczestnictwo dobrowolne, możliwość odmowy i brak konsekwencji za wycofanie. Draco uważa, że reputacja może też dawać przewagę.",
+          "text": "Cedrik opowiada o ćwiczeniu z zeszłego tygodnia. Szukał kogoś do najgorszej roli i wszyscy patrzyli w podłogę, aż zgłosił się najmniejszy. „Bo to było przy Tobie”, mówi i nie ma w tym pretensji. „Bał się powiedzieć nie”. Draco wzrusza ramionami. „To się nazywa autorytet”, zauważa.",
           "choices": [
             {
               "title": "Ustal dobrowolne zasady",
@@ -570,6 +1083,23 @@
               "desc": "Zorganizuj bezpieczny sposób zgłoszeń",
               "result": "Lupin proponuje jasne granice współpracy i oddzielny sposób informowania o problemach. Nie wymusza zbliżenia do osoby, która wzbudza strach.",
               "next": "s3"
+            },
+            {
+              "title": "Zatrzymaj zaklęcie, które leci w chłopca",
+              "desc": "Petrificus Totalus: w manekin, który się urwał",
+              "result": "Ćwiczebny manekin zrywa się z łańcucha i pędzi prosto na najmniejszego. Twoje zaklęcie zatrzymuje go w pół skoku. Zapada cisza. Chłopiec patrzy na drewnianą pięść przed swoim nosem, a potem na Ciebie. Cofa się i przed jednym, i przed drugim.",
+              "next": "s3-small",
+              "spell": "petrify",
+              "effects": {
+                "flags": [
+                  "q-reputation-froze"
+                ],
+                "rel": {
+                  "cedric": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -579,7 +1109,7 @@
                   "q-reputation-pause"
                 ]
               },
-              "text": "Cedrik opowiada o ćwiczeniu, podczas którego jedna osoba przyjęła niechcianą rolę, ponieważ obawiała się sprzeciwu. Neville proponuje jasne zasady: uczestnictwo dobrowolne, możliwość odmowy i brak konsekwencji za wycofanie. Draco uważa, że reputacja może też dawać przewagę. Cedrik wykorzystuje wcześniejszy przypadek odmowy jako przykład respektowania granic."
+              "text": "„Przy tamtym pojedynku ktoś powiedział »nie« i nikt nie przegrał”, przypomina Cedrik. „Zróbmy z tego zasadę, zamiast czekać na cud”. Neville kiwa głową tak energicznie, że spada mu czapka. Pod murem stoi najmniejszy z ćwiczących, ten, który zawsze bierze najgorszą rolę. Draco patrzy na niego. „On się Was boi”, mówi sucho."
             },
             {
               "when": {
@@ -587,7 +1117,7 @@
                   "q-reputation-1"
                 ]
               },
-              "text": "Cedrik opowiada o ćwiczeniu, podczas którego jedna osoba przyjęła niechcianą rolę, ponieważ obawiała się sprzeciwu. Neville proponuje jasne zasady: uczestnictwo dobrowolne, możliwość odmowy i brak konsekwencji za wycofanie. Draco uważa, że reputacja może też dawać przewagę. Neville przedstawia Cedrikowi konkretne przykłady, nie ujawniając prywatnych rozmów. Cedrik potwierdza, że nie da się wiarygodnie ocenić zgody, jeśli uczestnicy obawiają się odmowy."
+              "text": "Neville mówi po kolei: co było, kiedy, przy kim. Bez „zawsze” i bez „wszyscy”. Tak słucha się tego gorzej i tak trudniej zaprzeczyć. Cedrik dorzuca najmniejszego chłopca, który wziął najgorszą rolę, bo bał się odmówić przy Tobie. Draco nazywa to autorytetem. Nikt się z nim nie zgadza, ale on też nie brzmi pewnie."
             }
           ]
         },
@@ -595,7 +1125,7 @@
           "id": "s3",
           "location": "hall",
           "title": "Przy stole bez przymusu",
-          "text": "Neville chce wiedzieć, czy będzie mógł odmówić przyszłej prośbie bez pogorszenia relacji. Nie potrzebuje zapewnienia, że wszyscy Cię polubią. Cedrik przypomina, że poprawa reputacji wynika z późniejszych działań, nie z pojedynczej obietnicy.",
+          "text": "„Mam pytanie”, mówi Neville. Ćwiczył je, bo mówi je do solniczki. „Jeśli kiedyś poprosisz mnie o coś, a ja powiem nie… to co wtedy?” Przy stole robi się cicho o trzy osoby w każdą stronę. Cedrik nie podnosi wzroku znad talerza. Wszyscy czekają na odpowiedź i wszyscy udają, że jedzą.",
           "choices": [
             {
               "title": "Uszanuj odmowę i zachowaj zasady",
@@ -620,10 +1150,113 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-reputation-froze"
+                ]
+              },
+              "text": "Najmniejszy chłopiec siedzi przy sąsiednim stole i masuje sobie ręce, choć nic im nie jest. Ktoś go pyta, a on wskazuje brodą na Ciebie. „Obroniło mnie to”, mówi. Nie brzmi to jak wdzięczność ani jak skarga. Neville słyszy. „Mam pytanie”, zaczyna. „Gdybym to ja kiedyś powiedział Ci nie… to co wtedy?”"
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-neville-trust",
+                  "ending": "quiet"
+                }
+              },
+              "text": "Neville podnosi kubek. Ten sam znak co wtedy, przed klasą. Tym razem to on prosi, żeby poczekać, aż znajdzie słowa. Czekasz. „Gdybym kiedyś powiedział Ci nie”, mówi w końcu, „to co wtedy?” Cedrik patrzy na kubek i nie rozumie. Trzy osoby w każdą stronę udają, że jedzą."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-reputation-2"
                 ]
               },
-              "text": "Neville chce wiedzieć, czy będzie mógł odmówić przyszłej prośbie bez pogorszenia relacji. Nie potrzebuje zapewnienia, że wszyscy Cię polubią. Cedrik przypomina, że poprawa reputacji wynika z późniejszych działań, nie z pojedynczej obietnicy. Neville odmawia drobnej prośbie testowo, a Cedrik nie zmienia wobec niego zachowania. Teraz możesz zdecydować, czy przyjmiesz taki sam sposób współpracy w przyszłości."
+              "text": "„Podasz mi sól?”, pytasz. „Nie”, mówi Neville. Zapada cisza na trzy osoby w każdą stronę. Neville jest biały. Cedrik jak gdyby nigdy nic podaje Ci pieprz. Świat się nie kończy. „To była próba”, wyjaśnia Neville słabym głosem. „Zasady działają. Chyba. A gdyby chodziło o coś większego niż sól?”"
+            }
+          ]
+        },
+        {
+          "id": "s2-worse",
+          "location": "court",
+          "title": "To już wszyscy wiedzą",
+          "text": "Wieść niesie się szybciej niż Ty. Na dziedzińcu ludzie milkną, zanim ktokolwiek podejdzie. Ktoś kładzie palec na ustach i chowa różdżkę, na wszelki wypadek. Najmniejszy chłopiec z ćwiczeń Cedrika kłania się Tobie. Naprawdę się kłania. Draco odwraca wzrok. „Mojemu ojcu też się tak kłaniają”, mówi. „Nikt go nie lubi”.",
+          "choices": [
+            {
+              "title": "Powiedz głośno, co zaszło, i przeproś",
+              "desc": "Zaklęcie: tak, moje",
+              "result": "Mówisz to na środku dziedzińca. Nikt nie klaszcze. Dwie osoby z sali podchodzą po wszystkim: jedna, żeby nakrzyczeć, druga, żeby zapytać, czy to boli. Neville stoi z boku i po raz pierwszy od rana oddycha normalnie.",
+              "next": "s3-small",
+              "effects": {
+                "moral": {
+                  "honesty": 2
+                },
+                "rel": {
+                  "mira": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Ukłoń się chłopcu tak samo nisko",
+              "desc": "Niech zobaczy, jakie to dziwne",
+              "result": "Chłopiec kłania się jeszcze niżej. Ty też. Po czwartym ukłonie stukacie się czołami. Ktoś się śmieje, a potem milknie przestraszony, a potem widzi, że Ty też się śmiejesz.",
+              "next": "s3-small",
+              "need": {
+                "attr": {
+                  "empathy": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Przejdź przez dziedziniec i nic nie mów",
+              "desc": "Cisza ma swoje zalety",
+              "result": "Rozstępują się. To wygodne. Dochodzisz na drugą stronę szybciej niż zwykle i nikt nie zagradza Ci drogi. Nikt też za Tobą nie idzie. Neville zostaje przy studni.",
+              "next": "s3",
+              "effects": {
+                "moral": {
+                  "power": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-small",
+          "location": "hall",
+          "title": "Najmniejszy z ćwiczących",
+          "text": "Ma na imię Euan i siada naprzeciwko Ciebie, bo przegrał zakład. „Powiedzieli, że nie dam rady wytrzymać pięciu minut”, wyznaje. Neville wstrzymuje oddech. Euan kładzie na stole zegarek. „Mogę po prostu siedzieć?”, pyta. „Nie musimy rozmawiać”. Cztery minuty i czterdzieści sekund. Pół sali patrzy na zegarek.",
+          "choices": [
+            {
+              "title": "Podaj mu chleb i milczcie razem",
+              "desc": "On ustala zasady",
+              "result": "Pięć minut mija. Euan nie wstaje. „Jeszcze jem”, tłumaczy. Zostaje do deseru. Następnego dnia na tym samym miejscu siedzi ktoś inny, z tym samym zegarkiem.",
+              "next": "end:watch",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zapytaj, o co był ten zakład",
+              "desc": "I o to, co przegrał",
+              "result": "„O to, że mnie zaczarujesz”, mówi. „Postawili wszystko. Ja postawiłem, że nie”. Neville zakrywa twarz serwetką. Euan wygrał właśnie jedenaście żab i dzieli się nimi po równo, na trzy.",
+              "next": "end:rebuild"
+            },
+            {
+              "title": "Powiedz mu, że może iść",
+              "desc": "Nie musi niczego udowadniać",
+              "result": "Euan wstaje z ulgą i trochę zawiedziony. „To nie było takie złe”, przyznaje. Zegarek zostawia. Neville odnosi mu go i wraca. Siada obok, a nie naprzeciwko.",
+              "next": "end:distance"
             }
           ]
         }
@@ -670,6 +1303,22 @@
             },
             "moral": {
               "power": 1
+            }
+          }
+        },
+        {
+          "id": "watch",
+          "title": "Pięć minut",
+          "text": "Zegarek leży na stole przez cały miesiąc i co dzień ktoś inny siada naprzeciwko. Najpierw dla zakładu, potem dla towarzystwa. Nie wszyscy. Kilka osób dalej wybiera drugi koniec sali i nikt ich o to nie pyta. Neville przestaje rozlewać sok.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "trust": 2,
+                "fear": -2
+              }
+            },
+            "moral": {
+              "compassion": 1
             }
           }
         }
