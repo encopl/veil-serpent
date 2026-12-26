@@ -1,3 +1,11 @@
+# Raport QA 0.5.0
+
+- TypeScript i build: PASS. Vitest: 295/295. Playwright/Chromium: PASS (393×852 i 430×932). WebKit: wynik w Pull Requeście.
+- Zapis `save-0.4.0.json` wygenerował niezmieniony silnik 0.4.0 z `main`. Wszystkie zaklęcia, także Crucio, zostają.
+- Znaleziono i naprawiono podczas prac: stacja egzaminu z Obrony nie miała odpowiedzi dla osoby bez zaklęć, a rejestr w krypcie nie miał drogi bez Reparo i Leviosy.
+- Nie sprawdzono 0.5.0 na fizycznym iPhonie.
+- Symulacje trzech stylów gry: [RAPORT-0.5.0.md](RAPORT-0.5.0.md).
+
 # Raport QA 0.4.0
 
 - Vitest 196/196, TypeScript, build, Chromium: PASS. WebKit działa wyłącznie w GitHub Actions; wynik podaje Pull Request.

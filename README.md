@@ -1,4 +1,4 @@
-# Veil of the Serpent · v0.4.0
+# Veil of the Serpent · v0.5.0
 
 Grywalne dwa oryginalne rozdziały nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -22,7 +22,8 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
 - 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
-- 24 kanoniczne zaklęcia z wymaganiami, opanowaniem, kontrami i interakcjami.
+- 40 questów z rozgałęzieniami i 110 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94.
+- 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
 - Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami; 12 przeciwników i boss o trzech obliczach. Każde spotkanie fabularne ma wyjścia bez walki.
 - Cały rok szkolny: 6 przedmiotów, 30 lekcji, egzaminy z poprawkami, Puchar Domów, 16 wydarzeń, 6 zajęć specjalizacyjnych, 4 wyzwania, turniej pojedynków i misja „Druga pieczęć”.
 - 6 nauczycieli, którzy mogą zostać mentorami, oraz zakazana magia z osobno liczoną wiedzą, śladem i podejrzeniami.
@@ -30,11 +31,14 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - Wiele zapisów w Dexie/IndexedDB, automatyczny zapis, import/eksport JSON, zgodność z zapisami od 0.1.0.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
-`npm run sim` wypisuje symulacje walki i Pucharu Domów. Raport wydania: [docs/RAPORT-0.4.0.md](docs/RAPORT-0.4.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md).
+`npm run sim` wypisuje symulacje walki i Pucharu Domów. Raport wydania: [docs/RAPORT-0.5.0.md](docs/RAPORT-0.5.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md).
 
 ## Architektura
 
 - src/lore.ts — kanoniczna warstwa nazewnictwa, niezależna od stabilnych identyfikatorów zapisu.
+- src/quests.ts — silnik questów z pakietów content/quests.
+- src/spellcraft.ts — jedyne miejsce, które nadaje zaklęcia; progi w content/spell-progression.json.
+- src/people.ts — rejestr osób rozpoczynających questy.
 - src/school.ts — wydarzenia domów i obliczanie reputacji z flag i relacji.
 - src/calendar.ts — kalendarz jako czysta funkcja licznika czasu.
 - src/curriculum.ts — treść: przedmioty, lekcje, plan tygodnia, zestawy egzaminacyjne.

@@ -38,20 +38,26 @@ export const encounterOf=(id:string):Encounter|undefined=>Object.hasOwn(ENCOUNTE
 export const TRAINING:readonly EnemyId[]=['duel','cato','linnea','perrin','armour'];
 /** Walki dostępne bez spotkania fabularnego: trening na dziedzińcu i Cień z rozdziału I. */
 export function encounterEnemy(p:Player,kind:EnemyId){return TRAINING.includes(kind)?p.location==='court':kind==='shadow'&&p.location==='crypt'&&p.stage===4}
-/** Akcje: `enc:<id>:fight` oraz `enc:<id>:<numer rozwiązania>`. */
+/** Akcje: `enc:<id>:fight`, `enc:<id>:help` (nauczyciel, zawsze dostępny) oraz `enc:<id>:<numer rozwiązania>`. */
 export function encounterBlocked(p:Player,action:string):string|null{
  const [,id,choice]=action.split(':'),e=encounterOf(id);if(!e)return 'Nieznane spotkanie.';
  if(busy(p))return 'Najpierw dokończ bieżącą czynność.';if(doneEncounter(p,id))return 'Spotkanie zakończone.';
  const why=e.need(p);if(why)return why;if(p.location!==e.location)return 'Udaj się: '+LOCATIONS[e.location].name+'.';
- if(choice==='fight')return p.hp<1?'Najpierw odpocznij.':null;
+ if(choice==='help')return null;
+ if(choice==='fight')return p.hp<1?'Najpierw odpocznij.':!armed(p)?'Najpierw poznaj zaklęcie, które rani.':null;
  const alt=/^\d$/.test(choice??'')?e.alternatives[Number(choice)]:undefined;if(!alt)return 'Nieznane rozwiązanie.';
  if(alt.spell){if(p.spells[alt.spell]===undefined)return 'Nie znasz zaklęcia '+SPELLS[alt.spell].name+'.';if(p.mana<SPELLS[alt.spell].cost)return 'Wymaga '+SPELLS[alt.spell].cost+' EM.'}
  return alt.need?.(p)??null;
 }
+/** Poza nadzorem nie ma podpowiedzi: trzeba znać czar, którym da się wygrać. */
+const HARMLESS:readonly SpellId[]=['ward','light','mend','unlock','repair','levitate','flagrate','riddikulus'];
+export const armed=(p:Player)=>(Object.keys(p.spells) as SpellId[]).some(k=>!HARMLESS.includes(k));
+export const HELP_XP=8,HELP_TIME=2;
 function reward(q:Player,e:Encounter){xp(q,e.xp);q.coins+=e.coins??0}
 export function encounterAct(q:Player,action:string):boolean{
  if(encounterBlocked(q,action)!==null)return false;const [,id,choice]=action.split(':'),e=encounterOf(id)!;
  if(choice==='fight'){beginCombat(q,e.enemy,id);return true}
+ if(choice==='help'){flag(q,'enc:'+id+':peace');xp(q,HELP_XP);note(q,'Profesor Lupin zajął się tym na Twoich oczach i opisał każdy ruch: '+e.title+'.');step(q,HELP_TIME);return true}
  const alt=e.alternatives[Number(choice)];flag(q,'enc:'+id+':peace');
  if(alt.spell){q.mana=clamp(q.mana-SPELLS[alt.spell].cost,0,maxMana(q));q.spells[alt.spell]=clamp((q.spells[alt.spell]??0)+10,0,100)}
  if(alt.moral)moral(q,...alt.moral);if(alt.rel)rel(q,alt.rel[0],'trust',alt.rel[1]);reward(q,e);note(q,alt.result);step(q);return true;

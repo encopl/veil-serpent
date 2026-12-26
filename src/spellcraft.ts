@@ -1,32 +1,92 @@
+/**
+ * Jedyne miejsce, które nadaje postaci zaklęcie. Lekcje, fabuła, questy i mentorzy mogą najwyżej coś odkryć (`discover`).
+ * Droga: nieodkryte → teoria → ćwiczenia → zaliczenie → poznane. Progi pochodzą z `content/spell-progression.json`.
+ */
+import progression from '../content/spell-progression.json';
 import {LOCATIONS,SPELLS,type Location,type SpellId} from './data';
-import {periodsLabel} from './calendar';
-import {progress,schoolOf} from './education';
-import {busy,learn,note,step,xp,type Player} from './engine';
-export type SpellStudy={location:Location;need:(p:Player)=>string|null};
-const all=(...rules:[boolean,string][])=>{const miss=rules.filter(([ok])=>!ok).map(([,t])=>t);return miss.length?'Wymaga: '+miss.join(', ')+'.':null};
-const mastery=(p:Player,k:SpellId)=>p.spells[k]??-1;
-/** Czary, których postać uczy się świadomie, jednorazową czynnością. Żaden nie odblokowuje się sam. */
-export const STUDIES:Partial<Record<SpellId,SpellStudy>>={
- tickle:{location:'classroom',need:p=>all([progress(p,'charms').lessons>=1,'1 lekcja Zaklęć'])},
- accio:{location:'classroom',need:p=>all([progress(p,'charms').lessons>=2,'2 lekcje Zaklęć'])},
- diffindo:{location:'classroom',need:p=>all([progress(p,'charms').practice>=20,'praktyka z Zaklęć 20'])},
- impede:{location:'court',need:p=>all([progress(p,'defence').practice>=20,'praktyka z Obrony 20'])},
- aguamenti:{location:'classroom',need:p=>all([progress(p,'transfiguration').lessons>=2,'2 lekcje Transmutacji'])},
- riddikulus:{location:'court',need:p=>all([progress(p,'defence').lessons>=2,'2 lekcje Obrony'])},
- petrify:{location:'court',need:p=>all([progress(p,'defence').practice>=35,'praktyka z Obrony 35'],[p.level>=3,'poziom 3'])},
- confundo:{location:'library',need:p=>all([progress(p,'charms').knowledge>=45,'wiedza z Zaklęć 45'])},
- glacius:{location:'classroom',need:p=>all([mastery(p,'aguamenti')>=20,'opanowanie Aguamenti 20'],[progress(p,'charms').practice>=35,'praktyka z Zaklęć 35'])},
- flagrate:{location:'library',need:p=>all([mastery(p,'flame')>=25,'opanowanie Incendio 25'],[progress(p,'charms').knowledge>=35,'wiedza z Zaklęć 35'])},
- reducto:{location:'court',need:p=>all([progress(p,'defence').practice>=50,'praktyka z Obrony 50'],[p.attrs.power>=4,'Moc 4'],[p.level>=4,'poziom 4'])},
- expulso:{location:'court',need:p=>all([p.level>=7,'poziom 7'],[mastery(p,'reducto')>=60,'opanowanie Reducto 60'],[(schoolOf(p).exams.practical.best??0)>=70,'egzamin praktyczny na P'])}
-};
-export const STUDY_TIME=periodsLabel(1);
-export function studyBlocked(p:Player,k:SpellId):string|null{
- const s=STUDIES[k];if(!s)return 'Tego zaklęcia uczysz się w inny sposób.';if(p.spells[k]!==undefined)return 'Znasz to zaklęcie.';
- if(busy(p))return 'Najpierw dokończ bieżącą czynność.';if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Lupinem.';
- return s.need(p)??(p.location!==s.location?'Udaj się: '+LOCATIONS[s.location].name+'.':null);
+import {DAY,MONTHS,WEEK} from './calendar';
+import {SUBJECTS,type SubjectId} from './curriculum';
+import {ensureSchool,progress,schoolOf} from './education';
+import {busy,clamp,note,step,xp,type Player} from './engine';
+/** Czary, które działają pod okiem nauczyciela, zanim postać je pozna: na szkolnych pojedynkach i przed komisją. */
+export const SUPERVISED:readonly SpellId[]=['spark','ward'];
+export type SpellRule={yearMin:number;monthFrom:number;subject:SubjectId;lessons:number;knowledge:number;practice:number;sessions:number;levelMin:number;mastery:Partial<Record<SpellId,number>>;requiresPassedPracticalExam?:boolean;requiresExplicitDarkStoryConsent?:boolean};
+export const RULES=progression.spells as Record<SpellId,SpellRule>;
+export const SPELL_IDS=Object.keys(SPELLS) as SpellId[];
+/** Ukończone ćwiczenia i dzień ostatnich (od 1, 0 oznacza nigdy). */
+export type StudyRecord={sessions:number;day:number;found?:boolean};
+export type StudyRecords=Partial<Record<SpellId,StudyRecord>>;
+/** Gra obejmuje na razie pierwszy rok nauki. */
+export const SCHOOL_YEAR=1;
+export const PRACTICE_PER_SESSION=2,EXAM_FOR_SPELL=70;
+export type Stage='undiscovered'|'theory'|'practice'|'exam'|'known';
+export const STAGES:readonly Stage[]=['undiscovered','theory','practice','exam','known'];
+export const STAGE_NAMES:Record<Stage,string>={undiscovered:'Nieodkryte',theory:'Teoria',practice:'Ćwiczenia',exam:'Zaliczenie',known:'Poznane'};
+/** Każde ćwiczenia mają własny cel. Ostatnie zawsze sprawdzają całość. */
+const GOALS=['ruch nadgarstka bez formuły','formuła i akcent','spokojny, nieruchomy cel','cel w ruchu','praca w hałasie i pod presją czasu','cały czar bez podpowiedzi'] as const;
+export const sessionGoal=(k:SpellId,n:number)=>n>=RULES[k].sessions-1?GOALS[GOALS.length-1]:GOALS[n];
+export const studyOf=(p:Player,k:SpellId):StudyRecord=>p.study?.[k]??{sessions:0,day:0};
+export const studyPlace=(k:SpellId):Location=>SUBJECTS[RULES[k].subject].location;
+const today=(p:Player)=>Math.floor(p.time/DAY)+1;
+export type Requirement={label:string;ok:boolean;/** Potrzebne już do ćwiczeń, a nie dopiero do zaliczenia. */theory?:boolean};
+/** Pełna lista wymagań w kolejności, w jakiej gracz je spełnia. Wspólna dla silnika i księgi zaklęć. */
+export function requirements(p:Player,k:SpellId):Requirement[]{
+ const r=RULES[k],s=progress(p,r.subject),name=SUBJECTS[r.subject].name,out:Requirement[]=[];
+ if(r.yearMin>SCHOOL_YEAR)out.push({label:'drugi rok nauki',ok:false,theory:true});
+ if(r.monthFrom)out.push({label:'od miesiąca: '+MONTHS[r.monthFrom].toLowerCase(),ok:p.time>=r.monthFrom*WEEK,theory:true});
+ if(r.lessons)out.push({label:'lekcje ('+name+'): '+Math.min(s.lessons,r.lessons)+'/'+r.lessons,ok:s.lessons>=r.lessons,theory:true});
+ if(r.knowledge)out.push({label:'wiedza ('+name+'): '+Math.min(s.knowledge,r.knowledge)+'/'+r.knowledge,ok:s.knowledge>=r.knowledge,theory:true});
+ out.push({label:'ćwiczenia w różne dni: '+Math.min(studyOf(p,k).sessions,r.sessions)+'/'+r.sessions,ok:studyOf(p,k).sessions>=r.sessions});
+ if(r.practice)out.push({label:'praktyka ('+name+'): '+Math.min(s.practice,r.practice)+'/'+r.practice,ok:s.practice>=r.practice});
+ if(r.levelMin>1)out.push({label:'poziom '+r.levelMin,ok:p.level>=r.levelMin});
+ for(const [m,n] of Object.entries(r.mastery) as [SpellId,number][])out.push({label:'opanowanie '+SPELLS[m].name+': '+Math.min(p.spells[m]??0,n)+'/'+n,ok:(p.spells[m]??-1)>=n});
+ if(r.requiresPassedPracticalExam)out.push({label:'egzamin praktyczny na P',ok:(schoolOf(p).exams.practical.best??0)>=EXAM_FOR_SPELL});
+ if(r.requiresExplicitDarkStoryConsent)out.push({label:'świadoma decyzja w zakazanym wątku',ok:false});
+ return out;
 }
-export function studySpell(q:Player,k:string):boolean{
- if(!Object.hasOwn(SPELLS,k)||studyBlocked(q,k as SpellId)!==null)return false;
- learn(q,k as SpellId);xp(q,4);step(q);note(q,'Ćwiczenia przyniosły skutek: '+SPELLS[k as SpellId].name+' należy do Ciebie.');return true;
+export function spellStage(p:Player,k:SpellId):Stage{
+ if(p.spells[k]!==undefined)return 'known';const theory=requirements(p,k).filter(r=>r.theory),s=studyOf(p,k);
+ if(theory.every(r=>r.ok))return s.sessions>=RULES[k].sessions?'exam':'practice';
+ const r=RULES[k],open=r.yearMin<=SCHOOL_YEAR&&p.time>=r.monthFrom*WEEK&&progress(p,r.subject).lessons>=r.lessons;
+ return open||s.found||s.sessions?'theory':'undiscovered';
+}
+const missing=(p:Player,k:SpellId,theory:boolean)=>{const list=requirements(p,k).filter(r=>!r.ok&&(!theory||r.theory)).map(r=>r.label);return list.length?'Wymaga: '+list.join(', ')+'.':null};
+/** Akcja `spell:<id>`: następne ćwiczenia albo zaliczenie, zależnie od etapu. */
+export function studyBlocked(p:Player,k:SpellId):string|null{
+ if(p.spells[k]!==undefined)return 'Znasz to zaklęcie.';if(RULES[k].yearMin>SCHOOL_YEAR)return 'Drugi rok nauki. Ta część gry jeszcze nie istnieje.';
+ if(busy(p))return 'Najpierw dokończ bieżącą czynność.';if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Lupinem.';
+ const stage=spellStage(p,k),why=missing(p,k,stage!=='exam');if(why)return why;
+ if(stage==='practice'&&studyOf(p,k).day===today(p))return 'Dzisiejsze ćwiczenia za Tobą. Wróć jutro.';
+ const place=studyPlace(k);if(p.location!==place)return 'Udaj się: '+LOCATIONS[place].name+'.';
+ return p.mana<SPELLS[k].cost?'Wymaga '+SPELLS[k].cost+' EM.':null;
+}
+const record=(q:Player,k:SpellId)=>(q.study??={})[k]??={sessions:0,day:0};
+/** Wpis o nowym zaklęciu. Celowo nieeksportowany: nikt poza tym plikiem nie nadaje czaru. */
+function learn(q:Player,k:SpellId){if(q.spells[k]!==undefined)return;q.spells[k]=0;note(q,'Poznano: '+SPELLS[k].name)}
+export function studySpell(q:Player,id:string):boolean{
+ if(!Object.hasOwn(SPELLS,id)||studyBlocked(q,id as SpellId)!==null)return false;
+ const k=id as SpellId,r=RULES[k],s=record(q,k),name=SPELLS[k].name;q.mana-=SPELLS[k].cost;
+ // Zaliczenie nie zajmuje pory dnia: czas kosztowały ćwiczenia.
+ if(spellStage(q,k)==='exam'){learn(q,k);xp(q,4+2*SPELLS[k].difficulty);ensureSchool(q).report={title:'Zaliczenie: '+name,lines:['Czar wychodzi czysto, bez podpowiedzi. Od dziś należy do Ciebie.',(4+2*SPELLS[k].difficulty)+' doświadczenia. Opanowanie rośnie dalej przez użycie i trening.']};return true}
+ const goal=sessionGoal(k,s.sessions),subject=ensureSchool(q).subjects[r.subject];s.sessions++;s.day=today(q);subject.practice=clamp(subject.practice+PRACTICE_PER_SESSION,0,100);xp(q,2);
+ const left=r.sessions-s.sessions,need=left?null:missing(q,k,false);
+ ensureSchool(q).report={title:name+': ćwiczenia '+s.sessions+'/'+r.sessions,lines:['Cel: '+goal+'. Udało się.','Praktyka +'+PRACTICE_PER_SESSION+' · 2 doświadczenia.',left?'Następne ćwiczenia najwcześniej jutro.':need?'Do zaliczenia brakuje jeszcze czegoś. '+need:'Możesz podejść do zaliczenia.']};
+ note(q,'Ćwiczenia: '+name+' ('+s.sessions+'/'+r.sessions+').');step(q);return true;
+}
+/** Pokaz, notatka albo podpowiedź: zaklęcie trafia do księgi jako odkryte. Nie zastępuje ćwiczeń ani żadnego wymagania. */
+export function discover(q:Player,...spells:SpellId[]):SpellId[]{
+ return spells.filter(k=>{if(q.spells[k]!==undefined||studyOf(q,k).found)return false;record(q,k).found=true;return true});
+}
+/** Lumos: jedyny czar pokazany i ćwiczony podczas samego wprowadzenia, więc rozmowa z Lupinem jest jego sesją. */
+export function introduction(q:Player){if(q.spells.light!==undefined)return;Object.assign(record(q,'light'),{sessions:RULES.light.sessions,day:today(q),found:true});learn(q,'light')}
+/** Zdanie o drodze nauki dla księgi zaklęć, tworzone z tych samych danych co wymagania. */
+export function studyPath(k:SpellId):string{
+ const r=RULES[k];if(r.yearMin>SCHOOL_YEAR)return 'Drugi rok nauki. Ta część gry jeszcze nie istnieje.';if(k==='light')return 'Wprowadzenie z profesorem Lupinem.';
+ return SUBJECTS[r.subject].name+', '+LOCATIONS[studyPlace(k)].name+', od miesiąca: '+MONTHS[r.monthFrom].toLowerCase()+'.';
+}
+/** Czary, nad którymi można dziś popracować w tym miejscu. */
+export const studiesHere=(p:Player)=>SPELL_IDS.filter(k=>p.spells[k]===undefined&&studyPlace(k)===p.location&&['practice','exam'].includes(spellStage(p,k)));
+export function validateStudy(x:unknown):x is StudyRecords{
+ const int=(v:unknown,max:number)=>typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=max;
+ return !!x&&typeof x==='object'&&!Array.isArray(x)&&Object.entries(x).every(([k,v])=>{const r=v as StudyRecord;return Object.hasOwn(SPELLS,k)&&!!r&&typeof r==='object'&&int(r.sessions,RULES[k as SpellId].sessions)&&int(r.day,1e9)&&(r.found===undefined||typeof r.found==='boolean')});
 }
