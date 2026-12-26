@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "status": "proposed-balance-for-engine-integration",
+  "distinctGameDaysPerSpell": true,
+  "sessionCostTimeSlots": 1,
+  "spells": {
+    "light": {
+      "yearMin": 1,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 0,
+      "knowledge": 0,
+      "practice": 0,
+      "sessions": 1,
+      "levelMin": 1,
+      "mastery": {}
+    },
+    "levitate": {
+      "yearMin": 1,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 10,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 1,
+      "mastery": {}
+    },
+    "repair": {
+      "yearMin": 1,
+      "monthFrom": 1,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 15,
+      "practice": 10,
+      "sessions": 2,
+      "levelMin": 1,
+      "mastery": {
+        "light": 10
+      }
+    },
+    "unlock": {
+      "yearMin": 1,
+      "monthFrom": 1,
+      "subject": "charms",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 10,
+      "sessions": 2,
+      "levelMin": 1,
+      "mastery": {
+        "light": 10
+      }
+    },
+    "ward": {
+      "yearMin": 1,
+      "monthFrom": 1,
+      "subject": "defence",
+      "lessons": 1,
+      "knowledge": 12,
+      "practice": 8,
+      "sessions": 2,
+      "levelMin": 1,
+      "mastery": {}
+    },
+    "spark": {
+      "yearMin": 1,
+      "monthFrom": 2,
+      "subject": "defence",
+      "lessons": 2,
+      "knowledge": 18,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 2,
+      "mastery": {
+        "ward": 15
+      }
+    },
+    "tickle": {
+      "yearMin": 1,
+      "monthFrom": 2,
+      "subject": "charms",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 15,
+      "sessions": 2,
+      "levelMin": 2,
+      "mastery": {
+        "levitate": 15
+      }
+    },
+    "bind": {
+      "yearMin": 1,
+      "monthFrom": 3,
+      "subject": "defence",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 20,
+      "sessions": 3,
+      "levelMin": 2,
+      "mastery": {
+        "ward": 25
+      }
+    },
+    "mend": {
+      "yearMin": 1,
+      "monthFrom": 3,
+      "subject": "herbology",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 20,
+      "sessions": 3,
+      "levelMin": 2,
+      "mastery": {}
+    },
+    "flame": {
+      "yearMin": 1,
+      "monthFrom": 3,
+      "subject": "herbology",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 20,
+      "sessions": 3,
+      "levelMin": 2,
+      "mastery": {
+        "light": 25
+      }
+    },
+    "dispel": {
+      "yearMin": 1,
+      "monthFrom": 4,
+      "subject": "defence",
+      "lessons": 3,
+      "knowledge": 30,
+      "practice": 25,
+      "sessions": 3,
+      "levelMin": 3,
+      "mastery": {
+        "ward": 30
+      }
+    },
+    "silence": {
+      "yearMin": 1,
+      "monthFrom": 4,
+      "subject": "charms",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 25,
+      "sessions": 3,
+      "levelMin": 3,
+      "mastery": {
+        "levitate": 25
+      }
+    },
+    "riddikulus": {
+      "yearMin": 1,
+      "monthFrom": 4,
+      "subject": "defence",
+      "lessons": 3,
+      "knowledge": 30,
+      "practice": 25,
+      "sessions": 3,
+      "levelMin": 3,
+      "mastery": {
+        "ward": 25
+      }
+    },
+    "accio": {
+      "yearMin": 1,
+      "monthFrom": 5,
+      "subject": "charms",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 30,
+      "sessions": 3,
+      "levelMin": 3,
+      "mastery": {
+        "levitate": 30
+      }
+    },
+    "diffindo": {
+      "yearMin": 1,
+      "monthFrom": 5,
+      "subject": "charms",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 30,
+      "sessions": 3,
+      "levelMin": 3,
+      "mastery": {
+        "repair": 25
+      }
+    },
+    "impede": {
+      "yearMin": 1,
+      "monthFrom": 5,
+      "subject": "defence",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 30,
+      "sessions": 3,
+      "levelMin": 3,
+      "mastery": {
+        "bind": 25
+      }
+    },
+    "aguamenti": {
+      "yearMin": 1,
+      "monthFrom": 6,
+      "subject": "transfiguration",
+      "lessons": 3,
+      "knowledge": 40,
+      "practice": 30,
+      "sessions": 3,
+      "levelMin": 3,
+      "mastery": {
+        "levitate": 25
+      }
+    },
+    "petrify": {
+      "yearMin": 1,
+      "monthFrom": 7,
+      "subject": "defence",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 40,
+      "sessions": 4,
+      "levelMin": 4,
+      "mastery": {
+        "bind": 35
+      }
+    },
+    "confundo": {
+      "yearMin": 1,
+      "monthFrom": 7,
+      "subject": "charms",
+      "lessons": 4,
+      "knowledge": 50,
+      "practice": 40,
+      "sessions": 4,
+      "levelMin": 4,
+      "mastery": {
+        "silence": 35
+      }
+    },
+    "glacius": {
+      "yearMin": 1,
+      "monthFrom": 8,
+      "subject": "charms",
+      "lessons": 4,
+      "knowledge": 50,
+      "practice": 45,
+      "sessions": 4,
+      "levelMin": 4,
+      "mastery": {
+        "aguamenti": 35
+      }
+    },
+    "flagrate": {
+      "yearMin": 1,
+      "monthFrom": 8,
+      "subject": "charms",
+      "lessons": 4,
+      "knowledge": 50,
+      "practice": 45,
+      "sessions": 4,
+      "levelMin": 4,
+      "mastery": {
+        "flame": 35
+      }
+    },
+    "reducto": {
+      "yearMin": 1,
+      "monthFrom": 9,
+      "subject": "defence",
+      "lessons": 5,
+      "knowledge": 60,
+      "practice": 55,
+      "sessions": 5,
+      "levelMin": 5,
+      "mastery": {
+        "spark": 40,
+        "dispel": 40
+      }
+    },
+    "expulso": {
+      "yearMin": 2,
+      "monthFrom": 2,
+      "subject": "defence",
+      "lessons": 5,
+      "knowledge": 75,
+      "practice": 70,
+      "sessions": 6,
+      "levelMin": 7,
+      "mastery": {
+        "reducto": 60
+      },
+      "requiresPassedPracticalExam": true
+    },
+    "veil": {
+      "yearMin": 2,
+      "monthFrom": 5,
+      "subject": "defence",
+      "lessons": 5,
+      "knowledge": 65,
+      "practice": 55,
+      "sessions": 5,
+      "levelMin": 6,
+      "mastery": {
+        "petrify": 40
+      },
+      "requiresExplicitDarkStoryConsent": true
+    }
+  }
+}
