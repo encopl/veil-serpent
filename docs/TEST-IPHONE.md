@@ -55,5 +55,11 @@
 | 49 | 1.0.0-alpha: Szkoła → Egzaminy → Świadectwo pierwszego roku | Tabela mieści się na ekranie |
 | 50 | 1.0.0-alpha: otwórz kopię z końca roku | To osobna postać, nadal w pierwszym roku |
 | 51 | 1.0.0-alpha: powtórz punkty 45–50 w trybie samolotowym | Wszystko działa bez sieci |
+| 52 | 1.0.0-beta: pierwszy dzień drugiego roku → Wielka Sala | „Nowy rozdział” stoi nad innymi sprawami |
+| 53 | 1.0.0-beta: zagraj pierwszą scenę rozdziału III, zamknij grę i wróć | Druga scena czeka i podaje miesiąc |
+| 54 | 1.0.0-beta: w styczniu dokończ rozdział III | Zakończenie jest w Dzienniku, w lutym pojawia się rozdział IV |
+| 55 | 1.0.0-beta: przejdź rozdział IV do końca | Nagłówek zmienia się na „Rok II · Po Obchodzie” |
+| 56 | 1.0.0-beta: wyrusz w listopadzie na „Noc z latarnią” | Ilustracja jest ostra, pamiątka trafia do Plecaka |
+| 57 | 1.0.0-beta: powtórz punkty 52–56 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

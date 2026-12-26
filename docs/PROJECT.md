@@ -169,3 +169,14 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Postać Patronusa wynika z charakteru**, nie z losu. Można spróbować ponownie następnego dnia albo ją przyjąć na stałe.
 - **Zagrożenie w drugim roku** rośnie z poziomem do 12, a rywale z turnieju mają osobne wartości. Powtarzanie jednego czaru nie wystarcza od drugiej rundy.
 - **Zapis:** cztery opcjonalne pola: `years`, `summer`, `patronus`, `copy`.
+
+## 18. Decyzje 1.0.0, etapy E–G: fabuła drugiego roku
+
+- **Rozdziały III i IV to questy rozmiaru `chapter`** (`ch3`, `ch4`), a nie nowy system. Dzięki temu mają zapis, walidację i dziennik bez osobnej migracji. Różnią się limitem scen (5–10 na drodze), limitem punktów domu (15) i miejscem na początku listy.
+- **Scena może czekać na miesiąc** (`monthFrom`). Gra pisze wtedy „Dalszy ciąg od miesiąca…” i pokazuje, co robić w międzyczasie. Rozdział III trwa od września do stycznia, IV od lutego do maja.
+- **Los klucza** z pierwszego roku wybiera pierwszą scenę rozdziału III. Każde zakończenie rozdziału III otwiera IV.
+- **Pukającym jest Trzynasty Stróż, Osmund Wick.** Tożsamość Głosu i nadawcy listów Dracona pozostaje otwarta celowo. Test pilnuje, że żaden wybór nie używa zakazanego zaklęcia.
+- **Kiedy Osmund odejdzie**, flaga `q-ch4-empty` wycofuje sprawy, w których ktoś jeszcze puka.
+- **Ślad na różdżce** może być skutkiem wyboru w queście (`trace`), a gra mówi o tym od razu.
+- **Wyprawy drugiego roku** są w `src/trips2.ts` i mają ten sam kształt co pierwsze. Nie wykluczają się nawzajem.
+- **Kontrakt questów nie jest jeszcze zamrożony.** `npm run freeze:quests` uruchamiamy przy publikacji, żeby do tego czasu można było poprawiać wybory.
