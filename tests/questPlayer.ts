@@ -1,10 +1,11 @@
 /** Postacie do testów questów: rozwinięta i ustawiona pod konkretny warunek. */
 import {SUBJECT_IDS} from '../src/curriculum';
-import {ATTRS,SPELLS,type Attribute,type SpellId} from '../src/data';
+import {permitted,placeShut} from '../src/travel';
+import {ATTRS,SPELLS,type Attribute,type Location,type SpellId} from '../src/data';
 import {POTION_IDS,addPotion} from '../src/craft';
 import {darkOf} from '../src/darkArts';
 import {ensureSchool} from '../src/education';
-import {maxHP,maxMana,type Player} from '../src/engine';
+import {maxHP,maxMana,move,type Player} from '../src/engine';
 import {mentorOf,type MentorId} from '../src/mentors';
 import {questOf,type Condition,type Quest} from '../src/quests';
 import {changeRelation,relationOf,RELATION_KEYS,type Acquaintance} from '../src/social';
@@ -13,6 +14,10 @@ import {RULES,SCHOOL_YEAR} from '../src/spellcraft';
 export function grown(source:Player):Player{
  const p=structuredClone(source);p.level=12;for(const a of Object.keys(ATTRS) as Attribute[])p.attrs[a]=7;for(const s of Object.keys(SPELLS) as SpellId[])if(RULES[s].yearMin<=SCHOOL_YEAR)p.spells[s]=60;
  const school=ensureSchool(p);for(const s of SUBJECT_IDS)school.subjects={...school.subjects,[s]:{...school.subjects[s],lessons:5,knowledge:80,practice:s==='history'?0:80}};for(const k of POTION_IDS)addPotion(p,k,5);p.hp=maxHP(p);p.mana=maxMana(p);return p;
+}
+/** Idzie na miejsce. Jeśli jest zamknięte, czeka na porę, w której się otwiera. */
+export function reach(p:Player,l:Location):Player{
+ if(placeShut(p,l)===null)return move(p,l);const q=structuredClone(p);if(l==='village'&&!permitted(q))q.flags.push('permit-home');for(let i=0;placeShut(q,l)!==null&&i<30;i++)q.time++;return move(q,l);
 }
 /** Doprowadza postać do stanu, w którym warunek jest spełniony. Z `any` wybiera wskazaną gałąź. */
 export function satisfy(p:Player,c:Condition,branch=0):void{

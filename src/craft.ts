@@ -10,13 +10,13 @@ import {ORDERS,type OrderEffects,type OrderId} from './orders';
 import {changeRelation,nameOf,type Acquaintance} from './social';
 /** Identyfikatory składników, eliksirów, rzeczy i zamówień trafiają do zapisów. Nie zmieniaj ich znaczenia. */
 export const INGREDIENTS={
- mallow:{name:'Ślaz',price:2,from:['greenhouse','court']},
+ mallow:{name:'Ślaz',price:2,from:['greenhouse','court','lake']},
  ginger:{name:'Imbir',price:2,from:['greenhouse']},
- nettle:{name:'Pokrzywa',price:2,from:['court']},
- quills:{name:'Kolce jeżozwierza',price:3,from:['dungeon']},
+ nettle:{name:'Pokrzywa',price:2,from:['court','forest']},
+ quills:{name:'Kolce jeżozwierza',price:3,from:['dungeon','forest']},
  dittany:{name:'Dyptam',price:4,from:['greenhouse']},
  valerian:{name:'Waleriana',price:4,from:['greenhouse']},
- lavender:{name:'Lawenda',price:3,from:['greenhouse','court']},
+ lavender:{name:'Lawenda',price:3,from:['greenhouse','court','lake']},
  moonstone:{name:'Kamień księżycowy',price:6,from:[]},
  bezoar:{name:'Bezoar',price:7,from:[]}
 } as const satisfies Record<string,{name:string;price:number;from:readonly Location[]}>;

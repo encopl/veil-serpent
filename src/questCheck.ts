@@ -11,7 +11,7 @@ import {SPEC_IDS} from './specializations';
 import {TALENT_IDS} from './talents';
 import type {Condition,Quest,QuestEffects} from './quests';
 /** Flagi ustawiane poza questami, do których treść może się odwoływać. Test pilnuje, że każdą ustawia kod gry. */
-export const STORY_FLAGS=['reported','peaceful','shadow-defeated','council-truth','council-secret','chapter2-truth','chapter2-secret','chapter2-friend','house-virtue','house-temptation','dark-used','dark-exposed','detention-served','dorian-letter','second-sign','sentinel-name','rook-hint','library-arson','knot-rook','knot-alone','knot-friends','knot-done','knot-sealed','knot-shared','knot-kept','duel-win','tour-won','mentor-graduate','runes-read'] as const;
+export const STORY_FLAGS=['reported','peaceful','shadow-defeated','council-truth','council-secret','chapter2-truth','chapter2-secret','chapter2-friend','house-virtue','house-temptation','dark-used','dark-exposed','detention-served','dorian-letter','second-sign','sentinel-name','rook-hint','library-arson','knot-rook','knot-alone','knot-friends','knot-done','knot-sealed','knot-shared','knot-kept','duel-win','tour-won','mentor-graduate','runes-read','permit-home','permit-teacher','permit-secret'] as const;
 export const LIMITS={title:40,choice:45,desc:60,text:[200,600],result:[100,350]} as const;
 /** Najwięcej punktów domu, jakie może dać jedna droga przez quest. */
 export const MAX_PATH_POINTS=10;
@@ -69,7 +69,7 @@ export function questProblems(quests:readonly Quest[]):string[]{
   const known=(at:string,t:unknown)=>{if(typeof t!=='string'||!(t.startsWith('end:')?ends.has(t.slice(4)):steps.has(t)))say(at,'nieznane przejście '+String(t))};
   const roots=[q.first,...(q.entries??[]).map(e=>e.step)];roots.forEach(r=>{if(!steps.has(r))say(q.id,'nieznana pierwsza scena '+r)});(q.entries??[]).forEach((e,i)=>{extra(q.id+' entries['+i+']',e,['when','step']);condition(q.id+' entries['+i+']',e.when)});
   for(const s of q.steps){
-   const at=q.id+'/'+s.id;extra(at,s,DATA_KEYS.step);if(!Object.hasOwn(LOCATIONS,s.location))say(at,'nieznana lokacja '+s.location);if(s.location==='crypt'&&!((q.start.stageMin??0)>=3))say(at,'krypta wymaga stageMin 3');
+   const at=q.id+'/'+s.id;extra(at,s,DATA_KEYS.step);if(!Object.hasOwn(LOCATIONS,s.location))say(at,'nieznana lokacja '+s.location);if(s.location==='crypt'&&!((q.start.stageMin??0)>=3))say(at,'krypta wymaga stageMin 3');if(['village','forest','lake'].includes(s.location)&&!((q.start.stageMin??0)>=1))say(at,'miejsce poza zamkiem wymaga stageMin 1');if(s.location==='village'&&!((q.start.monthFrom??0)>=1))say(at,'Hogsmeade wymaga monthFrom 1');
    text(at+' title',s.title,LIMITS.title);text(at+' text',s.text,LIMITS.text[1],LIMITS.text[0]);s.variants?.forEach((v,i)=>{extra(at+' variant '+i,v,['when','text']);condition(at+' variant '+i,v.when);text(at+' variant '+i,v.text,LIMITS.text[1],LIMITS.text[0]);if(strict&&v.text.includes(s.text.slice(0,120)))say(at+' variant '+i,'powtarza tekst sceny zamiast go zastąpić')});
    if(s.choices.length<2||s.choices.length>(strict?4:5))say(at,'liczba wyborów: '+s.choices.length);if(!s.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.fight))say(at,'brak wyboru bez warunków');
    s.choices.forEach((c,i)=>{const w=at+' wybór '+i;extra(w,c,DATA_KEYS.choice);text(w+' title',c.title,LIMITS.choice);text(w+' desc',c.desc,LIMITS.desc);text(w+' result',c.result,LIMITS.result[1],LIMITS.result[0]);if(c.need)condition(w,c.need);effects(w,q,c.effects);
