@@ -20,7 +20,7 @@ Wybór czynności → koszt czasu i zasobów → decyzja lub wyzwanie → skutki
 |---|---|---|
 | 0.1 | Samodzielny rozdział I, silnik, zapisy i PWA | ukończenie rozdziału, alternatywne rozwiązania, restart i offline |
 | 0.2 | Rozdział II, reputacja, unikalne zdarzenia domów, nauka zaklęć użytkowych | walidacja warunków, co najmniej 3 spójne drogi do finału |
-| 0.3 | Kalendarz szkolny, plan lekcji, egzaminy, rozwój umiejętności | konsekwencje wyboru zajęć, żadnych timerów rzeczywistych |
+| 0.3 (wdrożone) | Kalendarz szkolny, plan lekcji, egzaminy, rozwój umiejętności | konsekwencje wyboru zajęć, żadnych timerów rzeczywistych |
 | 0.4 | Specjalizacje, talenty, rozszerzenie walki i kontr | symulacje balansu i różnorodność rozwiązań |
 | 0.5 | Ekonomia, alchemia, ekwipunek, zdobywanie składników | ograniczenie nadużyć, testy progresji zasobów |
 | 0.6 | Rozdziały III–IV, mentorzy, tajemnice i reputacja frakcji | skutki wcześniejszych wydarzeń i alternatywne zakończenia |
@@ -31,7 +31,36 @@ Wybór czynności → koszt czasu i zasobów → decyzja lub wyzwanie → skutki
 Zapis jest osobną strukturą danych z polem schema. Import nie nadpisuje istniejącej postaci (nowe ID). Dexie zapisuje transakcyjnie pojedynczy stan. Kolejne wersje wprowadzą jawne migratory 1→2 itd. Przy zmianach wykonanie kopii przed migracją i test odczytu starych zapisów. Zmiany w treściach nie mogą zmieniać stabilnych identyfikatorów.
 
 ## 6. Status projektu
-0.2 — dwa grywalne rozdziały, nie kampania. Architektura silnika oddzielona od UI i zapisu; system narracji, ekwipunku i walki wymaga rozdzielenia na moduły w następnym etapie. Oprawa artystyczna wykorzystuje autorskie wygenerowane ilustracje i znaki, nie istniejące zasoby licencjonowanego uniwersum.
+0.3 — dwa rozdziały i fundament nauki w roku I, nie kampania. Architektura silnika oddzielona od UI i zapisu; system narracji, ekwipunku i walki wymaga rozdzielenia na moduły w następnym etapie. Oprawa artystyczna wykorzystuje autorskie wygenerowane ilustracje i znaki, nie istniejące zasoby licencjonowanego uniwersum.
 
 ## 7. Decyzje 0.2
-Nazwy kanoniczne są w lore.ts. Klucze danych 0.1 pozostają stabilne, co zapewnia wczytanie starych zapisów; nowe etapy 6–10 rozszerzają historię. Punkty domu są osobistym wkładem, nie pełnym rankingiem Pucharu Domów. Reputacja jest pochodną pamięci świata i relacji. Konsekwencja użycia Crucio rozlicza się raz przy rozpoczęciu drugiego rozdziału. Samo poznanie zaklęcia nie powoduje szlabanu. Wykryte użycie obniża punkty domu i zaufanie, a szlaban ogranicza legalny dostęp do dokumentów. Zaklęcia użytkowe mają rzeczywiste działania fabularne.
+Nazwy kanoniczne są w lore.ts. Klucze danych 0.1 pozostają stabilne, co zapewnia wczytanie starych zapisów; nowe etapy 6–10 rozszerzają historię. Punkty domu są osobistym wkładem; od 0.3 zasilają tabelę Pucharu Domów. Reputacja jest pochodną pamięci świata i relacji. Konsekwencja użycia Crucio rozlicza się raz przy rozpoczęciu drugiego rozdziału. Samo poznanie zaklęcia nie powoduje szlabanu. Wykryte użycie obniża punkty domu i zaufanie, a szlaban ogranicza legalny dostęp do dokumentów. Zaklęcia użytkowe mają rzeczywiste działania fabularne.
+
+## 8. Decyzje 0.3
+
+### Kalendarz
+`calendar(time)` jest czystą funkcją istniejącego licznika. Dzień ma 4 pory, tydzień 7 dni, a jeden tydzień fabularny reprezentuje jeden miesiąc, więc rok od września do czerwca to 70 dni (280 pór). Pełny kalendarz rzeczywisty wymagałby ponad 1000 czynności i zmuszałby do grindu. Po czerwcu trwa sesja przedłużona: nic się nie blokuje. Nawigacja jest darmowa, a czekanie jest świadomą czynnością z podanym kosztem.
+
+### Nauka
+| Czynność | Koszt | Efekt |
+|---|---|---|
+| Lekcja | 1 pora | wiedza 6 + 10 (trafna odpowiedź) lub 4 (błędna), praktyka 4, 8 PD, 1 punkt domu za trafną odpowiedź |
+| … ćwiczenie | 3 EM | praktyka +16 i 2 punkty przy cesze 3/4/5+ (lekcja 1/2/3), inaczej +9 |
+| … pomoc | – | wiedza +4, praktyka +12 i 1 punkt przy empatii 5+ lub zaufaniu 4+, inaczej +7; relacja +1; niedostępna przy strachu 4+ |
+| … notatki | – | wiedza +14 przy intelekcie 5+, inaczej +10; praktyka +2 |
+| Nadrobienie | 2 pory | wiedza 8, praktyka 3, 4 PD, bez punktów domu; wieczorem lub w weekend |
+| Nauka własna / ćwiczenia | 1 pora (ćwiczenia 4 EM) | 8, 6, 4, 2, potem 1; limit 40 + 20 za każdą lekcję; bez PD i punktów |
+
+Historia Magii nie ma praktyki: jej podejścia rozwijają wiedzę (źródła +14/+8, pomoc +11/+7). Intelekt 5+ odrzuca jedną błędną odpowiedź na lekcji. Nic nie jest losowe.
+
+### Egzaminy
+Sesje: środa wieczorem, sobota do popołudnia. Teoria wymaga wiedzy 35+ w 4 przedmiotach, praktyka 30+ w 3. Teoria: 10 punktów za odpowiedź i 40% średniej wiedzy. Praktyka: trzy stacje, każda to pomysł (3–15), umiejętność (0–8) i praktyka (0–12). Progi: W 85, P 70, Z 50, N 35, O 20, T 0. Nagrody za W/P/Z: 15/10/5 punktów domu, 40/30/20 PD, reputacja nauczycieli +3/+2/+1; ocena niezaliczona daje −1 do czasu poprawy. Liczy się najlepszy wynik, a poprawa dopłaca tylko różnicę. Zaliczenie otwiera jednorazowe seminarium.
+
+### Puchar Domów
+Wynik innych uczniów każdego domu jest deterministyczną funkcją tożsamości postaci, domu i dnia, z tym samym rozkładem dla wszystkich: 2–10 punktów w dzień szkolny, 10% szans na −10, a co sobotę 20 punktów dla jednego domu. Ziarno nie używa id, bo import je zmienia. Wynik domu gracza to suma innych uczniów i osobistego wkładu. W dniu 71 wynik jest zamrażany i nagradzany raz (20 PD, 10 sykli).
+
+### Jednorazowość i zapis
+Punkty z nauki mieszczą się w `school.ledger` pod stałymi kluczami, które są nadpisywane, nie sumowane. Flagi 0.2 (`lesson`, `utility-lesson`, `library-study`) dają wiedzę i praktykę wyliczaną przy odczycie, bez zapisywania, więc nie mogą zostać naliczone dwa razy. Pole `Player.school` jest opcjonalne: schema=1 i schemat Dexie 1 pozostają bez zmian, a stary zapis jest modyfikowany dopiero po pierwszej czynności szkolnej. Trwająca lekcja lub egzamin jest częścią zapisu i blokuje inne czynności tak jak pojedynek.
+
+### Zaklęcia
+Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi. Incendio pozwala rozłożyć obrażenia w czasie i rozwiązać stację z Diabelskimi Sidłami. Episkey można teraz poznać także na Zielarstwie, więc wybór innej drogi niż pomoc Mirze nie zamyka leczenia.

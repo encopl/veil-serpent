@@ -1,8 +1,10 @@
 import {schoolStatus,houseEvent} from './school';
-import {ATTRS,MORALS,HOUSES,ORIGINS,WANDS,SPELLS,ITEMS,type Attribute,type Moral,type House,type Origin,type Wand,type Npc,type Location,type SpellId,type Item} from './data';
+import {ensureCup} from './cup';
+import {schoolAct,validateSchool,type SchoolRecord} from './education';
+import {ATTRS,MORALS,HOUSES,ORIGINS,WANDS,SPELLS,ITEMS,LOCATIONS,type Attribute,type Moral,type House,type Origin,type Wand,type Npc,type Location,type SpellId,type Item} from './data';
 export type Relation={trust:number;respect:number;fear:number};
-export type Combat={hp:number;max:number;turn:number;intent:'strike'|'charge'|'guard';guard:boolean;log:string[];kind:'duel'|'shadow'};
-export type Player={schema:1;id:string;name:string;portrait:number;house:House;origin:Origin;wand:Wand;level:number;xp:number;points:number;attrs:Record<Attribute,number>;morals:Record<Moral,number>;rels:Record<Npc,Relation>;hp:number;mana:number;coins:number;time:number;location:Location;stage:number;route:'none'|'honest'|'secret'|'shadow';flags:string[];spells:Partial<Record<SpellId,number>>;items:Partial<Record<Item,number>>;combat:Combat|null;journal:string[];updated:number};
+export type Combat={hp:number;max:number;turn:number;intent:'strike'|'charge'|'guard';guard:boolean;log:string[];kind:'duel'|'shadow';burn?:number};
+export type Player={schema:1;id:string;name:string;portrait:number;house:House;origin:Origin;wand:Wand;level:number;xp:number;points:number;attrs:Record<Attribute,number>;morals:Record<Moral,number>;rels:Record<Npc,Relation>;hp:number;mana:number;coins:number;time:number;location:Location;stage:number;route:'none'|'honest'|'secret'|'shadow';flags:string[];spells:Partial<Record<SpellId,number>>;items:Partial<Record<Item,number>>;combat:Combat|null;journal:string[];updated:number;/** Od 0.3.0. Brak pola oznacza zapis sprzed 0.3.0 lub postać, która nie zaczęła nauki. */school?:SchoolRecord};
 export const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
 export const maxHP=(p:Player)=>36+p.attrs.resolve*3;
 export const maxMana=(p:Player)=>24+p.attrs.control*3;
@@ -13,17 +15,24 @@ export function createPlayer(o:{name:string;portrait:number;house:House;origin:O
  const p:Player={schema:1,id:crypto.randomUUID(),name:o.name.trim().slice(0,40)||'Nowicjusz',portrait:o.portrait,house:o.house,origin:o.origin,wand:o.wand,level:1,xp:0,points:0,attrs,morals:Object.fromEntries(Object.keys(MORALS).map(k=>[k,0])) as Player['morals'],rels:{mira:{trust:0,respect:0,fear:0},dorian:{trust:0,respect:0,fear:0},warden:{trust:0,respect:0,fear:0}},hp:0,mana:0,coins:25,time:0,location:'hall',stage:0,route:'none',spells:{spark:0,ward:0,light:0},flags:[],items:{robe:1,tonic:1},combat:null,journal:['Przybycie do Hogwartu.'],updated:Date.now()};
  const firstRelation:Record<House,Npc>={veyr:'dorian',aster:'dorian',thorn:'warden',sol:'mira'};p.rels[firstRelation[p.house]].respect=1;p.hp=maxHP(p);p.mana=maxMana(p);return p;
 }
-function xp(p:Player,v:number){p.xp+=v;while(p.xp>=xpNeed(p)){p.xp-=xpNeed(p);p.level++;p.points+=2;p.journal.unshift('Osiągnięto poziom '+p.level+'.');}}
-function note(p:Player,s:string){p.journal.unshift(s);p.journal=p.journal.slice(0,60)}
-function moral(p:Player,k:Moral,v:number){p.morals[k]=clamp(p.morals[k]+v,-20,20)}
-function rel(p:Player,n:Npc,k:keyof Relation,v:number){p.rels[n][k]=clamp(p.rels[n][k]+v,-20,20)}
-function step(p:Player,t=1){p.time+=t;p.updated=Date.now()}
-function flag(p:Player,k:string){if(!p.flags.includes(k))p.flags.push(k)}
-function learn(p:Player,k:SpellId){if(p.spells[k]===undefined){p.spells[k]=0;note(p,'Poznano: '+SPELLS[k].name)}}
+export function xp(p:Player,v:number){p.xp+=v;while(p.xp>=xpNeed(p)){p.xp-=xpNeed(p);p.level++;p.points+=2;p.journal.unshift('Osiągnięto poziom '+p.level+'.');}}
+export function note(p:Player,s:string){p.journal.unshift(s);p.journal=p.journal.slice(0,60)}
+export function moral(p:Player,k:Moral,v:number){p.morals[k]=clamp(p.morals[k]+v,-20,20)}
+export function rel(p:Player,n:Npc,k:keyof Relation,v:number){p.rels[n][k]=clamp(p.rels[n][k]+v,-20,20)}
+export function step(p:Player,t=1){p.time+=t;p.updated=Date.now()}
+export function flag(p:Player,k:string){if(!p.flags.includes(k))p.flags.push(k)}
+export function learn(p:Player,k:SpellId){if(p.spells[k]===undefined){p.spells[k]=0;note(p,'Poznano: '+SPELLS[k].name)}}
 export function clock(p:Player){return {day:Math.floor(p.time/4)+1,period:['Poranek','Południe','Popołudnie','Wieczór'][p.time%4]}}
-export function move(p:Player,l:Location){if(p.combat||(!p.flags.includes('crypt-open')&&l==='crypt'))return p;const q=clone(p);q.location=l;return q}
+export const busy=(p:Player)=>!!p.combat||!!p.school?.active;
+export function move(p:Player,l:Location){if(busy(p)||(!p.flags.includes('crypt-open')&&l==='crypt'))return p;const q=clone(p);q.location=l;if(q.school)q.school.report=null;return q}
+/** Rozstrzyga Puchar Domów po każdej czynności, która przesunęła czas. */
+const settle=(before:Player,after:Player)=>{if(after!==before)ensureCup(after);return after};
 export function act(p:Player,a:string):Player{
- if(p.combat)return p;const q=clone(p);
+ if(a.startsWith('school:')){const q=clone(p);return schoolAct(q,a)?settle(p,q):p}
+ return settle(p,storyAct(p,a));
+}
+function storyAct(p:Player,a:string):Player{
+ if(busy(p))return p;const q=clone(p);
  switch(a){
  case 'welcome':if(q.stage!==0||q.location!=='hall')return p;q.stage=1;step(q);xp(q,8);note(q,'Profesor Rook polecił Ci zbadać zaginioną księgę.');break;
  case 'mira':if(q.stage!==1||q.location!=='library')return p;q.route='honest';q.stage=2;moral(q,'compassion',3);moral(q,'honesty',2);rel(q,'mira','trust',4);rel(q,'warden','respect',2);learn(q,'mend');xp(q,14);step(q);note(q,'Pomogłeś Mirze i usłyszałeś o tajemniczej runie.');break;
@@ -57,9 +66,9 @@ export function act(p:Player,a:string):Player{
  default:return p;
  }return q;
 }
-export function train(p:Player,k:SpellId){if(p.combat||p.location!=='court'||k==='veil'||p.spells[k]===undefined||p.mana<SPELLS[k].cost||p.spells[k]===100)return p;const q=clone(p);q.mana-=SPELLS[k].cost;q.spells[k]=clamp((q.spells[k]||0)+10,0,100);step(q);return q}
+export function train(p:Player,k:SpellId){if(busy(p)||p.location!=='court'||k==='veil'||p.spells[k]===undefined||p.mana<SPELLS[k].cost||p.spells[k]===100)return p;const q=clone(p);q.mana-=SPELLS[k].cost;q.spells[k]=clamp((q.spells[k]||0)+10,0,100);step(q);return settle(p,q)}
 export function spend(p:Player,k:Attribute){if(p.combat||p.points<1)return p;const q=clone(p);q.points--;q.attrs[k]++;return q}
-export function startCombat(p:Player,kind:'duel'|'shadow'){if(p.combat||p.hp<1||(kind==='duel'&&p.location!=='court')||(kind==='shadow'&&(p.location!=='crypt'||p.stage!==4)))return p;const q=clone(p),hp=kind==='duel'?24:q.flags.includes('reported')?30:40;q.combat={hp,max:hp,turn:1,intent:'charge',guard:false,log:[kind==='duel'?'Dorian unosi różdżkę.':'Cień wyłania się za pieczęcią.'],kind};return q}
+export function startCombat(p:Player,kind:'duel'|'shadow'){if(busy(p)||p.hp<1||(kind==='duel'&&p.location!=='court')||(kind==='shadow'&&(p.location!=='crypt'||p.stage!==4)))return p;const q=clone(p),hp=kind==='duel'?24:q.flags.includes('reported')?30:40;q.combat={hp,max:hp,turn:1,intent:'charge',guard:false,log:[kind==='duel'?'Dorian unosi różdżkę.':'Cień wyłania się za pieczęcią.'],kind};return q}
 export type BattleAction=SpellId|'focus';
 export function battle(p:Player,a:BattleAction){if(!p.combat)return p;if(a!=='focus'&&(p.spells[a]===undefined||!SPELLS[a].combat||(a==='veil'&&p.combat.kind==='duel')||p.mana<SPELLS[a].cost))return p;const q=clone(p),c=q.combat!;let damage=0,shield=0,interrupt=false;
  if(a==='focus'){q.mana=clamp(q.mana+9,0,maxMana(q));shield=2;c.log.unshift('Skupienie odzyskuje energię.')}
@@ -69,13 +78,16 @@ export function battle(p:Player,a:BattleAction){if(!p.combat)return p;if(a!=='fo
  if(a==='bind'){damage=3+mastery;interrupt=c.intent==='charge'}
  if(a==='mend')q.hp=clamp(q.hp+10+q.attrs.empathy+mastery,0,maxHP(q));
  if(a==='silence'){damage=2+mastery;interrupt=c.intent==='charge'||c.intent==='strike'}
+ if(a==='dispel')damage=c.intent==='guard'?7+q.attrs.control+mastery:2+mastery;
+ if(a==='flame'){damage=3+q.attrs.power+mastery;if(c.intent!=='guard')c.burn=3}
  if(a==='veil'){flag(q,'dark-used');damage=13+q.attrs.power+mastery;moral(q,'power',1);moral(q,'cruelty',1);rel(q,'warden','trust',-1);}
- if(c.intent==='guard')damage=Math.floor(damage/2);c.hp=clamp(c.hp-damage,0,c.max);c.log.unshift(SPELLS[a].name+(damage?' • '+damage+' obrażeń.':'.'));
+ if(c.intent==='guard'&&a!=='dispel')damage=Math.floor(damage/2);c.hp=clamp(c.hp-damage,0,c.max);c.log.unshift(SPELLS[a].name+(damage?' • '+damage+' obrażeń.':'.'));
  }
- if(c.hp===0){note(q,c.kind==='shadow'?'Pokonano Cień pieczęci.':'Zwycięstwo w pojedynku.');if(c.kind==='shadow'){q.stage=5;xp(q,35);flag(q,'shadow-defeated')}else if(!q.flags.includes('duel-win')){xp(q,15);flag(q,'duel-win');rel(q,'dorian','respect',3)}q.combat=null;step(q);return q}
+ if(c.burn){if(!(a==='flame'&&c.burn===3)&&c.hp>0){c.hp=clamp(c.hp-3,0,c.max);c.log.unshift('Oparzenie zadaje 3 obrażenia.')}c.burn--}
+ if(c.hp===0){note(q,c.kind==='shadow'?'Pokonano Cień pieczęci.':'Zwycięstwo w pojedynku.');if(c.kind==='shadow'){q.stage=5;xp(q,35);flag(q,'shadow-defeated')}else if(!q.flags.includes('duel-win')){xp(q,15);flag(q,'duel-win');rel(q,'dorian','respect',3)}q.combat=null;step(q);return settle(p,q)}
  let hit=interrupt?0:c.intent==='charge'?13:c.intent==='strike'?7:2;if(c.kind==='shadow')hit+=interrupt?0:2;hit=Math.max(0,hit-shield);q.hp=clamp(q.hp-hit,0,maxHP(q));c.log.unshift(interrupt?'Przerwano atak przeciwnika.':'Przeciwnik zadaje '+hit+' obrażeń.');
- if(!q.hp){note(q,'Porażka. Nauczyciele sprowadzili Cię do komnaty.');q.location='dorm';q.hp=Math.ceil(maxHP(q)/2);q.mana=Math.ceil(maxMana(q)/2);q.combat=null;step(q);return q}
+ if(!q.hp){note(q,'Porażka. Nauczyciele sprowadzili Cię do komnaty.');q.location='dorm';q.hp=Math.ceil(maxHP(q)/2);q.mana=Math.ceil(maxMana(q)/2);q.combat=null;step(q);return settle(p,q)}
  c.turn++;c.intent=(['charge','strike','guard'] as const)[(c.turn-1)%3];c.log=c.log.slice(0,8);return q
 }
 export function ending(p:Player){if(p.stage<5)return '';if(p.route==='shadow')return 'Piętno Głosu: Hogwart jest bezpieczny, ale cień rozpoznał Twoją ambicję. Mira coraz mniej ufa Twoim zamiarom.';if(p.flags.includes('peaceful'))return 'Opiekun pieczęci: tajemnica ustąpiła dzięki wiedzy i opanowaniu, nie sile.';if(p.flags.includes('reported'))return 'Strażnik Hogwartu: Rook dostrzega w Tobie odpowiedzialnego czarodzieja.';return 'Nosiciel sekretu: nikt poza Tobą nie zna pełnej prawdy. Odłam nadal czeka.'}
-export function validateSave(x:unknown):x is Player{if(!x||typeof x!=='object')return false;const p=x as Player;const finite=(v:unknown)=>typeof v==='number'&&Number.isFinite(v);return p.schema===1&&typeof p.id==='string'&&p.id.length>0&&typeof p.name==='string'&&p.name.trim().length>0&&p.name.length<=40&&Object.hasOwn(HOUSES,p.house)&&Object.hasOwn(ORIGINS,p.origin)&&Object.hasOwn(WANDS,p.wand)&&Number.isInteger(p.stage)&&p.stage>=0&&p.stage<=10&&Number.isInteger(p.level)&&p.level>0&&[p.xp,p.points,p.hp,p.mana,p.coins,p.time,p.updated,p.portrait].every(v=>finite(v)&&Number.isInteger(v)&&v>=0)&&p.portrait<=3&&!!p.attrs&&Object.keys(ATTRS).every(k=>finite(p.attrs[k as Attribute]))&&!!p.morals&&Object.keys(MORALS).every(k=>finite(p.morals[k as Moral]))&&!!p.rels&&['mira','dorian','warden'].every(k=>p.rels[k as Npc]&&(['trust','respect','fear'] as const).every(v=>finite(p.rels[k as Npc][v])&&Math.abs(p.rels[k as Npc][v])<=20))&&Array.isArray(p.flags)&&p.flags.every(v=>typeof v==='string')&&Array.isArray(p.journal)&&p.journal.every(v=>typeof v==='string')&&!!p.spells&&Object.entries(p.spells).every(([k,v])=>Object.hasOwn(SPELLS,k)&&finite(v)&&Number.isInteger(v)&&v>=0&&v<=100)&&!!p.items&&Object.entries(p.items).every(([k,v])=>Object.hasOwn(ITEMS,k)&&finite(v)&&Number.isInteger(v)&&v>=0)&&(!p.combat||(['duel','shadow'].includes(p.combat.kind)&&['strike','charge','guard'].includes(p.combat.intent)&&[p.combat.hp,p.combat.max,p.combat.turn].every(finite)&&Array.isArray(p.combat.log)))&&['hall','library','court','crypt','dorm'].includes(p.location)&&['none','honest','secret','shadow'].includes(p.route)}
+export function validateSave(x:unknown):x is Player{if(!x||typeof x!=='object')return false;const p=x as Player;const finite=(v:unknown)=>typeof v==='number'&&Number.isFinite(v);return p.schema===1&&typeof p.id==='string'&&p.id.length>0&&typeof p.name==='string'&&p.name.trim().length>0&&p.name.length<=40&&Object.hasOwn(HOUSES,p.house)&&Object.hasOwn(ORIGINS,p.origin)&&Object.hasOwn(WANDS,p.wand)&&Number.isInteger(p.stage)&&p.stage>=0&&p.stage<=10&&Number.isInteger(p.level)&&p.level>0&&[p.xp,p.points,p.hp,p.mana,p.coins,p.time,p.updated,p.portrait].every(v=>finite(v)&&Number.isInteger(v)&&v>=0)&&p.portrait<=3&&!!p.attrs&&Object.keys(ATTRS).every(k=>finite(p.attrs[k as Attribute]))&&!!p.morals&&Object.keys(MORALS).every(k=>finite(p.morals[k as Moral]))&&!!p.rels&&['mira','dorian','warden'].every(k=>p.rels[k as Npc]&&(['trust','respect','fear'] as const).every(v=>finite(p.rels[k as Npc][v])&&Math.abs(p.rels[k as Npc][v])<=20))&&Array.isArray(p.flags)&&p.flags.every(v=>typeof v==='string')&&Array.isArray(p.journal)&&p.journal.every(v=>typeof v==='string')&&!!p.spells&&Object.entries(p.spells).every(([k,v])=>Object.hasOwn(SPELLS,k)&&finite(v)&&Number.isInteger(v)&&v>=0&&v<=100)&&!!p.items&&Object.entries(p.items).every(([k,v])=>Object.hasOwn(ITEMS,k)&&finite(v)&&Number.isInteger(v)&&v>=0)&&(!p.combat||(['duel','shadow'].includes(p.combat.kind)&&['strike','charge','guard'].includes(p.combat.intent)&&[p.combat.hp,p.combat.max,p.combat.turn].every(finite)&&Array.isArray(p.combat.log)&&(p.combat.burn===undefined||(Number.isInteger(p.combat.burn)&&p.combat.burn>=0&&p.combat.burn<=3))))&&Object.hasOwn(LOCATIONS,p.location)&&(p.school===undefined||validateSchool(p.school))&&!(p.combat&&p.school?.active)&&['none','honest','secret','shadow'].includes(p.route)}

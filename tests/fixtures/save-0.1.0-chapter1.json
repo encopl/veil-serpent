@@ -1,0 +1,89 @@
+{
+  "format": "veil-save",
+  "version": 1,
+  "player": {
+    "schema": 1,
+    "id": "00000000-0000-4000-8000-000000000010",
+    "name": "Edda Thorne",
+    "portrait": 0,
+    "house": "thorn",
+    "origin": "ancient",
+    "wand": "willow",
+    "level": 2,
+    "xp": 59,
+    "points": 2,
+    "attrs": {
+      "power": 3,
+      "control": 4,
+      "mind": 3,
+      "resolve": 6,
+      "empathy": 3,
+      "perception": 3
+    },
+    "morals": {
+      "compassion": 3,
+      "ambition": 0,
+      "honesty": 5,
+      "loyalty": 0,
+      "cruelty": 0,
+      "law": 2,
+      "power": 0,
+      "sacrifice": 2
+    },
+    "rels": {
+      "mira": {
+        "trust": 4,
+        "respect": 0,
+        "fear": 0
+      },
+      "dorian": {
+        "trust": 0,
+        "respect": 0,
+        "fear": 0
+      },
+      "warden": {
+        "trust": 5,
+        "respect": 3,
+        "fear": 0
+      }
+    },
+    "hp": 54,
+    "mana": 36,
+    "coins": 37,
+    "time": 6,
+    "location": "crypt",
+    "stage": 5,
+    "route": "honest",
+    "spells": {
+      "spark": 0,
+      "ward": 0,
+      "light": 0,
+      "mend": 0,
+      "bind": 0
+    },
+    "flags": [
+      "lesson",
+      "crypt-open",
+      "reported",
+      "peaceful"
+    ],
+    "items": {
+      "robe": 1,
+      "tonic": 1
+    },
+    "combat": null,
+    "journal": [
+      "Pieczęć zamknięta dzięki zrozumieniu wzoru.",
+      "Powiadomiono Mistrza Rooka o niebezpieczeństwie. Osłabił pieczęć.",
+      "Znak z biblioteki otworzył zejście pod wieżą.",
+      "Osiągnięto poziom 2.",
+      "Ukończono lekcję kontroli.",
+      "Poznano: Vinculum",
+      "Pomogłeś Mirze i usłyszałeś o tajemniczej runie.",
+      "Poznano: Sano",
+      "Mistrz Rook polecił Ci zbadać zaginioną księgę.",
+      "Przybycie do Akademii Mglistego Przylądka."
+    ],
+    "updated": 1766700000000
+  }
+}
