@@ -129,7 +129,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Za dużo obowiązków",
-          "text": "Percy ma listę osób do dyżuru, na której Fred i George zamienili dwa nazwiska bez zapytania. Nie jest pewien, czy był to dowcip, czy próba pomocy przeciążonemu uczniowi. Chce przywrócić porządek, ale nie zamierza krzyczeć na rodzeństwo przy wszystkich.",
+          "text": "Lista dyżurów Percy’ego ma dwie rubryki za dużo i dwa cudze charaktery pisma, które zna od urodzenia. Fred i George zamienili nazwiska. „Może to dowcip”, mówi Percy i poprawia odznakę. „A może ktoś był zmęczony, a oni nie umieją tego powiedzieć normalnie”. Widać, że boi się obu odpowiedzi.",
           "choices": [
             {
               "title": "Zaproponuj rozmowę z zainteresowanymi",
@@ -142,6 +142,17 @@
               "desc": "Zabezpiecz obowiązki przed chaosem",
               "result": "Percy przywraca uzgodnione terminy, a zainteresowani mogą zgłosić dobrowolne zamiany. Fred i George nie mają prawa wpisywać innych bez pytania.",
               "next": "end:rules"
+            },
+            {
+              "title": "Zapytaj Percy’ego, kiedy ostatnio spał",
+              "desc": "Zauważ to, czego nie ma na liście",
+              "result": "Percy zaczyna odpowiedź trzy razy. Na liście jest jedenaście dyżurów i dziewięć ma jego nazwisko. Tych dwóch, które wykreślili bliźniacy, też. „Och”, mówi Percy i siada na schodach, z listą na kolanach.",
+              "next": "end:sleep",
+              "need": {
+                "attr": {
+                  "empathy": 4
+                }
+              }
             }
           ]
         }
@@ -164,6 +175,16 @@
           "effects": {
             "moral": {
               "law": 1
+            }
+          }
+        },
+        {
+          "id": "sleep",
+          "title": "Dwa wolne wieczory",
+          "text": "Percy śpi od siódmej do siódmej i budzi się przerażony, że świat się zawalił. Nie zawalił się. Dyżury mieli Fred i George, w odznakach z tektury, i nikt nie śmiał biegać. Percy sprawdza ich raport dwa razy. Nie znajduje błędu i chowa go do kufra.",
+          "effects": {
+            "moral": {
+              "compassion": 1
             }
           }
         }
@@ -243,7 +264,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Miejsce przy stole",
-          "text": "Ginny pokazuje Ci koniec stołu, przy którym po wspólnym ćwiczeniu pokłócili się Ron i Cho. Nie chodzi właściwie o siedzenie, lecz o wcześniejszą złośliwą uwagę o domu. Ginny nie chce, aby ktoś dostał zaproszenie tylko jako wymuszony gest pojednania.",
+          "text": "Na końcu stołu są trzy wolne miejsca i nikt nie chce na nich usiąść. Ron powiedział przy Cho coś głupiego o Krukonach, a Cho odpowiedziała czymś celnym o Gryfonach. Ginny pokazuje Ci tę dziurę widelcem. „Nie będę ich godzić na siłę”, zapowiada. „Ale nie będę też jadła obiadu na froncie”.",
           "choices": [
             {
               "title": "Zaproponuj wspólne neutralne miejsce",
@@ -256,6 +277,57 @@
               "desc": "Uznaj realny powód sporu",
               "result": "Ron przyznaje, że uwaga była niepotrzebna, a Cho nie musi przyjmować przeprosin publicznie. Ginny pozostawia im wybór dalszego miejsca.",
               "next": "end:amends"
+            },
+            {
+              "title": "Przesuń ławę tak, by zniknęła dziura",
+              "desc": "Wingardium Leviosa: ława, nie ludzie",
+              "result": "Ława unosi się o dłoń i opada w poprzek, między dwoma stołami. Teraz nie wiadomo, czyj to koniec. Ginny siada pośrodku i kładzie łokcie po obu stronach. „No”, mówi. „Kto się boi zupy?”",
+              "next": "s2-bench",
+              "spell": "levitate",
+              "effects": {
+                "rel": {
+                  "ginny": {
+                    "respect": 2
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2-bench",
+          "location": "hall",
+          "title": "Ława w poprzek",
+          "text": "Pierwszy siada Neville, bo nie zauważył, że coś się stało. Potem Padma, bo zauważyła. Percy mówi, że to niezgodne z ustawieniem sali, i szuka przepisu. Ron i Cho stoją po dwóch stronach z talerzami w rękach. Zupa stygnie. Ginny bardzo głośno prosi o sól, w obu kierunkach.",
+          "choices": [
+            {
+              "title": "Podaj sól Ronowi, żeby podał Cho",
+              "desc": "Droga jest krótka",
+              "result": "Solniczka idzie z rąk do rąk. Ron trzyma ją sekundę za długo. „To było głupie, co powiedziałem”, mówi do solniczki. „Było”, zgadza się Cho i siada. Dopiero potem soli, bo zupa jest naprawdę okropna.",
+              "next": "end:amends",
+              "effects": {
+                "rel": {
+                  "ginny": {
+                    "trust": 1
+                  },
+                  "ron": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zostaw ich i zacznij jeść",
+              "desc": "Nikt nie musi siadać",
+              "result": "Jecie. Ron siada po pięciu minutach, bo ręce mu zdrętwiały. Cho po sześciu. Rozmawiają wyłącznie o tym, że zupa jest okropna, i jest to rozmowa całkiem serdeczna. Percy znajduje przepis. Nie zabrania.",
+              "next": "end:bench",
+              "effects": {
+                "rel": {
+                  "ginny": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -278,6 +350,16 @@
           "effects": {
             "moral": {
               "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "bench",
+          "title": "Koniec niczyj",
+          "text": "Ława zostaje w poprzek. Raz w tygodniu ktoś ją prostuje, a następnego ranka znów stoi krzywo i Ginny niczego nie wie. Siadają tam ci, którzy się spóźnili, pokłócili albo po prostu lubią oba stoły. Zupa się nie poprawiła.",
+          "effects": {
+            "moral": {
+              "compassion": 1
             }
           }
         }

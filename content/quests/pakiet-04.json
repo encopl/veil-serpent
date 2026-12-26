@@ -17,7 +17,7 @@
           "id": "s1",
           "location": "greenhouse",
           "title": "Dłonie w rękawiczkach",
-          "text": "Madam Pomfrey prosi Cię o zdobycie informacji o ćwiczeniu w szklarni. Neville zwija rękawy, ale nie zdejmuje rękawiczek, choć twierdzi, że nic mu nie jest. Sprout zauważa, że jego trudności zaczęły się po pracy z roślinami, nie po pojedynku.",
+          "text": "„Nic mi nie jest”, mówi Neville i chowa ręce za plecy. Ma rękawiczki, choć w szklarni jest gorąco jak w piecu. Pani Pomfrey prosi Cię na stronę. „Jeśli ja zapytam, powie to samo”, szepcze. „Zaczęło się po zajęciach u Sprout. Nie po żadnym pojedynku, choć wszyscy tak mówią”.",
           "choices": [
             {
               "title": "Zapytaj Neville’a prywatnie",
@@ -57,6 +57,23 @@
                 ]
               },
               "next": "s2"
+            },
+            {
+              "title": "Osłoń jego ręce od ciepłej grządki",
+              "desc": "Ward: lekka osłona zamiast rękawiczek",
+              "result": "Osłona chłodzi. Neville wypuszcza powietrze, jakby trzymał je od wczoraj, i zdejmuje rękawiczki sam. Skóra jest czerwona w paski, dokładnie tak jak liście w trzeciej skrzyni. „To ona”, mówi. „Tylko że ja jej nie dotykałem”.",
+              "next": "s2-crate",
+              "spell": "ward",
+              "effects": {
+                "flags": [
+                  "q-diagnosis-crate"
+                ],
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -64,7 +81,7 @@
           "id": "s2",
           "location": "hall",
           "title": "Dwa terminy",
-          "text": "Neville obawia się, że nieobecność uniemożliwi mu zaliczenie przedmiotu. Pomfrey prosi o przekazanie informacji nauczycielce, ale nie potrzebuje ujawniania szczegółów innym. Wychodzi na jaw, że wcześniejsze nieobecności Neville’a nie zostały odrobione.",
+          "text": "„Jeśli pójdę do skrzydła, nie zaliczę”, mówi Neville. „Mam już dwie nieobecności”. Mówi to cicho i nie patrzy na nikogo. Sąsiedni stół zniża głos, żeby lepiej słyszeć. Pani Pomfrey stoi przy drzwiach i nie wchodzi. Sprout pyta od progu, czy ktoś widział Neville’a. Rękawiczki są już mokre od środka.",
           "choices": [
             {
               "title": "Ustal dyskretne nadrobienie",
@@ -91,7 +108,7 @@
                   "q-diagnosis-voice"
                 ]
               },
-              "text": "Neville obawia się, że nieobecność uniemożliwi mu zaliczenie przedmiotu. Pomfrey prosi o przekazanie informacji nauczycielce, ale nie potrzebuje ujawniania szczegółów innym. Wychodzi na jaw, że wcześniejsze nieobecności Neville’a nie zostały odrobione. Pomfrey pozwala Neville’owi samodzielnie przedstawić obserwacje bez obecności widowni."
+              "text": "„Powiem Wam po swojemu”, mówi Neville i mówi: co dotykał, kiedy, w jakiej kolejności. Tylko tego, co wie. Pani Pomfrey zapisuje bez przerywania. Przy sąsiednim stole ktoś chrząka znacząco. Neville na chwilę traci wątek i znajduje go z powrotem sam. Zostaje jedno: dwie nieobecności i zaliczenie, które przez nie przepadnie."
             },
             {
               "when": {
@@ -99,7 +116,7 @@
                   "q-diagnosis-1"
                 ]
               },
-              "text": "Neville obawia się, że nieobecność uniemożliwi mu zaliczenie przedmiotu. Pomfrey prosi o przekazanie informacji nauczycielce, ale nie potrzebuje ujawniania szczegółów innym. Wychodzi na jaw, że wcześniejsze nieobecności Neville’a nie zostały odrobione. Neville zgadza się przekazać Pomfrey rejestr czynności, lecz zaznacza, że nie chce tłumaczyć objawów przed grupą. Sprout proponuje termin nadrobienia."
+              "text": "Neville zdejmuje pod stołem jedną rękawiczkę, żebyś tylko Ty to widział… i zaraz ją naciąga. Skóra jest czerwona jak burak. „Zapisałem, co robiłem”, mówi i podaje Ci karteczkę. „Dajcie pani Pomfrey. Tylko nie tutaj”. Od drzwi Sprout macha dziennikiem: dwie nieobecności, trzecia i nie zaliczy."
             }
           ]
         },
@@ -107,7 +124,7 @@
           "id": "s3",
           "location": "greenhouse",
           "title": "Bez niepotrzebnej widowni",
-          "text": "Pomfrey przejęła opiekę nad Neville’em, ale grupa pyta o jego nieobecność. Sprout chce zabezpieczyć ćwiczenia przed powtórzeniem podobnego zdarzenia. Możesz pomóc opisać ryzyko ogólnie, albo pozostawić informacje wyłącznie osobom odpowiedzialnym za zajęcia.",
+          "text": "Neville siedzi w skrzydle z rękami w misce i jest mu lepiej. W szklarni jest gorzej: wszyscy pytają. Zachariasz ma już trzy teorie, a w każdej Neville sam jest sobie winien. Sprout chce ostrzec klasę przed rośliną. Pani Pomfrey nie chce, żeby ktoś zgadł, o kogo chodzi. Obie mają rację.",
           "choices": [
             {
               "title": "Zaproponuj ogólną informację",
@@ -132,10 +149,97 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-diagnosis-crate"
+                ]
+              },
+              "text": "Trzecia skrzynia stoi pod kocem i ma kartkę „NIE” z podpisem Sprout. Neville moczy ręce w misce, a w szklarni Zachariasz ogląda koc z każdej strony i opowiada własną wersję. Coraz lepszą. Trzeba powiedzieć klasie prawdę o skrzyni, ale jest tylko jedna osoba, która ma czerwone dłonie. Wszyscy to zauważą."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-diagnosis-2"
                 ]
               },
-              "text": "Pomfrey przejęła opiekę nad Neville’em, ale grupa pyta o jego nieobecność. Sprout chce zabezpieczyć ćwiczenia przed powtórzeniem podobnego zdarzenia. Możesz pomóc opisać ryzyko ogólnie, albo pozostawić informacje wyłącznie osobom odpowiedzialnym za zajęcia. Sprout ma już termin poprawki, więc nieobecność przestaje zagrażać ocenie. Grupa pyta o zmianę zasad; Neville prosi, by nie opowiadać o jego objawach."
+              "text": "Termin poprawki jest wpisany ołówkiem, ale jest, więc Neville po raz pierwszy od tygodnia śpi. W szklarni klasa i tak wie, że coś się stało. Zachariasz rozdaje teorie jak ulotki. „Trzeba im coś powiedzieć”, wzdycha Sprout. „Byle nie to”, odpowiada pani Pomfrey i patrzy na Ciebie, jakby środek leżał właśnie tam."
+            }
+          ]
+        },
+        {
+          "id": "s2-crate",
+          "location": "greenhouse",
+          "title": "Trzecia skrzynia",
+          "text": "Skoro nie dotykał, to skąd? Neville pokazuje rękawice ochronne, szkolne, z półki. Wszystkie wiszą umyte i wszystkie pachną tak samo: trzecią skrzynią. „Ktoś je wypłukał w wodzie po liściach”, mówi powoli. „Czyli jutro będzie ich więcej”. Do następnej lekcji został kwadrans, a korytarzem już ktoś idzie.",
+          "choices": [
+            {
+              "title": "Opłucz rękawice nad kratką",
+              "desc": "Reparo na pękniętym kranie i dużo wody",
+              "result": "Kran przestaje cieknąć bokiem i zaczyna lecieć tam, gdzie powinien. Szorujecie we dwoje, Neville łokciami. Kiedy wchodzi klasa, na sznurze wisi dwadzieścia mokrych par i nikt nie wie, że właśnie coś go ominęło.",
+              "next": "s3-quiet",
+              "spell": "repair",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zatrzymaj klasę w drzwiach",
+              "desc": "Stanowczo i bez wyjaśnień",
+              "result": "„Nie dzisiaj”, mówisz. Ktoś protestuje, ktoś się śmieje. Stoisz dalej. Za Twoimi plecami Neville zdejmuje rękawice ze sznura, jedną po drugiej, końcami palców. Sprout przychodzi, patrzy i zamyka drzwi od środka.",
+              "next": "s3-quiet",
+              "need": {
+                "attr": {
+                  "resolve": 4
+                }
+              }
+            },
+            {
+              "title": "Biegnij po Sprout",
+              "desc": "Ona ma klucz i głos",
+              "result": "Sprout wpada, zrywa rękawice ze sznura i mówi słowo, którego nie uczy się na zielarstwie. Klasa ma lekcję na korytarzu. Neville siedzi pod ścianą i próbuje wyglądać, jakby nie miał z tym nic wspólnego.",
+              "next": "s3"
+            }
+          ]
+        },
+        {
+          "id": "s3-quiet",
+          "location": "hall",
+          "title": "Dwadzieścia par",
+          "text": "Przy kolacji nikt o niczym nie wie, a Neville wie, że nikt nie wie, i bardzo go to męczy. „Uratowaliśmy dwadzieścia osób”, szepcze do Ciebie znad zupy. „I nie mogę nikomu powiedzieć”. Ręce ma w bandażach. Zachariasz głośno pyta, czy pokłócił się z doniczką. Neville patrzy na niego i, o dziwo, zaczyna się uśmiechać.",
+          "choices": [
+            {
+              "title": "Uśmiechnij się też i nic nie mów",
+              "desc": "To będzie Wasz żart",
+              "result": "Do końca kolacji co chwilę któreś z Was parska. Zachariasz sprawdza, czy ma coś na plecach. Neville prosi o dokładkę, pierwszy raz od tygodnia, i trzyma łyżkę w bandażach jak berło.",
+              "next": "end:twenty",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zapytaj, czy sam chce to opowiedzieć",
+              "desc": "Jego ręce, jego historia",
+              "result": "Neville wstaje. „To nie doniczka”, mówi. „To rękawice. Wasze też by były”. Pokazuje bandaże. Cisza ma w sobie dwadzieścia par oczu, które właśnie patrzą na własne dłonie.",
+              "next": "end:voice",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Niech Sprout ogłosi zasadę o praniu",
+              "desc": "Bez bohaterów",
+              "result": "„Od dziś rękawice pierze się osobno”, ogłasza Sprout. „Proszę nie pytać”. Oczywiście wszyscy pytają. Neville dopisuje na liście prania, bardzo starannie, „para pierwsza”, i podkreśla.",
+              "next": "end:general"
             }
           ]
         }
@@ -170,6 +274,21 @@
           "effects": {
             "points": 2
           }
+        },
+        {
+          "id": "twenty",
+          "title": "Pranie, para pierwsza",
+          "text": "Bandaże schodzą po tygodniu. Neville pierze odtąd rękawice co piątek i robi to z miną kogoś, kto pilnuje tajnej broni. Czasem zerka na Ciebie nad głowami klasy i podnosi jeden palec. Para pierwsza. Zachariasz do dziś nie wie, z czego się śmiejecie.",
+          "effects": {
+            "moral": {
+              "loyalty": 1
+            },
+            "rel": {
+              "mira": {
+                "trust": 2
+              }
+            }
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-diagnosis-1, q-diagnosis-voice, q-diagnosis-2."
@@ -190,7 +309,7 @@
           "id": "s1",
           "location": "classroom",
           "title": "Ramka z dodatkiem",
-          "text": "McGonagall pokazuje ramkę, która po nieudanej przemianie zaczęła wyświetlać dodatkowy kolor. Luna twierdzi, że dzięki temu jej rysunek stał się pełniejszy. Profesor chce ocenić stabilność przedmiotu, zanim pozwoli zachować rezultat ćwiczenia.",
+          "text": "Ramka miała być prosta, dębowa. Po nieudanej przemianie świeci na brzegach kolorem, którego nikt nie umie nazwać, i rysunek Luny w środku wygląda przez to lepiej. „To błąd”, mówi McGonagall. „To akurat ten kolor, którego mi brakowało”, mówi Luna. Ramka cicho trzeszczy, jakby miała własne zdanie.",
           "choices": [
             {
               "title": "Sprawdź rysunek z Luną",
@@ -208,6 +327,23 @@
               "desc": "Zacznij od bezpieczeństwa",
               "result": "McGonagall oddziela ramkę od rysunku i prosi, by niczego nie przemieniać bez jej nadzoru. Modyfikacja może być odwracalna.",
               "next": "s2"
+            },
+            {
+              "title": "Schłodź ramkę, zanim pęknie",
+              "desc": "Glacius: tylko brzeg, bez szkła",
+              "result": "Szron biegnie po dębie i trzaski cichną. Kolor nie znika. W zimnie rozszczepia się na dwa: pod spodem widać drugi rysunek, cieńszy, zrobiony cudzą ręką. Luna przysuwa twarz tak blisko, że szkło paruje. „Mama”, mówi.",
+              "next": "s2-under",
+              "spell": "glacius",
+              "effects": {
+                "flags": [
+                  "q-repair-under"
+                ],
+                "rel": {
+                  "luna": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -215,7 +351,7 @@
           "id": "s2",
           "location": "library",
           "title": "Dwie formy",
-          "text": "Hermiona znajduje opis podobnej przemiany, a Luna szkicuje aktualny wygląd. Okazuje się, że kolor można zachować w zwykłej kopii obrazu, nawet jeśli ramka wróci do pierwotnego kształtu. Profesor chce, by wybór należał do właścicielki.",
+          "text": "Hermiona znajduje rycinę ramki, która też świeciła. Na następnej rycinie nie ma już ramki ani stołu. „Aha”, mówi Luna z zainteresowaniem. Przerysowuje kolor na zwykły papier i wychodzi jej trochę inny. „Mogę mieć prawie ten sam i spać spokojnie”, zastanawia się na głos. „Albo ten sam i nie spać”.",
           "choices": [
             {
               "title": "Zaproponuj kopię kompozycji",
@@ -233,6 +369,25 @@
               "desc": "Pozwól zachować formę, jeśli bezpieczna",
               "result": "Profesor zgadza się sprawdzić, czy efekt jest stabilny i czy wolno go zachować. Luna nie musi rezygnować, zanim wynik zostanie oceniony.",
               "next": "s3"
+            },
+            {
+              "title": "Zmieszaj z Luną barwnik z kałamarzy",
+              "desc": "Trzeba dobrego oka",
+              "result": "Zieleń Slytherinu, kropla rdzy, atrament Hermiony. Luna kręci głową. Dodajesz jeszcze odrobinę herbaty. Luna przestaje kręcić głową. Hermiona zapisuje proporcje i podpisuje je: „wieczór”.",
+              "next": "s3-evening",
+              "need": {
+                "attr": {
+                  "perception": 6
+                }
+              },
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "trust": 1,
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -242,7 +397,7 @@
                   "q-repair-1"
                 ]
               },
-              "text": "Hermiona znajduje opis podobnej przemiany, a Luna szkicuje aktualny wygląd. Okazuje się, że kolor można zachować w zwykłej kopii obrazu, nawet jeśli ramka wróci do pierwotnego kształtu. Profesor chce, by wybór należał do właścicielki. Luna przynosi szkic zmian i wyjaśnia, że chodzi o kolor, nie magiczne zjawisko; Hermiona wskazuje możliwość odtworzenia kompozycji bez utrzymywania przemiany."
+              "text": "„Widzisz? Tu dach robi się wieczorny”, mówi Luna i wodzi palcem nad szkłem. Bez koloru to dom. Z kolorem to dom, do którego ktoś zaraz wróci. Hermiona przestaje kartkować. W jej książce jest rycina podobnej ramki, a na następnej stronie została z niej dziura w stole. Trudno powiedzieć to Lunie, więc po prostu odwraca książkę w jej stronę."
             }
           ]
         },
@@ -250,7 +405,7 @@
           "id": "s3",
           "location": "classroom",
           "title": "Własność i forma",
-          "text": "McGonagall kończy kontrolę i wyjaśnia możliwości. Luna chce wziąć rysunek do pokoju wspólnego, ale waha się przed odwróceniem przemiany. Profesor daje jej wybór między odtworzoną ramką a zatwierdzonym zachowaniem efektu, jeśli jest bezpieczny.",
+          "text": "McGonagall kładzie ramkę na suknie i odsuwa krzesła. „Mogę ją przywrócić”, mówi. „Mogę też spróbować ją utrwalić i wtedy zobaczymy”. Rzadko mówi „zobaczymy”. Luna trzyma rysunek osobno, przy piersi. „To najładniejszy błąd, jaki mi się zdarzył”, wyjaśnia ramce. „Nie chcę, żebyś przeze mnie wybuchła”.",
           "choices": [
             {
               "title": "Przywróć ramkę, zostaw kopię",
@@ -275,10 +430,102 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-repair-under"
+                ]
+              },
+              "text": "Szron zniknął, a z nim cienka kreska pod rysunkiem. Luna wie, gdzie była. Pokazuje palcem: „Tu miała komin”. McGonagall kładzie ramkę na suknie wyjątkowo ostrożnie, jakby w środku ktoś spał. „Mogę ją przywrócić albo spróbować utrwalić”, mówi. „Obawiam się, że w obu wypadkach tamtego już nie odzyskamy”."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-repair-2"
                 ]
               },
-              "text": "McGonagall kończy kontrolę i wyjaśnia możliwości. Luna chce wziąć rysunek do pokoju wspólnego, ale waha się przed odwróceniem przemiany. Profesor daje jej wybór między odtworzoną ramką a zatwierdzonym zachowaniem efektu, jeśli jest bezpieczny. Kopia obrazu jest już gotowa, więc Luna może porównać obie formy bez utraty rysunku. Profesor proponuje decyzję po omówieniu skutków."
+              "text": "Obok ramki leży kopia. Luna mieszała kolor trzy dni i trzy razy zaczynała od nowa. „Ten jest trochę smutniejszy”, ocenia. „Ale to może być prawda”. McGonagall patrzy na jeden wieczorny dach, potem na drugi. „Teraz można już wybierać bez strachu”, mówi i podwija rękawy. Ramka trzeszczy."
+            }
+          ]
+        },
+        {
+          "id": "s2-under",
+          "location": "classroom",
+          "title": "Rysunek pod rysunkiem",
+          "text": "Ramka była po mamie. Luna wspomina o tym dopiero teraz, jakby to był drobiazg o pogodzie. „Rysowała na podkładkach”, mówi. „Potem przykrywałam jej rysunki swoimi. Nie wiedziałam”. Szron topnieje i druga kreska blednie. McGonagall odwraca się do okna i stoi tak dłużej, niż wymaga tego pogoda.",
+          "choices": [
+            {
+              "title": "Utrzymaj chłód, a Luna niech przerysuje",
+              "desc": "Glacius: równo, minuta po minucie",
+              "result": "Palce Ci drętwieją. Luna rysuje szybko i bez poprawek, język wystaje jej z kącika ust. Kreski matki i córki leżą w końcu obok siebie na jednym papierze. „O”, mówi Luna. „Ona też nie umiała rąk”.",
+              "next": "s3-evening",
+              "spell": "glacius",
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Poproś McGonagall o pomoc",
+              "desc": "Ona zna się na trwałości",
+              "result": "Profesor bez słowa staje obok i podtrzymuje szron. Drugą ręką podaje Lunie chusteczkę. Luna wyciera nią ołówek. Kiedy kończy, wszystkie trzy różdżki są białe od zimna i nikt się nie skarży.",
+              "next": "s3-evening",
+              "effects": {
+                "mentor": {
+                  "wray": 1
+                }
+              }
+            },
+            {
+              "title": "Daj szronowi stopnieć",
+              "desc": "Luna patrzy i nie rysuje",
+              "result": "„Wystarczy, że widziałam”, mówi Luna. Kreska znika powoli, od okna do progu. McGonagall chce coś powiedzieć i zamiast tego poprawia na stole sukno. Zostaje sprawa ramki.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "respect": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-evening",
+          "location": "classroom",
+          "title": "Wieczór na papierze",
+          "text": "Rysunek jest gotowy i leży na zwykłym papierze, zwykłymi farbami. Ramka obok świeci i trzeszczy, już zazdrośnie. „Ona chyba nie chce być sama”, mówi Luna. McGonagall otwiera usta, żeby powiedzieć, że ramki nie chcą niczego. Zamyka je. „Panno Lovegood”, mówi zamiast tego, „co mam z nią zrobić?”",
+          "choices": [
+            {
+              "title": "Niech Luna odczaruje ją sama",
+              "desc": "Profesor stanie obok",
+              "result": "Luna rzuca zaklęcie tak, jak gasi się lampkę w dziecięcym pokoju. Dąb jest znowu dębem. Rysunek wchodzi w ramkę bez szczeliny. „Dobranoc”, mówi Luna do koloru. McGonagall zapisuje jej za to najwyższą ocenę w miesiącu.",
+              "next": "end:evening",
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zostawcie ją świecącą, pod nadzorem",
+              "desc": "Niech profesor znajdzie sposób",
+              "result": "Ramka trafia na półkę za biurkiem McGonagall i świeci na dzienniki. Profesor sprawdza ją co rano. Luna sprawdza, czy profesor sprawdza. Po miesiącu przestaje trzeszczeć, kiedy wchodzi któraś z nich.",
+              "next": "end:safe",
+              "effects": {
+                "mentor": {
+                  "wray": 1
+                }
+              }
+            },
+            {
+              "title": "Oddaj ją klasie, a rysunek Lunie",
+              "desc": "Każdemu to, co mu się przyda",
+              "result": "Klasa uczy się na ramce, jak kończyć przemiany. Rysunek wisi nad łóżkiem Luny, przypięty szpilką. Podobno wieczorem trochę zmienia kolor. Hermiona mówi, że to światło, i przychodzi sprawdzić drugi raz.",
+              "next": "end:owner"
             }
           ]
         }
@@ -311,6 +558,17 @@
               "compassion": 1
             }
           }
+        },
+        {
+          "id": "evening",
+          "title": "Dom, do którego ktoś wraca",
+          "text": "Rysunek w dębowej ramce stoi na parapecie Luny. Jeden dach narysowała ona, a drugi jej mama, i już nie da się powiedzieć, który jest który. McGonagall pyta czasem o ten kolor. Luna mówi jej przepis, za każdym razem trochę inny, bo tak pamięta.",
+          "effects": {
+            "points": 2,
+            "moral": {
+              "compassion": 1
+            }
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-repair-1, q-repair-2."
@@ -331,7 +589,7 @@
           "id": "s1",
           "location": "library",
           "title": "Równanie z wyjątkiem",
-          "text": "Hermiona porównuje dwa opisy tego samego zagadnienia. W jednym pominięto warunek, który Flitwick uwzględnił na ostatnich zajęciach. Nie chce publicznie poprawiać nauczyciela, dopóki nie wie, czy różnica nie jest tylko uproszczeniem dla początkujących.",
+          "text": "„Flitwick się pomylił”, mówi Hermiona tak cicho, jakby zgłaszała włamanie. Na lekcji podał regułę. W książce ta sama reguła ma gwiazdkę, a pod gwiazdką warunek, o którym nie wspomniał. „Albo to uproszczenie, albo błąd”, dodaje. „Jeśli powiem to przy klasie, a się mylę, umrę”. Nie wygląda, jakby żartowała.",
           "choices": [
             {
               "title": "Sprawdź przykład z podręcznika",
@@ -349,6 +607,23 @@
               "desc": "Zacznij od wyjaśnienia",
               "result": "Flitwick podaje rozdział, do którego odwoływał się podczas lekcji. Zgadza się porównać oba opisy, jeśli przyniesiecie konkretne rozbieżności.",
               "next": "s2"
+            },
+            {
+              "title": "Oddziel sklejoną kartę z przypisem",
+              "desc": "Diffindo: jedno cięcie po brzegu",
+              "result": "Karta odchodzi jak skórka od gruszki. Pod gwiazdką jest drugi przypis, ręczny: „Sprawdzić na sobie nie warto”. I data. I plama. Hermiona wącha ją i robi krok w tył. „To jest osmalone”, mówi.",
+              "next": "s2-burn",
+              "spell": "diffindo",
+              "effects": {
+                "flags": [
+                  "q-margin-burn"
+                ],
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -356,7 +631,7 @@
           "id": "s2",
           "location": "classroom",
           "title": "Warunek w cieniu",
-          "text": "Flitwick znajduje w swoim źródle przypis, którego nie zacytował, bo dotyczy bardziej złożonych przypadków. Hermiona zauważa, że pytanie egzaminacyjne może obejmować właśnie ten wyjątek. Profesor chce uniknąć wprowadzania klasy w błąd.",
+          "text": "Flitwick wyjmuje własny, zaczytany egzemplarz i znajduje przypis. Przy gwiazdce widnieje jego dopisek sprzed lat: „Powiedzieć klasie!”. Z wykrzyknikiem. Profesor zdejmuje okulary i wyciera je bardzo długo. „Za dwa dni jest sprawdzian”, zauważa Hermiona. „Z tego”. I natychmiast żałuje, że to powiedziała.",
           "choices": [
             {
               "title": "Przygotuj wspólne wyjaśnienie",
@@ -374,6 +649,27 @@
               "desc": "Zapewnij równe wymagania",
               "result": "Profesor zgadza się poprawić pytanie egzaminacyjne, jeśli wymaga wiedzy, której nie wyjaśnił. Hermiona zachowuje materiał do przyszłej nauki.",
               "next": "s3"
+            },
+            {
+              "title": "Znajdź przypadek, w którym reguła pęka",
+              "desc": "Dobre pytanie zamiast wyrzutu",
+              "result": "Zapisujesz na tablicy cztery linijki. Przy trzeciej Flitwick mówi „och”. Przy czwartej podskakuje. „To trzeba im pokazać!”, woła. „Nie poprawkę! Pęknięcie!” Hermiona patrzy na Ciebie z czymś w rodzaju zazdrości i czymś w rodzaju dumy.",
+              "next": "s3-crack",
+              "need": {
+                "knowledge": {
+                  "charms": 40
+                }
+              },
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                },
+                "mentor": {
+                  "marrin": 1
+                }
+              }
             }
           ],
           "variants": [
@@ -383,7 +679,7 @@
                   "q-margin-1"
                 ]
               },
-              "text": "Flitwick znajduje w swoim źródle przypis, którego nie zacytował, bo dotyczy bardziej złożonych przypadków. Hermiona zauważa, że pytanie egzaminacyjne może obejmować właśnie ten wyjątek. Profesor chce uniknąć wprowadzania klasy w błąd. Przykłady ujawniają, że oba twierdzenia mogą być prawdziwe w różnych warunkach; profesor przyznaje, że na lekcji powinien był wskazać to ograniczenie."
+              "text": "Kładziesz przed Flitwickiem przykład z podręcznika i zadanie z lekcji. Oba są poprawne i oba mówią coś innego. „Bo tu jest zima, a tu lato”, wykrzykuje profesor i sam jest zachwycony tym porównaniem, a potem mniej. Nie wspomniał klasie, że w ogóle są pory roku. Hermiona bardzo delikatnie kładzie na stole kalendarz ze sprawdzianem."
             }
           ]
         },
@@ -391,7 +687,7 @@
           "id": "s3",
           "location": "library",
           "title": "Kto podpisze korektę",
-          "text": "Flitwick chce przypisać opracowanie Hermionie, lecz ona woli wskazać oba źródła i wspólną rozmowę. Na marginesie podręcznika wciąż nie ma wyjaśnienia. Pince zezwala na osobną kartę korekty, nie na dopisywanie do książki.",
+          "text": "Kartka z poprawką jest gotowa i leży na blacie między trzema osobami, z których żadna nie chce się pod nią podpisać. Flitwick wskazuje na Hermionę. Hermiona wskazuje na książkę. Pani Pince pilnuje, żeby nikt nie wskazywał mokrym piórem. „Do tomu nie wkleję”, zastrzega. „Mogę włożyć. Jeśli wiadomo, czyje to”.",
           "choices": [
             {
               "title": "Podpisz źródła i wkłady",
@@ -416,10 +712,117 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-margin-burn"
+                ]
+              },
+              "text": "Kartka z poprawką jest gotowa. Osmalony przypis leży pod nią i trochę wystaje. Flitwick widzi go, Hermiona widzi, że widzi, a pani Pince widzi wszystko. „Podpis?”, pyta. Profesor bierze pióro, waha się i dotyka brwi. „Może Państwo pierwsi”, mówi. W jego głosie jest prośba, żeby o coś nie pytać. Albo żeby zapytać."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-forbidden-knowledge",
+                  "ending": "register"
+                }
+              },
+              "text": "„Dwa podpisy”, mówi od razu Hermiona, zanim pani Pince zapyta. „Tak jak przy tamtym rozdziale. Ktoś musi odpowiadać, ale nie w pojedynkę”. Pani Pince kiwa głową, jakby słyszała ulubioną melodię. Flitwick pyta, przy jakim rozdziale. Zapada cisza. „Przy innym”, mówi Hermiona. Kartka z poprawką czeka."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-forbidden-knowledge",
+                  "ending": "hide"
+                }
+              },
+              "text": "Hermiona trzyma rękę na kartce i mówi do pani Pince, nie do Ciebie. „Chcę, żeby było zapisane, kto wiedział i od kiedy”, wyjaśnia. Od czasu tamtego odpisu pilnuje takich rzeczy. Flitwick niczego nie zauważa i podaje pióro w złą stronę. Kartka z poprawką leży między Wami i jest na niej dużo wolnego miejsca."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-margin-2"
                 ]
               },
-              "text": "Flitwick chce przypisać opracowanie Hermionie, lecz ona woli wskazać oba źródła i wspólną rozmowę. Na marginesie podręcznika wciąż nie ma wyjaśnienia. Pince zezwala na osobną kartę korekty, nie na dopisywanie do książki. Wspólny tekst ma już dwa przykłady, a profesor prosi Hermionę o potwierdzenie, jak ma zostać podpisany. Pince przygotowuje miejsce na osobną kartę."
+              "text": "Wspólny tekst ma dwa przykłady, jeden żart Flitwicka i trzy skreślenia Hermiony, wszystkie przy żarcie. Profesor przywrócił go ołówkiem. „I kto to podpisze?”, pyta pani Pince z kartą katalogową w dłoni. Hermiona i Flitwick mówią naraz: „On” i „Ona”. Pani Pince wzdycha i zaostrza ołówek na wszelki wypadek."
+            }
+          ]
+        },
+        {
+          "id": "s2-burn",
+          "location": "library",
+          "title": "Osmalony przypis",
+          "text": "Pismo jest okrągłe i podskakuje. Znacie je. „To Flitwick”, mówi Hermiona. „Kiedy był uczniem”. Data zgadza się co do roku. Sprawdził wyjątek na sobie i nie powiedział o tym klasie, czterdzieści lat później. Może zapomniał. Może wcale nie. Pani Pince idzie w Waszą stronę, a karta leży na wierzchu.",
+          "choices": [
+            {
+              "title": "Zanieś mu kartę bez świadków",
+              "desc": "Każdy ma prawo do osmalonej karty",
+              "result": "Flitwick czyta własne pismo i odruchowo dotyka brwi. „Nie odrosły do wakacji”, mówi. A potem poważniej: „Bałem się, że jeśli wspomnę o wyjątku, ktoś go wypróbuje. Więc nie powiedziałem nic. To też był błąd”.",
+              "next": "s3-crack",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                },
+                "mentor": {
+                  "marrin": 1
+                }
+              }
+            },
+            {
+              "title": "Wklej kartę z powrotem i zapytaj o regułę",
+              "desc": "Tylko o to, co na lekcji",
+              "result": "Flitwick odpowiada na pytanie szybko i obok. Hermiona widzi, że widzisz. Na korytarzu mówi: „On wie, że my wiemy”. Idziecie chwilę w milczeniu. „Nie lubię tego”, dodaje.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": -1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Pokaż przypis pani Pince",
+              "desc": "To w końcu jej książka",
+              "result": "Pani Pince ogląda oparzelinę przez lupę. „Filius”, mówi tonem, którym mówi się do dziecka z dżemem na rękach. Sprowadza go sama. Profesor przychodzi zawstydzony i z ulgą, której nie potrafi ukryć.",
+              "next": "s3-crack"
+            }
+          ]
+        },
+        {
+          "id": "s3-crack",
+          "location": "classroom",
+          "title": "Pokaz pęknięcia",
+          "text": "Dzień przed sprawdzianem Flitwick staje przed klasą na wszystkich książkach, jakie ma. „Podałem Wam regułę”, mówi. „Ona pęka. Zaraz zobaczycie gdzie”. Świeca zapala się, a potem zapala się także knot, którego nikt nie dotknął. Klasa wzdycha. Pierwsza ręka idzie w górę: „A na sprawdzianie?”",
+          "choices": [
+            {
+              "title": "Niech na sprawdzianie wolno pytać",
+              "desc": "Skoro nauczyciel może nie wiedzieć",
+              "result": "Sprawdzian trwa dwa razy dłużej i jest dwa razy głośniejszy. Trzy osoby znajdują drugie pęknięcie, którego nie znał nikt. Hermiona wychodzi ostatnia, rozpromieniona, z atramentem na czole.",
+              "next": "end:crack",
+              "effects": {
+                "mentor": {
+                  "marrin": 1
+                }
+              }
+            },
+            {
+              "title": "Niech pytanie zniknie ze sprawdzianu",
+              "desc": "Dwa dni to za mało na wyjątki",
+              "result": "Klasa wiwatuje. Hermiona jako jedyna wygląda na rozczarowaną i dostaje pytanie prywatnie, na osobnej kartce, z życzeniami dobrej zabawy. Oddaje siedem stron.",
+              "next": "end:consult"
+            },
+            {
+              "title": "Podpisz pokaz trzema nazwiskami",
+              "desc": "Flitwick, Granger i Ty",
+              "result": "Pani Pince wkłada do tomu kartę z trzema podpisami i osmalonym rogiem. Róg jest prawdziwy: Flitwick uparł się, że bez tego nikt nie uwierzy.",
+              "next": "end:credit",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -455,6 +858,17 @@
               "honesty": 1
             }
           }
+        },
+        {
+          "id": "crack",
+          "title": "Gwiazdka",
+          "text": "Flitwick zaczyna odtąd lekcje od pytania: „Gdzie to pęka?”. Czasem nie wie i wtedy jest najlepiej. Hermiona rysuje w notatkach gwiazdkę przy wszystkim, co brzmi zbyt pewnie. Jest ich dużo. Jedna stoi przy jej własnym nazwisku.",
+          "effects": {
+            "mentor": {
+              "marrin": 1
+            },
+            "points": 2
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-margin-1, q-margin-2."
@@ -475,7 +889,7 @@
           "id": "s1",
           "location": "dungeon",
           "title": "Milcząca grupa",
-          "text": "Snape zauważa, że interweniujesz w sporach skuteczniej, kiedy inni spodziewają się surowej reakcji. Na następnych zajęciach Pansy odmawia współpracy z Neville’em, twierdząc, że boi się odpowiedzialności za jego błędy. Profesor prosi Cię o zorganizowanie pracy.",
+          "text": "Snape układa na biurku dwa kociołki, trzy noże i jedno zdanie: „Są osoby, przy których sala cichnie. Ciekawi mnie, czy się wtedy uczy”. Pansy nie chce pracować z Neville’em. Neville nie chce pracować z nikim, jeśli stoi przy tym Snape. „Proszę to rozwiązać”, mówi profesor. „Będę patrzył”.",
           "choices": [
             {
               "title": "Zapytaj Pansy o konkret",
@@ -493,6 +907,30 @@
               "desc": "Oddziel odpowiedzialność od strachu",
               "result": "Snape wyznacza osobne zadania i możliwość zgłoszenia problemu. Neville ma własne stanowisko, a Pansy nie odpowiada za jego wynik.",
               "next": "s2"
+            },
+            {
+              "title": "Zajmij się najpierw kufrem w rogu",
+              "desc": "Riddikulus: coś w nim siedzi i to czują",
+              "result": "Wieko odskakuje. Wychodzi z niego Snape, wyższy niż prawdziwy, i idzie prosto na Neville’a. Rzucasz zaklęcie i bogin plącze się we własną szatę, która okazuje się obrusem w kaczki. Prawdziwy Snape patrzy na kaczki.",
+              "next": "s2-trunk",
+              "spell": "riddikulus",
+              "effects": {
+                "flags": [
+                  "q-fear-boggart"
+                ],
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Uspokój mieszadło, które zaczepia Pansy",
+              "desc": "Rictusempra: rozśmiesz, zanim się pokłócą",
+              "result": "Celujesz w powietrze między nimi. Pansy parska, oburzona, i nie może przestać. Neville łapie to od niej. Śmieją się tak jakieś pół minuty i kiedy milkną, stoją po tej samej stronie stołu. Snape notuje coś z obrzydzeniem.",
+              "next": "s2",
+              "spell": "tickle"
             }
           ]
         },
@@ -500,7 +938,7 @@
           "id": "s2",
           "location": "classroom",
           "title": "Szybkie posłuszeństwo",
-          "text": "Współpraca rusza, ale Pansy milknie, gdy zbliża się nauczyciel. Neville chce zapytać o etap ćwiczenia, lecz obawia się reakcji. Snape zwraca uwagę, że grupa może wykonywać polecenia, a mimo to ukrywać błędy.",
+          "text": "Kociołek bulgocze poprawnie i jest przy nim cicho jak w krypcie. Neville od pięciu minut trzyma w ręku pytanie. Widać je po nim. Pansy patrzy w dół za każdym razem, gdy zbliża się czarna szata. „Zauważyli Państwo”, mówi Snape do nikogo, „jak spokojnie jest w klasie, w której wszyscy coś ukrywają?”",
           "choices": [
             {
               "title": "Zaproponuj sprawdzanie bez oceniania",
@@ -518,6 +956,48 @@
               "desc": "Bez gróźb i niedomówień",
               "result": "Profesor przypomina zasady oceny i bezpieczeństwa. Pansy zgłasza problem wprost, zamiast czekać, aż ktoś zauważy go podczas końcowej próby.",
               "next": "s3"
+            },
+            {
+              "title": "Zapytaj na głos to, czego boi się Neville",
+              "desc": "Skoro cisza jest zaraźliwa, odwaga też",
+              "result": "„Czy to ma się pienić?”, pytasz przez całą salę. Snape odwraca się powoli. „Ma”, mówi. I nic. Świat trwa. Neville podnosi rękę. Potem Pansy. Potem ktoś przy oknie, kto milczał od października.",
+              "next": "s3-hands",
+              "need": {
+                "attr": {
+                  "resolve": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 2
+                  }
+                },
+                "mentor": {
+                  "crewe": 1
+                }
+              }
+            },
+            {
+              "title": "Zamąć Snape’owi pamięć o błędzie",
+              "desc": "Confundo: szybkie i nieuczciwe",
+              "result": "Snape mruga, gubi wątek i idzie dalej. Pansy patrzy na Ciebie z podziwem, a Neville nie patrzy wcale. Po chwili profesor zatrzymuje się przy drzwiach. „Ktoś w tej sali”, mówi cicho, „właśnie popełnił poważny błąd”.",
+              "next": "s3-silence",
+              "spell": "confundo",
+              "effects": {
+                "moral": {
+                  "power": 1,
+                  "honesty": -2
+                },
+                "mentor": {
+                  "crewe": -2
+                },
+                "rel": {
+                  "mira": {
+                    "trust": -1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -527,7 +1007,7 @@
                   "q-fear-1"
                 ]
               },
-              "text": "Współpraca rusza, ale Pansy milknie, gdy zbliża się nauczyciel. Neville chce zapytać o etap ćwiczenia, lecz obawia się reakcji. Snape zwraca uwagę, że grupa może wykonywać polecenia, a mimo to ukrywać błędy. Pansy pokazuje kartkę z ustalonymi obowiązkami i przyznaje, że jasny podział pozwolił jej pracować bez obawy o cudzy wynik; Neville chce mieć taką samą możliwość."
+              "text": "Na stole leży kartka Pansy z dwiema kolumnami: „moje” i „nie moje”. Pracuje jej się wyraźnie lżej. Neville zerka na kartkę z zazdrością i mówi, że też by taką chciał, ale jego „nie moje” byłoby puste, bo zawsze wszystko jest jego winą. Pansy przestaje kroić. Snape słyszy to z drugiego końca sali."
             }
           ]
         },
@@ -535,7 +1015,7 @@
           "id": "s3",
           "location": "dungeon",
           "title": "Czyj jest wybór",
-          "text": "Zadanie zostało wykonane, ale Snape pyta, dlaczego grupa współpracowała: z obawy przed nim, z jasności zasad, czy z właściwego podziału pracy. Neville wygląda na zadowolonego, Pansy na zmęczoną. Możesz ocenić działania bez przypisywania im intencji.",
+          "text": "Eliksir ma właściwy kolor. Neville sprawdza to trzeci raz, bo nie wierzy. Snape zagląda do kociołka, a potem na Was, i to drugie trwa dłużej. „Działało”, stwierdza. „Pytanie, co działało. Ja, reguły czy Państwo?” Pansy opiera się o stół. Wygląda na kogoś, kto wstrzymywał oddech przez godzinę.",
           "choices": [
             {
               "title": "Wskaż znaczenie zaufania",
@@ -560,10 +1040,169 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-fear-boggart"
+                ]
+              },
+              "text": "Kufer jest zamknięty na dwa zamki, a w sali nikt nie wrócił jeszcze na swoje miejsce. Eliksir dogotował się sam i wyszedł dobrze, co wszystkich trochę obraża. Snape przygląda się Neville’owi, który patrzy mu prosto w twarz, pierwszy raz od września. „Interesujące”, mówi. „Zatem kto w tej sali rządzi strachem?”"
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-potion",
+                  "ending": "author"
+                }
+              },
+              "text": "„Tu jest mój błąd”, mówi Pansy i wskazuje go palcem, jakby to było nic takiego. Może po tamtej recepturze z krokiem siódmym rzeczywiście jest. Snape zatrzymuje się w pół kroku. Neville szybko poprawia mieszadłem. Eliksir ma właściwy kolor. „To się robi zaraźliwe”, mówi profesor do Ciebie bez uśmiechu. Prawie."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-fear-2"
                 ]
               },
-              "text": "Zadanie zostało wykonane, ale Snape pyta, dlaczego grupa współpracowała: z obawy przed nim, z jasności zasad, czy z właściwego podziału pracy. Neville wygląda na zadowolonego, Pansy na zmęczoną. Możesz ocenić działania bez przypisywania im intencji. Pansy otwarcie zgłasza własny błąd, zanim profesor rozpocznie ocenę. Neville proponuje poprawkę, a Snape pyta Cię, co umożliwiło taką zmianę zachowania."
+              "text": "„Dodałam za wcześnie”, mówi Pansy na głos, zanim Snape sięgnie po notatnik. Zapada cisza. Neville podsuwa jej mieszadło: „Można wolniej, wtedy się wyrówna”. Wyrównuje się. Profesor stoi nad kociołkiem i chyba po raz pierwszy nie ma przygotowanego zdania. „Jak to się stało?”, pyta Ciebie."
+            }
+          ]
+        },
+        {
+          "id": "s2-trunk",
+          "location": "dungeon",
+          "title": "Obrus w kaczki",
+          "text": "Bogin wycofuje się pod ścianę i drży, szukając nowego kształtu. Ktoś chichocze, ktoś płacze. Neville stoi z uniesioną różdżką i cały się trzęsie. „Ja bym chciał”, mówi. „Sam. Jeszcze raz”. Snape nie mówi ani „tak”, ani „nie”. Obrus zaczyna już ciemnieć na brzegach i rosnąć.",
+          "choices": [
+            {
+              "title": "Odciągnij bogina od Neville’a",
+              "desc": "Weź go na siebie, zanim urośnie",
+              "result": "Stajesz mu na drodze i on zapomina o kaczkach. To, co widzisz, zna Twoje imię. Za plecami słyszysz, jak Pansy, właśnie Pansy, mówi do Neville’a: „Podaj mi różdżkę, trzymaj mnie za rękaw”.",
+              "fight": {
+                "enemy": "boggart",
+                "win": "s3-hands",
+                "lose": "s3"
+              }
+            },
+            {
+              "title": "Stań za Neville’em i nic nie rób",
+              "desc": "On naprawdę to potrafi",
+              "result": "Trzy próby. Przy trzeciej Snape w kaczkach dostaje kapelusz babci Longbottom i sala wybucha. Prawdziwy Snape ma twarz z kamienia, ale to on pierwszy otwiera kufer, żeby bogin miał dokąd uciec.",
+              "next": "s3-hands",
+              "need": {
+                "rel": {
+                  "mira": {
+                    "trust": 4
+                  }
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1,
+                    "respect": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zatrzaśnij kufer i wróćcie do pracy",
+              "desc": "Na dziś wystarczy",
+              "result": "Wieko opada z hukiem. Neville opuszcza różdżkę wolno, trochę z ulgą, trochę nie. „Może innym razem”, mówi. Pansy podaje mu nóż trzonkiem do przodu. Dotąd zawsze kładła go na stole.",
+              "next": "s3"
+            }
+          ]
+        },
+        {
+          "id": "s3-hands",
+          "location": "dungeon",
+          "title": "Podniesione ręce",
+          "text": "W sali Snape’a wisi w powietrzu dziewięć rąk naraz i on sam wygląda, jakby liczył je z niepokojem. Pytania są w większości głupie. Jedno jest świetne i zadała je Pansy. Eliksir wychodzi gorzej niż zwykle, bo wszyscy gadają, za to każdy wie dlaczego. „I co ja mam z tym teraz zrobić?”, pyta profesor. Pyta Ciebie.",
+          "choices": [
+            {
+              "title": "Niech Pan odpowiada, po kolei",
+              "desc": "To wystarczy",
+              "result": "Snape odpowiada. Chłodno, krótko, na każde. Przy siódmym dodaje coś, o co nikt nie pytał, i sam jest tym zirytowany. Neville zapisuje to zdanie i podkreśla. Dzwonek wszystkich zaskakuje.",
+              "next": "end:trust",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Niech pytania mają swoją porę",
+              "desc": "Profesor też musi oddychać",
+              "result": "Snape przyjmuje to z ulgą, którą maskuje pogardą. Na drzwiach zawisa kartka: „Pytania: pierwsze dziesięć minut. Głupie: dwie ostatnie”. Tych ostatnich nikt nie uważa za głupie. Neville nastawia sobie zegarek.",
+              "next": "end:rules",
+              "effects": {
+                "mentor": {
+                  "crewe": 1
+                }
+              }
+            },
+            {
+              "title": "Policzcie, ile błędów wyszło na jaw",
+              "desc": "Liczba, której nie da się wyśmiać",
+              "result": "Czternaście. Zwykle zgłaszano jeden, dwa. Snape patrzy na liczbę i nie komentuje. Nazajutrz na tablicy widnieje: „Wczoraj: 14”. Pod spodem ktoś dopisuje kredą: „Dziś: ?”. Nie zostaje to starte.",
+              "next": "end:count",
+              "need": {
+                "attr": {
+                  "mind": 4
+                }
+              },
+              "effects": {
+                "mentor": {
+                  "crewe": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-silence",
+          "location": "dungeon",
+          "title": "Ktoś w tej sali",
+          "text": "Nikt się nie rusza. Snape chodzi między stołami i zatrzymuje się przy każdym o sekundę za długo. Pansy zaciska usta. Neville otwiera je i zamyka: on wie i nie powie, i ta wiedza ciąży mu bardziej niż pytanie, którego nie zadał. Kociołek kipi. Nikt się nie odważa o tym wspomnieć.",
+          "choices": [
+            {
+              "title": "Przyznaj się do zaklęcia",
+              "desc": "Zanim wezmą kogoś innego",
+              "result": "Snape słucha i nie podnosi głosu. Szlaban trwa trzy wieczory: szorowanie kociołków, ramię w ramię z ciszą. Czwartego zjawia się Neville ze szczotką. „I tak nie mogłem spać”, mówi.",
+              "next": "end:rules",
+              "effects": {
+                "moral": {
+                  "honesty": 2
+                },
+                "mentor": {
+                  "crewe": 1
+                },
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Milcz razem z salą",
+              "desc": "Do dzwonka zostało niewiele",
+              "result": "Dzwonek dzwoni. Wszyscy wychodzą szybko i nie patrzą na siebie. Snape zostaje z kociołkiem i zapisuje w dzienniku jedno słowo. Kiedy mijasz biurko, zakrywa je ręką, ale nie dość szybko: „Skuteczne”.",
+              "next": "end:fear"
+            },
+            {
+              "title": "Poproś Pansy, żeby nic nie mówiła",
+              "desc": "Przysługa za przysługę",
+              "result": "„Jasne”, mówi Pansy słodko. „To będzie u mnie zapisane”. Przez następne tygodnie odbiera to po kawałku. Neville widzi każdy kawałek i siada coraz dalej.",
+              "next": "end:fear",
+              "effects": {
+                "moral": {
+                  "power": 1
+                },
+                "rel": {
+                  "mira": {
+                    "trust": -2
+                  }
+                }
+              }
             }
           ]
         }
@@ -604,6 +1243,17 @@
               "mira": {
                 "fear": 1
               }
+            }
+          }
+        },
+        {
+          "id": "count",
+          "title": "Wczoraj: czternaście",
+          "text": "Liczba na tablicy zmienia się codziennie i z czasem maleje sama. Snape nie nazywa tego metodą. Nazywa to „statystyką Państwa niekompetencji” i pilnuje, żeby nikt jej nie starł. Neville dwa razy z rzędu ma zero i nikomu nie mówi. Widać po nim.",
+          "effects": {
+            "points": 2,
+            "mentor": {
+              "crewe": 1
             }
           }
         }

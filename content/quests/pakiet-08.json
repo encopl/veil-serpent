@@ -17,7 +17,7 @@
           "id": "s1",
           "location": "greenhouse",
           "title": "Doniczka z domu",
-          "text": "Neville przynosi niewielką doniczkę owiniętą papierem z rodzinnego domu. Roślina została wysłana przez babcię, ale liście zaczynają zwisać. Neville nie chce jej oddawać Sprout, bo obawia się, że nie udało mu się spełnić oczekiwań rodziny.",
+          "text": "Doniczka przyjechała owinięta w gazetę i trzy szaliki. „Od babci”, mówi Neville. Liście zwisają jak mokre skarpetki. „Rosła u nas w kuchni, odkąd pamiętam. Napisała, że skoro tak dobrze mi idzie zielarstwo, to dam sobie radę”. Zasłania doniczkę sobą, kiedy mija Was Sprout. „Nie mów jej. Proszę”.",
           "choices": [
             {
               "title": "Zapytaj, czego oczekuje sam Neville",
@@ -64,7 +64,7 @@
           "id": "s2",
           "location": "library",
           "title": "Zeszyt z przekreśleniami",
-          "text": "Neville pokazuje zeszyt pełen skreślonych uwag. Kiedyś ktoś przeczytał głośno jego błędną odpowiedź i od tej pory woli pracować z roślinami niż przy grupie uczniów. Hermiona znajduje opis podobnej rośliny, lecz nie gwarantuje, że wskazówki będą właściwe.",
+          "text": "Zeszyt Neville’a wygląda jak po bitwie. Skreślone jest co drugie zdanie. „Na początku roku ktoś to przeczytał na głos”, mówi Neville. „Cała sala się śmiała. Od tamtej pory skreślam od razu, żeby było szybciej”. Hermiona znajduje opis rośliny. Pasuje prawie. „Prawie” to przy roślinach dużo.",
           "choices": [
             {
               "title": "Zaproponuj rozmowę ze Sprout",
@@ -82,6 +82,26 @@
               "desc": "Zachowaj kontrolę Neville’a",
               "result": "Spisujecie pytania dotyczące rośliny bez omawiania historii zeszytu. Neville może przedstawić je nauczycielce we własnym tempie.",
               "next": "s3"
+            },
+            {
+              "title": "Poproś, by przeczytał Ci jedno skreślone",
+              "desc": "Tylko jedno, które sam wybierze",
+              "result": "Neville szuka długo. „»Chyba lubi, jak się przy niej milczy«”, czyta w końcu, bardzo szybko. Hermiona sprawdza coś w opisie. „Wrażliwa na hałas”, mówi i pokazuje palcem. Neville patrzy na własne skreślone zdanie jak na kogoś, kogo pomylił z kimś innym.",
+              "next": "s3-cross",
+              "need": {
+                "rel": {
+                  "mira": {
+                    "trust": 4
+                  }
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -91,7 +111,7 @@
                   "q-plants-joint"
                 ]
               },
-              "text": "Neville pokazuje zeszyt pełen skreślonych uwag. Kiedyś ktoś przeczytał głośno jego błędną odpowiedź i od tej pory woli pracować z roślinami niż przy grupie uczniów. Hermiona znajduje opis podobnej rośliny, lecz nie gwarantuje, że wskazówki będą właściwe. Neville korzysta ze znanego mu rejestru i nie musi zaczynać nauki obserwacji od początku."
+              "text": "Neville zaczyna nowy rejestr, z rubrykami tak jak wtedy przy srebrnym kiełku: data, światło, co widzę. Potem otwiera stary zeszyt i zamyka go od razu, ale zdążysz zobaczyć: samo skreślenie na skreśleniu. „To sprzed”, mówi. Nie mówi sprzed czego. Hermiona przysuwa opis rośliny i dodaje, że pasuje tylko prawie."
             },
             {
               "when": {
@@ -99,7 +119,7 @@
                   "q-plants-1"
                 ]
               },
-              "text": "Neville pokazuje zeszyt pełen skreślonych uwag. Kiedyś ktoś przeczytał głośno jego błędną odpowiedź i od tej pory woli pracować z roślinami niż przy grupie uczniów. Hermiona znajduje opis podobnej rośliny, lecz nie gwarantuje, że wskazówki będą właściwe. Neville wyjaśnia, że roślina nie jest dla niego konkursem; problemem są rodzinne oczekiwania i wspomnienie publicznego wstydu. Hermiona czeka, aż zdecyduje, które notatki chce pokazać."
+              "text": "„W kuchni było zawsze ciepło”, mówi Neville. „Babcia gderała, a ona rosła. Myślałem, że rośnie od gderania”. Otwiera przed Wami zeszyt, cały w skreśleniach, i nie zasłania go ręką. Ktoś kiedyś czytał z niego na głos i sala się śmiała. Hermiona kładzie na stole opis rośliny i czeka, aż Neville sam po niego sięgnie."
             }
           ]
         },
@@ -107,7 +127,7 @@
           "id": "s3",
           "location": "greenhouse",
           "title": "Nie tylko ziemia",
-          "text": "Sprout przygląda się doniczce i zauważa, że roślina rosła w zbyt zmiennych warunkach podczas podróży. Nie jest to dowód nieudolności Neville’a. Proponuje stabilne miejsce i obserwację, ale Neville nie chce, aby jego roślina została przejęta przez nauczycielkę.",
+          "text": "Sprout i tak wie. Przychodzi z herbatą dla trzech osób i ogląda doniczkę, nie dotykając jej. „Zmarzła w drodze”, mówi. „Potem się przegrzała. To nie Ty, Neville”. Neville zaciska dłonie na brzegu. „Pani ją teraz weźmie?”, pyta. Sprout powoli odstawia herbatę. „A chcesz, żebym wzięła?”",
           "choices": [
             {
               "title": "Ustal wspólny plan opieki",
@@ -125,6 +145,21 @@
               "desc": "Nie oddawaj rośliny bez zgody",
               "result": "Sprout uzgadnia z Neville’em kontrolę stanu i zostawia doniczkę w jego opiece. Jeśli problem się pogłębi, będzie wiedział, kiedy zgłosić się po pomoc.",
               "next": "s4"
+            },
+            {
+              "title": "Ogrzej korzenie małym płomieniem",
+              "desc": "Incendio: iskra pod cegłą, nie pod liśćmi",
+              "result": "Cegła robi się ciepła jak kuchenny piec. Neville przykłada do niej dłoń, a potem doniczkę. Po kwadransie jeden z liści unosi się o grubość palca. „Jak w domu”, mówi Neville i nie mówi nic więcej, bo nie może.",
+              "next": "s4-night",
+              "spell": "flame",
+              "effects": {
+                "flags": [
+                  "q-plants-brick"
+                ],
+                "mentor": {
+                  "brant": 1
+                }
+              }
             }
           ],
           "variants": [
@@ -134,7 +169,7 @@
                   "q-plants-2"
                 ]
               },
-              "text": "Sprout przygląda się doniczce i zauważa, że roślina rosła w zbyt zmiennych warunkach podczas podróży. Nie jest to dowód nieudolności Neville’a. Proponuje stabilne miejsce i obserwację, ale Neville nie chce, aby jego roślina została przejęta przez nauczycielkę. Neville przedstawia pytania samodzielnie. Sprout wyjaśnia, że wcześniejsze warunki mogły osłabić roślinę jeszcze przed przybyciem do Hogwartu, i nie obwinia go za stan liści."
+              "text": "Neville idzie do Sprout sam. Ma pytania na kartce i czyta je po kolei, nie podnosząc głowy. Sprout odpowiada na każde. Przy ostatnim odkłada konewkę: „Czy to moja wina?”. „Zmarzła w podróży”, mówi. „Zanim ją zobaczyłeś”. Neville składa kartkę w coraz mniejszy kwadrat. „To co teraz?”, pyta, już głośniej."
             }
           ]
         },
@@ -142,7 +177,7 @@
           "id": "s4",
           "location": "hall",
           "title": "List od babci",
-          "text": "Neville wyciąga list z domu. Babcia pyta o roślinę i wyniki zajęć, ale nic nie wie o jej stanie. Neville chce odpowiedzieć uczciwie, lecz obawia się, że przyzna się do porażki. Ron oferuje pomoc przy pisaniu, o ile Neville sam będzie chciał z niej skorzystać.",
+          "text": "Sowa babci nie odlatuje. Siedzi na dzbanku i czeka na odpowiedź. „Jak roślina? Jak stopnie? Stój prosto”, brzmi cały list. Neville trzyma pióro nad papierem od kwadransa. Ron proponuje: „Napisz, że świetnie”. Neville patrzy na niego. „Ona będzie wiedzieć”, mówi. „Ona zawsze wie”.",
           "choices": [
             {
               "title": "Pomóż mu napisać własny list",
@@ -160,6 +195,24 @@
               "desc": "Nie wymuszaj natychmiastowej decyzji",
               "result": "Neville zapisuje kilka faktów do późniejszego listu i odkłada kopertę. Nie musi odpowiadać, zanim ustali, co chce powiedzieć.",
               "next": "s5"
+            },
+            {
+              "title": "Dopisz słowo „boję się” za jego zgodą",
+              "desc": "On to powiedział, Ty tylko trzymasz pióro",
+              "result": "Neville kiwa głową, zanim skończysz pytać. Dopisujesz. List leci. Ron mówi, że on by umarł. „Ja też”, przyznaje Neville i zjada dwie porcje budyniu, z ulgi albo z rozpaczy.",
+              "next": "s5-visit",
+              "need": {
+                "attr": {
+                  "empathy": 6
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 2
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -169,7 +222,7 @@
                   "q-plants-3"
                 ]
               },
-              "text": "Neville wyciąga list z domu. Babcia pyta o roślinę i wyniki zajęć, ale nic nie wie o jej stanie. Neville chce odpowiedzieć uczciwie, lecz obawia się, że przyzna się do porażki. Ron oferuje pomoc przy pisaniu, o ile Neville sam będzie chciał z niej skorzystać. Plan opieki pozwala Neville’owi opisać konkretne obserwacje zamiast obiecywać wynik. Ron proponuje sprawdzić, czy odpowiedź jasno mówi, czego Neville się dowiedział."
+              "text": "Dzięki rejestrowi list pisze się prawie sam: dzień, światło, liść. Neville dochodzi do pytania babci: „Dobrze Ci idzie?”, i zatrzymuje pióro. „Piszę, co widzę”, mówi. „Ale o to nie ma rubryki”. Sowa na dzbanku przestępuje z nogi na nogę. Ron sugeruje rubrykę „różne”."
             }
           ]
         },
@@ -177,7 +230,7 @@
           "id": "s5",
           "location": "greenhouse",
           "title": "Pierwszy nowy liść",
-          "text": "Roślina nieco się poprawia, ale jeden liść nadal pozostaje uszkodzony. Sprout mówi, że postęp nie gwarantuje pełnego odzyskania kondycji. Neville zastanawia się, czy opowiedzieć grupie o swoich obserwacjach, podzielić się nimi z nauczycielką czy zachować je dla siebie.",
+          "text": "Jest nowy liść. Mały, pomarszczony i jaskrawozielony. Obok wisi stary, brązowy na brzegu, i ten już się nie poprawi. Neville ogląda jeden i drugi. „Ten też zostaje”, mówi o brązowym. Sprout nie pyta, czemu. W zeszycie od trzech stron nic nie jest skreślone. Neville sam zauważa to dopiero teraz.",
           "choices": [
             {
               "title": "Zachęć do dobrowolnego pokazu",
@@ -202,10 +255,154 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-plants-brick"
+                ]
+              },
+              "text": "Cegła jest zimna, a roślina ciepła. Tak mówi Neville i sprawdza to grzbietem dłoni. Po tamtej nocy na stole zostały ślady pnącza, a na łodydze pojawił się nowy liść, wielkości paznokcia. Obok wisi stary, brązowy. „Ten też zostaje”, postanawia Neville. Ziewa tak szeroko, że Sprout też musi. Zeszyt leży otwarty, bez skreśleń."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-neville-trust",
+                  "ending": "lead"
+                }
+              },
+              "text": "„Dwadzieścia dwie minuty mówiłem o mandragorze”, przypomina Neville doniczce, jakby musiała to wiedzieć. „To o Tobie też umiem”. Nowy liść jest wielkości paznokcia. Stary, brązowy, wisi obok. Neville rozkłada zeszyt bez skreśleń na stole, na którym każdy mógłby go przeczytać, i nie zakrywa go ręką. Sprout widzi to i nic nie mówi."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-neville-trust",
+                  "ending": "defend"
+                }
+              },
+              "text": "„Tym razem zapytaj mnie najpierw”, mówi Neville z uśmiechem, ale mówi to. Wciąż pamięta tamtą prezentację. Na roślinie jest nowy liść, wielkości paznokcia, a obok wisi brązowy. Neville obraca doniczkę tak, żeby było widać oba. „Pytaj”, dodaje. „Naprawdę. Wiem, co odpowiem”. Sprout chowa się taktownie za paprocią."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-plants-4"
                 ]
               },
-              "text": "Roślina nieco się poprawia, ale jeden liść nadal pozostaje uszkodzony. Sprout mówi, że postęp nie gwarantuje pełnego odzyskania kondycji. Neville zastanawia się, czy opowiedzieć grupie o swoich obserwacjach, podzielić się nimi z nauczycielką czy zachować je dla siebie. Neville porównuje roślinę z wcześniejszym zapisem i zauważa zmianę, której wcześniej by nie dostrzegł. Sprout prosi go o wybór, komu chce pokazać własną pracę."
+              "text": "Przyszła odpowiedź. Jedno zdanie: „Dziadek też zabił pierwszą. Podlewaj z dołu”. Neville nosi list w kieszeni i co jakiś czas sprawdza, czy tam jest. Na roślinie pojawił się nowy liść, mały i pomarszczony. Obok wisi brązowy i Neville nie pozwala go odciąć. „Ona była przy tym wszystkim”, mówi o nim."
+            }
+          ]
+        },
+        {
+          "id": "s3-cross",
+          "location": "greenhouse",
+          "title": "To, co skreślone",
+          "text": "Siedzicie na podłodze szklarni i odkreślacie. Neville czyta, Ty stawiasz kropkę albo nie. Z czterdziestu skreślonych zdań trzydzieści jeden jest prawdziwych. „Trzydzieści jeden”, powtarza Neville. Za szybą stoi dwóch chłopaków i jeden z nich pokazuje na zeszyt palcem. Neville widzi ich. Ręka idzie mu odruchowo do pióra.",
+          "choices": [
+            {
+              "title": "Połóż rękę na zeszycie razem z nim",
+              "desc": "Nic nie mów",
+              "result": "Stoją jeszcze chwilę, a potem jeden wchodzi. „To o fikusie”, mówi. „Mój też tak miał. Co to było?” Neville szuka strony, znajduje i czyta mu na głos. Głos mu się łamie tylko w pierwszym zdaniu.",
+              "next": "s4",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zasuń zasłonę",
+              "desc": "Dziś to jest tylko jego",
+              "result": "Zasłona jest z juty i sypie się z niej ziemia. W półmroku Neville liczy jeszcze raz. Trzydzieści jeden. Potem idzie do Sprout i pyta ją o cegłę, o ciepło i o to, czy rośliny lubią ciszę. Lubią.",
+              "next": "s4-night"
+            }
+          ]
+        },
+        {
+          "id": "s4-night",
+          "location": "greenhouse",
+          "title": "Nocna zmiana",
+          "text": "W nocy w szklarni jest głośniej niż w dzień. Coś szeleści, coś kapie. Cegła stygnie i trzeba ją ogrzewać co godzinę. O trzeciej budzi Was trzask: pnącze z sąsiedniej grządki poczuło ciepło i pełznie po stole prosto do doniczki. Neville staje przed nią z konewką, jak ktoś z mieczem.",
+          "choices": [
+            {
+              "title": "Odetnij mu drogę i zaatakuj",
+              "desc": "Pnącze nie odpuści samo",
+              "result": "Neville nie ucieka. Trzyma doniczkę wysoko nad głową i krzyczy Ci, z której strony idzie następne ramię. Ma rację za każdym razem. Pierwszy raz słyszysz, jak wydaje polecenia.",
+              "fight": {
+                "enemy": "snare",
+                "win": "s5-visit",
+                "lose": "s5"
+              }
+            },
+            {
+              "title": "Zgaś wszystko i przeczekajcie w zimnie",
+              "desc": "Bez ciepła zgubi trop",
+              "result": "Siedzicie po ciemku, doniczka między Wami pod dwiema kurtkami. Pnącze szuka, stuka w stół i w końcu zawraca. Neville szczęka zębami do rana i twierdzi, że to najlepsza noc w tym roku.",
+              "next": "s5",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zapytaj Neville’a, czego się boi pnącze",
+              "desc": "On to wie, tylko o tym nie wie",
+              "result": "„Soli”, mówi Neville i sam jest zaskoczony. „I grzebienia. Nie pytaj”. Ma w kieszeni jedno i drugie. Pnącze cofa się z obrzydzeniem. Neville patrzy na grzebień. „Babcia mi go zapakowała”, mówi powoli.",
+              "next": "s5-visit",
+              "need": {
+                "rel": {
+                  "mira": {
+                    "trust": 5
+                  }
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 2
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5-visit",
+          "location": "greenhouse",
+          "title": "Kapelusz z sępem",
+          "text": "Rano w drzwiach szklarni stoi kapelusz z wypchanym sępem, a pod nim babcia Longbottom. Przyjechała pociągiem, bez zapowiedzi. Patrzy na wnuka w ziemi po łokcie. Patrzy na doniczkę: jeden liść zielony, jeden brązowy. Długo nic nie mówi. Neville też nie. Po raz pierwszy nie zaczyna od „przepraszam”.",
+          "choices": [
+            {
+              "title": "Zostaw ich samych",
+              "desc": "To rozmowa na dwie osoby i roślinę",
+              "result": "Przez szybę nic nie słychać. Widać tylko, jak babcia zdejmuje rękawiczki, a Neville podaje jej konewkę. Podlewa z dołu. On jej coś tłumaczy, a ona, ku zdumieniu Sprout, słucha do końca.",
+              "next": "end:hat",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Powiedz jej, co zrobił tej nocy",
+              "desc": "Neville sam tego nie powie",
+              "result": "„On?”, pyta babcia. „Z konewką?” Neville jest czerwony jak cegła. Babcia prostuje mu kołnierz i już nie puszcza kołnierza. „Dziadek też nie umiał się chwalić”, mówi.",
+              "next": "end:hat",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Poproś Neville’a, by pokazał jej zeszyt",
+              "desc": "Jeśli zechce",
+              "result": "Neville waha się i podaje. Babcia czyta stojąco, strona po stronie. Przy jednej wyciąga własne pióro i coś dopisuje. Neville nie mówi nikomu co. Tej strony nie pokazuje potem nawet Sprout.",
+              "next": "end:private"
             }
           ]
         }
@@ -249,6 +446,20 @@
                 "trust": 2
               }
             }
+          }
+        },
+        {
+          "id": "hat",
+          "title": "Podlewane z dołu",
+          "text": "Babcia odjeżdża tym samym pociągiem. Zostawia trzy szaliki i zdanie: „Dobrze stoisz”. Neville powtarza je sobie w najdziwniejszych chwilach, na przykład przy eliksirach. Roślina ma cztery nowe liście. Brązowy odpadł sam i leży w zeszycie, między dwiema stronami, na których nic nie jest skreślone.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "trust": 3,
+                "respect": 1
+              }
+            },
+            "points": 2
           }
         }
       ],

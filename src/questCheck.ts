@@ -21,6 +21,8 @@ const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteg
 /** Questy z 0.5.0 rozbudowane w 0.7.0. Obowiązują je te same wymagania co questy z 0.6.0. */
 export const EXTENDED:readonly string[]=[
  'ash','portrait','page','clock','armour','name','memories','mark','chronicle','letter',
+ 'courage','privilege','knowledge','justice','duel','shield','fear','chess','prefect','table',
+ 'wound','seed','recipe','flitwick','transfiguration','diagnosis','repair','margin','creature','plants',
 ];
 export const isStrict=(id:string)=>/^v\d+-/.test(id)||EXTENDED.includes(id);
 /** Najkrótsza i najdłuższa dozwolona droga w scenach. */

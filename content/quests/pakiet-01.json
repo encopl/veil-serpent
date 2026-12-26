@@ -298,7 +298,7 @@
           "id": "s1",
           "location": "dorm",
           "title": "Wyzwanie po ciszy nocnej",
-          "text": "Harry podaje Ci złożoną kartkę z wyzwaniem: dotknąć zaczarowanej zbroi po zgaszeniu świateł. Seamus dopisał własne nazwisko, choć jego ręce wyraźnie drżą. Harry wie, że odmowa stanie się tematem żartów przy śniadaniu.",
+          "text": "Harry podaje Ci kartkę złożoną na cztery: po zgaszeniu świateł dotknąć zaczarowanej zbroi i wrócić z jej piórem. Pod spodem widnieją nazwiska. Ostatnie, „Seamus”, napisano tak mocno, że stalówka przebiła papier. „Trzęsły mu się ręce”, mówi Harry. „Jeśli odmówi, będą mu to przypominać przy każdym śniadaniu”.",
           "choices": [
             {
               "title": "Porozmawiaj z Seamusem",
@@ -316,6 +316,23 @@
               "desc": "Najpierw oceń zagrożenie",
               "result": "Oglądacie zbroję z bezpiecznej odległości. W rękawicy tkwi kartka z podpisami, a pod stopą widnieje ślad niedawnego zaklęcia.",
               "next": "s2"
+            },
+            {
+              "title": "Zejdź z Harrym i oświetl zbroję",
+              "desc": "Lumos: przyjrzyj się pułapce przed próbą",
+              "result": "Światło pada na rękawicę. W środku, tam gdzie miało być pióro, ktoś wcisnął sprężynę z żelaznym zębem. Nie zabije. Palec złamie. Harry patrzy na nią długo. „To już nie jest żart”, mówi bardzo cicho.",
+              "next": "s2-trap",
+              "spell": "light",
+              "effects": {
+                "flags": [
+                  "q-courage-trap"
+                ],
+                "rel": {
+                  "harry": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -323,7 +340,7 @@
           "id": "s2",
           "location": "court",
           "title": "Próba zmienia zasady",
-          "text": "Na dziedzińcu Seamus i Dean spierają się, czy próba ma dowieść odwagi, czy tylko posłuszeństwa grupie. Ktoś przeniósł miejsce spotkania właśnie tutaj, by łatwiej było sprowadzić pomoc. Harry zaciska pięść na kartce, ale nie wydaje polecenia.",
+          "text": "Na dziedzińcu jest zimno i nikt nie chce pierwszy powiedzieć, że mu zimno. Dean twierdzi, że próba to żart. Seamus twierdzi, że skoro żart, to może iść ktoś inny. Harry stoi z kartką w pięści i widać, jak bardzo chciałby pójść za wszystkich. Zza rogu dobiega chrobot metalu. Zbroja też nie śpi.",
           "choices": [
             {
               "title": "Zaproponuj próbę bez ryzyka",
@@ -341,6 +358,24 @@
               "desc": "Zabezpiecz uczestników",
               "result": "Percy obiecuje przyjść, jeśli dostanie miejsce i godzinę, ale ostrzega, że po interwencji nie będzie możliwe utrzymanie całej sprawy w tajemnicy.",
               "next": "s3"
+            },
+            {
+              "title": "Zapytaj Harry’ego, przed czym sam ucieka",
+              "desc": "Zauważ, kto tu naprawdę się boi",
+              "result": "Harry chce zaprzeczyć. Zamiast tego siada na murku. „Że kiedyś ktoś pójdzie za mną i nie wróci”, mówi. Seamus i Dean słyszą każde słowo. Nikt się nie śmieje i nikt już nie ma ochoty na pióra.",
+              "next": "s3-wall",
+              "need": {
+                "attr": {
+                  "empathy": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "trust": 2
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -350,7 +385,7 @@
                   "q-courage-1"
                 ]
               },
-              "text": "Na dziedzińcu Seamus i Dean spierają się, czy próba ma dowieść odwagi, czy tylko posłuszeństwa grupie. Ktoś przeniósł miejsce spotkania właśnie tutaj, by łatwiej było sprowadzić pomoc. Harry zaciska pięść na kartce, ale nie wydaje polecenia. Seamus sam przychodzi do Harry’ego i proponuje ujawnić, że wcale nie chciał próby; Dean jest gotów go poprzeć, pod warunkiem że nie będzie musiał publicznie wskazywać inicjatora."
+              "text": "Seamus podchodzi do Harry’ego, zanim ktokolwiek zdąży zażartować. „Nie chcę tego robić”, mówi. Słychać to dobrze, bo dziedziniec niesie głos. Dean drapie się w kark. „Ja też nie”, przyznaje po chwili. „Myślałem, że tylko ja”. Zostają dwa pytania: ile jeszcze osób tak myślało i kto wymyślił tę kartkę."
             }
           ]
         },
@@ -358,7 +393,7 @@
           "id": "s3",
           "location": "hall",
           "title": "Śniadanie bez wyroku",
-          "text": "Przed śniadaniem rozchodzi się plotka, że Harry popsuł zabawę. Seamus nie siada przy swojej zwykłej ławce. Harry proponuje przyjąć winę za odwołanie próby; Dean mówi, że jeśli zrobi to sam, problem pojawi się za tydzień.",
+          "text": "Do śniadania plotka zdążyła obejść stół dwa razy: Harry stchórzył i popsuł zabawę. Seamus siada trzy miejsca dalej niż zwykle. „Powiem, że to ja odwołałem”, mówi Harry. „I za tydzień będzie nowa kartka”, odpowiada Dean, patrząc w owsiankę. Ktoś przy końcu stołu udaje, że trzęsą mu się ręce.",
           "choices": [
             {
               "title": "Stań obok Seamusa",
@@ -383,10 +418,99 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-courage-trap"
+                ]
+              },
+              "text": "Plotka zmieniła się w nocy. Rano nikt już nie mówi, że Harry stchórzył, tylko że w zbroi było żelazo. Seamus siada na swoim miejscu, ale trzyma dłonie na kolanach, jakby liczył palce. „Ktoś to przygotował”, mówi Dean. „I ktoś by poszedł. Wszyscy byśmy poszli”. Harry odkłada łyżkę. Teraz trzeba powiedzieć coś mądrego, a jest dopiero ósma."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-courage-2"
                 ]
               },
-              "text": "Przed śniadaniem rozchodzi się plotka, że Harry popsuł zabawę. Seamus nie siada przy swojej zwykłej ławce. Harry proponuje przyjąć winę za odwołanie próby; Dean mówi, że jeśli zrobi to sam, problem pojawi się za tydzień. Seamus z Deanem przynoszą kartkę z nowymi zasadami. Kilku Gryfonów wyśmiewa pomysł, dopóki Seamus nie zaznacza, że każdy ma prawo zrezygnować, również Harry."
+              "text": "Seamus i Dean kładą na stole nową kartkę. Pierwszy punkt: „Każdy może powiedzieć nie”. Drugi: „I nikt nie pyta dlaczego”. Dwóch starszych Gryfonów parska. Potem jeden z nich czyta punkt drugi jeszcze raz i przestaje się śmiać. „Harry też może?”, pyta. Harry otwiera usta. Chyba nikt go dotąd o to nie zapytał."
+            }
+          ]
+        },
+        {
+          "id": "s2-trap",
+          "location": "court",
+          "title": "Żelazny ząb",
+          "text": "Sprężyna leży na murku i wygląda jak coś z pułapki na szczury. Seamus robi się zielony. Dean obraca ją i znajduje wydrapane inicjały starszego rocznika. „Sprawdzali, kto najgłośniej krzyknie”, mówi. Za rogiem ktoś się śmieje. Czekają na widowisko i nie wiedzą, że już się skończyło.",
+          "choices": [
+            {
+              "title": "Idźcie do Percy’ego, wszyscy czworo",
+              "desc": "Tym razem to nie jest donoszenie",
+              "result": "Percy ogląda sprężynę bez słowa i zdejmuje odznakę, żeby jej nie pobrudzić smarem. Śmiech za rogiem urywa się dość gwałtownie. Rano zbroja jest pusta, a na tablicy wisi krótka i bardzo zła notatka.",
+              "next": "s3"
+            },
+            {
+              "title": "Odłóż sprężynę na ich stół",
+              "desc": "Niech wiedzą, że wiecie",
+              "result": "Kładziesz ją między dżemem a masłem, bez słowa. Trzech starszych uczniów patrzy na nią, potem na Seamusa. Seamus patrzy na nich. Pierwszy spuszcza wzrok ten, którego inicjały są na metalu.",
+              "next": "s3-wall",
+              "need": {
+                "attr": {
+                  "resolve": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Wyrzuć ją i nic nie mów",
+              "desc": "Problem zniknie, prawda?",
+              "result": "Sprężyna wpada do studni z cichym pluskiem. Dean liczy sekundy. Harry milczy całą drogę na górę. „A jeśli mają drugą?”, pyta w końcu przy portrecie. Nikt mu nie odpowiada.",
+              "next": "s3",
+              "effects": {
+                "moral": {
+                  "loyalty": 1
+                },
+                "rel": {
+                  "harry": {
+                    "trust": -1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-wall",
+          "location": "hall",
+          "title": "Lista rzeczy, których się boimy",
+          "text": "Rano na stole Gryffindoru leży czysta kartka z nagłówkiem: „Boję się”. Pierwszy wpisał się Seamus: „ciemności i ciotki”. Potem Dean: „że zapomnę, jak wygląda mój dom”. Pióro wędruje z rąk do rąk. Ktoś ze starszych czyta przez ramię i zamiast zakpić, prosi o kałamarz.",
+          "choices": [
+            {
+              "title": "Dopisz się pod Seamusem",
+              "desc": "Szczerze albo wcale",
+              "result": "Piszesz jedno zdanie. Nikt go nie komentuje, a Harry, po Tobie, pisze swoje i szybko podaje kartkę dalej. Do końca śniadania brakuje na niej miejsca. Neville donosi drugą.",
+              "next": "end:open",
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Niech Seamus zdecyduje, co z kartką",
+              "desc": "To on zapłacił za nią najwięcej",
+              "result": "Seamus myśli przez całą owsiankę. Potem wstaje i czyta swój wpis na głos, razem z ciotką. Śmiech jest głośny i zupełnie inny niż wczoraj. Kartkę chowa do kieszeni i już nikomu jej nie oddaje.",
+              "next": "end:voice"
+            },
+            {
+              "title": "Zanieś ją Percy’emu jako nowe zasady",
+              "desc": "Zrób z tego porządek",
+              "result": "Percy czyta, chrząka i dopisuje: „pająków”. Potem ustala godziny, miejsca i nadzór. Zasady są dobre. Kartka wraca z pieczęcią i nikt już niczego do niej nie dopisuje.",
+              "next": "end:rules"
             }
           ]
         }
@@ -422,6 +546,17 @@
               "loyalty": 2
             }
           }
+        },
+        {
+          "id": "open",
+          "title": "Kartka w pokoju wspólnym",
+          "text": "Lista wisi przy kominku i rośnie. Co jakiś czas ktoś coś skreśla, na przykład Seamus „ciemność” po kilku tygodniach. Ciotka zostaje. Następne wyzwanie nie znajduje ani jednego chętnego, a jego autor wpisuje się na listę jako dwudziesty trzeci.",
+          "effects": {
+            "points": 2,
+            "moral": {
+              "compassion": 1
+            }
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-courage-1, q-courage-2."
@@ -442,7 +577,7 @@
           "id": "s1",
           "location": "court",
           "title": "Nieruchoma różdżka",
-          "text": "Lupin obserwuje Neville’a, który przed ćwiczeniem obronnym trzy razy poprawia uchwyt różdżki. Profesor nie zamierza zmuszać go do pojedynku. „Chciałbym wiedzieć, co sprawia, że ćwiczenie zaczęło być karą”. Podaje Ci kartkę z trzema nazwiskami do rozmowy.",
+          "text": "Neville trzeci raz poprawia uchwyt różdżki, choć nikt jeszcze nie rzucił zaklęcia. Lupin patrzy na to z okna. „Mógłbym mu kazać”, mówi. „Tylko że kiedyś też mi kazano i pamiętam, czego mnie to nauczyło”. Daje Ci kartkę z trzema nazwiskami. „Ktoś zamienił ćwiczenie w karę. Chcę wiedzieć jak, nie kto”.",
           "choices": [
             {
               "title": "Zapytaj Neville’a w cztery oczy",
@@ -460,6 +595,23 @@
               "desc": "Nie pytaj o prywatne sprawy",
               "result": "Podczas ćwiczenia ktoś liczy głośno nieudane ruchy Neville’a. Lupin zauważa Twoje spojrzenie i przerywa zajęcia na krótką rozmowę z grupą.",
               "next": "s2"
+            },
+            {
+              "title": "Poproś, by pokazał Ci Lumos",
+              "desc": "Światło, przy którym nikt nie liczy",
+              "result": "Stoicie w kącie dziedzińca i zapalacie różdżki, raz Ty, raz on. Jego światło jest małe i równe. „To umiem”, mówi zdziwiony. „Przy Was też byłoby dobre”, odpowiadasz. Neville patrzy na swój płomyk, aż zgaśnie.",
+              "next": "s2-lights",
+              "spell": "light",
+              "effects": {
+                "flags": [
+                  "q-wound-light"
+                ],
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -467,7 +619,7 @@
           "id": "s2",
           "location": "classroom",
           "title": "Liczenie porażek",
-          "text": "W pustej sali Lupin kładzie na ławce tabelę wyników. Początkowo miała służyć planowaniu ćwiczeń. Teraz uczniowie przepisują ją i porównują wyniki. Neville chce się poprawić, lecz obawia się, że prośba o zmianę zasad zostanie uznana za wymówkę.",
+          "text": "Na ławce leży tabela. Lupin rozpoznaje ją i siada. „To moja”, mówi. „Miała pomagać w planowaniu”. Teraz ma trzy kopie, dopiski i narysowaną małą trumnę przy jednym nazwisku. Neville stoi w drzwiach. „Mogę się poprawić”, zapewnia szybko. „Tylko niech nikt nie zmienia przeze mnie zasad”.",
           "choices": [
             {
               "title": "Zaproponuj indywidualny cel",
@@ -485,6 +637,24 @@
               "desc": "Zmień zasady dla wszystkich",
               "result": "Profesor zaprasza grupę do opisania, czego chce się nauczyć. Uczniowie odkrywają, że nie wszyscy potrzebują tego samego rodzaju rywalizacji.",
               "next": "s3"
+            },
+            {
+              "title": "Zapytaj Lupina, czego sam się bał",
+              "desc": "Tabela jest też o nim",
+              "result": "Lupin długo składa tabelę na pół. „Że wszyscy się dowiedzą”, mówi. Nie wyjaśnia czego. Neville patrzy na niego tak, jakby zobaczył go bez płaszcza. „I co wtedy?”, pyta. „Wtedy dowiedzieli się przyjaciele”, odpowiada Lupin.",
+              "next": "s3-two",
+              "need": {
+                "attr": {
+                  "empathy": 4
+                }
+              },
+              "effects": {
+                "rel": {
+                  "warden": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -494,7 +664,7 @@
                   "q-wound-1"
                 ]
               },
-              "text": "W pustej sali Lupin kładzie na ławce tabelę wyników. Początkowo miała służyć planowaniu ćwiczeń. Teraz uczniowie przepisują ją i porównują wyniki. Neville chce się poprawić, lecz obawia się, że prośba o zmianę zasad zostanie uznana za wymówkę. Neville przynosi własną tabelę i zauważa, że notowano tylko porażki, nie postępy. Lupin prosi Cię o wspólne znalezienie takiej formy ćwiczeń, która nie odbierze mu głosu."
+              "text": "Neville sam kładzie na ławce swoją kopię tabeli. Zapisano w niej jedenaście porażek. Pod spodem dopisał ołówkiem trzy próby, które się udały, i zaraz je przekreślił, bo pewnie się pomylił. Lupin czyta jedno i drugie. „Tę tabelę zrobiłem ja”, mówi. „A tych trzech prób w ogóle nie zauważyłem. To gorsze niż jedenaście porażek”."
             }
           ]
         },
@@ -502,7 +672,7 @@
           "id": "s3",
           "location": "court",
           "title": "Nie wynik, lecz decyzja",
-          "text": "Neville unosi różdżkę, po czym opuszcza ją, gdy ćwiczenie staje się zbyt trudne. Jedna osoba zaczyna liczyć na głos. Lupin czeka na Twoją propozycję: czy ważniejsza jest teraz autonomia Neville’a, wspólna lekcja, czy spokojna przerwa bez dyskusji?",
+          "text": "Neville unosi różdżkę, a potem ją opuszcza. „Dwanaście!”, liczy ktoś na głos z tyłu. Zapada cisza, w której słychać deszcz w rynnie. Neville nie ucieka. Stoi i czeka, jakby pierwszy raz sprawdzał, co się stanie, jeśli nie ucieknie. Lupin patrzy na Ciebie i daje znak, że nie zamierza mówić pierwszy.",
           "choices": [
             {
               "title": "Poprzyj samodzielny wybór Neville’a",
@@ -527,10 +697,105 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-wound-light"
+                ]
+              },
+              "text": "„Czternaście sekund”, mówi ktoś z tyłu, kiedy Neville zapala różdżkę zamiast rzucić zaklęcie obronne. Śmiech. Neville nie gasi. „Piętnaście”, liczy sam, na głos. „Szesnaście”. Przy dwudziestu śmiech milknie, bo robi się po prostu jasno i ładnie. Lupin zapomniał, że miał prowadzić lekcję. Patrzy na Ciebie: i co teraz?"
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-wound-2"
                 ]
               },
-              "text": "Neville unosi różdżkę, po czym opuszcza ją, gdy ćwiczenie staje się zbyt trudne. Jedna osoba zaczyna liczyć na głos. Lupin czeka na Twoją propozycję: czy ważniejsza jest teraz autonomia Neville’a, wspólna lekcja, czy spokojna przerwa bez dyskusji? Neville rozpoznaje znak zakończenia i sam przerywa próbę. Lupin nie ocenia wyniku, tylko pyta, czy chce powiedzieć grupie, na czym polega jego własny cel."
+              "text": "Neville przerywa ćwiczenie sam: podnosi lewą rękę, tak jak się umówiliście. „Dwanaście!”, woła ktoś z tyłu. „Nie”, mówi Neville. Głos mu drży, ale jest go słychać. „Pierwszy. To był pierwszy raz, kiedy przerwałem, bo chciałem”. Lupin udaje, że zapisuje coś w notesie. Notes jest do góry nogami."
+            }
+          ]
+        },
+        {
+          "id": "s2-lights",
+          "location": "court",
+          "title": "Kto liczy",
+          "text": "„Czternaście”, mówi ktoś za Wami, choć tym razem nie ma czego liczyć. To Marcus, rok wyżej, z cudzą tabelą w ręku. „Liczę, ile sekund świeci”. Neville gasi różdżkę. Marcus uśmiecha się do Ciebie i podrzuca swoją. „A Ty? Też wolisz lampki? Czy może spróbujesz czegoś prawdziwego?”",
+          "choices": [
+            {
+              "title": "Przyjmij krótkie starcie",
+              "desc": "Ćwiczebne, na oczach wszystkich",
+              "result": "Marcus kłania się przesadnie nisko. Neville odsuwa się pod mur, ale nie odchodzi. Trzyma Twoją torbę obiema rękami i przestaje liczyć własne oddechy, bo zaczyna liczyć Twoje.",
+              "fight": {
+                "enemy": "duel",
+                "win": "s3-two",
+                "lose": "s3"
+              }
+            },
+            {
+              "title": "Zapytaj Marcusa, kto liczył jego",
+              "desc": "Nikt nie wymyśla takich tabel z niczego",
+              "result": "Uśmiech zostaje mu na twarzy trochę za długo. „Brat”, mówi. „Miał taką na szafie”. Oddaje Neville’owi kartkę, jakby parzyła. Nie przeprasza. Ale nazajutrz siada na schodach i patrzy, i nie liczy.",
+              "next": "s3-two",
+              "need": {
+                "attr": {
+                  "perception": 4
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Odejdźcie i zaświećcie gdzie indziej",
+              "desc": "Nie każde zaczepienie wymaga odpowiedzi",
+              "result": "W pustej sali na drugim piętrze światło Neville’a trzyma się czterdzieści sekund. Wie, bo tym razem policzył sam. Kiedy wracacie na dziedziniec, Marcus dalej stoi pod murem i czeka na widzów.",
+              "next": "s3"
+            }
+          ]
+        },
+        {
+          "id": "s3-two",
+          "location": "classroom",
+          "title": "Tabela do góry nogami",
+          "text": "Lupin wiesza na ścianie pustą tabelę. „Wpisujemy tylko to, co kto chce”, mówi. Długo nikt się nie rusza. Neville podchodzi pierwszy, chwyta kredę i łamie ją. Bierze drugi kawałek. W rubryce „umiem” pisze: „światło”. W rubryce „boję się” zaczyna pisać i zatrzymuje się. Patrzy na Ciebie.",
+          "choices": [
+            {
+              "title": "Wpisz pod nim coś swojego",
+              "desc": "W tej drugiej rubryce",
+              "result": "Piszesz krótko i uczciwie. Kreda skrzypi. Potem idzie Seamus, potem Hannah, a na końcu sam Lupin i pisze coś tak drobno, że nikt nie potrafi tego odczytać. Neville kończy swoje zdanie.",
+              "next": "end:board",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Podaj mu gąbkę",
+              "desc": "Może też zetrzeć i to też jest dobrze",
+              "result": "Neville bierze gąbkę i ściera do połowy. Zostaje samo „boję”. „Wystarczy”, mówi i odkłada ją na miejsce. Od tego dnia sam wybiera, co ćwiczy, i nikomu się nie tłumaczy.",
+              "next": "end:self",
+              "effects": {
+                "moral": {
+                  "compassion": 1
+                }
+              }
+            },
+            {
+              "title": "Zaproponuj pary zamiast rubryk",
+              "desc": "Łatwiej bać się we dwoje",
+              "result": "Lupin wymazuje kreski i zostają same nazwiska, w parach. Neville trafia na Marcusa. Obaj bledną. Pierwsze ćwiczenie idzie im okropnie, a drugie już tylko źle, i to drugie im się podoba.",
+              "next": "end:team",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -569,6 +834,21 @@
           "effects": {
             "moral": {
               "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "board",
+          "title": "Dwie rubryki",
+          "text": "Tabela wisi do końca roku. „Umiem” wypełnia się szybciej, ale „boję się” czytają wszyscy. Ktoś wpisał: „że mnie ktoś zapyta, jak się czuję”. Następnego dnia cztery osoby zapytały. Neville skreśla swoje zdanie po miesiącu, a po dwóch wpisuje je z powrotem i nic złego się nie dzieje.",
+          "effects": {
+            "mentor": {
+              "rook": 1
+            },
+            "rel": {
+              "mira": {
+                "trust": 2
+              }
             }
           }
         }

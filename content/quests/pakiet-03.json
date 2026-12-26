@@ -17,7 +17,7 @@
           "id": "s1",
           "location": "classroom",
           "title": "Pióro pod sufitem",
-          "text": "Flitwick pokazuje pióro, które po uniesieniu obraca się zamiast stabilnie wisieć. Padma Patil zapisała obserwacje, a Seamus proponuje poprawkę. Oboje chcą przedstawić ćwiczenie profesorowi jako własny sukces, chociaż bez drugiej osoby nie osiągną wyniku.",
+          "text": "Pióro wisi pod sufitem i kręci się jak bąk. Miało tylko wisieć. Padma ma trzy strony obserwacji. Seamus ma pomysł i osmalony mankiet. Każde z nich chce pokazać to profesorowi jako swoje. „Bez moich notatek nie wiedziałby, co poprawiać”, mówi Padma. „Bez mojej poprawki miałaby same notatki”, mówi Seamus.",
           "choices": [
             {
               "title": "Podziel obserwacje",
@@ -35,6 +35,21 @@
               "desc": "Najpierw mierz efekt",
               "result": "Flitwick wyznacza wspólny warunek: pióro ma utrzymać pozycję. Wyniki zostają podpisane, aby nie pomylić obserwacji z autorstwem.",
               "next": "s2"
+            },
+            {
+              "title": "Podtrzymaj pióro drugim zaklęciem",
+              "desc": "Levitate: poczuj, skąd bierze się obrót",
+              "result": "Pióro szarpie jak ryba na wędce. I nagle rozumiesz: ciągną je dwie osoby, choć żadna nie rzuca teraz zaklęcia. Stare czary Padmy i Seamusa wciąż wiszą pod sufitem i ciągną każdy w swoją stronę.",
+              "next": "s2-tug",
+              "spell": "levitate",
+              "effects": {
+                "flags": [
+                  "q-flitwick-tug"
+                ],
+                "mentor": {
+                  "marrin": 1
+                }
+              }
             }
           ]
         },
@@ -42,7 +57,7 @@
           "id": "s2",
           "location": "library",
           "title": "Brakujący krok",
-          "text": "W starszym podręczniku znajduje się opis podobnej próby, ale pomija etap stabilizacji. Seamus przyznaje, że pomysł zaczerpnął z ćwiczenia Padmy, nie z książki. Padma chce, aby jego wkład również nie został zapomniany.",
+          "text": "W starym podręczniku jest prawie to samo ćwiczenie, tylko brakuje jednego kroku. Seamus czyta, a potem robi się podejrzanie zajęty sznurówką. „Bo ja to nie z książki”, mówi do buta. „Widziałem, jak ona to robi. We wtorek”. Padma milknie. Spodziewała się kłótni i miała już przygotowane argumenty.",
           "choices": [
             {
               "title": "Zaproponuj podpisy obojga",
@@ -60,6 +75,22 @@
               "desc": "Każdy pokazuje swoją część",
               "result": "Seamus przygotowuje pokaz swojego kroku, a Padma własnego. Profesor zastrzega, że ocena techniczna będzie oddzielona od autorstwa.",
               "next": "s3"
+            },
+            {
+              "title": "Rozdziel ich ruchy na czynniki",
+              "desc": "Dwa nadgarstki, jedno zaklęcie",
+              "result": "Każesz im rzucać bez pióra i patrzysz na dłonie. Padma kończy ruch w górę, Seamus w bok. Oboje robią to dobrze i oboje inaczej. „To dlatego ze mną nie wychodzi!”, wołają naraz, każde o czym innym.",
+              "next": "s3-knot",
+              "need": {
+                "attr": {
+                  "control": 4
+                }
+              },
+              "effects": {
+                "mentor": {
+                  "marrin": 1
+                }
+              }
             }
           ],
           "variants": [
@@ -69,7 +100,7 @@
                   "q-flitwick-1"
                 ]
               },
-              "text": "W starszym podręczniku znajduje się opis podobnej próby, ale pomija etap stabilizacji. Seamus przyznaje, że pomysł zaczerpnął z ćwiczenia Padmy, nie z książki. Padma chce, aby jego wkład również nie został zapomniany. Wspólna tabela wskazuje, że jedna obserwacja pochodzi od Padmy, a druga od Seamusa; ich kolejność ma większe znaczenie niż osobne wyniki."
+              "text": "Na wspólnej tabeli widać to czarno na białym: Padma zauważyła obrót, Seamus zauważył, kiedy ustaje. Osobno to dwie ciekawostki. Razem to metoda. „W książce nie ma ani jednego, ani drugiego”, mówi Padma i odkłada stary podręcznik. Seamus długo grzebie w torbie. „To Ty pierwsza”, mruczy w końcu. „Ja tylko patrzyłem”."
             }
           ]
         },
@@ -77,7 +108,7 @@
           "id": "s3",
           "location": "classroom",
           "title": "Wynik przed klasą",
-          "text": "Pióro utrzymuje się w powietrzu. Flitwick prosi o wyjaśnienie sposobu pracy, nie jedynie o pokaz. Seamus chce szybko zakończyć prezentację, a Padma czeka, czy wspomnisz o jej notatkach. Profesor odkłada zegarek na katedrę.",
+          "text": "Pióro wisi nieruchomo. Naprawdę nieruchomo, jakby ktoś je tam przybił. Klasa bije brawo, a Flitwick podnosi rękę. „Pięknie”, mówi. „A teraz proszę mi opowiedzieć, jak do tego doszło”. Seamus bierze wdech. Padma patrzy na swoje notatki, a potem, bardzo spokojnie, na Ciebie.",
           "choices": [
             {
               "title": "Przedstaw wspólną metodę",
@@ -102,10 +133,80 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-flitwick-tug"
+                ]
+              },
+              "text": "Sufit jest czysty. Flitwick sprawdził go trzy razy, w tym raz z drabiny. Padma i Seamus powtórzyli wszystko od początku, tym razem po kolei, i pióro wisi bez drgnienia. Żyrandol nad nim ma o dwa kryształki mniej. „Proszę opowiedzieć klasie, jak do tego doszło”, mówi profesor. „Z żyrandolem włącznie”."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-flitwick-2"
                 ]
               },
-              "text": "Pióro utrzymuje się w powietrzu. Flitwick prosi o wyjaśnienie sposobu pracy, nie jedynie o pokaz. Seamus chce szybko zakończyć prezentację, a Padma czeka, czy wspomnisz o jej notatkach. Oboje przynoszą podpisany opis swoich prób; pióro pozostaje nieruchome, a profesor prosi Cię o wskazanie tego, czego dowiedzieliście się dzięki współpracy."
+              "text": "Na kartce tytułowej widnieją dwa nazwiska, każde innym pismem. Pióro wisi nieruchomo i chyba samo jest z siebie dumne. Padma i Seamus stoją po bokach katedry, wyprostowani, i oboje czekają, aż zacznie ta druga osoba. Trwa to już pół minuty. Flitwick wyciąga zegarek, chowa go i patrzy na Ciebie błagalnie."
+            }
+          ]
+        },
+        {
+          "id": "s2-tug",
+          "location": "classroom",
+          "title": "Dwa czary na jednym piórze",
+          "text": "„Nie zdjęliście ich?”, pyta Flitwick z zachwytem i zgrozą. „Od wtorku?” Padma i Seamus patrzą w sufit, gdzie nie widać niczego. Pióro kręci się coraz szybciej. Obok niego zaczyna drżeć żyrandol. Ktoś z ostatniej ławki po cichu przenosi się do pierwszej, a potem pod nią.",
+          "choices": [
+            {
+              "title": "Niech każde zdejmie czar tej drugiej osoby",
+              "desc": "Swojego nie widzą, cudzy tak",
+              "result": "Padma sięga po nitkę Seamusa, Seamus po jej. Trzeba do tego patrzeć na siebie, a nie w sufit. Pióro zwalnia. Ostatni obrót robi już jakby z grzeczności. Żyrandol dzwoni i też się uspokaja.",
+              "next": "s3-knot"
+            },
+            {
+              "title": "Przytrzymaj żyrandol, póki nie skończą",
+              "desc": "Coś musi wisieć",
+              "result": "Trzymasz. Ręce trzęsą Ci się od czwartej sekundy. W dziesiątej Padma krzyczy „teraz!”, a Seamus, o dziwo, słucha. Kryształki osypują się na ławki jak grad, za to nikt nie ma guza.",
+              "next": "s3-knot",
+              "need": {
+                "attr": {
+                  "power": 4
+                }
+              },
+              "effects": {
+                "mentor": {
+                  "marrin": 1
+                }
+              }
+            },
+            {
+              "title": "Poproś Flitwicka, by zdjął wszystko sam",
+              "desc": "Zanim ktoś oberwie żyrandolem",
+              "result": "Jeden ruch, dwa trzaski, cisza. Pióro ląduje Flitwickowi na głowie. „Bezpieczeństwo przede wszystkim”, mówi z lekkim rozczarowaniem. Padma i Seamus patrzą na siebie: teraz będą musieli zacząć od nowa.",
+              "next": "s3"
+            }
+          ]
+        },
+        {
+          "id": "s3-knot",
+          "location": "classroom",
+          "title": "Supeł",
+          "text": "Zostaje pytanie, czego nikt nie planował: a gdyby spleść dwa czary specjalnie? Flitwick zeskakuje z książek. Padma liczy, Seamus macha. Pióro unosi się i staje. Nie da się go ruszyć ani dmuchnięciem, ani linijką. „Dwie osoby”, mówi profesor. „Jeden supeł. Jak to nazwiemy?” I od razu robi się gorąco.",
+          "choices": [
+            {
+              "title": "Niech każde nazwie kawałek tej drugiej osoby",
+              "desc": "Będą musieli słuchać",
+              "result": "„Finnigan”, pisze Padma przy zakręcie. „Patil”, pisze Seamus przy pętli, z błędem, a potem bez błędu. Flitwick wycofuje się na palcach i szuka w szufladzie medalu, który dostał kiedyś za coś podobnego.",
+              "next": "end:knot"
+            },
+            {
+              "title": "Po prostu wpiszcie dwa nazwiska",
+              "desc": "Bez wielkich nazw",
+              "result": "Dwa podpisy, jedna data. Klasa próbuje supła w parach i przez tydzień w całym zamku coś wisi nieruchomo w powietrzu, najczęściej cudze pióra. Raz naleśnik.",
+              "next": "end:joint"
+            },
+            {
+              "title": "Opiszcie to osobno, dwoma głosami",
+              "desc": "Każde po swojemu",
+              "result": "Opis Padmy ma cztery strony i wykres. Opis Seamusa ma jedenaście słów, w tym „bum”. Flitwick mówi, że dopiero po przeczytaniu obu cokolwiek zrozumiał, i wpina je do dziennika obok siebie.",
+              "next": "end:separate"
             }
           ]
         }
@@ -141,6 +242,17 @@
               "marrin": 1
             }
           }
+        },
+        {
+          "id": "knot",
+          "title": "Supeł Patil i Finnigana",
+          "text": "W zeszytach pierwszego roku pojawia się nowy rysunek: zakręt i pętla. Rzuca się to tylko we dwoje. Seamus uczy zakrętu, Padma pętli i żadne nie umie nauczyć tego drugiego. Flitwick twierdzi, że to najlepsza rzecz w tym zaklęciu.",
+          "effects": {
+            "mentor": {
+              "marrin": 1
+            },
+            "points": 2
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-flitwick-1, q-flitwick-2."
@@ -161,7 +273,7 @@
           "id": "s1",
           "location": "classroom",
           "title": "Stół z rybią łuską",
-          "text": "McGonagall zabezpiecza przedmiot, który częściowo zmienił się podczas ćwiczeń. Dean przyznaje, że poprosił Seamusa o pomoc, bo chciał skończyć pracę przed czasem. Profesor chce wiedzieć, czy błąd wynika z techniki, czy z pośpiechu.",
+          "text": "Na stole McGonagall leży kałamarz do połowy pokryty rybią łuską. Co jakiś czas łapie powietrze. „Zadanie brzmiało: ryba w kałamarz”, mówi profesor. „To jest pytanie, a nie odpowiedź”. Dean przyznaje, że w połowie oddał różdżkę Seamusowi, bo chciał zdążyć na obiad. Kałamarz patrzy na niego z wyrzutem.",
           "choices": [
             {
               "title": "Sprawdź notatki Deana",
@@ -179,6 +291,21 @@
               "desc": "Nie zakładaj zamiaru",
               "result": "Oboje opisują przebieg inaczej, lecz zgadzają się co do momentu przekazania. McGonagall zaznacza, że nie będzie zgadywać przyczyn.",
               "next": "s2"
+            },
+            {
+              "title": "Wlej do niego wody, on się dusi",
+              "desc": "Reparo: najpierw zaklej pęknięcie w misce",
+              "result": "Pęknięta miska zrasta się i napełniacie ją z dzbanka. Kałamarz zanurza się po szyjkę i przestaje łapać powietrze. McGonagall milczy. „Żadna z osób w tej sali”, mówi wreszcie, „łącznie ze mną, o tym nie pomyślała”.",
+              "next": "s2-bowl",
+              "spell": "repair",
+              "effects": {
+                "flags": [
+                  "q-transfiguration-bowl"
+                ],
+                "mentor": {
+                  "wray": 1
+                }
+              }
             }
           ]
         },
@@ -186,7 +313,7 @@
           "id": "s2",
           "location": "library",
           "title": "Wspólny błąd",
-          "text": "Hermiona odnajduje uwagę, że zmiana osoby pomiędzy etapami wymaga uprzedniego zatrzymania ćwiczenia. Okazuje się, że Seamus próbował pomóc, a Dean obawiał się ujawnienia niedokończonego zadania. Profesor ma teraz dowód, nie musi jednak rozstrzygać intencji.",
+          "text": "Hermiona znajduje zdanie wydrukowane tłustym drukiem: „Nie zmieniać osoby w trakcie przemiany”. „Tłustym”, powtarza. Dean chowa twarz w dłoniach. „Zapytałem go, czy pomoże, bo się wstydziłem, że nie umiem”, mówi. Seamus odwraca się do niego. „Powiedziałem, że umiem, bo też się wstydziłem”.",
           "choices": [
             {
               "title": "Skup się na bezpiecznej korekcie",
@@ -204,6 +331,24 @@
               "desc": "Uniknij powtórzenia błędu",
               "result": "Dean i Seamus wpisują kroki do rejestru. Profesor wskazuje, że wspólna pomoc wymaga zgody, odpowiedzialności i zakończenia rozpoczętej czynności.",
               "next": "s3"
+            },
+            {
+              "title": "Znajdź miejsce, w którym można wrócić",
+              "desc": "Każda przemiana ma szew",
+              "result": "Prowadzisz palcem po rycinie i zatrzymujesz się na ogonie. Tu zmieniła się ręka i tu można ją zmienić z powrotem. Hermiona sprawdza to dwa razy, z rosnącą irytacją, bo sama tego nie zauważyła.",
+              "next": "s3-choice",
+              "need": {
+                "knowledge": {
+                  "transfiguration": 20
+                }
+              },
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -213,7 +358,7 @@
                   "q-transfiguration-1"
                 ]
               },
-              "text": "Hermiona odnajduje uwagę, że zmiana osoby pomiędzy etapami wymaga uprzedniego zatrzymania ćwiczenia. Okazuje się, że Seamus próbował pomóc, a Dean obawiał się ujawnienia niedokończonego zadania. Profesor ma teraz dowód, nie musi jednak rozstrzygać intencji. Notatki Deana pozwalają odnaleźć miejsce przerwania; Hermiona potwierdza, że przekazanie ćwiczenia bez zakończenia poprzedniego etapu było kluczowe."
+              "text": "W notatkach Deana jest dziura: krok trzeci, a potem od razu piąty. Między nimi jest tylko plama z zupy. „Tu poszedłem na obiad”, mówi Dean głucho. Hermiona znajduje w podręczniku ostrzeżenie, tłustym drukiem, właśnie o kroku czwartym. Seamus czyta je przez jej ramię i blednie. „Nikt mi nie mówił, że był czwarty”."
             }
           ]
         },
@@ -221,7 +366,7 @@
           "id": "s3",
           "location": "classroom",
           "title": "Przywrócona forma",
-          "text": "Po nadzorowanej korekcie przedmiot odzyskuje kształt, lecz ocena nadal czeka na decyzję. Seamus prosi, by Dean nie stracił szansy na zaliczenie, a Dean nie chce zrzucać winy na osobę, która mu pomogła.",
+          "text": "Kałamarz jest znowu kałamarzem. Prawie: atrament pachnie jeziorem. McGonagall trzyma nad dziennikiem pióro i nie wpisuje nic. „To Dean oberwie”, mówi Seamus szybko, „a to ja machnąłem”. „Oddałem mu różdżkę”, mówi Dean jeszcze szybciej. Profesor czeka, aż ktoś powie coś mądrzejszego.",
           "choices": [
             {
               "title": "Zaproponuj indywidualną poprawę",
@@ -246,10 +391,85 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-transfiguration-bowl"
+                ]
+              },
+              "text": "Kałamarz stoi suchy obok pustej miski. Nikt jej nie odniósł. Dean obraca go w palcach i co chwilę zagląda do środka, choć widać tam tylko atrament. „Skończone zgodnie z poleceniem”, stwierdza McGonagall. Brzmi to prawie jak pytanie. Seamus zaczyna, że to jego wina, Dean mówi, że jego. Dziennik czeka."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-transfiguration-2"
                 ]
               },
-              "text": "Po nadzorowanej korekcie przedmiot odzyskuje kształt, lecz ocena nadal czeka na decyzję. Seamus prosi, by Dean nie stracił szansy na zaliczenie, a Dean nie chce zrzucać winy na osobę, która mu pomogła. Obaj uczniowie podpisują rejestr działań, zanim profesor kończy korektę; McGonagall oczekuje propozycji, jak zaliczyć ćwiczenie bez powtórzenia błędu."
+              "text": "Dean i Seamus trzymają różdżki razem, dłoń przy dłoni, i kończą krok czwarty. McGonagall liczy na głos. Łuski opadają na stół jak konfetti. Kałamarz jest cały, a w środku pływa bardzo zdziwiona kijanka. „To”, mówi profesor po długiej chwili, „pominiemy w protokole”. Zostaje jeszcze ocena."
+            }
+          ]
+        },
+        {
+          "id": "s2-bowl",
+          "location": "classroom",
+          "title": "Kałamarz w misce",
+          "text": "W wodzie łuski zaczynają lśnić. Kałamarz robi kółko, potem drugie. Dean nachyla się i on podpływa do jego palca. „On mnie poznaje”, szepcze Dean. Seamus chce zażartować i nie potrafi. McGonagall zdejmuje okulary. „To był przedmiot, z którego zrobiliśmy rybę”, mówi. „Czy ryba, z której robiliśmy przedmiot?”",
+          "choices": [
+            {
+              "title": "Sprawdźcie w rejestrze, czym był najpierw",
+              "desc": "To chyba ważne",
+              "result": "Rejestr mówi: „ryba, dorsz, sztuk jeden”. Zapada nieprzyjemna cisza. McGonagall zamyka książkę powoli i pyta, kto z obecnych jadł dziś obiad. Dorsza. Dean już nigdy nie weźmie dokładki.",
+              "next": "s3-choice"
+            },
+            {
+              "title": "Zapytaj profesor, co zrobiłaby sama",
+              "desc": "Spokojnie, bez wyzwania",
+              "result": "„Dwadzieścia lat temu dokończyłabym zadanie”, mówi McGonagall. „Dziś nie jestem pewna”. Seamus zapisuje to zdanie. Mówi potem, że jest to jedyna notatka z transmutacji, którą rozumie.",
+              "next": "s3-choice",
+              "need": {
+                "mentorTrust": {
+                  "wray": 2
+                }
+              },
+              "effects": {
+                "mentor": {
+                  "wray": 1
+                }
+              }
+            },
+            {
+              "title": "Dokończcie zadanie zgodnie z poleceniem",
+              "desc": "Miał być kałamarz",
+              "result": "Trzy oddechy, jeden ruch. W misce leży kałamarz, piękny i nieruchomy. Dean wyjmuje go i trzyma pod światło, jakby czekał, aż się poruszy. Woda jeszcze chwilę faluje.",
+              "next": "s3"
+            }
+          ]
+        },
+        {
+          "id": "s3-choice",
+          "location": "classroom",
+          "title": "Do jeziora",
+          "text": "„Przemianę można cofnąć”, mówi McGonagall. „Wtedy nie będę miała czego ocenić”. Dean i Seamus patrzą po sobie. Od tej oceny zależy, czy zdadzą. Kałamarz robi w misce kolejne kółko i chlapie na dziennik. Akurat na ich nazwiska. Atrament się rozpływa.",
+          "choices": [
+            {
+              "title": "Cofnijcie to i zanieście ją do jeziora",
+              "desc": "Nawet jeśli nie będzie oceny",
+              "result": "Idziecie przez dziedziniec z miską, wszyscy czworo, a McGonagall niesie pokrywkę. Ryba znika w ciemnej wodzie bez pożegnania. „Zaliczone”, mówi profesor w drodze powrotnej, do nikogo w szczególności.",
+              "next": "end:lake",
+              "effects": {
+                "mentor": {
+                  "wray": 1
+                }
+              }
+            },
+            {
+              "title": "Niech pokażą klasie, jak wrócić",
+              "desc": "Cofanie też jest umiejętnością",
+              "result": "Dean zaczyna, zatrzymuje się i mówi głośno: „Oddaję”. Seamus mówi: „Biorę”. Klasa śmieje się przy pierwszym razie, a przy trzecim już powtarza. Ryba kończy w jeziorze, a „oddaję, biorę” w regulaminie.",
+              "next": "end:team"
+            },
+            {
+              "title": "Poproś o dwa nowe zadania, z guzikiem",
+              "desc": "Coś, co nigdy nie pływało",
+              "result": "Dean dostaje guzik, Seamus naparstek. Obaj zdają, Seamus z dymem. Miska z wodą stoi na parapecie do wieczora, a potem jest pusta, McGonagall zaś ma mokry rąbek szaty.",
+              "next": "end:retry"
             }
           ]
         }
@@ -280,6 +500,16 @@
           "effects": {
             "moral": {
               "law": 1
+            }
+          }
+        },
+        {
+          "id": "lake",
+          "title": "Coś chlapnęło",
+          "text": "W dzienniku przy dwóch nazwiskach widnieje: „zaliczone, z przyczyn niewymienionych”. Dean chodzi czasem nad jezioro z bułką. Mówi, że jedna ryba pachnie atramentem. McGonagall zmienia listę materiałów na przyszły rok i nie tłumaczy nikomu, dlaczego są na niej same guziki.",
+          "effects": {
+            "moral": {
+              "compassion": 2
             }
           }
         }
@@ -578,7 +808,7 @@
           "id": "s1",
           "location": "court",
           "title": "Warunki wyrównania",
-          "text": "Harry pokazuje kartkę z ustalonym pojedynkiem. Seamus chce udowodnić, że Dean niesprawiedliwie oceniał jego ćwiczenia. Dean uważa, że wynik pojedynku nie ma związku z tym, kto miał rację. Na kartce brakuje zasad zwycięstwa.",
+          "text": "„Jutro, dziedziniec, bez nauczycieli”, czyta Harry z kartki. Pod spodem dwa podpisy: Seamus i Dean. Najlepsi przyjaciele, jeszcze w poniedziałek. Dean ocenił ćwiczenie Seamusa i napisał: „słabo”. „Nie wpisali nawet, kiedy się kończy”, mówi Harry i odwraca kartkę, jakby na drugiej stronie mogło być coś mądrzejszego.",
           "choices": [
             {
               "title": "Ustal przedmiot sporu",
@@ -596,6 +826,23 @@
               "desc": "Poproś o nadzór",
               "result": "Harry proponuje nadzorowane ćwiczenie, które nie będzie rozstrzygać wcześniejszego sporu. Obie osoby muszą wyrazić zgodę na cel próby.",
               "next": "s2"
+            },
+            {
+              "title": "Pokaż im, co robi iskra z bliska",
+              "desc": "Spark: w pusty kamień, z daleka od ludzi",
+              "result": "Iskra trzaska o bruk i zostawia czarną gwiazdę wielkości dłoni. Seamus i Dean patrzą na nią w milczeniu. „Z dwudziestu kroków”, mówi Harry. „Wy chcieliście z dziesięciu”. Dean ukradkiem dotyka własnego policzka.",
+              "next": "s2-star",
+              "spell": "spark",
+              "effects": {
+                "flags": [
+                  "q-duel-star"
+                ],
+                "rel": {
+                  "harry": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -603,7 +850,7 @@
           "id": "s2",
           "location": "classroom",
           "title": "Zasady nie dla ego",
-          "text": "Flitwick proponuje ćwiczenie składające się z trzech prób obrony, zamiast rozstrzygania konfliktu pojedynkiem. Dean zauważa, że Seamusowi chodziło o sposób oceniania, nie o wynik walki. Seamus nie chce jednak wycofać się przy świadkach.",
+          "text": "Flitwick wysłuchuje obu stron, siedząc na trzech podręcznikach. „Pojedynek powie Wam, kto jest szybszy”, mówi. „Czy to o to się kłócicie?” Seamus otwiera usta. Dean ogląda sufit. Za drzwiami szepcze już pół klasy, a ktoś przyjmuje zakłady. Seamus słyszy swoje imię i prostuje plecy.",
           "choices": [
             {
               "title": "Zaproponuj sprostowanie oceny",
@@ -621,6 +868,24 @@
               "desc": "Sprawdź umiejętności obu uczniów",
               "result": "Flitwick opracowuje trzy zadania i osobną ocenę każdego ucznia. Harry zgadza się pilnować, by wynik nie został nazwany wyrokiem.",
               "next": "s3"
+            },
+            {
+              "title": "Zapytaj, co naprawdę znaczyło „słabo”",
+              "desc": "Pod kłótnią leży inna kłótnia",
+              "result": "Dean milczy, aż robi się niewygodnie. „Ćwiczysz teraz z Harrym”, mówi wreszcie. „Mnie już nie pytasz”. Seamus wygląda, jakby trafiła go iskra. Harry chce się wycofać z sali i wpada na krzesło.",
+              "next": "s3-bench",
+              "need": {
+                "attr": {
+                  "empathy": 6
+                }
+              },
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -630,7 +895,7 @@
                   "q-duel-1"
                 ]
               },
-              "text": "Flitwick proponuje ćwiczenie składające się z trzech prób obrony, zamiast rozstrzygania konfliktu pojedynkiem. Dean zauważa, że Seamusowi chodziło o sposób oceniania, nie o wynik walki. Seamus nie chce jednak wycofać się przy świadkach. Po rozmowie Seamus pokazuje ocenioną pracę, w której Dean pominął jedną skuteczną próbę; Dean przyznaje, że nie spisał pełnego przebiegu ćwiczenia."
+              "text": "Seamus wyciąga z torby pogniecioną pracę i rozprostowuje ją na pulpicie Flitwicka. Słowo „słabo” podkreślono dwa razy. Obok brakuje wpisu o trzeciej próbie, tej udanej. „Zapomniałem zapisać”, mówi Dean. „Zapomniałeś?”, powtarza Seamus. Zza drzwi dobiega brzęk monet: ktoś przyjmuje zakłady. Flitwick wzdycha i sięga po klucz."
             }
           ]
         },
@@ -638,7 +903,7 @@
           "id": "s3",
           "location": "court",
           "title": "Bez wyzwania czy z regułami",
-          "text": "Seamus i Dean czekają przy wyznaczonym miejscu. Harry daje im wybór dalszego działania, ale nie chce dopuścić do pojedynku bez wspólnych zasad. W grupie pojawiają się już głosy, że osoba rezygnująca z walki przegrała.",
+          "text": "Na dziedzińcu zebrało się tyle osób, że gołębie przeniosły się na dach. Seamus stoi po jednej stronie, Dean po drugiej. Harry pośrodku, choć nikt go o to nie prosił. „Kto zrezygnuje, ten przegrał!”, woła ktoś z tyłu. Harry szuka w tłumie Twojej twarzy. Różdżki są jeszcze w rękawach.",
           "choices": [
             {
               "title": "Zakończ spór rozmową",
@@ -663,10 +928,100 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-duel-star"
+                ]
+              },
+              "text": "Tłum stoi w kole, a pośrodku koła czernieje gwiazda po Twojej iskrze. Nikt nie chce na nią nadepnąć. Seamus i Dean patrzą na nią z dwóch stron i widać, że każdy przymierza ją do twarzy drugiego. „Kto zrezygnuje, ten przegrał!”, woła ktoś z tyłu, już mniej pewnie. Harry szuka Cię wzrokiem."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-duel-2"
                 ]
               },
-              "text": "Seamus i Dean czekają przy wyznaczonym miejscu. Harry daje im wybór dalszego działania, ale nie chce dopuścić do pojedynku bez wspólnych zasad. W grupie pojawiają się już głosy, że osoba rezygnująca z walki przegrała. Dean przedstawia poprawiony zapis Seamusowi i prosi go o potwierdzenie. Harry zauważa, że konflikt da się już oddzielić od chęci ćwiczenia."
+              "text": "Dean wychodzi na środek z poprawioną kartką zamiast różdżki. Tłum buczy. „Czytaj głośno”, woła ktoś złośliwie, więc Dean czyta głośno: trzy próby, trzecia bardzo dobra, zapisał źle. Uszy ma czerwone. Seamus słucha i nie wie, gdzie podziać ręce. Harry powoli zaczyna oddychać. Trzeba to jeszcze jakoś skończyć."
+            }
+          ]
+        },
+        {
+          "id": "s2-star",
+          "location": "court",
+          "title": "Czarna gwiazda na bruku",
+          "text": "Czarny ślad jeszcze dymi. Zbierają się gapie, a wśród nich ktoś, kto przyszedł na walkę i czuje się oszukany. „Dwóch tchórzy i trzeci od fajerwerków”, mówi do Ciebie starszy uczeń, już z różdżką w dłoni. Harry robi krok do przodu. Seamus i Dean, po raz pierwszy od poniedziałku, stają obok siebie.",
+          "choices": [
+            {
+              "title": "Przyjmij wyzwanie zamiast Seamusa i Deana",
+              "desc": "Uczciwe starcie, do pierwszego rozbrojenia",
+              "result": "Harry odmierza kroki głośno, żeby wszyscy słyszeli. Seamus trzyma Twoją torbę, Dean płaszcz. „Lewy łokieć mu opada”, szepcze Seamus. „Prawy”, poprawia Dean. Wreszcie kłócą się o coś, co ma sens.",
+              "fight": {
+                "enemy": "duel",
+                "win": "s3-bench",
+                "lose": "s3"
+              }
+            },
+            {
+              "title": "Powiedz mu, że nie ma tu widowiska",
+              "desc": "I nie sięgaj po różdżkę",
+              "result": "Cisza trwa długo. Starszy uczeń czeka, aż ktoś się zaśmieje, i nie doczekuje się. W końcu wzrusza ramionami. „Nudni jesteście”, rzuca. Seamus odpowiada: „Dziękujemy”, a Dean parska, zanim zdąży się powstrzymać.",
+              "next": "s3-bench",
+              "need": {
+                "attr": {
+                  "control": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zawołaj Flitwicka",
+              "desc": "Zanim zrobi się naprawdę głupio",
+              "result": "Flitwick zjawia się tak szybko, jakby stał za rogiem. Gwiazdę na bruku mierzy linijką i kiwa głową z uznaniem. Gapiów rozprasza jednym słowem: „Kartkówka”. Zostają ci, których to naprawdę dotyczy.",
+              "next": "s3"
+            }
+          ]
+        },
+        {
+          "id": "s3-bench",
+          "location": "court",
+          "title": "Ławka dla dwóch osób",
+          "text": "Seamus i Dean siedzą na jednej ławce, z odstępem na trzecią osobę. „Pokazałbyś mi tę iskrę”, mówi Dean do butów. „Ty mi pokażesz, jak się rysuje ruch ręki”, odpowiada Seamus swoim. Harry stoi z boku. „Nie umiem gadać o takich rzeczach”, szepcze do Ciebie. „Dlatego zawsze sięgam po różdżkę”.",
+          "choices": [
+            {
+              "title": "Zostaw ich samych i weź Harry’ego",
+              "desc": "Trzecia osoba na ławce to już tłum",
+              "result": "Odchodzicie cicho. Przy arkadzie Harry ogląda się raz: odstęp na ławce zniknął. „Ty byś przyszedł? Gdybym przestał pytać?”, zagaduje Rona przy kolacji. Ron wytrzeszcza oczy. „Kopnąłbym Cię”, mówi.",
+              "next": "end:friends",
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zaproponuj ćwiczenie we czworo",
+              "desc": "Bez wyniku, za to z kredą",
+              "result": "Dean rysuje ruch na bruku, Seamus go wykonuje, Harry poprawia łokcie. Obok starej czarnej gwiazdy powstaje rząd nowych, coraz mniejszych i coraz równiejszych. Flitwick przechodzi trzy razy i za każdym razem bardzo wolno.",
+              "next": "end:practice",
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Poproś, by podarli kartkę",
+              "desc": "Wyzwanie wciąż leży w kieszeni",
+              "result": "Kartka daje się podrzeć dopiero za trzecim razem, bo obaj ciągną w tę samą stronę. Strzępki lądują w fontannie. Tusz rozpływa się i przez chwilę woda jest zupełnie granatowa.",
+              "next": "end:talk"
             }
           ]
         }
@@ -699,6 +1054,17 @@
               "law": 1
             }
           }
+        },
+        {
+          "id": "friends",
+          "title": "Miejsce na ławce",
+          "text": "Seamus i Dean dalej kłócą się codziennie: o wynik, o skarpetki, o to, kto zaczął. Nikt już nie przyjmuje zakładów, bo nikt nie wie, o co im chodzi. Harry od tego czasu dwa razy zapytał kogoś „co słychać” i raz nawet poczekał na odpowiedź.",
+          "effects": {
+            "points": 2,
+            "moral": {
+              "compassion": 1
+            }
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-duel-1, q-duel-2."
@@ -719,7 +1085,7 @@
           "id": "s1",
           "location": "court",
           "title": "Dwie stacje",
-          "text": "Cedrik przygotowuje ćwiczenie z osłonami. Cho ma zmierzyć własny wynik, lecz jej stanowisko stoi zbyt blisko ćwiczących sąsiadów. Cedrik obawia się, że zatwierdzenie próby teraz utrwali niebezpieczną organizację, a zmiana opóźni jego wynik.",
+          "text": "Cedrik rozstawił dwa stanowiska do prób osłony i coś mu się nie podoba. Cho ma ćwiczyć przy murze, ale odbite zaklęcia z sąsiedniego toru lecą dokładnie tam. „Mogę nic nie mówić”, przyznaje Cedrik. „Mam pierwszy numer i świetny dzień”. Rozgląda się. „Tylko że to byłby jej czas, a nie mój”.",
           "choices": [
             {
               "title": "Oceń rozmieszczenie stanowisk",
@@ -737,6 +1103,26 @@
               "desc": "Zapytaj, czego potrzebuje",
               "result": "Cho chce ukończyć próbę samodzielnie, ale nie zgadza się na ryzyko od sąsiadów. Proponuje zmianę kolejności bez modyfikacji oceny.",
               "next": "s2"
+            },
+            {
+              "title": "Stań na miejscu Cho i postaw osłonę",
+              "desc": "Ward: sprawdź na sobie, co tam dolatuje",
+              "result": "Pierwsze odbite zaklęcie uderza w Twoją osłonę, zanim zdążysz policzyć do trzech. Drugie po sekundzie. Trzecie omija ją górą i zdmuchuje czapkę Cedrika. „Tak”, mówi Cho spokojnie. „Właśnie o tym mówiłam”.",
+              "next": "s2-wall",
+              "spell": "ward",
+              "effects": {
+                "flags": [
+                  "q-shield-tested"
+                ],
+                "rel": {
+                  "cedric": {
+                    "respect": 1
+                  },
+                  "cho": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -744,7 +1130,7 @@
           "id": "s2",
           "location": "classroom",
           "title": "Niepełna osłona",
-          "text": "Lupin wskazuje, że ćwiczenie ocenia własną osłonę, ale organizator pozostaje odpowiedzialny za bezpieczne stanowiska. Cedrik może oddać swoją kolej lub zaproponować rozwiązanie, które nikogo nie faworyzuje. Cho nie chce dodatkowej pomocy przy wykonaniu próby.",
+          "text": "Lupin rysuje na tablicy dwa kółka i strzałkę między nimi. „Osłona chroni tego, kto ją rzuca”, mówi. „Reszta to kwestia organizacji. Albo sumienia”. Cho krzyżuje ręce. „Nie chcę forów”, oznajmia Cedrikowi. „Chcę ściany, zza której nic nie wylatuje”. Kreda w ręku Lupina czeka.",
           "choices": [
             {
               "title": "Zgłoś wspólny problem",
@@ -762,6 +1148,27 @@
               "desc": "Rozwiąż problem bez utraty prób",
               "result": "Cedrik rozpisuje kolejkę i uzgadnia z Cho osobne stanowisko. Lupin nadzoruje zmianę i potwierdza, że warunki oceny pozostają takie same.",
               "next": "s3"
+            },
+            {
+              "title": "Zaproponuj wspólną osłonę dla obu torów",
+              "desc": "Dwie osoby, jedna tarcza, inny kąt",
+              "result": "Dorysowujesz na tablicy trzecie kółko, większe. Lupin przechyla głowę. „To się robi na trzecim roku”, mówi. „I na pierwszym, jeśli ktoś umie to narysować”. Cho i Cedrik patrzą na kółko, a potem na siebie.",
+              "next": "s3-joint",
+              "need": {
+                "practice": {
+                  "defence": 12
+                }
+              },
+              "effects": {
+                "rel": {
+                  "cedric": {
+                    "respect": 1
+                  },
+                  "cho": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -771,7 +1178,7 @@
                   "q-shield-1"
                 ]
               },
-              "text": "Lupin wskazuje, że ćwiczenie ocenia własną osłonę, ale organizator pozostaje odpowiedzialny za bezpieczne stanowiska. Cedrik może oddać swoją kolej lub zaproponować rozwiązanie, które nikogo nie faworyzuje. Cho nie chce dodatkowej pomocy przy wykonaniu próby. Ułożenie stanowisk potwierdza, że ochrona sąsiednia nie działa prawidłowo. Lupin zgadza się na zamianę kolejności, jeśli zachowacie te same wymagania."
+              "text": "Twoje kreski na bruku zgadzają się co do stopy z kółkami na tablicy Lupina: tor sąsiada kończy się u Cho na wysokości twarzy. Profesor blednie, bo to on podpisał ustawienie. „Dobrze, że ktoś to zmierzył”, mówi krótko. Cedrik wyciera ręce z kredy. Cho nie dziękuje. Pyta, co teraz z kolejnością."
             }
           ]
         },
@@ -779,7 +1186,7 @@
           "id": "s3",
           "location": "court",
           "title": "Ostatnia kolej",
-          "text": "Próba może wreszcie ruszyć, ale zostało mniej czasu; Cedrik ma możliwość oddania swojej kolejki Cho albo przesunięcia obu prób na następny termin. Lupin wyjaśnia, że ochrona konkurenta nie powinna automatycznie oznaczać utraty własnej szansy.",
+          "text": "Słońce schodzi za mur i zostało go akurat na jedną próbę. Cedrik ma numer pierwszy, Cho numer drugi. Kolejka patrzy. „Gdybym mu ustąpiła, nikt by się nie zdziwił”, mówi Cho półgłosem. „Gdyby on ustąpił mnie, gadaliby tydzień”. Lupin zamyka dziennik na palcu i nie podpowiada.",
           "choices": [
             {
               "title": "Przełóż obie próby",
@@ -804,10 +1211,134 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-shield-tested"
+                ]
+              },
+              "text": "Na murze zostały ślady po zaklęciach i nikt już nie pyta, po co było to całe przestawianie. Cho ma bezpieczny tor, Cedrik ma mokrą czapkę. Słońce ma dla Was jeszcze jedną próbę. „Ty tam stałaś”, mówi Cedrik do Cho, „więc Ty powiedz, jak to rozwiązać”. Cho patrzy na Ciebie. „Nie tylko ja”, odpowiada."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-fair-win",
+                  "ending": "correct"
+                }
+              },
+              "text": "Kolejka milczy, bo wszyscy pamiętają tabliczkę „jeden do dwóch”. Kapitan, który sam odebrał sobie wygraną, stoi z numerem pierwszym w ręku. „Niech ktoś inny powie, co jest uczciwe”, prosi cicho. „Ja już mam opinię dziwaka”. Cho parska śmiechem. Słońca zostało na jedną próbę."
+            },
+            {
+              "when": {
+                "quest": {
+                  "id": "v6-fair-win",
+                  "ending": "hide"
+                }
+              },
+              "text": "Cedrik obraca w palcach numer pierwszy i nie patrzy na Ciebie. Po tamtej tabliczce rzadko patrzy. „Tym razem wolałbym, żeby wszystko było na widoku”, mówi do Lupina. Cho unosi brwi. W kolejce ktoś uśmiecha się pod nosem. Zostało światła na jedną próbę i trzeba powiedzieć głośno, czyją."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-shield-2"
                 ]
               },
-              "text": "Próba może wreszcie ruszyć, ale zostało mniej czasu; Cedrik ma możliwość oddania swojej kolejki Cho albo przesunięcia obu prób na następny termin. Lupin wyjaśnia, że ochrona konkurenta nie powinna automatycznie oznaczać utraty własnej szansy. Nowe stanowiska są bezpieczne, lecz harmonogram trzeba zatwierdzić. Cho proponuje, by każdy miał równą próbę, nawet jeśli oznacza to przełożenie całego ćwiczenia."
+              "text": "Tory przesunięto i przez godzinę wszyscy razem nosili maty. Teraz światła wystarczy na jedną próbę, a chętnych jest dwoje. Cho i Cedrik stoją obok siebie, oboje w kurzu po łokcie. „Równo albo wcale”, mówi Cho. „Równo”, zgadza się Cedrik i patrzy na zachodzące słońce z lekkim żalem."
+            }
+          ]
+        },
+        {
+          "id": "s2-wall",
+          "location": "court",
+          "title": "To, co leci z sąsiedniego toru",
+          "text": "Na sąsiednim torze ćwiczy Cassius, zadowolony z siebie i dwa razy głośniejszy niż trzeba. „Niech się przesunie”, woła o Cho. „Ja byłem pierwszy”. Czapka Cedrika leży w kałuży. Kolejne zaklęcie odbija się od muru i skręca w Waszą stronę.",
+          "choices": [
+            {
+              "title": "Odpowiedz iskrą pod jego nogi",
+              "desc": "Spark: ostrzeżenie, nie atak",
+              "result": "Iskra trzaska o krok przed butami Cassiusa. Podskakuje i różdżka wypada mu z ręki. W ciszy, która zapada, słychać Cho: „Teraz wiesz, jak to jest”. Cedrik podnosi jego różdżkę i oddaje ją bez słowa.",
+              "next": "s3",
+              "spell": "spark",
+              "effects": {
+                "moral": {
+                  "power": 1
+                },
+                "rel": {
+                  "cho": {
+                    "respect": 1
+                  },
+                  "cedric": {
+                    "trust": -1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Wytrzymaj i odbij każde następne",
+              "desc": "Osłona, oddech, osłona",
+              "result": "Jedno, drugie, piąte. Ręka drętwieje, ale nic nie przechodzi. Cassius przestaje pierwszy, bo ile można. Kiedy opuszczasz różdżkę, obok stoi Cho, a z drugiej strony Cedrik, i oboje trzymają już własne osłony.",
+              "next": "s3-joint",
+              "need": {
+                "attr": {
+                  "resolve": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "cedric": {
+                    "trust": 1
+                  },
+                  "cho": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zawołaj Lupina i pokaż mu mur",
+              "desc": "Ślady mówią same za siebie",
+              "result": "Lupin ogląda siedem świeżych rys na wysokości twarzy. Nie podnosi głosu. Cassius zbiera rzeczy sam, bardzo szybko. Profesor zostaje jeszcze chwilę i dotyka muru, jakby przepraszał.",
+              "next": "s3"
+            }
+          ]
+        },
+        {
+          "id": "s3-joint",
+          "location": "court",
+          "title": "Jedna tarcza",
+          "text": "Wspólna osłona przypomina bańkę, którą dwie osoby dmuchają naraz. Pierwsza pęka od śmiechu Cho. Druga od miny Cedrika. Trzecia trzyma. Kolejka milknie, bo żadne z nich nie jest teraz numerem pierwszym ani drugim. Lupin ma otwarty dziennik i nie wie, w której rubryce to zapisać.",
+          "choices": [
+            {
+              "title": "Niech wpisze jeden wynik na dwa nazwiska",
+              "desc": "Taki był wysiłek",
+              "result": "Lupin kreśli kreskę przez dwie rubryki. „Pierwszy raz”, mówi, „ale chyba nie ostatni”. Cho i Cedrik kłócą się o to, kto trzymał mocniej, a kolejka zaczyna się dobierać w pary.",
+              "next": "end:joint",
+              "effects": {
+                "rel": {
+                  "cedric": {
+                    "trust": 1
+                  },
+                  "cho": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Poproś o osobne próby po wspólnej",
+              "desc": "Cho chciała własnego wyniku",
+              "result": "Cho kiwa głową, wdzięczna, że ktoś pamiętał. Idzie na swój tor, tym razem bezpieczny, i robi dokładnie to, po co tu przyszła. Cedrik klaszcze jak wszyscy. Potem idzie na swój.",
+              "next": "end:equal",
+              "effects": {
+                "rel": {
+                  "cho": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Rozpiszcie parom osobne godziny",
+              "desc": "Niech inni też spróbują",
+              "result": "Do wieczora lista ma osiem par. Trzecią tworzą Cassius i ktoś, kto dotąd się go bał. Lupin czyta to dwa razy, zdejmuje okulary i zakłada je z powrotem.",
+              "next": "end:schedule"
             }
           ]
         }
@@ -836,6 +1367,17 @@
           "title": "Dwie kolejki",
           "text": "Plan treningu otrzymuje osobne przedziały czasowe. Lupin wykorzystuje je przy następnych zajęciach z dużą liczbą uczniów.",
           "effects": {
+            "mentor": {
+              "rook": 1
+            }
+          }
+        },
+        {
+          "id": "joint",
+          "title": "Kreska przez dwie rubryki",
+          "text": "W dzienniku Lupina widnieje jeden wynik i dwa nazwiska. Na boisku Cho i Cedrik pozostają rywalami i żadne nie odpuszcza ani na pół kroku. Tylko gdy ktoś rzuci coś z boku, odwracają się oboje naraz, w tę samą stronę.",
+          "effects": {
+            "points": 2,
             "mentor": {
               "rook": 1
             }

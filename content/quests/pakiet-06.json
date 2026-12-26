@@ -469,7 +469,7 @@
           "id": "s1",
           "location": "court",
           "title": "Nieproszony gość",
-          "text": "Hagrid pokazuje Ci kosz z przykrytą klapką. W środku znajduje się małe, zdenerwowane stworzenie, które przywędrowało na dziedziniec. Hagrid chce przenieść je z dala od hałasu; uczniowie obawiają się jednak, że kosz zostanie postawiony w przejściu.",
+          "text": "Hagrid trzyma kosz oburącz, a kosz podskakuje. „Tylko się nie bójcie”, prosi, co nikogo nie uspokaja. Spod klapki wystaje mokry nos i coś, co jest pazurem albo łyżką. „Samo przyszło”, tłumaczy Hagrid. „Hałasu nie lubi”. W tej chwili dzwoni dzwonek i na dziedziniec wysypują się trzy klasy.",
           "choices": [
             {
               "title": "Pomóż odgrodzić przejście",
@@ -482,6 +482,45 @@
               "desc": "Uzgodnij warunki ze Sprout",
               "result": "Sprout ocenia, czy można wydzielić spokojną przestrzeń, a Hagrid przenosi kosz dopiero po uzyskaniu zgody. Uczniowie nie muszą zbliżać się do zwierzęcia.",
               "next": "end:greenhouse"
+            },
+            {
+              "title": "Osłoń kosz, zanim dopadnie go hałas",
+              "desc": "Ward: osłona tłumi hałas",
+              "result": "Pod osłoną cichnie dzwonek, cichną klasy i cichnie kosz. Klapka uchyla się o palec. Dwoje okrągłych oczu patrzy na Ciebie. Hagrid siada na bruku, a bruk to czuje. „No popatrz”, szepcze. „Mnie jeszcze nie pokazało oczu”.",
+              "next": "s2",
+              "spell": "ward"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "court",
+          "title": "To, co jest w koszu",
+          "text": "Wychodzi. Jest wielkości kota, ma łyżki zamiast pazurów i kuleje. W boku tkwi mu kolec ze szklarni. Trzy klasy stoją w kole i nikt nie oddycha. Zwierzak robi dwa kroki, wącha but Hagrida i sadowi się na nim. Hagrid ma mokre oczy. „Kolec trzeba by wyjąć”, mówi. „Moje palce za grube”.",
+          "choices": [
+            {
+              "title": "Wyjmij kolec i mów do niego cicho",
+              "desc": "Spokojna ręka i dużo cierpliwości",
+              "result": "Raz. Zwierzak wydaje dźwięk, jaki wydaje czajnik. Dwa. Kolec leży Ci na dłoni. Łyżka stuka Cię w kolano, delikatnie, dwa razy. „To znaczy dziękuję”, mówi Hagrid. „Albo że jest głodne. Nie wiem na pewno”.",
+              "next": "end:spoon",
+              "need": {
+                "attr": {
+                  "empathy": 4
+                }
+              }
+            },
+            {
+              "title": "Zanieś go z Hagridem do Sprout",
+              "desc": "Ona zna swoje kolce",
+              "result": "Sprout poznaje kolec i czerwieni się. „Z mojej grządki”, przyznaje. Wyjmuje go szczypczykami do nasion. Zwierzak zjada szczypczyki. Sprout uznaje, że to uczciwe, i przynosi mu koc.",
+              "next": "end:greenhouse"
+            },
+            {
+              "title": "Zwolnij je, gdy znowu się spłoszy",
+              "desc": "Impedimenta: delikatnie, tylko na oddech",
+              "result": "Ktoś kicha i zwierzak rusza pędem między nogi. Zaklęcie robi z pędu powolny taniec. Hagrid ma czas podłożyć dłonie, a Ty wyjąć kolec, zanim nadejdzie następny krok. Potem wszystko rusza i łyżka stuka Cię w kolano.",
+              "next": "end:spoon",
+              "spell": "impede"
             }
           ]
         }
@@ -504,6 +543,16 @@
           "effects": {
             "points": 2
           }
+        },
+        {
+          "id": "spoon",
+          "title": "Łyżką w kolano",
+          "text": "Hagrid nazywa go Sztuciec i jest z tego bardzo dumny. Sztuciec śpi w chatce, w starym kapeluszu, i nie lubi dzwonków. Kiedy przechodzisz przez dziedziniec, coś czasem stuka Cię w kolano, dwa razy. Nadal nie wiadomo, czy to dziękuję.",
+          "effects": {
+            "moral": {
+              "compassion": 2
+            }
+          }
         }
       ],
       "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
@@ -524,7 +573,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Szachowa zniewaga",
-          "text": "Ron wskazuje figurę, którą Seamus przesunął, jak twierdzi, o jedno pole za daleko. Figury kłócą się równie głośno jak gracze. Dean przypomina, że nikt nie zapisał poprzedniego ruchu, więc nie można bezspornie ustalić, kto ma rację.",
+          "text": "„O jedno pole za daleko!”, woła Ron i pokazuje gońca. „Tam stał od początku!”, woła Seamus. Goniec krzyczy, że niczego nie widział, bo miał zasłoniętą przyłbicę. Wieża zeznaje przeciw niemu. Dean rozkłada ręce: nikt nie zapisywał ruchów. Ron ma tę minę, przy której lepiej odsunąć szklanki.",
           "choices": [
             {
               "title": "Zaproponuj powtórzenie pozycji",
@@ -537,6 +586,58 @@
               "desc": "Nie przypisuj oszustwa bez dowodu",
               "result": "Dean zapisuje remis. Ron marudzi przez chwilę, lecz zgadza się na rejestrowanie ruchów przy następnej partii.",
               "next": "end:draw"
+            },
+            {
+              "title": "Odtwórz partię z pamięci figur",
+              "desc": "Trzeba bystrości, bo figury łżą",
+              "result": "Pytasz figury po kolei, od pionków, bo pionki się nudzą i patrzą. Przy jedenastym ruchu dwa mówią to samo innymi słowami. Goniec stał dobrze. Przesunęła się królowa Rona, sama, z nadgorliwości.",
+              "next": "s2-queen",
+              "need": {
+                "attr": {
+                  "mind": 4
+                }
+              },
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "respect": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2-queen",
+          "location": "hall",
+          "title": "Królowa ma coś do powiedzenia",
+          "text": "Królowa stoi ze skrzyżowanymi rękami. „Przegrywał”, mówi o Ronie. „Nie mogłam na to patrzeć”. Ron otwiera usta, żeby się obrazić, i zatrzymuje się w połowie. To po dziadku, te figury. Grały dla niego lepiej niż dla kogokolwiek. Seamus powoli przestaje się uśmiechać.",
+          "choices": [
+            {
+              "title": "Niech Ron powie jej, że umie przegrać",
+              "desc": "I niech to będzie prawda",
+              "result": "Ron klęka przy planszy. „Dziadek też przegrywał”, mówi. „Z babcią. Zawsze”. Królowa długo milczy i wraca na swoje pole. Seamus wygrywa w sześciu ruchach. Ron podaje mu rękę i tylko trochę ją przy tym miażdży.",
+              "next": "end:queen",
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zagrajcie od nowa, zwykłym kompletem",
+              "desc": "Figury bez opinii",
+              "result": "Pożyczacie drewniane szachy od Deana. Są dziwnie ciche. Po dziesięciu minutach Ron mówi, że brakuje mu wrzasków, i ustawia królową obok planszy, żeby mogła patrzeć. Komentuje do końca.",
+              "next": "end:draw",
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         }
@@ -559,6 +660,16 @@
           "effects": {
             "moral": {
               "law": 1
+            }
+          }
+        },
+        {
+          "id": "queen",
+          "title": "Dobrze przegrana partia",
+          "text": "Królowa Rona nie rusza się już bez polecenia, za to wzdycha tak, że słychać to przy sąsiednim stole. Ron przegrywa z Seamusem jeszcze dwa razy, a potem wygrywa. „Widziałaś?”, pyta ją. Królowa mówi, że mogło być szybciej.",
+          "effects": {
+            "moral": {
+              "honesty": 1
             }
           }
         }
