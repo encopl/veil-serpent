@@ -157,3 +157,15 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Pamiątki nie dają premii.** Są wspomnieniem w Plecaku.
 - **Herbata** jest stałym wydatkiem: 5 sykli, raz na miesiąc szkolny i raz z każdą osobą.
 - **Zapis:** jedno opcjonalne pole `travel`. Trzy nowe flagi `permit-*` mogą czytać questy.
+
+## 17. Decyzje 1.0.0, etapy A–D: drugi rok szkolny
+
+- **Czas gry nigdy się nie cofa.** `p.time` rośnie dalej, a `p.years` pamięta, kiedy zaczął się drugi rok. Kalendarz, plan lekcji i wydarzenia liczą się od tej chwili (`yearTime`). Postać bez pola `years` jest w pierwszym roku, więc stare zapisy nie wymagają migracji.
+- **Dwie miary nauki.** `current` to postęp w tym roku szkolnym (lekcje, egzaminy, czary drugiego roku). `progress` to cała dotychczasowa nauka (zaległe czary pierwszego roku, bramki questów, kamienie milowe).
+- **Wyjazd jest decyzją gracza.** Wymaga końca roku, ukończonego rozdziału II i rozstrzygniętej drugiej pieczęci. Zawsze pokazuje, co przepada i co jedzie dalej, i odkłada kopię postaci. Jeśli kopii nie da się zapisać, wyjazd się nie zaczyna.
+- **Nierozpoczęte sprawy pierwszego roku znikają z ofert**, rozpoczęte można dokończyć. Quest drugiego roku ma `start.year: 2`.
+- **Czwarte podejście na lekcji** to czar z pierwszego roku. Zawsze wychodzi wzorowo, ale kosztuje energię. Dzięki temu wcześniejsza nauka jest widoczna od pierwszego dnia.
+- **Czar `veil` (Crucio) nie jest dostępny dla uczniów.** Postaci ze starych zapisów, które go mają, zachowują go.
+- **Postać Patronusa wynika z charakteru**, nie z losu. Można spróbować ponownie następnego dnia albo ją przyjąć na stałe.
+- **Zagrożenie w drugim roku** rośnie z poziomem do 12, a rywale z turnieju mają osobne wartości. Powtarzanie jednego czaru nie wystarcza od drugiej rundy.
+- **Zapis:** cztery opcjonalne pola: `years`, `summer`, `patronus`, `copy`.

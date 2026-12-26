@@ -48,5 +48,12 @@
 | 42 | 0.9.0: w grudniu (piątek–niedziela) wybierz ferie, zamknij grę po pierwszym odcinku i wróć | Ten sam odcinek |
 | 43 | 0.9.0: skończ wyjazd i otwórz Postać → Plecak | Pamiątka rozwija się i opisuje wyjazd |
 | 44 | 0.9.0: powtórz punkty 39–43 w trybie samolotowym | Wszystko działa bez sieci |
+| 45 | 1.0.0-alpha: postać po czerwcu i po „Drugiej pieczęci” → Wielka Sala → Zakończ rok | Widać, co przepada i co jedzie z Tobą |
+| 46 | 1.0.0-alpha: wsiądź do pociągu, zamknij grę w drugiej scenie wakacji i wróć | Ta sama scena, a na liście jest kopia z końca roku |
+| 47 | 1.0.0-alpha: dokończ wakacje | Data pokazuje Rok II, Wrzesień, Dzień 1 |
+| 48 | 1.0.0-alpha: Plan → pierwsza lekcja → wybierz znane zaklęcie | Czwarte podejście działa i zużywa energię |
+| 49 | 1.0.0-alpha: Szkoła → Egzaminy → Świadectwo pierwszego roku | Tabela mieści się na ekranie |
+| 50 | 1.0.0-alpha: otwórz kopię z końca roku | To osobna postać, nadal w pierwszym roku |
+| 51 | 1.0.0-alpha: powtórz punkty 45–50 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

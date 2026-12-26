@@ -1,4 +1,4 @@
-# Veil of the Serpent · v0.9.0
+# Veil of the Serpent · v1.0.0-alpha.1
 
 Grywalne dwa oryginalne rozdziały nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -32,9 +32,10 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - 6 nauczycieli, którzy mogą zostać mentorami, oraz zakazana magia z osobno liczoną wiedzą, śladem i podejrzeniami.
 - 2 rozdziały z rozgałęzieniami, reputacja, szlaban i konsekwencje.
 - Wiele zapisów w Dexie/IndexedDB, automatyczny zapis, import/eksport JSON, zgodność z zapisami od 0.1.0.
+- W przygotowaniu (1.0.0): drugi rok szkolny z wakacjami, 30 nowymi lekcjami, 9 zaklęciami i Patronusem. Fabuła drugiego roku jeszcze nie powstała.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
-`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią i wyjazdami, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-0.9.0.md](docs/RAPORT-0.9.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
+`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią i wyjazdami, `npm run sim:year2` symulację drugiego roku, `npm run sim:duels2` walki drugiego roku, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-1.0.0-A-D.md](docs/RAPORT-1.0.0-A-D.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
 
 ## Architektura
 

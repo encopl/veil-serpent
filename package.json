@@ -1,6 +1,6 @@
 {
   "name": "veil-of-the-serpent",
-  "version": "0.9.0",
+  "version": "1.0.0-alpha.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,9 +9,11 @@
     "build": "tsc --noEmit && node scripts/check-quests.mjs && vite build && node scripts/pwa.mjs",
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1",
-    "test:smoke": "node tests/smoke.mjs",
+    "test:smoke": "node tests/smoke.mjs && node tests/smoke-year2.mjs",
     "sim": "node scripts/sim.mjs",
     "sim:year": "node scripts/year.mjs",
+    "sim:year2": "node scripts/year2.mjs",
+    "sim:duels2": "node scripts/duels2.mjs",
     "sim:ab": "node scripts/ab.mjs",
     "audit:quests": "node scripts/audit.mjs",
     "freeze:quests": "node scripts/freeze.mjs"
