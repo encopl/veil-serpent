@@ -134,3 +134,14 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Lista spraw niczego nie ukrywa na stałe.** Kolejność jest stała i zależy tylko od stanu gry.
 - **Dziennik nie zdradza przyszłości.** Quest niedostępny dla postaci nie jest wymieniany.
 - **Nauka na lekcjach (wariant B) jest wyłączona.** Włączenie wymaga zgody Enco. Rekomendacja: odrzucić.
+
+## 15. Decyzje 0.8.0: handel, alchemia i wyposażenie
+
+- **Brak pętli zysku.** Eliksirów nie skupuje żaden sklep. Pieniądze daje tylko 12 zamówień, każde raz i bez terminu, łącznie najwyżej 240 sykli.
+- **Sprzedaż czy prezent** to wybór fabularny. Zapłata daje sykle i respekt, prezent zwykle zaufanie. Żadna droga nie jest oznaczona jako lepsza.
+- **Warzenie to obserwacja, nie los.** Znaki kociołka i zasady są w notatkach. Każda receptura ma jeden wyjątek. Trzy dobre ruchy dają dwie porcje, dwa jedną, mniej psuje wywar.
+- **Czas jest kosztem.** Zbiór i warzenie zajmują po jednej porze, a w jednym miejscu zbiera się raz dziennie. Nic nie zależy od prawdziwego zegara.
+- **Zapis w trakcie warzenia** zawiera wylosowane znaki, więc ponowne otwarcie gry ich nie zmienia.
+- **Jedno pole zapisu `craft`** jest opcjonalne i powstaje przy pierwszej czynności. Napój regeneracyjny zostaje w `items.tonic`, jak od 0.1.0.
+- **Eliksir w queście** (`potion`) jest dodatkową drogą na końcu listy wyborów. Nigdy nie jest jedyną. Brak eliksiru widać jako powód blokady.
+- **Trzy miejsca na rzeczy.** Kupuje się na stałe, nosi po jednej w miejscu. Premie są małe i nie łączą się w jednym miejscu.

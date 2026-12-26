@@ -34,5 +34,12 @@
 | 28 | 0.7.0: użyj zaklęcia w starszym queście („Żart, który poszedł za daleko”, Rictusempra) | Energia pobrana raz, inna scena niż bez czaru |
 | 29 | 0.7.0: skończ quest i otwórz Dziennik → Relacje | Osoba ma nową ostatnią reakcję, wskaźniki mieszczą się w wierszu |
 | 30 | 0.7.0: powtórz punkty 24–29 w trybie samolotowym | Wszystko działa bez sieci, także po ponownym uruchomieniu |
+| 31 | 0.8.0: zaktualizuj grę z 0.7.0 | Postać, questy i relacje bez zmian, plecak pokazuje dawny napój |
+| 32 | 0.8.0: Sala Eliksirów → Kociołek: zacznij warzyć, zamknij grę w połowie i wróć | Ten sam etap i ten sam znak |
+| 33 | 0.8.0: rozwiń „Notatki z lekcji” podczas warzenia | Zasady są czytelne, przyciski trafia się kciukiem |
+| 34 | 0.8.0: Wielka Sala → Zamówienia na eliksiry: sprzedaj albo podaruj eliksir | Zamówienie znika, sykle lub relacja się zmieniają |
+| 35 | 0.8.0: kup rzecz w Kramie, potem Postać → Plecak: zdejmij ją i załóż | Największe PŻ lub EM zmienia się od razu |
+| 36 | 0.8.0: użyj eliksiru w queście, od razu zamknij grę i wróć | Eliksir zużyty raz, następna scena |
+| 37 | 0.8.0: powtórz punkty 32–36 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

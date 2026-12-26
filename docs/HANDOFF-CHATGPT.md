@@ -1,6 +1,6 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 26 grudnia 2026, wersja 0.7.0 (czeka na akceptację Enco, opublikowana jest 0.6.0). Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. Starsze dokumenty `HANDOFF-*` są archiwum.
+Stan na 26 grudnia 2026, wersja 0.8.0 (czeka na akceptację Enco, opublikowana jest 0.7.0). Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. Starsze dokumenty `HANDOFF-*` są archiwum.
 
 - Gra: https://encopl.github.io/veil-serpent/
 - Repozytorium: https://github.com/encopl/veil-serpent
@@ -20,11 +20,12 @@ Mobilna gra fabularna w przeglądarce, po polsku, bez serwera i bez internetu. G
 | 0.5.0 | Postacie kanoniczne, 40 questów, wieloetapowa nauka 24 zaklęć |
 | 0.6.0 | 16 questów zależnych od rozwoju i wcześniejszych decyzji, walidator treści, symulacja roku |
 | 0.7.0 | Pierwsze 40 questów napisane od nowa i rozgałęzione, zastosowania wszystkich 22 czarów pierwszego roku, relacje z każdą osobą, dziennik ze śledzeniem |
+| 0.8.0 | Alchemia, 12 zamówień na eliksiry, kram, 6 rzeczy do noszenia, eliksiry jako wybory w 8 questach |
 
 - **Czas:** dzień ma 4 pory, miesiąc szkolny to 7 dni, a rok od września do czerwca ma 280 pór. Jeden wybór w queście zajmuje jedną porę. Nic nie zależy od prawdziwego zegara.
 - **Zaklęcia:** nowa postać zna tylko Lumos. Pozostałe poznaje przez lekcje i ćwiczenia według `content/spell-progression.json`. Quest nigdy nie uczy zaklęcia.
 - **Relacje:** każda osoba ma własne zaufanie, respekt i strach. Dziennik pokazuje jej ostatnią istotną reakcję.
-- **Raport z liczbami:** [RAPORT-0.7.0.md](RAPORT-0.7.0.md).
+- **Raport z liczbami:** [RAPORT-0.8.0.md](RAPORT-0.8.0.md), wcześniejszy: [RAPORT-0.7.0.md](RAPORT-0.7.0.md).
 
 ### Fabuła główna
 
@@ -38,11 +39,10 @@ Mobilna gra fabularna w przeglądarce, po polsku, bez serwera i bez internetu. G
 
 Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Przygotuj plan dopiero po decyzji Enco.
 
-1. **Redakcja prozy 0.7.0.** Nowe teksty czytał dotąd tylko Claude. Najcenniejsza pomoc to lista konkretnych zdań do poprawy z podaniem questa i sceny. Teksty wolno zmieniać bez ryzyka dla zapisów.
-2. **0.8.0: handel, alchemia i wyposażenie.** Monety i przedmioty już istnieją, ale mają mało zastosowań. Plan musi objąć ceny, składniki i zabezpieczenie przed nadużyciami.
-3. **0.9.0: wyjazdy i nowe miejsca**, w tym czas poza szkołą.
-4. **1.0.0: drugi rok nauki.** Wymaga planu lekcji, nowych zaklęć, przeniesienia postaci i osobnego projektu fabuły.
-5. **Dalszy ciąg zakończeń, których jeszcze nic nie czyta:** wszystkie zakończenia `sealed`, `shared`, `kept`, `mark` i `memories`, trzy z `reputation` (`rebuild`, `distance`, `watch`), `v6-headmaster/own` i `v6-stone/public`. To naturalne wejścia do drugiego roku.
+1. **Redakcja prozy 0.7.0 i 0.8.0.** Nowe teksty czytał dotąd tylko Claude. Najcenniejsza pomoc to lista konkretnych zdań do poprawy z podaniem questa i sceny. Teksty wolno zmieniać bez ryzyka dla zapisów.
+2. **0.9.0: wyjazdy i nowe miejsca**, w tym czas poza szkołą.
+3. **1.0.0: drugi rok nauki.** Wymaga planu lekcji, nowych zaklęć, przeniesienia postaci i osobnego projektu fabuły.
+4. **Dalszy ciąg zakończeń, których jeszcze nic nie czyta:** wszystkie zakończenia `sealed`, `shared`, `kept`, `mark` i `memories`, trzy z `reputation` (`rebuild`, `distance`, `watch`), `v6-headmaster/own` i `v6-stone/public`. To naturalne wejścia do drugiego roku.
 
 **Zamknięte tematy.** Nauka na lekcjach jako pierwsza sesja czaru została zbadana i Claude zaleca ją odrzucić ([wyniki](EKSPERYMENT-NAUKA-0.7.0.md)). Ścieżka fabularna poznaje 5–6 czarów, bo oddaje czas questom. Nie proponuj obniżania progów nauki bez decyzji Enco.
 
@@ -94,7 +94,7 @@ Pakiet to plik `content/quests/pakiet-NN.json`: `{"package": 15, "quests": [ …
 - **Quest:** `id`, `title`, `size` (`short`, `medium`, `long`), `giver`, `summary`, `start` (warunek), `first`, opcjonalnie `entries`, `steps`, `endings`, opcjonalnie `notes`. Identyfikator jest niezmienny. Dla następnej wersji użyj przedrostka `v7-`.
 - **`entries`:** lista `{"when": warunek, "step": "id sceny"}`. Pierwszy spełniony wpis zastępuje `first`.
 - **Scena:** `id`, `location`, `title`, `text`, opcjonalnie `variants` (lista `{"when": warunek, "text": "…"}`, wygrywa pierwszy spełniony), `choices`.
-- **Wybór:** `title`, `desc`, `result`, `next` albo `fight`, opcjonalnie `need` (warunek), `spell`, `effects`. `next` to id sceny lub `"end:<id zakończenia>"`.
+- **Wybór:** `title`, `desc`, `result`, `next` albo `fight`, opcjonalnie `need` (warunek), `spell`, `potion`, `effects`. `potion` zużywa jedną porcję eliksiru i, tak jak `spell`, zawsze pokazuje wybór z powodem blokady. `next` to id sceny lub `"end:<id zakończenia>"`.
 - **Walka:** `{"enemy": "perrin", "win": "…", "lose": "…"}` zamiast `next`.
 - **Zakończenie:** `id`, `title`, `text`, opcjonalnie `effects`.
 
@@ -125,7 +125,7 @@ Brakujący próg rozwoju (od `attr` w dół) gra pokazuje jako powód blokady. P
 
 ### Skutki
 
-`flags`, `points` (dom), `moral`, `rel`, `mentor`. Zmiany charakteru i relacji mieszczą się w zakresie od −3 do 3. Doświadczenie gra przydziela sama według `size`. Monet, przedmiotów, zaklęć i śladu czarnej magii questy nie dają.
+`flags`, `points` (dom), `moral`, `rel`, `mentor`. Zmiany charakteru i relacji mieszczą się w zakresie od −3 do 3. Doświadczenie gra przydziela sama według `size`. Monet, przedmiotów, składników, zaklęć i śladu czarnej magii questy nie dają.
 
 Nowa flaga ma postać `q-<id questa>-<nazwa>`. Ktoś musi ją czytać albo `notes` opisuje jej przeznaczenie. Do zakończeń nie potrzebujesz flag, wystarczy warunek `quest`.
 
@@ -140,6 +140,7 @@ Nowa flaga ma postać `q-<id questa>-<nazwa>`. Ktoś musi ją czytać albo `note
 - **Przedmioty:** `charms`, `defence`, `transfiguration`, `herbology`, `potions`, `history` (bez praktyki).
 - **Specjalizacje:** `duelist`, `defender`, `healer`, `transmuter`, `scholar`, `dark`.
 - **Talenty przydatne w fabule:** `peacemaker` Droga pokoju, `old-runes` Dawne runy, `makeshift` Klucz z niczego, `quick-notes`, `soothing` Kojące dłonie, `guardian` Opiekun słabszych, `insight` Czytanie intencji.
+- **Eliksiry (`potion`) i miesiąc, od którego można je uwarzyć:** `tonic` regeneracyjny i `boils` na czyraki (wrzesień), `wiggen` Wiggenowy (listopad), `wit` Bystrości (grudzień), `calm` Spokoju (styczeń), `vigor` Wzmacniający i `sleep` Słodkiego Snu (luty).
 - **Przeciwnicy:** `duel` Draco, `cato`, `linnea`, `perrin`, `armour` zbroja, `boggart` bogin, `snare` Diabelskie Sidła, `books` wściekłe księgi, `acromantula`. Od bogina wzwyż gracz musi znać zaklęcie, które rani.
 
 **Zaklęcia i miesiąc, od którego można je poznać:**
@@ -171,7 +172,7 @@ Identyfikatory i zakończenia wszystkich 56 questów są w `content/quests`. Wzo
 
 Przed oddaniem sprawdź:
 
-- [ ] W każdej scenie jest wybór bez `need`, `spell` i `fight`.
+- [ ] W każdej scenie jest wybór bez `need`, `spell`, `potion` i `fight`.
 - [ ] Do każdej sceny i każdego zakończenia da się dojść w prawdziwym stanie gry.
 - [ ] Tekst sceny zgadza się z każdą drogą, która do niej prowadzi.
 - [ ] Wariant nie przeczy wyborom widocznym pod nim.
