@@ -1,4 +1,4 @@
-# Veil of the Serpent · v1.2.0-alpha.1
+# Veil of the Serpent · v1.2.0-beta.1
 
 Grywalne sześć oryginalnych rozdziałów nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -22,7 +22,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
 - 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
-- 98 questów z rozgałęzieniami i 303 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
+- 116 questów z rozgałęzieniami i 356 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
 - Osobne zaufanie, respekt i strach każdej osoby oraz dziennik ze śledzeniem, kategoriami i filtrami.
 - 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
 - Miejsca poza zamkiem: Hogsmeade w weekendy, skraj Zakazanego Lasu i brzeg jeziora. Dziewięć wyjazdów w dwóch latach, z wybranym towarzyszem i 27 możliwymi pamiątkami.
@@ -33,7 +33,8 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - 4 rozdziały z rozgałęzieniami, reputacja, szlaban i konsekwencje.
 - Wiele zapisów w Dexie/IndexedDB, automatyczny zapis, import/eksport JSON, zgodność z zapisami od 0.1.0.
 - Drugi rok szkolny: wakacje, 30 nowych lekcji, 9 zaklęć, Patronus, rozdziały III i IV, 20 questów i cztery wyprawy.
-- Trzeci rok szkolny (wersja alfa, bez rozdziałów fabularnych): drugie wakacje, 30 lekcji, 8 zaklęć, 10 wydarzeń, 6 zamówień i nowa drabinka turnieju.
+- Trzeci rok szkolny: drugie wakacje, 30 lekcji, 8 zaklęć, rozdziały V i VI, 16 questów, cztery wyprawy i nowa drabinka turnieju.
+- Czwarty rok szkolny: trzecie wakacje, 30 lekcji, 8 zaklęć, rozdziały VII i VIII, 12 questów, cztery wyprawy i finał turnieju z Lupinem.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
 `npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią i wyjazdami, `npm run sim:year2` symulację drugiego roku, `npm run sim:duels2` walki drugiego roku, `npm run sim:year3` i `npm run sim:duels3` to samo dla trzeciego, `npm run sim:year4` i `npm run sim:duels4` dla czwartego, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-1.2.0-A-D.md](docs/RAPORT-1.2.0-A-D.md), [docs/RAPORT-1.1.0-A-D.md](docs/RAPORT-1.1.0-A-D.md), [docs/RAPORT-1.0.0-A-D.md](docs/RAPORT-1.0.0-A-D.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
@@ -76,6 +77,6 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 ## Ograniczenia
 
-Gra obejmuje pierwszy rok nauki. Drugi rok, rozbudowany ekwipunek, alchemia, towarzysze i inne języki wymagają dalszych prac. Portrety nie zmieniają się wraz z wiekiem ani wyposażeniem. Nie przeprowadzono prób na fizycznym Androidzie. Czas płynie wyłącznie w odpowiedzi na czynności gracza.
+Gra obejmuje cztery lata nauki. Piąty rok i inne języki wymagają dalszych prac. Portrety nie zmieniają się wraz z wiekiem ani wyposażeniem. Nie przeprowadzono prób na fizycznym Androidzie. Czas płynie wyłącznie w odpowiedzi na czynności gracza.
 
 Zgodność zapisów: identyfikatory (np. veyr, spark) zachowano z 0.1.0. Zapisy z 0.1.0 można wczytać, a historyczne teksty dziennika są wyświetlane z aktualnym nazewnictwem. Zapisy ze wszystkich wcześniejszych wersji działają bez migracji. Zapis z nowszej wersji nie jest przeznaczony do otwierania w starszych. Nieoficjalny projekt fanowski; nowe historie, NPC i grafika nie kopiują istniejących gier.

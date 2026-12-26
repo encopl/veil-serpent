@@ -79,5 +79,11 @@
 | 73 | 1.2.0-alpha: Szkoła → Egzaminy | Trzy świadectwa, każde się rozwija |
 | 74 | 1.2.0-alpha: w lutym zacznij turniej | Pierwszym rywalem jest Ron, w finale czeka Lupin |
 | 75 | 1.2.0-alpha: powtórz punkty 70–73 w trybie samolotowym | Wszystko działa bez sieci |
+| 76 | 1.2.0-beta: pierwszy dzień czwartego roku, Wielka Sala | Na liście jest „Rozdział VII: Dziura po imieniu” |
+| 77 | 1.2.0-beta: dokonaj wyboru w rozdziale VII, zamknij grę i wróć | Wybór został, a dalszy ciąg czeka na październik |
+| 78 | 1.2.0-beta: dokończ rozdział VII i poczekaj do lutego | W Bibliotece pojawia się rozdział VIII |
+| 79 | 1.2.0-beta: dokończ rozdział VIII | Nagłówek zmienia się na „Rok IV · Po ostatnim słowie” |
+| 80 | 1.2.0-beta: wyrusz w październiku na „O jeden bochenek za dużo” | Pamiątka trafia do Plecaka |
+| 81 | 1.2.0-beta: powtórz punkty 76–80 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

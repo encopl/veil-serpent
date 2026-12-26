@@ -211,3 +211,15 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Finał turnieju to walka z Lupinem.** Ma bystrość 3, więc przewiduje każde powtórzone zaklęcie. W turnieju postać Neville’a ma klucz `neville`, a Lupina `lupin`, żeby nie mylić przeciwników z kluczami relacji `mira` i `warden`.
 - **Zagrożenie w czwartym roku** rośnie z poziomem do 20.
 - **Oppugno działa w parze z Avis**, dlatego uczy go lekcja, na której jedna osoba przywołuje ptaki, a druga nimi kieruje.
+
+## 22. Decyzje 1.2.0, etapy E–G: matka Osmunda Wicka
+
+- **Enco wybrał 26 grudnia 2026, że głos oddała matka Osmunda Wicka.** Nazywa się Hilda Wick, była piekarką i jest kobietą z portretu nad regałem w czytelni. Punkt z sekcji 21 o braku rozdziałów jest przez to nieaktualny.
+- **Kanon:** Hilda wydrapała imię syna z rejestru, żeby nikt nie płacił mu bochenkiem za tamtą pracę. Przez dwie zimy przychodziła na trzynastą ławkę, zostawiała jego bochenek i oddawała Izbie głos. Na końcu wycięła z listów własne imię, żeby Głos nie mógł zwabić Osmunda ze stanowiska jej głosem i jej imieniem naraz.
+- **Portret nie pamięta, co było dalej**, bo namalowano go, zanim oddała głos.
+- **„Zostawiliście mnie w pół słowa”:** drzwi zamknięto, kiedy Hilda wołała „Osm…und”.
+- **Osmund zależy od rozdziału IV:** po `watch` i `open` chodzi po zamku, po `word` mówi zza okienka w murze, a po `seal` już go nie ma i jego słowa czyta Lupin. Każdy stan ma własny wariant scen.
+- **W zakończeniu `named` Głos nazywa siebie „Ktoś”.**
+- **Kto pisał do Dracona bez podpisu, pozostaje nierozstrzygnięte.** Quest „Miejsce przy stole” dotyczy jego ojca i tej sprawy nie dotyka.
+- **Wieku Osmunda nie podaje się w latach.** Wakacyjny tekst „trzysta lat siedział” zmieniono na „kilkaset lat”, bo nie zgadzał się z opowieścią Nicka.
+- **Zakończenia rozdziału VIII domykają opowieść o Głosie.** Piąty rok potrzebowałby nowego tematu.
