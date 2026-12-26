@@ -1,6 +1,7 @@
 /** Walidator pakietów questów. Uruchamia go `npm run build` i testy, do paczki gry nie trafia. Zwraca listę problemów po polsku. */
 import {ATTRS,HOUSES,LOCATIONS,MORALS,SPELLS,type SpellId} from './data';
 import {SUBJECT_IDS} from './curriculum';
+import {POTIONS} from './craft';
 import {ENEMIES} from './enemies';
 import {MENTOR_IDS} from './mentors';
 import {PEOPLE} from './people';
@@ -14,7 +15,7 @@ export const STORY_FLAGS=['reported','peaceful','shadow-defeated','council-truth
 export const LIMITS={title:40,choice:45,desc:60,text:[200,600],result:[100,350]} as const;
 /** Najwięcej punktów domu, jakie może dać jedna droga przez quest. */
 export const MAX_PATH_POINTS=10;
-const DATA_KEYS={quest:['id','title','size','giver','summary','start','first','entries','steps','endings','notes'],step:['id','location','title','text','variants','choices'],choice:['title','desc','result','next','fight','need','spell','effects'],ending:['id','title','text','effects']};
+const DATA_KEYS={quest:['id','title','size','giver','summary','start','first','entries','steps','endings','notes'],step:['id','location','title','text','variants','choices'],choice:['title','desc','result','next','fight','need','spell','potion','effects'],ending:['id','title','text','effects']};
 const CONDITION_KEYS=['stageMin','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','rel','relMax','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust'];
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
@@ -70,9 +71,10 @@ export function questProblems(quests:readonly Quest[]):string[]{
   for(const s of q.steps){
    const at=q.id+'/'+s.id;extra(at,s,DATA_KEYS.step);if(!Object.hasOwn(LOCATIONS,s.location))say(at,'nieznana lokacja '+s.location);if(s.location==='crypt'&&!((q.start.stageMin??0)>=3))say(at,'krypta wymaga stageMin 3');
    text(at+' title',s.title,LIMITS.title);text(at+' text',s.text,LIMITS.text[1],LIMITS.text[0]);s.variants?.forEach((v,i)=>{extra(at+' variant '+i,v,['when','text']);condition(at+' variant '+i,v.when);text(at+' variant '+i,v.text,LIMITS.text[1],LIMITS.text[0]);if(strict&&v.text.includes(s.text.slice(0,120)))say(at+' variant '+i,'powtarza tekst sceny zamiast go zastąpić')});
-   if(s.choices.length<2||s.choices.length>(strict?4:5))say(at,'liczba wyborów: '+s.choices.length);if(!s.choices.some(c=>!c.need&&!c.spell&&!c.fight))say(at,'brak wyboru bez warunków');
+   if(s.choices.length<2||s.choices.length>(strict?4:5))say(at,'liczba wyborów: '+s.choices.length);if(!s.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.fight))say(at,'brak wyboru bez warunków');
    s.choices.forEach((c,i)=>{const w=at+' wybór '+i;extra(w,c,DATA_KEYS.choice);text(w+' title',c.title,LIMITS.choice);text(w+' desc',c.desc,LIMITS.desc);text(w+' result',c.result,LIMITS.result[1],LIMITS.result[0]);if(c.need)condition(w,c.need);effects(w,q,c.effects);
     if(c.spell!==undefined){if(!Object.hasOwn(SPELLS,c.spell))say(w,'nieznane zaklęcie '+c.spell);else taught(w,c.spell)}
+    if(c.potion!==undefined){if(!Object.hasOwn(POTIONS,c.potion))say(w,'nieznany eliksir '+c.potion);if(c.spell)say(w,'zaklęcie i eliksir w jednym wyborze')}
     if(!!c.next===!!c.fight)say(w,'potrzebne jest dokładnie jedno z pól next i fight');if(c.next!==undefined)known(w,c.next);
     if(c.fight){extra(w+' fight',c.fight,['enemy','win','lose']);if(!Object.hasOwn(ENEMIES,c.fight.enemy)||ENEMIES[c.fight.enemy].tier===3)say(w,'niedozwolony przeciwnik '+c.fight.enemy);known(w,c.fight.win);known(w,c.fight.lose);if(strict&&c.fight.win===c.fight.lose)say(w,'porażka prowadzi tam, gdzie wygrana')}});
   }

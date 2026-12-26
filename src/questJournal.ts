@@ -1,5 +1,6 @@
 /** Porządek w dzienniku: kategorie, kolejność, filtry i śledzenie. Czyta stan questów i nigdy ich nie zmienia ani nie przesuwa czasu. */
 import {SPELLS} from './data';
+import {POTIONS,potionCount} from './craft';
 import type {Player} from './engine';
 import {QUESTS,choiceVisible,questOf,questScene,questStatus,questsWith,whyNot,type Quest} from './quests';
 export const CATEGORIES={story:'Główna historia',secrets:'Tajemnice',friends:'Towarzysze',house:'Dom',side:'Poboczne'} as const;
@@ -43,6 +44,6 @@ export const countBy=(p:Player,status:JournalStatus,category:Category|'all'='all
 /** Czego brakuje do widocznych opcji bieżącej sceny. Opcje ukryte przez fabułę nie są zdradzane. */
 export function hints(p:Player,q:Quest):string[]{
  const s=questScene(p,q);if(!s)return [];
- return [...new Set(s.choices.filter(c=>choiceVisible(p,c)).flatMap(c=>{const gap=whyNot(p,c.need);return [...(typeof gap==='string'?[gap]:[]),...(c.spell&&p.spells[c.spell]===undefined?['zaklęcie '+SPELLS[c.spell].name]:[])]}))];
+ return [...new Set(s.choices.filter(c=>choiceVisible(p,c)).flatMap(c=>{const gap=whyNot(p,c.need);return [...(typeof gap==='string'?[gap]:[]),...(c.spell&&p.spells[c.spell]===undefined?['zaklęcie '+SPELLS[c.spell].name]:[]),...(c.potion&&!potionCount(p,c.potion)?['eliksir: '+POTIONS[c.potion].name]:[])]}))];
 }
 export const allCategorised=()=>QUESTS.every(q=>Object.hasOwn(CATEGORY_OF,q.id))&&Object.values(MEMBERS).flat().length===QUESTS.length;

@@ -51,7 +51,7 @@ describe('questy: rozgrywka',()=>{
  },30_000);
  it.each(QUESTS.map(q=>[q.id,q] as const))('%s: nowa postać bez zaklęć, rozwoju i walki dochodzi do końca',(_,q)=>{
   for(const entry of [0,...(q.entries??[]).map((_e,i)=>i+1)])for(const last of [false,true]){let p=ready(q);if(entry)satisfy(p,q.entries![entry-1].when);p.spells={} as Player['spells'];let n=0;
-   while(questStatus(p,q)!=='finished'){const s=questScene(p,q)!,open=s.choices.map((c,i)=>({c,i})).filter(({c})=>!c.need&&!c.spell&&!c.fight);p=pick(p,q,(last?open.at(-1)!:open[0]).i);expect(++n).toBeLessThan(8)}
+   while(questStatus(p,q)!=='finished'){const s=questScene(p,q)!,open=s.choices.map((c,i)=>({c,i})).filter(({c})=>!c.need&&!c.spell&&!c.potion&&!c.fight);p=pick(p,q,(last?open.at(-1)!:open[0]).i);expect(++n).toBeLessThan(8)}
    expect(p.spells).toEqual({})}
  });
  it.each([['ash','secret','portrait'],['ash','amends','page'],['portrait','archive','armour'],['name','archive','memories'],['surname','boundary','shared'],['wound','self','diagnosis'],['duel','pause','reputation'],['privilege','fair','surname'],['seed','joint','plants']])('%s:%s otwiera dodatkową opcję w %s i zmienia następną scenę',(from,ending,to)=>{
@@ -106,6 +106,6 @@ describe('0.6 questy: trwałość',()=>{
  it('po rozstrzygnięciu Pucharu questy nie dopisują punktów domu',()=>{const q=questOf('wound')!;let p=ready(q);p.school={...schoolOf(p),cup:{contribution:100,won:true,rule:2}};const before=structuredClone(schoolOf(p).ledger);while(questStatus(p,q)!=='finished'){const s=questScene(p,q)!;p=pick(p,q,Math.max(0,s.choices.findIndex(c=>c.next==='end:team')))}expect(schoolOf(p).ledger).toEqual(before);expect(schoolOf(p).report!.lines.join(' ')).not.toContain('punkty domu')});
  it('zapisy z 0.5.0 w połowie questa i w połowie walki kończą się w nowej wersji',()=>{
   let p=structuredClone(quest5.player) as unknown as Player;expect(validateSave(p)).toBe(true);expect(questRecord(p,'book')!.step).toBeNull();expect(questRecord(p,'clock')!.step).toBeNull();const q=questOf('plants')!;expect(questStatus(p,q)).toBe('active');const kept=structuredClone(p.quests!);
-  while(questStatus(p,q)!=='finished')p=pick(p,q,questScene(p,q)!.choices.findIndex(c=>!c.need&&!c.spell&&!c.fight));expect(p.quests!.book).toEqual(kept.book);expect(p.quests!.clock).toEqual(kept.clock);
+  while(questStatus(p,q)!=='finished')p=pick(p,q,questScene(p,q)!.choices.findIndex(c=>!c.need&&!c.spell&&!c.potion&&!c.fight));expect(p.quests!.book).toEqual(kept.book);expect(p.quests!.clock).toEqual(kept.clock);
   const f=structuredClone(fight5.player) as unknown as Player;expect(validateSave(f)).toBe(true);expect(f.combat?.encounter).toBe('q:armour:s2:2');expect(questRecord(battle(f,'flee'),'armour')!.step).toBe('s3-lose');const won=structuredClone(f);won.combat!.hp=1;won.hp=300;let w=won;for(let i=0;w.combat&&i<60;i++)w=battle(w,thinking(w));expect(questRecord(w,'armour')!.step).toBe('s3-win')});
 });

@@ -1,6 +1,7 @@
 /** Postacie do testów questów: rozwinięta i ustawiona pod konkretny warunek. */
 import {SUBJECT_IDS} from '../src/curriculum';
 import {ATTRS,SPELLS,type Attribute,type SpellId} from '../src/data';
+import {POTION_IDS,addPotion} from '../src/craft';
 import {darkOf} from '../src/darkArts';
 import {ensureSchool} from '../src/education';
 import {maxHP,maxMana,type Player} from '../src/engine';
@@ -11,7 +12,7 @@ import {RULES,SCHOOL_YEAR} from '../src/spellcraft';
 /** Późny, dobrze rozwinięty uczeń pierwszego roku: spełnia progi atrybutów, nauki i zaklęć. */
 export function grown(source:Player):Player{
  const p=structuredClone(source);p.level=12;for(const a of Object.keys(ATTRS) as Attribute[])p.attrs[a]=7;for(const s of Object.keys(SPELLS) as SpellId[])if(RULES[s].yearMin<=SCHOOL_YEAR)p.spells[s]=60;
- const school=ensureSchool(p);for(const s of SUBJECT_IDS)school.subjects={...school.subjects,[s]:{...school.subjects[s],lessons:5,knowledge:80,practice:s==='history'?0:80}};p.hp=maxHP(p);p.mana=maxMana(p);return p;
+ const school=ensureSchool(p);for(const s of SUBJECT_IDS)school.subjects={...school.subjects,[s]:{...school.subjects[s],lessons:5,knowledge:80,practice:s==='history'?0:80}};for(const k of POTION_IDS)addPotion(p,k,5);p.hp=maxHP(p);p.mana=maxMana(p);return p;
 }
 /** Doprowadza postać do stanu, w którym warunek jest spełniony. Z `any` wybiera wskazaną gałąź. */
 export function satisfy(p:Player,c:Condition,branch=0):void{

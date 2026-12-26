@@ -583,6 +583,18 @@
               "result": "Ktoś kicha i zwierzak rusza pędem między nogi. Zaklęcie robi z pędu powolny taniec. Hagrid ma czas podłożyć dłonie, a Ty wyjąć kolec, zanim nadejdzie następny krok. Potem wszystko rusza i łyżka stuka Cię w kolano.",
               "next": "end:spoon",
               "spell": "impede"
+            },
+            {
+              "title": "Daj mu polizać napój regeneracyjny",
+              "desc": "Najpierw siły, potem kolec",
+              "result": "Zwierzak wypija wszystko, łącznie z korkiem. Czka. Potem kładzie Ci na kolanie łapę z kolcem, jakby to on wpadł na ten pomysł. Kolec wychodzi za pierwszym razem. „Mądre toto”, szepcze Hagrid i ociera nos rękawem.",
+              "next": "end:spoon",
+              "potion": "tonic",
+              "effects": {
+                "moral": {
+                  "compassion": 1
+                }
+              }
             }
           ]
         }

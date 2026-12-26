@@ -994,6 +994,20 @@
               "desc": "Zanim zrobi się naprawdę głupio",
               "result": "Flitwick zjawia się tak szybko, jakby stał za rogiem. Gwiazdę na bruku mierzy linijką i kiwa głową z uznaniem. Gapiów rozprasza jednym słowem: „Kartkówka”. Zostają ci, których to naprawdę dotyczy.",
               "next": "s3"
+            },
+            {
+              "title": "Wypij Eliksir Wzmacniający i stój",
+              "desc": "Niech rzuca, a Ty nie odpowiadaj",
+              "result": "Pierwsza iskra spływa po Tobie jak woda. Druga też. Przy trzeciej starszy uczeń opuszcza różdżkę, bo nie da się wygrać z kimś, kto nie gra. Gapie rozchodzą się zawiedzeni. „To było głupie”, mówi Harry z podziwem. Seamus i Dean już siedzą na ławce.",
+              "next": "s3-bench",
+              "potion": "vigor",
+              "effects": {
+                "rel": {
+                  "harry": {
+                    "respect": 2
+                  }
+                }
+              }
             }
           ]
         },
