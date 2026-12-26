@@ -8,10 +8,10 @@ export type Category=keyof typeof CATEGORIES;
 /** Osobny rejestr, a nie pole questa: kategoria służy tylko dziennikowi. Test pilnuje, że nikogo tu nie brakuje. */
 const MEMBERS:Record<Category,readonly string[]>={
  story:['name','memories','mark','surname','sealed','shared','kept','v6-draco-promise','v6-headmaster'],
- secrets:['ash','portrait','page','clock','armour','chronicle','margin','v6-corridor','v6-whisper-books','v6-stone','v6-guardian','v6-forbidden-knowledge'],
- friends:['wound','diagnosis','plants','reputation','duel','shield','letter','shoes','v6-duel-reputation','v6-courage-limit','v6-fair-win','v6-fred-debt','v6-neville-trust'],
+ secrets:['ash','portrait','page','clock','armour','chronicle','margin','v6-corridor','v6-whisper-books','v6-stone','v6-guardian','v6-forbidden-knowledge','v7-gate','v7-lamplighter'],
+ friends:['wound','diagnosis','plants','reputation','duel','shield','letter','shoes','v6-duel-reputation','v6-courage-limit','v6-fair-win','v6-fred-debt','v6-neville-trust','v7-boat','v7-branch'],
  house:['courage','privilege','knowledge','justice'],
- side:['prank','seed','recipe','flitwick','transfiguration','repair','fear','rat','creature','chess','book','prefect','dobby','table','v6-potion','v6-precision','v6-roots','v6-transmutation']
+ side:['prank','seed','recipe','flitwick','transfiguration','repair','fear','rat','creature','chess','book','prefect','dobby','table','v6-potion','v6-precision','v6-roots','v6-transmutation','v7-lost','v7-wrappers']
 };
 export const CATEGORY_OF:Readonly<Record<string,Category>>=Object.fromEntries((Object.keys(MEMBERS) as Category[]).flatMap(c=>MEMBERS[c].map(id=>[id,c])));
 export const categoryOf=(q:Quest):Category=>CATEGORY_OF[q.id]??'side';
