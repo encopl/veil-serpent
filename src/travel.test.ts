@@ -6,12 +6,12 @@ import {questBlocked} from './quests';
 import {TEA,TRIPS,type Trip,type TripId} from './trips';
 import {keepsakes,mood,placeShut,teaGuests,travelBlocked,travelOf,tripsAhead,tripsNow} from './travel';
 import saves8 from '../tests/fixtures/saves-0.8.0.json';
-import {grown,second,third} from '../tests/questPlayer';
+import {grown,second,third,fourth} from '../tests/questPlayer';
 const all=TRIPS as readonly (Trip&{id:TripId})[];
 /** Uczeń po rozmowie z Lupinem. Miesiąc liczony od września, dzień od poniedziałku. */
 const at=(month:number,day=0,period=0):Player=>{const p=createPlayer({name:'Rowan Ashford',portrait:0,house:'aster',origin:'ordinary',wand:'ash',trait:'mind'});p.stage=1;p.coins=60;p.time=month*WEEK+day*DAY+period;return p};
 /** Ten sam dzień w roku, do którego należy wyjazd. */
-const on=(t:Trip,month:number,day=0)=>t.year?(t.year===3?third:second)(at(0),month*WEEK+day*DAY):at(month,day);
+const on=(t:Trip,month:number,day=0)=>t.year?({2:second,3:third,4:fourth}[t.year])(at(0),month*WEEK+day*DAY):at(month,day);
 const free=(p:Player)=>{p.flags.push('permit-home');return p};
 const go=(t:Trip,who=t.who[0])=>act(on(t,t.month,5),'trip:go:'+t.id+':'+who);
 describe('miejsca poza zamkiem',()=>{
