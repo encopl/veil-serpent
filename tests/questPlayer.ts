@@ -9,10 +9,10 @@ import {maxHP,maxMana,move,type Player} from '../src/engine';
 import {mentorOf,type MentorId} from '../src/mentors';
 import {questOf,type Condition,type Quest} from '../src/quests';
 import {changeRelation,relationOf,RELATION_KEYS,type Acquaintance} from '../src/social';
-import {RULES,SCHOOL_YEAR} from '../src/spellcraft';
+import {RULES} from '../src/spellcraft';
 /** Późny, dobrze rozwinięty uczeń pierwszego roku: spełnia progi atrybutów, nauki i zaklęć. */
 export function grown(source:Player):Player{
- const p=structuredClone(source);p.level=12;for(const a of Object.keys(ATTRS) as Attribute[])p.attrs[a]=7;for(const s of Object.keys(SPELLS) as SpellId[])if(RULES[s].yearMin<=SCHOOL_YEAR)p.spells[s]=60;
+ const p=structuredClone(source);p.level=12;for(const a of Object.keys(ATTRS) as Attribute[])p.attrs[a]=7;for(const s of Object.keys(SPELLS) as SpellId[])if(RULES[s].yearMin===1)p.spells[s]=60;
  const school=ensureSchool(p);for(const s of SUBJECT_IDS)school.subjects={...school.subjects,[s]:{...school.subjects[s],lessons:5,knowledge:80,practice:s==='history'?0:80}};for(const k of POTION_IDS)addPotion(p,k,5);p.hp=maxHP(p);p.mana=maxMana(p);return p;
 }
 /** Idzie na miejsce. Jeśli jest zamknięte, czeka na porę, w której się otwiera. */

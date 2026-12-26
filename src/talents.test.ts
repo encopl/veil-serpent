@@ -76,7 +76,7 @@ describe('0.4 każdy talent działa',()=>{
  it.each(TALENT_IDS)('%s',id=>checks[id]());
 });
 describe('0.4 zgodność z 0.3.0',()=>{
- it.each(readdirSync('tests/fixtures').filter(f=>f.startsWith('save-')))('%s wczytuje się bez zmian i bez talentów',f=>{const p=fixture(f);expect(validateSave(p)).toBe(true);expect(p.path).toBeUndefined();expect(validateSave(JSON.parse(JSON.stringify(p)))).toBe(true)});
+ it.each(readdirSync('tests/fixtures').filter(f=>f.startsWith('save-0.')))('%s wczytuje się bez zmian i bez talentów',f=>{const p=fixture(f);expect(validateSave(p)).toBe(true);expect(p.path).toBeUndefined();expect(validateSave(JSON.parse(JSON.stringify(p)))).toBe(true)});
  it('wznawia przerwaną walkę, lekcję i egzamin z 0.3.0',()=>{
   const d=fixture('save-0.3.0-mid-duel.json');expect(battle(d,'focus')).not.toBe(d);expect(validateSave(battle(d,'focus'))).toBe(true);
   let l=fixture('save-0.3.0-mid-lesson.json');l=act(act(l,'school:answer:0'),'school:approach:solo');expect(schoolOf(l).active).toBeNull();

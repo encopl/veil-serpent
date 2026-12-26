@@ -2,7 +2,7 @@ import {describe,expect,it} from 'vitest';
 import {createPlayer,type Player} from './engine';
 import {WEEK,YEAR} from './calendar';
 import {QUESTS,meets,questOf,questScene,sceneText,type Condition,type Quest,type QuestChoice} from './quests';
-import {RULES,SCHOOL_YEAR,SPELL_IDS} from './spellcraft';
+import {RULES,SPELL_IDS} from './spellcraft';
 import {EXTENDED} from './questCheck';
 import {playYear} from './campaignSim';
 import type {House,SpellId} from './data';
@@ -39,7 +39,7 @@ describe('0.7 powiązania z zakończeniami z 0.6.0',()=>{
 });
 describe('0.7 każde zaklęcie pierwszego roku ma zastosowanie w queście',()=>{
  const uses=(k:SpellId)=>QUESTS.filter(q=>q.steps.some(s=>s.choices.some(c=>c.spell===k))).length;
- it('wszystkie 22, a czary drugiego roku pozostają poza questami',()=>{for(const k of SPELL_IDS)if(RULES[k].yearMin<=SCHOOL_YEAR)expect(uses(k),k).toBeGreaterThan(0);else expect(uses(k),k).toBe(0)});
+ it('wszystkie 22, a czary drugiego roku pozostają poza questami',()=>{for(const k of SPELL_IDS)if(RULES[k].yearMin===1)expect(uses(k),k).toBeGreaterThan(0);else expect(uses(k),k).toBe(0)});
  /** Cały rok przez publiczne akcje. Bot uczy się naprawdę i czeka z questami, w których czar się przyda. */
  it.each<[SpellId,House,SpellId[]]>([['spark','aster',[]],['tickle','aster',[]],['accio','aster',[]],['impede','aster',['ward']],['riddikulus','aster',[]],['petrify','aster',['riddikulus']],['confundo','veyr',[]],['glacius','aster',[]],['flagrate','aster',['light']],['reducto','aster',[]]])('%s da się poznać i użyć przed końcem roku',(k,house,also)=>{const y=playYear(house,'learning',{wait:[k,...also]});expect(y.cast[k]).toBeGreaterThanOrEqual(RULES[k].monthFrom*WEEK);expect(y.cast[k]).toBeLessThan(YEAR)},30000);
 });

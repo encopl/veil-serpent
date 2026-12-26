@@ -4,6 +4,8 @@ import {WEEK} from './calendar';
 import {ensureSchool} from './education';
 import {GEAR,GEAR_IDS,INGREDIENTS,INGREDIENT_IDS,PHASES,POTION_IDS,POTIONS,RECIPES,craftBlocked,craftOf,gatherable,openOrders,phaseOf,potionCount,rightMove,stockOf,type IngredientId,type PotionId} from './craft';
 import {ORDERS} from './orders';
+/** Zamówienia pierwszego roku. Drugi rok sprawdza year.test.ts. */
+const FIRST=(ORDERS as readonly (typeof ORDERS[number]&{year?:2})[]).filter(o=>!o.year);
 import {QUESTS,questBlocked,questScene} from './quests';
 import {LOCATIONS,type Location} from './data';
 import saves6 from '../tests/fixtures/saves-0.6.0.json';
@@ -28,10 +30,10 @@ describe('warzenie',()=>{
 describe('ekonomia',()=>{
  it('zbiór: raz dziennie w miejscu, każdy składnik da się zebrać albo kupić',()=>{const p=move(fresh(),'greenhouse'),q=act(p,'craft:gather:dittany');expect(stockOf(q,'dittany')).toBe(11);expect(act(q,'craft:gather:mallow')).toBe(q);expect(act(p,'craft:gather:quills')).toBe(p);const next=structuredClone(q);next.time+=4;expect(act(next,'craft:gather:mallow')).not.toBe(next);
   for(const l of Object.keys(LOCATIONS) as Location[])for(const k of gatherable(l))expect(INGREDIENTS[k].price).toBeGreaterThan(0)});
- it('zamówienie płaci raz, a podwójne dotknięcie niczego nie dodaje',()=>{for(const o of ORDERS)for(const way of ['paid','gift']){const p=move(fresh(),'hall');if(o.potion==='tonic')p.items.tonic=o.n;else p.craft!.potions[o.potion]=o.n;const q=act(p,'craft:order:'+o.id+':'+way);expect(q.coins-p.coins,o.id).toBe(way==='paid'?o.pay:0);expect(potionCount(q,o.potion)).toBe(0);expect(q.time).toBe(p.time);expect(act(q,'craft:order:'+o.id+':'+way)).toBe(q);expect(act(q,'craft:order:'+o.id+':gift')).toBe(q);reload(q)}});
- it('nie ma pętli zysku: poza jednorazowymi zamówieniami nic nie dodaje sykli',()=>{const total=ORDERS.reduce((n,o)=>n+o.pay,0);let p=fresh();for(const k of INGREDIENT_IDS){const q=act(move(p,'hall'),'craft:buy:'+k);expect(q.coins).toBe(p.coins-INGREDIENTS[k].price);p=q}for(const k of POTION_IDS)expect(brew(p,k).coins).toBe(p.coins);expect(total).toBeLessThanOrEqual(240)});
+ it('zamówienie płaci raz, a podwójne dotknięcie niczego nie dodaje',()=>{for(const o of FIRST)for(const way of ['paid','gift']){const p=move(fresh(),'hall');if(o.potion==='tonic')p.items.tonic=o.n;else p.craft!.potions[o.potion]=o.n;const q=act(p,'craft:order:'+o.id+':'+way);expect(q.coins-p.coins,o.id).toBe(way==='paid'?o.pay:0);expect(potionCount(q,o.potion)).toBe(0);expect(q.time).toBe(p.time);expect(act(q,'craft:order:'+o.id+':'+way)).toBe(q);expect(act(q,'craft:order:'+o.id+':gift')).toBe(q);reload(q)}});
+ it('nie ma pętli zysku: poza jednorazowymi zamówieniami nic nie dodaje sykli',()=>{const total=FIRST.reduce((n,o)=>n+o.pay,0);let p=fresh();for(const k of INGREDIENT_IDS){const q=act(move(p,'hall'),'craft:buy:'+k);expect(q.coins).toBe(p.coins-INGREDIENTS[k].price);p=q}for(const k of POTION_IDS)expect(brew(p,k).coins).toBe(p.coins);expect(total).toBeLessThanOrEqual(240)});
  it('zamówienie z kupionych składników zawsze się opłaca choć trochę',()=>{for(const o of ORDERS){const cost=Object.entries(RECIPES[o.potion].need).reduce((n,[k,x])=>n+x*INGREDIENTS[k as IngredientId].price,0);expect(o.pay,o.id).toBeGreaterThan(cost*Math.ceil(o.n/2))}});
- it('zamówienie pojawia się dopiero, gdy recepturę można znać, i czeka bez terminu',()=>{for(const o of ORDERS)expect(o.monthFrom,o.id).toBeGreaterThanOrEqual(RECIPES[o.potion].monthFrom);const late=fresh();late.time=280;expect(openOrders(late)).toHaveLength(ORDERS.length);expect(openOrders(fresh(0)).map(o=>o.id)).toEqual(['ron-tonic'])});
+ it('zamówienie pojawia się dopiero, gdy recepturę można znać, i czeka bez terminu',()=>{for(const o of FIRST)expect(o.monthFrom,o.id).toBeGreaterThanOrEqual(RECIPES[o.potion].monthFrom);const late=fresh();late.time=280;expect(openOrders(late)).toHaveLength(FIRST.length);expect(openOrders(fresh(0)).map(o=>o.id)).toEqual(['ron-tonic'])});
  it('każdy eliksir ma zastosowanie w zamówieniu i w queście',()=>{for(const k of POTION_IDS){expect(ORDERS.some(o=>o.potion===k),k).toBe(true);expect(QUESTS.some(q=>q.steps.some(s=>s.choices.some(c=>c.potion===k))),k).toBe(true)}});
 });
 describe('wyposażenie i eliksiry',()=>{

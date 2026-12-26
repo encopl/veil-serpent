@@ -4,7 +4,7 @@ import {act,createPlayer,move,validateSave,type Player} from './engine';
 import {WEEK} from './calendar';
 import {SUBJECTS,SUBJECT_IDS,TIMETABLE,type SubjectId} from './curriculum';
 import {ensureSchool} from './education';
-import {RULES,SCHOOL_YEAR,SUPERVISED,creditLesson,experiments,studyBlocked,studyOf} from './spellcraft';
+import {RULES,SUPERVISED,creditLesson,experiments,studyBlocked,studyOf} from './spellcraft';
 import {playYear} from './campaignSim';
 beforeEach(()=>{experiments.lessonSession=true});afterEach(()=>{experiments.lessonSession=false});
 /** Postać na zajęciach z danej lekcji, w pierwszym terminie danego tygodnia. */
@@ -40,7 +40,7 @@ test('znane czary, pokazy pod okiem nauczyciela i drugi rok nie dostają sesji',
 });
 test('powiązania są jawne: jeden czar na lekcję, z właściwego przedmiotu i pierwszego roku',()=>{
  const links=SUBJECT_IDS.flatMap(s=>SUBJECTS[s].lessons.filter(l=>l.session).map(l=>({s,k:l.session!})));expect(links.map(l=>l.k).sort()).toEqual(['flame','levitate','mend','silence','unlock']);
- for(const {s,k} of links){expect(RULES[k].subject).toBe(s);expect(RULES[k].yearMin).toBeLessThanOrEqual(SCHOOL_YEAR);expect(SUPERVISED).not.toContain(k)}
+ for(const {s,k} of links){expect(RULES[k].subject).toBe(s);expect(RULES[k].yearMin).toBe(1);expect(SUPERVISED).not.toContain(k)}
 });
 test('rok w wariancie B: historia i egzaminy ukończone, a pierwszego dnia nie ma dodatkowych czarów',()=>{
  const p=playYear('aster','calm',{},x=>{if(x.time<4)expect(Object.keys(x.spells).every(k=>k==='light')).toBe(true)});
