@@ -23,7 +23,7 @@ describe('0.4 specjalizacje',()=>{
   const p=make(),q=structuredClone(p);q.spells.mend=100;q.flags.push('peaceful');q.morals.compassion=8;expect(affinity(q,'healer')).toBeGreaterThan(affinity(p,'healer')+30);expect(affinity(q,'duelist')).toBe(affinity(p,'duelist'));
   const d=structuredClone(p);d.morals.power=8;d.morals.ambition=6;d.flags.push('chapter2-secret');expect(affinity(d,'dark')).toBeGreaterThanOrEqual(25);
  });
- it('jednego roku nie starcza na opanowanie wszystkiego',()=>{const total=TALENT_IDS.reduce((n,t)=>n+COST[TALENTS[t].tier],0);expect(MILESTONES.reduce((n,m)=>n+m.points,0)).toBeLessThan(total/2)});
+ it('jednego roku nie starcza na opanowanie wszystkiego',()=>{const total=TALENT_IDS.reduce((n,t)=>n+COST[TALENTS[t].tier],0);const until=(y:number)=>MILESTONES.filter(m=>(m.year??1)<=y).reduce((n,m)=>n+m.points,0);expect(until(1)).toBeLessThan(total*.4);expect(until(2)).toBeLessThan(total/2);expect(until(3)).toBeLessThan(total*.6)});
 });
 describe('0.4 punkty talentów',()=>{
  it('stare zapisy dostają skończoną liczbę punktów za realne osiągnięcia',()=>{
