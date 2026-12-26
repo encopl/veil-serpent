@@ -1,0 +1,19 @@
+// Zestawienie questów i zaklęć: `npm run audit:quests`. Wypisuje tabele w Markdown wprost z danych gry.
+import {createServer} from 'vite';
+const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',logLevel:'error',optimizeDeps:{noDiscovery:true}});
+try{
+ await server.ssrLoadModule('/src/engine.ts');const {QUESTS,questOf}=await server.ssrLoadModule('/src/quests.ts'),{questProblems}=await server.ssrLoadModule('/src/questCheck.ts'),{SPELLS}=await server.ssrLoadModule('/src/data.ts'),{RULES}=await server.ssrLoadModule('/src/spellcraft.ts');
+ const has=(c,k)=>!!c&&(c[k]!==undefined||(c.any??[]).some(x=>has(x,k))),links=c=>!c?[]:[...(c.quest?[c.quest.id+'/'+c.quest.ending]:[]),...(c.any??[]).flatMap(links)],GROWTH=['attr','levelMin','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust','moral','rel'];
+ const about=q=>{const choices=q.steps.flatMap(s=>s.choices),when=[...(q.entries??[]).map(e=>e.when),...q.steps.flatMap(s=>(s.variants??[]).map(v=>v.when)),...choices.map(c=>c.need)];
+  // Najkrótsza i najdłuższa droga w scenach.
+  const walk=t=>{if(t.startsWith('end:'))return [0,0];const r=q.steps.find(s=>s.id===t).choices.flatMap(c=>c.fight?[c.fight.win,c.fight.lose]:[c.next]).map(walk);return [1+Math.min(...r.map(x=>x[0])),1+Math.max(...r.map(x=>x[1]))]},all=[q.first,...(q.entries??[]).map(e=>e.step)].map(walk),path=[Math.min(...all.map(x=>x[0])),Math.max(...all.map(x=>x[1]))];
+  return {q,scenes:q.steps.length,path:path[0]===path[1]?path[0]:path.join('–'),ends:q.endings.length,choices:choices.length,spell:choices.filter(c=>c.spell).length,attr:choices.filter(c=>has(c.need,'attr')).length,growth:choices.filter(c=>GROWTH.some(k=>has(c.need,k))).length,fights:choices.filter(c=>c.fight).length,variants:q.steps.reduce((n,s)=>n+(s.variants?.length??0),0),links:[...new Set(when.flatMap(links))],chars:JSON.stringify(q.steps.map(s=>[s.text,(s.variants??[]).map(v=>v.text),s.choices.map(c=>c.result)]).concat(q.endings.map(e=>e.text))).length}};
+ const all=QUESTS.map(about),now=all.filter(x=>x.q.id.startsWith('v6-')),old=all.filter(x=>!x.q.id.startsWith('v6-')),sum=(l,k)=>l.reduce((n,x)=>n+x[k],0);
+ console.log('## Nowe questy\n\n| Quest | Sceny (na drodze) | Warianty | Zakończenia | Wybory | Z zaklęciem | Z atrybutem | Zależne od rozwoju | Walki |\n|'+' --- |'.repeat(9));
+ for(const x of now)console.log('| '+[x.q.title+' (`'+x.q.id+'`)',x.scenes+' ('+x.path+')',x.variants,x.ends,x.choices,x.spell,x.attr,x.growth,x.fights].join(' | ')+' |');
+ for(const [n,l] of [['**Razem 0.6.0**',now],['Razem 40 questów z 0.5.0',old]])console.log('| '+[n,...['scenes','variants','ends','choices','spell','attr','growth','fights'].map(k=>sum(l,k))].join(' | ')+' |');
+ console.log('\n## Powiązania\n\n| Quest | Reaguje na zakończenia |\n| --- | --- |');for(const x of now)if(x.links.length)console.log('| '+x.q.title+' | '+Object.entries(Object.groupBy(x.links,l=>l.split('/')[0])).map(([id,l])=>questOf(id).title+': '+l.map(v=>'„'+questOf(id).endings.find(e=>e.id===v.split('/')[1]).title+'”').join(', ')).join('; ')+' |');
+ const MONTHS=['wrzesień','październik','listopad','grudzień','styczeń','luty','marzec','kwiecień','maj','czerwiec'],uses=(l,k)=>l.reduce((n,x)=>n+x.q.steps.flatMap(s=>s.choices).filter(c=>c.spell===k).length,0);
+ console.log('\n## Zaklęcia w questach\n\n| Zaklęcie | Dostępne od | Wybory w 0.5.0 | Wybory w 0.6.0 |\n| --- | --- | --- | --- |');for(const k of Object.keys(SPELLS))console.log('| '+[SPELLS[k].name,RULES[k].yearMin>1?'rok II':MONTHS[RULES[k].monthFrom],uses(old,k),uses(now,k)].join(' | ')+' |');
+ const p=questProblems(QUESTS);console.log('\nQuesty: '+QUESTS.length+', zaklęcia: '+Object.keys(SPELLS).length+', problemy w danych: '+p.length+'.');if(p.length)process.exitCode=1;
+}finally{await server.close()}
