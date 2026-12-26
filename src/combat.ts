@@ -8,7 +8,7 @@ import {questFightDone} from './quests';
 import {darkUsed} from './darkArts';
 import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} from './engine';
 import {takeReady,wears} from './craft';
-import {yearOf} from './year';
+import {yearOf,type SchoolYear} from './year';
 import {combatReady,hasTalent,mendPower} from './talents';
 export type {Intent} from './enemies';
 export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean;log:string[];kind:EnemyId;
@@ -25,7 +25,8 @@ export const initiative=(p:Player)=>p.attrs.perception+p.attrs.control;
 export const hasInitiative=(p:Player,kind:EnemyId)=>hasTalent(p,'first-move')||initiative(p)>=ENEMIES[kind].speed;
 /** Rozpoczyna walkę bez sprawdzania miejsca. Warunki dostępu należą do encounters.ts. */
 /** Przeciwnicy rosną z poziomem postaci od poziomu 3, żeby trening i spotkania nie traciły sensu. */
-export const threat=(p:Player)=>clamp(p.level-2,0,yearOf(p)>1?12:8);
+const THREAT_CAP:Record<SchoolYear,number>={1:8,2:12,3:16};
+export const threat=(p:Player)=>clamp(p.level-2,0,THREAT_CAP[yearOf(p)]);
 /** Cienie i echa: jedyne istoty, które Patronus rani. */
 const SHADES:readonly EnemyId[]=['shadow','echo'];
 export function beginCombat(q:Player,kind:EnemyId,encounter?:string){
@@ -154,6 +155,11 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  case 'relashio':damage=4+m;cure(me,['root','disarm']);delete me.slow;if(e.melee&&!c.far&&(c.intent==='strike'||c.intent==='charge'))turn.broken=true;break;
  case 'patronum':turn.shield+=12+at.empathy+m*2;cure(me,[...CONTROL,'slow']);if(SHADES.includes(c.kind)){damage=14+at.empathy+m*2;if(c.intent==='curse')turn.broken=true}break;
  case 'expulso':damage=12+at.power+m;c.far=true;break;
+ case 'incarcerous':damage=3+m;effects.push(['root',2]);break;
+ case 'avis':damage=4+at.mind+m;turn.shield+=4+m;break;
+ case 'duro':turn.shield+=3+m;c.carry=8+at.resolve+m;break;
+ case 'totalum':turn.shield+=10+at.resolve+m*2;c.carry=6+m;delete me.burn;break;
+ case 'vulnera':q.hp=clamp(q.hp+mendPower(q)+8+m,0,maxHP(q));delete me.burn;delete me.slow;break;
  }
  if(damage>0){
   const tag=SPELL_TAG[a],full=c.focus===MAX_FOCUS;

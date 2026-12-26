@@ -5,7 +5,7 @@ import {SUBJECTS,SUBJECT_IDS,TIMETABLE,EXAM_IDS,EXAM_SLOTS,THEORY_SETS,PRACTICAL
 import {hasTalent} from './talents';
 import {noticeTrace} from './darkArts';
 import {clamp,flag,moral,note,rel,step,xp,type Player} from './engine';
-import {certificate,yearOf,yearTime} from './year';
+import {certificates,yearOf,yearTime,type SchoolYear} from './year';
 import {SUPERVISED,creditLesson,discover} from './spellcraft';
 
 export type SubjectRecord={knowledge:number;practice:number;lessons:number;studies:number;drills:number};
@@ -65,13 +65,15 @@ export function current(p:Player,s:SubjectId){
  const r=schoolOf(p).subjects[s],old=(yearOf(p)>1?[]:LEGACY[s]??[]).filter(l=>p.flags.includes(l.flag));
  return {knowledge:Math.min(100,r.knowledge+old.reduce((n,l)=>n+l.knowledge,0)),practice:Math.min(100,r.practice+old.reduce((n,l)=>n+l.practice,0)),lessons:r.lessons};
 }
-/** Wszystko, co postać umie: świadectwo i bieżący rok. Z tego korzystają wymagania fabuły, mentorów i receptur, a szkoła z `current`. */
+/** Wszystko, co postać umie: świadectwa i bieżący rok. Z tego korzystają wymagania fabuły, mentorów i receptur, a szkoła z `current`. */
 export function progress(p:Player,s:SubjectId){
- const now=current(p,s),old=certificate(p)?.subjects[s];if(!old)return now;
- return {knowledge:Math.min(100,old.knowledge+now.knowledge),practice:Math.min(100,old.practice+now.practice),lessons:old.lessons+now.lessons};
+ const years=[...certificates(p).map(c=>c.subjects[s]),current(p,s)],sum=(k:'knowledge'|'practice'|'lessons')=>years.reduce((n,y)=>n+y[k],0);
+ return {knowledge:Math.min(100,sum('knowledge')),practice:Math.min(100,sum('practice')),lessons:sum('lessons')};
 }
 /** Najlepszy wynik egzaminu ze wszystkich lat. */
-export function examOnRecord(p:Player,id:ExamId):number|null{const now=schoolOf(p).exams[id].best,old=certificate(p)?.exams[id]??null;return now===null?old:Math.max(now,old??0)}
+export function examOnRecord(p:Player,id:ExamId):number|null{return [...certificates(p).map(c=>c.exams[id]),schoolOf(p).exams[id].best].reduce((a,b)=>a===null?b:b===null?a:Math.max(a,b),null)}
+/** Wynik z jednego, wskazanego roku. */
+export const examInYear=(p:Player,id:ExamId,year:SchoolYear):number|null=>year===yearOf(p)?schoolOf(p).exams[id].best:certificates(p)[year-1]?.exams[id]??null;
 export const bestExam=(p:Player,id:ExamId)=>examOnRecord(p,id)??0;
 /** Malejące przyrosty: 8, 6, 4, 2, a potem zawsze 1, więc gotowość do egzaminu jest osiągalna dla każdego. */
 export const repeatGain=(count:number)=>Math.max(1,8-2*count);
@@ -104,7 +106,8 @@ export function examReadiness(p:Player,id:ExamId){
 export const lessonOf=(p:Player,a:{subject:SubjectId;lesson:number})=>lessonsIn(yearOf(p),a.subject)[a.lesson];
 export function hintedWrong(p:Player,a:ActiveLesson){const q=lessonOf(p,a).question;return p.attrs.mind>=5||hasTalent(p,'lecturer')?(q.correct===0?1:0):-1}
 export const partnerOf=(p:Player,a:ActiveLesson):Npc=>lessonOf(p,a).partner;
-export const practiceNeed=(lesson:number,year:1|2=1)=>(year===2?[5,6,6,7,7]:[3,4,5,5,6])[lesson];
+const PRACTICE_NEED:Record<SchoolYear,readonly number[]>={1:[3,4,5,5,6],2:[5,6,6,7,7],3:[6,7,7,8,8]};
+export const practiceNeed=(lesson:number,year:SchoolYear=1)=>PRACTICE_NEED[year][lesson];
 /** Dlaczego kolejna lekcja przedmiotu jest teraz poza programem. */
 export function programBlocked(p:Player,s:SubjectId){
  const n=schoolOf(p).subjects[s].lessons;
@@ -116,6 +119,8 @@ export const optionKnown=(p:Player,o:StationOption)=>!o.spell||p.spells[o.spell]
 const isSubject=(s:string|undefined):s is SubjectId=>(SUBJECT_IDS as readonly string[]).includes(s??'');
 const isExam=(s:string|undefined):s is ExamId=>(EXAM_IDS as readonly string[]).includes(s??'');
 const passed=(p:Player,id:ExamId)=>(schoolOf(p).exams[id].best??0)>=PASS;
+/** Czary, które Klub Pojedynków ćwiczy w danym roku. */
+const DUEL_CLUB:Record<SchoolYear,readonly SpellId[]>={1:['spark','ward','bind','dispel'],2:['depulso','impede','petrify','reducto'],3:['relashio','impervius','expulso','incarcerous']};
 /** Seminaria odbywają się raz w roku. */
 export const seminarFlag=(p:Player,id:string)=>'seminar-'+id+(yearOf(p)>1?'-'+yearOf(p):'');
 
@@ -262,7 +267,7 @@ export function schoolAct(q:Player,action:string):boolean{
  case 'seminar':
   flag(q,seminarFlag(q,arg));
   if(arg==='theory'){q.points++;xp(q,10);s.report={title:'Seminarium teorii magii',lines:['Otrzymujesz 1 punkt rozwoju i 10 doświadczenia.']};note(q,'Ukończono seminarium teorii magii.')}
-  else{for(const k of (yearOf(q)>1?['depulso','impede','petrify','reducto']:['spark','ward','bind','dispel']) as SpellId[])if(q.spells[k]!==undefined)q.spells[k]=clamp(q.spells[k]!+15,0,100);s.report={title:'Klub Pojedynków',lines:['Opanowanie znanych czarów pojedynkowych wzrasta o 15.']};note(q,'Ukończono szkolenie w Klubie Pojedynków.')}
+  else{for(const k of DUEL_CLUB[yearOf(q)])if(q.spells[k]!==undefined)q.spells[k]=clamp(q.spells[k]!+15,0,100);s.report={title:'Klub Pojedynków',lines:['Opanowanie znanych czarów pojedynkowych wzrasta o 15.']};note(q,'Ukończono szkolenie w Klubie Pojedynków.')}
   step(q);break;
  }
  return true;

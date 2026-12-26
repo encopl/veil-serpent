@@ -5,21 +5,22 @@
 import progression from '../content/spell-progression.json';
 import {LOCATIONS,SPELLS,type Location,type SpellId} from './data';
 import {DAY,MONTHS} from './calendar';
-import {monthOpen,yearOf} from './year';
+import {OF_YEAR,monthOpen,yearOf,type SchoolYear} from './year';
 import {SUBJECTS,type SubjectId} from './curriculum';
 import {bestExam,current,ensureSchool,progress} from './education';
 import {meetPatronus,patronusLines} from './patronus';
 import {busy,clamp,note,step,xp,type Player} from './engine';
 /** Czary, które działają pod okiem nauczyciela, zanim postać je pozna: na szkolnych pojedynkach i przed komisją. */
 export const SUPERVISED:readonly SpellId[]=['spark','ward'];
-export type SpellRule={yearMin:1|2;monthFrom:number;subject:SubjectId;lessons:number;knowledge:number;practice:number;sessions:number;levelMin:number;mastery:Partial<Record<SpellId,number>>;requiresPassedPracticalExam?:boolean;requiresExplicitDarkStoryConsent?:boolean};
+export type SpellRule={yearMin:SchoolYear;monthFrom:number;subject:SubjectId;lessons:number;knowledge:number;practice:number;sessions:number;levelMin:number;mastery:Partial<Record<SpellId,number>>;requiresPassedPracticalExam?:boolean;requiresExplicitDarkStoryConsent?:boolean};
+const YEAR_NAME:Record<SchoolYear,string>={1:'pierwszy',2:'drugi',3:'trzeci'};
 export const RULES=progression.spells as Record<SpellId,SpellRule>;
 export const SPELL_IDS=Object.keys(SPELLS) as SpellId[];
 /** Ukończone ćwiczenia i dzień ostatnich (od 1, 0 oznacza nigdy). */
 export type StudyRecord={sessions:number;day:number;found?:boolean};
 export type StudyRecords=Partial<Record<SpellId,StudyRecord>>;
-/** Program danego czaru: zaklęcia drugiego roku liczą tylko naukę z drugiego roku, a zaległe z pierwszego całą dotychczasową. */
-const studied=(p:Player,k:SpellId)=>(RULES[k].yearMin>1?current:progress)(p,RULES[k].subject);
+/** Program danego czaru: zaklęcia bieżącego roku liczą tylko tegoroczną naukę, a zaległe całą dotychczasową. */
+const studied=(p:Player,k:SpellId)=>(RULES[k].yearMin===yearOf(p)&&yearOf(p)>1?current:progress)(p,RULES[k].subject);
 const opened=(p:Player,k:SpellId)=>monthOpen(p,RULES[k].monthFrom,RULES[k].yearMin);
 /** Czar z roku, którego postać jeszcze nie zaczęła. */
 export const future=(p:Player,k:SpellId)=>FORBIDDEN.includes(k)||RULES[k].yearMin>yearOf(p);
@@ -39,7 +40,7 @@ export type Requirement={label:string;ok:boolean;/** Potrzebne już do ćwiczeń
 /** Pełna lista wymagań w kolejności, w jakiej gracz je spełnia. Wspólna dla silnika i księgi zaklęć. */
 export function requirements(p:Player,k:SpellId):Requirement[]{
  const r=RULES[k],s=studied(p,k),name=SUBJECTS[r.subject].name,out:Requirement[]=[];
- if(future(p,k))out.push({label:'drugi rok nauki',ok:false,theory:true});
+ if(future(p,k))out.push({label:YEAR_NAME[r.yearMin]+' rok nauki',ok:false,theory:true});
  if(r.monthFrom)out.push({label:'od miesiąca: '+MONTHS[r.monthFrom].toLowerCase(),ok:opened(p,k),theory:true});
  if(r.lessons)out.push({label:'lekcje ('+name+'): '+Math.min(s.lessons,r.lessons)+'/'+r.lessons,ok:s.lessons>=r.lessons,theory:true});
  if(r.knowledge)out.push({label:'wiedza ('+name+'): '+Math.min(s.knowledge,r.knowledge)+'/'+r.knowledge,ok:s.knowledge>=r.knowledge,theory:true});
@@ -60,7 +61,7 @@ export function spellStage(p:Player,k:SpellId):Stage{
 const missing=(p:Player,k:SpellId,theory:boolean)=>{const list=requirements(p,k).filter(r=>!r.ok&&(!theory||r.theory)).map(r=>r.label);return list.length?'Wymaga: '+list.join(', ')+'.':null};
 /** Akcja `spell:<id>`: następne ćwiczenia albo zaliczenie, zależnie od etapu. */
 export function studyBlocked(p:Player,k:SpellId):string|null{
- if(p.spells[k]!==undefined)return 'Znasz to zaklęcie.';if(FORBIDDEN.includes(k))return 'To zaklęcie nie jest dostępne dla uczniów.';if(future(p,k))return 'Zaklęcie drugiego roku nauki. Najpierw zakończ pierwszy rok.';
+ if(p.spells[k]!==undefined)return 'Znasz to zaklęcie.';if(FORBIDDEN.includes(k))return 'To zaklęcie nie jest dostępne dla uczniów.';if(future(p,k))return 'Zaklęcie '+OF_YEAR[RULES[k].yearMin]+' roku nauki. Najpierw zakończ '+YEAR_NAME[(RULES[k].yearMin-1) as SchoolYear]+' rok.';
  if(busy(p))return 'Najpierw dokończ bieżącą czynność.';if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Lupinem.';
  const stage=spellStage(p,k),why=missing(p,k,stage!=='exam');if(why)return why;
  if(stage==='practice'&&studyOf(p,k).day===today(p))return 'Dzisiejsze ćwiczenia za Tobą. Wróć jutro.';
@@ -102,7 +103,7 @@ export function introduction(q:Player){if(q.spells.light!==undefined)return;Obje
 /** Zdanie o drodze nauki dla księgi zaklęć, tworzone z tych samych danych co wymagania. */
 export function studyPath(k:SpellId):string{
  const r=RULES[k];if(FORBIDDEN.includes(k))return 'To zaklęcie nie jest dostępne dla uczniów.';if(k==='light')return 'Wprowadzenie z profesorem Lupinem.';
- return (r.yearMin>1?'Drugi rok. ':'')+SUBJECTS[r.subject].name+', '+LOCATIONS[studyPlace(k)].name+', od miesiąca: '+MONTHS[r.monthFrom].toLowerCase()+'.';
+ return (r.yearMin>1?(r.yearMin===2?'Drugi':'Trzeci')+' rok. ':'')+SUBJECTS[r.subject].name+', '+LOCATIONS[studyPlace(k)].name+', od miesiąca: '+MONTHS[r.monthFrom].toLowerCase()+'.';
 }
 /** Czary, nad którymi można dziś popracować w tym miejscu. */
 export const studiesHere=(p:Player)=>SPELL_IDS.filter(k=>p.spells[k]===undefined&&studyPlace(k)===p.location&&['practice','exam'].includes(spellStage(p,k)));

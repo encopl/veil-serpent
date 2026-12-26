@@ -1,6 +1,8 @@
 import type {Attribute,Location,Npc,SpellId} from './data';
 import {ADVANCED} from './advanced';
 import {PRACTICAL_TWO,SECOND_YEAR,THEORY_TWO} from './secondYear';
+import {PRACTICAL_THREE,THEORY_THREE,THIRD_YEAR} from './thirdYear';
+import type {SchoolYear} from './year';
 export const SUBJECT_IDS=['charms','defence','transfiguration','herbology','potions','history'] as const;
 export type SubjectId=typeof SUBJECT_IDS[number];
 export type Question={text:string;answers:readonly [string,string,string];correct:0|1|2;explain:string};
@@ -112,6 +114,6 @@ export const PRACTICAL_SETS:readonly (readonly Station[])[]=[[
   {text:'Uderzaj Stupefy do skutku',spell:'spark',base:5,result:'Większość czarów rozprysła się na osłonie.'}]}
 ]];
 /** Program, egzaminy i lekcje zależą od roku, a przedmioty, sale i plan tygodnia pozostają te same. */
-export const lessonsIn=(year:1|2,s:SubjectId):readonly Lesson[]=>year===2?SECOND_YEAR[s]:SUBJECTS[s].lessons;
-export const theorySets=(year:1|2)=>year===2?THEORY_TWO:THEORY_SETS;
-export const practicalSets=(year:1|2)=>year===2?PRACTICAL_TWO:PRACTICAL_SETS;
+export const lessonsIn=(year:SchoolYear,s:SubjectId):readonly Lesson[]=>year===3?THIRD_YEAR[s]:year===2?SECOND_YEAR[s]:SUBJECTS[s].lessons;
+export const theorySets=(year:SchoolYear)=>year===3?THEORY_THREE:year===2?THEORY_TWO:THEORY_SETS;
+export const practicalSets=(year:SchoolYear)=>year===3?PRACTICAL_THREE:year===2?PRACTICAL_TWO:PRACTICAL_SETS;

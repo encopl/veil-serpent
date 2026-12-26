@@ -10,9 +10,10 @@ import {busy,flag,note,rel,xp,type Player} from './engine';
 export type TournamentRecord={round:number;day:number};
 export const TOURNAMENT='tournament';
 export const ROUNDS:readonly {enemy:EnemyId;name:string;points:number}[]=[{enemy:'perrin',name:'Eliminacje',points:3},{enemy:'linnea',name:'Ćwierćfinał',points:6},{enemy:'cato',name:'Półfinał',points:10},{enemy:'duel',name:'Finał',points:18}];
-/** W drugim roku drabinka jest nowa, a nagrody za rundy te same. */
+/** W każdym roku drabinka jest nowa, a nagrody za rundy te same. */
 const SECOND_ROUNDS:typeof ROUNDS=[{enemy:'linnea',name:'Eliminacje',points:3},{enemy:'ginny',name:'Ćwierćfinał',points:6},{enemy:'cedric',name:'Półfinał',points:10},{enemy:'hermione',name:'Finał',points:18}];
-export const roundsOf=(p:Player)=>yearOf(p)>1?SECOND_ROUNDS:ROUNDS;
+const THIRD_ROUNDS:typeof ROUNDS=[{enemy:'cho',name:'Eliminacje',points:3},{enemy:'fred',name:'Ćwierćfinał',points:6},{enemy:'hermione',name:'Półfinał',points:10},{enemy:'harry',name:'Finał',points:18}];
+export const roundsOf=(p:Player)=>({1:ROUNDS,2:SECOND_ROUNDS,3:THIRD_ROUNDS})[yearOf(p)];
 const today=(p:Player)=>Math.floor(p.time/DAY);
 export const roundOf=(p:Player)=>p.tournament?.round??0;
 export function tournamentBlocked(p:Player):string|null{
@@ -29,6 +30,13 @@ export function tournamentWon(q:Player){
  const n=roundOf(q),r=roundsOf(q)[n];if(!r)return;q.tournament={round:n+1,day:q.tournament?.day??today(q)};
  // Klucz jest nadpisywany: tabela punktów podaje sumę po danej rundzie.
  ensureSchool(q).ledger[TOURNAMENT]=r.points;xp(q,12);note(q,'Turniej pojedynków, '+r.name.toLowerCase()+': zwycięstwo.');
- if(n+1===ROUNDS.length){const again=yearOf(q)>1;flag(q,again?'tour-won-2':'tour-won');q.coins+=20;if(again){changeRelation(q,'hermione','respect',3);note(q,'Wygrywasz turniej pojedynków drugiego roku. Hermiona prosi o Twoje notatki. Całe.')}else{rel(q,'dorian','respect',3);note(q,'Wygrywasz szkolny turniej pojedynków. Draco pierwszy podaje Ci rękę.')}}
+ if(n+1===ROUNDS.length){
+  q.coins+=20;
+  switch(yearOf(q)){
+   case 1:flag(q,'tour-won');rel(q,'dorian','respect',3);note(q,'Wygrywasz szkolny turniej pojedynków. Draco pierwszy podaje Ci rękę.');break;
+   case 2:flag(q,'tour-won-2');changeRelation(q,'hermione','respect',3);note(q,'Wygrywasz turniej pojedynków drugiego roku. Hermiona prosi o Twoje notatki. Całe.');break;
+   case 3:flag(q,'tour-won-3');changeRelation(q,'harry','respect',3);note(q,'Wygrywasz turniej pojedynków trzeciego roku. Harry śmieje się pierwszy i pyta, kiedy rewanż.');break;
+  }
+ }
 }
 export function validateTournament(x:unknown):x is TournamentRecord{const t=x as TournamentRecord|null;return !!t&&typeof t==='object'&&Number.isInteger(t.round)&&t.round>=0&&t.round<=ROUNDS.length&&Number.isInteger(t.day)&&t.day>=0}

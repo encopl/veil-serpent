@@ -416,6 +416,111 @@
         "ward": 60,
         "riddikulus": 40
       }
+    },
+    "sonorus": {
+      "yearMin": 3,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 11,
+      "mastery": {
+        "silence": 40
+      }
+    },
+    "avis": {
+      "yearMin": 3,
+      "monthFrom": 1,
+      "subject": "transfiguration",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 12,
+      "mastery": {
+        "levitate": 50
+      }
+    },
+    "incarcerous": {
+      "yearMin": 3,
+      "monthFrom": 1,
+      "subject": "defence",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 12,
+      "mastery": {
+        "bind": 50
+      }
+    },
+    "duro": {
+      "yearMin": 3,
+      "monthFrom": 3,
+      "subject": "transfiguration",
+      "lessons": 3,
+      "knowledge": 30,
+      "practice": 20,
+      "sessions": 3,
+      "levelMin": 13,
+      "mastery": {
+        "repair": 50
+      }
+    },
+    "muffliato": {
+      "yearMin": 3,
+      "monthFrom": 3,
+      "subject": "charms",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 25,
+      "sessions": 3,
+      "levelMin": 13,
+      "mastery": {
+        "silence": 50
+      }
+    },
+    "inimicum": {
+      "yearMin": 3,
+      "monthFrom": 4,
+      "subject": "defence",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 25,
+      "sessions": 3,
+      "levelMin": 14,
+      "mastery": {
+        "revelio": 25
+      }
+    },
+    "vulnera": {
+      "yearMin": 3,
+      "monthFrom": 5,
+      "subject": "potions",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 35,
+      "sessions": 5,
+      "levelMin": 15,
+      "mastery": {
+        "mend": 60
+      }
+    },
+    "totalum": {
+      "yearMin": 3,
+      "monthFrom": 7,
+      "subject": "defence",
+      "lessons": 5,
+      "knowledge": 55,
+      "practice": 45,
+      "sessions": 5,
+      "levelMin": 15,
+      "mastery": {
+        "ward": 70,
+        "impervius": 40
+      }
     }
   }
 }
