@@ -1,0 +1,803 @@
+{
+  "package": 4,
+  "quests": [
+    {
+      "id": "diagnosis",
+      "title": "Trudna diagnoza",
+      "size": "medium",
+      "giver": "pomfrey",
+      "summary": "Madam Pomfrey szuka przyczyny magicznej dolegliwości, szanując obawy pacjenta.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 2
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "greenhouse",
+          "title": "Dłonie w rękawiczkach",
+          "text": "Madam Pomfrey prosi Cię o zdobycie informacji o ćwiczeniu w szklarni. Neville zwija rękawy, ale nie zdejmuje rękawiczek, choć twierdzi, że nic mu nie jest. Sprout zauważa, że jego trudności zaczęły się po pracy z roślinami, nie po pojedynku.",
+          "choices": [
+            {
+              "title": "Zapytaj Neville’a prywatnie",
+              "desc": "Nie naciskaj na ujawnienie",
+              "result": "Neville pokazuje zapis szkolnego zadania, przyznając, że odczuwa dyskomfort od wczoraj. Zgadza się porozmawiać z Pomfrey bez obecności kolegów.",
+              "effects": {
+                "flags": [
+                  "q-diagnosis-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Sprawdź rejestr szklarni",
+              "desc": "Zbierz informacje dla nauczycielki",
+              "result": "Sprout odnajduje rejestr roślin używanych na zajęciach i zaznacza te, z którymi pracowała grupa. Nie próbuje samodzielnie stawiać diagnozy.",
+              "next": "s2"
+            },
+            {
+              "title": "Zaproś Neville’a do objaśnienia",
+              "desc": "Pamiętasz jego samodzielną decyzję",
+              "result": "Neville pokazuje, jak odróżnia własną obserwację od cudzej oceny. Pomfrey pozwala mu przedstawić wcześniejsze doświadczenie bez udziału całej klasy.",
+              "need": {
+                "quest": {
+                  "id": "wound",
+                  "ending": "self"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                },
+                "flags": [
+                  "q-diagnosis-voice"
+                ]
+              },
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "hall",
+          "title": "Dwa terminy",
+          "text": "Neville obawia się, że nieobecność uniemożliwi mu zaliczenie przedmiotu. Pomfrey prosi o przekazanie informacji nauczycielce, ale nie potrzebuje ujawniania szczegółów innym. Wychodzi na jaw, że wcześniejsze nieobecności Neville’a nie zostały odrobione.",
+          "choices": [
+            {
+              "title": "Ustal dyskretne nadrobienie",
+              "desc": "Rozdziel leczenie i ocenę",
+              "result": "Sprout zapisuje możliwość nadrobienia bez ujawniania przyczyny klasie. Pomfrey może teraz porozmawiać z Neville’em bez presji terminu.",
+              "effects": {
+                "flags": [
+                  "q-diagnosis-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poproś o zgodę na informacje",
+              "desc": "Przekaż tylko potrzebne fakty",
+              "result": "Neville ustala z Pomfrey, że Sprout dowie się wyłącznie o konieczności przerwy. Rejestr roślin pozostaje do dyspozycji opiekunów.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-diagnosis-voice"
+                ]
+              },
+              "text": "Neville obawia się, że nieobecność uniemożliwi mu zaliczenie przedmiotu. Pomfrey prosi o przekazanie informacji nauczycielce, ale nie potrzebuje ujawniania szczegółów innym. Wychodzi na jaw, że wcześniejsze nieobecności Neville’a nie zostały odrobione. Pomfrey pozwala Neville’owi samodzielnie przedstawić obserwacje bez obecności widowni."
+            },
+            {
+              "when": {
+                "flagsAll": [
+                  "q-diagnosis-1"
+                ]
+              },
+              "text": "Neville obawia się, że nieobecność uniemożliwi mu zaliczenie przedmiotu. Pomfrey prosi o przekazanie informacji nauczycielce, ale nie potrzebuje ujawniania szczegółów innym. Wychodzi na jaw, że wcześniejsze nieobecności Neville’a nie zostały odrobione. Neville zgadza się przekazać Pomfrey rejestr czynności, lecz zaznacza, że nie chce tłumaczyć objawów przed grupą. Sprout proponuje termin nadrobienia."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "greenhouse",
+          "title": "Bez niepotrzebnej widowni",
+          "text": "Pomfrey przejęła opiekę nad Neville’em, ale grupa pyta o jego nieobecność. Sprout chce zabezpieczyć ćwiczenia przed powtórzeniem podobnego zdarzenia. Możesz pomóc opisać ryzyko ogólnie, albo pozostawić informacje wyłącznie osobom odpowiedzialnym za zajęcia.",
+          "choices": [
+            {
+              "title": "Zaproponuj ogólną informację",
+              "desc": "Bez danych o pacjencie",
+              "result": "Sprout wyjaśnia zmianę zasad bez wymieniania Neville’a. Pomfrey zachowuje szczegóły w swojej dokumentacji i nie musi odpowiadać na plotki.",
+              "next": "end:general"
+            },
+            {
+              "title": "Zostaw informacje opiekunom",
+              "desc": "Chroń prywatność",
+              "result": "Sprout wprowadza dodatkową kontrolę stanowisk, a powód indywidualnej nieobecności pozostaje w dokumentacji Pomfrey.",
+              "next": "end:private"
+            },
+            {
+              "title": "Zapytaj Neville’a, co chce powiedzieć",
+              "desc": "Pozwól mu decydować",
+              "result": "Neville wybiera krótką informację o potrzebie przerwy. Sprout przyjmuje ją, a klasa nie otrzymuje szczegółowych danych.",
+              "next": "end:voice"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-diagnosis-2"
+                ]
+              },
+              "text": "Pomfrey przejęła opiekę nad Neville’em, ale grupa pyta o jego nieobecność. Sprout chce zabezpieczyć ćwiczenia przed powtórzeniem podobnego zdarzenia. Możesz pomóc opisać ryzyko ogólnie, albo pozostawić informacje wyłącznie osobom odpowiedzialnym za zajęcia. Sprout ma już termin poprawki, więc nieobecność przestaje zagrażać ocenie. Grupa pyta o zmianę zasad; Neville prosi, by nie opowiadać o jego objawach."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "general",
+          "title": "Bez nazwisk",
+          "text": "Zasady szklarni zostają doprecyzowane bez publicznego wskazywania pacjenta. Neville ma ustalony termin nadrobienia, a inni uczniowie wiedzą, jak zgłaszać problemy.",
+          "effects": {
+            "moral": {
+              "compassion": 2
+            }
+          }
+        },
+        {
+          "id": "private",
+          "title": "Cicha dokumentacja",
+          "text": "Pomfrey zajmuje się sprawą, Sprout zabezpiecza ćwiczenia, a szczegóły pozostają prywatne. Neville nie musi tłumaczyć dolegliwości przy stole.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "trust": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "voice",
+          "title": "Decyzja Neville’a",
+          "text": "Neville sam przekazuje wybraną informację i wraca do zajęć zgodnie z ustaleniami nauczycieli. Nikt nie musi odtąd zgadywać przyczyn jego nieobecności.",
+          "effects": {
+            "points": 2
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-diagnosis-1, q-diagnosis-voice, q-diagnosis-2."
+    },
+    {
+      "id": "repair",
+      "title": "Niemożliwa naprawa",
+      "size": "medium",
+      "giver": "wray",
+      "summary": "McGonagall prosi o przywrócenie formy przedmiotowi, którego nowy wygląd ma znaczenie dla właścicielki.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "classroom",
+          "title": "Ramka z dodatkiem",
+          "text": "McGonagall pokazuje ramkę, która po nieudanej przemianie zaczęła wyświetlać dodatkowy kolor. Luna twierdzi, że dzięki temu jej rysunek stał się pełniejszy. Profesor chce ocenić stabilność przedmiotu, zanim pozwoli zachować rezultat ćwiczenia.",
+          "choices": [
+            {
+              "title": "Sprawdź rysunek z Luną",
+              "desc": "Poznaj wartość nowej formy",
+              "result": "Luna pokazuje, które elementy obrazu zmieniły się bez jej zamiaru. Zależy jej na zachowaniu wyglądu, nie na utrzymywaniu niestabilnego zaklęcia.",
+              "effects": {
+                "flags": [
+                  "q-repair-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Poproś o ocenę profesora",
+              "desc": "Zacznij od bezpieczeństwa",
+              "result": "McGonagall oddziela ramkę od rysunku i prosi, by niczego nie przemieniać bez jej nadzoru. Modyfikacja może być odwracalna.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Dwie formy",
+          "text": "Hermiona znajduje opis podobnej przemiany, a Luna szkicuje aktualny wygląd. Okazuje się, że kolor można zachować w zwykłej kopii obrazu, nawet jeśli ramka wróci do pierwotnego kształtu. Profesor chce, by wybór należał do właścicielki.",
+          "choices": [
+            {
+              "title": "Zaproponuj kopię kompozycji",
+              "desc": "Zachowaj wartość bez ryzyka",
+              "result": "Luna odtwarza kolor na osobnej kartce. McGonagall potwierdza, że można wtedy bez nadmiernej straty odwrócić przemianę ramki.",
+              "effects": {
+                "flags": [
+                  "q-repair-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poproś o ocenę stabilności",
+              "desc": "Pozwól zachować formę, jeśli bezpieczna",
+              "result": "Profesor zgadza się sprawdzić, czy efekt jest stabilny i czy wolno go zachować. Luna nie musi rezygnować, zanim wynik zostanie oceniony.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-repair-1"
+                ]
+              },
+              "text": "Hermiona znajduje opis podobnej przemiany, a Luna szkicuje aktualny wygląd. Okazuje się, że kolor można zachować w zwykłej kopii obrazu, nawet jeśli ramka wróci do pierwotnego kształtu. Profesor chce, by wybór należał do właścicielki. Luna przynosi szkic zmian i wyjaśnia, że chodzi o kolor, nie magiczne zjawisko; Hermiona wskazuje możliwość odtworzenia kompozycji bez utrzymywania przemiany."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "classroom",
+          "title": "Własność i forma",
+          "text": "McGonagall kończy kontrolę i wyjaśnia możliwości. Luna chce wziąć rysunek do pokoju wspólnego, ale waha się przed odwróceniem przemiany. Profesor daje jej wybór między odtworzoną ramką a zatwierdzonym zachowaniem efektu, jeśli jest bezpieczny.",
+          "choices": [
+            {
+              "title": "Przywróć ramkę, zostaw kopię",
+              "desc": "Zachowaj obraz",
+              "result": "Luna akceptuje odwrócenie efektu. Profesor przeprowadza korektę, a Luna wkłada nowy szkic do zwykłej ramki.",
+              "next": "end:copy"
+            },
+            {
+              "title": "Zostaw efekt po kontroli",
+              "desc": "Wymagaj zgody nauczyciela",
+              "result": "Profesor zatwierdza bezpieczną wersję lub zatrzymuje przedmiot do dalszej oceny. Luna wie, że nie może go zabrać bez tej decyzji.",
+              "next": "end:safe"
+            },
+            {
+              "title": "Oddaj wybór Lunie",
+              "desc": "Nie decyduj za właścicielkę",
+              "result": "Luna porównuje obie wersje i wybiera własną kopię. Profesor odkłada ramkę do wykorzystania podczas zajęć, za zgodą Luny.",
+              "next": "end:owner"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-repair-2"
+                ]
+              },
+              "text": "McGonagall kończy kontrolę i wyjaśnia możliwości. Luna chce wziąć rysunek do pokoju wspólnego, ale waha się przed odwróceniem przemiany. Profesor daje jej wybór między odtworzoną ramką a zatwierdzonym zachowaniem efektu, jeśli jest bezpieczny. Kopia obrazu jest już gotowa, więc Luna może porównać obie formy bez utraty rysunku. Profesor proponuje decyzję po omówieniu skutków."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "copy",
+          "title": "Kolor pozostaje",
+          "text": "Luna zabiera szkic w zwykłej ramce. Profesor wykorzystuje przypadek jako przykład różnicy między wartością wyglądu a stabilnością magicznej formy.",
+          "effects": {
+            "points": 2
+          }
+        },
+        {
+          "id": "safe",
+          "title": "Kontrolowany efekt",
+          "text": "Przedmiot pozostaje pod kontrolą nauczycielki, aż potwierdzi jego stabilność. Luna otrzymuje informację o dalszych krokach zamiast niepewnej obietnicy.",
+          "effects": {
+            "mentor": {
+              "wray": 1
+            }
+          }
+        },
+        {
+          "id": "owner",
+          "title": "Właścicielka wybiera",
+          "text": "Luna zachowuje to, co dla niej znaczące, i sama decyduje o obrazie. Ramka służy później jako materiał dydaktyczny za jej zgodą.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-repair-1, q-repair-2."
+    },
+    {
+      "id": "margin",
+      "title": "Przypis na marginesie",
+      "size": "medium",
+      "giver": "hermione",
+      "summary": "Hermiona odnajduje błąd w teorii i chce go wyjaśnić bez oskarżania mentora.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "library",
+          "title": "Równanie z wyjątkiem",
+          "text": "Hermiona porównuje dwa opisy tego samego zagadnienia. W jednym pominięto warunek, który Flitwick uwzględnił na ostatnich zajęciach. Nie chce publicznie poprawiać nauczyciela, dopóki nie wie, czy różnica nie jest tylko uproszczeniem dla początkujących.",
+          "choices": [
+            {
+              "title": "Sprawdź przykład z podręcznika",
+              "desc": "Oddziel uproszczenie od błędu",
+              "result": "Przykład dotyczy prostszego przypadku, więc nie rozstrzyga sporu. Hermiona zapisuje pytania o warunki, które nie zostały dotąd omówione.",
+              "effects": {
+                "flags": [
+                  "q-margin-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zapytaj profesora o źródło",
+              "desc": "Zacznij od wyjaśnienia",
+              "result": "Flitwick podaje rozdział, do którego odwoływał się podczas lekcji. Zgadza się porównać oba opisy, jeśli przyniesiecie konkretne rozbieżności.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "classroom",
+          "title": "Warunek w cieniu",
+          "text": "Flitwick znajduje w swoim źródle przypis, którego nie zacytował, bo dotyczy bardziej złożonych przypadków. Hermiona zauważa, że pytanie egzaminacyjne może obejmować właśnie ten wyjątek. Profesor chce uniknąć wprowadzania klasy w błąd.",
+          "choices": [
+            {
+              "title": "Przygotuj wspólne wyjaśnienie",
+              "desc": "Uściślij, nie oskarżaj",
+              "result": "Hermiona z Flitwickiem tworzą krótki opis warunków i przykład. Profesor prosi o sprawdzenie, czy tekst jest zrozumiały dla początkujących.",
+              "effects": {
+                "flags": [
+                  "q-margin-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poproś o zmianę pytania",
+              "desc": "Zapewnij równe wymagania",
+              "result": "Profesor zgadza się poprawić pytanie egzaminacyjne, jeśli wymaga wiedzy, której nie wyjaśnił. Hermiona zachowuje materiał do przyszłej nauki.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-margin-1"
+                ]
+              },
+              "text": "Flitwick znajduje w swoim źródle przypis, którego nie zacytował, bo dotyczy bardziej złożonych przypadków. Hermiona zauważa, że pytanie egzaminacyjne może obejmować właśnie ten wyjątek. Profesor chce uniknąć wprowadzania klasy w błąd. Przykłady ujawniają, że oba twierdzenia mogą być prawdziwe w różnych warunkach; profesor przyznaje, że na lekcji powinien był wskazać to ograniczenie."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "library",
+          "title": "Kto podpisze korektę",
+          "text": "Flitwick chce przypisać opracowanie Hermionie, lecz ona woli wskazać oba źródła i wspólną rozmowę. Na marginesie podręcznika wciąż nie ma wyjaśnienia. Pince zezwala na osobną kartę korekty, nie na dopisywanie do książki.",
+          "choices": [
+            {
+              "title": "Podpisz źródła i wkłady",
+              "desc": "Uznanie bez wyroku",
+              "result": "Opracowanie wskazuje autora każdego źródła i udział Hermiony w wyjaśnieniu. Profesor zgadza się korzystać z niego podczas następnej lekcji.",
+              "next": "end:credit"
+            },
+            {
+              "title": "Udostępnij korektę bez nazwisk",
+              "desc": "Nie zamieniaj wiedzy w rywalizację",
+              "result": "Tekst trafia do materiałów szkolnych jako doprecyzowanie, bez nazwisk. Uczniowie mogą go sprawdzić wraz ze wskazanymi źródłami.",
+              "next": "end:anonymous"
+            },
+            {
+              "title": "Zachowaj notatkę do konsultacji",
+              "desc": "Zostaw możliwość dalszej poprawy",
+              "result": "Hermiona odkłada tekst do konsultacji, a Flitwick poprawia wymagania egzaminacyjne. Nie ogłasza się jeszcze ostatecznej wersji opracowania.",
+              "next": "end:consult"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-margin-2"
+                ]
+              },
+              "text": "Flitwick chce przypisać opracowanie Hermionie, lecz ona woli wskazać oba źródła i wspólną rozmowę. Na marginesie podręcznika wciąż nie ma wyjaśnienia. Pince zezwala na osobną kartę korekty, nie na dopisywanie do książki. Wspólny tekst ma już dwa przykłady, a profesor prosi Hermionę o potwierdzenie, jak ma zostać podpisany. Pince przygotowuje miejsce na osobną kartę."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "credit",
+          "title": "Przypis z autorami",
+          "text": "Uczniowie otrzymują jasne wyjaśnienie i źródła. Hermiona dostaje uznanie za pytanie, a profesor zachowuje możliwość dalszego doprecyzowania materiału.",
+          "effects": {
+            "mentor": {
+              "marrin": 1
+            },
+            "points": 2
+          }
+        },
+        {
+          "id": "anonymous",
+          "title": "Wspólna wiedza",
+          "text": "Korekta leży w bibliotece dostępna dla wszystkich. Nie ma informacji, kto odkrył różnicę, ale doprecyzowane warunki nie pozostawiają uczniów w niepewności.",
+          "effects": {
+            "moral": {
+              "sacrifice": 1
+            }
+          }
+        },
+        {
+          "id": "consult",
+          "title": "Rozdział otwarty",
+          "text": "Flitwick nie wymaga nieomówionego wyjątku w ocenie, a Hermiona przygotowuje dalsze pytania. Korekta nie zostaje przedwcześnie uznana za ostateczną.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-margin-1, q-margin-2."
+    },
+    {
+      "id": "fear",
+      "title": "Władza nad strachem",
+      "size": "medium",
+      "giver": "crewe",
+      "summary": "Snape chce sprawdzić, czy skuteczność zastraszenia zastąpi umiejętność rozwiązania konfliktu.",
+      "start": {
+        "stageMin": 2,
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "dungeon",
+          "title": "Milcząca grupa",
+          "text": "Snape zauważa, że interweniujesz w sporach skuteczniej, kiedy inni spodziewają się surowej reakcji. Na następnych zajęciach Pansy odmawia współpracy z Neville’em, twierdząc, że boi się odpowiedzialności za jego błędy. Profesor prosi Cię o zorganizowanie pracy.",
+          "choices": [
+            {
+              "title": "Zapytaj Pansy o konkret",
+              "desc": "Rozpoznaj przyczynę odmowy",
+              "result": "Pansy wskazuje, że wcześniej dostała wspólną ocenę za cudzy błąd. Nie chce powtórki, ale nie odmawia współpracy pod jasnymi warunkami.",
+              "effects": {
+                "flags": [
+                  "q-fear-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Ustal zasady z profesorem",
+              "desc": "Oddziel odpowiedzialność od strachu",
+              "result": "Snape wyznacza osobne zadania i możliwość zgłoszenia problemu. Neville ma własne stanowisko, a Pansy nie odpowiada za jego wynik.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "classroom",
+          "title": "Szybkie posłuszeństwo",
+          "text": "Współpraca rusza, ale Pansy milknie, gdy zbliża się nauczyciel. Neville chce zapytać o etap ćwiczenia, lecz obawia się reakcji. Snape zwraca uwagę, że grupa może wykonywać polecenia, a mimo to ukrywać błędy.",
+          "choices": [
+            {
+              "title": "Zaproponuj sprawdzanie bez oceniania",
+              "desc": "Ułatw zgłaszanie błędów",
+              "result": "Snape zgadza się na krótką kontrolę przed oceną. Każdy może wskazać wątpliwość, zanim nieprawidłowość wpłynie na wynik.",
+              "effects": {
+                "flags": [
+                  "q-fear-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Ustal konsekwencje jasno",
+              "desc": "Bez gróźb i niedomówień",
+              "result": "Profesor przypomina zasady oceny i bezpieczeństwa. Pansy zgłasza problem wprost, zamiast czekać, aż ktoś zauważy go podczas końcowej próby.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-fear-1"
+                ]
+              },
+              "text": "Współpraca rusza, ale Pansy milknie, gdy zbliża się nauczyciel. Neville chce zapytać o etap ćwiczenia, lecz obawia się reakcji. Snape zwraca uwagę, że grupa może wykonywać polecenia, a mimo to ukrywać błędy. Pansy pokazuje kartkę z ustalonymi obowiązkami i przyznaje, że jasny podział pozwolił jej pracować bez obawy o cudzy wynik; Neville chce mieć taką samą możliwość."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "dungeon",
+          "title": "Czyj jest wybór",
+          "text": "Zadanie zostało wykonane, ale Snape pyta, dlaczego grupa współpracowała: z obawy przed nim, z jasności zasad, czy z właściwego podziału pracy. Neville wygląda na zadowolonego, Pansy na zmęczoną. Możesz ocenić działania bez przypisywania im intencji.",
+          "choices": [
+            {
+              "title": "Wskaż znaczenie zaufania",
+              "desc": "Nie traktuj strachu jako sukcesu",
+              "result": "Snape przyjmuje odpowiedź i ocenia, czy uczestnicy potrafili zgłosić problem. Neville i Pansy zachowują własne wyniki.",
+              "next": "end:trust"
+            },
+            {
+              "title": "Wskaż jasność konsekwencji",
+              "desc": "Oddziel zasady od zastraszenia",
+              "result": "Profesor odnotowuje, że przejrzyste zasady ułatwiły współpracę. Pansy nie musi być przekonywana groźbą, by dokończyć pracę.",
+              "next": "end:rules"
+            },
+            {
+              "title": "Uznaj, że strach przyspiesza działanie",
+              "desc": "Przyjmij koszt nieufności",
+              "result": "Snape zwraca uwagę, że szybkość nie jest dowodem poprawności. Grupa kończy zadanie, ale nauczyciel zapisuje ryzyko ukrywania błędów.",
+              "next": "end:fear"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-fear-2"
+                ]
+              },
+              "text": "Zadanie zostało wykonane, ale Snape pyta, dlaczego grupa współpracowała: z obawy przed nim, z jasności zasad, czy z właściwego podziału pracy. Neville wygląda na zadowolonego, Pansy na zmęczoną. Możesz ocenić działania bez przypisywania im intencji. Pansy otwarcie zgłasza własny błąd, zanim profesor rozpocznie ocenę. Neville proponuje poprawkę, a Snape pyta Cię, co umożliwiło taką zmianę zachowania."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "trust",
+          "title": "Pytania bez kary",
+          "text": "Neville zgłasza pytanie podczas kolejnego ćwiczenia, a Pansy wskazuje własny problem przed oceną. Snape zachowuje surowe kryteria bez dodatkowego zastraszania.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            },
+            "mentor": {
+              "crewe": 1
+            }
+          }
+        },
+        {
+          "id": "rules",
+          "title": "Jasna odpowiedzialność",
+          "text": "Każdy zna własny zakres pracy i sposób zgłaszania problemu. Grupa kończy zadanie bez wspólnej odpowiedzialności za cudze błędy.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        },
+        {
+          "id": "fear",
+          "title": "Cisza po zadaniu",
+          "text": "Zadanie jest ukończone, ale uczestnicy zachowują dystans i nie zgłaszają niepotrzebnie wątpliwości. Snape pamięta rozbieżność między wykonaniem a zaufaniem.",
+          "effects": {
+            "moral": {
+              "power": 1
+            },
+            "rel": {
+              "mira": {
+                "fear": 1
+              }
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-fear-1, q-fear-2."
+    },
+    {
+      "id": "portrait",
+      "title": "Portret, który zapomniał",
+      "size": "medium",
+      "giver": "nick",
+      "summary": "Prawie Bezgłowy Nick chce pomóc portretowi bez ujawniania cudzej prywatnej sprawy.",
+      "start": {
+        "stageMin": 1,
+        "any": [
+          {
+            "quest": {
+              "id": "ash",
+              "ending": "amends"
+            }
+          },
+          {
+            "quest": {
+              "id": "ash",
+              "ending": "formal"
+            }
+          },
+          {
+            "quest": {
+              "id": "ash",
+              "ending": "secret"
+            }
+          }
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Pusta ramka",
+          "text": "Prawie Bezgłowy Nick wskazuje portret, który pamięta wygląd biblioteki, lecz nie potrafi przypomnieć sobie dnia pożaru. Postać na obrazie powtarza opis zniszczonego tomu. Nick chce pomóc, a nie zmusić ją do wyjawienia wszystkich wspomnień.",
+          "choices": [
+            {
+              "title": "Zapytaj portret o zgodę",
+              "desc": "Ustal granice wspomnienia",
+              "result": "Portret zgadza się przypomnieć zapach biblioteki i kolejność wydarzeń, ale nie chce opisywać osób, których prywatne rozmowy mógł usłyszeć.",
+              "effects": {
+                "flags": [
+                  "q-portrait-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Porównaj opis z rejestrem",
+              "desc": "Odtwórz zdarzenie ze źródeł",
+              "result": "Hermiona używa zapisu sprawy biblioteki do porównania szczegółów. Opis zapachu i miejsca zgadza się, lecz portret nie pamięta sprawcy.",
+              "next": "s2"
+            },
+            {
+              "title": "Poproś o dyskretną rozmowę",
+              "desc": "Parvati pamięta obietnicę prywatności",
+              "result": "Parvati zgadza się rozmawiać z Nickiem tylko bez publiczności. Nick odracza spotkanie z portretami i zapewnia spokojniejsze miejsce na rozmowę.",
+              "need": {
+                "quest": {
+                  "id": "ash",
+                  "ending": "secret"
+                }
+              },
+              "effects": {
+                "moral": {
+                  "loyalty": 1
+                },
+                "flags": [
+                  "q-portrait-private-meeting"
+                ]
+              },
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Wspomnienie pożyczone",
+          "text": "Nick dowiaduje się, że portret po pożarze przepowiadał historię zasłyszaną od sąsiedniego obrazu, nie własną. Parvati ma już swoją wersję wydarzeń, ale nie chce, aby cudza, niepewna relacja ją zastąpiła. Hermiona proponuje zaznaczyć pochodzenie informacji.",
+          "choices": [
+            {
+              "title": "Oznacz relację jako pośrednią",
+              "desc": "Zachowaj uczciwe zastrzeżenie",
+              "result": "Hermiona zapisuje opis z wyraźną informacją o pochodzeniu. Nick pomaga portretowi odróżnić własne wspomnienia od tych usłyszanych.",
+              "effects": {
+                "flags": [
+                  "q-portrait-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poproś Parvati o dobrowolny komentarz",
+              "desc": "Uszanuj wcześniejsze rozstrzygnięcie",
+              "result": "Parvati może skomentować wyłącznie opis wydarzeń, który sama chce potwierdzić. Zastrzega, że nie zgadza się na powtórne przesłuchanie prywatnych spraw.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-portrait-private-meeting"
+                ]
+              },
+              "text": "Nick dowiaduje się, że portret po pożarze przepowiadał historię zasłyszaną od sąsiedniego obrazu, nie własną. Parvati ma już swoją wersję wydarzeń, ale nie chce, aby cudza, niepewna relacja ją zastąpiła. Hermiona proponuje zaznaczyć pochodzenie informacji. Parvati pozostaje w pobliżu i dobrowolnie odpowiada na pytania Nicka; obietnica z biblioteki ma dla niej znaczenie."
+            },
+            {
+              "when": {
+                "flagsAll": [
+                  "q-portrait-1"
+                ]
+              },
+              "text": "Nick dowiaduje się, że portret po pożarze przepowiadał historię zasłyszaną od sąsiedniego obrazu, nie własną. Parvati ma już swoją wersję wydarzeń, ale nie chce, aby cudza, niepewna relacja ją zastąpiła. Hermiona proponuje zaznaczyć pochodzenie informacji. Portret sam przyznaje, że fragment dotyczący pożaru zasłyszał od innego obrazu; Nick prosi, by nie przedstawiać go jako świadectwa bezpośredniego."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "hall",
+          "title": "Czy portret musi pamiętać",
+          "text": "Portret rozpoznaje już część własnych wspomnień, ale nie odzyskuje dokładnego zapisu pożaru. Nick rekomenduje odpoczynek; Hermiona ma wystarczająco źródeł, by nie traktować niepełnych wspomnień jako nowego dowodu. Wciąż można zachować ich fragmenty.",
+          "choices": [
+            {
+              "title": "Zachowaj opis z zastrzeżeniem",
+              "desc": "Wiedza bez wyrokowania",
+              "result": "Hermiona zapisuje fragment jako niepełną relację pośrednią. Nick nie musi prosić portretu o kolejne próby przypominania sobie wydarzenia.",
+              "next": "end:note"
+            },
+            {
+              "title": "Zamknij sprawę wspomnienia",
+              "desc": "Chroń granice portretu",
+              "result": "Nick kończy rozmowę, a relacja pożaru pozostaje oparta na wcześniejszych dowodach. Portret wraca do swoich codziennych zajęć.",
+              "next": "end:peace"
+            },
+            {
+              "title": "Otwórz dalszy katalog źródeł",
+              "desc": "Szukaj innych zapisów",
+              "result": "Hermiona kataloguje rozmowę i kieruje dalsze badania ku dokumentom, nie ku ponownym przesłuchaniom portretu.",
+              "next": "end:archive"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-portrait-2"
+                ]
+              },
+              "text": "Portret rozpoznaje już część własnych wspomnień, ale nie odzyskuje dokładnego zapisu pożaru. Nick rekomenduje odpoczynek; Hermiona ma wystarczająco źródeł, by nie traktować niepełnych wspomnień jako nowego dowodu. Wciąż można zachować ich fragmenty. Nick oddziela własne słowa od relacji portretu. Parvati potwierdza tylko to, co wcześniej ujawniła, a Hermiona proponuje zakończyć poszukiwania bez wymuszania szczegółów."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "note",
+          "title": "Ostrożna notatka",
+          "text": "Do rejestru trafia informacja o pochodzeniu wspomnienia. Nick odwiedza portret bez proszenia o dalsze szczegóły, a odkrycie staje się możliwą poszlaką.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "peace",
+          "title": "Spokój w ramie",
+          "text": "Portret przestaje być pytany o pożar i odzyskuje zwykły rytm dnia. Wcześniejsze rozstrzygnięcie sprawy biblioteki pozostaje bez zmian.",
+          "effects": {
+            "moral": {
+              "compassion": 2
+            }
+          }
+        },
+        {
+          "id": "archive",
+          "title": "Katalog pytań",
+          "text": "Hermiona zapisuje pytania o źródła innych obrazów. Nie otwiera ponownie sprawy Parvati bez nowych, niezależnych informacji.",
+          "effects": {
+            "points": 1
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-portrait-1, q-portrait-private-meeting, q-portrait-2."
+    }
+  ]
+}

@@ -24,7 +24,7 @@ const run=(p:Player,...actions:string[])=>actions.reduce((q,a)=>{const n=act(q,a
 const rested=(p:Player):Player=>({...p,hp:maxHP(p),mana:maxMana(p)});
 /** Postać po dwóch rozdziałach, z uczciwą drogą i zamkniętym pierwszym semestrem. */
 function student(house:House='aster'){
- let p=make(house);p.stage=10;p.level=6;p.flags.push('crypt-open','reported','chapter2-truth','house-virtue');p.rels.mira.trust=6;p.rels.dorian.trust=5;p.rels.warden.trust=8;p.spells={...p.spells,mend:40,dispel:40,bind:40,flame:40,levitate:20};
+ let p=make(house);p.stage=10;p.level=6;p.flags.push('crypt-open','reported','chapter2-truth','house-virtue');p.rels.mira.trust=6;p.rels.dorian.trust=5;p.rels.warden.trust=8;p.spells={light:0,spark:0,ward:0,mend:40,dispel:40,bind:40,flame:40,levitate:20};
  p.school=emptySchool();for(const s of SUBJECT_IDS)p.school.subjects[s]={knowledge:70,practice:s==='history'?0:60,lessons:4,studies:0,drills:0};return rested(p);
 }
 const scene=(p:Player,id:string,n=0)=>run(rested(move(p,termScene(id)!.location)),'sc:'+id+':'+n);
@@ -102,12 +102,12 @@ describe('0.4 zakazana magia',()=>{
  it('rozdziela wiedzę, naukę, ćwiczenie i użycie',()=>{
   let p=student();p.rels.warden.trust=0;expect(darkBlocked(move(p,'library'),'dark:read')).toContain('wieczorem');
   for(let i=0;i<3;i++)p=run(night({...move(p,'library'),time:p.time+DAY}),'dark:read');expect(darkOf(p)).toMatchObject({knowledge:30,trace:0,uses:0});expect(p.spells.veil).toBeUndefined();expect(darkOf(p).suspicion).toBeGreaterThan(0);
-  p=run(rested(move(p,'crypt')),'dark:learn');expect(p.spells.veil).toBe(0);const t=darkOf(p).trace;p=run(p,'dark:practice');expect(darkOf(p).trace).toBeGreaterThan(t);expect(darkOf(p).uses).toBe(0);expect(validateSave(p)).toBe(true);
+  expect(darkBlocked(move(p,'crypt'),'dark:learn')).toContain('Drugi rok');expect(act(move(p,'crypt'),'dark:learn').spells.veil).toBeUndefined();p=rested(move(p,'crypt'));p.spells.veil=0;const t=darkOf(p).trace;p=run(p,'dark:practice');expect(darkOf(p).trace).toBeGreaterThan(t);expect(darkOf(p).uses).toBe(0);expect(validateSave(p)).toBe(true);
   const allowed=student();expect(darkOf(run(night(move(allowed,'library')),'dark:read')).suspicion).toBe(0);
  });
  it('świat reaguje na świadków, a nie na samo użycie',()=>{
   const p=student();darkUsed(p,'sentinel');darkUsed(p,'echo');darkUsed(p,'shadow');expect(darkOf(p).suspicion).toBe(0);expect(inquiryOpen(act(move(p,'dorm'),'rest'))).toBe(false);
-  darkUsed(p,'acromantula');darkUsed(p,'books');expect(darkOf(p).suspicion).toBeGreaterThanOrEqual(INQUIRY_AT);const q=act(move(p,'dorm'),'rest');expect(inquiryOpen(q)).toBe(true);expect(mentorBlocked(move(q,'court'),'mentor:rook:talk')).toContain('Rookiem');
+  darkUsed(p,'acromantula');darkUsed(p,'books');expect(darkOf(p).suspicion).toBeGreaterThanOrEqual(INQUIRY_AT);const q=act(move(p,'dorm'),'rest');expect(inquiryOpen(q)).toBe(true);expect(mentorBlocked(move(q,'court'),'mentor:rook:talk')).toContain('Lupinem');
  });
  it('kara nie sumuje się przy kolejnych dochodzeniach',()=>{
   const caught=(p:Player)=>{darkUsed(p,'acromantula');darkUsed(p,'acromantula');return move(act(move(p,'dorm'),'rest'),'hall')};

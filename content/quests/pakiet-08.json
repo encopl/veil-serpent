@@ -1,0 +1,258 @@
+{
+  "package": 8,
+  "quests": [
+    {
+      "id": "plants",
+      "title": "Rośliny nie osądzają",
+      "size": "long",
+      "giver": "mira",
+      "summary": "Neville chce uratować rodzinną roślinę i odzyskać wiarę we własne decyzje.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 3
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "greenhouse",
+          "title": "Doniczka z domu",
+          "text": "Neville przynosi niewielką doniczkę owiniętą papierem z rodzinnego domu. Roślina została wysłana przez babcię, ale liście zaczynają zwisać. Neville nie chce jej oddawać Sprout, bo obawia się, że nie udało mu się spełnić oczekiwań rodziny.",
+          "choices": [
+            {
+              "title": "Zapytaj, czego oczekuje sam Neville",
+              "desc": "Oddziel jego cel od rodzinnej presji",
+              "result": "Neville przyznaje, że roślina przypomina mu spokojne chwile w domu. Chce ją zachować nawet wtedy, gdy uprawa nie będzie wyglądała idealnie.",
+              "effects": {
+                "flags": [
+                  "q-plants-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Obejrzyj roślinę bez ingerencji",
+              "desc": "Zacznij od obserwacji",
+              "result": "Zapisujecie wygląd liści i warunki, w których stała. Neville sam proponuje porównanie ich z rejestrem szklarni, zanim podejmie działanie.",
+              "next": "s2"
+            },
+            {
+              "title": "Zaproś Neville’a do wspólnego rejestru",
+              "desc": "Wykorzystaj wcześniejszą współpracę",
+              "result": "Neville pamięta wspólną obserwację w szklarni i proponuje podobny rejestr dla doniczki. Sprout przyjmuje jego plan, zamiast kierować całą pracą.",
+              "need": {
+                "quest": {
+                  "id": "seed",
+                  "ending": "joint"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                },
+                "flags": [
+                  "q-plants-joint"
+                ]
+              },
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Zeszyt z przekreśleniami",
+          "text": "Neville pokazuje zeszyt pełen skreślonych uwag. Kiedyś ktoś przeczytał głośno jego błędną odpowiedź i od tej pory woli pracować z roślinami niż przy grupie uczniów. Hermiona znajduje opis podobnej rośliny, lecz nie gwarantuje, że wskazówki będą właściwe.",
+          "choices": [
+            {
+              "title": "Zaproponuj rozmowę ze Sprout",
+              "desc": "Nauczycielka może pomóc prywatnie",
+              "result": "Neville zgadza się na konsultację, jeśli sam wybierze informacje, które przekaże. Hermiona odkłada zeszyt bez dalszego kartkowania.",
+              "effects": {
+                "flags": [
+                  "q-plants-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Zbierz pytania do konsultacji",
+              "desc": "Zachowaj kontrolę Neville’a",
+              "result": "Spisujecie pytania dotyczące rośliny bez omawiania historii zeszytu. Neville może przedstawić je nauczycielce we własnym tempie.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-plants-joint"
+                ]
+              },
+              "text": "Neville pokazuje zeszyt pełen skreślonych uwag. Kiedyś ktoś przeczytał głośno jego błędną odpowiedź i od tej pory woli pracować z roślinami niż przy grupie uczniów. Hermiona znajduje opis podobnej rośliny, lecz nie gwarantuje, że wskazówki będą właściwe. Neville korzysta ze znanego mu rejestru i nie musi zaczynać nauki obserwacji od początku."
+            },
+            {
+              "when": {
+                "flagsAll": [
+                  "q-plants-1"
+                ]
+              },
+              "text": "Neville pokazuje zeszyt pełen skreślonych uwag. Kiedyś ktoś przeczytał głośno jego błędną odpowiedź i od tej pory woli pracować z roślinami niż przy grupie uczniów. Hermiona znajduje opis podobnej rośliny, lecz nie gwarantuje, że wskazówki będą właściwe. Neville wyjaśnia, że roślina nie jest dla niego konkursem; problemem są rodzinne oczekiwania i wspomnienie publicznego wstydu. Hermiona czeka, aż zdecyduje, które notatki chce pokazać."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "greenhouse",
+          "title": "Nie tylko ziemia",
+          "text": "Sprout przygląda się doniczce i zauważa, że roślina rosła w zbyt zmiennych warunkach podczas podróży. Nie jest to dowód nieudolności Neville’a. Proponuje stabilne miejsce i obserwację, ale Neville nie chce, aby jego roślina została przejęta przez nauczycielkę.",
+          "choices": [
+            {
+              "title": "Ustal wspólny plan opieki",
+              "desc": "Neville zachowuje odpowiedzialność",
+              "result": "Sprout wyznacza miejsce oraz warunki obserwacji, a Neville sam prowadzi rejestr. Nie będzie musiał udowadniać skuteczności przez szybkie działanie.",
+              "effects": {
+                "flags": [
+                  "q-plants-3"
+                ]
+              },
+              "next": "s4"
+            },
+            {
+              "title": "Poproś o krótką kontrolę",
+              "desc": "Nie oddawaj rośliny bez zgody",
+              "result": "Sprout uzgadnia z Neville’em kontrolę stanu i zostawia doniczkę w jego opiece. Jeśli problem się pogłębi, będzie wiedział, kiedy zgłosić się po pomoc.",
+              "next": "s4"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-plants-2"
+                ]
+              },
+              "text": "Sprout przygląda się doniczce i zauważa, że roślina rosła w zbyt zmiennych warunkach podczas podróży. Nie jest to dowód nieudolności Neville’a. Proponuje stabilne miejsce i obserwację, ale Neville nie chce, aby jego roślina została przejęta przez nauczycielkę. Neville przedstawia pytania samodzielnie. Sprout wyjaśnia, że wcześniejsze warunki mogły osłabić roślinę jeszcze przed przybyciem do Hogwartu, i nie obwinia go za stan liści."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "location": "hall",
+          "title": "List od babci",
+          "text": "Neville wyciąga list z domu. Babcia pyta o roślinę i wyniki zajęć, ale nic nie wie o jej stanie. Neville chce odpowiedzieć uczciwie, lecz obawia się, że przyzna się do porażki. Ron oferuje pomoc przy pisaniu, o ile Neville sam będzie chciał z niej skorzystać.",
+          "choices": [
+            {
+              "title": "Pomóż mu napisać własny list",
+              "desc": "Uczciwość bez samokrytyki",
+              "result": "Neville opisuje stan rośliny i plan opieki, nie nazywając tego porażką. Ron przeczyta list dopiero wtedy, gdy Neville go o to poprosi.",
+              "effects": {
+                "flags": [
+                  "q-plants-4"
+                ]
+              },
+              "next": "s5"
+            },
+            {
+              "title": "Zachęć do odłożenia odpowiedzi",
+              "desc": "Nie wymuszaj natychmiastowej decyzji",
+              "result": "Neville zapisuje kilka faktów do późniejszego listu i odkłada kopertę. Nie musi odpowiadać, zanim ustali, co chce powiedzieć.",
+              "next": "s5"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-plants-3"
+                ]
+              },
+              "text": "Neville wyciąga list z domu. Babcia pyta o roślinę i wyniki zajęć, ale nic nie wie o jej stanie. Neville chce odpowiedzieć uczciwie, lecz obawia się, że przyzna się do porażki. Ron oferuje pomoc przy pisaniu, o ile Neville sam będzie chciał z niej skorzystać. Plan opieki pozwala Neville’owi opisać konkretne obserwacje zamiast obiecywać wynik. Ron proponuje sprawdzić, czy odpowiedź jasno mówi, czego Neville się dowiedział."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "location": "greenhouse",
+          "title": "Pierwszy nowy liść",
+          "text": "Roślina nieco się poprawia, ale jeden liść nadal pozostaje uszkodzony. Sprout mówi, że postęp nie gwarantuje pełnego odzyskania kondycji. Neville zastanawia się, czy opowiedzieć grupie o swoich obserwacjach, podzielić się nimi z nauczycielką czy zachować je dla siebie.",
+          "choices": [
+            {
+              "title": "Zachęć do dobrowolnego pokazu",
+              "desc": "Nie uzależniaj wartości od wyniku",
+              "result": "Neville wybiera fragment rejestru, który chce przedstawić grupie. Pokazuje również uszkodzony liść, nie próbując ukryć go dla lepszej oceny.",
+              "next": "end:voice"
+            },
+            {
+              "title": "Przekaż obserwacje Sprout",
+              "desc": "Własna nauka bez widowni",
+              "result": "Neville przekazuje nauczycielce rejestr i zachowuje doniczkę. Sprout obiecuje zapytać o zgodę, zanim użyje jego wyników na zajęciach.",
+              "next": "end:mentor"
+            },
+            {
+              "title": "Pozwól mu zatrzymać notatki",
+              "desc": "Uszanuj jego potrzebę prywatności",
+              "result": "Neville chowa zeszyt, a Sprout przyjmuje jego decyzję. Otrzymuje wciąż możliwość konsultacji i dalszej opieki nad rośliną.",
+              "next": "end:private"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-plants-4"
+                ]
+              },
+              "text": "Roślina nieco się poprawia, ale jeden liść nadal pozostaje uszkodzony. Sprout mówi, że postęp nie gwarantuje pełnego odzyskania kondycji. Neville zastanawia się, czy opowiedzieć grupie o swoich obserwacjach, podzielić się nimi z nauczycielką czy zachować je dla siebie. Neville porównuje roślinę z wcześniejszym zapisem i zauważa zmianę, której wcześniej by nie dostrzegł. Sprout prosi go o wybór, komu chce pokazać własną pracę."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "voice",
+          "title": "Własne obserwacje",
+          "text": "Neville przedstawia krótką relację dobrowolnie i nie ukrywa trudności. Roślina nadal wymaga opieki, lecz jej stan nie jest już sprawą publicznego osądu.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "trust": 3
+              }
+            },
+            "points": 3
+          }
+        },
+        {
+          "id": "mentor",
+          "title": "Rejestr w szklarni",
+          "text": "Sprout korzysta z rejestru po uzgodnieniu z Neville’em. Uczeń ma własny plan opieki i zaczyna pytać nauczycielkę o kolejne doświadczenia.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "respect": 2
+              }
+            },
+            "mentor": {
+              "brant": 1
+            }
+          }
+        },
+        {
+          "id": "private",
+          "title": "Doniczka na swoim miejscu",
+          "text": "Neville zachowuje roślinę oraz notatki. Nie musi pokazywać innym wyniku, by nadal mieć możliwość nauki i kontaktu ze Sprout.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "trust": 2
+              }
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-plants-1, q-plants-joint, q-plants-2, q-plants-3, q-plants-4."
+    }
+  ]
+}

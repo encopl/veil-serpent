@@ -1,5 +1,12 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
+> **Aktualizacja po wersji 0.5.0.** Zlecenie na pierwsze 40 questów jest wykonane, a questy działają w grze. Przy następnych pakietach obowiązują te zmiany:
+>
+> - **Postacie kanoniczne** zastąpiły dawne. Klucze zostają: `mira` Neville, `dorian` Draco, `rook` i `warden` Lupin, `marrin` Flitwick, `wray` McGonagall, `brant` Sprout, `crewe` Snape, `quill` Binns. Zakaz używania postaci z książek już nie obowiązuje. Pozostałe osoby, które mogą zacząć quest, są w `src/people.ts`.
+> - **Obsługiwane warunki:** `stageMin`, `monthFrom`, `suspicionMin`, `house`, `flagsAll`, `flagsAny`, `quest`, `rel`, `any`. **Obsługiwane skutki:** `flags`, `points`, `moral`, `rel`, `mentor`. Pozostałe pola z części 5 wymagają rozszerzenia silnika, więc zgłoś je Claude'owi przed użyciem.
+> - **Zaklęcia:** nowa postać zna tylko Lumos. Inne poznaje w ciągu roku, a miesiące podaje `content/spell-progression.json`. Quest nie może nauczyć zaklęcia.
+> - **Czego brakuje:** w pierwszych 40 questach jest jeden wybór z zaklęciem, jedna walka i żadnego sprawdzianu cech. Warianty scen powinny zmieniać sytuację, a nie dopisywać zdanie.
+
 Stan na 26 grudnia 2026, wersja 0.4.0. Ten plik wystarczy do pracy, nawet bez dostępu do repozytorium.
 
 **Twoje zadanie:** napisz około 40 nowych questów, wyraźnie lepszych od obecnych. Oddajesz treść w formacie JSON z części 5. Kod gry, testy i wdrożenie robi Claude. Zacznij od pakietu 1 (część 7) i poczekaj na opinię Enco.

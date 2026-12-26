@@ -37,7 +37,7 @@ export const TALENTS:Record<TalentId,Talent>={
  menace:{spec:'dark',tier:0,name:'Zastraszenie',desc:'Raz na starcie możesz zastraszyć przeciwnika: jego przygotowany atak przepada. Rośnie okrucieństwo.'},
  'blood-price':{spec:'dark',tier:1,name:'Cena krwi',desc:'Gdy brakuje Ci energii na zaklęcie, każdy brakujący punkt płacisz 2 PŻ.'},
  drain:{spec:'dark',tier:2,name:'Wyssanie sił',desc:'Zaklęcia ofensywne przywracają Ci jedną czwartą zadanych obrażeń.',excludes:'covered-tracks'},
- 'covered-tracks':{spec:'dark',tier:2,name:'Zatarte ślady',desc:'Rzucenie Crucio nie obniża natychmiast zaufania Rooka. Późniejsze wykrycie nadal jest możliwe.',excludes:'drain'},
+ 'covered-tracks':{spec:'dark',tier:2,name:'Zatarte ślady',desc:'Rzucenie Crucio nie obniża natychmiast zaufania Lupina. Późniejsze wykrycie nadal jest możliwe.',excludes:'drain'},
  dread:{spec:'dark',tier:3,name:'Groza',desc:'Po Zastraszeniu przeciwnik przez trzy tury zadaje połowę obrażeń.'}
 };
 export const treeOf=(spec:SpecId)=>TALENT_IDS.filter(t=>TALENTS[t].spec===spec);

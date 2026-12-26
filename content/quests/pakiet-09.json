@@ -1,0 +1,262 @@
+{
+  "package": 9,
+  "quests": [
+    {
+      "id": "surname",
+      "title": "Nazwisko ma swoją cenę",
+      "size": "long",
+      "giver": "dorian",
+      "summary": "Draco próbuje ustalić pochodzenie listu o drugim znaku i sam wybrać dalszą drogę.",
+      "start": {
+        "stageMin": 10,
+        "flagsAny": [
+          "dorian-letter",
+          "second-sign",
+          "knot-done"
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Koperta z nazwiskiem",
+          "text": "Draco pokazuje Ci kopertę z odciśniętą rodową pieczęcią. W środku znajduje się prośba o zachowanie informacji o drugim znaku i przekazanie ich później. Draco uważa, że list pochodzi z domu, ale podpis nie jest pełny. Nie chce, żeby pokazywać go nauczycielom bez jego zgody.",
+          "choices": [
+            {
+              "title": "Sprawdź pochodzenie z Draco",
+              "desc": "Nie przesądzaj nadawcy",
+              "result": "Draco porównuje pieczęć z poprzednimi listami. Dostrzega podobieństwo, ale także różnicę w układzie podpisu, więc prosi o dalszą ostrożność.",
+              "effects": {
+                "flags": [
+                  "q-surname-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zapytaj o jego własną decyzję",
+              "desc": "Nie wybieraj za niego",
+              "result": "Draco przyznaje, że nie chce zostać uznany za osobę niewierną rodzinie. Zgadza się przedyskutować prośbę, nie rezygnując jeszcze z ustalenia nadawcy.",
+              "next": "s2"
+            },
+            {
+              "title": "Odwołaj się do wspólnych zasad",
+              "desc": "Draco pamięta odmowę przywileju",
+              "result": "Draco sam zauważa, że uczciwe zasady nie zależą od nazwiska. Pokazuje Ci dodatkową kopertę, ale nadal sam wybiera zakres przekazywanych informacji.",
+              "need": {
+                "quest": {
+                  "id": "privilege",
+                  "ending": "fair"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "respect": 1
+                  }
+                },
+                "flags": [
+                  "q-surname-fair"
+                ]
+              },
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Katalog korespondencji",
+          "text": "Hermiona pomaga sprawdzić publicznie dostępne oznaczenia starych rodów, nie czytając prywatnego listu. Okazuje się, że pieczęć można odtworzyć z dokumentów przeznaczonych dla wielu osób. Draco nie ma już pewności, czy osoba prosząca o informacje jest jego ojcem.",
+          "choices": [
+            {
+              "title": "Poproś Draco o potwierdzenie u ojca",
+              "desc": "Sprawdź źródło bez przekazywania sekretu",
+              "result": "Draco wysyła krótkie zapytanie, nie ujawniając znaków ani miejsca ich znalezienia. Hermiona zapisuje, że odpowiedź może potwierdzić tylko autorstwo prośby.",
+              "effects": {
+                "flags": [
+                  "q-surname-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Skonsultuj treść bez nazwiska",
+              "desc": "Oceń żądanie, nie rodzinę",
+              "result": "Lupin otrzymuje anonimowy opis prośby i radzi nie przekazywać chronionej informacji, zanim nie będzie wiadomo, do czego ma służyć.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-surname-fair"
+                ]
+              },
+              "text": "Hermiona pomaga sprawdzić publicznie dostępne oznaczenia starych rodów, nie czytając prywatnego listu. Okazuje się, że pieczęć można odtworzyć z dokumentów przeznaczonych dla wielu osób. Draco nie ma już pewności, czy osoba prosząca o informacje jest jego ojcem. Draco dobrowolnie dołącza kopertę do porównania, zachowując prawo decydowania o jej treści."
+            },
+            {
+              "when": {
+                "flagsAll": [
+                  "q-surname-1"
+                ]
+              },
+              "text": "Hermiona pomaga sprawdzić publicznie dostępne oznaczenia starych rodów, nie czytając prywatnego listu. Okazuje się, że pieczęć można odtworzyć z dokumentów przeznaczonych dla wielu osób. Draco nie ma już pewności, czy osoba prosząca o informacje jest jego ojcem. Porównanie ujawnia, że wcześniejsze listy z domu miały inny sposób podpisywania, choć pieczęć jest taka sama. Hermiona proponuje zweryfikować prośbę niezależnie od znaku."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "court",
+          "title": "Odpowiedź bez potwierdzenia",
+          "text": "Draco przynosi odpowiedź z domu. Lucjusz potwierdza, że interesują go informacje szkolne, ale nie rozstrzyga autorstwa tajemniczej prośby. Draco dostrzega, że może spełnić oczekiwania ojca bez ujawniania chronionego znaku albo podjąć bardziej niezależną decyzję.",
+          "choices": [
+            {
+              "title": "Zaproponuj odpowiedź ogólną",
+              "desc": "Nie przekazuj chronionej wiedzy",
+              "result": "Draco przygotowuje informację o postępach szkolnych i pomija znak. Nie zaprzecza, że bada tajemnicę, ale nie oddaje dowodu niezweryfikowanej osobie.",
+              "effects": {
+                "flags": [
+                  "q-surname-3"
+                ]
+              },
+              "next": "s4"
+            },
+            {
+              "title": "Zachęć do wyznaczenia granicy",
+              "desc": "Pozwól mu odmówić samodzielnie",
+              "result": "Draco zapisuje, że nie przekaże informacji dotyczących innych osób ani zabezpieczeń szkoły, dopóki nie ustali celu prośby.",
+              "next": "s4"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-surname-2"
+                ]
+              },
+              "text": "Draco przynosi odpowiedź z domu. Lucjusz potwierdza, że interesują go informacje szkolne, ale nie rozstrzyga autorstwa tajemniczej prośby. Draco dostrzega, że może spełnić oczekiwania ojca bez ujawniania chronionego znaku albo podjąć bardziej niezależną decyzję. Po zapytaniu Draco otrzymuje ogólną odpowiedź, która nie potwierdza konkretnego listu. Rozpoznaje, że rodzinne oczekiwania i rzeczywiste autorstwo prośby to dwie osobne kwestie."
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "location": "library",
+          "title": "Notatka niezależna od domu",
+          "text": "Hermiona odnajduje dawny zapis wskazujący, że podobny znak mógł mieć kilka zastosowań. Draco dostrzega, że przekazanie pojedynczego szkicu jako pewnej informacji mogłoby prowadzić do fałszywych wniosków. Nadal nie wiadomo, kto jest autorem pierwotnego listu.",
+          "choices": [
+            {
+              "title": "Zachowaj wspólną kartę badań",
+              "desc": "Wiedza należy do śledztwa",
+              "result": "Draco podpisuje kartę obserwacji i zgadza się, że wyniki będą rozdzielone od rodzinnej korespondencji. Hermiona zachowuje kopię źródła.",
+              "effects": {
+                "flags": [
+                  "q-surname-4"
+                ]
+              },
+              "next": "s5"
+            },
+            {
+              "title": "Oddaj mu kopię własnych uwag",
+              "desc": "Nie przejmuj jego sprawy",
+              "result": "Draco otrzymuje tylko własne informacje oraz wskazane publiczne źródło. Sam może zdecydować o dalszej korespondencji bez angażowania innych.",
+              "next": "s5"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-surname-3"
+                ]
+              },
+              "text": "Hermiona odnajduje dawny zapis wskazujący, że podobny znak mógł mieć kilka zastosowań. Draco dostrzega, że przekazanie pojedynczego szkicu jako pewnej informacji mogłoby prowadzić do fałszywych wniosków. Nadal nie wiadomo, kto jest autorem pierwotnego listu. Ogólna odpowiedź przygotowana przez Draco nie zawiera sekretu. Hermiona zostawia mu kopię źródła, która pozwala omówić wieloznaczność znaku bez podawania miejsca."
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "location": "hall",
+          "title": "Własny podpis",
+          "text": "Draco układa dwie kartki: jedną przeznaczoną do domu, drugą do wspólnego rejestru. Nie chce publicznego konfliktu z rodziną, ale wie już, że niepotwierdzona prośba nie musi określać jego działania. Pyta, czy wesprzesz go w wybranym sposobie odpowiedzi.",
+          "choices": [
+            {
+              "title": "Poprzyj odmowę ujawnienia",
+              "desc": "Zaufanie zamiast rodzinnego przymusu",
+              "result": "Draco wysyła odpowiedź o granicach udostępniania informacji. Wspólny rejestr pozostaje w Hogwarcie pod ustalonymi warunkami.",
+              "next": "end:boundary"
+            },
+            {
+              "title": "Poprzyj ogólny raport do domu",
+              "desc": "Relacja bez przekazywania sekretu",
+              "result": "Draco przesyła ogólny opis nauki i prosi o wskazanie celu wcześniejszego żądania. Nie przekazuje szkiców ani danych innych osób.",
+              "next": "end:report"
+            },
+            {
+              "title": "Zostaw wybór Draco",
+              "desc": "Bez wykorzystywania rodzinnego nacisku",
+              "result": "Draco zachowuje obie kartki i odmawia podjęcia decyzji pod presją terminu. Wie, że nikt nie będzie wymuszał ujawnienia prywatnej odpowiedzi.",
+              "next": "end:choice"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-surname-4"
+                ]
+              },
+              "text": "Draco układa dwie kartki: jedną przeznaczoną do domu, drugą do wspólnego rejestru. Nie chce publicznego konfliktu z rodziną, ale wie już, że niepotwierdzona prośba nie musi określać jego działania. Pyta, czy wesprzesz go w wybranym sposobie odpowiedzi. Draco pokazuje podpisaną kartę badań, która nie zawiera prywatnych danych ani dokładnego położenia znaków. Rodzinna korespondencja pozostaje osobną sprawą."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "boundary",
+          "title": "Własna granica",
+          "text": "Draco odmawia udostępnienia chronionych informacji. Nie rozstrzyga to pochodzenia listu, lecz jego dalsza współpraca nie zależy od obietnicy spełnienia rodzinnego żądania.",
+          "effects": {
+            "rel": {
+              "dorian": {
+                "trust": 3
+              }
+            },
+            "moral": {
+              "loyalty": 1
+            }
+          }
+        },
+        {
+          "id": "report",
+          "title": "List bez znaku",
+          "text": "Draco odpowiada rodzinie bez ujawniania dokumentów, których nie jest jedynym właścicielem. Dalsza korespondencja pozwoli ustalać cel bez zdradzania sekretu.",
+          "effects": {
+            "rel": {
+              "dorian": {
+                "respect": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "choice",
+          "title": "Dwie kartki",
+          "text": "Draco zachowuje decyzję dla siebie i nie otrzymuje kolejnego ultimatum od Ciebie. List i drugi znak wciąż pozostają częściowo niewyjaśnione.",
+          "effects": {
+            "rel": {
+              "dorian": {
+                "trust": 2
+              }
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-surname-1, q-surname-fair, q-surname-2, q-surname-3, q-surname-4."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import React from 'react';
 import {LOCATIONS,SPELLS,type Location} from './data';
-import {KNOWLEDGE_TO_LEARN,MAX_KNOWLEDGE,darkBlocked,darkOf,inquiryOpen,lieWorks,permitted} from './darkArts';
+import {MAX_KNOWLEDGE,darkBlocked,darkOf,inquiryOpen,lieWorks,permitted} from './darkArts';
 import {ACCEPT_AT,MAX_MENTORS,MENTORS,MENTOR_IDS,mentorBlocked,mentorOf,mentorPlace,mentorTrust,pupilOf,weakest} from './mentors';
 import {KIND_NAMES,openScenes,sceneBlocked,termScene} from './secondTerm';
 import {ENEMIES} from './enemies';
@@ -25,13 +25,13 @@ function Tournament({p,run}:Props){
 }
 function Inquiry({p,run}:Props){
  const row=(a:string,title:string,desc:string)=><Act why={darkBlocked(p,a)} title={title} desc={desc} onClick={()=>run(a)}/>;
- return <article className="school-event danger"><span className="eyebrow">ROZMOWA Z ROOKIEM</span><h3>„Pokaż mi swoją różdżkę”</h3><p>Rook wie, że w zamku użyto zakazanej magii. Nie wie, że to Ty. Jeszcze pyta.</p>
-  {row('dark:confess','Przyznaj się','Dom traci 10 punktów · zaufanie Rooka rośnie · ślad znika')}{row('dark:lie','Zaprzecz',lieWorks(p)?'Ślad jest słaby. Priori Incantatem nic nie wykaże.':'Ślad jest wyraźny. Zostaniesz przyłapany: 20 punktów i zaufanie Rooka.')}{row('dark:ally','Poproś przyjaciela o wstawiennictwo','Zaufanie 8+ · przyjaciel zapłaci za to zaufaniem do Ciebie')}</article>;
+ return <article className="school-event danger"><span className="eyebrow">ROZMOWA Z LUPINEM</span><h3>„Pokaż mi swoją różdżkę”</h3><p>Lupin wie, że w zamku użyto zakazanej magii. Nie wie, że to Ty. Jeszcze pyta.</p>
+  {row('dark:confess','Przyznaj się','Dom traci 10 punktów · zaufanie Lupina rośnie · ślad znika')}{row('dark:lie','Zaprzecz',lieWorks(p)?'Ślad jest słaby. Priori Incantatem nic nie wykaże.':'Ślad jest wyraźny. Zostaniesz przyłapany: 20 punktów i zaufanie Lupina.')}{row('dark:ally','Poproś przyjaciela o wstawiennictwo','Zaufanie 8+ · przyjaciel zapłaci za to zaufaniem do Ciebie')}</article>;
 }
 /** Skrót w planie: co i gdzie czeka na gracza. */
 export function SceneList({p,go}:{p:Player;go:(l:Location)=>void}){
  const list=openScenes(p);if(!list.length&&!inquiryOpen(p))return null;
- return <><h3>Czekają na Ciebie</h3>{inquiryOpen(p)&&<Act why={null} title="Rozmowa z profesorem Rookiem" desc="Pilne · Wielka Sala" onClick={()=>go('hall')}/>}{list.map(id=>{const s=termScene(id)!;return <Act key={id} why={s.location==='crypt'&&!p.flags.includes('crypt-open')?'Krypta jest zamknięta.':null} title={s.title} desc={KIND_NAMES[s.kind]+' · '+LOCATIONS[s.location].name} onClick={()=>go(s.location)}/>})}</>;
+ return <><h3>Czekają na Ciebie</h3>{inquiryOpen(p)&&<Act why={null} title="Rozmowa z profesorem Lupinem" desc="Pilne · Wielka Sala" onClick={()=>go('hall')}/>}{list.map(id=>{const s=termScene(id)!;return <Act key={id} why={s.location==='crypt'&&!p.flags.includes('crypt-open')?'Krypta jest zamknięta.':null} title={s.title} desc={KIND_NAMES[s.kind]+' · '+LOCATIONS[s.location].name} onClick={()=>go(s.location)}/>})}</>;
 }
 export function MentorList({p,run,go}:Props&{go:(l:Location)=>void}){
  return <><p>Mentor uczy tego, czego nie ma w programie. Liczą się obecność na lekcjach, charakter i wiedza, a nie dom. Możesz mieć najwyżej {MAX_MENTORS} mentorów (masz {pupilOf(p).length}).</p>
@@ -48,5 +48,5 @@ export function DarkPanel({p,run}:Props){
  const d=darkOf(p),row=(a:string,title:string,desc:string)=><Act why={darkBlocked(p,a)} title={title} desc={desc} onClick={()=>run(a)}/>;
  return <details className="training dark"><summary>◈ Zakazana magia</summary><p>Wiedza nie jest zbrodnią. Ćwiczenie i użycie zostawiają ślad na różdżce, a świadkowie budzą podejrzenia. Dopóki nikt nic nie widział, nikt nic nie wie.</p>
   <dl className="dark-facts"><dt>Wiedza</dt><dd>{d.knowledge}/{MAX_KNOWLEDGE}</dd><dt>Ślad na różdżce</dt><dd>{level(d.trace)} ({d.trace})</dd><dt>Podejrzenia</dt><dd>{d.suspicion}/10</dd><dt>Użycia w walce</dt><dd>{d.uses}</dd></dl><small>Ślad i podejrzenia słabną o 1 co dwa dni gry.</small>
-  {row('dark:read','Czytaj o klątwach','Wieczorem, w Bibliotece · wiedza +10'+(permitted(p)?' · Rook wyraził zgodę':' · podejrzenia +2'))}{row('dark:learn','Odtwórz zakazaną formułę','Krypta · wiedza '+KNOWLEDGE_TO_LEARN+'+ · poznajesz Crucio')}{row('dark:practice','Ćwicz w ukryciu','Krypta · '+SPELLS.veil.cost+' EM · opanowanie +10, ślad +3')}{row('dark:cleanse','Oczyść różdżkę','Pokój wspólny · Finite Incantatem · 2 pory dnia · ślad −6')}</details>;
+  {row('dark:read','Czytaj o klątwach','Wieczorem, w Bibliotece · wiedza +10'+(permitted(p)?' · Lupin wyraził zgodę':' · podejrzenia +2'))}{row('dark:learn','Odtwórz zakazaną formułę','Crucio · wiedza to za mało')}{row('dark:practice','Ćwicz w ukryciu','Krypta · '+SPELLS.veil.cost+' EM · opanowanie +10, ślad +3')}{row('dark:cleanse','Oczyść różdżkę','Pokój wspólny · Finite Incantatem · 2 pory dnia · ślad −6')}</details>;
 }

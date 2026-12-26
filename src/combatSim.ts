@@ -1,6 +1,6 @@
 /** Symulator do strojenia walki. Używany przez testy i `npm run sim`, nie trafia do buildu gry. */
 import {act,createPlayer,maxHP,maxMana,type Player} from './engine';
-import {battle,beginCombat,moveBlocked,MOVES,type BattleAction} from './combat';
+import {battle,beginCombat,moveBlocked,usableSpells,MOVES,type BattleAction} from './combat';
 import {ENEMIES,ENEMY_IDS,type EnemyId} from './enemies';
 import type {Attribute,SpellId} from './data';
 import type {SpecId} from './specializations';
@@ -24,7 +24,7 @@ export function makeBuild(id:SpecId|'none',seed:number):Player{
 }
 /** Rozsądny gracz: porównuje skutek każdego ruchu w bieżącej turze. Nie zna następnych zamiarów. */
 export function thinking(p:Player):BattleAction{
- const c=p.combat!,moves=[...Object.keys(p.spells) as SpellId[],...MOVES.filter(m=>m!=='flee')].filter(m=>moveBlocked(p,m)===null);let best:BattleAction='focus',top=-Infinity;
+ const c=p.combat!,moves=[...usableSpells(p),...MOVES.filter(m=>m!=='flee')].filter(m=>moveBlocked(p,m)===null);let best:BattleAction='focus',top=-Infinity;
  for(const m of moves){
   const q=battle(p,m),d=q.combat;let score:number;
   if(!d)score=q.location==='dorm'?-1000:1000;

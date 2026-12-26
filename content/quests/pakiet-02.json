@@ -1,0 +1,738 @@
+{
+  "package": 2,
+  "quests": [
+    {
+      "id": "privilege",
+      "title": "Dług rodu Malfoyów",
+      "size": "medium",
+      "giver": "dorian",
+      "summary": "Draco chce ustalić, czy jego nazwisko ma mu zapewniać przewagę.",
+      "start": {
+        "stageMin": 1,
+        "house": [
+          "veyr"
+        ],
+        "monthFrom": 1
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "dorm",
+          "title": "Złota pieczęć",
+          "text": "Draco pokazuje Ci zaproszenie na zajęcia dla ograniczonej liczby uczniów. Pieczęć nosi nazwisko Malfoyów, choć Flitwick miał wybierać według wyników. Draco nie chce rezygnować z okazji, lecz nie wie, czy jego własny wynik wystarczył.",
+          "choices": [
+            {
+              "title": "Sprawdź listę wyników",
+              "desc": "Oddziel umiejętność od wpływów",
+              "result": "Na liście Draco plasuje się wysoko, ale jedno nazwisko skreślono bez podania powodu. Oddzielny dopisek dotyczy kontaktu z rodziną Malfoyów.",
+              "effects": {
+                "flags": [
+                  "q-privilege-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zapytaj Draco o oczekiwania",
+              "desc": "Poznaj cenę rodzinnego wsparcia",
+              "result": "Draco przyznaje, że ojciec uważa każdą odmowę za niewdzięczność. Nie wie jednak, kto wystawił zaproszenie i czy w ogóle było potrzebne.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "classroom",
+          "title": "Miejsce z dopiskiem",
+          "text": "Flitwick wyjaśnia, że zaproszenie nie należy do szkoły; zajęcia przygotowuje zewnętrzny darczyńca, który narzucił jedno miejsce. Pansy Parkinson liczy na własne zaproszenie, lecz widząc listę, zaczyna wątpić w wybór. Draco ma możliwość zachowania swojego miejsca.",
+          "choices": [
+            {
+              "title": "Zaproponuj ponowną kwalifikację",
+              "desc": "Niech każdy ma tę samą szansę",
+              "result": "Flitwick zgadza się sprawdzić wyniki według jednolitych kryteriów, ale Draco będzie musiał przyjąć możliwość utraty gwarantowanego miejsca.",
+              "effects": {
+                "flags": [
+                  "q-privilege-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poszukaj dodatkowego miejsca",
+              "desc": "Pomóż bez odbierania szansy",
+              "result": "Profesor przypomina, że limit nie jest przypadkowy. Dodatkowe stanowisko wymaga zwolnienia czasu i zmiany planu; Pansy proponuje pomóc w organizacji.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-privilege-1"
+                ]
+              },
+              "text": "Flitwick wyjaśnia, że zaproszenie nie należy do szkoły; zajęcia przygotowuje zewnętrzny darczyńca, który narzucił jedno miejsce. Pansy Parkinson liczy na własne zaproszenie, lecz widząc listę, zaczyna wątpić w wybór. Draco ma możliwość zachowania swojego miejsca. Lista potwierdza, że Draco spełnia wymagania, ale nie jest ostatnią zakwalifikowaną osobą; Flitwick przyznaje, że dopisek darczyńcy zmienił kolejność."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "dorm",
+          "title": "Rodzinny rachunek",
+          "text": "Draco otrzymuje odpowiedź z domu: ma skorzystać z każdej możliwości. Pansy przynosi własne notatki, choć nadal nie wie, czy będzie mogła wejść na zajęcia. Flitwick czeka na decyzję do wieczora. Koperta nie zawiera żadnych przeprosin.",
+          "choices": [
+            {
+              "title": "Wesprzyj wspólną kwalifikację",
+              "desc": "Uczciwy wynik może być gorszy",
+              "result": "Draco zgadza się na ponowną ocenę. Pansy zostawia nazwisko na liście i obie osoby dostają takie same wymagania.",
+              "next": "end:fair"
+            },
+            {
+              "title": "Zorganizuj dodatkowe miejsce",
+              "desc": "Koszt organizacji podziel na grupę",
+              "result": "Profesor przyjmuje propozycję dodatkowego stanowiska, jeśli Draco i Pansy wspólnie przygotują materiały, bez dodatkowych przywilejów.",
+              "next": "end:extra"
+            },
+            {
+              "title": "Zachowaj przywilej Draco",
+              "desc": "Cena pozostaje po jego stronie",
+              "result": "Draco przyjmuje miejsce, ale widzi, że Pansy nie wpisuje się ponownie. Nie prosi już Ciebie o potwierdzenie, że decyzja jest sprawiedliwa.",
+              "next": "end:debt"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-privilege-2"
+                ]
+              },
+              "text": "Draco otrzymuje odpowiedź z domu: ma skorzystać z każdej możliwości. Pansy przynosi własne notatki, choć nadal nie wie, czy będzie mogła wejść na zajęcia. Flitwick czeka na decyzję do wieczora. Flitwick przygotowuje nową listę i daje Draco możliwość dobrowolnego odstąpienia od gwarancji; Pansy oddaje wyniki bez komentarza."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "fair",
+          "title": "Lista bez dopisku",
+          "text": "Wyniki zajęć zostają opublikowane bez rodzinnego stempla. Draco zachowuje szansę, a Pansy zgadza się, że nie musi niczego zawdzięczać cudzym kontaktom.",
+          "effects": {
+            "moral": {
+              "honesty": 2
+            },
+            "rel": {
+              "dorian": {
+                "respect": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "extra",
+          "title": "Wspólne stanowisko",
+          "text": "Flitwick dopuszcza dodatkowe ćwiczenie. Draco i Pansy przygotowują materiały; ich praca daje obu osobom szansę bez zmiany kolejności kwalifikacji.",
+          "effects": {
+            "points": 3
+          }
+        },
+        {
+          "id": "debt",
+          "title": "Podpis pod przywilejem",
+          "text": "Draco korzysta z zaproszenia, ale na następnych zajęciach Pansy wybiera inną grupę. Rodzinny list zostaje starannie złożony w kieszeni.",
+          "effects": {
+            "moral": {
+              "ambition": 2
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-privilege-1, q-privilege-2."
+    },
+    {
+      "id": "knowledge",
+      "title": "Wiedza dla wybranych",
+      "size": "medium",
+      "giver": "cho",
+      "summary": "Cho i Luna spierają się, komu udostępnić notatki przydatne w konkursie wiedzy.",
+      "start": {
+        "stageMin": 1,
+        "house": [
+          "aster"
+        ],
+        "monthFrom": 1
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "library",
+          "title": "Zeszyt bez okładki",
+          "text": "Cho znajduje zeszyt z wyjaśnieniami zadań, które mogą pojawić się w szkolnym konkursie. Luna zauważa, że autor pozostawił ślady poprawek, lecz nie podpisał zeszytu. Cho obawia się, że jeśli odda go bibliotekarce, jej dom straci szansę na wynik. ",
+          "choices": [
+            {
+              "title": "Sprawdź, skąd pochodzi zeszyt",
+              "desc": "Najpierw ustal właściciela",
+              "result": "W kartach wypożyczeń odnajdujesz podobny styl notatek. Nie ma pewności, czy zeszyt jest do użytku wspólnego, ale da się zapytać o zgodę.",
+              "effects": {
+                "flags": [
+                  "q-knowledge-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zapytaj Lunę o pomysł",
+              "desc": "Zachowaj możliwość współpracy",
+              "result": "Luna proponuje stworzyć wspólną wersję wyjaśnień zamiast kopiować gotowe odpowiedzi. Cho nie jest pewna, czy starczy na to czasu.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "classroom",
+          "title": "Niepełna odpowiedź",
+          "text": "Flitwick pokazuje podobne pytanie na tablicy. Okazuje się, że w zeszycie jeden krok jest błędny, a gotowe rozwiązanie może bardziej zaszkodzić niż pomóc. Cho chce wykorzystać poprawne części, Luna proponuje dopisać zastrzeżenia i oddać źródło autorowi.",
+          "choices": [
+            {
+              "title": "Zorganizuj wspólne sprawdzenie",
+              "desc": "Wiedza rośnie przez dyskusję",
+              "result": "Padma i Luna porównują rozwiązania na tablicy. Cho zauważa, że samodzielna korekta uczy więcej niż przeczytanie gotowego wzoru.",
+              "effects": {
+                "flags": [
+                  "q-knowledge-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Zachowaj notatki dla Ravenclaw",
+              "desc": "Zadbaj o własny dom",
+              "result": "Cho tworzy kopię, ale zapisuje obok błędnego kroku ostrzeżenie. Pozostałe domy dowiedzą się o problemie dopiero na konkursie.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-knowledge-1"
+                ]
+              },
+              "text": "Flitwick pokazuje podobne pytanie na tablicy. Okazuje się, że w zeszycie jeden krok jest błędny, a gotowe rozwiązanie może bardziej zaszkodzić niż pomóc. Cho chce wykorzystać poprawne części, Luna proponuje dopisać zastrzeżenia i oddać źródło autorowi. Właściciel zeszytu, Padma Patil, przyznaje, że zostawiła go specjalnie do wspólnej nauki, ale nie sprawdziła ostatniej części; Cho może poprosić ją o poprawkę."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "hall",
+          "title": "Przed ogłoszeniem zadania",
+          "text": "Na konkursie pojawia się pytanie bardzo podobne do notatki, ale z innym założeniem. Cho ma już poprawne rozumowanie, Luna dostrzega, że uczestnicy obok powtarzają błędny krok. Nie można podpowiadać odpowiedzi podczas konkursu, ale można zmienić sposób przygotowania na przyszłość.",
+          "choices": [
+            {
+              "title": "Udostępnij wyjaśnienia po konkursie",
+              "desc": "Wynik uczciwy, wiedza wspólna",
+              "result": "Sędzia zapisuje, że materiały trafią do biblioteki po zakończeniu rywalizacji. Cho kończy konkurs samodzielnie, a Luna dodaje poprawki.",
+              "next": "end:share"
+            },
+            {
+              "title": "Wspomnij o źródle sędziemu",
+              "desc": "Pozwól ocenić równość warunków",
+              "result": "Sędzia rozważa zmianę pytania, aby nie premiować dostępu do zeszytu. Cho oddaje kopię, mimo że przygotowała się do pierwotnego zadania.",
+              "next": "end:judge"
+            },
+            {
+              "title": "Zatrzymaj odkrycie w domu",
+              "desc": "Przewaga pozostaje prywatna",
+              "result": "Cho zapisuje wnioski do notatnika Ravenclawu. Luna nie kwestionuje wyniku, ale odmawia dalszego wspólnego opracowywania zeszytu.",
+              "next": "end:private"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-knowledge-2"
+                ]
+              },
+              "text": "Na konkursie pojawia się pytanie bardzo podobne do notatki, ale z innym założeniem. Cho ma już poprawne rozumowanie, Luna dostrzega, że uczestnicy obok powtarzają błędny krok. Nie można podpowiadać odpowiedzi podczas konkursu, ale można zmienić sposób przygotowania na przyszłość. Cho i Padma przekazują sędziemu informację o błędnym założeniu przed rozpoczęciem zadania; Luna prosi, by po konkursie wyniki i poprawki były dostępne dla wszystkich."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "share",
+          "title": "Otwarta półka",
+          "text": "Zeszyt z poprawkami trafia do biblioteki po konkursie. Padma podpisuje wyjaśnienia własnym nazwiskiem i zostawia miejsce na dalsze uwagi.",
+          "effects": {
+            "points": 2,
+            "moral": {
+              "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "judge",
+          "title": "Nowe pytanie",
+          "text": "Sędzia zmienia zadanie przed startem i odnotowuje, że wcześniejsze materiały nie były równo dostępne. Cho musi użyć własnej wiedzy.",
+          "effects": {
+            "moral": {
+              "law": 2
+            }
+          }
+        },
+        {
+          "id": "private",
+          "title": "Koperta Ravenclawu",
+          "text": "Poprawki pozostają w pokoju wspólnym. Cho zdobywa dobry wynik, lecz Luna od tej pory dzieli się pomysłami tylko wtedy, gdy są dostępne wszystkim.",
+          "effects": {
+            "moral": {
+              "ambition": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-knowledge-1, q-knowledge-2."
+    },
+    {
+      "id": "justice",
+      "title": "Sprawiedliwość dla wszystkich",
+      "size": "medium",
+      "giver": "cedric",
+      "summary": "Cedrik chce oczyścić podejrzanego ucznia bez ukrywania winy własnego domu.",
+      "start": {
+        "stageMin": 1,
+        "house": [
+          "sol"
+        ],
+        "monthFrom": 1
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Zbity puchar",
+          "text": "Cedrik pokazuje odłamki pucharu wystawionego na pokaz. Hannah Abbott została oskarżona, bo stała najbliżej, lecz Susan Bones widziała, jak ktoś wcześniej przesunął podstawę. Cedrik chce pomóc obu uczennicom uniknąć pochopnego osądu.",
+          "choices": [
+            {
+              "title": "Zapytaj Susan o szczegóły",
+              "desc": "Oddziel to, co widziała, od wniosków",
+              "result": "Susan opisuje ruch podstawy i chwilę upadku, ale nie potrafi wskazać winnego. Prosi, by nie traktować jej przypuszczeń jak zeznania.",
+              "effects": {
+                "flags": [
+                  "q-justice-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Obejrzyj podstawę",
+              "desc": "Szukaj materialnego dowodu",
+              "result": "W podstawie znajdujesz luźny zatrzask. Puchar mógł spaść podczas bardzo delikatnego przesunięcia; sam moment upadku nie rozstrzyga, kto zawinił.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "court",
+          "title": "Kto przesunął puchar",
+          "text": "Justin Finch-Fletchley przyznaje, że próbował ustawić puchar prościej, nie zauważając uszkodzonej podstawy. Hannah potwierdza, że później dotknęła stołu. Cedrik zauważa, że obie osoby przyczyniły się do wypadku, ale tylko jedna została publicznie obwiniona.",
+          "choices": [
+            {
+              "title": "Poproś o wspólne wyjaśnienie",
+              "desc": "Podziel odpowiedzialność zgodnie z faktami",
+              "result": "Justin zgadza się wystąpić razem z Hannah. Susan przygotowuje krótką relację bez wskazywania intencji, których nie mogła znać.",
+              "effects": {
+                "flags": [
+                  "q-justice-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Najpierw napraw uszkodzenie",
+              "desc": "Zabezpiecz wydarzenie bez rozgłosu",
+              "result": "Cedrik organizuje bezpieczne przeniesienie odłamków i prosi nauczyciela o ocenę podstawy; sprawa winy będzie rozpatrywana zanim ogłoszą wyniki.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-justice-1"
+                ]
+              },
+              "text": "Justin Finch-Fletchley przyznaje, że próbował ustawić puchar prościej, nie zauważając uszkodzonej podstawy. Hannah potwierdza, że później dotknęła stołu. Cedrik zauważa, że obie osoby przyczyniły się do wypadku, ale tylko jedna została publicznie obwiniona. Susan przyprowadza Justina i pozostaje przy swoim zeznaniu: widziała ruch podstawy, nie rozbicie; Cedrik proponuje wspólne ustalenie kolejności wydarzeń."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "hall",
+          "title": "Przed ogłoszeniem kary",
+          "text": "Sprout przychodzi obejrzeć puchar i pyta, czy ktoś zamierza sprostować oskarżenie. Justin sięga po kartkę, ale waha się przed jej oddaniem. Hannah chce, by sprawa była wyjaśniona, niekoniecznie by ktokolwiek stracił punkty.",
+          "choices": [
+            {
+              "title": "Oddaj pełną relację",
+              "desc": "Sprawiedliwość mimo kosztu",
+              "result": "Sprout słucha wszystkich i rozdziela odpowiedzialność, w tym zaniedbanie podstawy. Hannah po raz pierwszy nie musi bronić się sama.",
+              "next": "end:facts"
+            },
+            {
+              "title": "Zaproponuj wspólną naprawę",
+              "desc": "Odpowiedzialność bez publicznego wstydu",
+              "result": "Sprout zgadza się, by uczniowie naprawili ekspozycję razem, pod warunkiem sprostowania oskarżenia przy osobach, które je słyszały.",
+              "next": "end:repair"
+            },
+            {
+              "title": "Chroń reputację domu",
+              "desc": "Ukryj część okoliczności",
+              "result": "Cedrik odmawia kłamstwa, ale nie zmusza Justina do publicznego wystąpienia. Hannah przyjmuje przeprosiny prywatnie, zachowując dystans do grupy.",
+              "next": "end:silence"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-justice-2"
+                ]
+              },
+              "text": "Sprout przychodzi obejrzeć puchar i pyta, czy ktoś zamierza sprostować oskarżenie. Justin sięga po kartkę, ale waha się przed jej oddaniem. Hannah chce, by sprawa była wyjaśniona, niekoniecznie by ktokolwiek stracił punkty. Hannah i Justin stoją razem przed Sprout. Susan kładzie obok uporządkowaną relację, a Cedrik daje im możliwość opowiedzenia wydarzeń własnymi słowami."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "facts",
+          "title": "Wspólna relacja",
+          "text": "Sprout sprostowuje oskarżenie, a ekspozycja zostaje zabezpieczona. Hannah wraca do zajęć bez konieczności tłumaczenia się przy każdym spotkaniu.",
+          "effects": {
+            "points": 3,
+            "moral": {
+              "honesty": 2
+            }
+          }
+        },
+        {
+          "id": "repair",
+          "title": "Trzy pary rąk",
+          "text": "Puchar wraca na nową podstawę, którą uczniowie przygotowują razem. Justin i Hannah rozliczają wypadek bez dodatkowego publicznego upokorzenia.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "silence",
+          "title": "Niewypowiedziane nazwisko",
+          "text": "Hannah otrzymuje prywatne przeprosiny, ale plotka nie znika całkowicie. Cedrik prosi Cię, by następnym razem nie mylić lojalności ze zmową.",
+          "effects": {
+            "moral": {
+              "loyalty": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-justice-1, q-justice-2."
+    },
+    {
+      "id": "seed",
+      "title": "Ostatnie nasiono",
+      "size": "medium",
+      "giver": "brant",
+      "summary": "Sprout szuka sposobu wykorzystania rzadkiej rośliny bez utraty jej przyszłych zbiorów.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 1
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "greenhouse",
+          "title": "Jedyna doniczka",
+          "text": "Sprout odkłada nawóz i pokazuje kiełek o srebrnych liściach. Pomfrey potrzebuje świeżego ekstraktu, lecz zerwanie liści przed dojrzeniem może zakończyć badania. Neville proponuje pobranie materiału w mniejszej ilości, ale nikt nie sprawdził jego skuteczności.",
+          "choices": [
+            {
+              "title": "Pomóż Neville’owi zbadać liście",
+              "desc": "Poszukaj częściowej dawki",
+              "result": "Obserwujecie liście bez ich uszkadzania. Neville odnajduje różnice między młodymi pędami, ale ilość możliwa do pobrania jest mniejsza niż oczekiwano.",
+              "effects": {
+                "flags": [
+                  "q-seed-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zapytaj Pomfrey o alternatywę",
+              "desc": "Nie ryzykuj bez potrzeby",
+              "result": "Pomfrey wyjaśnia, że pacjent ma inne możliwości leczenia, choć będą wolniejsze. Prosi o decyzję dopiero po ocenie rośliny przez Sprout.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Odłożone wyniki",
+          "text": "W herbarzu Hermiona znajduje opis dawnych prób: pełna dawka była skuteczna, ale nie sprawdzono, czy mniejsza pozwoli roślinie przeżyć. Sprout przyznaje, że wcześniejszą hodowlę utraciła przez pośpiech, dlatego nie chce powtórzyć błędu.",
+          "choices": [
+            {
+              "title": "Przygotuj ostrożną próbę",
+              "desc": "Zbadaj, nie obiecuj wyniku",
+              "result": "Sprout zgadza się pobrać minimalną próbkę do oceny właściwości, bez podawania jej pacjentowi przed decyzją Pomfrey. Neville zapisuje warunki hodowli.",
+              "effects": {
+                "flags": [
+                  "q-seed-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Skup się na alternatywie",
+              "desc": "Bezpieczniejszy plan leczenia",
+              "result": "Pomfrey przygotowuje postępowanie zastępcze, a Sprout odnajduje drugie źródło materiału, które można dodatkowo zbadać bez niszczenia obecnej rośliny.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-seed-1"
+                ]
+              },
+              "text": "W herbarzu Hermiona znajduje opis dawnych prób: pełna dawka była skuteczna, ale nie sprawdzono, czy mniejsza pozwoli roślinie przeżyć. Sprout przyznaje, że wcześniejszą hodowlę utraciła przez pośpiech, dlatego nie chce powtórzyć błędu. Notatki Neville’a pozwalają odróżnić najmłodsze pędy od dojrzałego liścia; Hermiona potwierdza, że dawne próby nie rozpatrywały takiego pobrania."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "greenhouse",
+          "title": "Decyzja przed zbiorem",
+          "text": "Sprout ma już plan pielęgnacji, a Pomfrey przysłała informację o alternatywnym leczeniu. Neville spogląda na jeden dojrzały liść i pyta, czy należy podjąć ryzyko, skoro nie jest to jedyna możliwość. Ostateczne decyzje dotyczące leczenia podejmuje Pomfrey.",
+          "choices": [
+            {
+              "title": "Zachowaj roślinę",
+              "desc": "Wybierz dłuższe, ustalone leczenie",
+              "result": "Sprout nie pobiera liścia, a Pomfrey korzysta z alternatywy. Neville zapisuje obserwacje, dzięki którym przyszły zbiór będzie lepiej przygotowany.",
+              "next": "end:preserve"
+            },
+            {
+              "title": "Przekaż próbkę specjalistce",
+              "desc": "Pozwól Pomfrey ocenić możliwość",
+              "result": "Pomfrey przyjmuje próbkę do oceny i nie podaje jej bez odpowiedniego sprawdzenia. Sprout zostawia roślinę pod obserwacją.",
+              "next": "end:sample"
+            },
+            {
+              "title": "Zostaw decyzję obu nauczycielkom",
+              "desc": "Ustal wspólne kryterium",
+              "result": "Sprout i Pomfrey wspólnie ustalają granice pobierania materiału. Neville pilnuje warunków hodowli i nie musi sam ponosić odpowiedzialności.",
+              "next": "end:joint"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-seed-2"
+                ]
+              },
+              "text": "Sprout ma już plan pielęgnacji, a Pomfrey przysłała informację o alternatywnym leczeniu. Neville spogląda na jeden dojrzały liść i pyta, czy należy podjąć ryzyko, skoro nie jest to jedyna możliwość. Ostateczne decyzje dotyczące leczenia podejmuje Pomfrey. Próba potwierdza obecność poszukiwanej substancji, ale nie ustala przydatności dawki; Sprout proponuje przekazać wynik Pomfrey zamiast obiecywać szybkie leczenie."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "preserve",
+          "title": "Nowy pęd",
+          "text": "Roślina przyjmuje się i wypuszcza kolejny pęd. Pacjent korzysta z innego leczenia, a Sprout wpisuje wyniki hodowli do szkolnego rejestru.",
+          "effects": {
+            "mentor": {
+              "brant": 2
+            }
+          }
+        },
+        {
+          "id": "sample",
+          "title": "Próbka pod nadzorem",
+          "text": "Pomfrey zachowuje próbkę do dalszej oceny. Sprout obserwuje roślinę; żadna z osób nie obiecuje wyniku przed sprawdzeniem materiału.",
+          "effects": {
+            "points": 2
+          }
+        },
+        {
+          "id": "joint",
+          "title": "Dwie podpisane kartki",
+          "text": "Plan ma podpis obu nauczycielek. Neville dostaje własny rejestr obserwacji, a Pomfrey dostęp do ustalonych warunków ewentualnego przyszłego zbioru.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            },
+            "mentor": {
+              "brant": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-seed-1, q-seed-2."
+    },
+    {
+      "id": "recipe",
+      "title": "Błąd w recepturze",
+      "size": "medium",
+      "giver": "crewe",
+      "summary": "Snape oczekuje wyjaśnienia nieudanej mikstury, lecz błąd może tkwić w jego notatkach.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 2
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "dungeon",
+          "title": "Dwie wersje tablicy",
+          "text": "Snape stawia przed Tobą dwa kociołki z różnymi wynikami tego samego ćwiczenia. Ron twierdzi, że przepisał polecenie dokładnie. Na starej kartce nauczyciela widnieje inny znak niż na tablicy. Snape chce dowodu, nie wymówki.",
+          "choices": [
+            {
+              "title": "Porównaj zapis obu wersji",
+              "desc": "Zbierz dowód bez oskarżeń",
+              "result": "Różnica dotyczy kolejności dwóch etapów opisanych w notatkach. Spisujesz oba warianty, nie próbując ich odtwarzać bez nadzoru nauczyciela.",
+              "effects": {
+                "flags": [
+                  "q-recipe-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zapytaj Rona o przebieg",
+              "desc": "Ustal, co rzeczywiście zrobił",
+              "result": "Ron odtwarza kolejność czynności z pamięci i pokazuje zeszyt. Nie zgadza się, by jego notatkę uznano za dowód winy bez porównania tablicy.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Korekta sprzed lat",
+          "text": "Hermiona znajduje starsze wydanie podręcznika z tym samym błędem drukarskim. Z kolei nowsze wydanie zawiera poprawkę na końcu rozdziału. Snape mógł korzystać ze starszego tekstu, ale wciąż nie wiadomo, kto przepisał niepoprawne polecenie na tablicę.",
+          "choices": [
+            {
+              "title": "Przedstaw wydania obok siebie",
+              "desc": "Skup rozmowę na źródłach",
+              "result": "Hermiona zaznacza daty wydań i poprawkę wydawcy. Przygotowujesz krótkie zestawienie, które Snape może ocenić bez publicznej konfrontacji.",
+              "effects": {
+                "flags": [
+                  "q-recipe-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Zaproponuj kontrolę pod nadzorem",
+              "desc": "Nie rozstrzygaj w ciemno",
+              "result": "Snape zgadza się przeanalizować różnice podczas następnej lekcji. Ron oddaje próbkę, jej skład i wynik do oceny zamiast samodzielnie eksperymentować.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-recipe-1"
+                ]
+              },
+              "text": "Hermiona znajduje starsze wydanie podręcznika z tym samym błędem drukarskim. Z kolei nowsze wydanie zawiera poprawkę na końcu rozdziału. Snape mógł korzystać ze starszego tekstu, ale wciąż nie wiadomo, kto przepisał niepoprawne polecenie na tablicę. Porównanie kartek wskazuje, że starsza notatka profesora powtarza błąd wydawnictwa; Hermiona znajduje pieczątkę umożliwiającą ustalenie edycji."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "dungeon",
+          "title": "Kto poprawi ocenę",
+          "text": "Snape przygląda się źródłom i przyznaje, że tablica mogła wprowadzić uczniów w błąd, lecz nie chce urządzać publicznego sądu. Ron domaga się poprawienia oceny. Hermiona uważa, że także pozostali powinni otrzymać wyjaśnienie.",
+          "choices": [
+            {
+              "title": "Poproś o sprostowanie wszystkim",
+              "desc": "Wymagaj równych zasad",
+              "result": "Snape ogłasza, że wynik ćwiczenia oceniano według błędnego polecenia. Wprowadza poprawiony zapis i umożliwia każdemu ponowne zaliczenie.",
+              "next": "end:all"
+            },
+            {
+              "title": "Poproś o prywatną poprawkę",
+              "desc": "Pomóż Ronowi bez rozgłosu",
+              "result": "Snape przywraca Ronowi możliwość poprawy, ale nie omawia błędu przy całej klasie. Hermiona zachowuje kopię źródła dla pozostałych.",
+              "next": "end:ron"
+            },
+            {
+              "title": "Zostaw decyzję profesorowi",
+              "desc": "Przekaż dowody, nie wymuszaj wyroku",
+              "result": "Snape zabiera zestawienie i zapowiada kontrolę wszystkich prac. Ron chciał natychmiastowej poprawki, ale może teraz powołać się na udokumentowane źródło.",
+              "next": "end:review"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-recipe-2"
+                ]
+              },
+              "text": "Snape przygląda się źródłom i przyznaje, że tablica mogła wprowadzić uczniów w błąd, lecz nie chce urządzać publicznego sądu. Ron domaga się poprawienia oceny. Hermiona uważa, że także pozostali powinni otrzymać wyjaśnienie. Snape porównuje wydania, po czym odkłada starą kartkę. Ron dostrzega zmianę na tablicy i pyta, czy poprawka obejmie również jego wcześniejszą ocenę."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "all",
+          "title": "Poprawiona tablica",
+          "text": "Cała klasa otrzymuje nowe zasady i szansę na poprawę. Snape zachowuje dystans, lecz od tej pory sprawdza uwagi o wydaniach podręcznika.",
+          "effects": {
+            "mentor": {
+              "crewe": 1
+            },
+            "moral": {
+              "honesty": 2
+            }
+          }
+        },
+        {
+          "id": "ron",
+          "title": "Jedna poprawiona ocena",
+          "text": "Ron zalicza ćwiczenie ponownie i odzyskuje ocenę. Pozostali uczniowie nie dostają automatycznie tej szansy, a Hermiona pyta o ich sytuację.",
+          "effects": {
+            "moral": {
+              "loyalty": 1
+            }
+          }
+        },
+        {
+          "id": "review",
+          "title": "Zapis w rejestrze",
+          "text": "Profesor zapowiada przeliczenie ocen, choć nie podaje terminu. Dowód trafia do dokumentacji i nie może zostać pominięty bez wyjaśnienia.",
+          "effects": {
+            "mentor": {
+              "crewe": 2
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-recipe-1, q-recipe-2."
+    }
+  ]
+}

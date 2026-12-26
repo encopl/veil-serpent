@@ -1,0 +1,420 @@
+{
+  "package": 6,
+  "quests": [
+    {
+      "id": "memories",
+      "title": "Dwa różne wspomnienia",
+      "size": "medium",
+      "giver": "dumbledore",
+      "summary": "Dumbledore chce porównać sprzeczne relacje bez przedwczesnego wskazywania winnego.",
+      "start": {
+        "stageMin": 10,
+        "any": [
+          {
+            "quest": {
+              "id": "name",
+              "ending": "archive"
+            }
+          },
+          {
+            "quest": {
+              "id": "name",
+              "ending": "keep"
+            }
+          },
+          {
+            "quest": {
+              "id": "name",
+              "ending": "wait"
+            }
+          }
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Dwie kartki",
+          "text": "Dumbledore podaje Ci dwa opisy tego samego dawnego zdarzenia. W jednym strażnik przybywa przed zamknięciem przejścia, w drugim dopiero po nim. Obie kartki zachowano w szkolnym archiwum. Profesor pyta, czym różni się dowód od wspomnienia.",
+          "choices": [
+            {
+              "title": "Ułóż chronologię obu relacji",
+              "desc": "Zapisz ich sprzeczności",
+              "result": "Porządkujesz wskazane pory i miejsca, nie wybierając wiarygodniejszej kartki. Dumbledore prosi, aby zaznaczyć także informacje, których w ogóle nie podano.",
+              "effects": {
+                "flags": [
+                  "q-memories-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Sprawdź pochodzenie dokumentów",
+              "desc": "Najpierw oceń źródło",
+              "result": "Hermiona ustala, że oba teksty są odpisami, nie oryginałami. Dumbledore zaznacza, że brak oryginału nie dowodzi automatycznie fałszerstwa.",
+              "next": "s2"
+            },
+            {
+              "title": "Porównaj zapis z archiwum",
+              "desc": "Nie opieraj się wyłącznie na pamięci",
+              "result": "Hermiona wyciąga wcześniej zachowany zapis. Lupin rezygnuje z pytania o szczegóły, których nikt nie potrafi potwierdzić, i pozwala porównać obie wersje.",
+              "need": {
+                "quest": {
+                  "id": "name",
+                  "ending": "archive"
+                }
+              },
+              "effects": {
+                "mentor": {
+                  "rook": 1
+                },
+                "flags": [
+                  "q-memories-source"
+                ]
+              },
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Słowo o strażniku",
+          "text": "Binns odnajduje wykaz, który używa słowa strażnik jako określenia funkcji. Hermiona przypomina Twoje wcześniejsze badanie wymazanego napisu. Okazuje się, że obie relacje mogą dotyczyć różnych osób, lecz nadal nie ma potwierdzenia ich tożsamości.",
+          "choices": [
+            {
+              "title": "Zapisz kilka hipotez",
+              "desc": "Nie przypisuj imion bez źródeł",
+              "result": "Hermiona tworzy trzy możliwe wyjaśnienia i dopisuje, co mogłoby je obalić. Nie wpisuje żadnego imienia do pustej rubryki.",
+              "effects": {
+                "flags": [
+                  "q-memories-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Szukaj niezależnego świadectwa",
+              "desc": "Nie rozstrzygaj sporu z dwóch odpisów",
+              "result": "Binns otwiera dodatkowy katalog. Nie ma w nim rozstrzygającego źródła, ale zapamiętuje brakujące daty i miejsca.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-memories-source"
+                ]
+              },
+              "text": "Binns odnajduje wykaz, który używa słowa strażnik jako określenia funkcji. Hermiona przypomina Twoje wcześniejsze badanie wymazanego napisu. Okazuje się, że obie relacje mogą dotyczyć różnych osób, lecz nadal nie ma potwierdzenia ich tożsamości. Dokument z archiwum pozostaje dostępny do porównania, ale nadal nie ujawnia tożsamości Głosu."
+            },
+            {
+              "when": {
+                "flagsAll": [
+                  "q-memories-1"
+                ]
+              },
+              "text": "Binns odnajduje wykaz, który używa słowa strażnik jako określenia funkcji. Hermiona przypomina Twoje wcześniejsze badanie wymazanego napisu. Okazuje się, że obie relacje mogą dotyczyć różnych osób, lecz nadal nie ma potwierdzenia ich tożsamości. Chronologia ujawnia lukę między opisami. Binns wyjaśnia, że w tym okresie tytuł strażnika mógł przechodzić na inną osobę; nadal nie daje to jednej odpowiedzi."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "hall",
+          "title": "Nie taka odpowiedź",
+          "text": "Dumbledore pyta, co zmieniłoby Twoją ocenę dwóch dokumentów. Nie oczekuje wskazania tajemniczej osoby; bardziej interesuje go, czy przyjmiesz możliwość błędu własnej teorii. Przed Tobą leżą notatki i niepełny zapis z kamienia.",
+          "choices": [
+            {
+              "title": "Przekaż hipotezy do dalszych badań",
+              "desc": "Otwarta odpowiedź",
+              "result": "Profesor przyjmuje kopię wraz z ograniczeniami. Hermiona otrzymuje zgodę na kontynuowanie kwerendy według zapisanych pytań.",
+              "next": "end:open"
+            },
+            {
+              "title": "Zachowaj własną ostrożną teorię",
+              "desc": "Prywatna, sprawdzalna hipoteza",
+              "result": "Dumbledore pozwala Ci zachować kopię i prosi, by nie odrzucać źródeł tylko dlatego, że przeczą Twojej teorii.",
+              "next": "end:private"
+            },
+            {
+              "title": "Odłóż ocenę do nowych dowodów",
+              "desc": "Nie wybieraj wersji na siłę",
+              "result": "Profesor przyjmuje brak rozstrzygnięcia i zapisuje, które dokumenty będą potrzebne. Nie zmienia dotychczasowych zabezpieczeń zamku.",
+              "next": "end:wait"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-memories-2"
+                ]
+              },
+              "text": "Dumbledore pyta, co zmieniłoby Twoją ocenę dwóch dokumentów. Nie oczekuje wskazania tajemniczej osoby; bardziej interesuje go, czy przyjmiesz możliwość błędu własnej teorii. Przed Tobą leżą notatki i niepełny zapis z kamienia. Dumbledore ogląda listę hipotez i zauważa, że ich największą zaletą jest możliwość sprawdzenia. Nadal nie wiadomo, kto pukał za pieczęcią ani kim jest Głos."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "open",
+          "title": "Trzy miejsca na odpowiedź",
+          "text": "Dumbledore przekazuje hipotezy do archiwum, każdą z osobnym ograniczeniem. W rejestrze nie pojawia się nowe imię ani ostateczna teoria.",
+          "effects": {
+            "points": 3
+          }
+        },
+        {
+          "id": "private",
+          "title": "Notatka w kieszeni",
+          "text": "Zachowujesz własny szkic hipotezy bez uznawania go za fakt. Dumbledore proponuje wrócić do rozmowy, gdy znajdziesz niezależny dowód.",
+          "effects": {
+            "moral": {
+              "ambition": 1
+            }
+          }
+        },
+        {
+          "id": "wait",
+          "title": "Puste miejsce",
+          "text": "Dwie relacje zostają zachowane obok siebie. Nie powstaje oficjalna odpowiedź, a zabezpieczenia pieczęci pozostają bez zmian.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-memories-1, q-memories-source, q-memories-2."
+    },
+    {
+      "id": "rat",
+      "title": "Zaginiony Parszywek",
+      "size": "short",
+      "giver": "ron",
+      "summary": "Ron szuka Parszywka, który zniknął podczas przerwy.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 0
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Zaginiony Parszywek",
+          "text": "Ron jest pewien, że Parszywek został pod ławką. Fred podaje mu kartkę z rysunkiem szczura w koronie, po czym odsuwa talerz. Zwierzę znajdujesz przy zwiniętym szalu Lavender; wygląda na to, że samo znalazło sobie ciepłe miejsce, a Lavender nie wie, że tam weszło.",
+          "choices": [
+            {
+              "title": "Oddaj Parszywka Ronowi po cichu",
+              "desc": "Nie rób przedstawienia",
+              "result": "Ron ostrożnie zabiera szczura, a Lavender odzyskuje szal bez publicznego zamieszania. Fred odkłada kartkę, zanim ktoś ją zauważy.",
+              "next": "end:quiet"
+            },
+            {
+              "title": "Wyjaśnij Ronowi i Lavender sytuację",
+              "desc": "Nie przypisuj nikomu winy",
+              "result": "Ron słucha wyjaśnienia i dziękuje Lavender za nieświadome udostępnienie ciepłego miejsca. Fred rysuje kolejną koronę, tym razem na własnej kartce.",
+              "next": "end:open"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "quiet",
+          "title": "Szal rozłożony",
+          "text": "Parszywek wraca do Rona, a Lavender nie musi tłumaczyć się przy stole. Fred i George tracą okazję do dłuższego żartu.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "open",
+          "title": "Bez oskarżeń",
+          "text": "Ron przeprasza za wcześniejsze podejrzenia, a Lavender sprawdza szal przed odłożeniem. Szczur powraca do swojej zwykłej drzemki.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    },
+    {
+      "id": "letter",
+      "title": "List, którego nie wysłano",
+      "size": "short",
+      "giver": "harry",
+      "summary": "Harry chce odzyskać prywatny list przypadkiem pozostawiony w szkolnych materiałach.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 0
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "library",
+          "title": "List, którego nie wysłano",
+          "text": "Harry szuka koperty bez adresu, która przypadkiem trafiła między zwracane notatki. Pince wskazuje dwa podobne stosy. Jedna koperta leży otwarta, druga zaklejona. Harry prosi, żeby nie czytać treści tylko po to, aby szybciej znaleźć właściwą.",
+          "choices": [
+            {
+              "title": "Oddaj Harry’emu obie do rozpoznania",
+              "desc": "Bez czytania cudzej korespondencji",
+              "result": "Harry sprawdza własne pismo na zewnętrznej stronie koperty. Drugą oddaje bibliotekarce do osobnego rejestru rzeczy znalezionych.",
+              "next": "end:privacy"
+            },
+            {
+              "title": "Poproś Pince o rejestr",
+              "desc": "Ustal pochodzenie bez naruszania treści",
+              "result": "Pince rozpoznaje datę zwrotu notatek i przekazuje kopertę Harry’emu. Drugą zabezpiecza, nie pokazując zawartości nikomu przy regale.",
+              "next": "end:record"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "privacy",
+          "title": "Koperta bez pytań",
+          "text": "Harry odzyskuje list i chowa go, nie wyjaśniając przeznaczenia. Druga koperta pozostaje w punkcie rzeczy znalezionych.",
+          "effects": {
+            "moral": {
+              "loyalty": 1
+            }
+          }
+        },
+        {
+          "id": "record",
+          "title": "Własność potwierdzona",
+          "text": "Bibliotekarka zapisuje zwrot bez podawania treści korespondencji. Harry odzyskuje własną kopertę i nie musi podpisywać wyjaśnienia.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    },
+    {
+      "id": "creature",
+      "title": "Nieproszony gość",
+      "size": "short",
+      "giver": "hagrid",
+      "summary": "Hagrid prosi o znalezienie bezpiecznego miejsca dla magicznego stworzenia.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 1
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "court",
+          "title": "Nieproszony gość",
+          "text": "Hagrid pokazuje Ci kosz z przykrytą klapką. W środku znajduje się małe, zdenerwowane stworzenie, które przywędrowało na dziedziniec. Hagrid chce przenieść je z dala od hałasu; uczniowie obawiają się jednak, że kosz zostanie postawiony w przejściu.",
+          "choices": [
+            {
+              "title": "Pomóż odgrodzić przejście",
+              "desc": "Ustal bezpieczne miejsce z Hagridem",
+              "result": "Hagrid wyznacza spokojny kąt i odsuwa zainteresowanych uczniów. Stworzenie pozostaje pod jego opieką, bez dodatkowych prób dotykania.",
+              "next": "end:court"
+            },
+            {
+              "title": "Poproś o miejsce w szklarni",
+              "desc": "Uzgodnij warunki ze Sprout",
+              "result": "Sprout ocenia, czy można wydzielić spokojną przestrzeń, a Hagrid przenosi kosz dopiero po uzyskaniu zgody. Uczniowie nie muszą zbliżać się do zwierzęcia.",
+              "next": "end:greenhouse"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "court",
+          "title": "Cichy kąt",
+          "text": "Kosz stoi w miejscu niedostępnym dla przypadkowych przechodniów. Hagrid monitoruje stworzenie, a uczniowie korzystają z dziedzińca bez obaw.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "greenhouse",
+          "title": "Uzgodniona opieka",
+          "text": "Sprout i Hagrid dzielą zadania związane z miejscem oraz opieką. Zwierzę nie staje się szkolną atrakcją ani problemem innych uczniów.",
+          "effects": {
+            "points": 2
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    },
+    {
+      "id": "chess",
+      "title": "Szachowa zniewaga",
+      "size": "short",
+      "giver": "ron",
+      "summary": "Ron chce rozstrzygnąć spór o uczciwość partii czarodziejskich szachów.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 1
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Szachowa zniewaga",
+          "text": "Ron wskazuje figurę, którą Seamus przesunął, jak twierdzi, o jedno pole za daleko. Figury kłócą się równie głośno jak gracze. Dean przypomina, że nikt nie zapisał poprzedniego ruchu, więc nie można bezspornie ustalić, kto ma rację.",
+          "choices": [
+            {
+              "title": "Zaproponuj powtórzenie pozycji",
+              "desc": "Ustal punkt, co do którego są zgodni",
+              "result": "Ron i Seamus odtwarzają ostatnią pozycję, którą obaj pamiętają. Co do spornego ruchu nie uznają żadnej z wersji za udowodnioną.",
+              "next": "end:retry"
+            },
+            {
+              "title": "Zaproponuj remis i nową partię",
+              "desc": "Nie przypisuj oszustwa bez dowodu",
+              "result": "Dean zapisuje remis. Ron marudzi przez chwilę, lecz zgadza się na rejestrowanie ruchów przy następnej partii.",
+              "next": "end:draw"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "retry",
+          "title": "Powtórzony ruch",
+          "text": "Partia zostaje wznowiona z uzgodnionego miejsca. Figury nadal komentują każdy ruch, ale nie ma już sporu o wcześniejszą pozycję.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "draw",
+          "title": "Nowa plansza",
+          "text": "Ron przyjmuje remis i rozpoczyna nową partię. Seamus zapisuje ruchy, a Dean odkłada kartkę z wynikiem obu spotkań.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    }
+  ]
+}
