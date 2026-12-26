@@ -3,6 +3,7 @@ import {CONTROL,STATUS,applyStatus,cure,tick,validateStatuses,type Status,type S
 import {ENEMIES,INTENTS,SPELL_TAG,type EnemyId,type Intent} from './enemies';
 import {chooseIntent,forbidden,hash} from './enemyAI';
 import {encounterEnemy,encounterWon} from './encounters';
+import {questFightDone} from './quests';
 import {darkUsed} from './darkArts';
 import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} from './engine';
 import {combatReady,hasTalent,mendPower} from './talents';
@@ -183,12 +184,12 @@ function enemyTurn(q:Player,c:Combat,a:BattleAction,turn:Turn,fresh:Status[],say
 }
 function survive(q:Player,c:Combat,say:(t:string)=>void){if(!hasTalent(q,'unbroken')||c.once!.includes('unbroken'))return false;c.once!.push('unbroken');q.hp=1;say('Nie padasz. Jeszcze nie teraz.');return true}
 function lose(p:Player,q:Player){
- note(q,'Porażka. Nauczyciele sprowadzili Cię do komnaty.');q.location='dorm';q.hp=Math.ceil(maxHP(q)/2);q.mana=Math.max(q.mana,Math.ceil(maxMana(q)/2));q.combat=null;step(q);return settle(p,q);
+ note(q,'Porażka. Nauczyciele sprowadzili Cię do komnaty.');q.location='dorm';q.hp=Math.ceil(maxHP(q)/2);q.mana=Math.max(q.mana,Math.ceil(maxMana(q)/2));questFightDone(q,q.combat?.encounter,false);q.combat=null;step(q);return settle(p,q);
 }
 function flee(p:Player,q:Player){
  const c=q.combat!,e=ENEMIES[c.kind],free=e.tier===1||c.far||!!(c.foe!.root||c.foe!.stun||c.foe!.slow);
  if(!free){q.hp-=Math.floor(incoming(q)/2);if(q.hp<=0)return lose(p,q)}
- note(q,(e.tier===1?'Poddano pojedynek: ':'Wycofano się ze starcia: ')+e.name+'.');q.combat=null;step(q);return settle(p,q);
+ note(q,(e.tier===1?'Poddano pojedynek: ':'Wycofano się ze starcia: ')+e.name+'.');questFightDone(q,c.encounter,false);q.combat=null;step(q);return settle(p,q);
 }
 function win(p:Player,q:Player):Player{
  const c=q.combat!;encounterWon(q,c.kind,c.encounter);

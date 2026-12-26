@@ -1,10 +1,11 @@
-import React,{useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {ATTRS,HOUSES,LOCATIONS,NPCS,SPELLS,type Location} from './data';
 import {DAY,MONTHS,PERIODS,WEEKDAYS,YEAR,calendar,periodsLabel,slotLabel} from './calendar';
 import {EXAM_IDS,PRACTICAL_SETS,SUBJECTS,SUBJECT_IDS,THEORY_SETS,TIMETABLE,type ExamId,type SubjectId} from './curriculum';
 import {EXAM_NAMES,LESSONS_PER_SUBJECT,programBlocked,secondTerm,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,drillMana,examSession,gradeOf,lessonMana,studyGain,lessonNow,missedLessons,nextExamTime,nextLessonTime,partnerOf,practiceNeed,progress,repeatGain,schoolOf,type Report} from './education';
 import {FINALS,cupShare,cupTable} from './cup';
 import {MentorList,SceneList} from './TermScreen';
+import {QuestList} from './QuestScreen';
 import {schoolStatus} from './school';
 import type {Player} from './engine';
 type Props={p:Player;run:(action:string)=>void;go:(l:Location)=>void};
@@ -15,7 +16,8 @@ function Action({p,run,action,title,desc}:{p:Player;run:(a:string)=>void;action:
  return <button className="choice" disabled={why!==null} onClick={()=>run(action)}><span><b>{title}</b><small>{desc}</small>{why&&<small className="why">{why}</small>}</span><i>›</i></button>;
 }
 export function SchoolReport({report,run}:{report:Report|null|undefined;run:(a:string)=>void}){
- return report?<article className="school-event report" role="status"><h3>{report.title}</h3>{report.lines.map((l,i)=><p key={i}>{l}</p>)}<button className="secondary" onClick={()=>run('school:dismiss')}>Rozumiem</button></article>:null;
+ const box=useRef<HTMLElement>(null);useEffect(()=>{box.current?.scrollIntoView({block:'nearest'})},[report]);
+ return report?<article ref={box} className="school-event report" role="status"><h3>{report.title}</h3>{report.lines.map((l,i)=><p key={i}>{l}</p>)}<button className="secondary" onClick={()=>run('school:dismiss')}>Rozumiem</button></article>:null;
 }
 /** Trwająca lekcja albo egzamin. Zajmuje całą treść ekranu, podobnie jak pojedynek. */
 export function SchoolActivity({p,run}:Omit<Props,'go'>){
@@ -54,7 +56,7 @@ export function SchoolScreen({p,run,go}:Props){
    {now&&!programBlocked(p,now)&&<><Action p={p} run={run} action={'school:lesson:'+now} title={'Weź udział: '+SUBJECTS[now].name} desc={SUBJECTS[now].lessons[s.subjects[now].lessons].title+' · 1 pora dnia'}/>{p.stage>=1&&goTo(SUBJECTS[now].location)}</>}
    <Action p={p} run={run} action="school:wait" title="Poczekaj" desc="Mija 1 pora dnia, bez odpoczynku i nagród"/>
    {!secondTerm(p.time)&&blocked(p,'school:wait:term')===null&&<Action p={p} run={run} action="school:wait:term" title="Przejdź do drugiego semestru" desc="Czas płynie do lutego, bez nagród i odpoczynku"/>}
-   <SceneList p={p} go={go}/>
+   <SceneList p={p} go={go}/><QuestList p={p} go={go}/>
    <h3>Najbliższe terminy</h3>
    {SUBJECT_IDS.filter(id=>!programBlocked(p,id)&&nextLessonTime(p.time,id)!==p.time).sort((a,b)=>nextLessonTime(p.time,a)-nextLessonTime(p.time,b)).slice(0,3).map(id=>{const t=nextLessonTime(p.time,id);return <Action key={id} p={p} run={run} action={'school:wait:'+id} title={SUBJECTS[id].name+' · '+slotLabel(t)} desc={'Poczekaj do zajęć · '+periodsLabel(t-p.time)}/>})}
    {exam!==p.time&&<Action p={p} run={run} action="school:wait:exam" title={'Sesja egzaminów · '+slotLabel(exam)} desc={'Poczekaj do sesji · '+periodsLabel(exam-p.time)}/>}

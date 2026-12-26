@@ -39,6 +39,8 @@ export const MENTORS:Record<MentorId,Mentor>={
 };
 const today=(p:Player)=>Math.floor(p.time/DAY)+1;
 export const mentorOf=(p:Player,id:MentorId):MentorRecord=>p.mentors?.[id]??{trust:0,tasks:0,pupil:false,talked:0,trained:0};
+/** Zaufanie zdobyte poza rozmowami, np. w wydarzeniach i questach. */
+export function addTrust(q:Player,id:MentorId,v:number){((q.mentors??={})[id]??={trust:0,tasks:0,pupil:false,talked:0,trained:0}).trust+=v}
 export const pupilOf=(p:Player)=>MENTOR_IDS.filter(id=>mentorOf(p,id).pupil);
 export const mentorPlace=(id:MentorId):Location=>SUBJECTS[MENTORS[id].subject].location;
 /** Zaufanie: obecność na lekcjach, charakter, podejrzenia i wspólna historia. Dom nie ma znaczenia. */

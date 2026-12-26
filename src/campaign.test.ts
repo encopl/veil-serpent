@@ -14,6 +14,7 @@ import {earnedPoints,type SpecId} from './specializations';
 import {schoolStatus} from './school';
 import {thinking} from './combatSim';
 import type {SpellId} from './data';
+import {choiceVisible,questBlocked,questScene,questsWith} from './quests';
 /** Cały rok rozegrany wyłącznie przez publiczne akcje, bez wstrzykiwania stanu. */
 function year(house:House,style:{attr:Attribute;specs:readonly SpecId[]}){
  let p:Player=createPlayer({name:'Kampania '+house,portrait:0,house,origin:'ordinary',wand:'ash',trait:style.attr});
@@ -31,6 +32,7 @@ function year(house:House,style:{attr:Attribute;specs:readonly SpecId[]}){
   if((['practical','theory'] as const).some(e=>(schoolOf(p).exams[e].best??0)<70&&go('school:exam:'+e,'hall')))continue;
   if(story.some(([s,l])=>go(s,l)))continue;
   const scene=openScenes(p).find(id=>{const q=move(p,termScene(id)!.location);const n=[0,1,2].find(k=>sceneBlocked(q,'sc:'+id+':'+k)===null);return n!==undefined&&go('sc:'+id+':'+n,termScene(id)!.location)});if(scene)continue;
+  const quest=[...questsWith(p,'active'),...questsWith(p,'available')].find(q=>{const s=questScene(p,q)!,at=move(p,s.location),n=s.choices.findIndex((c,i)=>choiceVisible(p,c)&&!c.fight&&questBlocked(at,'q:'+q.id+':'+s.id+':'+i)===null);return n>=0&&go('q:'+q.id+':'+s.id+':'+n,s.location)});if(quest)continue;
   const enc=ENCOUNTER_IDS.find(id=>{if(doneEncounter(p,id))return false;const at=ENCOUNTERS[id].location,q=move(p,at);const k=['0','1','fight'].find(x=>encounterBlocked(q,'enc:'+id+':'+x)===null&&(x!=='fight'||p.hp>maxHP(p)*.8));return k!==undefined&&go('enc:'+id+':'+k,at)});if(enc){duel();continue}
   if(p.hp>maxHP(p)*.9&&tournamentBlocked(move(p,'court'))===null){go('tour:fight','court');duel();continue}
   if(MENTOR_IDS.some(id=>['task','ask','talk'].some(v=>mentorBlocked(move(p,mentorPlace(id)),'mentor:'+id+':'+v)===null&&go('mentor:'+id+':'+v,mentorPlace(id)))))continue;
@@ -45,8 +47,8 @@ const STYLES:Record<House,{attr:Attribute;specs:readonly SpecId[]}>={veyr:{attr:
 describe('0.4 pełny rok bez wstrzykiwania stanu',()=>{
  it.each(Object.keys(HOUSES) as House[])('dom %s kończy cały rok i całą treść',h=>{
   const p=year(h,STYLES[h]),s=schoolOf(p);
-  if(process.env.CAMPAIGN)process.stderr.write('\n'+[h,'poziom '+p.level,'punkty domu '+schoolStatus(p).housePoints,'Puchar '+s.cup?.contribution+' '+s.cup?.won,'talenty '+p.path?.talents.length+' ('+earnedPoints(p)+' pkt)','zaklęcia '+Object.keys(p.spells).length,'turniej '+roundOf(p),'mentorzy '+pupilOf(p),'sceny '+p.flags.filter(f=>f.startsWith('sc:')).length,'spotkania '+ENCOUNTER_IDS.filter(i=>doneEncounter(p,i)).length,'egzaminy '+s.exams.theory.best+'/'+s.exams.practical.best].join(' | ')+'\n');
+  if(process.env.CAMPAIGN)process.stderr.write('\n'+[h,'poziom '+p.level,'punkty domu '+schoolStatus(p).housePoints,'Puchar '+s.cup?.contribution+' '+s.cup?.won,'talenty '+p.path?.talents.length+' ('+earnedPoints(p)+' pkt)','zaklęcia '+Object.keys(p.spells).length,'turniej '+roundOf(p),'mentorzy '+pupilOf(p),'sceny '+p.flags.filter(f=>f.startsWith('sc:')).length,'questy '+questsWith(p,'finished').length,'spotkania '+ENCOUNTER_IDS.filter(i=>doneEncounter(p,i)).length,'egzaminy '+s.exams.theory.best+'/'+s.exams.practical.best].join(' | ')+'\n');
   expect(p.stage).toBe(10);expect(SUBJECT_IDS.reduce((n,i)=>n+s.subjects[i].lessons,0)).toBe(30);expect(p.flags).toContain('knot-done');expect(pupilOf(p).length).toBeGreaterThan(0);expect(s.exams.theory.best).toBeGreaterThanOrEqual(50);expect(s.exams.practical.best).toBeGreaterThanOrEqual(50);
-  expect(p.flags.filter(f=>f.startsWith('sc:')).length).toBeGreaterThanOrEqual(15);expect(s.cup).not.toBeNull();expect(Math.floor(p.time/DAY)).toBeGreaterThanOrEqual(YEAR/DAY);
+  expect(p.flags.filter(f=>f.startsWith('sc:')).length).toBeGreaterThanOrEqual(15);expect(questsWith(p,'finished').length).toBeGreaterThanOrEqual(25);expect(s.cup).not.toBeNull();expect(Math.floor(p.time/DAY)).toBeGreaterThanOrEqual(YEAR/DAY);
  });
 });
