@@ -12,6 +12,8 @@ const MEANWHILE=', a do tego czasu lekcje, zaklęcia i cudze sprawy';
 export type ChapterStep={title:string;/** Najbliższy krok albo null, gdy historia roku jest domknięta. */next:string|null};
 export function chapterStep(p:Player):ChapterStep|null{
  const year=yearOf(p);if(year===1)return null;
+ // Czwarty rok nie ma jeszcze własnych rozdziałów.
+ if(year===4)return {title:'Rok IV · Nowy semestr',next:null};
  const {chapters,after}=YEARS[year],at=chapters.findIndex(([id])=>questRecord(p,id)?.step!==null);if(at<0)return {title:after,next:null};
  const [id,name]=chapters[at],q=questOf(id)!;if(!['active','available'].includes(questStatus(p,q)))return {title:chapters[0][1],next:at?'czekaj na luty'+MEANWHILE:null};
  const s=questScene(p,q)!,later=sceneLater(p,s);return {title:name,next:later?later.charAt(0).toLowerCase()+later.slice(1).replace(/\.$/,'')+MEANWHILE:s.title+' ('+LOCATIONS[s.location].name+')'};

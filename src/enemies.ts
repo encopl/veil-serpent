@@ -2,14 +2,14 @@ import type {Status} from './combatEffects';
 import type {SpellId} from './data';
 export type Tag='impact'|'fire'|'water'|'ice'|'cut'|'mind'|'dark'|'charm';
 export const TAGS:Record<Tag,string>={impact:'uderzenie',fire:'ogień',water:'woda',ice:'lód',cut:'cięcie',mind:'umysł',dark:'klątwy',charm:'uroki'};
-export const SPELL_TAG:Partial<Record<SpellId,Tag>>={spark:'impact',bind:'charm',silence:'mind',dispel:'charm',flame:'fire',levitate:'impact',veil:'dark',accio:'charm',petrify:'charm',impede:'charm',confundo:'mind',reducto:'impact',diffindo:'cut',aguamenti:'water',glacius:'ice',tickle:'charm',expulso:'impact',flagrate:'fire',riddikulus:'charm',depulso:'impact',relashio:'charm',incarcerous:'charm',avis:'charm'};
+export const SPELL_TAG:Partial<Record<SpellId,Tag>>={spark:'impact',bind:'charm',silence:'mind',dispel:'charm',flame:'fire',levitate:'impact',veil:'dark',accio:'charm',petrify:'charm',impede:'charm',confundo:'mind',reducto:'impact',diffindo:'cut',aguamenti:'water',glacius:'ice',tickle:'charm',expulso:'impact',flagrate:'fire',riddikulus:'charm',depulso:'impact',relashio:'charm',incarcerous:'charm',avis:'charm',bombarda:'impact',oppugno:'charm',piertotum:'impact'};
 export const INTENTS=['strike','charge','guard','counter','curse','mend','close'] as const;
 export type Intent=typeof INTENTS[number];
 export const INTENT_INFO:Record<Intent,{name:string;tip:string}>={
  strike:{name:'Szybki atak',tip:'Unik omija go w całości.'},charge:{name:'Potężny impuls',tip:'Przerwij go, osłoń się albo zmniejsz unikiem o połowę.'},guard:{name:'Osłona',tip:'Zatrzymuje połowę obrażeń. Przebija ją Finite Incantatem i Reducto.'},
  counter:{name:'Kontrzaklęcie',tip:'Odbije zaklęcie ofensywne. Wykorzystaj turę na coś innego.'},curse:{name:'Urok',tip:'Nałoży efekt. Pomaga osłona, unik lub przerwanie.'},mend:{name:'Leczenie',tip:'Odzyska zdrowie, jeśli mu nie przerwiesz.'},close:{name:'Skraca dystans',tip:'Zaraz będzie w zwarciu. Impedimenta go zatrzyma.'}
 };
-export const ENEMY_IDS=['duel','cato','linnea','perrin','armour','shadow','boggart','snare','books','acromantula','echo','sentinel','ginny','cedric','hermione','cho','fred','harry'] as const;
+export const ENEMY_IDS=['duel','cato','linnea','perrin','armour','shadow','boggart','snare','books','acromantula','echo','sentinel','ginny','cedric','hermione','cho','fred','harry','ron','luna','neville','lupin'] as const;
 export type EnemyId=typeof ENEMY_IDS[number];
 export type Enemy={
  name:string;tier:1|2|3;desc:string;opening:string;hp:number;strike:number;charge:number;speed:number;
@@ -41,6 +41,10 @@ export const ENEMIES:Record<EnemyId,Enemy>={
  cho:{name:'Cho Chang',tier:1,desc:'Trzyma dystans i czeka na Twój błąd. Szuka go jak znicza.',opening:'Cho kłania się i od razu cofa się o trzy kroki.',hp:50,strike:9,charge:15,speed:13,far:true,wits:2,moves:{strike:4,charge:3,counter:2,curse:1},first:'counter',curse:'slow',weak:['charm'],resist:['impact'],immune:[]},
  fred:{name:'Fred Weasley',tier:1,desc:'Nigdy nie wiadomo, co będzie dalej. On też nie wie.',opening:'Fred kłania się publiczności, a dopiero potem Tobie.',hp:56,strike:9,charge:15,speed:10,wits:1,moves:{strike:3,charge:2,curse:4,guard:1,mend:1},first:'curse',curse:'confuse',weak:['water'],resist:['fire'],immune:['confuse']},
  harry:{name:'Harry Potter',tier:1,desc:'Myśli w ruchu i nie odpuszcza. Najczęściej próbuje Cię rozbroić.',opening:'Harry poprawia okulary. „Bez taryfy ulgowej?”',hp:58,strike:8,charge:13,speed:12,wits:2,moves:{strike:4,charge:3,counter:1,guard:2,curse:1},first:'strike',curse:'disarm',weak:['mind','ice'],resist:['water'],immune:[]},
+ ron:{name:'Ron Weasley',tier:1,desc:'Gra jak w szachy: poświęca pionka, żeby dostać króla.',opening:'Ron kłania się i mruczy: „Szach”.',hp:56,strike:9,charge:17,speed:10,wits:2,moves:{strike:3,charge:4,guard:3},first:'guard',weak:['mind','water'],resist:['impact'],immune:[]},
+ luna:{name:'Luna Lovegood',tier:1,desc:'Patrzy obok Ciebie i trafia dokładnie w Ciebie.',opening:'Luna kłania się najpierw komuś, kogo nie widać.',hp:58,strike:9,charge:14,speed:13,far:true,wits:2,moves:{strike:3,charge:2,curse:4,counter:2,mend:1},first:'curse',curse:'confuse',weak:['impact'],resist:['mind'],immune:['confuse']},
+ neville:{name:'Neville Longbottom',tier:1,desc:'Stoi mocno jak drzewo. Im dłużej trwa walka, tym lepiej dla niego.',opening:'Neville bierze głęboki oddech i nie cofa się ani o krok.',hp:68,strike:9,charge:15,speed:8,wits:2,moves:{strike:4,charge:3,guard:3,mend:2,curse:1},first:'guard',curse:'root',weak:['fire','ice'],resist:['charm'],immune:['slow']},
+ lupin:{name:'Profesor Lupin',tier:1,desc:'Walczy uprzejmie i widzi wszystko, co już było. Zaskocz go.',opening:'Lupin odkłada płaszcz na ławkę. „Tym razem bez podpowiedzi”.',hp:70,strike:9,charge:15,speed:12,wits:3,moves:{strike:3,charge:3,counter:3,guard:2,curse:2},first:'counter',curse:'disarm',weak:['dark','cut'],resist:['mind'],immune:['stun']},
  sentinel:{name:'Strażnik Drugiej Pieczęci',tier:3,desc:'Trzy oblicza: Kamień, Zwierciadło, Żar i Szron. Każde wymaga innej odpowiedzi.',opening:'Posąg otwiera oczy. „Kto pyta, ten odpowiada”.',hp:45,shell:12,strike:9,charge:14,speed:6,wits:2,moves:{strike:4,charge:3,guard:1,curse:2},first:'strike',curse:'slow',weak:[],resist:['mind'],immune:['disarm','confuse']}
 };
 /** Oblicza bossa wynikają z jego zdrowia. */

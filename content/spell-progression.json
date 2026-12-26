@@ -521,6 +521,112 @@
         "ward": 70,
         "impervius": 40
       }
+    },
+    "ascendio": {
+      "yearMin": 4,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 16,
+      "mastery": {
+        "levitate": 60
+      }
+    },
+    "bombarda": {
+      "yearMin": 4,
+      "monthFrom": 1,
+      "subject": "defence",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 17,
+      "mastery": {
+        "reducto": 50
+      }
+    },
+    "anapneo": {
+      "yearMin": 4,
+      "monthFrom": 1,
+      "subject": "potions",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 16,
+      "mastery": {
+        "mend": 60
+      }
+    },
+    "prior": {
+      "yearMin": 4,
+      "monthFrom": 2,
+      "subject": "charms",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 17,
+      "mastery": {
+        "revelio": 30
+      }
+    },
+    "orchideus": {
+      "yearMin": 4,
+      "monthFrom": 2,
+      "subject": "transfiguration",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 16,
+      "mastery": {
+        "avis": 30
+      }
+    },
+    "oppugno": {
+      "yearMin": 4,
+      "monthFrom": 5,
+      "subject": "charms",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 30,
+      "sessions": 3,
+      "levelMin": 17,
+      "mastery": {
+        "avis": 50
+      }
+    },
+    "maxima": {
+      "yearMin": 4,
+      "monthFrom": 5,
+      "subject": "defence",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 35,
+      "sessions": 5,
+      "levelMin": 18,
+      "mastery": {
+        "totalum": 40,
+        "ward": 80
+      }
+    },
+    "piertotum": {
+      "yearMin": 4,
+      "monthFrom": 7,
+      "subject": "transfiguration",
+      "lessons": 5,
+      "knowledge": 55,
+      "practice": 45,
+      "sessions": 5,
+      "levelMin": 18,
+      "mastery": {
+        "locomotor": 60,
+        "duro": 50
+      }
     }
   }
 }

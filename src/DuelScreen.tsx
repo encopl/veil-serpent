@@ -8,7 +8,7 @@ import {combatReady,hasTalent} from './talents';
 import {periodsLabel} from './calendar';
 import {NPC_ART,personArt} from './art';
 import type {Player} from './engine';
-const FACES:Partial<Record<string,string>>={duel:NPC_ART.dorian,ginny:personArt('ginny'),cedric:personArt('cedric'),hermione:personArt('hermione'),cho:personArt('cho'),fred:personArt('fred'),harry:personArt('harry')};
+const FACES:Partial<Record<string,string>>={duel:NPC_ART.dorian,ginny:personArt('ginny'),cedric:personArt('cedric'),hermione:personArt('hermione'),cho:personArt('cho'),fred:personArt('fred'),harry:personArt('harry'),ron:personArt('ron'),luna:personArt('luna'),neville:NPC_ART.mira,lupin:NPC_ART.warden};
 const GLYPH:Record<string,string>={duel:'⚔',cato:'⚔',linnea:'◇',perrin:'∞',armour:'♜',shadow:'◈',boggart:'☁',snare:'❦',books:'▤',acromantula:'✳',echo:'≋',sentinel:'♜'};
 const GROUPS=[['Ofensywa','Magia zakazana'],['Kontrola'],['Obrona','Leczenie','Użytkowe']] as const,GROUP_NAMES=['Atak','Kontrola','Obrona i wsparcie'];
 function Effects({of,side}:{of:Statuses|undefined;side:'foe'|'me'}){

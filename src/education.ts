@@ -106,7 +106,7 @@ export function examReadiness(p:Player,id:ExamId){
 export const lessonOf=(p:Player,a:{subject:SubjectId;lesson:number})=>lessonsIn(yearOf(p),a.subject)[a.lesson];
 export function hintedWrong(p:Player,a:ActiveLesson){const q=lessonOf(p,a).question;return p.attrs.mind>=5||hasTalent(p,'lecturer')?(q.correct===0?1:0):-1}
 export const partnerOf=(p:Player,a:ActiveLesson):Npc=>lessonOf(p,a).partner;
-const PRACTICE_NEED:Record<SchoolYear,readonly number[]>={1:[3,4,5,5,6],2:[5,6,6,7,7],3:[6,7,7,8,8]};
+const PRACTICE_NEED:Record<SchoolYear,readonly number[]>={1:[3,4,5,5,6],2:[5,6,6,7,7],3:[6,7,7,8,8],4:[7,8,8,9,9]};
 export const practiceNeed=(lesson:number,year:SchoolYear=1)=>PRACTICE_NEED[year][lesson];
 /** Dlaczego kolejna lekcja przedmiotu jest teraz poza programem. */
 export function programBlocked(p:Player,s:SubjectId){
@@ -120,7 +120,7 @@ const isSubject=(s:string|undefined):s is SubjectId=>(SUBJECT_IDS as readonly st
 const isExam=(s:string|undefined):s is ExamId=>(EXAM_IDS as readonly string[]).includes(s??'');
 const passed=(p:Player,id:ExamId)=>(schoolOf(p).exams[id].best??0)>=PASS;
 /** Czary, które Klub Pojedynków ćwiczy w danym roku. */
-const DUEL_CLUB:Record<SchoolYear,readonly SpellId[]>={1:['spark','ward','bind','dispel'],2:['depulso','impede','petrify','reducto'],3:['relashio','impervius','expulso','incarcerous']};
+const DUEL_CLUB:Record<SchoolYear,readonly SpellId[]>={1:['spark','ward','bind','dispel'],2:['depulso','impede','petrify','reducto'],3:['relashio','impervius','expulso','incarcerous'],4:['avis','duro','totalum','bombarda']};
 /** Seminaria odbywają się raz w roku. */
 export const seminarFlag=(p:Player,id:string)=>'seminar-'+id+(yearOf(p)>1?'-'+yearOf(p):'');
 

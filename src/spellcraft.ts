@@ -13,7 +13,7 @@ import {busy,clamp,note,step,xp,type Player} from './engine';
 /** Czary, które działają pod okiem nauczyciela, zanim postać je pozna: na szkolnych pojedynkach i przed komisją. */
 export const SUPERVISED:readonly SpellId[]=['spark','ward'];
 export type SpellRule={yearMin:SchoolYear;monthFrom:number;subject:SubjectId;lessons:number;knowledge:number;practice:number;sessions:number;levelMin:number;mastery:Partial<Record<SpellId,number>>;requiresPassedPracticalExam?:boolean;requiresExplicitDarkStoryConsent?:boolean};
-const YEAR_NAME:Record<SchoolYear,string>={1:'pierwszy',2:'drugi',3:'trzeci'};
+const YEAR_NAME:Record<SchoolYear,string>={1:'pierwszy',2:'drugi',3:'trzeci',4:'czwarty'};
 export const RULES=progression.spells as Record<SpellId,SpellRule>;
 export const SPELL_IDS=Object.keys(SPELLS) as SpellId[];
 /** Ukończone ćwiczenia i dzień ostatnich (od 1, 0 oznacza nigdy). */
@@ -103,7 +103,7 @@ export function introduction(q:Player){if(q.spells.light!==undefined)return;Obje
 /** Zdanie o drodze nauki dla księgi zaklęć, tworzone z tych samych danych co wymagania. */
 export function studyPath(k:SpellId):string{
  const r=RULES[k];if(FORBIDDEN.includes(k))return 'To zaklęcie nie jest dostępne dla uczniów.';if(k==='light')return 'Wprowadzenie z profesorem Lupinem.';
- return (r.yearMin>1?(r.yearMin===2?'Drugi':'Trzeci')+' rok. ':'')+SUBJECTS[r.subject].name+', '+LOCATIONS[studyPlace(k)].name+', od miesiąca: '+MONTHS[r.monthFrom].toLowerCase()+'.';
+ return (r.yearMin>1?YEAR_NAME[r.yearMin][0].toUpperCase()+YEAR_NAME[r.yearMin].slice(1)+' rok. ':'')+SUBJECTS[r.subject].name+', '+LOCATIONS[studyPlace(k)].name+', od miesiąca: '+MONTHS[r.monthFrom].toLowerCase()+'.';
 }
 /** Czary, nad którymi można dziś popracować w tym miejscu. */
 export const studiesHere=(p:Player)=>SPELL_IDS.filter(k=>p.spells[k]===undefined&&studyPlace(k)===p.location&&['practice','exam'].includes(spellStage(p,k)));

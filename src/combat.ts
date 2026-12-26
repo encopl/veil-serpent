@@ -25,7 +25,7 @@ export const initiative=(p:Player)=>p.attrs.perception+p.attrs.control;
 export const hasInitiative=(p:Player,kind:EnemyId)=>hasTalent(p,'first-move')||initiative(p)>=ENEMIES[kind].speed;
 /** Rozpoczyna walkę bez sprawdzania miejsca. Warunki dostępu należą do encounters.ts. */
 /** Przeciwnicy rosną z poziomem postaci od poziomu 3, żeby trening i spotkania nie traciły sensu. */
-const THREAT_CAP:Record<SchoolYear,number>={1:8,2:12,3:16};
+const THREAT_CAP:Record<SchoolYear,number>={1:8,2:12,3:16,4:20};
 export const threat=(p:Player)=>clamp(p.level-2,0,THREAT_CAP[yearOf(p)]);
 /** Cienie i echa: jedyne istoty, które Patronus rani. */
 const SHADES:readonly EnemyId[]=['shadow','echo'];
@@ -159,6 +159,11 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  case 'avis':damage=4+at.mind+m;turn.shield+=4+m;break;
  case 'duro':turn.shield+=3+m;c.carry=8+at.resolve+m;break;
  case 'totalum':turn.shield+=10+at.resolve+m*2;c.carry=6+m;delete me.burn;break;
+ case 'bombarda':damage=11+at.power+m;if(shell||guard)damage+=6;turn.shield+=2;break;
+ case 'oppugno':damage=6+at.mind+m;if(c.last==='avis')damage+=8;if(!guard)effects.push(['unfocus',2]);break;
+ case 'maxima':turn.shield+=14+at.resolve+m*2;cure(me,CONTROL);break;
+ case 'piertotum':damage=5+at.control+m;c.carry=9+m;break;
+ case 'anapneo':q.hp=clamp(q.hp+Math.floor(mendPower(q)/2)+2+m,0,maxHP(q));cure(me,[...CONTROL,'slow']);delete me.burn;turn.shield+=5+m;break;
  case 'vulnera':q.hp=clamp(q.hp+mendPower(q)+8+m,0,maxHP(q));delete me.burn;delete me.slow;break;
  }
  if(damage>0){

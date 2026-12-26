@@ -13,7 +13,8 @@ export const ROUNDS:readonly {enemy:EnemyId;name:string;points:number}[]=[{enemy
 /** W każdym roku drabinka jest nowa, a nagrody za rundy te same. */
 const SECOND_ROUNDS:typeof ROUNDS=[{enemy:'linnea',name:'Eliminacje',points:3},{enemy:'ginny',name:'Ćwierćfinał',points:6},{enemy:'cedric',name:'Półfinał',points:10},{enemy:'hermione',name:'Finał',points:18}];
 const THIRD_ROUNDS:typeof ROUNDS=[{enemy:'cho',name:'Eliminacje',points:3},{enemy:'fred',name:'Ćwierćfinał',points:6},{enemy:'hermione',name:'Półfinał',points:10},{enemy:'harry',name:'Finał',points:18}];
-export const roundsOf=(p:Player)=>({1:ROUNDS,2:SECOND_ROUNDS,3:THIRD_ROUNDS})[yearOf(p)];
+const FOURTH_ROUNDS:typeof ROUNDS=[{enemy:'ron',name:'Eliminacje',points:3},{enemy:'luna',name:'Ćwierćfinał',points:6},{enemy:'neville',name:'Półfinał',points:10},{enemy:'lupin',name:'Finał',points:18}];
+export const roundsOf=(p:Player)=>({1:ROUNDS,2:SECOND_ROUNDS,3:THIRD_ROUNDS,4:FOURTH_ROUNDS})[yearOf(p)];
 const today=(p:Player)=>Math.floor(p.time/DAY);
 export const roundOf=(p:Player)=>p.tournament?.round??0;
 export function tournamentBlocked(p:Player):string|null{
@@ -36,6 +37,7 @@ export function tournamentWon(q:Player){
    case 1:flag(q,'tour-won');rel(q,'dorian','respect',3);note(q,'Wygrywasz szkolny turniej pojedynków. Draco pierwszy podaje Ci rękę.');break;
    case 2:flag(q,'tour-won-2');changeRelation(q,'hermione','respect',3);note(q,'Wygrywasz turniej pojedynków drugiego roku. Hermiona prosi o Twoje notatki. Całe.');break;
    case 3:flag(q,'tour-won-3');changeRelation(q,'harry','respect',3);note(q,'Wygrywasz turniej pojedynków trzeciego roku. Harry śmieje się pierwszy i pyta, kiedy rewanż.');break;
+   case 4:flag(q,'tour-won-4');changeRelation(q,'warden','respect',3);note(q,'Wygrywasz turniej pojedynków czwartego roku. Lupin kłania się niżej, niż nakazuje regulamin.');break;
   }
  }
 }
