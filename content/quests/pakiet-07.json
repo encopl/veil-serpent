@@ -1,0 +1,288 @@
+{
+  "package": 7,
+  "quests": [
+    {
+      "id": "book",
+      "title": "Książka bez właściciela",
+      "size": "short",
+      "giver": "hermione",
+      "summary": "Hermiona chce odnaleźć właściciela książki z wartościowymi notatkami.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 1
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "library",
+          "title": "Książka bez właściciela",
+          "text": "Hermiona znajduje książkę pozostawioną na stole. Na marginesach widnieją staranne objaśnienia trudniejszych zagadnień, których nie ma w szkolnym wydaniu. Brakuje nazwiska właściciela, lecz na karcie wypożyczeń można ustalić, kto korzystał z tomu.",
+          "choices": [
+            {
+              "title": "Zostaw książkę Pince",
+              "desc": "Nie korzystaj z prywatnych notatek",
+              "result": "Pince sprawdza wykaz wypożyczeń i odkłada tom do odbioru. Hermiona zapisuje pytania, które może rozwiązać niezależnie od cudzych notatek.",
+              "next": "end:return"
+            },
+            {
+              "title": "Poproś o zgodę na wspólne opracowanie",
+              "desc": "Zapytaj właściciela przez bibliotekarkę",
+              "result": "Pince przekazuje prośbę bez ujawniania prywatnych informacji. Hermiona czeka na zgodę, zanim zacznie korzystać z marginesów.",
+              "next": "end:permission"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "return",
+          "title": "Książka wraca",
+          "text": "Właściciel odbiera książkę, a Hermiona przygotowuje własne pytania do profesora. Notatki nie stają się nieautoryzowanym materiałem szkolnym.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        },
+        {
+          "id": "permission",
+          "title": "Zgoda przed kopią",
+          "text": "Biblioteka przekazuje prośbę właścicielowi. Hermiona nie uzyskuje automatycznie dostępu, lecz może stworzyć wspólną notatkę, jeśli otrzyma zgodę.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    },
+    {
+      "id": "shoes",
+      "title": "Zaginione buty Luny",
+      "size": "short",
+      "giver": "luna",
+      "summary": "Luna chce odzyskać buty, nie zamieniając sprawy w publiczne oskarżenie.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 2
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "court",
+          "title": "Zaginione buty Luny",
+          "text": "Luna stoi przy ławce w różnych skarpetkach. Jej buty ktoś przeniósł na półkę przy wejściu do sali Zaklęć. Cho widziała je wcześniej, ale nie wie, kto je tam odłożył. Luna chce ich zwrotu bez przypisywania winy osobie, która jedynie je widziała.",
+          "choices": [
+            {
+              "title": "Pomóż odzyskać buty",
+              "desc": "Zwróć rzeczy bez oskarżeń",
+              "result": "Przynosisz buty do Luny i nie pytasz Cho o domysły. Luna sprawdza sznurowadła i dziękuje za pomoc bez zbędnych wyjaśnień.",
+              "next": "end:quiet"
+            },
+            {
+              "title": "Zgłoś powtarzające się zaginięcia",
+              "desc": "Zaproponuj zabezpieczenie wspólnej przestrzeni",
+              "result": "Cho pomaga poinformować prefekta o problemie bez wskazywania sprawcy. Luna zachowuje możliwość samodzielnego opowiedzenia o swoich rzeczach.",
+              "next": "end:prevention"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "quiet",
+          "title": "Dwie takie same skarpetki",
+          "text": "Luna odzyskuje buty i nie musi uczestniczyć w publicznym oskarżeniu. Cho zachowuje możliwość pomocy, gdy pojawią się kolejne zagubione przedmioty.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "prevention",
+          "title": "Kącik rzeczy znalezionych",
+          "text": "Prefekt wyznacza miejsce na znalezione rzeczy, nie wymieniając osób podejrzewanych bez dowodu. Luna odzyskuje buty i zna miejsce kolejnych zgłoszeń.",
+          "effects": {
+            "points": 1
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    },
+    {
+      "id": "prefect",
+      "title": "Za dużo obowiązków",
+      "size": "short",
+      "giver": "percy",
+      "summary": "Percy chce pogodzić obowiązki prefekta z lojalnością wobec rodzeństwa.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 3
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Za dużo obowiązków",
+          "text": "Percy ma listę osób do dyżuru, na której Fred i George zamienili dwa nazwiska bez zapytania. Nie jest pewien, czy był to dowcip, czy próba pomocy przeciążonemu uczniowi. Chce przywrócić porządek, ale nie zamierza krzyczeć na rodzeństwo przy wszystkich.",
+          "choices": [
+            {
+              "title": "Zaproponuj rozmowę z zainteresowanymi",
+              "desc": "Sprawdź zgodę przed zamianą",
+              "result": "Percy pyta osoby wpisane na listę o ich plany. Bliźniacy przyznają, że nie uzgodnili zmiany z każdym, choć próbowali zwolnić jeden termin.",
+              "next": "end:talk"
+            },
+            {
+              "title": "Przywróć poprzednią listę z Percym",
+              "desc": "Zabezpiecz obowiązki przed chaosem",
+              "result": "Percy przywraca uzgodnione terminy, a zainteresowani mogą zgłosić dobrowolne zamiany. Fred i George nie mają prawa wpisywać innych bez pytania.",
+              "next": "end:rules"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "talk",
+          "title": "Lista podpisana",
+          "text": "Uczniowie potwierdzają terminy, a Percy rozmawia z rodzeństwem bez publicznej kłótni. Jedna zamiana dochodzi do skutku po uzgodnieniu.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "rules",
+          "title": "Porządek na kartce",
+          "text": "Harmonogram wraca do wcześniejszej wersji. Percy wprowadza jasny sposób zgłaszania zamian, a bliźniacy przestają poprawiać listę bez zgody.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    },
+    {
+      "id": "dobby",
+      "title": "Przysługa dla Zgredka",
+      "size": "short",
+      "giver": "dobby",
+      "summary": "Zgredek chce samodzielnie usunąć skutek drobnej pomyłki, nie tracąc niezależności.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Przysługa dla Zgredka",
+          "text": "Zgredek znajduje poplamiony obrus, który zabrudził podczas przenoszenia zastawy. Chce go naprawić sam, ale pani Pince użyczyła już czystej tkaniny do następnego posiłku. Zgredek pyta, czy możesz wskazać mu miejsce na odłożenie obrusu, nie wykonując całej pracy za niego.",
+          "choices": [
+            {
+              "title": "Zaoferuj tylko wskazówki",
+              "desc": "Nie odbieraj mu decyzji",
+              "result": "Zgredek wybiera miejsce do pracy i sam porządkuje obrus. Ty pilnujesz, by nikt przypadkiem nie zabrał go przed zakończeniem.",
+              "next": "end:alone"
+            },
+            {
+              "title": "Zapytaj, jakiej pomocy chce",
+              "desc": "Podziel zadanie zgodnie z życzeniem",
+              "result": "Zgredek prosi wyłącznie o przeniesienie pustej zastawy. Zgadzasz się na ten zakres, a resztę pozostawiasz jego własnej decyzji.",
+              "next": "end:together"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "alone",
+          "title": "Własna przysługa",
+          "text": "Zgredek kończy porządkowanie i sam informuje o wykonaniu zadania. Nie czuje, że ktoś przejął je za niego.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "together",
+          "title": "Uzgodniona pomoc",
+          "text": "Zgredek dziękuje za dokładnie taką pomoc, o jaką prosił. Obrus trafia na miejsce po jego własnej pracy, a nie po cichym zastąpieniu go przez Ciebie.",
+          "effects": {
+            "moral": {
+              "loyalty": 1
+            }
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    },
+    {
+      "id": "table",
+      "title": "Miejsce przy stole",
+      "size": "short",
+      "giver": "ginny",
+      "summary": "Ginny chce zakończyć konflikt o miejsce przy stole, nie odbierając uczniom możliwości rozmowy.",
+      "start": {
+        "stageMin": 1,
+        "monthFrom": 3
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Miejsce przy stole",
+          "text": "Ginny pokazuje Ci koniec stołu, przy którym po wspólnym ćwiczeniu pokłócili się Ron i Cho. Nie chodzi właściwie o siedzenie, lecz o wcześniejszą złośliwą uwagę o domu. Ginny nie chce, aby ktoś dostał zaproszenie tylko jako wymuszony gest pojednania.",
+          "choices": [
+            {
+              "title": "Zaproponuj wspólne neutralne miejsce",
+              "desc": "Nie wymuszaj pojednania",
+              "result": "Ginny wskazuje wolną ławę, do której każdy może dołączyć bez deklaracji zgody. Ron i Cho mają możliwość rozmowy bez widowni.",
+              "next": "end:neutral"
+            },
+            {
+              "title": "Poproś o sprostowanie uwagi",
+              "desc": "Uznaj realny powód sporu",
+              "result": "Ron przyznaje, że uwaga była niepotrzebna, a Cho nie musi przyjmować przeprosin publicznie. Ginny pozostawia im wybór dalszego miejsca.",
+              "next": "end:amends"
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "neutral",
+          "title": "Wolna ława",
+          "text": "Wspólne miejsce nie należy do żadnej strony sporu w tej rozmowie. Ginny może zaprosić obie osoby bez udawania, że wcześniej nic się nie wydarzyło.",
+          "effects": {
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "amends",
+          "title": "Sprostowane słowa",
+          "text": "Ron sprostowuje uwagę i nie oczekuje natychmiastowej przyjaźni. Cho decyduje, gdzie chce usiąść, a Ginny zachowuje miejsce na przyszłą rozmowę.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        }
+      ],
+      "notes": "Kanoniczny NPC: wymaga rejestru postaci opisanego w dokumencie integracji. Nowe flagi: brak."
+    }
+  ]
+}

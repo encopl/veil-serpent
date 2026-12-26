@@ -1,0 +1,680 @@
+{
+  "package": 10,
+  "quests": [
+    {
+      "id": "sealed",
+      "title": "Strażnik po drugiej stronie",
+      "size": "medium",
+      "giver": "rook",
+      "summary": "Lupin sprawdza skutki zamknięcia pieczęci bez naruszania jej zabezpieczenia.",
+      "start": {
+        "stageMin": 10,
+        "flagsAll": [
+          "knot-sealed"
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "crypt",
+          "title": "Odbicie klucza",
+          "text": "Lupin zauważa, że na krawędzi zamkniętej pieczęci zmienia się odbicie latarni. Klucz został wcześniej oddany i nic nie wskazuje na ponowne otwarcie drzwi. Profesor chce ustalić, czy zmiana pojawia się również w innych miejscach, bez żadnego eksperymentu na pieczęci.",
+          "choices": [
+            {
+              "title": "Zapisz odbicie i warunki",
+              "desc": "Nie podejmuj próby otwarcia",
+              "result": "Lupin notuje położenie światła i zachowane zabezpieczenia. Porównanie pozwoli sprawdzić zmianę bez używania klucza lub zaklęcia na pieczęci.",
+              "effects": {
+                "flags": [
+                  "q-sealed-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Poproś o sprawdzenie przejścia",
+              "desc": "Najpierw potwierdź stan zabezpieczeń",
+              "result": "Profesor przegląda rejestr zamknięcia i potwierdza, że nikt nie zgłaszał otwarcia. Przenosi latarnię bez zbliżania się do drzwi.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Odbicie w innych miejscach",
+          "text": "Hermiona znajduje opis podobnego zjawiska w dokumentach o magicznej architekturze, ale nie jest on pewnym wyjaśnieniem. Nick przypomina oznaczenia z portretów. Dwie teorie pasują do części danych; żadna nie wyjaśnia, kto pukał za drzwiami.",
+          "choices": [
+            {
+              "title": "Porównaj z wcześniejszymi poszlakami",
+              "desc": "Nie łącz na siłę wszystkich śladów",
+              "result": "Hermiona tworzy mapę podobieństw i różnic wobec zapisów strażnika. Lupin nie traktuje podobnych znaków jako dowodu ponownego zagrożenia.",
+              "effects": {
+                "flags": [
+                  "q-sealed-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Zgłoś do dalszej kontroli",
+              "desc": "Priorytetem jest stabilność zabezpieczeń",
+              "result": "Profesor wyznacza kontrolę stanu pieczęci bez zdejmowania zabezpieczeń. Hermiona przekazuje opisy do archiwum jako niepotwierdzone hipotezy.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-sealed-1"
+                ]
+              },
+              "text": "Hermiona znajduje opis podobnego zjawiska w dokumentach o magicznej architekturze, ale nie jest on pewnym wyjaśnieniem. Nick przypomina oznaczenia z portretów. Dwie teorie pasują do części danych; żadna nie wyjaśnia, kto pukał za drzwiami. Wykaz warunków pozwala wykluczyć najprostszą zmianę położenia latarni, lecz nie potwierdza aktywności zza drzwi. Hermiona zapisuje wątpliwość."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "crypt",
+          "title": "Zamknięte drzwi",
+          "text": "Lupin potwierdza, że zamknięcie nadal jest skuteczne w zakresie dotychczasowych kontroli. Odbicie pozostaje nietypowe, ale nie ma podstaw do otwarcia pieczęci. Możesz zostać przy badaniach, pozostawić sprawę opiekunom albo powiadomić Dumbledore’a.",
+          "choices": [
+            {
+              "title": "Przekaż notatki Lupinowi",
+              "desc": "Zachowaj zamknięcie bez eksperymentów",
+              "result": "Profesor uzupełnia rejestr i ustala dalsze kontrole. Pozostawiasz drzwi zamknięte, a nietypowy efekt otrzymuje osobny opis.",
+              "next": "end:keeper"
+            },
+            {
+              "title": "Powiadom Dumbledore’a",
+              "desc": "Niech oceni dalsze działania",
+              "result": "Lupin przekazuje wyniki dyrektorowi bez stwierdzania, że pieczęć została naruszona. Dyrektor prosi o zachowanie obecnych zabezpieczeń.",
+              "next": "end:head"
+            },
+            {
+              "title": "Zachowaj kopię poszlaki",
+              "desc": "Kontynuuj kwerendę poza kryptą",
+              "result": "Lupin pozwala Ci zachować opis odbicia bez danych zabezpieczenia. Dalsze poszukiwania dotyczą źródeł, nie otwierania przejścia.",
+              "next": "end:research"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-sealed-2"
+                ]
+              },
+              "text": "Lupin potwierdza, że zamknięcie nadal jest skuteczne w zakresie dotychczasowych kontroli. Odbicie pozostaje nietypowe, ale nie ma podstaw do otwarcia pieczęci. Możesz zostać przy badaniach, pozostawić sprawę opiekunom albo powiadomić Dumbledore’a. Porównanie zapisów pozwala oddzielić stan zabezpieczenia od nietypowego efektu świetlnego. Lupin proponuje utrzymać pieczęć zamkniętą, niezależnie od wyboru dalszego badania."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "keeper",
+          "title": "Kontrola bez otwarcia",
+          "text": "Lupin utrzymuje zamknięcie i dodaje obserwację do rejestru. Zmiana odbicia pozostaje poszlaką, nie dowodem, że dawny wybór był błędny.",
+          "effects": {
+            "mentor": {
+              "rook": 2
+            }
+          }
+        },
+        {
+          "id": "head",
+          "title": "Raport dla dyrektora",
+          "text": "Dumbledore otrzymuje dokument z warunkami i ograniczeniami. Nie zezwala na otwarcie pieczęci bez nowego, uzasadnionego powodu.",
+          "effects": {
+            "points": 2
+          }
+        },
+        {
+          "id": "research",
+          "title": "Szkic poza kryptą",
+          "text": "Kopia poszlaki trafia do Twoich notatek. Nie naruszasz zabezpieczenia, a możliwe wyjaśnienia pozostają otwarte.",
+          "effects": {
+            "moral": {
+              "honesty": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-sealed-1, q-sealed-2."
+    },
+    {
+      "id": "shared",
+      "title": "Trzy części, jedna tajemnica",
+      "size": "medium",
+      "giver": "mira",
+      "summary": "Neville i Draco chcą ustalić zasady przechowywania trzech części klucza.",
+      "start": {
+        "stageMin": 10,
+        "flagsAll": [
+          "knot-shared"
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Trzy miejsca przy stole",
+          "text": "Neville i Draco spotykają się z Tobą, każdy z informacją dotyczącą swojej części klucza. Neville chce ograniczyć ryzyko, Draco pragnie mieć możliwość dalszego badania. Nie ma pewności, czy części muszą pozostać razem, a żadna osoba nie chce utracić głosu.",
+          "choices": [
+            {
+              "title": "Ustal zasady wspólnej opieki",
+              "desc": "Zgoda przed każdą zmianą",
+              "result": "Neville proponuje dokumentować stan części, a Draco zgadza się nie próbować ich łączyć bez pozostałych. Ustalenie nie rozstrzyga właściwości klucza.",
+              "effects": {
+                "flags": [
+                  "q-shared-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zapytaj o oczekiwania każdego",
+              "desc": "Rozpoznaj przyczyny sporu",
+              "result": "Neville mówi o bezpiecznym przechowywaniu, Draco o dostępie do wiedzy. Oboje przyznają, że nie muszą od razu zgodzić się co do następnego kroku.",
+              "next": "s2"
+            },
+            {
+              "title": "Przypomnij Draconowi jego granicę",
+              "desc": "Rodzina nie decyduje za całą grupę",
+              "result": "Draco sam przywołuje wcześniejsze ustalenie i zgadza się, by żadne z trojga nie przekazywało informacji osobom trzecim bez porozumienia.",
+              "need": {
+                "quest": {
+                  "id": "surname",
+                  "ending": "boundary"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                },
+                "flags": [
+                  "q-shared-boundary"
+                ]
+              },
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Niepełna notatka Draco",
+          "text": "Hermiona porównuje publiczne zapisy o przedmiotach dzielonych na części i zauważa, że nie opisują waszego konkretnego klucza. Draco otrzymał wcześniejszą prośbę o informacje, Neville obawia się presji. Możliwość wspólnego rejestru wymaga ustalenia dostępu.",
+          "choices": [
+            {
+              "title": "Zaproponuj wspólny rejestr",
+              "desc": "Każda osoba ma dostęp do obserwacji",
+              "result": "Neville i Draco ustalają formę rejestru, w której każde z nich może zgłosić sprzeciw. Nie wpisują poufnych danych do publicznego katalogu.",
+              "effects": {
+                "flags": [
+                  "q-shared-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poproś Lupina o opiekę",
+              "desc": "Zabezpieczenie przez nauczyciela",
+              "result": "Lupin proponuje bezpieczne warunki przechowywania bez odbierania uczestnikom informacji o ich wcześniejszej decyzji. Nie wprowadza zmian bez uzgodnienia.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-shared-boundary"
+                ]
+              },
+              "text": "Hermiona porównuje publiczne zapisy o przedmiotach dzielonych na części i zauważa, że nie opisują waszego konkretnego klucza. Draco otrzymał wcześniejszą prośbę o informacje, Neville obawia się presji. Możliwość wspólnego rejestru wymaga ustalenia dostępu. Draco przyjmuje zasadę wspólnej zgody przed przekazaniem jakichkolwiek informacji."
+            },
+            {
+              "when": {
+                "flagsAll": [
+                  "q-shared-1"
+                ]
+              },
+              "text": "Hermiona porównuje publiczne zapisy o przedmiotach dzielonych na części i zauważa, że nie opisują waszego konkretnego klucza. Draco otrzymał wcześniejszą prośbę o informacje, Neville obawia się presji. Możliwość wspólnego rejestru wymaga ustalenia dostępu. Wstępne zasady pozwalają odrzucić propozycję badania bez zgody którejkolwiek osoby. Hermiona proponuje oddzielić obserwacje od przypuszczeń i określić, komu wolno je udostępnić."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "hall",
+          "title": "Wspólna decyzja",
+          "text": "Draco prosi o zatwierdzenie dostępu do dalszych źródeł, a Neville chce gwarancji, że części nie zostaną połączone pod presją. Hermiona podkreśla, że dotychczasowej decyzji nie wolno odwracać bez zgody każdej osoby. Lupin czeka na wynik rozmowy.",
+          "choices": [
+            {
+              "title": "Zachowaj trójstronne zasady",
+              "desc": "Wspólny dostęp i prawo sprzeciwu",
+              "result": "Każda osoba zachowuje ustalone prawa i nie podejmuje prób samodzielnego połączenia. Hermiona pomaga dokumentować wyłącznie uzgodnione obserwacje.",
+              "next": "end:agreement"
+            },
+            {
+              "title": "Przekaż nadzór Lupinowi za zgodą",
+              "desc": "Opiekun nie rozstrzyga własności",
+              "result": "Lupin oferuje opiekę nad częściami po zgodzie wszystkich. Neville i Draco otrzymują kopię ustaleń, a fizyczny podział klucza nie zmienia się bez odrębnej decyzji.",
+              "next": "end:supervision"
+            },
+            {
+              "title": "Odłóż decyzję bez zmiany podziału",
+              "desc": "Pozostaw dotychczasowy stan",
+              "result": "Draco i Neville akceptują czas na przemyślenie zasad. Nie dochodzi do łączenia ani przekazywania części pod presją, a rozmowa zostaje zapisana.",
+              "next": "end:pause"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-shared-2"
+                ]
+              },
+              "text": "Draco prosi o zatwierdzenie dostępu do dalszych źródeł, a Neville chce gwarancji, że części nie zostaną połączone pod presją. Hermiona podkreśla, że dotychczasowej decyzji nie wolno odwracać bez zgody każdej osoby. Lupin czeka na wynik rozmowy. Wspólny rejestr zawiera już warunki dostępu. Neville i Draco potrafią wskazać, z czym nie muszą się zgadzać, nie rozstrzygając od razu dalszego przechowywania."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "agreement",
+          "title": "Trzy podpisy",
+          "text": "Każda z osób zachowuje swój głos, a rejestr ogranicza samodzielne eksperymenty. Podział z wcześniejszej misji pozostaje bez zmian.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "trust": 2
+              },
+              "dorian": {
+                "respect": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "supervision",
+          "title": "Wspólny nadzór",
+          "text": "Lupin przejmuje nadzór nad ustaleniami, nie rozstrzygając tożsamości Głosu. Każda osoba może zgłosić pytanie dotyczące swojej części.",
+          "effects": {
+            "mentor": {
+              "rook": 2
+            }
+          }
+        },
+        {
+          "id": "pause",
+          "title": "Niepodjęta próba",
+          "text": "Części pozostają rozdzielone i żadna osoba nie podejmuje nowego ryzyka. Rozmowa nie zostaje zamknięta, a dotychczasowa decyzja nadal obowiązuje.",
+          "effects": {
+            "moral": {
+              "loyalty": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-shared-1, q-shared-boundary, q-shared-2."
+    },
+    {
+      "id": "kept",
+      "title": "Cena posiadania",
+      "size": "medium",
+      "giver": "dumbledore",
+      "summary": "Dumbledore chce ustalić zasady odpowiedzialności za zatrzymany klucz bez wymuszania ujawnienia.",
+      "start": {
+        "stageMin": 10,
+        "flagsAll": [
+          "knot-kept"
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Pytanie bez nazwiska",
+          "text": "Dumbledore prosi Cię o rozmowę o przedmiotach, które w rękach jednej osoby zyskują nieproporcjonalne znaczenie. Nie żąda oddania klucza ani nie twierdzi, że zna jego pochodzenie. Chce wiedzieć, czy posiadanie przedmiotu daje Ci możliwość odpowiedzialnej decyzji.",
+          "choices": [
+            {
+              "title": "Powiedz o swojej decyzji",
+              "desc": "Ujawnij tylko to, co chcesz przekazać",
+              "result": "Dumbledore wysłuchuje informacji o zatrzymanym kluczu i nie otwiera pieczęci. Prosi o odróżnienie własnych obserwacji od wrażeń wywołanych wydarzeniem.",
+              "effects": {
+                "flags": [
+                  "q-kept-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Omów problem ogólnie",
+              "desc": "Nie ujawniaj jeszcze przedmiotu",
+              "result": "Dyrektor rozmawia o odpowiedzialności i granicach posiadania. Nie domaga się odpowiedzi, ale wskazuje możliwość późniejszego skorzystania z pomocy.",
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "library",
+          "title": "Zapis o przechowywaniu",
+          "text": "Hermiona znajduje opis przedmiotów wymagających kontroli warunków przechowywania, lecz żaden zapis nie dotyczy bezpośrednio klucza. Draco chce wyjaśnić jego właściwości, Neville radzi nie podejmować prób bez nadzoru. Nie ma rozstrzygającej nowej informacji.",
+          "choices": [
+            {
+              "title": "Ustal bezpieczne granice badania",
+              "desc": "Zaniechaj samodzielnych prób",
+              "result": "Zapisujesz, że nie użyjesz przedmiotu na pieczęci bez oceny nauczycieli. Hermiona nie próbuje ustalać właściwości klucza eksperymentalnie.",
+              "effects": {
+                "flags": [
+                  "q-kept-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Zaproponuj nadzór bez zmiany własności",
+              "desc": "Odpowiedzialność bez przymusowego oddania",
+              "result": "Dumbledore oferuje konsultację sposobu przechowywania i możliwość przyszłej decyzji. Klucz nie jest zabierany podczas rozmowy.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-kept-1"
+                ]
+              },
+              "text": "Hermiona znajduje opis przedmiotów wymagających kontroli warunków przechowywania, lecz żaden zapis nie dotyczy bezpośrednio klucza. Draco chce wyjaśnić jego właściwości, Neville radzi nie podejmować prób bez nadzoru. Nie ma rozstrzygającej nowej informacji. Rozmowa z dyrektorem pozwala odnotować dotychczasowe obserwacje bez powtarzania ich w krypcie. Hermiona nie znajduje źródła potwierdzającego, że klucz wywołuje reakcję Głosu."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "hall",
+          "title": "Posiadanie nie oznacza wiedzy",
+          "text": "Dumbledore pyta, czy chcesz zachować klucz przy dotychczasowych zasadach, przedstawić go do dobrowolnej kontroli, czy pozostawić temat otwarty. Nie obiecuje nowych informacji o Głosie, ponieważ brak dowodów nadal uniemożliwia rozstrzygnięcie tajemnicy.",
+          "choices": [
+            {
+              "title": "Zaproś nauczyciela do kontroli",
+              "desc": "Dobrowolne zgłoszenie",
+              "result": "Lupin otrzymuje zgodę na ocenę warunków przechowywania i odnotowanie stanu, nie na użycie klucza. Dotychczasowy wybór nie zostaje odwrócony.",
+              "next": "end:inspect"
+            },
+            {
+              "title": "Zachowaj klucz i zasady",
+              "desc": "Weź odpowiedzialność bez eksperymentów",
+              "result": "Dumbledore przyjmuje ustalone granice i zachowuje możliwość przyszłej konsultacji. Nie poucza Cię o właściwościach, których sam nie potrafi potwierdzić.",
+              "next": "end:responsibility"
+            },
+            {
+              "title": "Odłóż rozmowę",
+              "desc": "Nie podejmuj decyzji pod presją",
+              "result": "Dyrektor kończy rozmowę, zostawiając możliwość powrotu do niej. Klucz pozostaje tam, gdzie był, a żadne zabezpieczenie nie zostaje zmienione.",
+              "next": "end:later"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-kept-2"
+                ]
+              },
+              "text": "Dumbledore pyta, czy chcesz zachować klucz przy dotychczasowych zasadach, przedstawić go do dobrowolnej kontroli, czy pozostawić temat otwarty. Nie obiecuje nowych informacji o Głosie, ponieważ brak dowodów nadal uniemożliwia rozstrzygnięcie tajemnicy. Spis granic badania przypomina, że samo posiadanie przedmiotu nie wyjaśnia jego działania. Dumbledore pozwala Ci wybrać formę dalszej odpowiedzialności bez zmiany wcześniejszego wyniku misji."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "inspect",
+          "title": "Dobrowolny nadzór",
+          "text": "Lupin może ocenić warunki przechowywania za Twoją zgodą. Klucz pozostaje w dotychczasowym stanie, a tożsamość Głosu nie zostaje ustalona.",
+          "effects": {
+            "mentor": {
+              "rook": 1
+            }
+          }
+        },
+        {
+          "id": "responsibility",
+          "title": "Własna decyzja",
+          "text": "Zachowujesz klucz oraz zapis zasad. Dumbledore nie obiecuje odpowiedzi, lecz wie, że możesz wrócić z nowym pytaniem bez konieczności ukrywania obaw.",
+          "effects": {
+            "moral": {
+              "law": 1
+            }
+          }
+        },
+        {
+          "id": "later",
+          "title": "Otwarte drzwi gabinetu",
+          "text": "Rozmowa na razie się kończy, bez zmiany właściciela klucza i bez nowych prób. Dyrektor pozostawia Ci wybór czasu dalszej konsultacji.",
+          "effects": {
+            "moral": {
+              "ambition": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-kept-1, q-kept-2."
+    },
+    {
+      "id": "reputation",
+      "title": "Kiedy inni się boją",
+      "size": "medium",
+      "giver": "mira",
+      "summary": "Neville chce przerwać konflikt wynikający ze strachu przed reputacją gracza.",
+      "start": {
+        "stageMin": 5,
+        "any": [
+          {
+            "flagsAll": [
+              "dark-used"
+            ]
+          },
+          {
+            "suspicionMin": 6
+          },
+          {
+            "rel": {
+              "mira": {
+                "fear": 4
+              }
+            }
+          }
+        ],
+        "monthFrom": 5
+      },
+      "first": "s1",
+      "steps": [
+        {
+          "id": "s1",
+          "location": "hall",
+          "title": "Miejsce pozostawione puste",
+          "text": "Neville wskazuje miejsce, które uczniowie przestali zajmować, gdy dochodzi do sporów. Nie wie, czy boją się Twoich czynów, plotek, czy przewidywanych konsekwencji odmowy. Chce odzyskać możliwość zwykłej rozmowy, bez przymuszania innych do kontaktu.",
+          "choices": [
+            {
+              "title": "Zapytaj Neville’a o konkret",
+              "desc": "Rozróżnij czyny od plotek",
+              "result": "Neville opisuje kilka sytuacji bez przypisywania myśli wszystkim uczniom. Wskazuje, że ludzie zaczęli unikać odmowy nawet w sprawach, które wcześniej były zwyczajne.",
+              "effects": {
+                "flags": [
+                  "q-reputation-1"
+                ]
+              },
+              "next": "s2"
+            },
+            {
+              "title": "Zachowaj dystans na razie",
+              "desc": "Nie wymuszaj rozmowy",
+              "result": "Neville zgadza się nie organizować spotkania bez zainteresowanych. Możesz najpierw zastanowić się, jakie zachowanie chcesz zmienić.",
+              "next": "s2"
+            },
+            {
+              "title": "Przywołaj przerwę w pojedynku",
+              "desc": "Pokaż wcześniejszy przykład odmowy",
+              "result": "Cedrik przypomina, że udało się przerwać konflikt bez wyłaniania zwycięzcy. Neville zgadza się odwołać do tego przykładu w zasadach przyszłych ćwiczeń.",
+              "need": {
+                "quest": {
+                  "id": "duel",
+                  "ending": "pause"
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "fear": -1
+                  }
+                },
+                "flags": [
+                  "q-reputation-pause"
+                ]
+              },
+              "next": "s2"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "location": "court",
+          "title": "Nie każde milczenie to zgoda",
+          "text": "Cedrik opowiada o ćwiczeniu, podczas którego jedna osoba przyjęła niechcianą rolę, ponieważ obawiała się sprzeciwu. Neville proponuje jasne zasady: uczestnictwo dobrowolne, możliwość odmowy i brak konsekwencji za wycofanie. Draco uważa, że reputacja może też dawać przewagę.",
+          "choices": [
+            {
+              "title": "Ustal dobrowolne zasady",
+              "desc": "Pokaż, że odmowa jest bezpieczna",
+              "result": "Cedrik zapisuje zasady ćwiczeń i wyjaśnia je wszystkim zainteresowanym. Neville obserwuje, czy ktoś rzeczywiście może powiedzieć nie.",
+              "effects": {
+                "flags": [
+                  "q-reputation-2"
+                ]
+              },
+              "next": "s3"
+            },
+            {
+              "title": "Poproś o rozmowę z opiekunem",
+              "desc": "Zorganizuj bezpieczny sposób zgłoszeń",
+              "result": "Lupin proponuje jasne granice współpracy i oddzielny sposób informowania o problemach. Nie wymusza zbliżenia do osoby, która wzbudza strach.",
+              "next": "s3"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-reputation-pause"
+                ]
+              },
+              "text": "Cedrik opowiada o ćwiczeniu, podczas którego jedna osoba przyjęła niechcianą rolę, ponieważ obawiała się sprzeciwu. Neville proponuje jasne zasady: uczestnictwo dobrowolne, możliwość odmowy i brak konsekwencji za wycofanie. Draco uważa, że reputacja może też dawać przewagę. Cedrik wykorzystuje wcześniejszy przypadek odmowy jako przykład respektowania granic."
+            },
+            {
+              "when": {
+                "flagsAll": [
+                  "q-reputation-1"
+                ]
+              },
+              "text": "Cedrik opowiada o ćwiczeniu, podczas którego jedna osoba przyjęła niechcianą rolę, ponieważ obawiała się sprzeciwu. Neville proponuje jasne zasady: uczestnictwo dobrowolne, możliwość odmowy i brak konsekwencji za wycofanie. Draco uważa, że reputacja może też dawać przewagę. Neville przedstawia Cedrikowi konkretne przykłady, nie ujawniając prywatnych rozmów. Cedrik potwierdza, że nie da się wiarygodnie ocenić zgody, jeśli uczestnicy obawiają się odmowy."
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "location": "hall",
+          "title": "Przy stole bez przymusu",
+          "text": "Neville chce wiedzieć, czy będzie mógł odmówić przyszłej prośbie bez pogorszenia relacji. Nie potrzebuje zapewnienia, że wszyscy Cię polubią. Cedrik przypomina, że poprawa reputacji wynika z późniejszych działań, nie z pojedynczej obietnicy.",
+          "choices": [
+            {
+              "title": "Uszanuj odmowę i zachowaj zasady",
+              "desc": "Odbudowa zaufania krok po kroku",
+              "result": "Neville otrzymuje jasne potwierdzenie, że odmowa nie oznacza kary. Cedrik zapisuje końcowe zasady i czeka na ich stosowanie w kolejnych spotkaniach.",
+              "next": "end:rebuild"
+            },
+            {
+              "title": "Zachowaj dystans bez nacisku",
+              "desc": "Nie próbuj wymuszać przyjaźni",
+              "result": "Neville przyjmuje, że relacja może pozostać chłodna. Lupin pomaga w ustaleniu bezpiecznych warunków wspólnych ćwiczeń.",
+              "next": "end:distance"
+            },
+            {
+              "title": "Przyjmij, że reputacja daje przewagę",
+              "desc": "Nie naprawiaj zaufania obietnicą",
+              "result": "Neville odsuwa się od dalszych wspólnych zadań, zamiast przyjmować warunki oparte na strachu. Cedrik zachowuje zasady dobrowolności dla pozostałych.",
+              "next": "end:isolated"
+            }
+          ],
+          "variants": [
+            {
+              "when": {
+                "flagsAll": [
+                  "q-reputation-2"
+                ]
+              },
+              "text": "Neville chce wiedzieć, czy będzie mógł odmówić przyszłej prośbie bez pogorszenia relacji. Nie potrzebuje zapewnienia, że wszyscy Cię polubią. Cedrik przypomina, że poprawa reputacji wynika z późniejszych działań, nie z pojedynczej obietnicy. Neville odmawia drobnej prośbie testowo, a Cedrik nie zmienia wobec niego zachowania. Teraz możesz zdecydować, czy przyjmiesz taki sam sposób współpracy w przyszłości."
+            }
+          ]
+        }
+      ],
+      "endings": [
+        {
+          "id": "rebuild",
+          "title": "Odbudowa bez obietnic",
+          "text": "Neville zaczyna sprawdzać, czy odmowa rzeczywiście nie wiąże się z konsekwencjami. Zaufanie może powoli wzrosnąć, choć wcześniejsze działania nadal mają znaczenie.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "trust": 2,
+                "fear": -2
+              }
+            },
+            "moral": {
+              "compassion": 1
+            }
+          }
+        },
+        {
+          "id": "distance",
+          "title": "Bezpieczny dystans",
+          "text": "Neville korzysta z własnej przestrzeni, a Lupin ustala warunki wspólnych zadań. Nie ma obowiązku natychmiastowego pojednania ani zapominania przeszłości.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "fear": -1
+              }
+            }
+          }
+        },
+        {
+          "id": "isolated",
+          "title": "Milczenie nie jest zgodą",
+          "text": "Neville rezygnuje z dobrowolnej współpracy. Cedrik ogranicza wspólne zadania do jasno uzgodnionych warunków, a reputacja pozostaje ciężarem dla relacji.",
+          "effects": {
+            "rel": {
+              "mira": {
+                "trust": -2,
+                "fear": 2
+              }
+            },
+            "moral": {
+              "power": 1
+            }
+          }
+        }
+      ],
+      "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-reputation-1, q-reputation-pause, q-reputation-2."
+    }
+  ]
+}
