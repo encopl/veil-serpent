@@ -119,6 +119,11 @@ export const TERM_IDS=Object.keys(TERM_SCENES) as TermSceneId[];
 export const termScene=(id:string):TermScene|undefined=>Object.hasOwn(TERM_SCENES,id)?TERM_SCENES[id as TermSceneId]:undefined;
 export const sceneDone=(p:Player,id:string)=>p.flags.some(f=>f.startsWith('sc:'+id+':'));
 export const openScenes=(p:Player)=>p.stage<1?[]:TERM_IDS.filter(id=>!sceneDone(p,id)&&termScene(id)!.when(p));
+/** Podpowiedź po rozdziale II: najbliższy krok misji „Druga pieczęć”. */
+export function nextMission(p:Player):string|null{
+ if(p.stage<10)return null;const s=openScenes(p).find(id=>termScene(id)!.kind==='mission');if(s)return termScene(s)!.title+' ('+LOCATIONS[termScene(s)!.location].name+')';
+ return p.flags.includes('knot-done')?null:'zejdź do krypty pod wieżą i sprawdź, kto chodzi w ciemności';
+}
 export const KIND_NAMES:Record<TermScene['kind'],string>={event:'Wydarzenie',class:'Zajęcia specjalizacyjne',challenge:'Praktyczne wyzwanie',mission:'Misja'};
 const MASTERY=15;
 /** Akcja `sc:<id>:<numer wyboru>`. */

@@ -6,13 +6,13 @@ import {SUBJECTS,SUBJECT_IDS} from './curriculum';
 import {blocked,emptySchool,missedLessons,schoolOf} from './education';
 import {cupShare,cupTable,othersScore} from './cup';
 import {schoolStatus} from './school';
-import {TERM_IDS,openScenes,sceneBlocked,sceneDone,termScene} from './secondTerm';
+import {TERM_IDS,nextMission,openScenes,sceneBlocked,sceneDone,termScene} from './secondTerm';
 import {MENTORS,MENTOR_IDS,mentorBlocked,mentorPlace,mentorTrust} from './mentors';
 import {INQUIRY_AT,darkBlocked,darkOf,darkUsed,inquiryOpen} from './darkArts';
 import {ROUNDS,roundOf,tournamentBlocked} from './tournament';
 import {ENCOUNTER_IDS,doneEncounter,encounterBlocked,encounterOf} from './encounters';
 import {earnedPoints,MILESTONES,affinity,SPEC_IDS} from './specializations';
-import {thinking} from './combatSim';
+import {series,spam,thinking} from './combatSim';
 import settled from '../tests/fixtures/save-0.3.0-cup-settled.json';
 import old1 from '../tests/fixtures/save-0.1.0-chapter1.json';
 import old2 from '../tests/fixtures/save-0.2.0-chapter2.json';
@@ -73,7 +73,7 @@ describe('0.4 misja Druga pieczęć',()=>{
  it.each(Object.keys(HOUSES) as House[])('dom %s kończy misję bez walki',h=>{
   let p=scene(student(h),'knot-sign',0);p=scene(p,'knot-name',0);expect(p.flags).toContain('sentinel-name');
   p=run(rested(move(p,'crypt')),'enc:echo:0');p=run(rested(p),'enc:sentinel:0');p=scene(p,'knot-end',0);
-  expect(p.flags).toContain('knot-done');expect(p.stage).toBe(10);expect(openScenes(p).filter(x=>x.startsWith('knot'))).toEqual([]);
+  expect(p.flags).toContain('knot-done');expect(p.stage).toBe(10);expect(openScenes(p).filter(x=>x.startsWith('knot'))).toEqual([]);expect(nextMission(p)).toBeNull();
  });
  it('nie zamyka drogi temu, kto zszedł do krypty bez przygotowania',()=>{let p=student();p.flags.push('enc:echo:won','enc:sentinel:won');expect(openScenes(p)).toContain('knot-end');expect(openScenes(p)).not.toContain('knot-sign');expect(scene(p,'knot-end',2).flags).toContain('knot-kept')});
 });
@@ -143,6 +143,7 @@ describe('0.4 Puchar Domów',()=>{
 });
 
 describe('0.4 zgodność i całość',()=>{
+ it('powtarzanie samej osłony z talentem Odbicie nie wygrywa z bossem',()=>{expect(series('defender','sentinel',spam('ward'),20).win).toBeLessThan(.2)});
  it.each([['0.1.0',old1],['0.2.0',old2],['0.3.0',old3]] as const)('zapis %s przechodzi do drugiego semestru bez niekontrolowanych punktów',(_,f)=>{
   const p=load(f);expect(validateSave(p)).toBe(true);expect(p.mentors??p.dark??p.tournament).toBeUndefined();const q=structuredClone(p);q.time=Math.max(q.time,FEB);q.combat=null;expect(earnedPoints(q)).toBe(earnedPoints(p));expect(openScenes(q).length).toBeGreaterThanOrEqual(3);
   const r=run(rested(move(q,'classroom')),'sc:rafters:2');expect(validateSave(JSON.parse(JSON.stringify(r)))).toBe(true);

@@ -16,7 +16,7 @@ export const TALENTS:Record<TalentId,Talent>={
  initiative:{spec:'duelist',tier:3,name:'Przejęta inicjatywa',desc:'Po przerwaniu ataku następne zaklęcie ofensywne zadaje podwójne obrażenia.'},
  bulwark:{spec:'defender',tier:0,name:'Trwała osłona',desc:'Połowa niewykorzystanej osłony Protego przechodzi na następną turę.'},
  'steady-guard':{spec:'defender',tier:1,name:'Pewna garda',desc:'Skupienie daje osłonę 6 zamiast 2.'},
- reflect:{spec:'defender',tier:2,name:'Odbicie',desc:'Gdy Protego całkowicie zatrzyma atak, przeciwnik otrzymuje 6 obrażeń.',excludes:'guardian'},
+ reflect:{spec:'defender',tier:2,name:'Odbicie',desc:'Gdy Protego całkowicie zatrzyma atak, przeciwnik otrzymuje 6 obrażeń. Nie działa dwa razy z rzędu.',excludes:'guardian'},
  guardian:{spec:'defender',tier:2,name:'Opiekun słabszych',desc:'Pomoc koledze na lekcji zawsze się udaje i daje dodatkowy punkt domu.',excludes:'reflect'},
  unbroken:{spec:'defender',tier:3,name:'Niezłomny',desc:'Raz na starcie śmiertelny cios zostawia Cię z 1 PŻ.'},
  soothing:{spec:'healer',tier:0,name:'Kojące dłonie',desc:'Episkey leczy o 6 PŻ więcej i można go rzucić także poza walką.'},

@@ -179,7 +179,7 @@ function enemyTurn(q:Player,c:Combat,a:BattleAction,turn:Turn,fresh:Status[],say
  }
  if(foe.confuse&&attack>0){hurt(c,4);say('Zdezorientowany przeciwnik rani sam siebie: 4.')}
  if(turn.thorns&&attack>0&&e.melee){hurt(c,6);say('Ognisty znak parzy przeciwnika: 6.')}
- if(a==='ward'&&attack>0){if(hit===0&&has('reflect')){hurt(c,6);say('Odbity czar zadaje 6 obrażeń.')}if(has('bulwark'))c.carry=Math.floor(Math.max(0,turn.shield-attack)/2)}
+ if(a==='ward'&&attack>0){if(hit===0&&has('reflect')&&c.lastMove!=='ward'){hurt(c,6);say('Odbity czar zadaje 6 obrażeń.')}if(has('bulwark'))c.carry=Math.floor(Math.max(0,turn.shield-attack)/2)}
 }
 function survive(q:Player,c:Combat,say:(t:string)=>void){if(!hasTalent(q,'unbroken')||c.once!.includes('unbroken'))return false;c.once!.push('unbroken');q.hp=1;say('Nie padasz. Jeszcze nie teraz.');return true}
 function lose(p:Player,q:Player){
