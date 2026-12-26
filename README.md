@@ -45,6 +45,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - .github/workflows/ci.yml — testy i build w Chromium i WebKit, bez publikacji.
 - docs/PROJECT.md — kierunek i lista etapów.
 - docs/QA.md — raport testów.
+- docs/RAPORT-0.3.0.md — raport końcowy wersji 0.3.0.
 - tests/smoke.mjs — test interfejsu po uruchomieniu statycznego serwera na 4173; CHROMIUM_PATH opcjonalnie ustawia ścieżkę Chromium, BROWSER=webkit wybiera WebKit, BASE_URL zmienia adres (np. podścieżkę). W razie potrzeby użyj npx playwright install chromium webkit.
 
 ## Ograniczenia
