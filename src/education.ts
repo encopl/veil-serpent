@@ -5,7 +5,7 @@ import {SUBJECTS,SUBJECT_IDS,TIMETABLE,EXAM_IDS,EXAM_SLOTS,THEORY_SETS,PRACTICAL
 import {hasTalent} from './talents';
 import {noticeTrace} from './darkArts';
 import {clamp,flag,moral,note,rel,step,xp,type Player} from './engine';
-import {SUPERVISED,discover} from './spellcraft';
+import {SUPERVISED,creditLesson,discover} from './spellcraft';
 
 export type SubjectRecord={knowledge:number;practice:number;lessons:number;studies:number;drills:number};
 /** `marks` to punkty za kolejne pytania lub stacje ostatniego podejścia. */
@@ -173,10 +173,10 @@ export function blocked(p:Player,action:string):string|null{
 
 function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
  const subject=SUBJECTS[a.subject],lesson=subject.lessons[a.lesson],r=s.subjects[a.subject],right=a.answer===lesson.question.correct,partner=lesson.partner,lines:string[]=[];
- let knowledge=6+(right?10:4),practice=subject.practical?4:0,points=right?1:0;
+ let knowledge=6+(right?10:4),practice=subject.practical?4:0,points=right?1:0,mastered=false;
  lines.push(right?'Twoja odpowiedź była trafna.':'Odpowiedź była błędna, ale omówienie zostaje w pamięci.');
  if(approach==='practice'){
-  q.mana-=lessonMana(q);const good=q.attrs[subject.attr]>=practiceNeed(a.lesson);if(subject.practical)practice+=good?16:9;else knowledge+=good?14:8;points+=good?2:0;
+  q.mana-=lessonMana(q);const good=q.attrs[subject.attr]>=practiceNeed(a.lesson);mastered=good;if(subject.practical)practice+=good?16:9;else knowledge+=good?14:8;points+=good?2:0;
   lines.push(good?'Ćwiczenie wyszło wzorowo.':'Ćwiczenie wyszło częściowo. Pomogłaby cecha '+ATTRS[subject.attr]+' '+practiceNeed(a.lesson)+'+.');
  }else if(approach==='help'){
   const guardian=hasTalent(q,'guardian'),good=guardian||q.attrs.empathy>=5||q.rels[partner].trust>=4;if(subject.practical){knowledge+=4;practice+=good?12:7}else knowledge+=good?11:7;points+=(good?1:0)+(guardian?1:0);rel(q,partner,'trust',1);moral(q,'compassion',1);
@@ -186,7 +186,7 @@ function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
  }
  gain(r,knowledge,practice);r.lessons++;s.ledger['lesson:'+a.subject+':'+a.lesson]=points;
  lines.push('Wiedza +'+knowledge+(practice?' · Praktyka +'+practice:'')+(points?' · Punkty domu +'+points:''));
- lessonRewards(q,a.subject,a.lesson,lines);xp(q,8);s.active=null;s.report={title:subject.name+': '+lesson.title,lines};
+ lessonRewards(q,a.subject,a.lesson,lines);const session=mastered&&lesson.session?creditLesson(q,lesson.session):null;if(session)lines.push(session);xp(q,8);s.active=null;s.report={title:subject.name+': '+lesson.title,lines};
  if(a.subject==='defence'&&noticeTrace(q))lines.push('Profesor Lupin dłużej niż zwykle przygląda się Twojej różdżce.');
  note(q,'Ukończono lekcję: '+subject.name+', „'+lesson.title+'”.'+(points?' Punkty domu: +'+points+'.':''));step(q);
 }

@@ -1,6 +1,6 @@
 {
   "name": "veil-of-the-serpent",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
     "test:smoke": "node tests/smoke.mjs",
     "sim": "node scripts/sim.mjs",
     "sim:year": "node scripts/year.mjs",
+    "sim:ab": "node scripts/ab.mjs",
     "audit:quests": "node scripts/audit.mjs",
     "freeze:quests": "node scripts/freeze.mjs"
   },

@@ -1,6 +1,6 @@
 # Test ręczny na iPhonie 15 Pro Max
 
-26 grudnia 2026 właściciel projektu uruchomił wersję 0.4.0 na swoim iPhonie i potwierdził, że gra działa poprawnie. Nie podał wyników poszczególnych punktów, więc lista pozostaje przydatna przy kolejnych wydaniach. Automaty sprawdzają tylko silniki przeglądarek w rozmiarze 430×932. Przed testem wyeksportuj kopie swoich postaci.
+26 grudnia 2026 właściciel projektu uruchomił wersję 0.4.0 na swoim iPhonie i potwierdził, że gra działa poprawnie. Nie podał wyników poszczególnych punktów, więc lista pozostaje przydatna przy kolejnych wydaniach. Automaty sprawdzają tylko silniki przeglądarek w rozmiarach 393×852 i 430×932. Przed testem wyeksportuj kopie swoich postaci.
 
 | Nr | Co zrobić | Oczekiwany wynik |
 |---|---|---|
@@ -27,5 +27,12 @@
 | 21 | 0.6.0: przeczytaj długi quest („Zaufanie Neville’a”) | Tekst przewija się płynnie, wybory nie wciskają się przypadkiem przy przewijaniu |
 | 22 | 0.6.0: skończ quest i otwórz Dziennik | Zakończenie jest zapisane, a quest nie wraca |
 | 23 | 0.6.0: zaktualizuj grę z 0.5.0 z questem w toku | Quest czeka na tej samej scenie |
+| 24 | 0.7.0: zaktualizuj grę z 0.6.0 z questem i walką w toku | Ta sama scena i ta sama tura, te same relacje i zaklęcia |
+| 25 | 0.7.0: wejdź w maju do Wielkiej Sali z wieloma sprawami | Trzy nowe sprawy, a reszta pod „Pozostałe sprawy w tym miejscu” |
+| 26 | 0.7.0: Dziennik: przełącz W toku, Czekają, Ukończone i kategorie | Zakładki trafia się kciukiem, kategorie przewijają się w bok, a strona nie |
+| 27 | 0.7.0: śledź quest, zamknij grę, wróć i użyj „Idź” | Quest jest nadal śledzony i pierwszy, a pora dnia się nie zmieniła |
+| 28 | 0.7.0: użyj zaklęcia w starszym queście („Żart, który poszedł za daleko”, Rictusempra) | Energia pobrana raz, inna scena niż bez czaru |
+| 29 | 0.7.0: skończ quest i otwórz Dziennik → Relacje | Osoba ma nową ostatnią reakcję, wskaźniki mieszczą się w wierszu |
+| 30 | 0.7.0: powtórz punkty 24–29 w trybie samolotowym | Wszystko działa bez sieci, także po ponownym uruchomieniu |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
