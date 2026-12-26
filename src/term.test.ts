@@ -137,7 +137,8 @@ describe('0.4 Puchar Domów',()=>{
  it('zakończone Puchary z 0.3.0 pozostają bez zmian',()=>{const p=load(settled);expect(p.school!.cup!.rule).toBeUndefined();const own=cupTable(p).find(r=>r.house===p.house)!;expect(own.player).toBe(p.school!.cup!.contribution);expect(own.others).toBe(othersScore([p.name,p.origin,p.wand,p.portrait].join('|'),p.house,YEAR,1));expect((own.place===1)).toBe(p.school!.cup!.won);expect(act(move(p,'dorm'),'rest').school!.cup).toEqual(p.school!.cup)});
  it('udział ucznia rośnie zawsze, ale coraz wolniej',()=>{let last=-99;for(let n=-30;n<=300;n++){const s=cupShare(n);expect(s).toBeGreaterThanOrEqual(last);last=s}expect(cupShare(-25)).toBe(-25);expect(cupShare(40)).toBe(40);expect(cupShare(100)).toBe(70);expect(cupShare(200)).toBe(90)});
  it('aktywność pomaga, lecz nie gwarantuje zwycięstwa, a domy są równe',()=>{
-  const keys=Object.keys(HOUSES) as House[],n=3000,rate=(h:House,points:number)=>{let w=0;for(let i=0;i<n;i++){const s=keys.map(k=>othersScore('Uczeń '+i+'|ordinary|ash|0',k,YEAR)+(k===h?cupShare(points):0));if(s[keys.indexOf(h)]===Math.max(...s))w++}return w/n};
+  const keys=Object.keys(HOUSES) as House[],n=3000,schools=Array.from({length:n},(_,i)=>keys.map(k=>othersScore('Uczeń '+i+'|ordinary|ash|0',k,YEAR)));
+  const rate=(h:House,points:number)=>{let w=0;for(const base of schools){const s=base.map((v,k)=>v+(keys[k]===h?cupShare(points):0));if(s[keys.indexOf(h)]===Math.max(...s))w++}return w/n};
   for(const h of keys){expect(rate(h,0)).toBeGreaterThan(.2);expect(rate(h,0)).toBeLessThan(.31);const top=rate(h,200);expect(top).toBeGreaterThan(.55);expect(top).toBeLessThan(.85);expect(rate(h,60)).toBeGreaterThan(rate(h,0)+.08)}
  });
 });
