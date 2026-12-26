@@ -1,0 +1,1347 @@
+{
+ "package": 12,
+ "quests": [
+  {
+   "id": "v6-duel-reputation",
+   "title": "Pojedynek o reputację",
+   "size": "medium",
+   "giver": "dorian",
+   "summary": "Dracowi gratulują cudzych osiągnięć. Uznał, że najprościej będzie rozstrzygnąć to różdżkami.",
+   "start": {
+    "stageMin": 2,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Gratulacje pod złym adresem",
+     "text": "„Pogratulowano mi wczoraj Twojej tarczy”, mówi Draco. Wygląda, jakby pogratulowano mu wysypki. „Podobno to ja Cię uczę. Podobno każdą dobrą rzecz, jaką robisz, najpierw pokazałem Ci ja”. Wyjmuje rękawiczkę, zastanawia się i chowa ją z powrotem. „Nie potrzebuję cudzych zasług. Chcę pojedynku. Przy ludziach. Niech zobaczą, kto jest kim”.",
+     "choices": [
+      {
+       "title": "Zaproponuj trening bez widowni",
+       "desc": "Najpierw sprawdźcie to sami",
+       "result": "Draco uważa, że trening bez widzów jest jak uczta bez krzeseł. Przychodzi jednak punktualnie, w drugiej najlepszej szacie. Pierwszą, jak zaznacza, zostawił na coś ważnego.",
+       "next": "s2-train"
+      },
+      {
+       "title": "Zaproś świadka zamiast tłumu",
+       "desc": "Jedna osoba, której obie strony wierzą",
+       "result": "Długo szukacie nazwiska, przy którym żadne z Was się nie skrzywi. Zostaje Cedrik. Draco krzywi się tylko odrobinę, więc uznajecie to za zgodę.",
+       "next": "s2-talk"
+      },
+      {
+       "title": "Odmów i nie odchodź",
+       "desc": "Nie bać się i nie walczyć to dwie rzeczy",
+       "result": "„Nie”, mówisz i zostajesz na miejscu. Draco czeka na resztę zdania: na wymówkę albo na ucieczkę. Nie ma żadnej z nich. Po minucie to on zaczyna się tłumaczyć i sam jest tym zdumiony.",
+       "next": "s2-talk",
+       "need": {
+        "attr": {
+         "resolve": 5
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v6-duel-reputation-stood"
+        ]
+       }
+      },
+      {
+       "title": "Przyjmij wyzwanie",
+       "desc": "Dziedziniec, dziesięć kroków, ukłon",
+       "result": "Wieść wyprzedza Was o pół dziedzińca. Gdy stajecie naprzeciw siebie, na murku nie ma już wolnego miejsca. Draco kłania się pięknie. Tego na pewno nikt go nie musiał uczyć.",
+       "fight": {
+        "enemy": "duel",
+        "win": "s2-win",
+        "lose": "s2-lose"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-train",
+     "location": "court",
+     "title": "Druga najlepsza szata",
+     "text": "Dziedziniec jest pusty, jeśli nie liczyć sowy. Draco rozstawia Was co do kroku i ogłasza zasady, po czym zmienia je, gdy tylko okazują się niewygodne. Bez widzów mówi inaczej, szybciej i ciszej. „Tarczę trzymasz za nisko”, zauważa. „To znaczy trzymasz ją dobrze. Ja trzymałbym wyżej. Dlatego to głupie, że niby Cię uczyłem”.",
+     "choices": [
+      {
+       "title": "Wytrzymaj trzy jego zaklęcia",
+       "desc": "Tarcza pokaże, czyja jest",
+       "result": "Pierwsze ześlizguje się, drugie odbija, trzecie wgniata Ci pięty w ziemię. Tarcza jest niska i stoi. „Moja by pękła”, mówi Draco. Rozgląda się, czy nikt nie słyszał. Słyszała sowa.",
+       "next": "s3",
+       "spell": "ward",
+       "effects": {
+        "flags": [
+         "q-v6-duel-reputation-shown"
+        ]
+       }
+      },
+      {
+       "title": "Rozbrój go na umówiony sygnał",
+       "desc": "Sprawdzian ręki, nie zwycięstwo",
+       "result": "Na „trzy” różdżka wyskakuje mu z dłoni. Za drugim razem trzyma mocniej i zostaje mu w palcach. Za trzecim remis. Draco zapisuje wynik i po raz pierwszy nie próbuje go poprawić.",
+       "next": "s3",
+       "spell": "bind",
+       "effects": {
+        "flags": [
+         "q-v6-duel-reputation-shown"
+        ]
+       }
+      },
+      {
+       "title": "Rozpiszcie wspólny plan ćwiczeń",
+       "desc": "Tak jak kiedyś, każdy z własnym celem",
+       "result": "Plan z tamtego sporu nadal działa: dwie kolumny, dwa cele, żadnego wspólnego wyniku. Draco swoją kolumnę zatytułował „Malfoy”, a Twoją zostawił do podpisania. Zdaje się, że to uprzejmość.",
+       "next": "s3",
+       "need": {
+        "quest": {
+         "id": "duel",
+         "ending": "practice"
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v6-duel-reputation-shown"
+        ]
+       }
+      },
+      {
+       "title": "Ćwiczcie same kroki, bez zaklęć",
+       "desc": "Zobaczycie, jak bardzo jesteście różni",
+       "result": "On atakuje skosem, Ty prosto. On się cofa, gdy myśli, Ty odwrotnie. Po kwadransie nikt przy zdrowych zmysłach nie nazwałby Was nauczycielem i uczniem. Szkoda, że patrzy tylko sowa.",
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s2-talk",
+     "location": "hall",
+     "title": "Cedrik nie bierze strony",
+     "text": "Cedrik słucha z rękami w kieszeniach. „Czyli złości Cię, że ktoś Cię chwali”, upewnia się. „Złości mnie, że chwali mnie za to samo, za co mógłby chwalić kogoś, kto to zrobił”, mówi Draco. Zapada cisza. Całe zdanie wyszło mu inaczej, niż planował. Uszy ma różowe. „Zapomnijcie o tym”, dodaje. Cedrik patrzy na Ciebie, jakby chciał powiedzieć: Twoja kolej.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-duel-reputation-stood"
+        ]
+       },
+       "text": "Cedrik podobno widział całe zajście z okna. „Pierwszy raz widziałem, żeby ktoś odmówił Dracowi i został na rozmowę”, mówi. Draco nie protestuje, nadal trochę zdumiony. „Myślałem, że się boisz”, przyznaje. „Potem pomyślałem, że gdyby to był strach, już by Cię tu nie było”. Milknie na moment. „Złości mnie, że chwalą mnie za Ciebie. To przecież nie jest pochwała. To pomyłka”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapytaj, od kogo to usłyszał",
+       "desc": "Plotka ma początek jak każda nitka",
+       "result": "Draco przelicza w pamięci osoby i nagle przestaje. „Goyle”, mówi. „Goyle jako pierwszy”. Nie wygląda na rozgniewanego. Wygląda jak ktoś, kto znalazł w kieszeni prezent bez okazji.",
+       "next": "s3"
+      },
+      {
+       "title": "Powiedz mu, co robi lepiej od Ciebie",
+       "desc": "Konkretnie, bez kurtuazji",
+       "result": "Mówisz o runach i o tym, jak czyta przeciwnika przed ruchem. Cedrik potwierdza. Draco prosi, żeby to powtórzyć, bo „nie dosłyszał”. Powtarzasz. Dosłyszał za pierwszym razem i wszyscy to wiedzą.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        },
+        "flags": [
+         "q-v6-duel-reputation-praised"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-win",
+     "location": "hall",
+     "title": "Brawa, których nikt nie zamawiał",
+     "text": "Różdżka Dracona leży przy Twoim bucie. Dziedziniec ryczy, a gdy wchodzicie do Wielkiej Sali, ryczy razem z Wami. Ktoś ułożył już rymowankę z nazwiskiem Malfoy i słowem „oj”. Draco idzie prosto i patrzy przed siebie. Odda Ci ukłon, jeśli zostanie na to miejsce. Tłum niesie Cię w stronę stołu. Ktoś pyta, czego się od niego nauczyło, i wszyscy wybuchają śmiechem.",
+     "choices": [
+      {
+       "title": "Ucisz salę i oddaj mu różdżkę",
+       "desc": "Pojedynek się skończył, reszta to już co innego",
+       "result": "Robi się cicho, bo nikt się tego nie spodziewał. Podajesz różdżkę rękojeścią do przodu. „Dobry był ten skos”, mówisz. Draco kłania się. Za rymowankę nikt się nie przyznaje.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "flags": [
+         "q-v6-duel-reputation-shown"
+        ]
+       }
+      },
+      {
+       "title": "Pozwól im śpiewać",
+       "desc": "Zwycięstwo jest Twoje, niech wybrzmi",
+       "result": "Rymowanka ma już drugą zwrotkę. Siedzisz w środku, jest ciepło i głośno, i wszyscy znają Twoje imię. Drzwi zamykają się za Drakonem bez hałasu. Zauważa to tylko Goyle.",
+       "next": "s3-noise",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "dorian": {
+          "fear": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-lose",
+     "location": "court",
+     "title": "Kiedy wszyscy poszli",
+     "text": "Widzowie rozchodzą się szybciej, niż przyszli. Draco wraca po chwili, sam, i siada na tym samym murku. „Mówią, że uczeń nie przerósł mistrza”, odzywa się. Powinien być zadowolony. „Wygrałem i nadal wierzą, że Cię uczę. Teraz nawet bardziej”. Podaje Ci zgubiony guzik. „To miało działać odwrotnie”.",
+     "choices": [
+      {
+       "title": "Poproś o prawdziwy rewanż na lekcji",
+       "desc": "Z nauczycielem, bez rymowanek",
+       "result": "„Na lekcji nikt nie patrzy”, zaczyna Draco i nagle rozumie, że o to chodzi. Zapisuje termin. Przy Twoim nazwisku nie dodaje żadnego przymiotnika, co u niego jest formą szacunku.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-v6-duel-reputation-shown"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj, kto zaczął tę historię",
+       "desc": "Wygrana nie ruszyła jej ani o krok",
+       "result": "Draco otwiera usta, żeby powiedzieć „wszyscy”, i zamyka je. Ktoś musiał być pierwszy. Przypomina sobie śniadanie, Goyle’a i jego dumną minę. „Och”, mówi. Dawno nikt nie słyszał od niego tak krótkiego zdania.",
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Ktoś chciał dobrze",
+     "text": "Goyle nie próbuje się wypierać. „Byłeś smutny”, mówi do Dracona, zdziwiony, że trzeba to tłumaczyć. „Przez tamten list. Więc mówiłem, że wszystko dobre, co robią inni, to od Ciebie”. Draco patrzy na niego bardzo długo. Przy stole robi się ciasno od uszu. To najlepszy moment, żeby coś powiedzieć na głos, i najgorszy, żeby powiedzieć byle co.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-duel-reputation-shown"
+        ]
+       },
+       "text": "Draco siada naprzeciw Goyle’a i pyta wprost. Goyle nie rozumie, o co hałas. „Byłeś smutny przez tamten list. Więc mówiłem, że co dobre, to od Ciebie”. Draco już wie, że to nieprawda. Widział z bliska, jak bardzo się różnicie. Patrzy na Goyle’a, potem na Ciebie, i po raz pierwszy nie szuka słów, które zrobią wrażenie. „To co mówimy?”, pyta cicho. Przy stole robi się ciasno od uszu."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zaproponuj jawną rywalizację",
+       "desc": "Wyniki obok siebie, każdy pod swoim nazwiskiem",
+       "result": "Draco wyjmuje linijkę. Tabela ma dwie kolumny i rubrykę „uwagi”, w której wolno pisać wyłącznie prawdę. Goyle dostaje ważne zadanie: ma pilnować, żeby nikt niczego nie dopisał, nawet z dobrego serca.",
+       "next": "end:rules"
+      },
+      {
+       "title": "Pokaż wszystkim, kto miał rację",
+       "desc": "Zasłużona pochwała, prosto w jego dumę",
+       "result": "Mówisz to głośno i dowcipnie, i sala się śmieje. Każde słowo jest prawdziwe. Draco też się uśmiecha, tym uśmiechem, który ma na portretach rodzinnych. Goyle przestaje jeść.",
+       "next": "end:humiliate",
+       "effects": {
+        "moral": {
+         "cruelty": 1
+        }
+       }
+      },
+      {
+       "title": "Uznajcie się bez kolejnej próby",
+       "desc": "Nie trzeba wyniku, żeby coś wiedzieć",
+       "result": "„To nie jest moja tarcza”, zaczyna Draco, krzywi się i poprawia: „To Twoja tarcza”. Mówi to przy całym stole. Wyciągasz rękę, a on ją ściska, krótko i mocno.",
+       "next": "end:respect",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-v6-duel-reputation-shown"
+          ]
+         },
+         {
+          "flagsAll": [
+           "q-v6-duel-reputation-praised"
+          ]
+         },
+         {
+          "flagsAll": [
+           "q-v6-duel-reputation-stood"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-noise",
+     "location": "hall",
+     "title": "Trzecia zwrotka",
+     "text": "Przy trzeciej zwrotce rymowanka zmienia się z zabawnej w celną. Goyle wstaje. „To przeze mnie”, mówi za głośno. „To ja mówiłem, że on Cię uczył. Bo był smutny”. Śmiech gaśnie nierówno, od środka sali na boki. Wszyscy patrzą na Ciebie i czekają, czy będzie czwarta zwrotka. Na ławce, tam gdzie siedział Draco, leży jego rękawiczka.",
+     "choices": [
+      {
+       "title": "Zakończ to i zanieś mu rękawiczkę",
+       "desc": "Późno, ale jeszcze dziś",
+       "result": "Draco stoi przy oknie na schodach. Bierze rękawiczkę, ogląda ją uważnie, jakby mogła być zaklęta. „Od jutra tabela”, mówi. „Dwie kolumny. Bez rymów”. Nie dziękuje i ma do tego pełne prawo.",
+       "next": "end:rules",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": -1
+         }
+        }
+       }
+      },
+      {
+       "title": "Dopisz czwartą zwrotkę",
+       "desc": "Sala czeka, a Ty masz dobry rym",
+       "result": "Jest najlepsza ze wszystkich. Znają ją potem na pamięć trzy domy. Goyle siada i do końca kolacji nie podnosi głowy. Masz wrażenie, że zrobiło się trochę chłodniej, ale to pewnie drzwi.",
+       "next": "end:humiliate",
+       "effects": {
+        "moral": {
+         "cruelty": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "rules",
+     "title": "Dwie kolumny",
+     "text": "Tabela wisi w Pokoju wspólnym obok planu zajęć. Raz prowadzisz Ty, raz Draco, a w uwagach pojawiają się zdania typu „przyznaję, niezłe”. Nikt już nie pyta, kto kogo uczył. Odpowiedź jest w dwóch różnych charakterach pisma.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "dorian": {
+        "respect": 2,
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "humiliate",
+     "title": "Ostatnie słowo",
+     "text": "Wygrywasz tę rozmowę i wszystkie następne, bo Draco przestaje je zaczynać. Mija Cię o pół kroku dalej niż dawniej. Rymowanka przeżyje Was w tej szkole o dobre dwadzieścia lat. Goyle nie mówi już nikomu nic miłego.",
+     "effects": {
+      "points": 1,
+      "moral": {
+       "compassion": -1,
+       "power": 1
+      },
+      "rel": {
+       "dorian": {
+        "trust": -3,
+        "fear": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "respect",
+     "title": "Twoja tarcza",
+     "text": "Następnym razem ktoś gratuluje Dracowi Twojego zaklęcia. „To nie moje”, odpowiada, zanim tamten kończy zdanie. „Moje są ładniejsze”. Goyle prosi Cię o pokazanie tarczy. Uczy się powoli, za to nikomu już nie przypisuje cudzych zasług.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "honesty": 1
+      },
+      "rel": {
+       "dorian": {
+        "trust": 2,
+        "respect": 1
+       }
+      }
+     }
+    }
+   ],
+   "notes": "Zakończenia rules, humiliate i respect czyta v6-draco-promise."
+  },
+  {
+   "id": "v6-courage-limit",
+   "title": "Granice odwagi",
+   "size": "medium",
+   "giver": "harry",
+   "summary": "Pnącza zarosły arkadę. Harry usuwa je przy widowni, a widownia nie pomaga.",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Występ przy arkadzie",
+     "text": "Pnącza oplotły arkadę przez noc i zaciskają się, gdy ktoś podchodzi. Harry podchodzi po raz piąty. Ma rozdarty rękaw i około trzydziestu widzów, którzy liczą na głos sekundy. „Osiem!”, krzyczy ktoś. „Wczoraj było dwanaście!” Pod arkadą, za zieloną zasłoną, widać czyjąś torbę. Nikt poza Tobą nie patrzy na torbę.",
+     "choices": [
+      {
+       "title": "Poproś widzów, żeby się cofnęli",
+       "desc": "Pnącza reagują na ruch, tłum jest ruchem",
+       "result": "Pierwszy rząd protestuje, bo dopiero zdobył miejsce. Drugi cofa się chętnie, bo i tak nic nie widział. Gdy robi się luźniej, pnącza przestają drgać. Harry wygląda, jakby ktoś ściszył muzykę.",
+       "next": "s2-clear"
+      },
+      {
+       "title": "Odsuń pnącza światłem",
+       "desc": "Wrażliwe rośliny nie lubią blasku",
+       "result": "Zielona zasłona cofa się przed Tobą jak kurtyna. Pod arkadą jest torba, a za torbą blady Dennis z młodszej klasy z nogą w pętli. Siedzi cicho. „Nie chciałem przerywać”, tłumaczy się.",
+       "next": "s2-clear",
+       "spell": "light",
+       "effects": {
+        "flags": [
+         "q-v6-courage-limit-dennis"
+        ]
+       }
+      },
+      {
+       "title": "Zapytaj Harry’ego, dla kogo to robi",
+       "desc": "Pięć prób to o cztery za dużo",
+       "result": "Pytasz szeptem. Harry odpowiada, zanim zdąży się zastanowić: „Dla nikogo”. Potem ogląda się na tłum i na tablicę z sekundami, którą ktoś wyrysował kredą. „Możemy na chwilę odejść?”, pyta.",
+       "next": "s2-harry",
+       "need": {
+        "attr": {
+         "empathy": 5
+        }
+       }
+      },
+      {
+       "title": "Wejdź w pnącza razem z nim",
+       "desc": "We dwoje będzie szybciej. Tak się mówi",
+       "result": "„Na trzy”, mówi Harry i rusza na dwa. Trzydzieści gardeł zaczyna liczyć od początku. Pierwsza pętla zaciska się na Twoim rękawie, zanim ktokolwiek dochodzi do pięciu.",
+       "fight": {
+        "enemy": "snare",
+        "win": "s2-win",
+        "lose": "s2-fall"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-clear",
+     "location": "court",
+     "title": "Torba pod arkadą",
+     "text": "Teraz widać, że pnącza rosną z jednej pękniętej donicy, przewróconej wczoraj w czasie meczu. Kto ją przewrócił, wiadomo. Harry patrzy w tamtą stronę i nic nie mówi. Większość pędów jest zdrowa, tylko kilka zbrązowiało i to one się zaciskają. Szklarnie są niedaleko, ale Sprout zapyta najpierw o donicę.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-courage-limit-dennis"
+        ]
+       },
+       "text": "Dennis ma pętlę na kostce i bardzo stara się wyglądać na kogoś, kto usiadł tu z wyboru. „Chciałem sięgnąć po torbę Harry’ego”, mówi. „Żeby pomóc”. Harry blednie. Pnącza rosną z donicy przewróconej wczoraj podczas meczu i zaciskają się tam, gdzie zbrązowiały. Światło trzyma je z dala, ale nie wiecznie. Liczenie sekund dawno ucichło."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Przetnij tylko zbrązowiałe pędy",
+       "desc": "Resztę da się przesadzić",
+       "result": "Trzy krótkie cięcia. Brązowe opadają, zielone rozluźniają się, jakby ktoś im pozwolił. Harry podtrzymuje łodygi gołymi rękami. Nikt nie liczy sekund. Trwa to chyba dziesięć minut.",
+       "next": "s3",
+       "spell": "diffindo",
+       "effects": {
+        "flags": [
+         "q-v6-courage-limit-saved"
+        ]
+       }
+      },
+      {
+       "title": "Zaproponuj ogień pod okiem Sprout",
+       "desc": "Osłonięty, daleko od ludzi i zdrowych roślin",
+       "result": "Sprout przychodzi z wiadrem piasku i wyznacza Ci krąg wielkości talerza. Płomień dotyka jednego suchego węzła i natychmiast gaśnie pod jej butem. Reszta pnączy woli się wycofać dobrowolnie.",
+       "next": "s3",
+       "spell": "flame",
+       "effects": {
+        "mentor": {
+         "brant": 1
+        }
+       }
+      },
+      {
+       "title": "Idź po Sprout i powiedz o donicy",
+       "desc": "Prawda jest krótsza niż wymówki",
+       "result": "Harry idzie z Tobą i mówi pierwszy. Sprout słucha, wyciera ręce i zadaje jedno pytanie: „Zielone jeszcze żyją?”. Gdy odpowiadasz, że tak, przestaje być zła. Podaje Wam rękawice.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "flags": [
+         "q-v6-courage-limit-saved"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-harry",
+     "location": "hall",
+     "title": "Dwanaście sekund",
+     "text": "W pustej Wielkiej Sali Harry siada na ławce okrakiem i mówi do blatu. „To ja przewróciłem donicę. Na meczu, przez przypadek. Chciałem to naprawić, zanim ktoś zauważy, a wtedy zauważyli wszyscy. Ktoś zaczął liczyć”. Skubie rozdarty rękaw. „I jakoś łatwiej było wytrzymać dziewięć sekund niż powiedzieć, że to moja wina”.",
+     "choices": [
+      {
+       "title": "Przypomnij mu Seamusa",
+       "desc": "Odwaga nie potrzebuje wtedy widowni. A teraz?",
+       "result": "Harry pamięta. Sam wtedy powtarzał Seamusowi, że odwaga nie musi mieć widzów. Śmieje się krótko, bo słyszy własne słowa z drugiej strony. „Okropnie mądrze to brzmiało”, mówi i wstaje.",
+       "next": "s3",
+       "need": {
+        "quest": {
+         "id": "courage",
+         "ending": "voice"
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v6-courage-limit-told"
+        ]
+       }
+      },
+      {
+       "title": "Zaproponuj, że pójdziecie razem do Sprout",
+       "desc": "Dwie osoby, jedno zdanie do powiedzenia",
+       "result": "Zdanie ćwiczycie na schodach. W pierwszej wersji ma cztery „przypadkiem”, w ostatniej ani jednego. Sprout słucha, a potem mówi, że donica była pęknięta od września. Harry nie wie, czy się cieszyć.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "flags": [
+         "q-v6-courage-limit-told"
+        ]
+       }
+      },
+      {
+       "title": "Poradź, by jeszcze dziś dokończył sam",
+       "desc": "Skoro już liczą, niech doliczą do końca",
+       "result": "Harry wraca na dziedziniec z miną, która podoba się tłumowi. Idziesz za nim. Tablica z kredy ma nową rubrykę: „rekord”. Pod arkadą coś się porusza i nie jest to roślina.",
+       "next": "s3-crowd",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-win",
+     "location": "court",
+     "title": "Owacja na stojąco",
+     "text": "Pnącza leżą. Dziedziniec klaszcze, a Harry podnosi Twoją rękę jak po meczu. Dopiero wtedy zza arkady wychodzi Dennis z młodszej klasy, blady, z czerwonym śladem na kostce. Był tam cały czas. „Świetnie to było widać od środka”, mówi. Za jego plecami dwóch pierwszorocznych podchodzi do ostatniego żywego pędu i zaczyna liczyć.",
+     "choices": [
+      {
+       "title": "Zatrzymaj ich, zanim dojdą",
+       "desc": "Owacja może poczekać",
+       "result": "Łapiesz jednego za kaptur, Harry drugiego. Brawa urywają się w połowie. Na widok miny Harry’ego chłopcy przestają się wyrywać. „To nie było fajne?”, pyta mniejszy. Harry długo szuka odpowiedzi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "flags": [
+         "q-v6-courage-limit-dennis"
+        ]
+       }
+      },
+      {
+       "title": "Ukłoń się widowni",
+       "desc": "Tylko raz. To przecież była dobra walka",
+       "result": "Kłaniacie się oboje. Kiedy się prostujesz, mniejszy z chłopców ma już pnącze wokół nadgarstka i wciąż się uśmiecha, bo wszyscy patrzą. Uśmiech znika przy trzeciej sekundzie.",
+       "next": "s3-crowd",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-fall",
+     "location": "greenhouse",
+     "title": "Rękawice w trzech rozmiarach",
+     "text": "Pamiętasz pętlę, potem drugą, a potem głos Sprout, od którego ucichły i pnącza, i widzowie. Teraz siedzicie w szklarni z maścią na rękach. Profesor wygoniła wszystkich z dziedzińca i wyjęła spod arkady małego Dennisa, który utknął tam przed Wami. „Nikt go nie widział”, mówi. „Wszyscy patrzyli na Was”. Kładzie na stole rękawice.",
+     "choices": [
+      {
+       "title": "Weź rękawice i wróć tam z nią",
+       "desc": "Tym razem powoli i bez liczenia",
+       "result": "Sprout pokazuje, który pęd jest chory, a który tylko przestraszony. Różnicę czuć pod palcami. Harry przeprasza jedną z łodyg, a potem sprawdza, czy nikt nie słyszał. Sprout słyszała i nic nie mówi.",
+       "next": "s3",
+       "effects": {
+        "mentor": {
+         "brant": 1
+        },
+        "flags": [
+         "q-v6-courage-limit-saved",
+         "q-v6-courage-limit-dennis"
+        ]
+       }
+      },
+      {
+       "title": "Najpierw porozmawiaj z Dennisem",
+       "desc": "Rośliny poczekają kwadrans",
+       "result": "Dennis twierdzi, że nic się nie stało, i trzyma kubek oburącz. Chciał podać Harry’emu torbę. Bał się krzyknąć, żeby nie zepsuć rekordu. Harry słucha tego z twarzą, jakiej nie miał przy pnączach ani razu.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "flags": [
+         "q-v6-courage-limit-dennis"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "greenhouse",
+     "title": "Donica z numerem",
+     "text": "Sprout stawia na stole nową donicę i czeka. Trzeba ją podpisać: kto przesadził, kto odpowiada za podlewanie. Harry trzyma pióro. Przez szybę widać dziedziniec, a na nim kilka osób, które wciąż liczą na dalszy ciąg. „Jak napiszę prawdę, będą mówić, że zepsułem i udawałem bohatera”, mówi. „Jak nie napiszę, będą mówić, że jestem bohaterem”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-courage-limit-dennis"
+        ]
+       },
+       "text": "Dennis siedzi na odwróconym wiadrze z zabandażowaną kostką i podaje ziemię. Trzeba podpisać nową donicę: kto przesadził, kto odpowiada za podlewanie. Harry trzyma pióro i nie pisze. „Siedział tam cały czas”, mówi cicho. „A ja liczyłem, ile wytrzymam”. Dennis udaje, że nie słyszy, i podsuwa mu kałamarz. Za szybą kilka osób czeka na dalszy ciąg."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-courage-limit-told"
+        ]
+       },
+       "text": "Sprout wie już o donicy. Prawda wypowiedziana na głos okazała się krótsza niż najkrótsza z prób. Teraz profesor stawia na stole nową i każe ją podpisać: kto przewrócił, kto podlewa. Harry bierze pióro bez wahania, ale zatrzymuje się nad drugą rubryką. Przez szybę widać dziedziniec i ludzi, którzy nadal liczą na widowisko. „Mam wyjść i im to powiedzieć?”, pyta. Naprawdę pyta."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-courage-limit-saved"
+        ]
+       },
+       "text": "Zdrowe pędy leżą na mokrym płótnie, jest ich więcej, niż ktokolwiek się spodziewał. „Mogły pójść na kompost”, mówi Sprout i to jest pochwała. Trzeba podpisać nową donicę. Harry trzyma pióro. „Jak napiszę, że ją przewróciłem, powiedzą, że udawałem bohatera”. Przez szybę widać kilka osób, które czekają na dalszy ciąg. Jedna trzyma kredę. Sprout też na nią patrzy."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Podpiszcie się i weźcie dyżur",
+       "desc": "Donica, podlewanie, dwa nazwiska",
+       "result": "Harry pisze „przewrócił”, a niżej „przesadził”. Obie rubryki są równej wielkości. Sprout przybija pieczątkę w kształcie listka. Dyżur wypada we wtorki o siódmej rano, co leczy z rozgłosu skuteczniej niż maść.",
+       "next": "end:safe"
+      },
+      {
+       "title": "Niech odpocznie od widowni",
+       "desc": "Ty zajmiesz się rośliną, on ludźmi, na których mu zależy",
+       "result": "Harry oddaje pióro. Przez parę dni jada przy końcu stołu z Dennisem, Ronem i Hermioną. Nikt przy nich niczego nie liczy. Dziedziniec znajduje sobie nową sensację, coś z kotem i zupą.",
+       "next": "end:apart",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Podpisz się i opowiedz, jak było",
+       "desc": "Świetna historia, w głównej roli Ty",
+       "result": "Opowieść wychodzi doskonale. Harry jest w niej trochę niezdarny, a Ty trochę wyższego wzrostu. Śmieje się z innymi, o sekundę dłużej, niż trzeba, a potem mówi, że ma coś do zrobienia.",
+       "next": "end:fame",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-crowd",
+     "location": "court",
+     "title": "Nikt nie klaszcze",
+     "text": "Pnącze trzyma chłopca za nadgarstek i ciągnie do arkady. Harry już przy nim jest i odgina pętlę palcami, bez zaklęcia i bez miny. Puszcza. Na dziedzińcu jest zupełnie cicho. Mały patrzy na rękę, potem na tablicę z kredy. „Cztery sekundy”, mówi niepewnie i zaczyna płakać. Trzydzieści osób przypomina sobie nagle o lekcjach. Tablica zostaje.",
+     "choices": [
+      {
+       "title": "Zetrzyj tablicę i zostań z nim",
+       "desc": "Harry pójdzie po Sprout, Ty poczekasz",
+       "result": "Kreda schodzi rękawem. Mały pyta, czy to był rekord dla pierwszorocznych. Mówisz, że nie prowadzi się już rekordów. Przyjmuje to z ulgą. Harry wraca ze Sprout i sam zaczyna: „To moja wina”.",
+       "next": "end:apart",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Powiedz, że uratowaliście go razem",
+       "desc": "To przecież prawda, prawie cała",
+       "result": "Nikt nie pyta o resztę. Do kolacji historia ma już wersję, w której pnączy było trzy razy więcej. Mały powtarza ją z dumą. Harry siedzi obok i kroi ziemniaka na coraz mniejsze kawałki.",
+       "next": "end:fame",
+       "effects": {
+        "moral": {
+         "honesty": -1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "safe",
+     "title": "Wtorek, siódma rano",
+     "text": "Donica stoi pod arkadą, a na niej tabliczka z dwoma nazwiskami. Harry ziewa, podlewa i nikt tego nie ogląda. Dennis przychodzi czasem z kubkiem herbaty. Pnącze owija się wokół jego palca, lekko, i puszcza, gdy się o to poprosi.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "law": 1
+      },
+      "mentor": {
+       "brant": 1
+      }
+     }
+    },
+    {
+     "id": "apart",
+     "title": "Koniec stołu",
+     "text": "Harry potrzebuje paru dni, żeby przestać sprawdzać, kto patrzy. Potem przychodzi do Ciebie i mówi tylko: „Dzięki, że to przerwaliśmy”. Od tej pory pyta czasem o zdanie, zanim wejdzie w coś zielonego i zaciskającego się.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1,
+       "loyalty": 1
+      }
+     }
+    },
+    {
+     "id": "fame",
+     "title": "Ulubiona opowieść",
+     "text": "Przez dwa tygodnie wszyscy Cię znają. Pierwszoroczni bawią się w pnącza na korytarzach i ktoś wybija przy tym palec. Harry jest uprzejmy i zajęty. Gdy szuka partnera do ćwiczeń, wybiera Neville’a i nie tłumaczy dlaczego.",
+     "effects": {
+      "points": 1,
+      "moral": {
+       "ambition": 1,
+       "compassion": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "v6-fair-win",
+   "title": "Nieuczciwe zwycięstwo",
+   "size": "medium",
+   "giver": "cedric",
+   "summary": "Według tablicy Cedrik wygrał rundę turnieju. Według Cedrika nie wygrał.",
+   "start": {
+    "stageMin": 2,
+    "monthFrom": 5
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Jeden punkt za dużo",
+     "text": "„Policz ze mną”, prosi Cedrik i kładzie palec na tabliczce z wynikami. Dwa do jednego dla niego. „Pamiętam to starcie. Było jeden do dwóch. Przegrałem z Perrinem i całkiem nieźle to zniosłem”. Obok leży protokół, przedarty na pół. Puchoni gratulują mu od rana. Perrin Sloane siedzi sam i zbyt głośno odkłada sztućce.",
+     "choices": [
+      {
+       "title": "Poproś o jawną kontrolę wyników",
+       "desc": "Wszyscy zobaczą to samo i naraz",
+       "result": "Zgłaszasz sprawę przy Percym, a Percy uwielbia sprawy. W ciągu godziny powstaje stolik kontrolny z lampą, świadkami i kolejką. Cedrik staje przy nim jako pierwszy, z rękami za plecami.",
+       "next": "s2-audit"
+      },
+      {
+       "title": "Zapytaj Perrina, jak to pamięta",
+       "desc": "On też stoi na tej tabliczce",
+       "result": "Perrin podnosi wzrok. Od rana nikt go o nic nie zapytał. „Nie przy ludziach”, mówi i zgarnia płaszcz. Wychodzi pierwszy, ale przytrzymuje drzwi.",
+       "next": "s2-rival"
+      },
+      {
+       "title": "Złóż przedarty protokół",
+       "desc": "Zobaczysz układ, nie prawdę",
+       "result": "Brzegi schodzą się bez śladu. Dokument jest cały i nadal kłamie albo mówi prawdę: zaklęcie tego nie wie. Widać za to, że wynik wpisano innym atramentem niż nazwiska. To już coś.",
+       "next": "s2-audit",
+       "spell": "repair",
+       "effects": {
+        "flags": [
+         "q-v6-fair-win-ink"
+        ]
+       }
+      },
+      {
+       "title": "Poproś o głos świadków, którzy Cię znają",
+       "desc": "Raz już widzieli, że słuchasz do końca",
+       "result": "Świadkowie nie chcą zeznawać przeciw własnemu domowi, ale z Tobą rozmawiają. Pamiętają uczciwą robotę. Trzy osoby mówią to samo: jeden do dwóch. Czwarta patrzy w podłogę i pyta, czy musi podać nazwisko.",
+       "next": "s2-audit",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "justice",
+           "ending": "facts"
+          }
+         },
+         {
+          "flagsAll": [
+           "tour-won"
+          ]
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-fair-win-witness"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-audit",
+     "location": "library",
+     "title": "Dwa atramenty",
+     "text": "Na stole leżą protokół, tabliczka i zegarek sędziego. Tabliczka lekko się mieni, gdy patrzeć na nią kątem oka. Protokół podpisano o czwartej, tabliczkę zawieszono o piątej, a między czwartą a piątą nikt niczego nie pilnował. Cedrik chodzi wzdłuż regału. „Najgorsze”, mówi, „że wszystkim pasuje ten wynik. Nawet mnie by pasował”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-fair-win-ink"
+        ]
+       },
+       "text": "Dwa atramenty: nazwiska sędzia zapisał czarnym, wynik ktoś dodał granatowym. Granatowego używa się w tej szkole rzadko, bo jest tani i plami palce. Protokół podpisano o czwartej, tabliczkę zawieszono o piątej. Mieni się, gdy patrzeć kątem oka. Cedrik ogląda własne dłonie, czyste, i jest wyraźnie zły na siebie, że w ogóle sprawdził. „Szukamy kogoś z granatowymi palcami”, mówi."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-fair-win-witness"
+        ]
+       },
+       "text": "Czwarty świadek nie podał nazwiska, ale poszedł za Wami do biblioteki. Siada trzy stoliki dalej i udaje, że czyta. Na stole leżą protokół i tabliczka. Trzy zgodne głosy mówią: jeden do dwóch. Tabliczka mówi co innego i lekko się mieni. „Ktoś ich okłamał w moim imieniu”, mówi Cedrik. Trzy stoliki dalej książka przestaje się ruszać."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Ułóż wpisy według godzin",
+       "desc": "Kto był sam z tabliczką o wpół do piątej?",
+       "result": "Zegarek, podpis, dyżur przy drzwiach. Po odjęciu wszystkich, którzy byli gdzie indziej, zostaje jedno nazwisko i jedno bardzo małe pióro. Cedrik czyta je i siada. „On ma jedenaście lat”, mówi.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "mind": 5
+          }
+         },
+         {
+          "knowledge": {
+           "history": 30
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-v6-fair-win-proof"
+        ]
+       }
+      },
+      {
+       "title": "Zdejmij urok z tabliczki",
+       "desc": "Finite odsłoni to, co przykryto",
+       "result": "Mienienie gaśnie. Pod dwójką Cedrika jest jedynka, a pod nią drobny, dziecinny podpis, z rozpędu, jak na klasówce. Autor uroku podpisał własne oszustwo. Trudno o lepszy dowód i o smutniejszy.",
+       "next": "s3",
+       "spell": "dispel",
+       "effects": {
+        "flags": [
+         "q-v6-fair-win-proof"
+        ]
+       }
+      },
+      {
+       "title": "Spisz sprzeczności i wywieś kartkę",
+       "desc": "Niech zgłosi się ten, kto wie więcej",
+       "result": "Kartka wisi dziesięć minut. Potem ktoś ciągnie Cię za rękaw. Ma jedenaście lat, żółty szalik do kolan i minę kogoś, kto nie spał. „Czy Cedrik będzie zły?”, pyta.",
+       "next": "s3"
+      }
+     ]
+    },
+    {
+     "id": "s2-rival",
+     "location": "court",
+     "title": "Wersja Perrina",
+     "text": "„Wygrałem”, mówi Perrin. „I wiesz, co zrobił Twój uczciwy Cedrik, kiedy to ogłosili na odwrót? Nic. Stał i miał zdziwioną minę”. Kopie kamyk. „Nikt mi nie uwierzy, bo jestem niemiły. To podobno dowód”. Potem ma pomysł i widać, że mu się podoba. „Powtórka. Tu i teraz. Cedrik ma rękę w bandażu, więc staniesz za niego Ty”.",
+     "choices": [
+      {
+       "title": "Stań do uczciwej powtórki",
+       "desc": "Wynik nic nie udowodni, ale Perrin go chce",
+       "result": "Perrin kłania się nisko i tym razem bez drwiny. Cedrik sędziuje z murku i głośno ogłasza, że cokolwiek się stanie, tamten protokół i tak sprawdzicie.",
+       "fight": {
+        "enemy": "perrin",
+        "win": "s3-match",
+        "lose": "s3-lost"
+       }
+      },
+      {
+       "title": "Poproś, żeby opowiedział ruch po ruchu",
+       "desc": "Kto kłamie, ten gubi kolejność",
+       "result": "Nie gubi. Pokazuje każdy krok, także ten, w którym się potknął. Cedrik kiwa głową przy każdym. „Zgadza się”, mówi na koniec. „Było dokładnie tak”. Perrin milknie w pół ruchu, bo miał przygotowaną kłótnię.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "flags": [
+         "q-v6-fair-win-heard"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Granatowe palce",
+     "text": "Sprawcą jest pierwszoroczny z Hufflepuffu. Nazywa się Owen i mówi do swoich butów. „Cedrik oddał mi szalik, kiedy zgubiłem swój. A wszyscy mówili, że Hufflepuff nigdy nic nie wygrywa. Pomyślałem, że jeden punkt nikomu nie zaszkodzi”. Cedrik kuca, żeby widzieć jego twarz. Przy wyjściu stoi Perrin. Jeden punkt zaszkodził jemu.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-fair-win-proof"
+        ]
+       },
+       "text": "Dowód leży na stole i nie zostawia miejsca na wymówki, więc Owen ich nie szuka. „Cedrik oddał mi szalik”, mówi do butów. „Chciałem coś oddać”. Ma jedenaście lat i granatowe palce. Cedrik kuca przy nim i długo nic nie mówi. Przy drzwiach stoi Perrin z rękami w kieszeniach. Każdy z nich czeka, czy użyjesz tego, co wiesz, i jak głośno."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-fair-win-heard"
+        ]
+       },
+       "text": "„To ja”, mówi ktoś za Wami, zanim zaczynacie szukać. Owen, pierwszoroczny z Hufflepuffu, słyszał z krużganka, jak Perrin opowiadał ruch po ruchu. „Myślałem, że on kłamie. Bo jest niemiły. A on się nawet przyznał, że się potknął”. Chłopiec zmienił wynik, bo Cedrik oddał mu kiedyś szalik. Perrin patrzy na niego i pierwszy raz tego dnia nie ma nic złośliwego do powiedzenia."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Poprawcie wynik przy wszystkich",
+       "desc": "Bez nazwiska Owena, ale z prawdziwą liczbą",
+       "result": "Cedrik sam zmazuje dwójkę. „Pomyłka”, ogłasza. „Wygrał Sloane”. Puchoni milczą. Potem ktoś zaczyna klaskać, chyba przez pomyłkę, i reszta idzie za nim. Perrin nie wie, co zrobić z rękami.",
+       "next": "end:correct"
+      },
+      {
+       "title": "Niech Cedrik odda, co mu to dało",
+       "desc": "Tytuł, miejsce i pochwałę, z własnej woli",
+       "result": "Cedrik zdejmuje odznakę finalisty i kładzie ją przed Perrinem. O tabliczce mówi krótko, o sobie dłużej: że wiedział od rana i czekał do południa. Owen słucha tego z otwartymi ustami.",
+       "next": "end:waive",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Zachowaj to między Wami",
+       "desc": "Owen ma jedenaście lat, a rok się kończy",
+       "result": "Perrin słucha propozycji i mruży oczy. „Dobrze. Ale to ja decyduję, kiedy o tym zapomnę”. Podaje Ci rękę. Uścisk ma lekki i bardzo pamiętliwy. Cedrik odwraca się do okna.",
+       "next": "end:hide",
+       "effects": {
+        "moral": {
+         "honesty": -1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-match",
+     "location": "hall",
+     "title": "Wygrana, która nic nie znaczy",
+     "text": "Perrin wraca z rozciętą wargą i dziwnie spokojny. „To było uczciwe”, przyznaje. „Czyli wiesz, jak to wygląda”. Cedrik otwiera protokół, żeby nikt nie pomylił dzisiejszego starcia z tamtym. Wtedy podchodzi Owen, pierwszoroczny w szaliku do kolan. „To ja zmieniłem”, mówi. „Myślałem, że Cedrik na pewno by wygrał, gdyby powtórzyli”. Patrzy na Ciebie. „I przecież tak wyszło”.",
+     "choices": [
+      {
+       "title": "Wytłumacz mu różnicę i popraw wynik",
+       "desc": "Dziś to dziś, a tamto było jeden do dwóch",
+       "result": "„Dziś jest dziś”, mówisz. Owen myśli nad tym poważnie, a potem sam przynosi gąbkę. Cedrik podnosi go, żeby sięgnął do tabliczki. Perrin ogląda swoje nazwisko na górze i chrząka.",
+       "next": "end:correct",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Oddaj Perrinowi miejsce i powtórkę",
+       "desc": "Obie wygrane na jego konto? Niech wybierze",
+       "result": "Perrin wybiera tamtą. „Dzisiejszą możesz zatrzymać, była ładna”. Cedrik odpina odznakę finalisty. Owen próbuje zwrócić szalik, a Cedrik zawiązuje mu go z powrotem, porządniej.",
+       "next": "end:waive"
+      }
+     ]
+    },
+    {
+     "id": "s3-lost",
+     "location": "hall",
+     "title": "Dwa razy ten sam wynik",
+     "text": "„Dwa razy”, mówi Perrin, siadając naprzeciw Ciebie. Powinien triumfować, a tylko bierze bułkę. „I nadal na tabliczce jest, że przegrałem”. Cedrik otwiera protokół: porażka w powtórce nie zmienia tego, co w nim nie pasuje. Zza jego łokcia wychyla się Owen, pierwszoroczny w za długim szaliku. Pyta, czy oszustwo liczy się podwójnie, skoro Perrin wygrał też teraz.",
+     "choices": [
+      {
+       "title": "Poprawcie tabliczkę, zanim skończy jeść",
+       "desc": "Dowód jest ten sam, wygrana czy nie",
+       "result": "Owen trzyma gąbkę, Cedrik podaje kredę, a Perrin dyktuje własne nazwisko, litera po literze, z ogromną przyjemnością. „Przez dwa R”, zaznacza. Sala patrzy i chyba trochę mu tego zazdrości.",
+       "next": "end:correct",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś Perrina o milczenie za przysługę",
+       "desc": "Ochronisz Owena, zostaniesz z długiem",
+       "result": "Perrin odkłada bułkę. „Przegrywasz ze mną i jeszcze chcesz być mi coś winny”, mówi powoli, jakby smakował każde słowo. „Zgoda”. Owen dziękuje Ci szeptem. Cedrik nie dziękuje.",
+       "next": "end:hide",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": -1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "correct",
+     "title": "Jeden do dwóch",
+     "text": "Tabliczka mówi prawdę, a powód pomyłki znają cztery osoby. Owen przez miesiąc myje po turniejach wszystkie tabliczki i robi to wzorowo. Perrin nadal jest niemiły. Ale gdy ktoś mówi, że kłamie, coraz częściej ktoś inny pyta: „A sprawdziłeś?”.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    },
+    {
+     "id": "waive",
+     "title": "Odznaka na stole",
+     "text": "Cedrik ogląda finał z trybun i kibicuje Perrinowi na głos, co obu bardzo krępuje. Po meczu Perrin przynosi mu odznakę. „Pożycz sobie”, mówi. Owen zapisuje w zeszycie, granatowym atramentem, że Hufflepuff jednak coś wygrał.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "sacrifice": 1,
+       "honesty": 1
+      }
+     }
+    },
+    {
+     "id": "hide",
+     "title": "Pamiętliwy uścisk",
+     "text": "Tabliczka zostaje, jak była. Cedrik przyjmuje gratulacje z coraz krótszym uśmiechem. Co jakiś czas Perrin siada obok Ciebie i mówi: „Pamiętasz?”. Potem prosi o notatki, o miejsce w kolejce, o drobiazg. Owen myśli, że wszystko skończyło się dobrze.",
+     "effects": {
+      "points": -2,
+      "moral": {
+       "loyalty": 1,
+       "honesty": -2
+      }
+     }
+    }
+   ],
+   "notes": "Zakończenia nie zmieniają wyników turnieju ani flag tour-*. Dług z hide czyta v6-headmaster."
+  },
+  {
+   "id": "v6-fred-debt",
+   "title": "Dług wdzięczności",
+   "size": "medium",
+   "giver": "fred",
+   "summary": "Fred uratował Twoją wagę do eliksirów. Teraz prosi o maleńką przysługę w dużym pudle.",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Pudło, w którym coś ćwierka",
+     "text": "Waga do eliksirów, zgubiona w poniedziałek, stoi przed Tobą wypolerowana. „Znaleźliśmy ją w fontannie”, mówi Fred. „Nie pytaj”. Obok stoi pudło przewiązane sznurkiem. „A skoro już się lubimy: zanieś to pod Salę Zaklęć, postaw przy gablocie i odejdź. Dziesięć minut. Jesteśmy kwita”. Pudło ćwierka. George, który nigdy nie milczy, milczy.",
+     "choices": [
+      {
+       "title": "Zanieś pudło, umowa to umowa",
+       "desc": "Waga naprawdę była Ci potrzebna",
+       "result": "Pudło jest lekkie i ciepłe od spodu. Na schodach ćwierka coraz śmielej, a za drugim zakrętem wydaje Ci się, że słyszysz słowo. Fred macha Ci z dołu. George już nie.",
+       "next": "s2-box"
+      },
+      {
+       "title": "Zapytaj, co jest w środku",
+       "desc": "Przed przysługą, a nie po niej",
+       "result": "„Ptaszki”, mówi Fred. „Papierowe”, dodaje George. „Śpiewające”, przyznaje Fred. „Niezupełnie śpiewające”, kończy George i patrzy w talerz. Potem obaj zaczynają mówić o pogodzie, której w Wielkiej Sali nie ma.",
+       "next": "s2-ask"
+      },
+      {
+       "title": "Unieś pudło, zamiast je dźwigać",
+       "desc": "Zobaczysz też spód",
+       "result": "Pudło płynie przed Tobą jak posłuszny balon. Na spodzie, tam gdzie nikt by nie zajrzał, jest naklejka: „Uwaga, włączać tylko przy P.”. Ćwierkanie cichnie, jakby coś w środku wstrzymało oddech.",
+       "next": "s2-box",
+       "spell": "levitate",
+       "effects": {
+        "flags": [
+         "q-v6-fred-debt-label"
+        ]
+       }
+      },
+      {
+       "title": "Obejrzyj sznurek i brzegi wieka",
+       "desc": "Ktoś pakował to nie raz",
+       "result": "Sznurek ma cztery stare zagięcia. Pudło pakowano, rozpakowano i zapakowano znowu, a na wieku ktoś ołówkiem napisał „może jednak nie” i starł to rękawem. Pismo George’a znasz z tablicy.",
+       "next": "s2-ask",
+       "need": {
+        "attr": {
+         "perception": 5
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v6-fred-debt-doubt"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-box",
+     "location": "classroom",
+     "title": "Przy gablocie",
+     "text": "Korytarz przed Salą Zaklęć jest pusty. W gablocie wisi ogłoszenie: „Dziś o czwartej prefekt Percy Weasley przyjmuje prośby pierwszorocznych. Dyskrecja zapewniona”. Pudło stoi tam, gdzie miało stanąć, i ćwierka już całkiem wyraźnie. Zamyka je mała mosiężna kłódka. Do czwartej zostało siedem minut, a pierwszy pierwszoroczny właśnie wychodzi zza rogu.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-fred-debt-label"
+        ]
+       },
+       "text": "„Włączać tylko przy P.”, mówiła naklejka. W gablocie wisi ogłoszenie i już wiesz, kim jest P.: „Dziś o czwartej prefekt Percy Weasley przyjmuje prośby pierwszorocznych. Dyskrecja zapewniona”. Pudło, postawione przy gablocie, natychmiast zaczyna nucić. Zamyka je mała mosiężna kłódka. Do czwartej zostało siedem minut. Zza rogu wychodzi pierwszy uczeń i mnie w ręku kartkę z prośbą."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Otwórz kłódkę",
+       "desc": "Zwykły zamek, nie trzeba nic niszczyć",
+       "result": "W środku siedzi dwanaście papierowych ptaków. Najbliższy otwiera dziób i mówi głosem Percy’ego: „Wymyśliłem trzy szlabany, bo mi się nudziło”. Percy nigdy tego nie powiedział. Ale głos jest doskonały.",
+       "next": "s3",
+       "spell": "unlock",
+       "effects": {
+        "flags": [
+         "q-v6-fred-debt-birds"
+        ]
+       }
+      },
+      {
+       "title": "Zabierz pudło i wróć do Freda",
+       "desc": "Umowa mówiła dziesięć minut, minęły trzy",
+       "result": "Pierwszoroczny pyta, czy to dla niego. Mówisz, że nie, i czujesz ulgę, zanim jeszcze wiesz dlaczego. Pudło w Twoich rękach mruczy czymś, co brzmi jak rozczarowany prefekt.",
+       "next": "s3"
+      },
+      {
+       "title": "Postaw pudło i odejdź",
+       "desc": "Jesteście kwita, reszta to nie Twoja sprawa",
+       "result": "Za rogiem słyszysz klaśnięcie wieka, trzepot i głos Percy’ego, dwanaście razy naraz: „Wymyśliłem trzy szlabany, bo mi się nudziło”. A potem ciszę kogoś małego, kto właśnie taki szlaban odbył.",
+       "next": "s3-late",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-ask",
+     "location": "hall",
+     "title": "Niezupełnie śpiewające",
+     "text": "George przerywa w pół zdania o chmurach. „Mówią głosem Percy’ego”, wyrzuca z siebie. „Że wymyśla szlabany dla zabawy. O czwartej, kiedy przyjdą do niego pierwszoroczni”. Fred rozkłada ręce. „Wszyscy będą wiedzieć, że to żart”. „Mały Colin nie będzie”, mówi George. „On ten szlaban naprawdę dostał”. Widać, że rozmawiają o tym nie pierwszy raz.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-fred-debt-doubt"
+        ]
+       },
+       "text": "Kładziesz palec na startym napisie „może jednak nie”. George czerwienieje aż po czubki uszu. „One mówią głosem Percy’ego”, przyznaje. „Że wymyśla szlabany z nudów. O czwartej przyjdą do niego pierwszoroczni, żeby prosić o pomoc”. Fred odwraca się do brata. „Pisałeś to na wieku? Nie mogłeś powiedzieć?” „Mówiłem”, odpowiada George. „Śmiałeś się”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Przypomnij im pióra i sprostowanie",
+       "desc": "Obiecali, że żart będzie miał hamulec",
+       "result": "Fred otwiera usta i zamyka je. Po historii z piórami sam obiecał Percy’emu, że następny żart będzie można zatrzymać. „To ma hamulec”, próbuje. „Gdzie?” George pokazuje na Ciebie. „Chyba tu”.",
+       "next": "s3",
+       "need": {
+        "quest": {
+         "id": "prank",
+         "ending": "truth"
+        }
+       },
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "flags": [
+         "q-v6-fred-debt-brake"
+        ]
+       }
+      },
+      {
+       "title": "Poproś, żeby pokazali jednego ptaka",
+       "desc": "Zanim ocenisz, posłuchaj",
+       "result": "Ptak siada Fredowi na palcu i głosem Percy’ego przyznaje się do podłości. Jest zabawny przez trzy sekundy. W czwartej Fred przestaje się uśmiechać i zamyka mu dziób dwoma palcami.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-v6-fred-debt-birds"
+        ]
+       }
+      },
+      {
+       "title": "Odmów i odsuń wagę",
+       "desc": "Dług można spłacić inaczej",
+       "result": "Fred patrzy na wagę, na Ciebie i znowu na wagę. „Daj spokój, to była uprzejmość”, mówi urażony, ale pudło zostawia na ławce o sekundę za długo. Kot siada na wieku. Wieko puszcza.",
+       "next": "s3-late"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "classroom",
+     "title": "Za pięć czwarta",
+     "text": "Fred siada na pudle, co przyjmuje oburzonym świergotem. „Dobrze. To miał być żart z Percy’ego, bo jest nadęty”, mówi. „Nie z tych małych”. Za drzwiami rośnie kolejka i słychać, jak ktoś ćwiczy swoją prośbę szeptem. „Mam dwanaście ptaków i pięć minut. A Ty masz wagę i moje dobre imię. Co robimy?” Pierwszy raz pyta bez uśmiechu.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-fred-debt-brake"
+        ]
+       },
+       "text": "„Hamulec”, powtarza Fred i siada na pudle. Ptaki ćwierkają z oburzeniem. „Percy uwierzył nam po tamtych piórach. Jeśli to teraz wyleci, nie uwierzy nigdy w nic”. Mówi to lekko, ale nie patrzy na brata. Za drzwiami rośnie kolejka pierwszorocznych. Zostało pięć minut. „Mogę to wyrzucić, mogę przerobić albo możemy udawać, że nikogo z nas tu nie było. Pytam, bo z piórami wyszło na Twoje”."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v6-fred-debt-birds"
+        ]
+       },
+       "text": "Teraz, gdy znasz głos ptaków, trudno słuchać go jak żartu. Fred siada na pudle i milczy. „Powinno być śmieszniejsze”, mówi w końcu. Za drzwiami rośnie kolejka pierwszorocznych. Ktoś ćwiczy szeptem prośbę o skreślenie szlabanu, którego nie rozumie. Fred też to słyszy. „Pięć minut”, mówi. „Mam dwanaście ptaków i ani jednego dobrego pomysłu. To chyba pierwszy raz”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Nauczcie ptaki czegoś innego",
+       "desc": "Ale najpierw zapytajcie Percy’ego o zgodę",
+       "result": "Percy słucha z kamienną twarzą, prosi o ptaka i mówi do niego: „Kolejka jest po lewej. Nie ma głupich próśb”. Dwanaście ptaków powtarza to pierwszorocznym. Percy udaje, że poprawia odznakę. Wszyscy widzą, że się uśmiecha.",
+       "next": "end:changed"
+      },
+      {
+       "title": "Skończ z tym układem",
+       "desc": "Pudło wraca do nich, waga zostaje, przysług nie ma",
+       "result": "„Czyli nie jesteśmy kwita”, mówi Fred. „Jesteśmy”, odpowiadasz. „Po prostu nie tak, jak chciałeś”. George zabiera pudło. Na odchodnym kiwa Ci głową tak, żeby brat nie widział.",
+       "next": "end:broken"
+      },
+      {
+       "title": "Schowaj pudło i niczego nie zgłaszaj",
+       "desc": "Fred uniknie szlabanu, a Ty nic nie widzisz",
+       "result": "Flitwick pyta, skąd to ćwierkanie. „Jakie ćwierkanie?”, mówisz. Pudło ćwierka. Flitwick patrzy na nie, na Ciebie, i zapisuje coś w kajeciku. Fred ściska Ci ramię. Właśnie urósł Twój dług, nie jego.",
+       "next": "end:cover",
+       "effects": {
+        "moral": {
+         "honesty": -1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-late",
+     "location": "classroom",
+     "title": "Dwanaście razy ten sam głos",
+     "text": "Ptaki krążą pod sufitem i powtarzają swoje. Pierwszoroczni stoją pod ścianą. Najmniejszy, Colin, mnie kartkę, której już nikomu nie odda. „To był mój szlaban”, mówi do nikogo. Percy wychodzi z sali, słyszy sam siebie i blednie. „Ja tego nie powiedziałem”, mówi. Nikt nie wygląda na przekonanego. Fred stoi na końcu korytarza i nie podchodzi.",
+     "choices": [
+      {
+       "title": "Powiedz, skąd wzięły się ptaki",
+       "desc": "Percy musi to usłyszeć przy nich",
+       "result": "Mówisz krótko: ptaki są papierowe, głos jest podrobiony, a pudło przeszło przez Twoje ręce. Percy wypuszcza powietrze. Colin prostuje swoją kartkę na kolanie. Z końca korytarza dobiega w końcu: „Ja je zrobiłem”.",
+       "next": "end:broken",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Połap ptaki i osłoń Freda",
+       "desc": "Później się wytłumaczy, teraz ma szczęście",
+       "result": "Mówisz, że znalazło się pudło, po prostu pudło, bez podpisu. Percy zapisuje „sprawca nieznany” tak mocno, że pióro pęka. Fred oddycha. Colin wkłada kartkę do kieszeni i odchodzi, zanim ktoś go zawoła.",
+       "next": "end:cover",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "honesty": -2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "changed",
+     "title": "Kolejka jest po lewej",
+     "text": "Ptaki pracują przy każdym dyżurze Percy’ego i dostają okruszki. Fred twierdzi, że to jego najnudniejszy wynalazek, a mimo to co wtorek poprawia im skrzydła. O wadze nikt już nie wspomina. Od tamtej pory pyta się ludzi, zanim użyje się ich głosu.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    },
+    {
+     "id": "broken",
+     "title": "Kwita, ale inaczej",
+     "text": "Fred jest uprzejmy, a to u niego znaczy, że jest zły. Trwa to do pierwszego śniegu z deszczem. Wtedy George kładzie przy Twoim talerzu papierowego ptaka, który nie mówi zupełnie nic. Percy czyta kartkę Colina i skreśla szlaban.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "law": 1
+      }
+     }
+    },
+    {
+     "id": "cover",
+     "title": "Sprawca nieznany",
+     "text": "Fred nie zapomina o przysługach, więc masz odtąd zniżkę na wszystko, czego nie powinno się kupować. Percy nie ufa już nikomu, kto stał wtedy na korytarzu. Flitwick zagląda czasem do kajecika, potem na Ciebie, i chowa klucz do szafy ze sprzętem.",
+     "effects": {
+      "points": -1,
+      "moral": {
+       "loyalty": 2,
+       "honesty": -1
+      },
+      "mentor": {
+       "marrin": -1
+      }
+     }
+    }
+   ],
+   "notes": "Zakończenia changed, broken i cover czyta v6-precision: Flitwick pamięta, jak gracz obszedł się z cudzym sprzętem i odpowiedzialnością."
+  }
+ ]
+}
