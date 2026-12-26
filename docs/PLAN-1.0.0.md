@@ -40,7 +40,7 @@ Wszystkie poszlaki są już w grze. Nic nie trzeba zmieniać wstecz:
 - stukanie co cztery oddechy, które „nie brzmi jak groźba”,
 - kobieta z portretu, według której każdy strażnik miał kiedyś matkę.
 
-Obchód miał **trzynaście** kamieni. Trzynasty leży pod zamkiem, za drugą pieczęcią. Jego stróż przed wiekami zamknął się tam sam, żeby ktoś pilnował drzwi od środka. Nie prosi o wypuszczenie. Puka, żeby dać znać, że wciąż jest na posterunku, i czeka, aż ktoś odpuka. Nikt mu nie powiedział, że Obchód zapomniano.
+Obchód miał **trzynaście** kamieni. Trzynasty leży pod zamkiem, za drugą pieczęcią. Jego stróż przed wiekami zamknął się tam sam, żeby ktoś pilnował drzwi od środka. Nie prosi o wypuszczenie. Puka, żeby dać znać, że wciąż jest na posterunku, i czeka, aż ktoś odpuka. Nikt mu nie powiedział, że Obchód zapomniano. Po tylu latach jest już bardziej echem zamku niż człowiekiem, bliżej mu do Binnsa niż do ucznia.
 
 Głos to **ktoś inny**. Stróż pilnuje przed nim drzwi i sam nie wie, kim jest Głos. Wie tylko, że Głos bardzo dobrze naśladuje tych, za którymi się tęskni.
 
@@ -62,7 +62,7 @@ Trzy krótkie sceny. Podsumowują pierwszy rok słowami postaci, bez tabelek:
 | 4. Fałszywe pukanie | Ktoś puka co trzy oddechy głosem osoby, której ufasz | Rozpoznajesz oszustwo po wiedzy, relacji albo błędzie |
 | 5. Odpukanie | Gracz odpowiada. Po drugiej stronie zapada cisza, a potem ktoś się śmieje z ulgi | Komu o tym powiesz |
 
-**Stawka jest cicha i szkolna:** zamek nie wybucha, tylko zapomina. Nikt nie ginie.
+**Stawka jest cicha i szkolna:** zamek nie wybucha, tylko zapomina. Nikt z żyjących nie ginie.
 
 ### Rozdział IV: Obchód (luty–maj)
 
@@ -137,7 +137,7 @@ Dziewięć zaklęć drugiego roku. Zasady nauki się nie zmieniają: przedmiot, 
 
 **Patronus.** Jego postać wynika z najsilniejszej relacji i wartości moralnej, a nie z losowania. Gracz może ją przyjąć albo spróbować ponownie innego dnia.
 
-**Crucio.** Proponuję, żeby gracz nigdy go nie rzucał. Powstaje wątek „Strona, której brakuje”: propozycja Głosu, trzy sposoby odmowy i jeden sposób na zdobycie samej wiedzy, który kosztuje zaufanie i zostawia ślad na różdżce. Obecny opis „Drugi rok nauki” zmieni się na uczciwe „To zaklęcie nie jest dostępne dla uczniów”.
+**Crucio.** Proponuję, żeby gracz nie mógł się go nauczyć. Postać ze starego zapisu, która już je zna, niczego nie traci. Powstaje wątek „Strona, której brakuje”: propozycja Głosu, trzy sposoby odmowy i jeden sposób na zdobycie samej wiedzy, który kosztuje zaufanie i zostawia ślad na różdżce. Obecny opis „Drugi rok nauki” zmieni się na uczciwe „To zaklęcie nie jest dostępne dla uczniów”.
 
 ## 6. Przeniesienie postaci
 
@@ -181,7 +181,7 @@ Każdy etap to osobna gałąź i osobny PR. Powstaną lokalnie i trafią na GitH
 | A. Dwa lata w silniku | Rok przypisany do postaci, własny kalendarz roku, archiwum | Pierwszy rok działa identycznie, a stare zapisy się wczytują |
 | B. Wakacje | Przejście, lista niedokończonych spraw, kopia zapisu, trzy sceny | Każda końcówka pierwszego roku przechodzi do drugiego |
 | C. Nauka | 30 lekcji, egzaminy, puchar, turniej | Bot kończy rok szkolny w każdym domu |
-| D. Zaklęcia | Osiem nowych zaklęć, Expulso i Patronus | Symulacja walk mieści się w obecnych granicach |
+| D. Zaklęcia | Osiem nowych zaklęć, w tym Patronus, oraz odblokowane Expulso | Symulacja walk mieści się w obecnych granicach |
 | E. Rozdział III | Pięć kroków, trzy otwarcia | Przechodzi z każdym losem klucza |
 | F. Rozdział IV | Pięć kroków, misja, cztery zakończenia | Każda postać ma co najmniej dwa zakończenia |
 | G. Questy i wyprawy | 20 questów, cztery wyprawy, reakcje na pierwszy rok | Kontrola questów i budżet z rozdziału 7 |
