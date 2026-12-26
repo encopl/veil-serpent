@@ -3,6 +3,7 @@ import {CONTROL,STATUS,applyStatus,cure,tick,validateStatuses,type Status,type S
 import {ENEMIES,INTENTS,SPELL_TAG,type EnemyId,type Intent} from './enemies';
 import {chooseIntent,forbidden,hash} from './enemyAI';
 import {encounterEnemy,encounterWon} from './encounters';
+import {darkUsed} from './darkArts';
 import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} from './engine';
 import {combatReady,hasTalent,mendPower} from './talents';
 export type {Intent} from './enemies';
@@ -124,7 +125,7 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  case 'flame':damage=3+at.power+m;if(!guard&&!shell)effects.push(['burn',3]);break;
  case 'levitate':damage=4+at.control+m;if(has('grand-change')&&c.intent==='charge')turn.broken=true;break;
  case 'repair':once.push('barrier');turn.barrier=true;break;
- case 'veil':flag(q,'dark-used');damage=13+at.power+m;moral(q,'power',1);moral(q,'cruelty',1);if(!has('covered-tracks'))rel(q,'warden','trust',-1);break;
+ case 'veil':flag(q,'dark-used');damage=13+at.power+m;moral(q,'power',1);moral(q,'cruelty',1);if(!has('covered-tracks'))rel(q,'warden','trust',-1);{const seen=darkUsed(q,c.kind);if(seen)say(seen)}break;
  case 'accio':damage=3+m;delete me.disarm;if(guard){turn.broken=true;say('Osłona wyślizguje się przeciwnikowi.')}c.far=false;break;
  case 'riddikulus':damage=14+at.mind+m*2;if(c.intent==='curse')turn.broken=true;break;
  case 'petrify':damage=2;effects.push(['stun',1]);break;

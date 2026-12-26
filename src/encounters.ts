@@ -4,6 +4,7 @@ import {progress} from './education';
 import {ENEMIES,type EnemyId} from './enemies';
 import {busy,clamp,flag,maxMana,moral,note,rel,step,xp,type Player} from './engine';
 import {hasTalent} from './talents';
+import {TOURNAMENT,tournamentWon} from './tournament';
 /** Rozwiązanie bez walki: `need` zwraca powód niedostępności albo null, `spell` zużywa energię i ćwiczy czar. */
 export type Alternative={title:string;desc:string;need?:(p:Player)=>string|null;spell?:SpellId;result:string;moral?:[Moral,number];rel?:[Npc,number]};
 export type Encounter={enemy:EnemyId;location:Location;title:string;text:string;need:(p:Player)=>string|null;alternatives:readonly Alternative[];xp:number;coins?:number;won:string};
@@ -27,7 +28,7 @@ export const ENCOUNTERS={
   {title:'Zakończ zaklęcie, które je podtrzymuje',desc:'Finite Incantatem i wiedza z Historii Magii 40+',need:p=>progress(p,'history').knowledge>=40?null:'Wymaga wiedzy z Historii Magii 40.',spell:'dispel',result:'Znalazłeś w murze zapomniany znak i zgasiłeś go. Echo rozwiało się bez skargi.'},
   {title:'Pozwól mu mówić',desc:'Uczciwość 5+ albo talent Droga pokoju',need:p=>p.morals.honesty>=5||hasTalent(p,'peacemaker')?null:'Wymaga uczciwości 5 albo talentu Droga pokoju.',result:'Echo powtórzyło wszystko, co przemilczałeś. Kiedy skończyło, odeszło.',moral:['honesty',2]}]},
  sentinel:{enemy:'sentinel',location:'crypt',title:'Strażnik Drugiej Pieczęci',text:'Schody kończą się w okrągłej sali. Kamienny strażnik nie broni przejścia przed Tobą. Broni tego, co za nim, przed wyjściem.',need:p=>doneEncounter(p,'echo')?null:'Najpierw odkryj źródło kroków w krypcie.',xp:45,coins:15,won:'Strażnik przyklęknął i oddał Ci klucz z czarnego kamienia.',alternatives:[
-  {title:'Wypowiedz imię strażnika',desc:'Odczytane dawne runy albo wiedza z Historii Magii 80+',need:p=>p.flags.includes('runes-read')||progress(p,'history').knowledge>=80?null:'Wymaga odczytania run albo wiedzy z Historii Magii 80.',result:'Na dźwięk imienia kamień złagodniał. „Dawno nikt nie zapytał” — powiedział i ustąpił Ci miejsca.'},
+  {title:'Wypowiedz imię strażnika',desc:'Imię z misji, odczytane runy albo wiedza z Historii Magii 80+',need:p=>p.flags.includes('sentinel-name')||p.flags.includes('runes-read')||progress(p,'history').knowledge>=80?null:'Wymaga poznania imienia, odczytania run albo wiedzy z Historii Magii 80.',result:'Na dźwięk imienia kamień złagodniał. „Dawno nikt nie zapytał” — powiedział i ustąpił Ci miejsca.'},
   {title:'Poproś, zamiast żądać',desc:'Talent Droga pokoju i zaufanie Miry 6+',need:p=>!hasTalent(p,'peacemaker')?'Wymaga talentu Droga pokoju.':p.rels.mira.trust<6?'Wymaga zaufania Miry 6.':null,result:'Mira położyła dłoń na kamieniu obok Twojej. Strażnik uwierzył, że nie przyszliście po władzę.',moral:['compassion',2]}]}
 } as const satisfies Record<string,Encounter>;
 export type EncounterId=keyof typeof ENCOUNTERS;
@@ -55,6 +56,7 @@ export function encounterAct(q:Player,action:string):boolean{
  if(alt.moral)moral(q,...alt.moral);if(alt.rel)rel(q,alt.rel[0],'trust',alt.rel[1]);reward(q,e);note(q,alt.result);step(q);return true;
 }
 export function encounterWon(q:Player,kind:EnemyId,id?:string){
+ if(id===TOURNAMENT){tournamentWon(q);return}
  const e=id?encounterOf(id):undefined;
  if(e){if(!doneEncounter(q,id!)){flag(q,'enc:'+id+':won');reward(q,e)}note(q,e.won);return}
  if(kind==='shadow'){note(q,'Pokonano Cień pieczęci.');q.stage=5;xp(q,35);flag(q,'shadow-defeated');return}

@@ -23,7 +23,7 @@ export const SPECIALIZATIONS:Record<SpecId,Specialization>={
  scholar:{name:'Badacz magii',icon:'▤',color:'#a9a0e0',desc:'Zna odpowiedź, zanim inni zadadzą pytanie. Dostrzega to, co ukryte.',hint:'Wiedza z Historii Magii i Zaklęć, Lumos i Silencio, badanie ksiąg i run, Intelekt.',
   source:{spells:['light','silence','confundo','flagrate'],study:{history:'knowledge',charms:'knowledge',transfiguration:'knowledge'},attr:'mind',flags:{'library-study':8,'extra-clue':10,'investigate-open':6,'seminar-theory':8},morals:{honesty:.5}}},
  dark:{name:'Czarnoksiężnik',icon:'◈',color:'#c088c9',desc:'Sięga po to, czego inni się boją. Potęga zostawia ślady i dłużników.',hint:'Układ z Głosem, zakazana magia, ambicja, żądza władzy i strach innych. Można ją rozwijać w każdym domu.',
-  source:{spells:['veil'],study:{},attr:'power',flags:{'dark-used':12,'house-temptation':6,'council-secret':6,'investigate-secret':8,'chapter2-secret':10},morals:{ambition:1.5,power:2,cruelty:2}}}
+  source:{spells:['veil'],study:{},attr:'power',flags:{'dark-used':12,'house-temptation':6,'council-secret':6,'investigate-secret':8,'chapter2-secret':10,'dark-scholar':6},morals:{ambition:1.5,power:2,cruelty:2}}}
 };
 const positive=(n:number)=>Math.max(0,n);
 /** Biegłość 0–100. Składniki: zaklęcia do 40, nauka do 30, atrybut do 15, czyny i charakter do 45. */
@@ -56,6 +56,9 @@ export const MILESTONES:readonly Milestone[]=[
  {id:'subjects-6',label:'Trzy lekcje ze wszystkich przedmiotów',points:1,done:subjectsDone(6)},
  {id:'exam-theory',label:'Zaliczony egzamin teoretyczny',points:1,done:p=>(schoolOf(p).exams.theory.best??0)>=PASS},
  {id:'exam-practical',label:'Zaliczony egzamin praktyczny',points:1,done:p=>(schoolOf(p).exams.practical.best??0)>=PASS},
- {id:'duel',label:'Pierwszy wygrany pojedynek',points:1,done:has('duel-win')}
+ {id:'duel',label:'Pierwszy wygrany pojedynek',points:1,done:has('duel-win')},
+ {id:'knot',label:'Rozstrzygnięcie sprawy drugiej pieczęci',points:1,done:has('knot-done')},
+ {id:'tournament',label:'Zwycięstwo w turnieju pojedynków',points:1,done:has('tour-won')},
+ {id:'mentor',label:'Ukończenie nauki u mentora',points:1,done:has('mentor-graduate')}
 ];
 export const earnedPoints=(p:Player)=>MILESTONES.reduce((n,m)=>n+(m.done(p)?m.points:0),0);
