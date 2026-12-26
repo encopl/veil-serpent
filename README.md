@@ -1,4 +1,4 @@
-# Veil of the Serpent · v0.5.0
+# Veil of the Serpent · v0.6.0
 
 Grywalne dwa oryginalne rozdziały nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -22,7 +22,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
 - 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
-- 40 questów z rozgałęzieniami i 110 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94.
+- 56 questów z rozgałęzieniami i 158 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. W 16 najnowszych zaklęcia, cechy i wcześniejsze decyzje otwierają osobne sceny.
 - 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
 - Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami; 12 przeciwników i boss o trzech obliczach. Każde spotkanie fabularne ma wyjścia bez walki.
 - Cały rok szkolny: 6 przedmiotów, 30 lekcji, egzaminy z poprawkami, Puchar Domów, 16 wydarzeń, 6 zajęć specjalizacyjnych, 4 wyzwania, turniej pojedynków i misja „Druga pieczęć”.
@@ -31,12 +31,12 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - Wiele zapisów w Dexie/IndexedDB, automatyczny zapis, import/eksport JSON, zgodność z zapisami od 0.1.0.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
-`npm run sim` wypisuje symulacje walki i Pucharu Domów. Raport wydania: [docs/RAPORT-0.5.0.md](docs/RAPORT-0.5.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
+`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-0.6.0.md](docs/RAPORT-0.6.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
 
 ## Architektura
 
 - src/lore.ts — kanoniczna warstwa nazewnictwa, niezależna od stabilnych identyfikatorów zapisu.
-- src/quests.ts — silnik questów z pakietów content/quests.
+- src/quests.ts — silnik questów z pakietów content/quests; src/questCheck.ts — walidator danych używany w buildzie i testach.
 - src/spellcraft.ts — jedyne miejsce, które nadaje zaklęcia; progi w content/spell-progression.json.
 - src/people.ts — rejestr osób rozpoczynających questy.
 - src/school.ts — wydarzenia domów i obliczanie reputacji z flag i relacji.
@@ -66,6 +66,6 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 ## Ograniczenia
 
-Wersja 0.3.0 nie jest pełną grą. Szkoła obejmuje fragment roku I: po trzy lekcje z każdego przedmiotu i dwa egzaminy. Kolejne lata, system talentów, rozbudowana alchemia, towarzysze, rozbudowany system wydarzeń, migracja z przyszłych wersji i warstwa lokalizacji językowej wymagają dalszych prac. Portrety mają oryginalne grafiki, lecz nie zmieniają się jeszcze wraz z wiekiem ani wyposażeniem; część ikon ma formę znaków. Nie przeprowadzono prób na fizycznym Androidzie. Zmiany czasu wyłącznie w odpowiedzi na czynności; brak postępu podczas nieobecności.
+Gra obejmuje pierwszy rok nauki. Drugi rok, rozbudowany ekwipunek, alchemia, towarzysze i inne języki wymagają dalszych prac. Portrety nie zmieniają się wraz z wiekiem ani wyposażeniem. Nie przeprowadzono prób na fizycznym Androidzie. Czas płynie wyłącznie w odpowiedzi na czynności gracza.
 
-Zgodność zapisów: identyfikatory (np. veyr, spark) zachowano z 0.1.0. Zapisy z 0.1.0 można wczytać, a historyczne teksty dziennika są wyświetlane z aktualnym nazewnictwem. Zapisy 0.1.0 i 0.2.0 działają w 0.3.0 bez migracji. Zapis 0.3.0 nie jest przeznaczony do otwierania w starszych wersjach. Nieoficjalny projekt fanowski; nowe historie, NPC i grafika nie kopiują istniejących gier.
+Zgodność zapisów: identyfikatory (np. veyr, spark) zachowano z 0.1.0. Zapisy z 0.1.0 można wczytać, a historyczne teksty dziennika są wyświetlane z aktualnym nazewnictwem. Zapisy ze wszystkich wcześniejszych wersji działają bez migracji. Zapis z nowszej wersji nie jest przeznaczony do otwierania w starszych. Nieoficjalny projekt fanowski; nowe historie, NPC i grafika nie kopiują istniejących gier.

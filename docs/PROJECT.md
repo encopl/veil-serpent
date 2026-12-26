@@ -113,3 +113,14 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Teoria a zaliczenie.** Miesiąc, lekcje i wiedza są potrzebne już do ćwiczeń. Praktyka, poziom i opanowanie innych czarów liczą się dopiero przy zaliczeniu, żeby gracz mógł je zdobywać równolegle.
 - **Nadzór** (`SUPERVISED`): Stupefy i Protego działają bez poznania w starciach treningowych i przy Cieniu. Poza nimi trzeba znać zaklęcie, które rani, albo wybrać inne wyjście.
 - **Rok II** nie istnieje, więc `SCHOOL_YEAR` wynosi 1, a Expulso i Crucio są zablokowane dla nowych postaci. Wcześniej poznane pozostają.
+
+## 13. Decyzje 0.6.0: rozwój postaci w questach
+
+- **Dwa rodzaje warunków.** Próg rozwoju (cechy, nauka, zaklęcia, talent, mentor) jest widoczny z powodem blokady, bo gracz może go osiągnąć. Warunek fabularny (flagi, zakończenia, charakter, relacje) pozostaje ukryty, bo zdradzałby historię.
+- **Warunki tylko czytają stan.** Lekcje, wiedzę i praktykę podaje `progress()`, więc postępy ze starych zapisów także się liczą.
+- **Opanowanie wymaga znajomości czaru**, także przy progu 0.
+- **`entries`** wybiera pierwszą scenę według przeszłości. Po pierwszym wyborze liczy się już zapisana scena.
+- **Walidator jest częścią builda.** Nieznane pole nie może po cichu oznaczać spełnionego warunku.
+- **Silny przeciwnik w queście** wymaga zaklęcia, które rani. W starciach treningowych nadal pomaga nauczyciel.
+- **Rozstrzygnięty Puchar jest historią.** Późniejsze questy nie dopisują punktów do księgi.
+- **Postać o nieznanej płci.** W grupie z graczem narracja używa form „oboje” i „we dwoje” jako neutralnych.

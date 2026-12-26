@@ -1,6 +1,6 @@
 {
   "name": "veil-of-the-serpent",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "test:smoke": "node tests/smoke.mjs",
     "sim": "node scripts/sim.mjs",
-    "sim:year": "node scripts/year.mjs"
+    "sim:year": "node scripts/year.mjs",
+    "audit:quests": "node scripts/audit.mjs"
   },
   "dependencies": {
     "dexie": "^4.0.11",
