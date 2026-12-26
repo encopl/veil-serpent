@@ -1,4 +1,4 @@
-# Veil of the Serpent · v0.6.0
+# Veil of the Serpent · v0.7.0
 
 Grywalne dwa oryginalne rozdziały nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -22,7 +22,8 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
 - 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
-- 56 questów z rozgałęzieniami i 158 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. W 16 najnowszych zaklęcia, cechy i wcześniejsze decyzje otwierają osobne sceny.
+- 56 questów z rozgałęzieniami i 189 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
+- Osobne zaufanie, respekt i strach każdej osoby oraz dziennik ze śledzeniem, kategoriami i filtrami.
 - 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
 - Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami; 12 przeciwników i boss o trzech obliczach. Każde spotkanie fabularne ma wyjścia bez walki.
 - Cały rok szkolny: 6 przedmiotów, 30 lekcji, egzaminy z poprawkami, Puchar Domów, 16 wydarzeń, 6 zajęć specjalizacyjnych, 4 wyzwania, turniej pojedynków i misja „Druga pieczęć”.
@@ -31,13 +32,16 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - Wiele zapisów w Dexie/IndexedDB, automatyczny zapis, import/eksport JSON, zgodność z zapisami od 0.1.0.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
-`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-0.6.0.md](docs/RAPORT-0.6.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
+`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-0.7.0.md](docs/RAPORT-0.7.0.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
 
 ## Architektura
 
 - src/lore.ts — kanoniczna warstwa nazewnictwa, niezależna od stabilnych identyfikatorów zapisu.
 - src/quests.ts — silnik questów z pakietów content/quests; src/questCheck.ts — walidator danych używany w buildzie i testach.
 - src/spellcraft.ts — jedyne miejsce, które nadaje zaklęcia; progi w content/spell-progression.json.
+- src/questContract.ts, scripts/freeze.mjs — zamrożony kontrakt wydanych questów.
+- src/social.ts, src/reactions.ts, src/RelationsScreen.tsx — relacje z osobami, ostatnie reakcje i ich ekran.
+- src/questJournal.ts, src/QuestScreen.tsx — kolejność, kategorie, śledzenie i dziennik questów.
 - src/people.ts — rejestr osób rozpoczynających questy.
 - src/school.ts — wydarzenia domów i obliczanie reputacji z flag i relacji.
 - src/calendar.ts — kalendarz jako czysta funkcja licznika czasu.
@@ -57,7 +61,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - src/main.tsx — warstwa prezentacji.
 - src/narrative.ts — definicje scen rozdziałów I–II, wybory i cele.
 - scripts/pwa.mjs — generowanie wersjonowanego service workera po build.
-- tests/fixtures — zapisy 0.1.0 i 0.2.0 do testów zgodności.
+- tests/fixtures — zapisy wszystkich wersji i kontrakty questów do testów zgodności.
 - .github/workflows/ci.yml — testy i build w Chromium i WebKit, bez publikacji.
 - docs/PROJECT.md — kierunek i lista etapów.
 - docs/QA.md — raport testów.

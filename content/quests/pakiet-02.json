@@ -20,7 +20,7 @@
           "id": "s1",
           "location": "dorm",
           "title": "Złota pieczęć",
-          "text": "Draco pokazuje Ci zaproszenie na zajęcia dla ograniczonej liczby uczniów. Pieczęć nosi nazwisko Malfoyów, choć Flitwick miał wybierać według wyników. Draco nie chce rezygnować z okazji, lecz nie wie, czy jego własny wynik wystarczył.",
+          "text": "Draco kładzie przed Tobą zaproszenie na zamknięte zajęcia z zaklęć. Papier jest gruby, a na dole lśni pieczęć Malfoyów, choć uczniów miał wybierać Flitwick. „Pewnie i tak bym się dostał”, mówi Draco. Potem, znacznie ciszej: „Sprawdzisz to?”. Rozgląda się przy tym, czy nikt z domu nie słyszy.",
           "choices": [
             {
               "title": "Sprawdź listę wyników",
@@ -38,6 +38,23 @@
               "desc": "Poznaj cenę rodzinnego wsparcia",
               "result": "Draco przyznaje, że ojciec uważa każdą odmowę za niewdzięczność. Nie wie jednak, kto wystawił zaproszenie i czy w ogóle było potrzebne.",
               "next": "s2"
+            },
+            {
+              "title": "Otwórz drugą kopertę pod pieczęcią",
+              "desc": "Alohomora: pieczęć ma zameczek",
+              "result": "Pieczęć rozchyla się jak małe drzwiczki. Pod nią leży rachunek: „za miejsce, 40 galeonów”. Draco czyta kwotę dwa razy. „Czyli tyle kosztuję”, mówi tonem, którego nie słyszy się u niego często.",
+              "next": "s2-bill",
+              "spell": "unlock",
+              "effects": {
+                "flags": [
+                  "q-privilege-bill"
+                ],
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -45,7 +62,7 @@
           "id": "s2",
           "location": "classroom",
           "title": "Miejsce z dopiskiem",
-          "text": "Flitwick wyjaśnia, że zaproszenie nie należy do szkoły; zajęcia przygotowuje zewnętrzny darczyńca, który narzucił jedno miejsce. Pansy Parkinson liczy na własne zaproszenie, lecz widząc listę, zaczyna wątpić w wybór. Draco ma możliwość zachowania swojego miejsca.",
+          "text": "„To nie moje zajęcia”, przyznaje Flitwick i wyraźnie wolałby tego nie mówić. „Płaci za nie darczyńca. Darczyńca życzył sobie jednego miejsca”. W progu stoi Pansy z rulonem notatek pod pachą. Słyszała. Patrzy na Draco, na rulon i zaczyna go bardzo starannie zwijać ciaśniej.",
           "choices": [
             {
               "title": "Zaproponuj ponowną kwalifikację",
@@ -63,6 +80,24 @@
               "desc": "Pomóż bez odbierania szansy",
               "result": "Profesor przypomina, że limit nie jest przypadkowy. Dodatkowe stanowisko wymaga zwolnienia czasu i zmiany planu; Pansy proponuje pomóc w organizacji.",
               "next": "s3"
+            },
+            {
+              "title": "Policz wszystkie wyniki od nowa",
+              "desc": "Liczby nie mają nazwisk",
+              "result": "Siadasz z listą i pół godziny później masz kolejność bez pieczęci. Flitwick sprawdza rachunki, mruczy i czerwieni się po czubki uszu. Jedno miejsce więcej wychodziło od początku. Ktoś je po prostu przemilczał.",
+              "next": "s3-test",
+              "need": {
+                "attr": {
+                  "mind": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -72,7 +107,7 @@
                   "q-privilege-1"
                 ]
               },
-              "text": "Flitwick wyjaśnia, że zaproszenie nie należy do szkoły; zajęcia przygotowuje zewnętrzny darczyńca, który narzucił jedno miejsce. Pansy Parkinson liczy na własne zaproszenie, lecz widząc listę, zaczyna wątpić w wybór. Draco ma możliwość zachowania swojego miejsca. Lista potwierdza, że Draco spełnia wymagania, ale nie jest ostatnią zakwalifikowaną osobą; Flitwick przyznaje, że dopisek darczyńcy zmienił kolejność."
+              "text": "Rozkładacie listę na pulpicie Flitwicka. Draco ma czwarty wynik. Miejsca są cztery. A jednak ktoś dopisał go na samej górze i skreślił przy tym Pansy, piątą, jakby na wszelki wypadek. „Nie musieli”, mówi Draco głucho. „Miałem to i bez nich”. Pansy stoi w progu i też już umie policzyć do czterech."
             }
           ]
         },
@@ -80,7 +115,7 @@
           "id": "s3",
           "location": "dorm",
           "title": "Rodzinny rachunek",
-          "text": "Draco otrzymuje odpowiedź z domu: ma skorzystać z każdej możliwości. Pansy przynosi własne notatki, choć nadal nie wie, czy będzie mogła wejść na zajęcia. Flitwick czeka na decyzję do wieczora. Koperta nie zawiera żadnych przeprosin.",
+          "text": "Przychodzi list z domu. Jest krótki: „Bierz, co się należy”. Draco czyta go na stojąco, a potem jeszcze raz na siedząco. Pansy zostawiła mu na stole swoje notatki. Nie wyjaśniła, po co. Flitwick czeka na odpowiedź do kolacji i przez cały dzień omija ten temat z wielką uprzejmością.",
           "choices": [
             {
               "title": "Wesprzyj wspólną kwalifikację",
@@ -105,10 +140,116 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-privilege-bill"
+                ]
+              },
+              "text": "Na stole leżą obok siebie dwa papiery: rachunek na czterdzieści galeonów i list z domu. „Bierz, co się należy”, głosi list. Draco przykłada je do siebie i widzi, że pisała je ta sama ręka. Pansy udaje, że odrabia lekcje. Flitwick czeka na odpowiedź do kolacji. „Ciekawe”, mówi Draco, „ile kosztuje odmowa”."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-privilege-2"
                 ]
               },
-              "text": "Draco otrzymuje odpowiedź z domu: ma skorzystać z każdej możliwości. Pansy przynosi własne notatki, choć nadal nie wie, czy będzie mogła wejść na zajęcia. Flitwick czeka na decyzję do wieczora. Flitwick przygotowuje nową listę i daje Draco możliwość dobrowolnego odstąpienia od gwarancji; Pansy oddaje wyniki bez komentarza."
+              "text": "Nowa lista Flitwicka ma puste miejsce tam, gdzie była pieczęć. Draco może je zostawić puste. Może też podpisać się pod starą i nikt mu słowa nie powie. Pansy oddała wyniki i siedzi tyłem, co u niej znaczy, że słucha. Na kolanach Draco leży list z domu: „Bierz, co się należy”."
+            }
+          ]
+        },
+        {
+          "id": "s2-bill",
+          "location": "dorm",
+          "title": "Czterdzieści galeonów",
+          "text": "Rachunek leży na stole między Draco a Pansy, która weszła bez pukania. „Mój ojciec też by zapłacił”, mówi Pansy. „Tylko nie ma z czego, odkąd…” i urywa. W tym pokoju wszyscy wiedzą, ile co kosztuje, i nikt nigdy nie mówi tego na głos. Aż do teraz.",
+          "choices": [
+            {
+              "title": "Niech Draco odeśle rachunek do domu",
+              "desc": "Z jednym zdaniem od siebie",
+              "result": "Draco pisze: „Dziękuję, sam się dostanę”, i natychmiast chce to spalić. Nie pali. Sowa odlatuje, a on patrzy za nią, dopóki nie zginie nad jeziorem. Pansy bez słowa podsuwa mu swoje notatki.",
+              "next": "s3-test",
+              "need": {
+                "any": [
+                  {
+                    "rel": {
+                      "dorian": {
+                        "trust": 3
+                      }
+                    }
+                  },
+                  {
+                    "moral": {
+                      "honesty": 4
+                    }
+                  }
+                ]
+              },
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Pokażcie rachunek Flitwickowi",
+              "desc": "Profesor powinien wiedzieć, co podpisał",
+              "result": "Flitwick czyta i na chwilę przestaje być zabawny. „Mnie powiedziano, że to darowizna na kredę”, mówi. Ma jeszcze jeden dzień, żeby wszystko odkręcić, i zamierza go wykorzystać.",
+              "next": "s3"
+            },
+            {
+              "title": "Schowaj rachunek z powrotem",
+              "desc": "Nikt nie musi tego oglądać",
+              "result": "Pieczęć zatrzaskuje się z cichym kliknięciem. Pansy śmieje się krótko i nieładnie. Draco prosi Cię, żeby o tym zapomnieć. Pansy nie prosi o nic. Pamięta to każde z Was, przez resztę dnia i dłużej.",
+              "next": "s3",
+              "effects": {
+                "moral": {
+                  "ambition": 1
+                },
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-test",
+          "location": "classroom",
+          "title": "Pióro, które nie kłamie",
+          "text": "Flitwick stawia na stole miseczkę, piórko i metronom. „Bez pieczęci”, mówi. „Trzydzieści uderzeń w powietrzu. To cały egzamin”. Pansy idzie pierwsza i dolicza do dwudziestu ośmiu. Teraz Draco. Trzyma różdżkę tak mocno, że bieleją mu palce. Metronom stuka. Draco patrzy na Ciebie.",
+          "choices": [
+            {
+              "title": "Pokaż mu na próbę lekki chwyt",
+              "desc": "Levitate: raz, spokojnie, bez popisu",
+              "result": "Twoje piórko unosi się i wisi, jakby nie miało nic innego do roboty. Draco rozluźnia palce. Dolicza do trzydziestu jeden, a potem jeszcze chwilę trzyma, już tylko dla siebie. Pansy bije mu brawo. Jedno klaśnięcie, ale jest.",
+              "next": "end:fair",
+              "spell": "levitate",
+              "effects": {
+                "rel": {
+                  "dorian": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Nic nie mów. To jego próba",
+              "desc": "Czasem pomoc polega na milczeniu",
+              "result": "Piórko opada przy dwudziestu dziewięciu. O jedno więcej niż Pansy, o jedno za mało. Draco patrzy na nie i nagle parska śmiechem. „Razem mamy pięćdziesiąt siedem”, mówi do niej. Flitwick powoli unosi brwi.",
+              "next": "end:extra"
+            },
+            {
+              "title": "Zapytaj, czy oboje mogą spróbować jutro",
+              "desc": "Zmęczone ręce to nie wynik",
+              "result": "„Jutro”, zgadza się Flitwick. Nazajutrz przychodzą razem, bo ćwiczyli do późna, i oboje przekraczają trzydzieści. List z domu leży nieodpisany w kieszeni Draco. „Zapomniałem”, mówi. Nikt mu nie wierzy.",
+              "next": "end:fair",
+              "effects": {
+                "moral": {
+                  "compassion": 1
+                }
+              }
             }
           ]
         }
@@ -169,7 +310,7 @@
           "id": "s1",
           "location": "library",
           "title": "Zeszyt bez okładki",
-          "text": "Cho znajduje zeszyt z wyjaśnieniami zadań, które mogą pojawić się w szkolnym konkursie. Luna zauważa, że autor pozostawił ślady poprawek, lecz nie podpisał zeszytu. Cho obawia się, że jeśli odda go bibliotekarce, jej dom straci szansę na wynik. ",
+          "text": "Zeszyt nie ma okładki ani nazwiska, za to ma odpowiedzi. Leżał za rzędem słowników. Cho przerzuca kartki coraz szybciej: tak wyglądają pytania z szkolnego konkursu. „Jeśli oddam go Pince, zobaczą go wszyscy”, mówi. „Tu ktoś płakał”, zauważa Luna i pokazuje marszczoną plamę na siódmej stronie.",
           "choices": [
             {
               "title": "Sprawdź, skąd pochodzi zeszyt",
@@ -187,6 +328,26 @@
               "desc": "Zachowaj możliwość współpracy",
               "result": "Luna proponuje stworzyć wspólną wersję wyjaśnień zamiast kopiować gotowe odpowiedzi. Cho nie jest pewna, czy starczy na to czasu.",
               "next": "s2"
+            },
+            {
+              "title": "Rozdziel sklejone strony światłem",
+              "desc": "Lumos: odczytaj bez rozrywania",
+              "result": "Pod światłem widać, co kryją sklejone kartki. To nie odpowiedzi. To list: „Jeśli znowu mi nie wyjdzie, wracam do domu”. Bez podpisu. Cho zamyka zeszyt bardzo delikatnie, jakby mógł usłyszeć.",
+              "next": "s2-letter",
+              "spell": "light",
+              "effects": {
+                "flags": [
+                  "q-knowledge-letter"
+                ],
+                "rel": {
+                  "cho": {
+                    "trust": 1
+                  },
+                  "luna": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -194,7 +355,7 @@
           "id": "s2",
           "location": "classroom",
           "title": "Niepełna odpowiedź",
-          "text": "Flitwick pokazuje podobne pytanie na tablicy. Okazuje się, że w zeszycie jeden krok jest błędny, a gotowe rozwiązanie może bardziej zaszkodzić niż pomóc. Cho chce wykorzystać poprawne części, Luna proponuje dopisać zastrzeżenia i oddać źródło autorowi.",
+          "text": "Flitwick pisze na tablicy zadanie i klasa sięga po pióra. Cho ma już rozwiązanie z zeszytu i nagle nieruchomieje. Trzeci krok jest błędny. Pięknie zapisany i błędny. „Kto to przepisze, ten polegnie”, szepcze. Luna patrzy na salę, na pochylone głowy. „Dwie osoby już przepisują”, mówi.",
           "choices": [
             {
               "title": "Zorganizuj wspólne sprawdzenie",
@@ -212,6 +373,24 @@
               "desc": "Zadbaj o własny dom",
               "result": "Cho tworzy kopię, ale zapisuje obok błędnego kroku ostrzeżenie. Pozostałe domy dowiedzą się o problemie dopiero na konkursie.",
               "next": "s3"
+            },
+            {
+              "title": "Pokaż na tablicy, skąd bierze się błąd",
+              "desc": "Rozumieć, a nie poprawiać",
+              "result": "Wychodzisz do tablicy i rozbijasz trzeci krok na dwa mniejsze. Błąd sam wypada ze środka jak kamyk z buta. Po klasie idzie szmer. Cho nie notuje. Pierwszy raz od początku tej sprawy po prostu słucha.",
+              "next": "s3-circle",
+              "need": {
+                "knowledge": {
+                  "charms": 20
+                }
+              },
+              "effects": {
+                "rel": {
+                  "cho": {
+                    "respect": 2
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -221,7 +400,7 @@
                   "q-knowledge-1"
                 ]
               },
-              "text": "Flitwick pokazuje podobne pytanie na tablicy. Okazuje się, że w zeszycie jeden krok jest błędny, a gotowe rozwiązanie może bardziej zaszkodzić niż pomóc. Cho chce wykorzystać poprawne części, Luna proponuje dopisać zastrzeżenia i oddać źródło autorowi. Właściciel zeszytu, Padma Patil, przyznaje, że zostawiła go specjalnie do wspólnej nauki, ale nie sprawdziła ostatniej części; Cho może poprosić ją o poprawkę."
+              "text": "Zeszyt należy do Padmy Patil. Zostawiła go celowo, dla wszystkich, i nie wie, dlaczego Cho patrzy na nią jak na zjawę. „Trzeci krok”, mówi Cho i pokazuje tablicę Flitwicka. Padma liczy. Liczy jeszcze raz. „Och nie”, mówi. „Ile osób to widziało?” Luna odpowiada, że sześć, i że jedna chyba przy tym płakała."
             }
           ]
         },
@@ -229,7 +408,7 @@
           "id": "s3",
           "location": "hall",
           "title": "Przed ogłoszeniem zadania",
-          "text": "Na konkursie pojawia się pytanie bardzo podobne do notatki, ale z innym założeniem. Cho ma już poprawne rozumowanie, Luna dostrzega, że uczestnicy obok powtarzają błędny krok. Nie można podpowiadać odpowiedzi podczas konkursu, ale można zmienić sposób przygotowania na przyszłość.",
+          "text": "Zadanie konkursowe wygląda znajomo jak własny kapelusz na cudzej głowie. To samo, a jednak nie: zmieniono jedno założenie. Cho widzi to od razu. Dwie ławki dalej ktoś spokojnie zapisuje błędny trzeci krok. Podpowiadać nie wolno. Luna rysuje na marginesie małą łódkę i czeka, co zrobisz.",
           "choices": [
             {
               "title": "Udostępnij wyjaśnienia po konkursie",
@@ -254,10 +433,108 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-knowledge-letter"
+                ]
+              },
+              "text": "Autorka listu siedzi dwie ławki dalej. Poznajesz ją po piśmie i po tym, że trzyma pióro jak ostatnią deskę ratunku. Zapisuje właśnie własny, błędny trzeci krok. Cho też ją widzi. Ma wygraną na wyciągnięcie ręki i minę osoby, której ktoś dosypał do niej soli. Podpowiadać nie wolno."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-knowledge-2"
                 ]
               },
-              "text": "Na konkursie pojawia się pytanie bardzo podobne do notatki, ale z innym założeniem. Cho ma już poprawne rozumowanie, Luna dostrzega, że uczestnicy obok powtarzają błędny krok. Nie można podpowiadać odpowiedzi podczas konkursu, ale można zmienić sposób przygotowania na przyszłość. Cho i Padma przekazują sędziemu informację o błędnym założeniu przed rozpoczęciem zadania; Luna prosi, by po konkursie wyniki i poprawki były dostępne dla wszystkich."
+              "text": "Padma zgłosiła błąd sędziemu przed pierwszym dzwonkiem, czerwona jak pióra Fawkesa. Sędzia zmienił założenie i podziękował jej na głos, co było chyba gorsze. Teraz wszyscy liczą. Luna już oddała pracę. Cho ma dobry wynik na brudnopisie i zawiesza pióro, bo coś w tym zwycięstwie jej uwiera."
+            }
+          ]
+        },
+        {
+          "id": "s2-letter",
+          "location": "library",
+          "title": "Jeśli znowu mi nie wyjdzie",
+          "text": "„Znam to pismo”, mówi Cho po chwili. „To Orla. Pierwszy rok. Siedzi sama i mówi, że tak woli”. Zeszyt miał być chyba dowodem, że ona też coś potrafi. Luna wygładza kartkę dłonią. „A myśmy myślały, że to skarb”, mówi. „To jest wołanie”. Konkurs jest za dwa dni.",
+          "choices": [
+            {
+              "title": "Usiądź z Orlą przy następnym posiłku",
+              "desc": "Zwyczajnie, z zupą",
+              "result": "Orla patrzy na Was tak, jakby ktoś pomylił stoły. Przy drugim daniu Luna pyta ją o trzeci krok i Orla zapala się, tłumaczy, macha łyżką. A potem sama znajduje błąd i blednie. „Pokażesz, jak go naprawić?”, prosi Cho.",
+              "next": "s3-circle",
+              "effects": {
+                "rel": {
+                  "cho": {
+                    "trust": 1
+                  },
+                  "luna": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Oddaj list Flitwickowi",
+              "desc": "Dorosły powinien o tym wiedzieć",
+              "result": "Flitwick czyta i przestaje się uśmiechać. Jeszcze tego wieczoru zaprasza Orlę na herbatę. Nie wiecie, o czym rozmawiali. Wiecie, że w dniu konkursu Orla siedzi w ławce, a nie w pociągu.",
+              "next": "s3"
+            },
+            {
+              "title": "Sklej kartki i odłóż zeszyt na miejsce",
+              "desc": "Udawaj, że nic nie wiecie",
+              "result": "Zeszyt wraca za słowniki. Cho zapamiętała odpowiedzi, chociaż wcale tego nie chciała. Luna idzie obok Was i nic nie mówi przez cały korytarz, a potem mówi: „Ona sprawdzi, czy ktoś go ruszał”.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "cho": {
+                    "trust": -1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-circle",
+          "location": "library",
+          "title": "Stolik przy trzecim oknie",
+          "text": "Przy trzecim oknie siedzi już sześć osób i nikt ich nie zapraszał. Każdy tłumaczy jeden krok, a reszta próbuje go zepsuć. Dwie są z innych domów. Starszy Krukon przystaje przy stoliku. „Oddajecie im wygraną”, mówi do Cho. Cho robi się czerwona. Potem patrzy na Ciebie i nie odsuwa krzesła.",
+          "choices": [
+            {
+              "title": "Poproś go, żeby wytłumaczył krok piąty",
+              "desc": "Skoro już stoi",
+              "result": "Krukon otwiera usta, zamyka i siada. Krok piąty tłumaczy źle. Najmłodsza osoba przy stole poprawia go bardzo grzecznie. Zostaje do zgaszenia lamp, a następnego dnia przychodzi z własnym krzesłem.",
+              "next": "end:circle",
+              "effects": {
+                "rel": {
+                  "cho": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Oddajcie konkursowi sam wynik",
+              "desc": "Zeszyt poczeka na „po”",
+              "result": "Umawiacie się: do konkursu każdy sam, potem wszystko na półkę. Cho przegrywa jednym punktem z kimś, kogo sama nauczyła kroku drugiego. Przez minutę jest wściekła. Potem idzie pogratulować.",
+              "next": "end:share",
+              "effects": {
+                "rel": {
+                  "cho": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Przyznaj mu rację i zamknij krąg",
+              "desc": "Dom jest domem",
+              "result": "Obcy zbierają notatki bez słowa. Stolik nagle robi się za duży. Cho wygrywa konkurs i przez cały wieczór przyjmuje gratulacje, siedząc przodem do trzeciego okna.",
+              "next": "end:private",
+              "effects": {
+                "rel": {
+                  "luna": {
+                    "trust": -1
+                  }
+                }
+              }
             }
           ]
         }
@@ -293,6 +570,17 @@
               "ambition": 1
             }
           }
+        },
+        {
+          "id": "circle",
+          "title": "Siódme krzesło",
+          "text": "Stolik przy trzecim oknie ma stałe godziny i żadnego regulaminu. Zeszyt leży pośrodku, z okładką i sześcioma charakterami pisma. Kto znajdzie błąd, ten stawia herbatę. Cho mówi, że nigdy nie wypiła tyle herbaty i nigdy tyle nie umiała.",
+          "effects": {
+            "points": 2,
+            "moral": {
+              "compassion": 1
+            }
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-knowledge-1, q-knowledge-2."
@@ -316,7 +604,7 @@
           "id": "s1",
           "location": "hall",
           "title": "Zbity puchar",
-          "text": "Cedrik pokazuje odłamki pucharu wystawionego na pokaz. Hannah Abbott została oskarżona, bo stała najbliżej, lecz Susan Bones widziała, jak ktoś wcześniej przesunął podstawę. Cedrik chce pomóc obu uczennicom uniknąć pochopnego osądu.",
+          "text": "Puchar leży w dwunastu kawałkach i Cedrik ułożył je na chustce według wielkości. Obwiniono Hannah Abbott, bo stała najbliżej. Susan Bones widziała wcześniej, jak podstawa się rusza, tylko nikt jej nie zapytał. „Wszyscy już wiedzą, kto to zrobił”, mówi Cedrik. „Zanim ktokolwiek sprawdził”.",
           "choices": [
             {
               "title": "Zapytaj Susan o szczegóły",
@@ -334,6 +622,23 @@
               "desc": "Szukaj materialnego dowodu",
               "result": "W podstawie znajdujesz luźny zatrzask. Puchar mógł spaść podczas bardzo delikatnego przesunięcia; sam moment upadku nie rozstrzyga, kto zawinił.",
               "next": "s2"
+            },
+            {
+              "title": "Złóż puchar, zanim ktoś wyniesie odłamki",
+              "desc": "Reparo: pęknięcia powiedzą, skąd spadł",
+              "result": "Dwanaście kawałków wskakuje na miejsce i zostaje trzynasta szczelina, pusta. Brakuje odłamka z zatrzasku. Cedrik wygląda na bardzo zaniepokojonego. „Ktoś go zabrał”, mówi. „Czyli ktoś wie”.",
+              "next": "s2-shard",
+              "spell": "repair",
+              "effects": {
+                "flags": [
+                  "q-justice-shard"
+                ],
+                "rel": {
+                  "cedric": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -341,7 +646,7 @@
           "id": "s2",
           "location": "court",
           "title": "Kto przesunął puchar",
-          "text": "Justin Finch-Fletchley przyznaje, że próbował ustawić puchar prościej, nie zauważając uszkodzonej podstawy. Hannah potwierdza, że później dotknęła stołu. Cedrik zauważa, że obie osoby przyczyniły się do wypadku, ale tylko jedna została publicznie obwiniona.",
+          "text": "Justin Finch-Fletchley zatrzymuje Was na dziedzińcu. „Stał krzywo”, wyrzuca z siebie. „Chciałem go tylko poprawić. Wyszedłem, stał. Potem usłyszałem trzask”. Hannah dotknęła stołu chwilę później. Dwie osoby, dwa drobne ruchy, a cała szkoła zna jedno nazwisko. Justin nie potrafi na nią spojrzeć.",
           "choices": [
             {
               "title": "Poproś o wspólne wyjaśnienie",
@@ -359,6 +664,24 @@
               "desc": "Zabezpiecz wydarzenie bez rozgłosu",
               "result": "Cedrik organizuje bezpieczne przeniesienie odłamków i prosi nauczyciela o ocenę podstawy; sprawa winy będzie rozpatrywana zanim ogłoszą wyniki.",
               "next": "s3"
+            },
+            {
+              "title": "Zapytaj, kto sprawdzał podstawę",
+              "desc": "Idź za zatrzaskiem, nie za plotką",
+              "result": "Justin mruga. Podstawę sprawdza kapitan, przed każdym pokazem. Wszyscy patrzą na Cedrika. Cedrik otwiera kalendarz i długo szuka tamtego dnia. „Miałem trening”, mówi w końcu. „Podpisałem bez patrzenia”.",
+              "next": "s3-captain",
+              "need": {
+                "attr": {
+                  "perception": 5
+                }
+              },
+              "effects": {
+                "rel": {
+                  "cedric": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -368,7 +691,7 @@
                   "q-justice-1"
                 ]
               },
-              "text": "Justin Finch-Fletchley przyznaje, że próbował ustawić puchar prościej, nie zauważając uszkodzonej podstawy. Hannah potwierdza, że później dotknęła stołu. Cedrik zauważa, że obie osoby przyczyniły się do wypadku, ale tylko jedna została publicznie obwiniona. Susan przyprowadza Justina i pozostaje przy swoim zeznaniu: widziała ruch podstawy, nie rozbicie; Cedrik proponuje wspólne ustalenie kolejności wydarzeń."
+              "text": "Susan przyprowadza Justina za rękaw i od razu zaznacza, że widziała ruch podstawy, a nie rozbicie. Justin mówi resztę sam: puchar stał krzywo, on go poprawił i wyszedł. Hannah oparła się o stół minutę później. „Czyli oboje”, mówi Cedrik. „I zatrzask”, dodaje Susan, która lubi, kiedy lista jest pełna."
             }
           ]
         },
@@ -376,7 +699,7 @@
           "id": "s3",
           "location": "hall",
           "title": "Przed ogłoszeniem kary",
-          "text": "Sprout przychodzi obejrzeć puchar i pyta, czy ktoś zamierza sprostować oskarżenie. Justin sięga po kartkę, ale waha się przed jej oddaniem. Hannah chce, by sprawa była wyjaśniona, niekoniecznie by ktokolwiek stracił punkty.",
+          "text": "Profesor Sprout przychodzi prosto ze szklarni, z ziemią na rękawach. „Mam odjąć punkty”, mówi. „Wolałabym wiedzieć, za co”. Justin trzyma złożoną kartkę i nie podaje jej. Hannah stoi wyprostowana jak ktoś, kto postanowił nie płakać. Cedrik czeka. Nie powie tego za nich, widać to po nim.",
           "choices": [
             {
               "title": "Oddaj pełną relację",
@@ -401,10 +724,101 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-justice-shard"
+                ]
+              },
+              "text": "Puchar stoi na stole Sprout, sklejony, z jednym odłamkiem leżącym osobno. „Zatrzask był pęknięty od tygodnia”, mówi profesor. To nie jest pytanie. Hannah patrzy na odłamek, Justin na Hannah, a Cedrik na własne buty. Wszyscy troje mogliby teraz coś powiedzieć. Sprout wyciera ręce z ziemi i daje im czas."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-justice-2"
                 ]
               },
-              "text": "Sprout przychodzi obejrzeć puchar i pyta, czy ktoś zamierza sprostować oskarżenie. Justin sięga po kartkę, ale waha się przed jej oddaniem. Hannah chce, by sprawa była wyjaśniona, niekoniecznie by ktokolwiek stracił punkty. Hannah i Justin stoją razem przed Sprout. Susan kładzie obok uporządkowaną relację, a Cedrik daje im możliwość opowiedzenia wydarzeń własnymi słowami."
+              "text": "Hannah i Justin stoją przed Sprout ramię w ramię, trochę za blisko, jakby bali się, że któreś ucieknie. Relacja Susan ma siedem zdań i żadnego „chyba”. Sprout czyta ją, kładzie na niej ubłoconą dłoń i patrzy na uczniów. „To teraz własnymi słowami”, mówi. Cedrik cofa się o krok i robi im miejsce."
+            }
+          ]
+        },
+        {
+          "id": "s2-shard",
+          "location": "court",
+          "title": "Trzynasty odłamek",
+          "text": "Odłamek ma w kieszeni woźny drużyny, chudy trzecioroczny o imieniu Wayne. „Chciałem go oddać Cedrikowi, zanim ktoś zobaczy”, mówi. Zatrzask był pęknięty od tygodnia. Zgłosił to na kartce. Kartkę Cedrik włożył do kalendarza i podpisał. Nie przeczytał. Cedrik stoi bez ruchu.",
+          "choices": [
+            {
+              "title": "Daj Cedrikowi chwilę i zostań obok",
+              "desc": "Niech sam wypowie to pierwszy",
+              "result": "„To moja wina”, mówi Cedrik po długiej minucie. Mówi to jeszcze dwa razy, coraz normalniejszym głosem. Wayne chce zaprzeczyć i Cedrik kręci głową. „Nie broń mnie”, prosi. „Właśnie tak to się zaczęło”.",
+              "next": "s3-captain",
+              "effects": {
+                "rel": {
+                  "cedric": {
+                    "trust": 2
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zawołaj Hannah i Justina",
+              "desc": "Oni też powinni to usłyszeć",
+              "result": "Hannah słucha z otwartymi ustami. „Czyli trzy dni wszyscy na mnie patrzyli przez kartkę?”, pyta. Nikt nie ma na to dobrej odpowiedzi. Justin zdejmuje szalik i podaje jej, bo zaczęła się trząść.",
+              "next": "s3"
+            },
+            {
+              "title": "Oddaj odłamek i nie mów nikomu więcej",
+              "desc": "Kapitan ma mecz w sobotę",
+              "result": "Cedrik bierze odłamek i zaciska dłoń. Kiedy ją otwiera, na skórze zostaje cienka kreska. „Do soboty”, mówi. „Tylko do soboty”. Wygląda, jakby sam siebie nie poznawał.",
+              "next": "s3",
+              "effects": {
+                "moral": {
+                  "loyalty": 1
+                },
+                "rel": {
+                  "cedric": {
+                    "respect": -1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-captain",
+          "location": "hall",
+          "title": "Kapitan i kartka",
+          "text": "Cedrik wchodzi do sali przed Hannah i Justinem i kładzie na stole Sprout kartkę Wayne’a ze swoim podpisem. „Nie przeczytałem”, mówi. Przy stole Hufflepuffu cichną sztućce. Jeszcze przed kolacją wszyscy byli pewni, że winna jest Hannah. Teraz patrzą na własnego kapitana i nie wiedzą, co zrobić z rękami.",
+          "choices": [
+            {
+              "title": "Przypomnij, kogo jeszcze trzeba przeprosić",
+              "desc": "Nie tylko on patrzył na Hannah",
+              "result": "Zapada cisza. Potem ktoś z końca stołu mówi: „Przepraszam, Hannah”. Potem ktoś drugi. Sprout wycina z rubryki punkty i wkłada tam nazwisko stolarza. Hannah siada, a miejsca obok niej robi się nagle o wiele za mało.",
+              "next": "end:owned",
+              "effects": {
+                "rel": {
+                  "cedric": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Zaproponuj wspólną naprawę podstawy",
+              "desc": "Cztery osoby, jeden zatrzask",
+              "result": "Cedrik trzyma, Justin wierci, Hannah wydaje polecenia, Wayne sprawdza. Potem sprawdza jeszcze raz. Sprostowanie Cedrik wygłasza przy śniadaniu, wiórami we włosach, i nie próbuje przy tym wyglądać dobrze.",
+              "next": "end:repair",
+              "effects": {
+                "rel": {
+                  "cedric": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Niech Sprout rozliczy to sama",
+              "desc": "Bez widowni",
+              "result": "Sprout prosi wszystkich, żeby jedli. Rozmawia z nimi w szklarni, po jednym, i pisze protokół. Nazajutrz wisi na tablicy: krótki, dokładny, z czterema nazwiskami. Żadne nie jest podkreślone.",
+              "next": "end:facts"
             }
           ]
         }
@@ -440,6 +854,17 @@
               "loyalty": 1
             }
           }
+        },
+        {
+          "id": "owned",
+          "title": "Podpisane po przeczytaniu",
+          "text": "Cedrik czyta teraz wszystko dwa razy, nawet jadłospis. Drużyna się z tego śmieje, a on im pozwala. Wayne dostaje własny kalendarz. Hannah siada w sobotę na trybunach w pierwszym rzędzie i to dla niej kapitan zostawił tam poduszkę.",
+          "effects": {
+            "points": 3,
+            "moral": {
+              "honesty": 2
+            }
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-justice-1, q-justice-2."
@@ -460,7 +885,7 @@
           "id": "s1",
           "location": "greenhouse",
           "title": "Jedyna doniczka",
-          "text": "Sprout odkłada nawóz i pokazuje kiełek o srebrnych liściach. Pomfrey potrzebuje świeżego ekstraktu, lecz zerwanie liści przed dojrzeniem może zakończyć badania. Neville proponuje pobranie materiału w mniejszej ilości, ale nikt nie sprawdził jego skuteczności.",
+          "text": "Kiełek ma cztery srebrne liście i jest jedynym takim w kraju. Tak przynajmniej mówi Sprout i mówi to szeptem, żeby go nie zdenerwować. Pani Pomfrey ma w skrzydle szpitalnym chłopca, któremu pomógłby wyciąg z tych liści. „Z ilu?”, pyta Neville. Sprout patrzy na kiełek. „Ze wszystkich”, mówi.",
           "choices": [
             {
               "title": "Pomóż Neville’owi zbadać liście",
@@ -478,6 +903,21 @@
               "desc": "Nie ryzykuj bez potrzeby",
               "result": "Pomfrey wyjaśnia, że pacjent ma inne możliwości leczenia, choć będą wolniejsze. Prosi o decyzję dopiero po ocenie rośliny przez Sprout.",
               "next": "s2"
+            },
+            {
+              "title": "Osłoń kiełek, zanim ktoś go dotknie",
+              "desc": "Ward: cienka, bez dotykania ziemi",
+              "result": "Osłona zamyka się nad doniczką jak bańka mydlana. W tej samej chwili coś pyka: po szkle spływa kropla żrącego soku z sąsiedniej grządki. Neville robi się biały. „Ona pluje od rana”, mówi. „Myślałem, że to deszcz”.",
+              "next": "s2-neighbour",
+              "spell": "ward",
+              "effects": {
+                "flags": [
+                  "q-seed-shielded"
+                ],
+                "mentor": {
+                  "brant": 1
+                }
+              }
             }
           ]
         },
@@ -485,7 +925,7 @@
           "id": "s2",
           "location": "library",
           "title": "Odłożone wyniki",
-          "text": "W herbarzu Hermiona znajduje opis dawnych prób: pełna dawka była skuteczna, ale nie sprawdzono, czy mniejsza pozwoli roślinie przeżyć. Sprout przyznaje, że wcześniejszą hodowlę utraciła przez pośpiech, dlatego nie chce powtórzyć błędu.",
+          "text": "Hermiona znajduje dawny opis próby. Pełna dawka zadziałała. Roślina uschła. O połowie dawki nie ma ani słowa. „Bo nikt nie sprawdził”, mówi Hermiona. „Bo ja nie sprawdziłam”, poprawia Sprout. Podpis pod opisem należy do niej, jest o dwadzieścia lat młodszy i bardzo pewny siebie.",
           "choices": [
             {
               "title": "Przygotuj ostrożną próbę",
@@ -503,6 +943,22 @@
               "desc": "Bezpieczniejszy plan leczenia",
               "result": "Pomfrey przygotowuje postępowanie zastępcze, a Sprout odnajduje drugie źródło materiału, które można dodatkowo zbadać bez niszczenia obecnej rośliny.",
               "next": "s3"
+            },
+            {
+              "title": "Zaproponuj podział pędu",
+              "desc": "Zielarstwo zna trzecią drogę",
+              "result": "Rysujesz cięcie poniżej drugiego liścia. Sprout przestaje oddychać, bierze od Ciebie ołówek i przesuwa kreskę o włos. „Tu”, mówi. „Jeśli się uda, będą dwa. Jeśli nie, zero”. Neville siada na odwróconym wiadrze.",
+              "next": "s3-cut",
+              "need": {
+                "knowledge": {
+                  "herbology": 15
+                }
+              },
+              "effects": {
+                "mentor": {
+                  "brant": 1
+                }
+              }
             }
           ],
           "variants": [
@@ -512,7 +968,7 @@
                   "q-seed-1"
                 ]
               },
-              "text": "W herbarzu Hermiona znajduje opis dawnych prób: pełna dawka była skuteczna, ale nie sprawdzono, czy mniejsza pozwoli roślinie przeżyć. Sprout przyznaje, że wcześniejszą hodowlę utraciła przez pośpiech, dlatego nie chce powtórzyć błędu. Notatki Neville’a pozwalają odróżnić najmłodsze pędy od dojrzałego liścia; Hermiona potwierdza, że dawne próby nie rozpatrywały takiego pobrania."
+              "text": "Neville rozkłada swoje rysunki obok starego opisu i oba zaczynają się kłócić. W książce wszystkie liście są takie same. U Neville’a najmłodszy ma inny brzeg, ząbkowany. „Tego nie zauważyłam”, mówi Sprout, a to jej podpis widnieje pod książkowym opisem. „Miałam dwadzieścia lat mniej i bardzo się spieszyłam”. Hermiona notuje brzeg liścia."
             }
           ]
         },
@@ -520,7 +976,7 @@
           "id": "s3",
           "location": "greenhouse",
           "title": "Decyzja przed zbiorem",
-          "text": "Sprout ma już plan pielęgnacji, a Pomfrey przysłała informację o alternatywnym leczeniu. Neville spogląda na jeden dojrzały liść i pyta, czy należy podjąć ryzyko, skoro nie jest to jedyna możliwość. Ostateczne decyzje dotyczące leczenia podejmuje Pomfrey.",
+          "text": "Kiełek przez noc wypuścił piąty liść, jakby wiedział, że się o nim mówi. Pani Pomfrey przysyła wiadomość: chłopiec może wrócić do zdrowia bez wyciągu, tylko wolniej i będzie bolało. Decyzja o leczeniu należy do niej. Decyzja o liściu należy do Sprout. Obie patrzą na Neville’a, a on na Ciebie.",
           "choices": [
             {
               "title": "Zachowaj roślinę",
@@ -545,10 +1001,104 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-seed-shielded"
+                ]
+              },
+              "text": "Osłona nad kiełkiem dawno zgasła, ale Sprout zostawiła na stole jej ślad: kółko z kropelek żrącego soku, które nie dosięgły liści. „O tyle było blisko”, mówi. Pani Pomfrey przysyła wiadomość, że chłopiec wyzdrowieje i bez wyciągu, tylko wolniej. Neville patrzy na kółko, potem na piąty, świeżo rozwinięty liść."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-seed-2"
                 ]
               },
-              "text": "Sprout ma już plan pielęgnacji, a Pomfrey przysłała informację o alternatywnym leczeniu. Neville spogląda na jeden dojrzały liść i pyta, czy należy podjąć ryzyko, skoro nie jest to jedyna możliwość. Ostateczne decyzje dotyczące leczenia podejmuje Pomfrey. Próba potwierdza obecność poszukiwanej substancji, ale nie ustala przydatności dawki; Sprout proponuje przekazać wynik Pomfrey zamiast obiecywać szybkie leczenie."
+              "text": "Próbka w szkiełku świeci słabo jak zmęczony świetlik, czyli coś w niej jest. Ile i czy wystarczy, nie wie nikt. Neville pisze to na kartce dosłownie: „nie wiemy”. Pani Pomfrey czyta i mówi, że to najlepsza notatka, jaką dostała w tym roku. Teraz trzeba zdecydować, co z resztą kiełka."
+            }
+          ]
+        },
+        {
+          "id": "s2-neighbour",
+          "location": "greenhouse",
+          "title": "Zazdrosna grządka",
+          "text": "Sąsiadka kiełka to stara, krzywa roślina bez tabliczki. Pluje tylko wtedy, gdy ktoś nachyla się nad srebrnymi listkami. „Jest zazdrosna”, mówi Neville i zaraz rozgląda się, czy ktoś się śmieje. Sprout się nie śmieje. „Rośliny nie bywają zazdrosne”, mówi powoli. „Rośliny bronią. Przed czym ona go broni?”",
+          "choices": [
+            {
+              "title": "Zajrzyj pod liście starej rośliny",
+              "desc": "Ostrożnie i w rękawicach",
+              "result": "Pod spodem widać drugi srebrny pęd, bladziutki, przyklejony do jej łodygi. To nie sąsiadka. To matka. Neville siada na ziemi tak nagle, że rozsypuje doniczki. „Nie jest jedyny”, mówi i zaczyna się śmiać.",
+              "next": "s3-cut",
+              "need": {
+                "attr": {
+                  "perception": 4
+                }
+              },
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Przestaw ją dalej i wróć do książek",
+              "desc": "Kiełek ma tylko cztery liście",
+              "result": "Stara roślina kurczy się, gdy niesiecie ją na drugi koniec szklarni. Kiełek przez godzinę też wygląda gorzej. Neville zapisuje to, choć nie wie po co. Dopiero wieczorem Sprout czyta zapis i długo milczy.",
+              "next": "s3"
+            },
+            {
+              "title": "Podlej ją i poczekaj, aż się uspokoi",
+              "desc": "Neville wie, ile to jest „trochę”",
+              "result": "Neville mówi do niej, bardzo cicho i bardzo poważnie. Po kwadransie roślina opuszcza kolce. Możecie się nachylić i zobaczyć kiełek z bliska. Na jednym liściu ma kropelkę cudzego soku i to miejsce rośnie szybciej.",
+              "next": "s3",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3-cut",
+          "location": "greenhouse",
+          "title": "Kreska ołówkiem",
+          "text": "Pani Pomfrey przychodzi do szklarni osobiście, w fartuchu. Na stole leży nożyk, dwie doniczki i jeden kiełek. „Chłopiec wyzdrowieje i tak”, mówi. „Z tym wyzdrowieje do piątku”. Sprout podaje nożyk Neville’owi. On podaje go Tobie. Ty możesz oddać go z powrotem. Ktoś jednak musi zaraz ciąć albo go odłożyć.",
+          "choices": [
+            {
+              "title": "Niech tnie Neville, a Ty trzymaj doniczkę",
+              "desc": "Jego ręce już się nie trzęsą",
+              "result": "Cięcie trwa mniej niż mrugnięcie. Neville sam nie zauważa, że już po wszystkim. Jedna sadzonka staje, druga się przewraca, potem też staje. Pani Pomfrey dostaje dwa liście i odchodzi bardzo szybkim krokiem.",
+              "next": "end:two",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1,
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Odłóż nożyk",
+              "desc": "Do piątku to nie jest na zawsze",
+              "result": "Sprout chowa nożyk do szuflady i dopiero wtedy widać, jak mocno zaciskała drugą rękę. Neville idzie do chłopca z kartami do gry i siedzi z nim co wieczór, aż przestaje boleć.",
+              "next": "end:preserve",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Niech Pomfrey i Sprout podpiszą to razem",
+              "desc": "Ryzyko nie powinno mieć jednego właściciela",
+              "result": "Ustalają wszystko na odwrocie torebki po nasionach: ile, kiedy, kto patrzy. Neville dostaje drugi egzemplarz torebki. Oprawia go. Mówi, że to przez wilgoć, ale wisi nad jego łóżkiem.",
+              "next": "end:joint"
             }
           ]
         }
@@ -584,6 +1134,17 @@
               "brant": 1
             }
           }
+        },
+        {
+          "id": "two",
+          "title": "Dwie doniczki",
+          "text": "W piątek chłopiec schodzi na śniadanie. W szklarni stoją dwie srebrne sadzonki, jedna wyraźnie niższa. Neville obraca ją co rano do słońca. Na tabliczce, tam gdzie powinna być nazwa, napisał: „Też rośnie”. Sprout nie pozwala tego poprawiać.",
+          "effects": {
+            "points": 2,
+            "mentor": {
+              "brant": 1
+            }
+          }
         }
       ],
       "notes": "Wymaga powiązania z kanonicznym NPC; patrz dokument integracji. Flagi q- są wyłącznie pamięcią wyborów, używaną w następnej scenie. Nowe flagi: q-seed-1, q-seed-2."
@@ -604,7 +1165,7 @@
           "id": "s1",
           "location": "dungeon",
           "title": "Dwie wersje tablicy",
-          "text": "Snape stawia przed Tobą dwa kociołki z różnymi wynikami tego samego ćwiczenia. Ron twierdzi, że przepisał polecenie dokładnie. Na starej kartce nauczyciela widnieje inny znak niż na tablicy. Snape chce dowodu, nie wymówki.",
+          "text": "Dwa kociołki. W jednym lśni granatowy eliksir, w drugim zastygło coś, co przypomina podeszwę. Podeszwę zrobił Ron. „Przepisałem z tablicy słowo w słowo”, mówi trzeci raz. Snape opiera dłonie o stół. „Wymówki mam za darmo”, odpowiada. „Proszę przynieść mi dowód. Przeciwko komukolwiek”.",
           "choices": [
             {
               "title": "Porównaj zapis obu wersji",
@@ -622,6 +1183,23 @@
               "desc": "Ustal, co rzeczywiście zrobił",
               "result": "Ron odtwarza kolejność czynności z pamięci i pokazuje zeszyt. Nie zgadza się, by jego notatkę uznano za dowód winy bez porównania tablicy.",
               "next": "s2"
+            },
+            {
+              "title": "Poskładaj słój z kosza przy stole Rona",
+              "desc": "Reparo: etykieta coś powie",
+              "result": "Szkło zrasta się wokół resztek brązowego korzenia. Na etykiecie widać datę. Ron czyta ją i podnosi głowę. „Ten korzeń jest starszy niż ja”, mówi. Przesadza, ale niewiele. Snape bardzo powoli odstawia pióro.",
+              "next": "s2-shelf",
+              "spell": "repair",
+              "effects": {
+                "flags": [
+                  "q-recipe-jar"
+                ],
+                "rel": {
+                  "ron": {
+                    "trust": 1
+                  }
+                }
+              }
             }
           ]
         },
@@ -629,7 +1207,7 @@
           "id": "s2",
           "location": "library",
           "title": "Korekta sprzed lat",
-          "text": "Hermiona znajduje starsze wydanie podręcznika z tym samym błędem drukarskim. Z kolei nowsze wydanie zawiera poprawkę na końcu rozdziału. Snape mógł korzystać ze starszego tekstu, ale wciąż nie wiadomo, kto przepisał niepoprawne polecenie na tablicę.",
+          "text": "Hermiona kładzie obok siebie dwa wydania podręcznika. Starsze ma błąd w czwartym wierszu. Nowsze ma poprawkę, drobnym drukiem, na samym końcu, tam gdzie nikt nie zagląda. „Ron miał rację”, mówi i słychać, że też jest tym zaskoczona. Zostaje pytanie, z którego wydania korzysta ktoś, kto nigdy się nie myli.",
           "choices": [
             {
               "title": "Przedstaw wydania obok siebie",
@@ -647,6 +1225,27 @@
               "desc": "Nie rozstrzygaj w ciemno",
               "result": "Snape zgadza się przeanalizować różnice podczas następnej lekcji. Ron oddaje próbkę, jej skład i wynik do oceny zamiast samodzielnie eksperymentować.",
               "next": "s3"
+            },
+            {
+              "title": "Wytłumacz, co błąd robi z naparem",
+              "desc": "Pokaż to, nie tylko cytuj",
+              "result": "Bierzesz pióro i rozpisujesz, co się dzieje, gdy czwarty wiersz idzie przed trzecim. Wychodzi podeszwa. Dokładnie taka. Ron patrzy na rysunek z czułością. „To mój kociołek”, mówi. Hermiona prosi o kopię.",
+              "next": "s3-fourteen",
+              "need": {
+                "knowledge": {
+                  "potions": 20
+                }
+              },
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "respect": 1
+                  },
+                  "hermione": {
+                    "respect": 1
+                  }
+                }
+              }
             }
           ],
           "variants": [
@@ -656,7 +1255,7 @@
                   "q-recipe-1"
                 ]
               },
-              "text": "Hermiona znajduje starsze wydanie podręcznika z tym samym błędem drukarskim. Z kolei nowsze wydanie zawiera poprawkę na końcu rozdziału. Snape mógł korzystać ze starszego tekstu, ale wciąż nie wiadomo, kto przepisał niepoprawne polecenie na tablicę. Porównanie kartek wskazuje, że starsza notatka profesora powtarza błąd wydawnictwa; Hermiona znajduje pieczątkę umożliwiającą ustalenie edycji."
+              "text": "Twoje dwie kopie pasują do dwóch wydań jak klucz do zamka: błąd drukarza, kolejność kroków, nawet literówka. Hermiona znajduje na starszym egzemplarzu pieczątkę: „Gabinet eliksirów, S. S.”. Robi się bardzo cicho. „Możemy tę książkę po prostu odłożyć”, mówi Ron i sam jest zdziwiony, że to zaproponował."
             }
           ]
         },
@@ -664,7 +1263,7 @@
           "id": "s3",
           "location": "dungeon",
           "title": "Kto poprawi ocenę",
-          "text": "Snape przygląda się źródłom i przyznaje, że tablica mogła wprowadzić uczniów w błąd, lecz nie chce urządzać publicznego sądu. Ron domaga się poprawienia oceny. Hermiona uważa, że także pozostali powinni otrzymać wyjaśnienie.",
+          "text": "Snape patrzy na dwa otwarte podręczniki tak, jak patrzy się na osobę, która powiedziała coś przy ludziach. „Moja tablica”, mówi w końcu, „mogła być nieprecyzyjna”. Ron otwiera usta i Hermiona następuje mu na stopę. Czternaście osób dostało wtedy złe oceny. Tylko jedna się odezwała.",
           "choices": [
             {
               "title": "Poproś o sprostowanie wszystkim",
@@ -689,10 +1288,101 @@
             {
               "when": {
                 "flagsAll": [
+                  "q-recipe-jar"
+                ]
+              },
+              "text": "Naprawiony słój stoi na środku biurka i etykieta jest teraz czytelna: „korzeń, zbiór sprzed sześciu lat”. Snape obraca go powoli. „Zatem błąd był w książce, na tablicy i w szafce”, mówi. „Imponująca zgodność”. Ron liczy na palcach, ile to daje błędów, które nie są jego. Potem przypomina sobie o czternastu innych osobach."
+            },
+            {
+              "when": {
+                "flagsAll": [
                   "q-recipe-2"
                 ]
               },
-              "text": "Snape przygląda się źródłom i przyznaje, że tablica mogła wprowadzić uczniów w błąd, lecz nie chce urządzać publicznego sądu. Ron domaga się poprawienia oceny. Hermiona uważa, że także pozostali powinni otrzymać wyjaśnienie. Snape porównuje wydania, po czym odkłada starą kartkę. Ron dostrzega zmianę na tablicy i pyta, czy poprawka obejmie również jego wcześniejszą ocenę."
+              "text": "Snape czyta zestawienie od końca, potem od początku. Zdejmuje starą kartkę z ramki nad biurkiem i chowa ją do szuflady. Ramka zostaje pusta. „Pan Weasley”, mówi, „dodał składnik wtedy, kiedy mu kazano”. To najbliższe przeprosinom zdanie, jakie słyszano w tych lochach. Czternaście osób miało wtedy złe oceny. Co z nimi?"
+            }
+          ]
+        },
+        {
+          "id": "s2-shelf",
+          "location": "dungeon",
+          "title": "Szafka numer trzy",
+          "text": "Szafkę numer trzy otwiera się tylko dla uczniów, którzy „i tak wszystko zepsują”. Tak mówi Zachariasz i uważa to za zabawne. W środku stoją stare słoje, takie jak ten Rona. W szafce numer jeden wszystko jest świeże. Snape sam nadał te numery. Teraz patrzy na nie tak, jakby napisał je ktoś obcy.",
+          "choices": [
+            {
+              "title": "Zapytaj, kto wybiera, komu która szafka",
+              "desc": "Głośno i uprzejmie",
+              "result": "„Ja”, mówi Snape. A potem, po chwili: „Na podstawie ocen”. A po jeszcze dłuższej: „Które wynikały z szafki”. Ron szepcze, że chyba właśnie był świadkiem eliksiru, który warzy sam siebie.",
+              "next": "s3-fourteen",
+              "need": {
+                "attr": {
+                  "resolve": 4
+                }
+              },
+              "effects": {
+                "mentor": {
+                  "crewe": 1
+                }
+              }
+            },
+            {
+              "title": "Przenieś z Ronem stare słoje na podłogę",
+              "desc": "Niech każdy zobaczy, ile ich jest",
+              "result": "Dwadzieścia siedem. Stoją w rzędzie od drzwi do biurka i trzeba nad nimi przechodzić. Zachariasz przechodzi i przestaje żartować. Na jednym widnieje jego własne nazwisko, sprzed roku.",
+              "next": "s3-fourteen",
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Wymień Ronowi słój i wróćcie do książek",
+              "desc": "Najpierw jego sprawa",
+              "result": "Ron dostaje świeży korzeń i trzyma go jak relikwię. Reszta szafki zostaje, jaka była. Hermiona ogląda się na nią od progu, a potem bez słowa idzie do biblioteki.",
+              "next": "s3"
+            }
+          ]
+        },
+        {
+          "id": "s3-fourteen",
+          "location": "dungeon",
+          "title": "Czternaście kartek",
+          "text": "Hermiona wyciąga z torby czternaście prac. Zebrała je przez jedno popołudnie i nie chce powiedzieć jak. Na każdej ocena Snape’a. Na jednej widać ślad po łzie, a może po kociołku. Profesor nie dotyka stosu. „Czego Państwo ode mnie chcą?”, pyta. To chyba najuczciwsze pytanie, jakie zadał w tym roku.",
+          "choices": [
+            {
+              "title": "Żeby zważył to Pan z nami jeszcze raz",
+              "desc": "Ten sam przepis, ten sam zły korzeń",
+              "result": "Snape wybiera słój z szafki numer trzy. Czterdzieści minut później wyjmuje z kociołka podeszwę. Trzyma ją długo szczypcami. „Zatem”, mówi, „ja również”. Nikt się nie śmieje, a Ron bardzo się stara.",
+              "next": "end:sole",
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "respect": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Nowej szansy dla czternastu osób",
+              "desc": "Bez kazania, z datą",
+              "result": "Snape pisze datę na tablicy i podkreśla ją dwa razy. Pod spodem dodaje poprawny czwarty wiersz. Kreda pęka mu przy tym w palcach, więc drugą połowę dostaje Ron: „Proszę sprawdzić pisownię”.",
+              "next": "end:all",
+              "effects": {
+                "rel": {
+                  "ron": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Niech profesor zrobi z tym, co uważa",
+              "desc": "Stos zostaje na biurku",
+              "result": "Rano stosu nie ma. W dzienniku widać czternaście poprawek, każda innym atramentem, jakby robiono je całą noc i z wieloma przerwami. O żadnej nie wspomniano na głos.",
+              "next": "end:review"
             }
           ]
         }
@@ -729,6 +1419,17 @@
             "mentor": {
               "crewe": 2
             }
+          }
+        },
+        {
+          "id": "sole",
+          "title": "Podeszwa profesora",
+          "text": "Podeszwa stoi w gablocie między dwoma bezoarami, z etykietą: „S. S., wydanie drugie”. Szafki numer trzy już nie ma. Snape jest tak samo surowy jak przedtem i oceny wcale nie rosną. Ale kiedy komuś coś zastygnie, najpierw pyta: „Który słój?”.",
+          "effects": {
+            "mentor": {
+              "crewe": 2
+            },
+            "points": 1
           }
         }
       ],

@@ -15,12 +15,15 @@ export const LIMITS={title:40,choice:45,desc:60,text:[200,600],result:[100,350]}
 /** Najwięcej punktów domu, jakie może dać jedna droga przez quest. */
 export const MAX_PATH_POINTS=10;
 const DATA_KEYS={quest:['id','title','size','giver','summary','start','first','entries','steps','endings','notes'],step:['id','location','title','text','variants','choices'],choice:['title','desc','result','next','fight','need','spell','effects'],ending:['id','title','text','effects']};
-const CONDITION_KEYS=['stageMin','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','rel','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust'];
+const CONDITION_KEYS=['stageMin','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','rel','relMax','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust'];
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
 /** Questy z 0.5.0 rozbudowane w 0.7.0. Obowiązują je te same wymagania co questy z 0.6.0. */
 export const EXTENDED:readonly string[]=[
  'ash','portrait','page','clock','armour','name','memories','mark','chronicle','letter',
+ 'courage','privilege','knowledge','justice','duel','shield','fear','chess','prefect','table',
+ 'wound','seed','recipe','flitwick','transfiguration','diagnosis','repair','margin','creature','plants',
+ 'prank','rat','book','shoes','dobby','surname','sealed','shared','kept','reputation',
 ];
 export const isStrict=(id:string)=>/^v\d+-/.test(id)||EXTENDED.includes(id);
 /** Najkrótsza i najdłuższa dozwolona droga w scenach. */
@@ -45,7 +48,7 @@ export function questProblems(quests:readonly Quest[]):string[]{
   scale(at,'mastery',c.mastery,Object.keys(SPELLS),0,100);for(const k of Object.keys(c.mastery??{}))taught(at,k);
   scale(at,'affinity',c.affinity,SPEC_IDS,1,100);scale(at,'mentorTrust',c.mentorTrust,MENTOR_IDS,-10,20);
   if(c.talent!==undefined&&!(TALENT_IDS as readonly string[]).includes(c.talent))say(at,'nieznany talent '+c.talent);
-  if(c.rel!==undefined){if(!obj(c.rel))say(at,'rel musi być obiektem');else for(const [n,r] of Object.entries(c.rel)){if(!(ACQUAINTANCES as readonly string[]).includes(n))say(at,'rel: nieznana postać '+n);scale(at,'rel.'+n,r,['trust','respect','fear'],-20,20)}}
+  for(const key of ['rel','relMax'] as const){const list=c[key];if(list===undefined)continue;if(!obj(list))say(at,key+' musi być obiektem');else for(const [n,r] of Object.entries(list)){if(!(ACQUAINTANCES as readonly string[]).includes(n))say(at,key+': nieznana postać '+n);scale(at,key+'.'+n,r,['trust','respect','fear'],-20,20)}}
   if(c.any!==undefined){if(!Array.isArray(c.any)||!c.any.length)say(at,'any musi być niepustą listą');else c.any.forEach((x,i)=>condition(at+' any['+i+']',x))}
  }
  function effects(at:string,q:Quest,e:QuestEffects|undefined){

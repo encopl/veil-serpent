@@ -1,32 +1,47 @@
-import React from 'react';
+import React,{useState} from 'react';
 import {LOCATIONS,SPELLS,type Location} from './data';
 import {personArt} from './art';
 import {PEOPLE} from './people';
-import {choiceVisible,questBlocked,questOf,questRecord,questScene,questsWith,sceneText,strengths,type Quest} from './quests';
+import {choiceVisible,questBlocked,questRecord,questScene,questsWith,sceneText,strengths,type Quest} from './quests';
+import {CATEGORIES,OFFERS,categoryOf,countBy,hints,inOrder,journal,questsHere,trackedQuest,type Category,type JournalStatus} from './questJournal';
 import type {Player} from './engine';
 const Giver=({q}:{q:Quest})=><img src={personArt(q.giver)} alt={'Portret: '+PEOPLE[q.giver]} loading="lazy"/>;
-const parts=(p:Player,q:Quest)=>{const n=questRecord(p,q.id)?.choices.length??0;return q.steps.length>1?'Scena '+(n+1):'Krótka sprawa'};
+const parts=(p:Player,q:Quest)=>{const n=questRecord(p,q.id)?.choices.length??0;return q.size!=='short'?'Scena '+(n+1):'Krótka sprawa'};
 function Scene({p,q,run}:{p:Player;q:Quest;run:(a:string)=>void}){
  const s=questScene(p,q)!;
  return <><h4>{s.title}</h4><p>{sceneText(p,s)}</p>{s.choices.map((c,i)=>{if(!choiceVisible(p,c))return null;const a='q:'+q.id+':'+s.id+':'+i,why=questBlocked(p,a),by=strengths(p,c.need);
   return <button className="choice" key={a} disabled={why!==null} onClick={()=>run(a)}><span><b>{c.title}</b><small>{c.desc}{c.spell&&' · '+SPELLS[c.spell].cost+' EM'}{c.fight&&' · starcie'}</small>{by.length>0&&<small className="strength">Dzięki Tobie: {by.join(', ')}</small>}{why&&<small className="why">{why}</small>}</span><i>›</i></button>})}</>;
 }
-/** Questy, których bieżąca scena rozgrywa się tutaj. Rozpoczęte są otwarte, nowe czekają zwinięte. */
+/** Questy, których bieżąca scena rozgrywa się tutaj. Rozpoczęte są otwarte, najwyżej trzy nowe czekają zwinięte, a reszta mieści się pod jednym przyciskiem. */
 export function LocationQuests({p,run}:{p:Player;run:(a:string)=>void}){
- const here=(s:'active'|'available')=>questsWith(p,s).filter(q=>questScene(p,q)!.location===p.location);
- const head=(q:Quest,label:string)=><><Giver q={q}/><span><small className="eyebrow">{label}</small><b>{q.title}</b><small>{PEOPLE[q.giver]}</small></span></>;
- return <>{here('active').map(q=><article className="school-event quest" key={q.id+questRecord(p,q.id)!.step}><div className="quest-head">{head(q,'QUEST · '+parts(p,q).toUpperCase())}</div><Scene p={p} q={q} run={run}/></article>)}
-  {here('available').map(q=><details className="school-event quest" key={q.id}><summary className="quest-head">{head(q,'NOWY QUEST')}<i>›</i></summary><Scene p={p} q={q} run={run}/></details>)}</>;
+ const {active,offers,rest}=questsHere(p),tracked=trackedQuest(p)?.id;
+ const head=(q:Quest,label:string)=><><Giver q={q}/><span><small className="eyebrow">{q.id===tracked?'★ ':''}{label}</small><b>{q.title}</b><small>{PEOPLE[q.giver]}</small></span></>;
+ const offer=(q:Quest)=><details className="school-event quest" key={q.id}><summary className="quest-head">{head(q,'NOWY QUEST')}<i>›</i></summary><Scene p={p} q={q} run={run}/></details>;
+ return <>{active.map(q=><article className="school-event quest" key={q.id+questRecord(p,q.id)!.step}><div className="quest-head">{head(q,'QUEST · '+parts(p,q).toUpperCase())}</div><Scene p={p} q={q} run={run}/></article>)}
+  {offers.map(offer)}{rest.length>0&&<details className="training more-quests"><summary>Pozostałe sprawy w tym miejscu ({rest.length})</summary>{rest.map(offer)}</details>}</>;
 }
+const shut=(p:Player,l:Location)=>l==='crypt'&&!p.flags.includes('crypt-open');
 /** Plan szkolny: aktywny krok, osoba i miejsce. */
 export function QuestList({p,go}:{p:Player;go:(l:Location)=>void}){
- const row=(q:Quest,state:string)=>{const s=questScene(p,q)!,here=s.location===p.location,shut=s.location==='crypt'&&!p.flags.includes('crypt-open');
-  return <button className="choice quest-row" key={q.id} disabled={shut} onClick={()=>go(s.location)}><Giver q={q}/><span><b>{q.title}</b><small>{state} · {PEOPLE[q.giver]}</small><small>{LOCATIONS[s.location].name}{here&&' · jesteś tutaj'}</small>{shut&&<small className="why">Krypta jest zamknięta.</small>}</span><i>›</i></button>};
- const active=questsWith(p,'active'),open=questsWith(p,'available');if(!active.length&&!open.length)return null;
- return <>{active.length>0&&<><h3>Questy w toku</h3>{active.map(q=>row(q,questScene(p,q)!.title))}</>}{open.length>0&&<><h3>Ktoś Cię szuka</h3>{open.map(q=>row(q,'Nowy quest'))}</>}</>;
+ const row=(q:Quest,state:string)=>{const s=questScene(p,q)!,here=s.location===p.location;
+  return <button className="choice quest-row" key={q.id} disabled={shut(p,s.location)} onClick={()=>go(s.location)}><Giver q={q}/><span><b>{q.id===trackedQuest(p)?.id?'★ ':''}{q.title}</b><small>{state} · {PEOPLE[q.giver]}</small><small>{LOCATIONS[s.location].name}{here&&' · jesteś tutaj'}</small>{shut(p,s.location)&&<small className="why">Krypta jest zamknięta.</small>}</span><i>›</i></button>};
+ const active=inOrder(p,questsWith(p,'active')),open=inOrder(p,questsWith(p,'available')),fresh=(q:Quest)=>row(q,'Nowy quest');if(!active.length&&!open.length)return null;
+ return <>{active.length>0&&<><h3>Questy w toku</h3>{active.map(q=>row(q,questScene(p,q)!.title))}</>}{open.length>0&&<><h3>Ktoś Cię szuka</h3>{open.slice(0,OFFERS).map(fresh)}{open.length>OFFERS&&<details className="training more-quests"><summary>Pozostałe sprawy ({open.length-OFFERS})</summary>{open.slice(OFFERS).map(fresh)}</details>}</>}</>;
 }
-export function QuestJournal({p}:{p:Player}){
- const active=questsWith(p,'active'),done=Object.entries(p.quests??{}).filter(([id,r])=>r.step===null&&questOf(id)).sort((a,b)=>b[1].day-a[1].day);if(!active.length&&!done.length)return null;
- return <><h2>Questy</h2>{active.map(q=>{const s=questScene(p,q)!;return <article className="npc" key={q.id}><span><Giver q={q}/></span><div><b>{q.title}</b><small>{PEOPLE[q.giver]} · od dnia {questRecord(p,q.id)!.started}</small><p>{q.summary}</p><small>Teraz: {s.title} ({LOCATIONS[s.location].name})</small></div></article>})}
-  {done.length>0&&<details className="training"><summary>Ukończone questy ({done.length})</summary>{done.map(([id,r])=>{const q=questOf(id)!,e=q.endings.find(x=>x.id===r.ending)!;return <article className="quest-done" key={id}><b>{q.title} · {e.title}</b><small>{PEOPLE[q.giver]} · dzień {r.day}</small><p>{e.text}</p></article>})}</details>}</>;
+const STATUS:[JournalStatus,string][]=[['active','W toku'],['available','Czekają'],['finished','Ukończone']];
+const EMPTY:Record<JournalStatus,string>={active:'Żadna sprawa nie jest teraz w toku.',available:'Nikt Cię teraz nie szuka. Nowe sprawy pojawią się z czasem.',finished:'Jeszcze żadna sprawa nie ma zakończenia.'};
+/** Dziennik questów. Otwieranie, filtrowanie i śledzenie nie zużywa pory dnia. */
+export function QuestJournal({p,go,track}:{p:Player;go:(l:Location)=>void;track:(id:string)=>void}){
+ const [status,setStatus]=useState<JournalStatus>((['active','available','finished'] as const).find(s=>countBy(p,s))??'active'),[category,setCategory]=useState<Category|'all'>('all');
+ if(!STATUS.some(([s])=>countBy(p,s)))return null;
+ const list=journal(p,{status,category}),tracked=trackedQuest(p)?.id,present=(Object.keys(CATEGORIES) as Category[]).filter(c=>countBy(p,status,c)>0);
+ return <><h2>Questy</h2><div className="segments three" role="tablist" aria-label="Stan questów">{STATUS.map(([s,label])=><button key={s} role="tab" aria-selected={status===s} className={status===s?'active':''} onClick={()=>{setStatus(s);setCategory('all')}}>{label} ({countBy(p,s)})</button>)}</div>
+  {present.length>1&&<div className="filters" aria-label="Kategorie questów">{(['all',...present] as const).map(c=><button key={c} className={category===c?'active':''} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c==='all'?'Wszystkie':CATEGORIES[c]}</button>)}</div>}
+  {!list.length&&<p className="muted">{EMPTY[status]}</p>}
+  {list.map(q=>{const r=questRecord(p,q.id),s=questScene(p,q);
+   if(!s){const e=q.endings.find(x=>x.id===r!.ending);return <details className="quest-entry done" key={q.id}><summary><Giver q={q}/><span><b>{q.title}</b><small>{e?.title} · dzień {r!.day}</small></span></summary><p>{e?.text}</p><small>{PEOPLE[q.giver]} · {CATEGORIES[categoryOf(q)]}</small></details>}
+   const need=hints(p,q),here=s.location===p.location;
+   return <article className="quest-entry" key={q.id}><div className="quest-top"><Giver q={q}/><span><b>{q.title}</b><small>{PEOPLE[q.giver]} · {CATEGORIES[categoryOf(q)]}{r?' · od dnia '+r.started:''}</small></span></div><p>{q.summary}</p>
+    <small>{r?'Teraz: '+s.title+' ('+LOCATIONS[s.location].name+')':'Czeka: '+LOCATIONS[s.location].name}</small>{need.length>0&&<small className="why">Dodatkowa droga wymaga: {need.join('; ')}</small>}
+    <div className="quest-tools"><button aria-pressed={q.id===tracked} className={q.id===tracked?'active':''} onClick={()=>track(q.id)}>{q.id===tracked?'★ Śledzisz':'☆ Śledź'}</button>{here?<span>Jesteś na miejscu</span>:shut(p,s.location)?<span>Krypta jest zamknięta</span>:<button onClick={()=>go(s.location)}>Idź: {LOCATIONS[s.location].name}</button>}</div></article>})}</>;
 }
