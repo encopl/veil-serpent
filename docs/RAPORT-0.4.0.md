@@ -6,9 +6,9 @@ Wersja 0.4.0, 26 grudnia 2026. Praca powstała w trzech etapach, każdy w osobne
 |---|---|---|---|---|
 | A | 0.4.0-alpha.1 | `feature/0.4.0-alpha.1-talents` | [#2](https://github.com/encopl/veil-serpent/pull/2) | zaliczone |
 | B | 0.4.0-alpha.2 | `feature/0.4.0-alpha.2-combat` | [#3](https://github.com/encopl/veil-serpent/pull/3) | zaliczone |
-| C | 0.4.0 | `feature/0.4.0-second-semester` | [#4](https://github.com/encopl/veil-serpent/pull/4) | stan bieżący widać w PR |
+| C | 0.4.0 | `feature/0.4.0-second-semester` | [#4](https://github.com/encopl/veil-serpent/pull/4) | zaliczone |
 
-Commit wydania to ostatni commit gałęzi etapu C. PR należy scalać w kolejności #2, #3, #4. Żaden nie został scalony, a gra nie została opublikowana: obie decyzje należą do właściciela projektu.
+Commit wydania: `1b998ff` w gałęzi main. Wszystkie trzy PR scalono 26 grudnia 2026 za zgodą właściciela projektu. Tego samego dnia właściciel zgodził się na publikację na GitHub Pages.
 
 ## Ukończone
 - Audyt 0.3.0 i usunięcie 3 podatności `npm audit` (Vitest 5). Teraz: 0.
