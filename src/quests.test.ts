@@ -11,16 +11,16 @@ import old2 from '../tests/fixtures/save-0.2.0-chapter2.json';
 import quest5 from '../tests/fixtures/save-0.5.0-mid-quest.json';
 import fight5 from '../tests/fixtures/save-0.5.0-mid-fight.json';
 import old3 from '../tests/fixtures/save-0.3.0-semester1.json';
-import {grown,contexts,reach,satisfy} from '../tests/questPlayer';
+import {grown,contexts,reach,satisfy,second} from '../tests/questPlayer';
 import {STORY_FLAGS,questProblems} from './questCheck';
 const fresh=(house:House='aster')=>createPlayer({name:'Rowan Ashford',portrait:0,house,origin:'ordinary',wand:'ash',trait:'mind'});
 const rested=(p:Player):Player=>({...p,hp:maxHP(p),mana:maxMana(p)});
 /** Postać, która spełnia warunki startu questa niezależnie od pozostałych. */
 function ready(q:Quest):Player{
- const p=rested(fresh(q.start.house?.[0]??'aster'));p.stage=10;p.time=9*WEEK;p.flags.push('crypt-open');satisfy(p,q.start);expect(meets(p,q.start)).toBe(true);return p;
+ let p=rested(fresh(q.start.house?.[0]??'aster'));p.stage=10;p.time=9*WEEK;if(q.start.year)p=second(p,9*WEEK);p.flags.push('crypt-open');satisfy(p,q.start);expect(meets(p,q.start)).toBe(true);return p;
 }
 const pick=(p:Player,q:Quest,n:number)=>{const s=questScene(p,q)!;return act(rested(reach(p,s.location)),'q:'+q.id+':'+s.id+':'+n)};
-const OLD=QUESTS.filter(q=>!/^v\d+-/.test(q.id));
+const OLD=QUESTS.filter(q=>!/^(v\d+-|y2-|ch\d$)/.test(q.id));
 describe('questy: dane',()=>{
  it('czterdzieści questów z 0.5.0 zachowuje identyfikatory',()=>{expect(OLD).toHaveLength(40)});
  it('pakiety przechodzą walidator, ten sam co w buildzie',()=>{expect(questProblems(QUESTS)).toEqual([])});
@@ -51,7 +51,7 @@ describe('questy: rozgrywka',()=>{
  },30_000);
  it.each(QUESTS.map(q=>[q.id,q] as const))('%s: nowa postać bez zaklęć, rozwoju i walki dochodzi do końca',(_,q)=>{
   for(const entry of [0,...(q.entries??[]).map((_e,i)=>i+1)])for(const last of [false,true]){let p=ready(q);if(entry)satisfy(p,q.entries![entry-1].when);p.spells={} as Player['spells'];let n=0;
-   while(questStatus(p,q)!=='finished'){const s=questScene(p,q)!,open=s.choices.map((c,i)=>({c,i})).filter(({c})=>!c.need&&!c.spell&&!c.potion&&!c.fight);p=pick(p,q,(last?open.at(-1)!:open[0]).i);expect(++n).toBeLessThan(8)}
+   while(questStatus(p,q)!=='finished'){const s=questScene(p,q)!,open=s.choices.map((c,i)=>({c,i})).filter(({c})=>!c.need&&!c.spell&&!c.potion&&!c.fight);p=pick(p,q,(last?open.at(-1)!:open[0]).i);expect(++n).toBeLessThan(q.size==='chapter'?12:8)}
    expect(p.spells).toEqual({})}
  });
  it.each([['ash','secret','portrait'],['ash','amends','page'],['portrait','archive','armour'],['name','archive','memories'],['surname','boundary','shared'],['wound','self','diagnosis'],['duel','pause','reputation'],['privilege','fair','surname'],['seed','joint','plants']])('%s:%s otwiera dodatkową opcję w %s i zmienia następną scenę',(from,ending,to)=>{

@@ -10,10 +10,20 @@ import {mentorOf,type MentorId} from '../src/mentors';
 import {questOf,type Condition,type Quest} from '../src/quests';
 import {changeRelation,relationOf,RELATION_KEYS,type Acquaintance} from '../src/social';
 import {RULES} from '../src/spellcraft';
+import {emptySchool} from '../src/education';
+import {EXAM_IDS} from '../src/curriculum';
+import {YEAR} from '../src/calendar';
+import {TRIPS,type Mood,type TripId} from '../src/trips';
+import {yearOf} from '../src/year';
 /** Późny, dobrze rozwinięty uczeń pierwszego roku: spełnia progi atrybutów, nauki i zaklęć. */
 export function grown(source:Player):Player{
- const p=structuredClone(source);p.level=12;for(const a of Object.keys(ATTRS) as Attribute[])p.attrs[a]=7;for(const s of Object.keys(SPELLS) as SpellId[])if(RULES[s].yearMin===1)p.spells[s]=60;
+ const p=structuredClone(source);p.level=12;for(const a of Object.keys(ATTRS) as Attribute[])p.attrs[a]=7;for(const s of Object.keys(SPELLS) as SpellId[])if(RULES[s].yearMin<=yearOf(p))p.spells[s]=60;
  const school=ensureSchool(p);for(const s of SUBJECT_IDS)school.subjects={...school.subjects,[s]:{...school.subjects[s],lessons:5,knowledge:80,practice:s==='history'?0:80}};for(const k of POTION_IDS)addPotion(p,k,5);p.hp=maxHP(p);p.mana=maxMana(p);return p;
+}
+/** Ta sama postać w drugim roku, `at` pór po jego początku. */
+export function second(source:Player,at=0):Player{
+ const p=structuredClone(source),subject=()=>({knowledge:0,practice:0,lessons:0}),start=YEAR;p.time=start+at;p.stage=10;p.school=emptySchool();
+ p.years={year:2,start,base:0,first:{subjects:Object.fromEntries(SUBJECT_IDS.map(s=>[s,subject()])) as never,exams:Object.fromEntries(EXAM_IDS.map(e=>[e,null])) as never,points:0,won:false,tournament:0}};return p;
 }
 /** Idzie na miejsce. Jeśli jest zamknięte, czeka na porę, w której się otwiera. */
 export function reach(p:Player,l:Location):Player{
@@ -23,6 +33,7 @@ export function reach(p:Player,l:Location):Player{
 export function satisfy(p:Player,c:Condition,branch=0):void{
  if(c.quest){for(const e of questOf(c.quest.id)!.endings)p.flags=p.flags.filter(f=>!e.effects?.flags?.includes(f));(p.quests??={})[c.quest.id]={step:null,choices:[],ending:c.quest.ending,started:1,day:1};p.flags.push(...questOf(c.quest.id)!.endings.find(e=>e.id===c.quest!.ending)!.effects?.flags??[])}
  p.flags.push(...(c.flagsAll??[]),...(c.flagsAny??[]).slice(0,1));p.flags=p.flags.filter(f=>!c.flagsNone?.includes(f));
+ if(c.trip)p.travel={v:1,tea:{},...p.travel,done:{...p.travel?.done,[c.trip.id as TripId]:{who:TRIPS.find(t=>t.id===c.trip!.id)!.who[0],end:c.trip.end as Mood,day:1}}};
  if(c.house)p.house=c.house[0];for(const [k,v] of Object.entries(c.moral??{}))p.morals[k as keyof Player['morals']]=v;for(const [n,r] of [...Object.entries(c.rel??{}),...Object.entries(c.relMax??{})])for(const k of RELATION_KEYS)if(r[k]!==undefined)changeRelation(p,n as Acquaintance,k,r[k]-relationOf(p,n as Acquaintance)[k]);
  if(c.suspicionMin!==undefined)p.dark={...darkOf(p),suspicion:c.suspicionMin};for(const [m,v] of Object.entries(c.mentorTrust??{}))(p.mentors??={})[m as MentorId]={...mentorOf(p,m as MentorId),trust:v};
  if(c.talent)p.path={talents:[c.talent]};if(c.any)satisfy(p,c.any[branch]??c.any[0]);

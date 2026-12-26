@@ -51,7 +51,8 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
   // Gracz nie wybiera questów w kolejności plików, dlatego lista zaczyna się co porę w innym miejscu.
   const turned=<T,>(x:readonly T[])=>x.map((_,i)=>x[(i+p.time)%x.length]);
   const awaited=(q:Quest)=>!!limits.wait&&q.steps.some(s=>s.choices.some(c=>!!c.spell&&limits.wait!.includes(c.spell)));
-  const quests=()=>[...questsWith(p,'active'),...turned(questsWith(p,'available')).sort((a,b)=>+awaited(b)-+awaited(a))].filter(q=>limits.quests==='none'?false:limits.quests!=='old'||!/^v\d+-/.test(q.id)).some(q=>{
+  const chapter=(q:Quest)=>+(q.size==='chapter');
+  const quests=()=>[...questsWith(p,'active').sort((a,b)=>chapter(b)-chapter(a)),...turned(questsWith(p,'available')).sort((a,b)=>chapter(b)-chapter(a)||+awaited(b)-+awaited(a))].filter(q=>limits.quests==='none'?false:limits.quests!=='old'||!/^(v\d+-|y2-|ch\d$)/.test(q.id)).some(q=>{
    const waits=(c:{spell?:SpellId})=>!!c.spell&&!!limits.wait?.includes(c.spell);if(!p.quests?.[q.id]&&q.steps.some(s=>s.choices.some(c=>waits(c)&&p.spells[c.spell!]===undefined)))return false;
    const s=questScene(p,q)!,at=move(p,s.location),open=(i:number)=>questBlocked(at,'q:'+q.id+':'+s.id+':'+i)===null,usable=s.choices.map((c,i)=>({c,i})).filter(({c,i})=>open(i)&&!(limits.noMagic&&c.spell)&&(!c.fight||(pace==='explorer'&&p.hp>maxHP(p)*.8)));
    // Odkrywca korzysta z tego, co umie. Pozostali wybierają różnie, ale zawsze tak samo dla tego samego stanu.

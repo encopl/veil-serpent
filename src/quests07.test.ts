@@ -9,7 +9,7 @@ import type {House,SpellId} from './data';
 import {contexts,grown,satisfy} from '../tests/questPlayer';
 import type {Contract} from './questContract';
 import contract6 from '../tests/fixtures/contract-0.6.0.json';
-const FROZEN=(contract6 as unknown as Contract).quests,OLD=QUESTS.filter(q=>!/^v\d+-/.test(q.id));
+const FROZEN=(contract6 as unknown as Contract).quests,OLD=QUESTS.filter(q=>!/^(v\d+-|y2-|ch\d$)/.test(q.id));
 /** Wybory dopisane w 0.7.0: nowe sceny oraz końcówki list w scenach z 0.5.0. */
 const added=(q:Quest):QuestChoice[]=>{const old=FROZEN.find(x=>x.id===q.id)!;return q.steps.flatMap(s=>s.choices.slice(old.steps.find(x=>x.id===s.id)?.choices.length??0))};
 const inside=(c:Condition|undefined,test:(c:Condition)=>boolean):boolean=>!!c&&(test(c)||(c.any??[]).some(x=>inside(x,test)));
@@ -39,7 +39,7 @@ describe('0.7 powiązania z zakończeniami z 0.6.0',()=>{
 });
 describe('0.7 każde zaklęcie pierwszego roku ma zastosowanie w queście',()=>{
  const uses=(k:SpellId)=>QUESTS.filter(q=>q.steps.some(s=>s.choices.some(c=>c.spell===k))).length;
- it('wszystkie 22, a czary drugiego roku pozostają poza questami',()=>{for(const k of SPELL_IDS)if(RULES[k].yearMin===1)expect(uses(k),k).toBeGreaterThan(0);else expect(uses(k),k).toBe(0)});
+ it('wszystkie 22, a czary drugiego roku pojawiają się tylko w questach drugiego roku',()=>{for(const k of SPELL_IDS)if(RULES[k].yearMin===1)expect(uses(k),k).toBeGreaterThan(0);else expect(QUESTS.filter(q=>q.start.year!==2&&q.steps.some(s=>s.choices.some(c=>c.spell===k))).length,k).toBe(0)});
  /** Cały rok przez publiczne akcje. Bot uczy się naprawdę i czeka z questami, w których czar się przyda. */
  it.each<[SpellId,House,SpellId[]]>([['spark','aster',[]],['tickle','aster',[]],['accio','aster',[]],['impede','aster',['ward']],['riddikulus','aster',[]],['petrify','aster',['riddikulus']],['confundo','veyr',[]],['glacius','aster',[]],['flagrate','aster',['light']],['reducto','aster',[]]])('%s da się poznać i użyć przed końcem roku',(k,house,also)=>{const y=playYear(house,'learning',{wait:[k,...also]});expect(y.cast[k]).toBeGreaterThanOrEqual(RULES[k].monthFrom*WEEK);expect(y.cast[k]).toBeLessThan(YEAR)},30000);
 });
