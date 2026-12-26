@@ -3,10 +3,11 @@
  * Zasady ekonomii: gotowego eliksiru nie da się sprzedać w sklepie, a każde zamówienie płaci raz, więc nie ma pętli zysku.
  */
 import {LOCATIONS,type Location} from './data';
-import {DAY,MONTHS,WEEK} from './calendar';
+import {DAY,MONTHS} from './calendar';
+import {monthOpen,yearOf} from './year';
 import {ensureSchool,progress} from './education';
 import {busy,clamp,maxHP,maxMana,moral,note,step,xp,type Player} from './engine';
-import {ORDERS,type OrderEffects,type OrderId} from './orders';
+import {ORDERS,type Order,type OrderEffects,type OrderId} from './orders';
 import {changeRelation,nameOf,type Acquaintance} from './social';
 /** Identyfikatory składników, eliksirów, rzeczy i zamówień trafiają do zapisów. Nie zmieniaj ich znaczenia. */
 export const INGREDIENTS={
@@ -82,9 +83,9 @@ export const gatherYield=(p:Player)=>2+(wears(p,'gloves')?1:0)+(progress(p,'herb
 export const gatherable=(l:Location)=>INGREDIENT_IDS.filter(k=>(INGREDIENTS[k].from as readonly Location[]).includes(l));
 /** Czego brakuje, żeby poznać recepturę. Pusta lista oznacza znaną recepturę. */
 export function recipeGaps(p:Player,k:PotionId):string[]{
- const r=RECIPES[k],s=progress(p,'potions');return [...(p.time<r.monthFrom*WEEK?['od miesiąca: '+MONTHS[r.monthFrom].toLowerCase()]:[]),...(s.lessons<r.lessons?['lekcje (Eliksiry): '+s.lessons+'/'+r.lessons]:[]),...(s.knowledge<r.knowledge?['wiedza (Eliksiry): '+s.knowledge+'/'+r.knowledge]:[])];
+ const r=RECIPES[k],s=progress(p,'potions');return [...(!monthOpen(p,r.monthFrom)?['od miesiąca: '+MONTHS[r.monthFrom].toLowerCase()]:[]),...(s.lessons<r.lessons?['lekcje (Eliksiry): '+s.lessons+'/'+r.lessons]:[]),...(s.knowledge<r.knowledge?['wiedza (Eliksiry): '+s.knowledge+'/'+r.knowledge]:[])];
 }
-export const openOrders=(p:Player)=>ORDERS.filter(o=>p.stage>=1&&p.time>=o.monthFrom*WEEK&&!craftOf(p).orders[o.id]);
+export const openOrders=(p:Player)=>(ORDERS as readonly (Order&{id:OrderId;potion:PotionId})[]).filter(o=>p.stage>=1&&(o.year??1)===yearOf(p)&&monthOpen(p,o.monthFrom,o.year)&&!craftOf(p).orders[o.id]);
 export const doneOrders=(p:Player)=>ORDERS.filter(o=>craftOf(p).orders[o.id]);
 /** Ruch zgodny z recepturą dla znaku z danego etapu. */
 export const rightMove=(k:PotionId,phase:number,sign:string)=>{const q=RECIPES[k].quirk;return q.phase===phase&&q.sign===sign?q.move:phaseOf(phase).rule[sign]};

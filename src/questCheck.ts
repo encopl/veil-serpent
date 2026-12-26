@@ -5,7 +5,7 @@ import {POTIONS} from './craft';
 import {ENEMIES} from './enemies';
 import {MENTOR_IDS} from './mentors';
 import {PEOPLE} from './people';
-import {RULES,SCHOOL_YEAR} from './spellcraft';
+import {RULES} from './spellcraft';
 import {ACQUAINTANCES} from './social';
 import {SPEC_IDS} from './specializations';
 import {TALENT_IDS} from './talents';
@@ -16,7 +16,7 @@ export const LIMITS={title:40,choice:45,desc:60,text:[200,600],result:[100,350]}
 /** Najwięcej punktów domu, jakie może dać jedna droga przez quest. */
 export const MAX_PATH_POINTS=10;
 const DATA_KEYS={quest:['id','title','size','giver','summary','start','first','entries','steps','endings','notes'],step:['id','location','title','text','variants','choices'],choice:['title','desc','result','next','fight','need','spell','potion','effects'],ending:['id','title','text','effects']};
-const CONDITION_KEYS=['stageMin','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','rel','relMax','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust'];
+const CONDITION_KEYS=['stageMin','year','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','rel','relMax','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust'];
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
 /** Questy z 0.5.0 rozbudowane w 0.7.0. Obowiązują je te same wymagania co questy z 0.6.0. */
@@ -30,15 +30,15 @@ export const isStrict=(id:string)=>/^v\d+-/.test(id)||EXTENDED.includes(id);
 /** Najkrótsza i najdłuższa dozwolona droga w scenach. */
 export const PATH_SCENES={short:[1,2],medium:[3,4],long:[5,7]} as const;
 export function questProblems(quests:readonly Quest[]):string[]{
- const out:string[]=[],byId=new Map(quests.map(q=>[q.id,q])),made=new Map<string,string>(),used=new Set<string>();
+ const out:string[]=[];let year:1|2=1;const byId=new Map(quests.map(q=>[q.id,q])),made=new Map<string,string>(),used=new Set<string>();
  const say=(at:string,text:string)=>void out.push(at+': '+text);
  const extra=(at:string,o:unknown,keys:readonly string[])=>{if(!obj(o)){say(at,'to nie jest obiekt');return false}for(const k of Object.keys(o))if(!keys.includes(k))say(at,'nieznane pole '+k);return true};
  const scale=(at:string,name:string,v:unknown,ids:readonly string[],min:number,max:number)=>{if(v===undefined)return;if(!obj(v)||!Object.keys(v).length){say(at,name+' musi zawierać progi');return}for(const [k,n] of Object.entries(v)){if(!ids.includes(k))say(at,name+': nieznany identyfikator '+k);if(!int(n,min,max))say(at,name+'.'+k+' poza zakresem '+min+'..'+max)}};
- const taught=(at:string,k:string)=>{if(Object.hasOwn(SPELLS,k)&&RULES[k as SpellId].yearMin>SCHOOL_YEAR)say(at,'zaklęcie '+k+' jest niedostępne w roku '+SCHOOL_YEAR)};
+ const taught=(at:string,k:string)=>{if(Object.hasOwn(SPELLS,k)&&RULES[k as SpellId].yearMin>year)say(at,'zaklęcie '+k+' jest niedostępne w roku '+year)};
  const flags=(at:string,name:string,v:unknown)=>{if(v===undefined)return;if(!Array.isArray(v)||!v.length){say(at,name+' musi być niepustą listą');return}for(const f of v){if(typeof f!=='string'){say(at,name+': flaga musi być tekstem');continue}if(f.startsWith('q-'))used.add(f);else if(!(STORY_FLAGS as readonly string[]).includes(f))say(at,'nieznana flaga '+f)}};
  function condition(at:string,c:Condition){
   if(!extra(at,c,CONDITION_KEYS))return;
-  if(c.stageMin!==undefined&&!int(c.stageMin,0,10))say(at,'stageMin poza zakresem 0..10');if(c.monthFrom!==undefined&&!int(c.monthFrom,0,9))say(at,'monthFrom poza rokiem szkolnym 0..9');
+  if(c.year!==undefined&&c.year!==2)say(at,'nieznany rok');if(c.stageMin!==undefined&&!int(c.stageMin,0,10))say(at,'stageMin poza zakresem 0..10');if(c.monthFrom!==undefined&&!int(c.monthFrom,0,9))say(at,'monthFrom poza rokiem szkolnym 0..9');
   if(c.suspicionMin!==undefined&&!int(c.suspicionMin,0,30))say(at,'suspicionMin poza zakresem');if(c.levelMin!==undefined&&!int(c.levelMin,1,12))say(at,'levelMin poza zakresem 1..12');
   if(c.house!==undefined&&(!Array.isArray(c.house)||!c.house.length||c.house.some(h=>!Object.hasOwn(HOUSES,h))))say(at,'nieznany dom');
   flags(at,'flagsAll',c.flagsAll);flags(at,'flagsAny',c.flagsAny);flags(at,'flagsNone',c.flagsNone);
@@ -62,6 +62,7 @@ export function questProblems(quests:readonly Quest[]):string[]{
  const text=(at:string,v:unknown,max:number,min=1)=>{const n=typeof v==='string'?[...v].length:0;if(n<min||n>max)say(at,'długość '+n+' poza zakresem '+min+'..'+max)};
  if(byId.size!==quests.length)say('questy','powtórzony identyfikator');
  for(const q of quests){
+  year=q.start.year??1;
   const strict=isStrict(q.id);extra(q.id,q,DATA_KEYS.quest);if(!/^[a-z0-9-]+$/.test(q.id))say(q.id,'niedozwolony identyfikator');
   text(q.id+' title',q.title,LIMITS.title);text(q.id+' summary',q.summary,220);if(!Object.hasOwn(PEOPLE,q.giver))say(q.id,'nieznana osoba '+q.giver);if(!['short','medium','long'].includes(q.size))say(q.id,'nieznany rozmiar');
   condition(q.id+' start',q.start);const steps=new Map(q.steps.map(s=>[s.id,s])),ends=new Set(q.endings.map(e=>e.id));

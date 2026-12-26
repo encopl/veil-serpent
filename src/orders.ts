@@ -4,7 +4,7 @@ import type {Relation} from './engine';
 import type {PotionId} from './craft';
 import type {Acquaintance} from './social';
 export type OrderEffects={rel?:readonly (readonly [Acquaintance,keyof Relation,number])[];moral?:readonly (readonly [Moral,number])[]};
-export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
+export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
 export const ORDERS=[
  {id:'ron-tonic',who:'ron',title:'Trening bez śniadania',monthFrom:0,potion:'tonic',n:1,pay:7,
   text:'Ron zaspał na śniadanie, a za godzinę ma latać. „Mam siedem sykli i pół kanapki. Kanapki nie oddam”.',
@@ -53,6 +53,31 @@ export const ORDERS=[
  {id:'dumbledore-sleep',who:'dumbledore',title:'Sen bez pukania',monthFrom:7,potion:'sleep',n:1,pay:24,
   text:'Dyrektor staje przy kramie jak każdy klient. „Podobno ostatnio źle sypiam. Podobno słychać wtedy pukanie. Słyszysz je czasem i Ty?”',
   paid:{result:'Dumbledore płaci odliczonymi syklami i dokłada dropsa. „Za milczenie nie dopłacam. Mam nadzieję, że nigdy nie będzie na sprzedaż”.',rel:[['dumbledore','respect',2]]},
-  gift:{label:'Powiedz prawdę o tym, co słyszysz',result:'Dyrektor słucha do końca i o nic nie dopytuje. Fiolkę odsuwa w Twoją stronę. „Myślę, że dziś przyda się bardziej Tobie. Ja już wiem, że nie śnię”.',rel:[['dumbledore','trust',3]],moral:[['honesty',1]]}}
+  gift:{label:'Powiedz prawdę o tym, co słyszysz',result:'Dyrektor słucha do końca i o nic nie dopytuje. Fiolkę odsuwa w Twoją stronę. „Myślę, że dziś przyda się bardziej Tobie. Ja już wiem, że nie śnię”.',rel:[['dumbledore','trust',3]],moral:[['honesty',1]]}},
+ // Drugi rok.
+ {id:'y2-hagrid-tonic',who:'harry',title:'Przesyłka dla chaty',year:2,monthFrom:0,potion:'tonic',n:2,pay:14,
+  text:'Harry pyta w imieniu Hagrida, bo Hagrid zmieścił się tylko do połowy w drzwiach. „Coś mu się wykluło. Mówi, że jest zdrowe. To on wygląda na chorego”.',
+  paid:{result:'Harry płaci syklami, które pachną sianem. Wieczorem z chaty dobiega chrapanie, a potem drugie, znacznie mniejsze.',rel:[['harry','respect',2]]},
+  gift:{label:'Zanieście to razem',result:'Hagrid wypija obie porcje i ociera brodę. To, co się wykluło, zasypia na Twoim bucie. Droga powrotna trwa przez to dwa razy dłużej i nikomu to nie przeszkadza.',rel:[['harry','trust',2]],moral:[['compassion',1]]}},
+ {id:'y2-hermione-boils',who:'hermione',title:'Skutek uboczny ambicji',year:2,monthFrom:1,potion:'boils',n:1,pay:10,
+  text:'Hermiona ma na policzku trzy bąble i bardzo godną minę. „Sprawdzałam, czy podręcznik się myli. Myli się. Proszę nie pytać, w którym miejscu”.',
+  paid:{result:'Płaci odliczoną kwotą i wysyła do wydawcy list na siedem stron. Odpowiedź przychodzi po miesiącu i zaczyna się od „Niestety ma Pani rację”.',rel:[['hermione','respect',2]]},
+  gift:{label:'Zapytaj mimo wszystko, w którym',result:'Pokazuje palcem wiersz, a potem przez godzinę tłumaczy dlaczego. Bąble znikają mniej więcej w połowie. Żadne z Was tego nie zauważa.',rel:[['hermione','trust',2]]}},
+ {id:'y2-draco-calm',who:'dorian',title:'Na okoliczność poczty',year:2,monthFrom:2,potion:'calm',n:1,pay:18,
+  text:'Draco odsuwa talerz, kiedy nadlatują sowy. „Potrzebuję czegoś, po czym ręka jest spokojna. Do podpisywania. Podpisuję dużo rzeczy”. Nie podpisuje dużo rzeczy.',
+  paid:{result:'Draco płaci i chowa fiolkę głęboko. Następnego dnia otwiera list przy wszystkich, czyta i składa na czworo. Ręka jest spokojna. Twarz nie do końca.',rel:[['dorian','respect',2]]},
+  gift:{label:'Usiądź obok, kiedy przyleci sowa',result:'Sowa przylatuje. List leży między Wami do końca śniadania. „Jutro”, mówi w końcu Draco. „Jutro otworzę”. Fiolki nie bierze, ale miejsca nie zmienia.',rel:[['dorian','trust',3]],moral:[['loyalty',1]]}},
+ {id:'y2-luna-wiggen',who:'luna',title:'Pacjent bez nazwiska',year:2,monthFrom:4,potion:'wiggen',n:1,pay:15,
+  text:'Luna trzyma w dłoniach czapkę, a w czapce coś oddycha. „Nie wiem, co to jest. Ono chyba też nie. Ale skrzydło na pewno boli je tak, jak powinno boleć skrzydło”.',
+  paid:{result:'Luna płaci trzema syklami i obrazkiem. Na obrazku stworzenie ma imię, a Ty masz obok niego bardzo duże uszy.',rel:[['luna','respect',2]]},
+  gift:{label:'Podaj krople i potrzymaj czapkę',result:'Po godzinie czapka jest pusta, a okno otwarte. Luna macha do nieba, w którym nic nie widać. „Mówi, że dziękuje. Albo że jest głodne. To podobne słowa”.',rel:[['luna','trust',3]],moral:[['compassion',1]]}},
+ {id:'y2-ron-vigor',who:'ron',title:'Zamiast brata',year:2,monthFrom:5,potion:'vigor',n:1,pay:16,
+  text:'Obrońca Gryfonów skręcił nadgarstek i na bramce stanie Ron. „Mówią, że wystarczy nie spaść. To jest strategia. Zapisali ją na tablicy”.',
+  paid:{result:'Ron wypija eliksir w szatni i wpuszcza tylko cztery gole. Przy dziewiętnastu strzałach. Przez tydzień opowiada o tych pozostałych piętnastu.',rel:[['ron','respect',2]]},
+  gift:{label:'Daj fiolkę z wodą i wiarą',result:'Ron broni trzynaście strzałów z rzędu. Kiedy mówisz mu, co było w fiolce, robi się biały, potem czerwony, a potem przytula Cię tak, że trzeszczą żebra.',rel:[['ron','trust',3]],moral:[['honesty',1]]}},
+ {id:'y2-neville-wit',who:'mira',title:'Roślina, która pyta',year:2,monthFrom:7,potion:'wit',n:2,pay:28,
+  text:'Neville przynosi doniczkę zza szopy. Wyrosła. „Ona się odwraca, kiedy ktoś kłamie. Sprawdziłem na sobie. Potrzebuję głowy na cały wieczór, a najlepiej dwóch głów”.',
+  paid:{result:'Neville płaci i zamyka się w szklarni. Rano na tabliczce przy doniczce jest nazwa, długa i łacińska, a w niej jego nazwisko.',rel:[['mira','respect',3]]},
+  gift:{label:'Druga głowa będzie Twoja',result:'O północy macie jedenaście zapisanych stron i roślinę, która śpi zwrócona w Waszą stronę. „Chyba nam wierzy”, szepcze Neville.',rel:[['mira','trust',3]]}}
 ] as const satisfies readonly Order[];
 export type OrderId=typeof ORDERS[number]['id'];

@@ -7,6 +7,7 @@ import {SUBJECT_IDS} from './curriculum';
 import {busy,clamp,flag,maxHP,maxMana,moral,note,step,xp,type Player,type Relation} from './engine';
 import {whyNot,HIDDEN} from './quests';
 import {changeRelation,nameOf,relationOf,type Acquaintance} from './social';
+import {yearOf,yearTime} from './year';
 import {TEA,TRIPS,type Mood,type Trip,type TripChoice,type TripId} from './trips';
 export type TripDone={who:Acquaintance;picks:number[];end:Mood;day:number};
 export type TravelRecord={v:1;now?:{id:TripId;who:Acquaintance;picks:number[]};done:Partial<Record<TripId,TripDone>>;/** Miesiąc, w którym wypito herbatę z daną osobą. */tea:Partial<Record<Acquaintance,number>>};
@@ -18,6 +19,8 @@ export const tripOf=(id:string|undefined)=>(TRIPS as readonly Trip[]).find(t=>t.
 export const OUTSIDE:readonly Location[]=['village','forest','lake'];
 /** Pierwszy miesiąc i pierwszy dzień tygodnia wyjść do Hogsmeade. */
 export const VILLAGE_MONTH=1,WEEKEND=5;
+/** W drugim roku wsie i szlaki są już znane, więc wyjścia nie czekają do października. */
+export const villageEarly=(p:Player)=>yearOf(p)===1&&p.time<VILLAGE_MONTH*WEEK;
 export const PERMITS=['permit-home','permit-teacher','permit-secret'] as const;
 export const permitted=(p:Player)=>PERMITS.some(f=>p.flags.includes(f));
 /** Powód, dla którego miejsce jest teraz zamknięte, albo null. Wspólne źródło dla silnika, mapy i dziennika. */
@@ -27,7 +30,7 @@ export function placeShut(p:Player,l:Location):string|null{
   case 'crypt':return p.flags.includes('crypt-open')?null:'Zamknięte. Odkryj przejście.';
   case 'lake':return p.stage<1?'Najpierw porozmawiaj z profesorem Lupinem.':null;
   case 'forest':return p.stage<1?'Najpierw porozmawiaj z profesorem Lupinem.':c.period===DAY-1?'Wieczorem Hagrid zamyka furtkę. Otworzy rano.':null;
-  case 'village':return p.time<VILLAGE_MONTH*WEEK?'Wyjścia zaczynają się w październiku.':!permitted(p)?'Potrzebujesz zgody. Zapytaj w Wielkiej Sali.':c.weekday<WEEKEND?'Otwarte w soboty i niedziele.':null;
+  case 'village':return villageEarly(p)?'Wyjścia zaczynają się w październiku.':!permitted(p)?'Potrzebujesz zgody. Zapytaj w Wielkiej Sali.':c.weekday<WEEKEND?'Otwarte w soboty i niedziele.':null;
   default:return null;
  }
 }
@@ -49,9 +52,9 @@ export const TEA_COST=5;
 const DEPART=4;
 const groupDone=(p:Player,t:Trip)=>(TRIPS as readonly Trip[]).some(x=>(x.id===t.id||(!!t.group&&x.group===t.group))&&(travelOf(p).done[x.id as TripId]||travelOf(p).now?.id===x.id));
 /** Wyjazdy, które można dziś zacząć. */
-export const tripsNow=(p:Player)=>(TRIPS as readonly (Trip&{id:TripId})[]).filter(t=>{const c=calendar(p.time);return p.stage>=1&&!c.extended&&c.month===t.month&&c.weekday>=DEPART&&!groupDone(p,t)});
+export const tripsNow=(p:Player)=>(TRIPS as readonly (Trip&{id:TripId})[]).filter(t=>{const c=calendar(yearTime(p));return p.stage>=1&&(t.year??1)===yearOf(p)&&!c.extended&&c.month===t.month&&c.weekday>=DEPART&&!groupDone(p,t)});
 /** Najbliższe wyjazdy tego roku, żeby gracz wiedział, na co się szykować. */
-export const tripsAhead=(p:Player)=>(TRIPS as readonly (Trip&{id:TripId})[]).filter(t=>p.time<(t.month+1)*WEEK&&!groupDone(p,t)&&!tripsNow(p).includes(t));
+export const tripsAhead=(p:Player)=>(TRIPS as readonly (Trip&{id:TripId})[]).filter(t=>(t.year??1)===yearOf(p)&&yearTime(p)<(t.month+1)*WEEK&&!groupDone(p,t)&&!tripsNow(p).includes(t));
 export const beatNow=(p:Player)=>{const n=travelOf(p).now,t=tripOf(n?.id);return n&&t?{trip:t,who:n.who,index:n.picks.length,beat:t.beats[n.picks.length]}:null};
 export const tripWhen=(t:Trip)=>MONTHS[t.month].toLowerCase()+', od piątku do niedzieli';
 function choiceBlocked(p:Player,c:TripChoice):string|null{
@@ -67,7 +70,7 @@ export function travelBlocked(p:Player,action:string):string|null{
  if(busy(p))return 'Najpierw dokończ bieżącą czynność.';if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Lupinem.';
  const at=(l:Location)=>p.location===l?null:'Udaj się: '+LOCATIONS[l].name+'.';
  switch(verb){
-  case 'permit':if(!Object.hasOwn(PERMIT_WAYS,a??''))return 'Nieznany sposób.';if(p.time<VILLAGE_MONTH*WEEK)return 'Wyjścia zaczynają się w październiku.';if(permitted(p))return 'Masz już zgodę.';
+  case 'permit':if(!Object.hasOwn(PERMIT_WAYS,a??''))return 'Nieznany sposób.';if(villageEarly(p))return 'Wyjścia zaczynają się w październiku.';if(permitted(p))return 'Masz już zgodę.';
    if(a==='teacher'&&p.rels.warden.trust<3&&lessonsDone(p)<3)return 'Wymaga: zaufanie Lupina 3 albo 3 ukończone lekcje.';if(a==='secret'&&p.coins<TEA_COST)return 'Wymaga 5 sykli.';return at('hall');
   case 'tea':{if(!Object.hasOwn(TEA,a??''))return 'Nieznana osoba.';const tea=travelOf(p).tea,month=Math.floor(p.time/WEEK);if(Object.values(tea).includes(month))return 'Jeden stolik na weekend. Wróć w następnym miesiącu.';
    if(tea[a as Acquaintance]!==undefined)return 'Ta rozmowa już była.';if(!teaGuests(p).includes(a as Acquaintance))return 'Najpierw zróbcie coś razem.';return p.coins<TEA_COST?'Wymaga 5 sykli.':at('village')}

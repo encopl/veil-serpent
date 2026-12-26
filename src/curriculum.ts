@@ -1,9 +1,10 @@
 import type {Attribute,Location,Npc,SpellId} from './data';
 import {ADVANCED} from './advanced';
+import {PRACTICAL_TWO,SECOND_YEAR,THEORY_TWO} from './secondYear';
 export const SUBJECT_IDS=['charms','defence','transfiguration','herbology','potions','history'] as const;
 export type SubjectId=typeof SUBJECT_IDS[number];
 export type Question={text:string;answers:readonly [string,string,string];correct:0|1|2;explain:string};
-export type Lesson={title:string;intro:string;question:Question;task:string;partner:Npc;spell?:SpellId;/** Eksperyment z 0.7.0, domyślnie wyłączony: czar, który klasa naprawdę ćwiczy na tej lekcji. */session?:SpellId;tonic?:boolean};
+export type Lesson={title:string;intro:string;question:Question;task:string;partner:Npc;spell?:SpellId;/** Eksperyment z 0.7.0, domyślnie wyłączony: czar, który klasa naprawdę ćwiczy na tej lekcji. */session?:SpellId;tonic?:boolean;/** Od drugiego roku: znany czar otwiera czwarty sposób pracy. */trick?:{spell:SpellId;title:string;result:string}};
 export type Subject={name:string;icon:string;teacher:string;location:Location;attr:Attribute;practical:boolean;lessons:readonly Lesson[]};
 
 /** Identyfikatory przedmiotów i kolejność lekcji trafiają do zapisów: nie zmieniaj ich i nie przestawiaj. */
@@ -110,3 +111,7 @@ export const PRACTICAL_SETS:readonly (readonly Station[])[]=[[
   {text:'Poczekaj na szczelinę w osłonie',attr:'perception',base:11,result:'Cierpliwość się opłaciła.'},
   {text:'Uderzaj Stupefy do skutku',spell:'spark',base:5,result:'Większość czarów rozprysła się na osłonie.'}]}
 ]];
+/** Program, egzaminy i lekcje zależą od roku, a przedmioty, sale i plan tygodnia pozostają te same. */
+export const lessonsIn=(year:1|2,s:SubjectId):readonly Lesson[]=>year===2?SECOND_YEAR[s]:SUBJECTS[s].lessons;
+export const theorySets=(year:1|2)=>year===2?THEORY_TWO:THEORY_SETS;
+export const practicalSets=(year:1|2)=>year===2?PRACTICAL_TWO:PRACTICAL_SETS;

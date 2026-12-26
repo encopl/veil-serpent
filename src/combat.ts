@@ -8,6 +8,7 @@ import {questFightDone} from './quests';
 import {darkUsed} from './darkArts';
 import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} from './engine';
 import {takeReady,wears} from './craft';
+import {yearOf} from './year';
 import {combatReady,hasTalent,mendPower} from './talents';
 export type {Intent} from './enemies';
 export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean;log:string[];kind:EnemyId;
@@ -24,7 +25,9 @@ export const initiative=(p:Player)=>p.attrs.perception+p.attrs.control;
 export const hasInitiative=(p:Player,kind:EnemyId)=>hasTalent(p,'first-move')||initiative(p)>=ENEMIES[kind].speed;
 /** Rozpoczyna walkę bez sprawdzania miejsca. Warunki dostępu należą do encounters.ts. */
 /** Przeciwnicy rosną z poziomem postaci od poziomu 3, żeby trening i spotkania nie traciły sensu. */
-export const threat=(p:Player)=>clamp(p.level-2,0,8);
+export const threat=(p:Player)=>clamp(p.level-2,0,yearOf(p)>1?12:8);
+/** Cienie i echa: jedyne istoty, które Patronus rani. */
+const SHADES:readonly EnemyId[]=['shadow','echo'];
 export function beginCombat(q:Player,kind:EnemyId,encounter?:string){
  const e=ENEMIES[kind],base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(1+.15*threat(q))),first=hasInitiative(q,kind),ready=takeReady(q);
  q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'?{carry:10}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],...(encounter?{encounter}:{})};
@@ -146,6 +149,10 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  case 'glacius':damage=5+at.control+m;if(foe.wet){delete foe.wet;effects.push(['root',2])}break;
  case 'tickle':damage=2+m;effects.push(['unfocus',2]);break;
  case 'flagrate':turn.shield+=5+m;turn.thorns=true;break;
+ case 'impervius':turn.shield+=5+Math.floor(at.control/2)+m;c.carry=5+m;delete me.burn;break;
+ case 'depulso':damage=5+at.control+m;c.far=true;if(c.intent==='close')turn.broken=true;break;
+ case 'relashio':damage=4+m;cure(me,['root','disarm']);delete me.slow;if(e.melee&&!c.far&&(c.intent==='strike'||c.intent==='charge'))turn.broken=true;break;
+ case 'patronum':turn.shield+=12+at.empathy+m*2;cure(me,[...CONTROL,'slow']);if(SHADES.includes(c.kind)){damage=14+at.empathy+m*2;if(c.intent==='curse')turn.broken=true}break;
  case 'expulso':damage=12+at.power+m;c.far=true;break;
  }
  if(damage>0){
@@ -153,7 +160,7 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
   if(has('rhythm')&&c.last&&c.last!==a)damage+=3;if(c.empowered){damage*=2;c.empowered=false}if(full){damage*=1.5;c.focus=0;say('Pełna koncentracja!')}
   if(phase===2){const hot=sentinelAspect(c)==='Żar';damage*=(hot?tag==='water'||tag==='ice':tag==='fire')?has('insight')?2.6:2:.5;if(hot&&tag==='water')damage+=4}
   else if(a!=='riddikulus'&&tag){if(e.weak.includes(tag))damage*=has('insight')?1.9:1.5;if(e.resist.includes(tag))damage*=c.kind==='boggart'?.3:.5}
-  if(foe.wet&&tag==='fire')damage*=.5;if(me.disarm)damage*=.5;if(c.far&&a!=='impede'&&a!=='expulso')damage*=.8;
+  if(foe.wet&&tag==='fire')damage*=.5;if(me.disarm)damage*=.5;if(c.far&&a!=='impede'&&a!=='expulso'&&a!=='depulso')damage*=.8;
   if(guard&&!turn.broken&&!full&&!PIERCE.includes(a))damage*=has('breaker')?.75:.5;
   if(foreseen){damage*=.6;effects.length=0;say(e.name+' przewiduje powtórzony ruch.')}
   damage=Math.max(1,Math.floor(damage));

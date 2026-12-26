@@ -1,10 +1,11 @@
 /** Reguły nauki. Moduł jest jedynym miejscem, które przyznaje postęp, oceny i punkty; UI tylko czyta stan i wysyła akcje. */
-import {ATTRS,LOCATIONS,NPCS,SPELLS,type Npc} from './data';
+import {ATTRS,LOCATIONS,NPCS,SPELLS,type Npc,type SpellId} from './data';
 import {DAY,WEEK,calendar,slotLabel} from './calendar';
-import {SUBJECTS,SUBJECT_IDS,TIMETABLE,EXAM_IDS,EXAM_SLOTS,THEORY_SETS,PRACTICAL_SETS,type ExamId,type StationOption,type SubjectId} from './curriculum';
+import {SUBJECTS,SUBJECT_IDS,TIMETABLE,EXAM_IDS,EXAM_SLOTS,THEORY_SETS,PRACTICAL_SETS,lessonsIn,practicalSets,theorySets,type ExamId,type StationOption,type SubjectId} from './curriculum';
 import {hasTalent} from './talents';
 import {noticeTrace} from './darkArts';
 import {clamp,flag,moral,note,rel,step,xp,type Player} from './engine';
+import {certificate,yearOf,yearTime} from './year';
 import {SUPERVISED,creditLesson,discover} from './spellcraft';
 
 export type SubjectRecord={knowledge:number;practice:number;lessons:number;studies:number;drills:number};
@@ -27,6 +28,8 @@ export const LESSONS_PER_SUBJECT=5,FIRST_TERM_LESSONS=3;
 /** Miesiąc (od zera), w którym zaczyna się drugi semestr: luty. */
 export const SECOND_TERM=5;
 export const secondTerm=(time:number)=>time>=SECOND_TERM*WEEK;
+/** Drugi semestr bieżącego roku. */
+export const inSecondTerm=(p:Player)=>secondTerm(yearTime(p));
 export const TOTAL_LESSONS=SUBJECT_IDS.length*LESSONS_PER_SUBJECT;
 export const LESSON_MANA=3,DRILL_MANA=4,PRACTICAL_MANA=6;
 export const EXAM_NAMES:Record<ExamId,string>={theory:'Egzamin teoretyczny',practical:'Egzamin praktyczny'};
@@ -58,10 +61,18 @@ const LEGACY:Partial<Record<SubjectId,{flag:string;knowledge:number;practice:num
  defence:[{flag:'lesson',knowledge:5,practice:10}],
  charms:[{flag:'utility-lesson',knowledge:5,practice:10},{flag:'library-study',knowledge:10,practice:0}]
 };
-export function progress(p:Player,s:SubjectId){
- const r=schoolOf(p).subjects[s],old=(LEGACY[s]??[]).filter(l=>p.flags.includes(l.flag));
+export function current(p:Player,s:SubjectId){
+ const r=schoolOf(p).subjects[s],old=(yearOf(p)>1?[]:LEGACY[s]??[]).filter(l=>p.flags.includes(l.flag));
  return {knowledge:Math.min(100,r.knowledge+old.reduce((n,l)=>n+l.knowledge,0)),practice:Math.min(100,r.practice+old.reduce((n,l)=>n+l.practice,0)),lessons:r.lessons};
 }
+/** Wszystko, co postać umie: świadectwo i bieżący rok. Z tego korzystają wymagania fabuły, mentorów i receptur, a szkoła z `current`. */
+export function progress(p:Player,s:SubjectId){
+ const now=current(p,s),old=certificate(p)?.subjects[s];if(!old)return now;
+ return {knowledge:Math.min(100,old.knowledge+now.knowledge),practice:Math.min(100,old.practice+now.practice),lessons:old.lessons+now.lessons};
+}
+/** Najlepszy wynik egzaminu ze wszystkich lat. */
+export function examOnRecord(p:Player,id:ExamId):number|null{const now=schoolOf(p).exams[id].best,old=certificate(p)?.exams[id]??null;return now===null?old:Math.max(now,old??0)}
+export const bestExam=(p:Player,id:ExamId)=>examOnRecord(p,id)??0;
 /** Malejące przyrosty: 8, 6, 4, 2, a potem zawsze 1, więc gotowość do egzaminu jest osiągalna dla każdego. */
 export const repeatGain=(count:number)=>Math.max(1,8-2*count);
 export const studyGain=(p:Player,count:number)=>hasTalent(p,'quick-notes')?Math.max(3,repeatGain(count)+2):repeatGain(count);
@@ -82,21 +93,22 @@ export function nextExamTime(p:Player){
 }
 export function missedLessons(p:Player,s:SubjectId){
  const slots=(time:number)=>Math.floor(time/WEEK)*TIMETABLE[s].length+TIMETABLE[s].filter(([d,t])=>d*DAY+t<time%WEEK).length;
- const start=SECOND_TERM*WEEK,first=Math.min(FIRST_TERM_LESSONS,slots(p.time)),second=secondTerm(p.time)?Math.min(LESSONS_PER_SUBJECT-FIRST_TERM_LESSONS,slots(p.time)-slots(start)):0;
+ const now=yearTime(p),start=SECOND_TERM*WEEK,first=Math.min(FIRST_TERM_LESSONS,slots(now)),second=secondTerm(now)?Math.min(LESSONS_PER_SUBJECT-FIRST_TERM_LESSONS,slots(now)-slots(start)):0;
  return Math.max(0,first+second-schoolOf(p).subjects[s].lessons);
 }
 export function examReadiness(p:Player,id:ExamId){
  const rule=EXAM_RULES[id],pool=SUBJECT_IDS.filter(s=>id==='theory'||SUBJECTS[s].practical);
- const met=pool.filter(s=>progress(p,s)[rule.field]>=rule.level);
+ const met=pool.filter(s=>current(p,s)[rule.field]>=rule.level);
  return {...rule,pool,met,ready:met.length>=rule.subjects};
 }
-export function hintedWrong(p:Player,a:ActiveLesson){const q=SUBJECTS[a.subject].lessons[a.lesson].question;return p.attrs.mind>=5||hasTalent(p,'lecturer')?(q.correct===0?1:0):-1}
-export const partnerOf=(a:ActiveLesson):Npc=>SUBJECTS[a.subject].lessons[a.lesson].partner;
-export const practiceNeed=(lesson:number)=>[3,4,5,5,6][lesson];
+export const lessonOf=(p:Player,a:{subject:SubjectId;lesson:number})=>lessonsIn(yearOf(p),a.subject)[a.lesson];
+export function hintedWrong(p:Player,a:ActiveLesson){const q=lessonOf(p,a).question;return p.attrs.mind>=5||hasTalent(p,'lecturer')?(q.correct===0?1:0):-1}
+export const partnerOf=(p:Player,a:ActiveLesson):Npc=>lessonOf(p,a).partner;
+export const practiceNeed=(lesson:number,year:1|2=1)=>(year===2?[5,6,6,7,7]:[3,4,5,5,6])[lesson];
 /** Dlaczego kolejna lekcja przedmiotu jest teraz poza programem. */
 export function programBlocked(p:Player,s:SubjectId){
  const n=schoolOf(p).subjects[s].lessons;
- return n>=LESSONS_PER_SUBJECT?'Ukończono program przedmiotu.':n>=FIRST_TERM_LESSONS&&!secondTerm(p.time)?'Zajęcia zaawansowane zaczynają się w lutym.':null;
+ return n>=LESSONS_PER_SUBJECT?'Ukończono program przedmiotu.':n>=FIRST_TERM_LESSONS&&!inSecondTerm(p)?'Zajęcia zaawansowane zaczynają się w lutym.':null;
 }
 /** Komisja prowadzi Stupefy i Protego osoby, która ich nie poznała, ale nie daje za to punktów opanowania. */
 export const optionKnown=(p:Player,o:StationOption)=>!o.spell||p.spells[o.spell]!==undefined||SUPERVISED.includes(o.spell);
@@ -104,6 +116,8 @@ export const optionKnown=(p:Player,o:StationOption)=>!o.spell||p.spells[o.spell]
 const isSubject=(s:string|undefined):s is SubjectId=>(SUBJECT_IDS as readonly string[]).includes(s??'');
 const isExam=(s:string|undefined):s is ExamId=>(EXAM_IDS as readonly string[]).includes(s??'');
 const passed=(p:Player,id:ExamId)=>(schoolOf(p).exams[id].best??0)>=PASS;
+/** Seminaria odbywają się raz w roku. */
+export const seminarFlag=(p:Player,id:string)=>'seminar-'+id+(yearOf(p)>1?'-'+yearOf(p):'');
 
 /** Zwraca powód niedostępności albo null. Silnik i UI korzystają z tej samej funkcji. */
 export function blocked(p:Player,action:string):string|null{
@@ -113,13 +127,14 @@ export function blocked(p:Player,action:string):string|null{
  if(verb==='answer'){
   const i=Number(arg);if(!a||!['0','1','2'].includes(arg))return 'Nie trwają zajęcia.';
   if(a.kind==='lesson')return a.answer!==null?'Odpowiedź już padła.':hintedWrong(p,a)===i?'Wiesz, że to błędny trop.':null;
-  if(a.exam==='theory')return hasTalent(p,'lecturer')&&i===(THEORY_SETS[a.set][a.answers.length].correct===0?1:0)?'Wiesz, że to błędny trop.':null;
-  const o=PRACTICAL_SETS[a.set][a.answers.length].options[i];return optionKnown(p,o)?null:'Nie znasz zaklęcia '+SPELLS[o.spell!].name+'.';
+  if(a.exam==='theory')return hasTalent(p,'lecturer')&&i===(theorySets(yearOf(p))[a.set][a.answers.length].correct===0?1:0)?'Wiesz, że to błędny trop.':null;
+  const o=practicalSets(yearOf(p))[a.set][a.answers.length].options[i];return optionKnown(p,o)?null:'Nie znasz zaklęcia '+SPELLS[o.spell!].name+'.';
  }
  if(verb==='approach'){
   if(a?.kind!=='lesson'||a.answer===null)return 'Najpierw odpowiedz na pytanie.';
   if(arg==='practice')return p.mana<lessonMana(p)?'Wymaga '+LESSON_MANA+' EM.':null;
-  if(arg==='help')return p.rels[partnerOf(a)].fear>=4?NPCS[partnerOf(a)].name+' boi się z Tobą pracować.':null;
+  if(arg==='help')return p.rels[partnerOf(p,a)].fear>=4?NPCS[partnerOf(p,a)].name+' boi się z Tobą pracować.':null;
+  if(arg==='trick'){const t=lessonOf(p,a).trick;return !t?'Nieznane podejście.':p.spells[t.spell]===undefined?'Nie znasz zaklęcia '+SPELLS[t.spell].name+'.':p.mana<SPELLS[t.spell].cost?'Wymaga '+SPELLS[t.spell].cost+' EM.':null}
   return arg==='solo'?null:'Nieznane podejście.';
  }
  if(a)return 'Najpierw dokończ '+(a.kind==='lesson'?'lekcję':'egzamin')+'.';
@@ -129,7 +144,7 @@ export function blocked(p:Player,action:string):string|null{
  case 'wait':
   if(arg===undefined)return null;
   if(arg==='exam')return nextExamTime(p)===p.time?'Sesja właśnie trwa.':null;
-  if(arg==='term')return secondTerm(p.time)?'Drugi semestr już trwa.':SUBJECT_IDS.some(id=>s.subjects[id].lessons<FIRST_TERM_LESSONS)?'Najpierw ukończ po trzy lekcje z każdego przedmiotu.':null;
+  if(arg==='term')return inSecondTerm(p)?'Drugi semestr już trwa.':SUBJECT_IDS.some(id=>s.subjects[id].lessons<FIRST_TERM_LESSONS)?'Najpierw ukończ po trzy lekcje z każdego przedmiotu.':null;
   if(!isSubject(arg))return 'Nieznany przedmiot.';
   if(programBlocked(p,arg))return programBlocked(p,arg);
   return nextLessonTime(p.time,arg)===p.time?'Zajęcia właśnie trwają.':null;
@@ -145,14 +160,14 @@ export function blocked(p:Player,action:string):string|null{
   return at('library');}
  case 'study':
   if(!isSubject(arg))return 'Nieznany przedmiot.';
-  if(progress(p,arg).knowledge>=100)return 'Wiedza jest pełna.';
-  if(progress(p,arg).knowledge>=studyCap(s.subjects[arg].lessons))return 'Dalsza nauka wymaga kolejnej lekcji.';
+  if(current(p,arg).knowledge>=100)return 'Wiedza jest pełna.';
+  if(current(p,arg).knowledge>=studyCap(s.subjects[arg].lessons))return 'Dalsza nauka wymaga kolejnej lekcji.';
   return at('library');
  case 'drill':
   if(!isSubject(arg)||!SUBJECTS[arg].practical)return 'Ten przedmiot nie ma ćwiczeń praktycznych.';
   if(!s.subjects[arg].lessons)return 'Najpierw ukończ pierwszą lekcję.';
-  if(progress(p,arg).practice>=100)return 'Praktyka jest pełna.';
-  if(progress(p,arg).practice>=studyCap(s.subjects[arg].lessons))return 'Dalsze ćwiczenia wymagają kolejnej lekcji.';
+  if(current(p,arg).practice>=100)return 'Praktyka jest pełna.';
+  if(current(p,arg).practice>=studyCap(s.subjects[arg].lessons))return 'Dalsze ćwiczenia wymagają kolejnej lekcji.';
   return at(SUBJECTS[arg].location)??(p.mana<drillMana(p)?'Wymaga '+DRILL_MANA+' EM.':null);
  case 'exam':{
   if(!isExam(arg))return 'Nieznany egzamin.';
@@ -164,7 +179,7 @@ export function blocked(p:Player,action:string):string|null{
   return at('hall')??(arg==='practical'&&p.mana<PRACTICAL_MANA?'Wymaga '+PRACTICAL_MANA+' EM.':null);}
  case 'seminar':
   if(!isExam(arg))return 'Nieznane seminarium.';
-  if(p.flags.includes('seminar-'+arg))return 'Seminarium ukończone.';
+  if(p.flags.includes(seminarFlag(p,arg)))return 'Seminarium ukończone.';
   if(!passed(p,arg))return 'Wymaga zaliczenia: '+EXAM_NAMES[arg].toLowerCase()+'.';
   return at(arg==='theory'?'library':'court');
  default:return 'Nieznana czynność.';
@@ -172,12 +187,15 @@ export function blocked(p:Player,action:string):string|null{
 }
 
 function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
- const subject=SUBJECTS[a.subject],lesson=subject.lessons[a.lesson],r=s.subjects[a.subject],right=a.answer===lesson.question.correct,partner=lesson.partner,lines:string[]=[];
+ const year=yearOf(q),subject=SUBJECTS[a.subject],lesson=lessonOf(q,a),r=s.subjects[a.subject],right=a.answer===lesson.question.correct,partner=lesson.partner,lines:string[]=[];
  let knowledge=6+(right?10:4),practice=subject.practical?4:0,points=right?1:0,mastered=false;
  lines.push(right?'Twoja odpowiedź była trafna.':'Odpowiedź była błędna, ale omówienie zostaje w pamięci.');
  if(approach==='practice'){
-  q.mana-=lessonMana(q);const good=q.attrs[subject.attr]>=practiceNeed(a.lesson);mastered=good;if(subject.practical)practice+=good?16:9;else knowledge+=good?14:8;points+=good?2:0;
-  lines.push(good?'Ćwiczenie wyszło wzorowo.':'Ćwiczenie wyszło częściowo. Pomogłaby cecha '+ATTRS[subject.attr]+' '+practiceNeed(a.lesson)+'+.');
+  q.mana-=lessonMana(q);const good=q.attrs[subject.attr]>=practiceNeed(a.lesson,year);mastered=good;if(subject.practical)practice+=good?16:9;else knowledge+=good?14:8;points+=good?2:0;
+  lines.push(good?'Ćwiczenie wyszło wzorowo.':'Ćwiczenie wyszło częściowo. Pomogłaby cecha '+ATTRS[subject.attr]+' '+practiceNeed(a.lesson,year)+'+.');
+ }else if(approach==='trick'){
+  // Znany czar pracuje na lekcji: tyle samo nauki co wzorowe ćwiczenie i trochę opanowania.
+  const t=lesson.trick!;q.mana-=SPELLS[t.spell].cost;q.spells[t.spell]=clamp((q.spells[t.spell]??0)+5,0,100);if(subject.practical)practice+=16;else knowledge+=14;points+=2;lines.push(t.result,'Opanowanie '+SPELLS[t.spell].name+' +5.');
  }else if(approach==='help'){
   const guardian=hasTalent(q,'guardian'),good=guardian||q.attrs.empathy>=5||q.rels[partner].trust>=4;if(subject.practical){knowledge+=4;practice+=good?12:7}else knowledge+=good?11:7;points+=(good?1:0)+(guardian?1:0);rel(q,partner,'trust',1);moral(q,'compassion',1);
   lines.push(good?NPCS[partner].name+' i Ty rozumiecie się bez słów. Uczycie się nawzajem.':'Pomoc idzie nieporadnie, ale '+NPCS[partner].name+' to docenia.');
@@ -192,21 +210,21 @@ function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
 }
 function gain(r:SubjectRecord,knowledge:number,practice:number){r.knowledge=clamp(r.knowledge+knowledge,0,100);r.practice=clamp(r.practice+practice,0,100)}
 function lessonRewards(q:Player,s:SubjectId,index:number,lines:string[]){
- const l=SUBJECTS[s].lessons[index];
+ const l=lessonsIn(yearOf(q),s)[index];
  if(l.spell&&discover(q,l.spell).length)lines.push('Odkryte zaklęcie: '+SPELLS[l.spell].name+'. Drogę nauki znajdziesz w księdze zaklęć.');
  if(l.tonic){q.items.tonic=(q.items.tonic||0)+1;lines.push('Otrzymujesz napój regeneracyjny.')}
 }
 function optionScore(p:Player,subject:SubjectId,o:StationOption){
  const skill=o.spell?p.spells[o.spell]===undefined?0:2+Math.floor(p.spells[o.spell]!*6/100):clamp(p.attrs[o.attr!]-2,0,8);
- return o.base+skill+Math.floor(progress(p,subject).practice*12/100);
+ return o.base+skill+Math.floor(current(p,subject).practice*12/100);
 }
 function finishExam(q:Player,s:SchoolRecord,a:ActiveExam){
  const record=s.exams[a.exam];let marks:number[],score:number;
  if(a.exam==='theory'){
-  marks=THEORY_SETS[a.set].map((x,i)=>x.correct===a.answers[i]?10:0);
-  score=marks.reduce((x,y)=>x+y,0)+Math.round(SUBJECT_IDS.reduce((n,id)=>n+progress(q,id).knowledge,0)/SUBJECT_IDS.length*.4);
+  marks=theorySets(yearOf(q))[a.set].map((x,i)=>x.correct===a.answers[i]?10:0);
+  score=marks.reduce((x,y)=>x+y,0)+Math.round(SUBJECT_IDS.reduce((n,id)=>n+current(q,id).knowledge,0)/SUBJECT_IDS.length*.4);
  }else{
-  marks=PRACTICAL_SETS[a.set].map((x,i)=>optionScore(q,x.subject,x.options[a.answers[i]]));
+  marks=practicalSets(yearOf(q))[a.set].map((x,i)=>optionScore(q,x.subject,x.options[a.answers[i]]));
   score=marks.reduce((x,y)=>x+y,0);
  }
  score=clamp(score,0,100);const grade=gradeOf(score),before=record.best===null?null:gradeOf(record.best);
@@ -225,26 +243,26 @@ export function schoolAct(q:Player,action:string):boolean{
  case 'dismiss':break;
  case 'answer':
   if(a!.kind==='lesson')a!.answer=Number(arg);
-  else{a!.answers.push(Number(arg));if(a!.answers.length===(a!.exam==='theory'?THEORY_SETS:PRACTICAL_SETS)[a!.set].length)finishExam(q,s,a!)}
+  else{a!.answers.push(Number(arg));if(a!.answers.length===examLength(a!.exam))finishExam(q,s,a!)}
   break;
  case 'approach':finishLesson(q,s,a as ActiveLesson,arg);break;
- case 'wait':step(q,arg===undefined?1:(arg==='exam'?nextExamTime(q):arg==='term'?SECOND_TERM*WEEK:nextLessonTime(q.time,arg as SubjectId))-q.time);break;
+ case 'wait':step(q,arg===undefined?1:(arg==='exam'?nextExamTime(q):arg==='term'?q.time-yearTime(q)+SECOND_TERM*WEEK:nextLessonTime(q.time,arg as SubjectId))-q.time);break;
  case 'lesson':s.active={kind:'lesson',subject:arg as SubjectId,lesson:s.subjects[arg as SubjectId].lessons,answer:null};break;
  case 'makeup':{
-  const id=arg as SubjectId,r=s.subjects[id],index=r.lessons,lesson=SUBJECTS[id].lessons[index],practical=SUBJECTS[id].practical,lines=['Wiedza +8'+(practical?' · Praktyka +3':'')+'. Nadrobiona lekcja nie daje punktów domu.'];
+  const id=arg as SubjectId,r=s.subjects[id],index=r.lessons,lesson=lessonsIn(yearOf(q),id)[index],practical=SUBJECTS[id].practical,lines=['Wiedza +8'+(practical?' · Praktyka +3':'')+'. Nadrobiona lekcja nie daje punktów domu.'];
   gain(r,8,practical?3:0);r.lessons++;lessonRewards(q,id,index,lines);xp(q,4);s.report={title:'Nadrobiono: '+lesson.title,lines};note(q,'Nadrobiono lekcję: '+SUBJECTS[id].name+', „'+lesson.title+'”.');step(q,2);break;}
  case 'study':case 'drill':{
   const id=arg as SubjectId,r=s.subjects[id],study=verb==='study',field=study?'knowledge':'practice',count=study?r.studies:r.drills;
-  const n=Math.min(study?studyGain(q,count):repeatGain(count),studyCap(r.lessons)-progress(q,id)[field],100-progress(q,id)[field]);
+  const n=Math.min(study?studyGain(q,count):repeatGain(count),studyCap(r.lessons)-current(q,id)[field],100-current(q,id)[field]);
   r[field]=clamp(r[field]+n,0,100);if(study)r.studies++;else{r.drills++;q.mana-=drillMana(q)}
   s.report={title:(study?'Nauka własna: ':'Ćwiczenia: ')+SUBJECTS[id].name,lines:[(study?'Wiedza +':'Praktyka +')+n+'.','Następna powtórka da najwyżej +'+(study?studyGain(q,count+1):repeatGain(count+1))+'.']};step(q);break;}
  case 'exam':{
   const id=arg as ExamId;if(id==='practical')q.mana-=PRACTICAL_MANA;
   s.active={kind:'exam',exam:id,set:s.exams[id].attempts%2,answers:[]};break;}
  case 'seminar':
-  flag(q,'seminar-'+arg);
+  flag(q,seminarFlag(q,arg));
   if(arg==='theory'){q.points++;xp(q,10);s.report={title:'Seminarium teorii magii',lines:['Otrzymujesz 1 punkt rozwoju i 10 doświadczenia.']};note(q,'Ukończono seminarium teorii magii.')}
-  else{for(const k of ['spark','ward','bind','dispel'] as const)if(q.spells[k]!==undefined)q.spells[k]=clamp(q.spells[k]!+15,0,100);s.report={title:'Klub Pojedynków',lines:['Opanowanie znanych czarów pojedynkowych wzrasta o 15.']};note(q,'Ukończono szkolenie w Klubie Pojedynków.')}
+  else{for(const k of (yearOf(q)>1?['depulso','impede','petrify','reducto']:['spark','ward','bind','dispel']) as SpellId[])if(q.spells[k]!==undefined)q.spells[k]=clamp(q.spells[k]!+15,0,100);s.report={title:'Klub Pojedynków',lines:['Opanowanie znanych czarów pojedynkowych wzrasta o 15.']};note(q,'Ukończono szkolenie w Klubie Pojedynków.')}
   step(q);break;
  }
  return true;

@@ -1,6 +1,7 @@
 /** Silnik questów z pakietów `content/quests`. Treść jest danymi, a ten moduł jako jedyny zmienia stan questa. */
 import {ATTRS,LOCATIONS,MORALS,SPELLS,type Attribute,type House,type Location,type Moral,type SpellId} from './data';
-import {DAY,WEEK} from './calendar';
+import {DAY} from './calendar';
+import {monthOpen,yearOf} from './year';
 import {beginCombat} from './combat';
 import {POTIONS,addPotion,potionCount,type PotionId} from './craft';
 import {SUBJECTS,type SubjectId} from './curriculum';
@@ -17,7 +18,7 @@ import {TALENTS,hasTalent,type TalentId} from './talents';
 /** Rozwój postaci: gracz widzi te progi, dlatego niespełniona opcja jest pokazana razem z powodem. */
 export type Growth={attr?:Partial<Record<Attribute,number>>;levelMin?:number;lessons?:Partial<Record<SubjectId,number>>;knowledge?:Partial<Record<SubjectId,number>>;practice?:Partial<Record<SubjectId,number>>;/** Wymaga znajomości czaru, także przy progu 0. */mastery?:Partial<Record<SpellId,number>>;talent?:TalentId;affinity?:Partial<Record<SpecId,number>>;mentorTrust?:Partial<Record<MentorId,number>>};
 /** Wszystkie pola naraz (AND). Alternatywy zapisuje `any`. */
-export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
+export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;/** Rok, do którego należy `monthFrom`, a w `start` także cały quest. Brak oznacza pierwszy. */year?:2;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
 export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Acquaintance,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>};
 export type QuestChoice={title:string;desc:string;result:string;next?:string;fight?:{enemy:EnemyId;win:string;lose:string};need?:Condition;spell?:SpellId;/** Od 0.8.0: zużywa jedną porcję. */potion?:PotionId;effects?:QuestEffects};
 export type QuestStep={id:string;location:Location;title:string;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
@@ -58,7 +59,7 @@ export function strengths(p:Player,c:Condition|undefined):string[]{
 }
 /** Warunki fabularne: przeszłość, charakter i relacje. O ich niespełnieniu gracz się nie dowiaduje. */
 function storyMet(p:Player,c:Condition):boolean{
- return (c.stageMin===undefined||p.stage>=c.stageMin)&&(c.monthFrom===undefined||p.time>=c.monthFrom*WEEK)&&(c.suspicionMin===undefined||darkOf(p).suspicion>=c.suspicionMin)
+ return (c.stageMin===undefined||p.stage>=c.stageMin)&&(!c.year||yearOf(p)>=c.year)&&(c.monthFrom===undefined||monthOpen(p,c.monthFrom,c.year))&&(c.suspicionMin===undefined||darkOf(p).suspicion>=c.suspicionMin)
   &&(!c.house||c.house.includes(p.house))&&(!c.flagsAll||c.flagsAll.every(f=>p.flags.includes(f)))&&(!c.flagsAny||c.flagsAny.some(f=>p.flags.includes(f)))
   &&(!c.flagsNone||!c.flagsNone.some(f=>p.flags.includes(f)))&&each(c.moral).every(([k,n])=>p.morals[k]>=n)
   &&(!c.quest||questRecord(p,c.quest.id)?.ending===c.quest.ending)
@@ -76,7 +77,8 @@ export const HIDDEN=Symbol('hidden');
 export type QuestStatus='hidden'|'available'|'active'|'finished';
 export function questStatus(p:Player,q:Quest):QuestStatus{
  const r=questRecord(p,q.id);if(r)return r.step===null?'finished':'active';
- return meets(p,q.start)?'available':'hidden';
+ // Nierozpoczęte sprawy z poprzedniego roku nie czekają. Rozpoczęte można dokończyć.
+ return (q.start.year??1)===yearOf(p)&&meets(p,q.start)?'available':'hidden';
 }
 export const questsWith=(p:Player,status:QuestStatus)=>QUESTS.filter(q=>questStatus(p,q)===status);
 export const entryStep=(p:Player,q:Quest)=>q.entries?.find(e=>meets(p,e.when))?.step??q.first;

@@ -2,14 +2,14 @@ import type {Status} from './combatEffects';
 import type {SpellId} from './data';
 export type Tag='impact'|'fire'|'water'|'ice'|'cut'|'mind'|'dark'|'charm';
 export const TAGS:Record<Tag,string>={impact:'uderzenie',fire:'ogień',water:'woda',ice:'lód',cut:'cięcie',mind:'umysł',dark:'klątwy',charm:'uroki'};
-export const SPELL_TAG:Partial<Record<SpellId,Tag>>={spark:'impact',bind:'charm',silence:'mind',dispel:'charm',flame:'fire',levitate:'impact',veil:'dark',accio:'charm',petrify:'charm',impede:'charm',confundo:'mind',reducto:'impact',diffindo:'cut',aguamenti:'water',glacius:'ice',tickle:'charm',expulso:'impact',flagrate:'fire',riddikulus:'charm'};
+export const SPELL_TAG:Partial<Record<SpellId,Tag>>={spark:'impact',bind:'charm',silence:'mind',dispel:'charm',flame:'fire',levitate:'impact',veil:'dark',accio:'charm',petrify:'charm',impede:'charm',confundo:'mind',reducto:'impact',diffindo:'cut',aguamenti:'water',glacius:'ice',tickle:'charm',expulso:'impact',flagrate:'fire',riddikulus:'charm',depulso:'impact',relashio:'charm'};
 export const INTENTS=['strike','charge','guard','counter','curse','mend','close'] as const;
 export type Intent=typeof INTENTS[number];
 export const INTENT_INFO:Record<Intent,{name:string;tip:string}>={
  strike:{name:'Szybki atak',tip:'Unik omija go w całości.'},charge:{name:'Potężny impuls',tip:'Przerwij go, osłoń się albo zmniejsz unikiem o połowę.'},guard:{name:'Osłona',tip:'Zatrzymuje połowę obrażeń. Przebija ją Finite Incantatem i Reducto.'},
  counter:{name:'Kontrzaklęcie',tip:'Odbije zaklęcie ofensywne. Wykorzystaj turę na coś innego.'},curse:{name:'Urok',tip:'Nałoży efekt. Pomaga osłona, unik lub przerwanie.'},mend:{name:'Leczenie',tip:'Odzyska zdrowie, jeśli mu nie przerwiesz.'},close:{name:'Skraca dystans',tip:'Zaraz będzie w zwarciu. Impedimenta go zatrzyma.'}
 };
-export const ENEMY_IDS=['duel','cato','linnea','perrin','armour','shadow','boggart','snare','books','acromantula','echo','sentinel'] as const;
+export const ENEMY_IDS=['duel','cato','linnea','perrin','armour','shadow','boggart','snare','books','acromantula','echo','sentinel','ginny','cedric','hermione'] as const;
 export type EnemyId=typeof ENEMY_IDS[number];
 export type Enemy={
  name:string;tier:1|2|3;desc:string;opening:string;hp:number;strike:number;charge:number;speed:number;
@@ -35,6 +35,9 @@ export const ENEMIES:Record<EnemyId,Enemy>={
  books:{name:'Wściekłe księgi',tier:2,desc:'Rój wyrwany z Działu Ksiąg Zakazanych. Szybki i kruchy.',opening:'Łańcuchy na regale pękają.',hp:28,strike:8,charge:10,speed:10,melee:true,far:true,wits:0,moves:{strike:6,charge:1,curse:2},first:'close',curse:'silence',weak:['fire','ice'],resist:['cut'],immune:THING},
  acromantula:{name:'Młoda akromantula',tier:2,desc:'Poluje z zasadzki. Trzymaj ją na dystans.',opening:'Osiem oczu odbija światło Twojej różdżki.',hp:46,strike:12,charge:17,speed:9,melee:true,far:true,wits:1,moves:{strike:5,curse:2,charge:2},first:'close',curse:'slow',weak:['fire','ice'],resist:['charm'],immune:BEAST},
  echo:{name:'Echo pieczęci',tier:2,desc:'Powtarza Twoje ruchy z niewielkim opóźnieniem. Zaskakuj je.',opening:'Ktoś w ciemności unosi różdżkę dokładnie tak jak Ty.',hp:46,strike:10,charge:16,speed:7,wits:3,moves:{strike:3,charge:2,counter:3,guard:1,curse:2},first:'counter',curse:'silence',weak:['mind'],resist:['dark'],immune:[]},
+ ginny:{name:'Ginny Weasley',tier:1,desc:'Szybka jak złoty znicz. Nie daje czasu na skupienie.',opening:'Ginny rusza, zanim skończysz ukłon.',hp:44,strike:9,charge:14,speed:12,wits:1,moves:{strike:5,charge:2,curse:2},first:'strike',curse:'unfocus',weak:['ice'],resist:['fire'],immune:[]},
+ cedric:{name:'Cedrik Diggory',tier:1,desc:'Uczciwy i cierpliwy. Kończy osłonę dokładnie wtedy, kiedy trzeba.',opening:'Cedrik kłania się i czeka, aż staniesz pewnie.',hp:50,strike:8,charge:14,speed:9,wits:2,moves:{strike:4,charge:3,guard:3,mend:1},first:'guard',weak:['mind'],resist:['charm'],immune:[]},
+ hermione:{name:'Hermiona Granger',tier:1,desc:'Zna Twoje zaklęcia lepiej niż Ty. Powtórka nigdy na nią nie działa.',opening:'Hermiona zamyka książkę, zapamiętując stronę.',hp:62,strike:8,charge:14,speed:9,wits:3,moves:{strike:3,charge:2,counter:3,guard:2,curse:2},first:'counter',curse:'silence',weak:['impact'],resist:['mind'],immune:[]},
  sentinel:{name:'Strażnik Drugiej Pieczęci',tier:3,desc:'Trzy oblicza: Kamień, Zwierciadło, Żar i Szron. Każde wymaga innej odpowiedzi.',opening:'Posąg otwiera oczy. „Kto pyta, ten odpowiada”.',hp:45,shell:12,strike:9,charge:14,speed:6,wits:2,moves:{strike:4,charge:3,guard:1,curse:2},first:'strike',curse:'slow',weak:[],resist:['mind'],immune:['disarm','confuse']}
 };
 /** Oblicza bossa wynikają z jego zdrowia. */

@@ -285,15 +285,15 @@
     },
     "expulso": {
       "yearMin": 2,
-      "monthFrom": 2,
+      "monthFrom": 6,
       "subject": "defence",
-      "lessons": 5,
-      "knowledge": 75,
-      "practice": 70,
-      "sessions": 6,
-      "levelMin": 7,
+      "lessons": 4,
+      "knowledge": 50,
+      "practice": 45,
+      "sessions": 5,
+      "levelMin": 10,
       "mastery": {
-        "reducto": 60
+        "reducto": 50
       },
       "requiresPassedPracticalExam": true
     },
@@ -310,6 +310,112 @@
         "petrify": 40
       },
       "requiresExplicitDarkStoryConsent": true
+    },
+    "impervius": {
+      "yearMin": 2,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 6,
+      "mastery": {
+        "ward": 40
+      }
+    },
+    "depulso": {
+      "yearMin": 2,
+      "monthFrom": 1,
+      "subject": "charms",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 7,
+      "mastery": {
+        "accio": 35
+      }
+    },
+    "relashio": {
+      "yearMin": 2,
+      "monthFrom": 2,
+      "subject": "defence",
+      "lessons": 3,
+      "knowledge": 30,
+      "practice": 20,
+      "sessions": 3,
+      "levelMin": 7,
+      "mastery": {
+        "dispel": 40
+      }
+    },
+    "engorgio": {
+      "yearMin": 2,
+      "monthFrom": 2,
+      "subject": "transfiguration",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 7,
+      "mastery": {
+        "repair": 35
+      }
+    },
+    "reducio": {
+      "yearMin": 2,
+      "monthFrom": 3,
+      "subject": "transfiguration",
+      "lessons": 3,
+      "knowledge": 30,
+      "practice": 20,
+      "sessions": 3,
+      "levelMin": 8,
+      "mastery": {
+        "engorgio": 25
+      }
+    },
+    "locomotor": {
+      "yearMin": 2,
+      "monthFrom": 4,
+      "subject": "charms",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 25,
+      "sessions": 3,
+      "levelMin": 8,
+      "mastery": {
+        "levitate": 50
+      }
+    },
+    "revelio": {
+      "yearMin": 2,
+      "monthFrom": 5,
+      "subject": "defence",
+      "lessons": 4,
+      "knowledge": 40,
+      "practice": 30,
+      "sessions": 3,
+      "levelMin": 9,
+      "mastery": {
+        "light": 50,
+        "confundo": 25
+      }
+    },
+    "patronum": {
+      "yearMin": 2,
+      "monthFrom": 7,
+      "subject": "defence",
+      "lessons": 5,
+      "knowledge": 55,
+      "practice": 45,
+      "sessions": 5,
+      "levelMin": 10,
+      "mastery": {
+        "ward": 60,
+        "riddikulus": 40
+      }
     }
   }
 }
