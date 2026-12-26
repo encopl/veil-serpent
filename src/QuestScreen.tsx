@@ -2,14 +2,14 @@ import React from 'react';
 import {LOCATIONS,SPELLS,type Location} from './data';
 import {personArt} from './art';
 import {PEOPLE} from './people';
-import {choiceVisible,questBlocked,questOf,questRecord,questScene,questsWith,sceneText,type Quest} from './quests';
+import {choiceVisible,questBlocked,questOf,questRecord,questScene,questsWith,sceneText,strengths,type Quest} from './quests';
 import type {Player} from './engine';
 const Giver=({q}:{q:Quest})=><img src={personArt(q.giver)} alt={'Portret: '+PEOPLE[q.giver]} loading="lazy"/>;
 const parts=(p:Player,q:Quest)=>{const n=questRecord(p,q.id)?.choices.length??0;return q.steps.length>1?'Scena '+(n+1):'Krótka sprawa'};
 function Scene({p,q,run}:{p:Player;q:Quest;run:(a:string)=>void}){
  const s=questScene(p,q)!;
- return <><h4>{s.title}</h4><p>{sceneText(p,s)}</p>{s.choices.map((c,i)=>{if(!choiceVisible(p,c))return null;const a='q:'+q.id+':'+s.id+':'+i,why=questBlocked(p,a);
-  return <button className="choice" key={a} disabled={why!==null} onClick={()=>run(a)}><span><b>{c.title}</b><small>{c.desc}{c.spell&&' · '+SPELLS[c.spell].cost+' EM'}{c.fight&&' · starcie'}</small>{why&&<small className="why">{why}</small>}</span><i>›</i></button>})}</>;
+ return <><h4>{s.title}</h4><p>{sceneText(p,s)}</p>{s.choices.map((c,i)=>{if(!choiceVisible(p,c))return null;const a='q:'+q.id+':'+s.id+':'+i,why=questBlocked(p,a),by=strengths(p,c.need);
+  return <button className="choice" key={a} disabled={why!==null} onClick={()=>run(a)}><span><b>{c.title}</b><small>{c.desc}{c.spell&&' · '+SPELLS[c.spell].cost+' EM'}{c.fight&&' · starcie'}</small>{by.length>0&&<small className="strength">Dzięki Tobie: {by.join(', ')}</small>}{why&&<small className="why">{why}</small>}</span><i>›</i></button>})}</>;
 }
 /** Questy, których bieżąca scena rozgrywa się tutaj. Rozpoczęte są otwarte, nowe czekają zwinięte. */
 export function LocationQuests({p,run}:{p:Player;run:(a:string)=>void}){
