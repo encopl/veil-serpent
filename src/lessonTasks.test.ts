@@ -3,7 +3,7 @@ import {act,createPlayer,maxMana,move,validateSave,type Player} from './engine';
 import {SUBJECTS,SUBJECT_IDS,lessonsIn,type SubjectId} from './curriculum';
 import {DAY,WEEK} from './calendar';
 import {SPELLS} from './data';
-import {LESSON_MANA,blocked,schoolOf,solveStep,taskFor,workOf,type ActiveLesson} from './education';
+import {LESSON_MANA,blocked,partnerOf,schoolOf,solveStep,taskFor,workOf,type ActiveLesson} from './education';
 import {CAST,DUEL,RETREAT,discouraged,optionsOf,replay,rightPick,scored,type Task} from './lessonTasks';
 import {taskOf} from './tasks';
 import type {SchoolYear} from './year';
@@ -90,6 +90,13 @@ describe('1.7 zadania z lekcji: zasady',()=>{
   const p=inClass('charms',0,1,'help',q=>{q.attrs.empathy=1;q.rels.mira.trust=0}),b=taskFor(p,active(p))!.blocks[0];expect(blocked(p,'school:pick:'+discouraged(b))).toContain('błędny trop');
   const steps=(trust:number)=>{let q=inClass('charms',0,1,'help',x=>{x.attrs.empathy=1;x.rels.mira.trust=trust});q=act(act(q,'school:pick:2'),'school:pick:1');return blocked(q,'school:pick:'+discouraged(taskFor(q,active(q))!.blocks[2]))};
   expect(steps(0)).toBeNull();expect(steps(4)).toContain('błędny trop');
+ });
+ it('do pary siada ktoś znajomy, a zaufanie rośnie właśnie jemu',()=>{
+  const alone=inClass('charms',0,1,'help');expect(partnerOf(alone,active(alone))).toBe('mira');
+  const met=(k:number)=>inClass('charms',k,1,'help',q=>{q.social={v:1,people:{luna:{trust:3,respect:0,fear:0},hermione:{trust:0,respect:0,fear:0}}}});
+  expect([0,1,2].map(k=>{const p=met(k);return partnerOf(p,active(p))})).toEqual(['mira','hermione','luna']);
+  const q=finish(met(2));expect(q.social!.people.luna!.trust).toBe(4);expect(q.rels.mira.trust).toBe(met(2).rels.mira.trust);
+  const scared=inClass('charms',2,1,undefined as never,x=>{x.social={v:1,people:{luna:{trust:0,respect:0,fear:5},hermione:{trust:0,respect:0,fear:0}}}});delete active(scared).work;expect(blocked(scared,'school:approach:help')).toContain('Luna');
  });
  it('notatki zostają krótką lekcją z dawną nagrodą',()=>{
   let p=inClass('charms');p=structuredClone(p);delete active(p).work;p=act(p,'school:approach:solo');expect(schoolOf(p).active).toBeNull();expect(schoolOf(p).subjects.charms.practice).toBe(6);

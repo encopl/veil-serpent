@@ -1,5 +1,5 @@
 /** Reguły nauki. Moduł jest jedynym miejscem, które przyznaje postęp, oceny i punkty; UI tylko czyta stan i wysyła akcje. */
-import {ATTRS,LOCATIONS,NPCS,SPELLS,type Npc,type SpellId} from './data';
+import {ATTRS,LOCATIONS,SPELLS,type SpellId} from './data';
 import {DAY,WEEK,calendar,slotLabel} from './calendar';
 import {SUBJECTS,SUBJECT_IDS,TIMETABLE,EXAM_IDS,EXAM_SLOTS,THEORY_SETS,PRACTICAL_SETS,lessonsIn,practicalSets,theorySets,type ExamId,type StationOption,type SubjectId} from './curriculum';
 import {hasTalent} from './talents';
@@ -9,6 +9,7 @@ import {certificates,yearOf,yearTime,type SchoolYear} from './year';
 import {SUPERVISED,answerSpell,creditLesson,discover} from './spellcraft';
 import {CAST,discouraged,optionsOf,replay,rightPick,scored,type Asked,type Progress,type Task} from './lessonTasks';
 import {taskOf} from './tasks';
+import {changeRelation,nameOf,relationOf,type Acquaintance} from './social';
 import {answerDegree,degreeBlocked,degreesOpen,sheetOf,startDegree,wayBlocked} from './degrees';
 import type {Level} from './degreeSheets';
 import {sheetTask} from './examSheet';
@@ -130,7 +131,7 @@ export const taskFor=(p:Player,a:{subject:SubjectId;lesson:number}):Task=>taskOf
 export function workOf(p:Player,a:ActiveLesson):Progress|null{return a.work?replay(taskFor(p,a),a.work.picks,a.subject==='herbology',a.subject==='defence'):null}
 /** Snape i Binns mówią o błędach dopiero na końcu. */
 export const silentTeacher=(s:SubjectId)=>s==='potions'||s==='history';
-export const teamedUp=(p:Player,a:ActiveLesson)=>hasTalent(p,'guardian')||p.attrs.empathy>=5||p.rels[partnerOf(p,a)].trust>=4;
+export const teamedUp=(p:Player,a:ActiveLesson)=>hasTalent(p,'guardian')||p.attrs.empathy>=5||relationOf(p,partnerOf(p,a)).trust>=4;
 /** Kroki, w których ktoś podpowiada: partner w pierwszym, zgrany także w ostatnim, a nauczyciel po konsultacji w drugim. */
 export function hintedSteps(p:Player,a:ActiveLesson):number[]{
  const t=taskFor(p,a),w=a.work;if(!w)return [];const all=scored(t),out=new Set<number>();
@@ -138,7 +139,9 @@ export function hintedSteps(p:Player,a:ActiveLesson):number[]{
  if(w.tip)out.add(all.find(i=>!out.has(i))??all[0]);
  return [...out];
 }
-export const partnerOf=(p:Player,a:ActiveLesson):Npc=>lessonOf(p,a).partner;
+const CLASSMATES=['hermione','harry','ron','luna'] as const;
+/** Do pary siada ktoś, kogo postać już zna. Kto nie zna nikogo więcej, pracuje jak dotąd z Neville’em albo Draconem. */
+export const partnerOf=(p:Player,a:ActiveLesson):Acquaintance=>{const met=[lessonOf(p,a).partner,...CLASSMATES.filter(k=>p.social?.people[k])];return met[(a.lesson+SUBJECT_IDS.indexOf(a.subject)+yearOf(p)-1)%met.length]};
 const PRACTICE_NEED:Record<SchoolYear,readonly number[]>={1:[3,4,5,5,6],2:[5,6,6,7,7],3:[6,7,7,8,8],4:[7,8,8,9,9],5:[8,9,9,10,10],6:[9,9,10,10,11],7:[10,10,11,11,12]};
 export const practiceNeed=(lesson:number,year:SchoolYear=1)=>PRACTICE_NEED[year][lesson];
 /** Dlaczego kolejna lekcja przedmiotu jest teraz poza programem. */
@@ -177,7 +180,7 @@ export function blocked(p:Player,action:string):string|null{
   if(a?.kind!=='lesson'||a.answer===null)return 'Najpierw odpowiedz na pytanie.';
   if(a.work)return 'Zadanie już trwa.';
   if(arg==='practice')return p.mana<lessonMana(p)?'Wymaga '+LESSON_MANA+' EM.':null;
-  if(arg==='help')return p.rels[partnerOf(p,a)].fear>=4?NPCS[partnerOf(p,a)].name+' boi się z Tobą pracować.':null;
+  if(arg==='help')return relationOf(p,partnerOf(p,a)).fear>=4?nameOf(partnerOf(p,a))+' boi się z Tobą pracować.':null;
   return arg==='solo'?null:'Nieznane podejście.';
  }
  if(a)return 'Najpierw dokończ '+({lesson:'lekcję',exam:'egzamin',spell:'ćwiczenia zaklęcia',repeat:'powtórkę',errand:'zadanie od nauczyciela',final:'egzamin'}[a.kind])+'.';
@@ -295,17 +298,17 @@ export function solveStep(p:Player,wrong=false):string|null{
 }
 
 function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
- const year=yearOf(q),subject=SUBJECTS[a.subject],lesson=lessonOf(q,a),r=s.subjects[a.subject],right=a.answer===lesson.question.correct,partner=lesson.partner,lines:string[]=[];
+ const year=yearOf(q),subject=SUBJECTS[a.subject],lesson=lessonOf(q,a),r=s.subjects[a.subject],right=a.answer===lesson.question.correct,partner=partnerOf(q,a),lines:string[]=[];
  let knowledge=6+(right?10:4),practice=subject.practical?4:0,points=right?1:0,mastered=false;
  lines.push(right?'Twoja odpowiedź była trafna.':'Odpowiedź była błędna, ale omówienie zostaje w pamięci.');
  if(a.work){
   const {quality,mistakes,saved}=workResult(q,a),need=practiceNeed(a.lesson,year),attr=ATTRS[subject.attr];mastered=quality===2&&approach==='practice';
   if(approach==='practice'){if(subject.practical)practice+=[4,9,16][quality];else knowledge+=[5,8,14][quality];points+=quality===2?2:0}
-  else{if(subject.practical){knowledge+=4;practice+=[3,7,12][quality]}else knowledge+=[4,7,11][quality];points+=(quality===2?1:0)+(hasTalent(q,'guardian')?1:0);rel(q,partner,'trust',1);moral(q,'compassion',1)}
+  else{if(subject.practical){knowledge+=4;practice+=[3,7,12][quality]}else knowledge+=[4,7,11][quality];points+=(quality===2?1:0)+(hasTalent(q,'guardian')?1:0);changeRelation(q,partner,'trust',1);moral(q,'compassion',1)}
   lines.push(quality===2?'Zadanie wyszło wzorowo.':quality===1?'Zadanie wyszło częściowo.':'Zadanie się posypało, ale wiesz już dlaczego.');
   if(saved)lines.push(attr+' '+need+'+ pozwala Ci naprawić jeden błąd.');else if(mistakes&&!a.work.bold)lines.push('Jeden błąd uratowałaby cecha '+attr+' '+need+'+.');
   if(a.work.bold&&quality===2){points++;lines.push('McGonagall unosi brew. „Zapowiedziane i wykonane”.')}
-  if(approach==='help')lines.push(teamedUp(q,a)?NPCS[partner].name+' i Ty rozumiecie się bez słów.':NPCS[partner].name+' docenia, że robicie to razem.');
+  if(approach==='help')lines.push(teamedUp(q,a)?nameOf(partner)+' i Ty rozumiecie się bez słów.':nameOf(partner)+' docenia, że robicie to razem.');
  }else{
   const good=q.attrs.mind>=5;knowledge+=good?14:10;practice+=subject.practical?2:0;lines.push(good?'Notatki układają się w spójną całość.':'Robisz dokładne notatki.');
  }
