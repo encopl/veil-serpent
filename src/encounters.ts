@@ -50,7 +50,7 @@ export function encounterBlocked(p:Player,action:string):string|null{
  return alt.need?.(p)??null;
 }
 /** Poza nadzorem nie ma podpowiedzi: trzeba znać czar, którym da się wygrać. */
-const HARMLESS:readonly SpellId[]=['ward','light','mend','unlock','repair','levitate','flagrate','riddikulus','impervius','engorgio','reducio','locomotor','revelio','patronum','sonorus','duro','muffliato','inimicum','vulnera','totalum','maxima','ascendio','prior','anapneo','orchideus','descendo','protean','salvio','evanesco','geminio','ferula','herbivicus'];
+const HARMLESS:readonly SpellId[]=['ward','light','mend','unlock','repair','levitate','flagrate','riddikulus','impervius','engorgio','reducio','locomotor','revelio','patronum','sonorus','duro','muffliato','inimicum','vulnera','totalum','maxima','ascendio','prior','anapneo','orchideus','descendo','protean','salvio','evanesco','geminio','ferula','herbivicus','aparecium','arresto','immobulus','horribilis','erecto','meteo','rennervate'];
 export const armed=(p:Player)=>(Object.keys(p.spells) as SpellId[]).some(k=>!HARMLESS.includes(k));
 export const HELP_XP=8,HELP_TIME=2;
 function reward(q:Player,e:Encounter){xp(q,e.xp);q.coins+=e.coins??0}

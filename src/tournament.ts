@@ -15,7 +15,8 @@ const SECOND_ROUNDS:typeof ROUNDS=[{enemy:'linnea',name:'Eliminacje',points:3},{
 const THIRD_ROUNDS:typeof ROUNDS=[{enemy:'cho',name:'Eliminacje',points:3},{enemy:'fred',name:'Ćwierćfinał',points:6},{enemy:'hermione',name:'Półfinał',points:10},{enemy:'harry',name:'Finał',points:18}];
 const FOURTH_ROUNDS:typeof ROUNDS=[{enemy:'ron',name:'Eliminacje',points:3},{enemy:'luna',name:'Ćwierćfinał',points:6},{enemy:'neville',name:'Półfinał',points:10},{enemy:'lupin',name:'Finał',points:18}];
 const FIFTH_ROUNDS:typeof ROUNDS=[{enemy:'percy',name:'Eliminacje',points:3},{enemy:'malfoy',name:'Ćwierćfinał',points:6},{enemy:'mcgonagall',name:'Półfinał',points:10},{enemy:'flitwick',name:'Finał',points:18}];
-export const roundsOf=(p:Player)=>({1:ROUNDS,2:SECOND_ROUNDS,3:THIRD_ROUNDS,4:FOURTH_ROUNDS,5:FIFTH_ROUNDS})[yearOf(p)];
+const SIXTH_ROUNDS:typeof ROUNDS=[{enemy:'hagrid',name:'Eliminacje',points:3},{enemy:'sprout',name:'Ćwierćfinał',points:6},{enemy:'snape',name:'Półfinał',points:10},{enemy:'dumbledore',name:'Finał',points:18}];
+export const roundsOf=(p:Player)=>({1:ROUNDS,2:SECOND_ROUNDS,3:THIRD_ROUNDS,4:FOURTH_ROUNDS,5:FIFTH_ROUNDS,6:SIXTH_ROUNDS})[yearOf(p)];
 const today=(p:Player)=>Math.floor(p.time/DAY);
 export const roundOf=(p:Player)=>p.tournament?.round??0;
 export function tournamentBlocked(p:Player):string|null{
@@ -39,6 +40,7 @@ export function tournamentWon(q:Player){
    case 2:flag(q,'tour-won-2');changeRelation(q,'hermione','respect',3);note(q,'Wygrywasz turniej pojedynków drugiego roku. Hermiona prosi o Twoje notatki. Całe.');break;
    case 3:flag(q,'tour-won-3');changeRelation(q,'harry','respect',3);note(q,'Wygrywasz turniej pojedynków trzeciego roku. Harry śmieje się pierwszy i pyta, kiedy rewanż.');break;
    case 5:flag(q,'tour-won-5');note(q,'Wygrywasz turniej pojedynków piątego roku. Flitwick wchodzi na krzesło, żeby uścisnąć Ci dłoń jak równy z równym.');break;
+   case 6:flag(q,'tour-won-6');changeRelation(q,'dumbledore','respect',3);note(q,'Wygrywasz turniej pojedynków szóstego roku. Dumbledore oddaje Ci swój ostatni drops i prosi o rewanż na emeryturze.');break;
    case 4:flag(q,'tour-won-4');changeRelation(q,'warden','respect',3);note(q,'Wygrywasz turniej pojedynków czwartego roku. Lupin kłania się niżej, niż nakazuje regulamin.');break;
   }
  }

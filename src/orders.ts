@@ -4,7 +4,7 @@ import type {Relation} from './engine';
 import type {PotionId} from './craft';
 import type {Acquaintance} from './social';
 export type OrderEffects={rel?:readonly (readonly [Acquaintance,keyof Relation,number])[];moral?:readonly (readonly [Moral,number])[]};
-export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2|3|4|5;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
+export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2|3|4|5|6;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
 export const ORDERS=[
  {id:'ron-tonic',who:'ron',title:'Trening bez śniadania',monthFrom:0,potion:'tonic',n:1,pay:7,
   text:'Ron zaspał na śniadanie, a za godzinę ma latać. „Mam siedem sykli i pół kanapki. Kanapki nie oddam”.',
@@ -153,6 +153,31 @@ export const ORDERS=[
  {id:'y5-draco-tonic',who:'dorian',title:'Dla kogoś, kto nie prosi',year:5,monthFrom:7,potion:'tonic',n:2,pay:24,
   text:'„To nie dla mnie”, zaczyna Draco, i tym razem to prawda. „Goyle uczy się po nocach i zasypia w zupie. Dosłownie, w środę. Nie powiem mu, że to ode mnie. Ty też nie powiesz”.',
   paid:{result:'Fiolki pojawiają się na szafce Goyle’a z karteczką „od kuchni”. Goyle dziękuje skrzatom, uściskiem dłoni, każdemu po kolei. Draco patrzy z drugiego końca sali i kruszy grzankę na bardzo drobne kawałki.',rel:[['dorian','respect',2]]},
-  gift:{label:'Namów go, żeby sam mu je dał',result:'„Masz”, mówi Draco i stawia fiolki na stole trochę za głośno. „Bo zasypiasz w zupie”. Goyle patrzy na nie długo. „Zauważyłeś”, mówi. Przez resztę kolacji siedzą obok siebie i nie mówią nic, bardzo zadowoleni.',rel:[['dorian','trust',3]],moral:[['compassion',1]]}}
+  gift:{label:'Namów go, żeby sam mu je dał',result:'„Masz”, mówi Draco i stawia fiolki na stole trochę za głośno. „Bo zasypiasz w zupie”. Goyle patrzy na nie długo. „Zauważyłeś”, mówi. Przez resztę kolacji siedzą obok siebie i nie mówią nic, bardzo zadowoleni.',rel:[['dorian','trust',3]],moral:[['compassion',1]]}},
+ // Szósty rok.
+ {id:'y6-ron-boils',who:'ron',title:'Królestwo za gładki nos',year:6,monthFrom:0,potion:'boils',n:1,pay:26,
+  text:'Ron ma na nosie coś, co świeci. „Fred mówi, że to efekt uboczny próbki. George mówi, że to efekt główny. Mam dziś prowadzić kółko szachowe dla pierwszaków i wszyscy patrzą na nos, a nie na gońca”.',
+  paid:{result:'Ron płaci i smaruje nos za kotarą. Gaśnie po godzinie. Pierwszaki są rozczarowane i pytają, czy nos wróci w przyszłym tygodniu. Ron obiecuje, że zapyta braci, i wygląda na zaskoczonego sobą.',rel:[['ron','respect',2]]},
+  gift:{label:'Pomalujcie wszystkim nosy',result:'Ośmioro pierwszaków siedzi nad szachownicami ze świecącymi nosami, bo farba była tania. Ron jest wśród nich najzwyklejszą osobą na sali. Maść stoi zamknięta do wieczora, a potem do piątku.',rel:[['ron','trust',3]],moral:[['loyalty',1]]}},
+ {id:'y6-neville-calm',who:'mira',title:'Pierwsza własna lekcja',year:6,monthFrom:1,potion:'calm',n:1,pay:26,
+  text:'Neville ma poprowadzić lekcję w szklarni, całą, bez pani Sprout. „Umiem to wszystko”, mówi do doniczki. „Umiem to wszystko”, powtarza do Ciebie. „Doniczka mi nie uwierzyła. Masz coś na ręce? Trzęsą się od środka”.',
+  paid:{result:'Neville płaci, wypija i wchodzi do szklarni jak do domu. Po godzinie wychodzą wszyscy, umazani po łokcie. Ktoś zapomniał kurtki, bo tak dobrze się bawił. Neville odnosi mu ją i gwiżdże.',rel:[['mira','respect',2]]},
+  gift:{label:'Usiądź w pierwszym rzędzie',result:'Siedzisz tak, żeby zawsze móc kiwnąć głową. Neville zaczyna mówić do Ciebie, potem do kwiatów, a potem do całej klasy. Pod koniec w ogóle nie patrzy w Twoją stronę. Fiolkę znajdujecie następnego dnia w konewce, pełną.',rel:[['mira','trust',3]],moral:[['compassion',1]]}},
+ {id:'y6-luna-sleep',who:'luna',title:'Sen pożyczony',year:6,monthFrom:2,potion:'sleep',n:1,pay:28,
+  text:'Luna nie śpi od soboty, ale nie jest z tego powodu smutna. „Komuś w wieży śni się coś złego i chciałabym pożyczyć mu swój sen. Tylko że wtedy nie mam własnego. Czy da się uwarzyć zapasowy?”',
+  paid:{result:'Luna płaci i śpi do południa, a osoba z wieży, której nikt nie zna z imienia, też. Przy obiedzie obie jedzą budyń i opowiadają sobie ten sam sen, tylko z dwóch różnych stron.',rel:[['luna','respect',2]]},
+  gift:{label:'Posiedźcie z tym kimś razem',result:'Okazuje się, że to drugoroczny z łóżka pod oknem i że śni mu się pociąg, który odjeżdża. Luna opowiada mu, dokąd. Zasypia przy trzeciej stacji. Luna przy czwartej. Ty dojeżdżasz sam na sam z księżycem prawie do końca.',rel:[['luna','trust',3]],moral:[['compassion',1]]}},
+ {id:'y6-fred-wit',who:'fred',title:'Najgorsza reklama świata',year:6,monthFrom:4,potion:'wit',n:2,pay:40,
+  text:'Zamiast paczki przychodzi Fred we własnej osobie, z workiem pod oczami. „Szukamy hasła. Od dwóch tygodni. Wczoraj George zaproponował »Kup, bo wybuchnie«. Zapisałem to. Rozumiesz, jak jest źle?”',
+  paid:{result:'Fred płaci i jeszcze na schodach wykrzykuje sześć haseł. Najlepsze wisi od poniedziałku na szyldzie: „Czytaj etykietę. Potem i tak zrobisz swoje”. Sprzedaż rośnie. Czytelnictwo też.',rel:[['fred','respect',2]]},
+  gift:{label:'Wyślij go do Tobiasza',result:'Tobiasz ma jedenaście lat i zero litości. Słucha dwudziestu haseł z kamienną twarzą. Przy dwudziestym pierwszym mówi: „A po prostu »Śmieszne rzeczy«?”. Fred siada na ziemi. Nad sklepem wisi odtąd dokładnie to.',rel:[['fred','trust',3]],moral:[['honesty',1]]}},
+ {id:'y6-lupin-tonic',who:'warden',title:'Po pełni',year:6,monthFrom:6,potion:'tonic',n:2,pay:30,
+  text:'Lupin nigdy nie prosi o nic trzy dni po pełni, więc dzisiejsza kartka jest niezwykła. „Jeśli masz pod ręką wzmacniający, wezmę go z wdzięcznością. Jeśli nie, wezmę towarzystwo. Kolejność proszę odwrócić według uznania”.',
+  paid:{result:'Lupin płaci co do sykla i wypija przy Tobie, bez wykrętów. Kolor wraca mu powoli, od uszu. „Uczę się prosić”, mówi. „Podobno w moim wieku to jak nauka pływania. Najgorszy jest pierwszy krok na mostek”.',rel:[['warden','respect',2]]},
+  gift:{label:'Zostań na herbatę do wieczora',result:'Imbryk dolewacie cztery razy. Lupin zasypia w pół zdania o traktatach i śpi spokojnie, z książką na piersi. Wykładasz fiolki na parapet, gasisz lampę i zabierasz ze sobą stos prac do sprawdzenia. Wszystkich.',rel:[['warden','trust',3]],moral:[['compassion',1]]}},
+ {id:'y6-dumbledore-vigor',who:'dumbledore',title:'Przed finałem',year:6,monthFrom:7,potion:'vigor',n:1,pay:30,
+  text:'„Mam pewien występ na dziedzińcu”, mówi Dumbledore i ogląda swoje kolana jak dawnych znajomych. „Nie zdradzę, z kim. Chciałbym jedynie, żeby przeciwnik nie musiał mi pomagać wstać po ukłonie”.',
+  paid:{result:'Dumbledore płaci monetą, której już nie biją, i drugą, prawdziwą. Wieczorem widać przez okno, jak na pustym dziedzińcu ćwiczy ukłony. Przy ósmym wychodzi mu piruet. Rozgląda się, czy ktoś widział.',rel:[['dumbledore','respect',2]]},
+  gift:{label:'Poćwiczcie ukłony razem',result:'„Z pleców, nie z szyi”, poprawiasz go, a on słucha. Kłaniacie się sobie nawzajem trzydzieści razy, coraz niżej, dopóki oboje nie zostajecie na dole i nie macie jak wstać ze śmiechu. Pomaga Wam McGonagall. Bez komentarza.',rel:[['dumbledore','trust',3]],moral:[['loyalty',1]]}}
 ] as const satisfies readonly Order[];
 export type OrderId=typeof ORDERS[number]['id'];

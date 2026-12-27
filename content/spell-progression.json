@@ -731,6 +731,110 @@
       "mastery": {
         "duro": 50
       }
+    },
+    "aparecium": {
+      "yearMin": 6,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 20,
+      "mastery": {
+        "revelio": 40
+      }
+    },
+    "erecto": {
+      "yearMin": 6,
+      "monthFrom": 0,
+      "subject": "transfiguration",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 20,
+      "mastery": {
+        "duro": 50
+      }
+    },
+    "meteo": {
+      "yearMin": 6,
+      "monthFrom": 1,
+      "subject": "herbology",
+      "lessons": 1,
+      "knowledge": 10,
+      "practice": 8,
+      "sessions": 3,
+      "levelMin": 20,
+      "mastery": {
+        "herbivicus": 20
+      }
+    },
+    "rennervate": {
+      "yearMin": 6,
+      "monthFrom": 1,
+      "subject": "potions",
+      "lessons": 1,
+      "knowledge": 10,
+      "practice": 8,
+      "sessions": 3,
+      "levelMin": 20,
+      "mastery": {
+        "ferula": 20
+      }
+    },
+    "immobulus": {
+      "yearMin": 6,
+      "monthFrom": 2,
+      "subject": "defence",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 21,
+      "mastery": {
+        "impede": 60
+      }
+    },
+    "arresto": {
+      "yearMin": 6,
+      "monthFrom": 5,
+      "subject": "charms",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 30,
+      "sessions": 4,
+      "levelMin": 21,
+      "mastery": {
+        "descendo": 40
+      }
+    },
+    "horribilis": {
+      "yearMin": 6,
+      "monthFrom": 5,
+      "subject": "defence",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 35,
+      "sessions": 5,
+      "levelMin": 21,
+      "mastery": {
+        "maxima": 50
+      }
+    },
+    "defodio": {
+      "yearMin": 6,
+      "monthFrom": 6,
+      "subject": "transfiguration",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 30,
+      "sessions": 4,
+      "levelMin": 21,
+      "mastery": {
+        "evanesco": 40
+      }
     }
   }
 }

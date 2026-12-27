@@ -25,7 +25,7 @@ export const initiative=(p:Player)=>p.attrs.perception+p.attrs.control;
 export const hasInitiative=(p:Player,kind:EnemyId)=>hasTalent(p,'first-move')||initiative(p)>=ENEMIES[kind].speed;
 /** Rozpoczyna walkę bez sprawdzania miejsca. Warunki dostępu należą do encounters.ts. */
 /** Przeciwnicy rosną z poziomem postaci od poziomu 3, żeby trening i spotkania nie traciły sensu. */
-const THREAT_CAP:Record<SchoolYear,number>={1:8,2:12,3:16,4:20,5:24};
+const THREAT_CAP:Record<SchoolYear,number>={1:8,2:12,3:16,4:20,5:24,6:28};
 export const threat=(p:Player)=>clamp(p.level-2,0,THREAT_CAP[yearOf(p)]);
 /** Cienie i echa: jedyne istoty, które Patronus rani. */
 const SHADES:readonly EnemyId[]=['shadow','echo'];
@@ -169,6 +169,11 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  case 'confringo':damage=12+at.power+m;if(foe.burn)damage+=5;if(!guard&&!shell)effects.push(['burn',3]);break;
  case 'evanesco':damage=6+at.mind+m;if(shell)damage+=8;if(guard){turn.broken=true;damage+=3}break;
  case 'ferula':q.hp=clamp(q.hp+Math.floor(mendPower(q)*.6)+4+m,0,maxHP(q));turn.shield+=4+m;c.carry=5+m;break;
+ case 'arresto':damage=2+m;effects.push(['slow',2]);turn.shield+=7+at.control+m;if(c.intent==='charge'||c.intent==='close')turn.broken=true;break;
+ case 'immobulus':damage=4+at.mind+m;effects.push(['root',2]);turn.shield+=5+m;break;
+ case 'horribilis':turn.shield+=18+at.resolve+m*2;c.carry=10+m;if(c.intent==='curse')turn.broken=true;break;
+ case 'defodio':damage=8+at.control+m;if(shell)damage+=8;if(foe.root)damage+=4;break;
+ case 'rennervate':q.hp=clamp(q.hp+Math.floor(mendPower(q)*.6)+2+m,0,maxHP(q));cure(me,[...CONTROL,'slow']);c.focus=Math.min(MAX_FOCUS,c.focus!+1);turn.shield+=4+m;break;
  case 'vulnera':q.hp=clamp(q.hp+mendPower(q)+8+m,0,maxHP(q));delete me.burn;delete me.slow;break;
  }
  if(damage>0){

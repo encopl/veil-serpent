@@ -8,12 +8,13 @@ import {schoolStatus} from './school';
 import {monthOpen,yearOf} from './year';
 import {THIRD_SCENES} from './thirdTerm';
 import {FIFTH_SCENES} from './fifthTerm';
+import {SIXTH_SCENES} from './sixthTerm';
 import {FOURTH_SCENES} from './fourthTerm';
 import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
 type Effect={xp:number;/** Punkty domu, zapisywane raz pod stałym kluczem. */points?:number;coins?:number;tonic?:number;moral?:readonly [Moral,number][];rel?:readonly [Npc,keyof Relation,number][];mentor?:readonly [MentorId,number][];mastery?:readonly SpellId[];trace?:readonly [number,number];flags?:readonly string[]};
 type Need=(p:Player)=>string|null;
 export type TermChoice={title:string;desc:string;need?:Need;/** Zużywa energię i wymaga znajomości. */spell?:SpellId;result:string;effect:Effect};
-export type TermScene={kind:'event'|'class'|'challenge'|'mission';title:string;/** Brak oznacza pierwszy rok. */year?:2|3|4|5;text:string|((p:Player)=>string);location:Location;when:(p:Player)=>boolean;periods?:number;choices:readonly TermChoice[]};
+export type TermScene={kind:'event'|'class'|'challenge'|'mission';title:string;/** Brak oznacza pierwszy rok. */year?:2|3|4|5|6;text:string|((p:Player)=>string);location:Location;when:(p:Player)=>boolean;periods?:number;choices:readonly TermChoice[]};
 const has=(...f:string[])=>(p:Player)=>f.some(x=>p.flags.includes(x));
 const need=(ok:(p:Player)=>boolean,text:string):Need=>p=>ok(p)?null:'Wymaga: '+text+'.';
 const attr=(k:keyof Player['attrs'],n:number,name:string)=>need(p=>p.attrs[k]>=n,name+' '+n);
@@ -133,7 +134,8 @@ export const TERM_SCENES={
   {title:'Zatrzymaj klucz',desc:'Potęga i ślad na różdżce',result:'Klucz pasuje do Twojej dłoni, jakby na nią czekał. Zza drzwi dobiega coś, co mogłoby być śmiechem.',effect:{xp:35,coins:15,moral:[['power',4]],trace:[5,0],flags:['knot-done','knot-kept']}}]},
  ...THIRD_SCENES,
  ...FOURTH_SCENES,
- ...FIFTH_SCENES
+ ...FIFTH_SCENES,
+ ...SIXTH_SCENES
 } as const satisfies Record<string,TermScene>;
 export type TermSceneId=keyof typeof TERM_SCENES;
 export const TERM_IDS=Object.keys(TERM_SCENES) as TermSceneId[];

@@ -13,6 +13,7 @@ import {ROUNDS,roundOf} from './tournament';
 import {HOME_TWO,KEEPSAKES,LETTERS_TWO,QUIET_TWO,type RoundFate} from './summer2';
 import {HOME_THREE,LETTERS_THREE,QUIET_THREE,type VoiceFate} from './summer3';
 import {HOME_FOUR,LETTERS_FOUR,QUIET_FOUR,type WordFate} from './summer4';
+import {HOME_FIVE,LETTERS_FIVE,QUIET_FIVE,type IsleFate} from './summer5';
 import {LAST_YEAR,OF_YEAR,yearOf,yearTime,type Certificate} from './year';
 /** Trwające wakacje. Zapis pamięta tylko dotychczasowe wybory. */
 export type SummerRecord={who:Acquaintance;picks:number[]};
@@ -75,11 +76,20 @@ export const roundFate=(p:Player):RoundFate=>{const e=questRecord(p,'ch4')?.endi
 export const voiceFate=(p:Player):VoiceFate=>{const e=questRecord(p,'ch6')?.ending;return e&&Object.hasOwn(QUIET_THREE,e)?e as VoiceFate:'hour'};
 /** Zakończenie „Zaraz wracam”, na tej samej zasadzie. */
 export const wordFate=(p:Player):WordFate=>{const e=questRecord(p,'ch8')?.ending;return e&&Object.hasOwn(QUIET_FOUR,e)?e as WordFate:'returned'};
+/** Zakończenie „Światła na wyspie”, na tej samej zasadzie. */
+export const isleFate=(p:Player):IsleFate=>{const e=questRecord(p,'ch10')?.ending;return e&&Object.hasOwn(QUIET_FIVE,e)?e as IsleFate:'name'};
 /** Pisze najbliższa osoba, a kto z nikim się nie zżył, dostaje list od Lupina. */
 export function closest(p:Player):Acquaintance{const warmth=(w:Acquaintance)=>{const r=relationOf(p,w);return r.trust+r.respect-r.fear};return ACQUAINTANCES.reduce<Acquaintance>((best,w)=>warmth(w)>warmth(best)?w:best,'warden')}
 /** Zdanie o minionym roku, wypowiedziane przez kogoś z domu. */
 function remembered(p:Player):string{
  const s=schoolOf(p);
+ if(yearOf(p)>4){
+  const kept=KEEPSAKES[p.origin].find((_,n)=>p.flags.includes('summer-home-'+n)),trunk=kept?' Obok kufra ktoś postawił półkę na pamiątki. Pierwsza stoi na niej '+kept+'.':'';
+  if(s.cup?.won)return 'Pod chorągiewką stoi doniczka i nikt już nie pamięta, co było tu najpierw.'+trunk;
+  if(p.flags.includes('tour-won-5'))return 'Dzieci z sąsiedztwa bawią się patykami w turniej i kłócą, kto dziś jest Tobą.'+trunk;
+  if(EXAM_IDS.every(e=>(s.exams[e].best??0)>=PASS))return 'Piąty gwóźdź już nie jest pusty. Szóstego jeszcze nikt nie wbił, żeby nie zapeszyć.'+trunk;
+  return 'Piąty gwóźdź zostaje na razie pusty. Ktoś wiesza na nim ściereczkę i mówi, że też ładnie.'+trunk;
+ }
  if(yearOf(p)>3){
   const kept=KEEPSAKES[p.origin].find((_,n)=>p.flags.includes('summer-home-'+n)),trunk=kept?' Kufer otwiera ktoś młodszy i pierwsze, co wyjmuje, to '+kept+'.':'';
   if(s.cup?.won)return 'Chorągiewki nikt już nie zdejmuje na zimę, wisi na stałe i trochę wyblakła od słońca.'+trunk;
@@ -108,20 +118,21 @@ function remembered(p:Player):string{
  return 'Świadectwo czytane jest w milczeniu, dwa razy. „Najważniejsze, że w całości”, mówi ktoś w końcu i widać, że nie chodzi o świadectwo.';
 }
 export function summerScene(p:Player):SummerScene|null{
- const s=p.summer;if(!s)return null;const n=yearOf(p),home=(n>3?HOME_FOUR:n>2?HOME_THREE:n>1?HOME_TWO:HOME)[p.origin];
+ const s=p.summer;if(!s)return null;const n=yearOf(p),home=(n>4?HOME_FIVE:n>3?HOME_FOUR:n>2?HOME_THREE:n>1?HOME_TWO:HOME)[p.origin];
  switch(s.picks.length){
   case 0:return {title:'Dom',text:home.place+' '+remembered(p),choices:home.choices};
-  case 1:return {title:'List: '+nameOf(s.who),text:(n>3?LETTERS_FOUR:n>2?LETTERS_THREE:n>1?LETTERS_TWO:LETTERS)[s.who],choices:REPLIES};
-  default:return n>3?QUIET_FOUR[wordFate(p)]:n>2?QUIET_THREE[voiceFate(p)]:n>1?QUIET_TWO[roundFate(p)]:QUIET[keyFate(p)];
+  case 1:return {title:'List: '+nameOf(s.who),text:(n>4?LETTERS_FIVE:n>3?LETTERS_FOUR:n>2?LETTERS_THREE:n>1?LETTERS_TWO:LETTERS)[s.who],choices:REPLIES};
+  default:return n>4?QUIET_FIVE[isleFate(p)]:n>3?QUIET_FOUR[wordFate(p)]:n>2?QUIET_THREE[voiceFate(p)]:n>1?QUIET_TWO[roundFate(p)]:QUIET[keyFate(p)];
  }
 }
 /** Czego brakuje, żeby zakończyć rok. Null oznacza, że można wyjechać. */
 export function leaveBlocked(p:Player):string|null{
- if(yearOf(p)>=LAST_YEAR)return 'Szósty rok nauki jeszcze nie istnieje.';if(busy(p))return 'Najpierw dokończ bieżącą czynność.';
+ if(yearOf(p)>=LAST_YEAR)return 'Siódmy rok nauki jeszcze nie istnieje.';if(busy(p))return 'Najpierw dokończ bieżącą czynność.';
  if(yearTime(p)<YEAR)return 'Rok szkolny jeszcze trwa.';if(p.stage<10)return 'Najpierw ukończ rozdział II.';
  if(yearOf(p)>1&&questRecord(p,'ch4')?.step!==null)return 'Najpierw ukończ rozdział IV.';
  if(yearOf(p)>2&&questRecord(p,'ch6')?.step!==null)return 'Najpierw ukończ rozdział VI.';
  if(yearOf(p)>3&&questRecord(p,'ch8')?.step!==null)return 'Najpierw ukończ rozdział VIII.';
+ if(yearOf(p)>4&&questRecord(p,'ch10')?.step!==null)return 'Najpierw ukończ rozdział X.';
  if(!p.flags.includes('knot-done'))return 'Najpierw rozstrzygnij sprawę drugiej pieczęci.';return p.location==='hall'?null:'Udaj się: Wielka Sala.';
 }
 /** Uczciwa lista tego, co zostaje za graczem. Pierwsza część przepada, druga jedzie dalej. */
@@ -132,14 +143,14 @@ export function leftBehind(p:Player):{lost:string[];kept:string[]}{
  const exams=EXAM_IDS.filter(e=>(s.exams[e].best??0)<PASS).length;if(exams)lost.push('niezaliczone egzaminy: '+exams);if(roundOf(p)<ROUNDS.length)lost.push('tegoroczny turniej pojedynków');
  if(active)kept.push('rozpoczęte questy: '+active);kept.push('zaklęcia, relacje, talenty, ekwipunek i pamiątki',yearOf(p)>2?'zaległe zaklęcia ze wszystkich lat':yearOf(p)>1?'zaległe zaklęcia z obu lat':'zaległe zaklęcia pierwszego roku');return {lost,kept};
 }
-const NEXT=['Drugi','Trzeci','Czwarty','Piąty'] as const;
+const NEXT=['Drugi','Trzeci','Czwarty','Piąty','Szósty'] as const;
 function finishYear(q:Player){
  const s=schoolOf(q),who=q.summer!.who,before=q.years;
  const earned:Certificate={subjects:Object.fromEntries(SUBJECT_IDS.map(k=>[k,current(q,k)])) as Certificate['subjects'],exams:{theory:s.exams.theory.best,practical:s.exams.practical.best},points:schoolStatus(q).housePoints,won:!!s.cup?.won,tournament:roundOf(q)};
  q.time=Math.max(YEAR,Math.ceil(q.time/WEEK)*WEEK);
  // Punkty za naukę znikają razem z dziennikiem szkolnym, a te za czyny stają się punktem odniesienia nowego Pucharu.
  delete q.school;delete q.tournament;delete q.summer;delete q.years;const base=schoolStatus(q).housePoints;
- q.years=!before?{year:2,start:q.time,base,first:earned}:before.third?{year:5,start:q.time,base,first:before.first,second:before.second,third:before.third,fourth:earned}:before.second?{year:4,start:q.time,base,first:before.first,second:before.second,third:earned}:{year:3,start:q.time,base,first:before.first,second:earned};q.location='hall';q.hp=maxHP(q);q.mana=maxMana(q);
+ q.years=!before?{year:2,start:q.time,base,first:earned}:before.fourth?{year:6,start:q.time,base,first:before.first,second:before.second,third:before.third,fourth:before.fourth,fifth:earned}:before.third?{year:5,start:q.time,base,first:before.first,second:before.second,third:before.third,fourth:earned}:before.second?{year:4,start:q.time,base,first:before.first,second:before.second,third:earned}:{year:3,start:q.time,base,first:before.first,second:earned};q.location='hall';q.hp=maxHP(q);q.mana=maxMana(q);
  xp(q,20);note(q,NEXT[yearOf(q)-2]+' rok w Hogwarcie. Wakacyjny list: '+nameOf(who)+'.');
 }
 /** Akcje: `year:leave` oraz `year:pick:<scena>:<numer>`. Numer sceny sprawia, że powtórzone dotknięcie nic nie robi. */
@@ -150,9 +161,9 @@ export function yearAct(q:Player,action:string):boolean{
  const s=q.summer!,step=s.picks.length,gains:string[]=[];
  if(c.moral){moral(q,...c.moral);gains.push(MORALS[c.moral[0]].toLowerCase()+' +'+c.moral[1])}
  if(c.rel){changeRelation(q,s.who,...c.rel);gains.push(({trust:'zaufanie',respect:'respekt',fear:'strach'})[c.rel[0]]+': '+nameOf(s.who)+' +'+c.rel[1])}
- flag(q,['summer-','summer2-','summer3-','summer4-'][yearOf(q)-1]+(step===0?'home':step===1?'letter':'quiet')+'-'+n);s.picks.push(Number(n));q.updated=Date.now();
+ flag(q,['summer-','summer2-','summer3-','summer4-','summer5-'][yearOf(q)-1]+(step===0?'home':step===1?'letter':'quiet')+'-'+n);s.picks.push(Number(n));q.updated=Date.now();
  const lines=[c.result,gains.join(' · ')+'.'];
- if(s.picks.length===SUMMER_SCENES){const n=yearOf(q),dark=n>3?wordFate(q)==='owned':n>2?voiceFate(q)==='master':n>1&&roundFate(q)==='open';finishYear(q);lines.push('Pociąg zwalnia na ostatnim zakręcie i w oknach pojawia się zamek. '+(dark?'Palą się wszystkie światła oprócz jednego.':'Światła palą się dokładnie tak, jak trzeba.')+' Zaczynasz '+NEXT[n-1].toLowerCase()+' rok.');}
+ if(s.picks.length===SUMMER_SCENES){const n=yearOf(q),dark=n>4?isleFate(q)==='leash':n>3?wordFate(q)==='owned':n>2?voiceFate(q)==='master':n>1&&roundFate(q)==='open';finishYear(q);lines.push('Pociąg zwalnia na ostatnim zakręcie i w oknach pojawia się zamek. '+(dark?'Palą się wszystkie światła oprócz jednego.':'Światła palą się dokładnie tak, jak trzeba.')+' Zaczynasz '+NEXT[n-1].toLowerCase()+' rok.');}
  ensureSchool(q).report={title:scene.title,lines};return true;
 }
 export function validateSummer(x:unknown):x is SummerRecord{const s=x as SummerRecord|null;return !!s&&typeof s==='object'&&ACQUAINTANCES.includes(s.who)&&Array.isArray(s.picks)&&s.picks.length<SUMMER_SCENES&&s.picks.every(n=>Number.isInteger(n)&&n>=0&&n<=2)}
