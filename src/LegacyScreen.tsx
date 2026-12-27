@@ -2,17 +2,27 @@
 import React from 'react';
 import {chronicle} from './chronicle';
 import type {Player} from './engine';
-import {ALLIES,ALLY_IDS,isAlly,mightOf,shadowOf} from './legacy';
+import {BOND_STATES,STATE_NAMES} from './bonds';
+import {ALLIES,ALLY_IDS,bond,isAlly,mendable,mightOf,shadowOf,type AllyId} from './legacy';
 import {questOf,questStatus} from './quests';
 import {ROMAN,yearOf,type SchoolYear} from './year';
 const Stat=({label,value,of}:{label:string;value:number;of?:number})=><div><small>{label}</small><b>{value}{of!==undefined&&<em>/{of}</em>}</b></div>;
-/** Kto stanie obok, kto jeszcze może, ile waży potęga i cień. */
+/** Jedna osoba: czy przyjdzie, na czym stoi Wasza relacja i co z niej pamięta. Bez punktów, bo ich nikt nie liczy na głos. */
+function Bond({p,id,comes}:{p:Player;id:AllyId;comes:boolean}){
+ const v=bond(p,id),a=ALLIES[id],q=questOf(a.quest)!,s=questStatus(p,q),open=s==='available'||s==='active',mend=mendable(p,id);
+ const lines=[...v.open.slice(0,2).map(h=>({text:h.text,kind:'open'})),...v.healed.slice(0,1).map(h=>({text:h.text+' To już naprawione.',kind:'healed'})),...v.good.map(text=>({text,kind:'good'}))].slice(0,3);
+ const next=comes?null:mend?(open?'Najpierw prawda, potem czyn: „'+q.title+'”.':'Czeka na prawdę i na czyn.'):open?'Jest jeszcze wspólna sprawa: „'+q.title+'”.':null;
+ return <li className={'bond '+v.state}><b>{a.name}</b> <span className="bond-state">{comes&&v.state==='conditional'?'Przyjdzie, ale patrzy uważnie':STATE_NAMES[v.state]}</span>
+  <ul>{lines.length?lines.map(l=><li key={l.text} className={l.kind}>{l.text}</li>):<li>{comes?a.why:a.missing}</li>}</ul>{next&&<small className="good">{next}</small>}</li>;
+}
+/** Kto przyjdzie i dlaczego, ile waży potęga i cień. */
 export function LegacyPanel({p}:{p:Player}){
- if(yearOf(p)<7||chronicle(p))return null;const by=ALLY_IDS.filter(id=>isAlly(p,id)),away=ALLY_IDS.filter(id=>!by.includes(id)),shadow=shadowOf(p);
- return <details className="training legacy"><summary>Dziedzictwo siedmiu lat</summary><p>Finał liczy wszystko, co wybrano od pierwszej nocy w krypcie. Tu widać, z czym do niego idziesz.</p>
+ if(yearOf(p)<7||chronicle(p))return null;const rank=(id:AllyId)=>BOND_STATES.indexOf(bond(p,id).state),sorted=[...ALLY_IDS].sort((a,b)=>rank(a)-rank(b)),by=sorted.filter(id=>isAlly(p,id)),rest=sorted.filter(id=>!by.includes(id)),away=rest.filter(id=>rank(id)<3),against=rest.filter(id=>rank(id)>=3),shadow=shadowOf(p);
+ const group=(title:string,ids:AllyId[],comes=false)=>ids.length>0&&<><h4>{title}</h4><ul className="bonds">{ids.map(id=><Bond key={id} p={p} id={id} comes={comes}/>)}</ul></>;
+ return <details className="training legacy"><summary>Dziedzictwo: kto przyjdzie i dlaczego</summary><p>Ludzie pamiętają, co naprawdę się między Wami zdarzyło. Jedna miła rozmowa nie zamyka dużej krzywdy.</p>
   <div className="legacy-stats"><Stat label="Potęga" value={mightOf(p)} of={100}/><Stat label="Sojusznicy" value={by.length} of={ALLY_IDS.length}/><Stat label="Cień" value={shadow.length}/></div>
-  <h4>Staną obok Ciebie</h4>{by.length?<ul>{by.map(id=><li key={id}><b>{ALLIES[id].name}</b> · {ALLIES[id].why}</li>)}</ul>:<p className="muted">Na razie nikt.</p>}
-  {away.length>0&&<><h4>Jeszcze nie są z Tobą</h4><ul>{away.map(id=>{const q=questOf(ALLIES[id].quest)!,s=questStatus(p,q);return <li key={id}><b>{ALLIES[id].name}</b> · {ALLIES[id].missing}{['available','active'].includes(s)&&<small className="good">Można to zmienić: „{q.title}”.</small>}</li>})}</ul></>}
+  {by.length?group('Staną obok Ciebie',by,true):<><h4>Staną obok Ciebie</h4><p className="muted">Na razie nikt.</p></>}
+  {group('Jeszcze się wahają',away)}{group('Nie przyjdą',against)}
   {shadow.length>0&&<><h4>Cień, który On zna</h4><ul>{shadow.map(t=><li key={t}>{t}</li>)}</ul></>}</details>;
 }
 /** Epilog. Każde zdanie wynika z decyzji, która naprawdę zapadła. */

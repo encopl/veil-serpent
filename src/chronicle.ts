@@ -4,7 +4,7 @@
  */
 import type {Moral} from './data';
 import type {Player} from './engine';
-import {ALLIES,ALLY_IDS,alliesOf,mightOf,shadowOf,type AllyId} from './legacy';
+import {ALLIES,ALLY_IDS,alliesOf,bond,oldFinale,mightOf,shadowOf,type AllyId} from './legacy';
 import {TONE,type Finale,type Tone} from './finales';
 import {epilogue,type Part} from './epilogue';
 import {questRecord} from './quests';
@@ -21,7 +21,7 @@ function firstYear(p:Player):Entry[]{
  if(flag(p,'chapter2-truth','chapter2-friend','chapter2-secret'))out.push({year:1,title:'Echa pieczęci',...(flag(p,'chapter2-truth')?{light:'Dowody w sprawie pieczęci trafiły na biurko Lupina, chociaż część obciążała także Ciebie. Od tamtej pory nauczyciele zakładali, że mówisz prawdę.',dark:'W pierwszym roku dowody trafiły na biurko Lupina, choć obciążały także Ciebie. Dziś przy tym biurku siedzi ktoś, kto dowody niszczy.'}
   :flag(p,'chapter2-friend')?{light:'Dowód dostał na przechowanie Neville, którego nikt wtedy o nic nie prosił. Trzymał go pod poduszką i co rano sprawdzał. Od tego zaczęła się Wasza przyjaźń.',dark:'Neville dostał kiedyś od Ciebie dowód na przechowanie i pilnował go lepiej niż własnej różdżki. Nadal go ma. Pokazuje go tym, którzy pytają, jaki był początek.'}
   :{light:'Dowód został zatajony. Przez resztę roku Lupin szukał go po całym zamku i dziękował Ci za pomoc w poszukiwaniach.',dark:'Dowód został zatajony już w pierwszym roku, a Lupin dziękował Ci za pomoc w szukaniu. Okazało się, że to łatwe.'})});
- if(flag(p,'enc:sentinel:won','enc:sentinel:peace'))out.push({year:1,title:'Druga pieczęć',...(flag(p,'q-y7-guardian-ally')?{light:'Strażnik Drugiej Pieczęci przestał być narzędziem. W siódmym roku sam zdecydował, kogo będzie bronił, i stanął po Waszej stronie.',dark:'Strażnik Drugiej Pieczęci dostał od Ciebie wolny wybór. Skorzystał z niego w noc finału i odszedł. Straż szuka go bez powodzenia.'}
+ if(flag(p,'enc:sentinel:won','enc:sentinel:peace'))out.push({year:1,title:'Druga pieczęć',...(flag(p,'q-y7-guardian-ally','q-y7-guardian-came')?{light:'Strażnik Drugiej Pieczęci przestał być narzędziem. W siódmym roku sam zdecydował, kogo będzie bronił, i stanął po Waszej stronie.',dark:'Strażnik Drugiej Pieczęci dostał od Ciebie wolny wybór. Skorzystał z niego w noc finału i odszedł. Straż szuka go bez powodzenia.'}
   :flag(p,'knot-kept')?{light:'Klucz z czarnego kamienia został w Twojej kieszeni, a Strażnik przy pustym cokole. Nigdy o niego nie poprosił. Wiedział, kto go ma.',dark:'Klucz z czarnego kamienia wisi Ci na szyi. Kiedyś trzeba było chować go przed Dumbledore’em. Teraz inni opuszczają wzrok, kiedy go widzą.'}
   :flag(p,'enc:sentinel:peace')?{light:'Strażnika Drugiej Pieczęci udało się przekonać bez walki. Ustąpił z przejścia i zapamiętał, kto z nim rozmawiał, a nie tylko wydawał polecenia.',dark:'Strażnik ustąpił kiedyś z drogi, bo padło właściwe pytanie. Teraz stoi w tym samym miejscu i nie odpowiada na żadne z Twoich.'}
   :{light:'Strażnik został rozbity w walce. Flitwick pozbierał kamienie i składał je przez całe lato. Udało się, ale jedna dłoń do dziś się nie zamyka.',dark:'Strażnik został rozbity w walce, bo stał na drodze. Od tego czasu niewiele osób stawało na niej drugi raz.'})});
@@ -80,10 +80,10 @@ const CHAPTERS:Record<string,{year:number;title:string;ends:Record<string,{light
 };
 /** Krzywdy, które można było naprawić w siódmym roku. Bez tego nawet jasny finał zostawia je otwarte. */
 const UNMENDED:Record<string,{flags:string[];text:string}>={
- 'ch6/master':{flags:['q-y7-voice-ally'],text:'Głos z Izby nadal czeka na Twoje polecenia. Wojna się skończyła, a nikt mu nie powiedział, że może odejść. Tylko Ty możesz to zrobić.'},
- 'ch8/owned':{flags:['q-y7-voice-ally'],text:'Kobieta z portretu nadal porusza ustami bez dźwięku. Zdjęto ją z uroczystości zakończenia roku, żeby goście nie pytali. Wiadomo, kto o to poprosił.'},
- 'ch10/leash':{flags:['q-y7-aunt-ally','q-y7-draco-free'],text:'Papier na rodzinę Malfoyów wciąż leży w Twojej szufladzie. Draco walczył w tę noc, wiedząc o tym, i ani razu o nim nie wspomniał.'},
- 'ch12/blank':{flags:['q-y7-rhys-ally'],text:'Miły chłopak z sowiarni nadal pyta, czy się znacie. Na uroczystości wyczytano nazwiska wszystkich, którym należą się podziękowania. Jego nikt nie zgłosił.'}
+ 'ch6/master':{flags:['q-y7-voice-ally','q-y7-voice-mend'],text:'Głos z Izby nadal czeka na Twoje polecenia. Wojna się skończyła, a nikt mu nie powiedział, że może odejść. Tylko Ty możesz to zrobić.'},
+ 'ch8/owned':{flags:['q-y7-voice-ally','q-y7-voice-mend'],text:'Kobieta z portretu nadal porusza ustami bez dźwięku. Zdjęto ją z uroczystości zakończenia roku, żeby goście nie pytali. Wiadomo, kto o to poprosił.'},
+ 'ch10/leash':{flags:['q-y7-aunt-ally','q-y7-aunt-mend','q-y7-draco-free'],text:'Papier na rodzinę Malfoyów wciąż leży w Twojej szufladzie. Draco walczył w tę noc, wiedząc o tym, i ani razu o nim nie wspomniał.'},
+ 'ch12/blank':{flags:['q-y7-rhys-ally','q-y7-rhys-mend'],text:'Miły chłopak z sowiarni nadal pyta, czy się znacie. Na uroczystości wyczytano nazwiska wszystkich, którym należą się podziękowania. Jego nikt nie zgłosił.'}
 };
 type Fate={light:string;gone:string;dark:string;hidden:string};
 const FATES:Record<AllyId,Fate>={
@@ -107,7 +107,7 @@ const leaning=(p:Player):Moral=>(Object.keys(LEAN) as Moral[]).reduce((a,b)=>p.m
 /** Tytuł zależy od finału, a w kilku finałach także od potęgi, cienia i liczby sojuszników. */
 export function titleOf(p:Player,f:Finale):string{
  const allies=alliesOf(p).length,might=mightOf(p),shadow=shadowOf(p).length;
- return {legend:might>=90?'Najpotężniejsza moc wszech czasów':'Moc większa niż założyciele',dawn:allies>=11?'Serce Hogwartu':'Głos sześciuset',mercy:shadow>=3?'Łaska kogoś, kto znał ciemność':'Łaska silniejsza od śmierci',mask:'Ostrze w rękawie Hogwartu',price:'Oddana różdżka',morning:allies?'Bohater zwykłego śniadania':'Samotny świt',serve:'Prawa ręka Czarnego Pana',usurper:might>=80?'Czarne Imię, którego nikt nie wymawia':'Władza zdjęta z trupa',night:'Strażnik ostatniej świecy'}[f];
+ return {legend:might>=90?'Najpotężniejsza moc wszech czasów':'Moc większa niż założyciele',dawn:allies>=(oldFinale(p)?11:9)?'Serce Hogwartu':'Głos sześciuset',mercy:shadow>=3?'Łaska kogoś, kto znał ciemność':'Łaska silniejsza od śmierci',mask:'Ostrze w rękawie Hogwartu',price:'Oddana różdżka',morning:allies?'Bohater zwykłego śniadania':'Samotny świt',serve:'Prawa ręka Czarnego Pana',usurper:might>=80?'Czarne Imię, którego nikt nie wymawia':'Władza zdjęta z trupa',night:'Strażnik ostatniej świecy'}[f];
 }
 const LAST:Record<Moral,Record<Tone,string>>={
  compassion:{light:'Na pytanie, jak się to udało, odpowiadasz: „Ktoś kiedyś zapytał, czy mi zimno”.',dark:'Nadal pytasz ludzi, czy czegoś im nie trzeba. Odpowiadają, że nie, i czekają, aż wyjdziesz.',hidden:'Każdemu, kto płacze w drodze, oddajesz szalik. W górach masz ich na sobie już tylko jeden.'},
@@ -127,7 +127,9 @@ export function chronicle(p:Player):Chronicle|null{
  const pages:Page[]=firstYear(p).map(e=>({year:e.year,title:e.title,text:said(e)}));
  for(const [id,c] of Object.entries(CHAPTERS)){const e=questRecord(p,id)?.ending;if(!e||!c.ends[e])continue;const open=UNMENDED[id+'/'+e];pages.push({year:c.year,title:c.title,text:open&&tone!=='dark'&&!flag(p,...open.flags)?open.text:said(c.ends[e])})}
  const by=alliesOf(p);
- return {finale,tone,title:titleOf(p,finale),lens:LENS[finale],epilogue:epilogue(p,finale,tone),notes:yearNotes(p),pages,people:ALLY_IDS.map(id=>{const on=by.includes(id),f=FATES[id];return {name:ALLIES[id].name,by:on,text:tone==='light'?(on?f.light:f.gone):on||tone==='dark'?f[tone]:f.gone}}),last:LAST[leaning(p)][tone],might:mightOf(p),allies:by.length,shadow:shadowOf(p).length};
+ // Kto nie przyszedł, miał powód. Kroniki zamknięte przed 1.6.2 zostają bez zmian.
+ const gone=(id:AllyId)=>{const why=oldFinale(p)?undefined:bond(p,id).open[0]?.text;return FATES[id].gone+(why?' '+why:'')};
+ return {finale,tone,title:titleOf(p,finale),lens:LENS[finale],epilogue:epilogue(p,finale,tone),notes:yearNotes(p),pages,people:ALLY_IDS.map(id=>{const on=by.includes(id),f=FATES[id];return {name:ALLIES[id].name,by:on,text:tone==='light'?(on?f.light:gone(id)):on||tone==='dark'?f[tone]:gone(id)}}),last:LAST[leaning(p)][tone],might:mightOf(p),allies:by.length,shadow:shadowOf(p).length};
 }
 /** Do testów: każde zdanie kroniki. */
 export const CHRONICLE_TEXTS={CHAPTERS,FATES,LAST,UNMENDED};
