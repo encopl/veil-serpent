@@ -4,6 +4,7 @@ import {chronicle} from './chronicle';
 import {battle,beginCombat} from './combat';
 import {createPlayer,validateSave,type Player} from './engine';
 import {ALLIES,ALLY_IDS,alliesOf,bond,helpers,isAlly,legacyNeeds,mendable,shadowOf,type AllyId} from './legacy';
+import {mendingOf} from './mending';
 import {QUESTS,questBlocked,questOf} from './quests';
 import {REACTIONS} from './reactions';
 import {changeRelation,type Acquaintance} from './social';
@@ -41,6 +42,7 @@ describe('1.6.2 zgodność z dawnymi zapisami',()=>{
  it('odczyt niczego nie zapisuje',()=>{const p=hero({ch8:'owned'}),was=JSON.stringify(p);for(const id of ALLY_IDS){bondOf(p,id,ALLIES[id].quest);mendable(p,id)}alliesOf(p);expect(JSON.stringify(p)).toBe(was)});
 });
 describe('1.6.2 skutki',()=>{
+ it('panel wskazuje drogę naprawy, dopóki istnieje, a potem mówi, że jest za późno',()=>{const p=hero({ch8:'owned','y5-ticket':'stay'});expect(mendingOf(p,'neville')).toEqual({open:questOf('y7-voice')!.title});p.quests!['y7-voice']=done('name');expect(mendingOf(p,'neville')).toEqual({open:questOf('y7-neville')!.title});p.quests!['y7-neville']=done('wand');expect(mendingOf(p,'neville')).toBe('late');expect(mendingOf(hero(),'neville')).toBeNull();expect(mendingOf(hero({ch12:'blank'}),'hermione')).toBeNull()});
  it('legenda wymaga potęgi 80 i cienia najwyżej 3',()=>{const c=questOf('ch14')!.steps.flatMap(s=>s.choices).find(c=>c.next==='end:legend')!;expect(c.need?.legacy).toEqual({might:80,shadowMax:3});const dark=hero({ch6:'master',ch8:'owned',ch10:'leash',ch12:'blank'});expect(shadowOf(dark)).toHaveLength(4);expect(legacyNeeds(dark,c.need!.legacy!).find(x=>x.text.startsWith('cień'))!.ok).toBe(false)});
  it('kto wziął winę na siebie, nie wychodzi do końca szóstego roku',()=>{const base=createPlayer({name:'Rowan Ashford',portrait:0,house:'aster',origin:'ordinary',wand:'ash',trait:'mind'}),p=sixth(base,33);p.flags.push('permit-home','q-y6-oath-ban');p.time+=0;expect(placeShut(p,'village')).toMatch(/Zakaz wyjść/);expect(tripsNow(p)).toEqual([]);const next=seventh(p,5*4);next.time=next.years!.start+6*4-4;expect(placeShut(next,'village')??'').not.toMatch(/Zakaz/)});
  it('przeciwnicy stoją pod ścianą, ale nie zmieniają walki',()=>{const p=hero({ch6:'master',ch8:'owned',ch12:'blank',ch10:'leash'});p.level=24;p.spells={ward:80} as Player['spells'];beginCombat(p,'voldemort');p.combat!.turn=3;const n=battle(p,'ward');expect(n.combat!.log.join(' ')).toMatch(/nie rusza się z miejsca/)});

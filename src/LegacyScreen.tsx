@@ -3,17 +3,18 @@ import React from 'react';
 import {chronicle} from './chronicle';
 import type {Player} from './engine';
 import {BOND_STATES,STATE_NAMES} from './bonds';
-import {ALLIES,ALLY_IDS,bond,isAlly,mendable,mightOf,shadowOf,type AllyId} from './legacy';
+import {ALLIES,ALLY_IDS,bond,isAlly,mightOf,shadowOf,type AllyId} from './legacy';
+import {mendingOf} from './mending';
 import {questOf,questStatus} from './quests';
 import {ROMAN,yearOf,type SchoolYear} from './year';
 const Stat=({label,value,of}:{label:string;value:number;of?:number})=><div><small>{label}</small><b>{value}{of!==undefined&&<em>/{of}</em>}</b></div>;
 /** Jedna osoba: czy przyjdzie, na czym stoi Wasza relacja i co z niej pamięta. Bez punktów, bo ich nikt nie liczy na głos. */
 function Bond({p,id,comes}:{p:Player;id:AllyId;comes:boolean}){
- const v=bond(p,id),a=ALLIES[id],q=questOf(a.quest)!,s=questStatus(p,q),open=s==='available'||s==='active',mend=mendable(p,id);
+ const v=bond(p,id),a=ALLIES[id],q=questOf(a.quest)!,s=questStatus(p,q),open=s==='available'||s==='active',mend=mendingOf(p,id);
  const lines=[...v.open.slice(0,2).map(h=>({text:h.text,kind:'open'})),...v.healed.slice(0,1).map(h=>({text:h.text+' To już naprawione.',kind:'healed'})),...v.good.map(text=>({text,kind:'good'}))].slice(0,3);
- const next=comes?null:mend?(open?'Najpierw prawda, potem czyn: „'+q.title+'”.':'Czeka na prawdę i na czyn.'):open?'Jest jeszcze wspólna sprawa: „'+q.title+'”.':null;
+ const next=comes?null:mend==='late'?'Na naprawę jest już za późno.':mend==='later'?'Czeka na prawdę i na czyn.':mend?'Najpierw prawda, potem czyn: „'+mend.open+'”.':open?'Jest jeszcze wspólna sprawa: „'+q.title+'”.':null;
  return <li className={'bond '+v.state}><b>{a.name}</b> <span className="bond-state">{comes&&v.state==='conditional'?'Przyjdzie, ale patrzy uważnie':STATE_NAMES[v.state]}</span>
-  <ul>{lines.length?lines.map(l=><li key={l.text} className={l.kind}>{l.text}</li>):<li>{comes?a.why:a.missing}</li>}</ul>{next&&<small className="good">{next}</small>}</li>;
+  <ul>{lines.length?lines.map(l=><li key={l.text} className={l.kind}>{l.text}</li>):<li>{comes?a.why:a.missing}</li>}</ul>{next&&<small className={mend==='late'?'why':'good'}>{next}</small>}</li>;
 }
 /** Kto przyjdzie i dlaczego, ile waży potęga i cień. */
 export function LegacyPanel({p}:{p:Player}){
