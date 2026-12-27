@@ -3,11 +3,11 @@ import type {SpellId} from './data';
 export type Tag='impact'|'fire'|'water'|'ice'|'cut'|'mind'|'dark'|'charm';
 export const TAGS:Record<Tag,string>={impact:'uderzenie',fire:'ogień',water:'woda',ice:'lód',cut:'cięcie',mind:'umysł',dark:'klątwy',charm:'uroki'};
 export const SPELL_TAG:Partial<Record<SpellId,Tag>>={spark:'impact',bind:'charm',silence:'mind',dispel:'charm',flame:'fire',levitate:'impact',veil:'dark',accio:'charm',petrify:'charm',impede:'charm',confundo:'mind',reducto:'impact',diffindo:'cut',aguamenti:'water',glacius:'ice',tickle:'charm',expulso:'impact',flagrate:'fire',riddikulus:'charm',depulso:'impact',relashio:'charm',incarcerous:'charm',avis:'charm',bombarda:'impact',oppugno:'charm',piertotum:'impact',descendo:'impact',confringo:'fire',evanesco:'charm',arresto:'charm',immobulus:'charm',defodio:'cut',ventus:'impact',everte:'impact',solem:'fire',baubillious:'fire'};
-export const INTENTS=['strike','charge','guard','counter','curse','mend','close'] as const;
+export const INTENTS=['strike','charge','guard','counter','curse','mend','close','rest'] as const;
 export type Intent=typeof INTENTS[number];
 export const INTENT_INFO:Record<Intent,{name:string;tip:string}>={
  strike:{name:'Szybki atak',tip:'Unik omija go w całości.'},charge:{name:'Potężny impuls',tip:'Przerwij go, osłoń się albo zmniejsz unikiem o połowę.'},guard:{name:'Osłona',tip:'Zatrzymuje połowę obrażeń. Przebija ją Finite Incantatem i Reducto.'},
- counter:{name:'Kontrzaklęcie',tip:'Odbije zaklęcie ofensywne. Wykorzystaj turę na coś innego.'},curse:{name:'Urok',tip:'Nałoży efekt. Pomaga osłona, unik lub przerwanie.'},mend:{name:'Leczenie',tip:'Odzyska zdrowie, jeśli mu nie przerwiesz.'},close:{name:'Skraca dystans',tip:'Zaraz będzie w zwarciu. Impedimenta go zatrzyma.'}
+ counter:{name:'Kontrzaklęcie',tip:'Odbije zaklęcie ofensywne. Wykorzystaj turę na coś innego.'},curse:{name:'Urok',tip:'Nałoży efekt. Pomaga osłona, unik lub przerwanie.'},mend:{name:'Leczenie',tip:'Odzyska zdrowie, jeśli mu nie przerwiesz.'},close:{name:'Skraca dystans',tip:'Zaraz będzie w zwarciu. Impedimenta go zatrzyma.'},rest:{name:'Łapie oddech',tip:'Nie zaatakuje i jest bez zasłony. To najlepsza chwila na atak.'}
 };
 export const ENEMY_IDS=['duel','cato','linnea','perrin','armour','shadow','boggart','snare','books','acromantula','echo','sentinel','ginny','cedric','hermione','cho','fred','harry','ron','luna','neville','lupin','percy','malfoy','mcgonagall','flitwick','hagrid','sprout','snape','dumbledore','tonks','bill','moody','mirror','voldemort'] as const;
 export type EnemyId=typeof ENEMY_IDS[number];
