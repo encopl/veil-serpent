@@ -7,12 +7,13 @@ import {TRIPS_2} from './trips2';
 import {TRIPS_3} from './trips3';
 import {TRIPS_4} from './trips4';
 import {TRIPS_5} from './trips5';
+import {TRIPS_6} from './trips6';
 /** Charakter wyjazdu. Wygrywa ten, który pojawił się najczęściej, a przy remisie ostatni. */
 export type Mood='warm'|'bold'|'keen';
 export type TripChoice=Pick<QuestChoice,'title'|'desc'|'need'|'spell'|'potion'>&{result:string;mood:Mood;moral?:Partial<Record<Moral,number>>;/** Zmiana relacji z towarzyszem. */bond?:Partial<Relation>;coins?:number};
 export type Beat={title:string;text:string;/** Co robi albo mówi towarzysz. */asides:Record<string,string>;choices:readonly TripChoice[]};
 export type TripEnding={title:string;text:string;keepsake:string;about:string};
-export type Trip={id:string;title:string;place:string;art:'hearth'|'hall'|'alley'|'coast'|'forest'|'village'|'lake';/** Miesiąc, w którym można wyruszyć, od piątku do niedzieli. */month:number;year?:2|3|4|5;/** Z jednej grupy można wybrać jeden wyjazd w roku. */group?:'winter';summary:string;who:readonly Acquaintance[];cost:number;beats:readonly [Beat,Beat,Beat];endings:Record<Mood,TripEnding>};
+export type Trip={id:string;title:string;place:string;art:'hearth'|'hall'|'alley'|'coast'|'forest'|'village'|'lake';/** Miesiąc, w którym można wyruszyć, od piątku do niedzieli. */month:number;year?:2|3|4|5|6;/** Z jednej grupy można wybrać jeden wyjazd w roku. */group?:'winter';summary:string;who:readonly Acquaintance[];cost:number;beats:readonly [Beat,Beat,Beat];endings:Record<Mood,TripEnding>};
 export const TRIPS=[
  {id:'burrow',title:'Ferie u Weasleyów',place:'Nora',art:'hearth',month:3,group:'winter',cost:0,who:['ron','ginny','fred'],
   summary:'Dom, który trzyma się na słowo honoru, i więcej ludzi niż krzeseł.',
@@ -141,7 +142,8 @@ export const TRIPS=[
    keen:{title:'Zgubiona minuta',text:'W drodze powrotnej sprawdzasz zegarek z zegarem na stacji. Spóźnia się o minutę. Nie poprawiasz go. Gdzieś na wyspie ktoś właśnie wchodzi po schodach, bo koło bez zęba znowu na niego zaczekało.',keepsake:'Ząb od koła',about:'Mosiężny, prawie nowy. Leżał w szufladzie od trzech pokoleń.'}}},
  ...TRIPS_2,
  ...TRIPS_3,
- ...TRIPS_4,...TRIPS_5
+ ...TRIPS_4,...TRIPS_5,
+ ...TRIPS_6
 ] as const satisfies readonly Trip[];
 export type TripId=typeof TRIPS[number]['id'];
 /** Herbata w Hogsmeade: raz w każdy weekend, z każdą osobą raz w roku. */
