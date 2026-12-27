@@ -1,0 +1,40 @@
+import {describe,expect,it} from 'vitest';
+import {act,battle,createPlayer,maxHP,maxMana,validateSave,type Player} from './engine';
+import {beginCombat,bossPhase,rally} from './combat';
+import {CHRONICLE_TEXTS,TONE,chronicle,finaleOf,titleOf,type Finale} from './chronicle';
+import {ENEMIES,VOLDEMORT_PHASES} from './enemies';
+import {ALLIES,ALLY_IDS,alliesOf,isAlly,legacyNeeds,mightOf,shadowOf} from './legacy';
+import {questOf} from './quests';
+import {SPELL_IDS} from './spellcraft';
+import {changeRelation} from './social';
+import {grown,seventh} from '../tests/questPlayer';
+import saves from '../tests/fixtures/saves-0.8.0.json';
+const done=(ending:string)=>({step:null,choices:[],ending,started:1,day:2});
+const hero=(quests:Record<string,string>={}):Player=>{const p=seventh(createPlayer({name:'Rowan Ashford',portrait:0,house:'aster',origin:'ordinary',wand:'ash',trait:'mind'}),250);p.flags.push('peaceful','chapter2-truth');p.quests=Object.fromEntries(Object.entries({ch3:'friends',ch4:'watch',ch5:'keeper',ch6:'hour',ch7:'hers',ch8:'returned',ch9:'lamp',ch10:'name',ch11:'counted',ch12:'chair',ch13:'council',...quests}).map(([k,v])=>[k,done(v)]));return p};
+const cruel={ch6:'master',ch7:'locked',ch8:'owned',ch9:'hold',ch10:'leash',ch11:'favour',ch12:'blank',ch13:'pact'};
+const FINALES=Object.keys(TONE) as Finale[];
+describe('1.5 dziedzictwo',()=>{
+ it('liczy się z dawnych decyzji i niczego nie zapisuje',()=>{const kind=hero(),dark=hero(cruel);kind.flags.push('enc:sentinel:peace');for(const w of ['mira','dorian','harry','hermione','luna','warden','ron','ginny'] as const)changeRelation(kind,w,'trust',14);const was=JSON.stringify([kind,dark]);
+  expect(alliesOf(kind)).toHaveLength(11);expect(shadowOf(kind)).toEqual([]);expect(alliesOf(dark)).toEqual([]);expect(shadowOf(dark)).toHaveLength(8);expect(JSON.stringify([kind,dark])).toBe(was)});
+ it('odtrącony sojusznik nie przychodzi, a pozyskany przychodzi mimo wszystko',()=>{for(const id of ALLY_IDS){const p=hero(cruel);p.flags.push('q-'+ALLIES[id].quest+'-ally');expect(isAlly(p,id),id).toBe(true)}const p=hero();expect(isAlly(p,'voice')).toBe(true);p.flags.push('q-y7-voice-lost');expect(isAlly(p,'voice')).toBe(false)});
+ it('potęga rośnie z nauką i mieści się w skali',()=>{const p=hero(),low=mightOf(p),strong=grown(p);strong.level=30;for(const k of SPELL_IDS)strong.spells[k]=100;strong.flags.push(...['','-2','-3','-4','-5','-6','-7'].map(x=>'tour-won'+x));expect(low).toBeLessThan(10);expect(mightOf(strong)).toBeGreaterThanOrEqual(80);expect(mightOf(strong)).toBeLessThanOrEqual(100)});
+ it('progi mówią, ile brakuje',()=>{expect(legacyNeeds(hero(),{allies:6,shadowMax:3}).map(x=>x.text).join()).toMatch(/sojusznicy 6 \(masz \d+\).*cień najwyżej 3 \(masz 0\)/)});
+ it('zapis sprzed 1.5.0 daje się policzyć bez zmian',()=>{for(const x of Object.values(saves.players)){const p=structuredClone(x) as unknown as Player,was=JSON.stringify(p);mightOf(p);alliesOf(p);shadowOf(p);expect(chronicle(p)).toBeNull();expect(JSON.stringify(p)).toBe(was)}});
+});
+describe('1.5 kronika siedmiu lat',()=>{
+ it('ma zdanie dla każdego zakończenia każdego rozdziału',()=>{for(const [id,c] of Object.entries(CHRONICLE_TEXTS.CHAPTERS))expect(Object.keys(c.ends).sort(),id).toEqual(questOf(id)!.endings.map(e=>e.id).sort());expect(Object.keys(CHRONICLE_TEXTS.CHAPTERS)).toEqual(Array.from({length:11},(_,i)=>'ch'+(i+3)));expect(questOf('ch14')!.endings.map(e=>e.id).sort()).toEqual([...FINALES].sort())});
+ it('pojawia się dopiero po finale i zależy od każdego wyboru z osobna',()=>{expect(chronicle(hero())).toBeNull();expect(finaleOf(hero())).toBeNull();const base=chronicle(hero({ch14:'dawn'}))!;expect(base.pages).toHaveLength(13);
+  for(const [id,c] of Object.entries(CHRONICLE_TEXTS.CHAPTERS))for(const tone of ['dawn','usurper'])expect(new Set(Object.keys(c.ends).map(e=>JSON.stringify(chronicle(hero({[id]:e,ch14:tone}))!.pages))).size,id+' '+tone).toBe(Object.keys(c.ends).length)});
+ it('dziewięć finałów daje dziewięć tytułów, a ciemny finał czyta te same decyzje inaczej',()=>{expect(new Set(FINALES.map(f=>titleOf(hero(),f))).size).toBe(9);const light=chronicle(hero({ch14:'mercy'}))!,dark=chronicle(hero({ch14:'serve'}))!;light.pages.forEach((x,i)=>expect(dark.pages[i].text).not.toBe(x.text));light.people.forEach((x,i)=>expect(dark.people[i].text).not.toBe(x.text))});
+ it('nienaprawiona krzywda zostaje w jasnym finale otwarta, a naprawiona nie',()=>{for(const [key,{flags,text}] of Object.entries(CHRONICLE_TEXTS.UNMENDED)){const [id,e]=key.split('/'),p=hero({[id]:e,ch14:'dawn'}),texts=()=>chronicle(p)!.pages.map(x=>x.text);expect(texts(),key).toContain(text);p.flags.push(flags[0]);expect(texts(),key).not.toContain(text);expect(texts(),key).toContain(CHRONICLE_TEXTS.CHAPTERS[id].ends[e].light)}});
+ it('teksty są krótkie, różne i nie zdradzają płci gracza',()=>{const all:string[]=[];const walk=(x:unknown)=>{if(typeof x==='string')all.push(x);else if(x&&typeof x==='object')Object.values(x).forEach(walk)};walk(Object.values(CHRONICLE_TEXTS.CHAPTERS).map(c=>c.ends));walk(CHRONICLE_TEXTS.FATES);walk(CHRONICLE_TEXTS.LAST);expect(new Set(all).size).toBe(all.length);for(const t of all){expect(t.length,t).toBeGreaterThan(30);expect(t.length,t).toBeLessThan(260);expect(t).not.toMatch(/(?<![\p{L}])\p{L}+(łeś|łaś|łbyś|łabyś)(?![\p{L}])/u)}});
+});
+describe('1.5 Voldemort',()=>{
+ const duel=(allies:number,set:(p:Player)=>void=()=>{})=>{const p=hero();p.level=24;for(const [i,id] of ALLY_IDS.entries())p.flags.push('q-'+ALLIES[id].quest+(i<allies?'-ally':'-lost'));p.spells={spark:80,ward:80,dispel:80,reducto:80} as Player['spells'];for(const k of ['power','control','resolve'] as const)p.attrs[k]=9;p.hp=maxHP(p);p.mana=maxMana(p);set(p);beginCombat(p,'voldemort');return p};
+ it('ma trzy oblicza i żadnego nie da się przeskoczyć jednym ciosem',()=>{expect(VOLDEMORT_PHASES).toHaveLength(3);const p=duel(0),c=p.combat!;expect(bossPhase(c)).toBe(0);c.shell=0;c.hp=Math.round(c.max*2/3)+1;c.empowered=true;const n=battle(p,'reducto');expect(bossPhase(n.combat!)).toBe(1);expect(n.combat!.hp).toBeGreaterThanOrEqual(Math.round(c.max*2/3)-1);expect(battle(p,'flee')).toBe(p)});
+ it('im więcej sojuszników, tym częściej wkraczają, a sam nie ma kto',()=>{expect([1,3,4,8,9,12].map(n=>rally(n))).toEqual([{every:3,at:1},{every:3,at:1},{every:2,at:1},{every:2,at:1},{every:2,at:2},{every:2,at:2}]);const lines=ALLY_IDS.map(id=>ALLIES[id].line),count=(n:number)=>{let p=duel(n),seen=0;for(let i=0;i<6&&p.combat;i++){p=battle({...p,hp:maxHP(p),mana:maxMana(p)},'ward');seen+=p.combat!.log.slice(0,8).filter(x=>lines.includes(x)&&!p.journal.includes(x)).length>0?1:0}return seen};expect(count(0)).toBe(0);expect(count(12)).toBeGreaterThan(count(2))});
+ it('droga z rozdziału XIII zmienia początek walki',()=>{const by=(e:string)=>duel(0,p=>{p.quests!.ch13=done(e)}).combat!;expect(by('hunt').shell).toBeLessThan(by('council').shell!);expect(by('council').carry).toBe(12);expect(by('pact').carry??0).toBe(0)});
+ it('przegrana nie odsyła do komnaty, a zapis pozostaje poprawny',()=>{const p=duel(0);p.location='hall';p.hp=1;p.combat!.intent='charge';const n=battle(p,'focus');expect(n.combat).toBeNull();expect(n.location).toBe('hall');expect(n.hp).toBeGreaterThan(0);expect(n.journal.slice(0,3).join()).toContain('Kolana');expect(validateSave(JSON.parse(JSON.stringify(n)))).toBe(true);expect(ENEMIES.voldemort.tier).toBe(3)});
+ it('każdy sojusznik umie pomóc i żaden nie psuje walki',()=>{for(const id of ALLY_IDS){const p=duel(0,q=>{q.flags=q.flags.filter(f=>!f.startsWith('q-y7'));for(const x of ALLY_IDS)q.flags.push('q-'+ALLIES[x].quest+(x===id?'-ally':'-lost'))});p.combat!.turn=3;const n=battle(p,'ward');expect(n.combat!.log,id).toContain(ALLIES[id].line);expect(validateSave(JSON.parse(JSON.stringify(n))),id).toBe(true)}});
+});
+it('dwa światy z tych samych siedmiu lat: legenda i sługa mają różne kroniki',()=>{const a=chronicle(hero({ch14:'legend'}))!,b=chronicle(hero({...cruel,ch14:'serve'}))!;expect(a.tone).toBe('light');expect(b.tone).toBe('dark');expect(b.shadow).toBe(8);expect(act(hero({ch14:'legend'}),'school:wait').time).toBeGreaterThan(0)});

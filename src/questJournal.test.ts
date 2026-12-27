@@ -7,7 +7,7 @@ const newPlayer=(name:string)=>createPlayer({name,portrait:0,house:'aster',origi
 const grown=():Player=>{const p=newPlayer('Dziennik');Object.assign(p,{time:200,stage:10,location:'court'});return p};
 const finished=()=>{const p=grown();p.quests=Object.fromEntries(QUESTS.map((q,i)=>[q.id,{step:null,choices:[],started:1,ending:q.endings[0].id,day:1+i%9}]));return p};
 test('rejestr obejmuje dokładnie wszystkie questy, a każda kategoria coś zawiera',()=>{
- expect(QUESTS).toHaveLength(144);expect(allCategorised()).toBe(true);
+ expect(QUESTS).toHaveLength(159);expect(allCategorised()).toBe(true);
  for(const c of Object.keys(CATEGORIES) as Category[])expect(QUESTS.some(q=>categoryOf(q)===c),c).toBe(true);
 });
 test('dużo spraw w jednym miejscu: trzy od razu, reszta w całości pod przyciskiem',()=>{
@@ -39,9 +39,9 @@ test('ukończony, ukryty i usunięty quest traci śledzenie bez wpływu na zapis
 });
 test('dziennik: brak rozpoczętych, wszystkie ukończone i filtr kategorii',()=>{
  const p=grown();expect(journal(p,{status:'active',category:'all'})).toEqual([]);
- const f=finished(),all=journal(f,{status:'finished',category:'all'});expect(all).toHaveLength(144);expect(journal(f,{status:'available',category:'all'})).toEqual([]);
+ const f=finished(),all=journal(f,{status:'finished',category:'all'});expect(all).toHaveLength(159);expect(journal(f,{status:'available',category:'all'})).toEqual([]);
  const days=all.map(q=>f.quests![q.id].day!);expect(days).toEqual([...days].sort((a,b)=>b-a));
- expect((Object.keys(CATEGORIES) as Category[]).reduce((n,c)=>n+countBy(f,'finished',c),0)).toBe(144);
+ expect((Object.keys(CATEGORIES) as Category[]).reduce((n,c)=>n+countBy(f,'finished',c),0)).toBe(159);
 });
 test('dziennik nie wymienia questów, których postać jeszcze nie zna',()=>{
  const p=newPlayer('Nowa'),listed=(['active','available','finished'] as const).flatMap(status=>journal(p,{status,category:'all'}));
