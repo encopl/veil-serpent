@@ -85,5 +85,13 @@
 | 79 | 1.2.0-beta: dokończ rozdział VIII | Nagłówek zmienia się na „Rok IV · Po ostatnim słowie” |
 | 80 | 1.2.0-beta: wyrusz w październiku na „O jeden bochenek za dużo” | Pamiątka trafia do Plecaka |
 | 81 | 1.2.0-beta: powtórz punkty 76–80 w trybie samolotowym | Wszystko działa bez sieci |
+| 82 | 1.3.0-beta: po rozdziale VIII i czerwcu zakończ czwarty rok | Trzy sceny wakacji, potem „Rok V · Wrzesień” i kopia postaci na liście |
+| 83 | 1.3.0-beta: Wielka Sala, wydarzenie „Kufer pod sufitem” | Jasper przedstawia Posy Tuft |
+| 84 | 1.3.0-beta: zacznij „Rozdział IX: Wypalone miejsce”, dokonaj wyboru, zamknij grę i wróć | Wybór został, widać następną scenę |
+| 85 | 1.3.0-beta: dokończ rozdział IX i poczekaj do lutego | W Wielkiej Sali pojawia się rozdział X |
+| 86 | 1.3.0-beta: dokończ rozdział X | Nagłówek zmienia się na „Rok V · Pełny gobelin” |
+| 87 | 1.3.0-beta: Szkoła → Egzaminy | Cztery świadectwa, każde się rozwija |
+| 88 | 1.3.0-beta: w lutym zacznij turniej | Pierwszym rywalem jest Percy, w finale czeka Flitwick |
+| 89 | 1.3.0-beta: powtórz punkty 82–87 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

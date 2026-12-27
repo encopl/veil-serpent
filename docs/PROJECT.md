@@ -223,3 +223,15 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Kto pisał do Dracona bez podpisu, pozostaje nierozstrzygnięte.** Quest „Miejsce przy stole” dotyczy jego ojca i tej sprawy nie dotyka.
 - **Wieku Osmunda nie podaje się w latach.** Wakacyjny tekst „trzysta lat siedział” zmieniono na „kilkaset lat”, bo nie zgadzał się z opowieścią Nicka.
 - **Zakończenia rozdziału VIII domykają opowieść o Głosie.** Piąty rok potrzebowałby nowego tematu.
+
+## 23. Decyzje 1.3.0: piąty rok szkolny i ciotka Malfoyów
+
+- **Enco wybrał 27 grudnia 2026, że do Dracona pisała zapomniana ciotka Malfoyów.** Punkt z sekcji 22 o nierozstrzygniętym nadawcy jest przez to nieaktualny.
+- **Kanon:** Letycja Malfoy jest siostrą Lucjusza. Mając szesnaście lat, posadziła przy świątecznym stole koleżankę, której rodzina nie chciała tam widzieć. Wypalono ją z gobelinu, a czar zabrał jej imię i pamięć o niej. Mieszka na wysepce na jeziorze, widocznej siedem minut przed świtem, co jedenaście dni.
+- **Skąd dawne ślady:** szara sowa lata z wysepki. Piąty list z drugiego roku to stary list Narcyzy, a na poduszkę Dracona zaniósł go Zgredek. Niedokończona pierwsza litera to L.
+- **Pogróżki z pierwszego roku** pisał Klemens Thrale, sekretarz Rady Nadzorczej. Podglądał listy ciotki i naśladował ją. Bał się, że pod wieżą znaleziono jego protokół.
+- **Lucjusz pamięta siostrę**, bo świadek musi pamiętać. Czar pęka, gdy z własnej woli wypowie jej imię.
+- **Imię Letycja pada dopiero w rozdziale X.** Test pilnuje, żeby wcześniejsze teksty go nie zdradzały.
+- **W zakończeniu `own` ciotka nazywa się Ada**, po tamtej koleżance. W `stitch` imię nie pada, a w `leash` znika z wysepką.
+- **Zakończenia rozdziału X domykają historię listów Dracona.** Szósty rok wymaga nowego tematu i słowa Enco.
+- **SUM-y to zwykłe egzaminy silnika** z nowymi pytaniami. Zasady ocen się nie zmieniły.
