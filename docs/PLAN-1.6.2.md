@@ -1,6 +1,6 @@
 # Projekt 1.6.2: Wybory i konsekwencje
 
-**Stan: czeka na decyzję Enco.** W kodzie gry nic jeszcze nie zmieniono. Punkt odniesienia: 1.6.1-beta.1. Dokument zdradza fabułę.
+**Stan: zatwierdzony w całości przez Enco 27 grudnia 2026.** Punkt odniesienia: 1.6.1-beta.1. Dokument zdradza fabułę.
 
 ## 0. W skrócie
 
