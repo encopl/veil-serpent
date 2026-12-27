@@ -19,7 +19,9 @@ export function LegacyPanel({p}:{p:Player}){
 export function ChronicleScreen({p}:{p:Player}){
  const c=chronicle(p);if(!c)return null;const years=[...new Set(c.pages.map(x=>x.year))];
  return <article className={'chronicle '+c.tone}><header><span className="eyebrow">KRONIKA SIEDMIU LAT</span><h2>{p.name}</h2><p className="chronicle-title">{c.title}</p><div className="legacy-stats"><Stat label="Potęga" value={c.might} of={100}/><Stat label="Sojusznicy" value={c.allies} of={ALLY_IDS.length}/><Stat label="Cień" value={c.shadow}/></div></header>
-  {years.map(y=><section key={y}><h3>Rok {ROMAN[y as SchoolYear]}</h3>{c.pages.filter(x=>x.year===y).map(x=><p key={x.title}><b>{x.title}.</b> {x.text}</p>)}</section>)}
+  <section className="epilogue"><h3>Co było dalej</h3>{c.epilogue.map(x=><div key={x.title}><h4>{x.title}</h4>{x.text.split('\n').map(t=><p key={t}>{t}</p>)}</div>)}</section>
   <section><h3>Co się z nimi stało</h3><ul className="fates">{c.people.map(x=><li key={x.name} className={x.by?'by':''}><b>{x.name}</b><span>{x.text}</span></li>)}</ul></section>
+  <section><h3>Siedem lat</h3><p className="chronicle-lens">{c.lens}</p></section>
+  {years.map(y=><details className="chronicle-year" key={y} open={y===7}><summary>Rok {ROMAN[y as SchoolYear]}</summary><section>{c.pages.filter(x=>x.year===y).map(x=><p key={x.title}><b>{x.title}.</b> {x.text}</p>)}{c.notes[y]&&<p className="chronicle-note">{c.notes[y]}</p>}</section></details>)}
   <p className="chronicle-last">{c.last}</p></article>;
 }
