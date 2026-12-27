@@ -1,0 +1,48 @@
+import {describe,expect,it} from 'vitest';
+import {BONDS,bondOf} from './bonds';
+import {chronicle} from './chronicle';
+import {battle,beginCombat} from './combat';
+import {createPlayer,validateSave,type Player} from './engine';
+import {ALLIES,ALLY_IDS,alliesOf,bond,helpers,isAlly,legacyNeeds,mendable,shadowOf,type AllyId} from './legacy';
+import {QUESTS,questBlocked,questOf} from './quests';
+import {REACTIONS} from './reactions';
+import {changeRelation,type Acquaintance} from './social';
+import {placeShut,tripsNow} from './travel';
+import {seventh,sixth} from '../tests/questPlayer';
+const done=(ending:string)=>({step:null,choices:[],ending,started:1,day:1});
+const hero=(quests:Record<string,string>={}):Player=>{const p=seventh(createPlayer({name:'Rowan Ashford',portrait:0,house:'aster',origin:'ordinary',wand:'ash',trait:'mind'}),200);p.quests=Object.fromEntries(Object.entries(quests).map(([k,v])=>[k,done(v)]));return p};
+const trust=(p:Player,n:number,...who:Acquaintance[])=>{for(const w of who)changeRelation(p,w,'trust',n);return p};
+const flags=(p:Player,...f:string[])=>{p.flags.push(...f);return p};
+describe('1.6.2 pamięć czynów',()=>{
+ it('każdy klucz wskazuje istniejące zakończenie, a każda flaga ma źródło',()=>{const text=JSON.stringify(QUESTS),known=['reputation','knot-done','knot-kept','enc:sentinel:peace','q-y7-neville-lost','q-y7-voice-lost'];
+  const check=(k:string,at:string)=>{const [q,e]=k.split('/');if(e)expect(questOf(q)?.endings.some(x=>x.id===e),at+' '+k).toBe(true);else expect(known.includes(k)||text.includes('"'+k+'"'),at+' '+k).toBe(true)};
+  for(const id of ALLY_IDS){for(const d of BONDS[id].shared)if(typeof d.of==='string')check(d.of,id);for(const h of BONDS[id].hurts){if(typeof h.of==='string')check(h.of,id);if(h.mend)check(h.mend,id)}}});
+ it('zdania są różne w obrębie osoby, krótkie i nie zdradzają płci gracza',()=>{for(const id of ALLY_IDS){const all=[...BONDS[id].shared,...BONDS[id].hurts].map(d=>d.text);expect(new Set(all).size,id).toBe(all.length);for(const t of all){expect(t.length,t).toBeLessThanOrEqual(110);expect(t).not.toMatch(/(łeś|łaś|łbyś|łabyś)(?![\p{L}])/u)}}});
+ it('sama sympatia nie wystarcza, a wspólne sprawy bez sympatii też nie',()=>{const liked=trust(hero(),30,'harry');expect(bond(liked,'harry').state).not.toBe('firm');expect(isAlly(liked,'harry')).toBe(false);
+  const shared=hero({courage:'open','y2-harry':'silver',ch6:'hour','y4-practice':'trust'});expect(isAlly(shared,'harry')).toBe(false);expect(isAlly(trust(shared,14,'harry'),'harry')).toBe(true)});
+ it('jedna miła rozmowa nie zamyka krzywdy, prawda z czynem owszem, a farmienie zaufania nic nie daje',()=>{const p=trust(hero({ch8:'owned',courage:'open',ch3:'friends','v6-neville-trust':'lead','y4-doors':'coats'}),14,'mira');expect(bond(p,'neville').state).toBe('neutral');expect(mendable(p,'neville')).toBe(true);
+  expect(isAlly(flags(structuredClone(p),'q-y7-neville-came'),'neville')).toBe(false);expect(isAlly(trust(structuredClone(p),200,'mira'),'neville')).toBe(false);
+  const mended=flags(structuredClone(p),'q-y7-neville-came','q-y7-neville-mend');expect(isAlly(mended,'neville')).toBe(true);expect(bond(mended,'neville').healed.length).toBe(1);
+  const only=flags(structuredClone(p),'q-y7-voice-mend');expect(bond(only,'neville').state).toBe('conditional');expect(isAlly(only,'neville')).toBe(false)});
+ it('Hermiona nie wybacza wymazania Rhysa, a paktu nie zmywa dawna naprawa',()=>{const p=flags(trust(hero({ch12:'blank'}),40,'hermione'),'q-y7-hermione-came','q-y7-hermione-mend','q-y7-rhys-mend');expect(isAlly(p,'hermione')).toBe(false);expect(mendable(p,'hermione')).toBe(false);
+  const pact=flags(trust(hero({ch13:'pact'}),40,'harry'),'q-y7-harry-came','q-y7-harry-mend');expect(isAlly(pact,'harry')).toBe(false);expect(isAlly(flags(pact,'q-ch14-double'),'harry')).toBe(true)});
+ it('ta sama decyzja zbliża jedną osobę, a oddala drugą',()=>{const pair=(q:string,a:string,b:string,x:AllyId,y:AllyId,before:Record<string,string>={})=>{const s=(e:string,id:AllyId)=>bond(hero({...before,[q]:e}),id).score;expect(s(a,x),q).toBeGreaterThan(s(b,x));expect(s(a,y),q).toBeLessThan(s(b,y))};
+  pair('y3-burn','week','told','weasleys','hermione');pair('y5-ticket','go','stay','neville','harry');pair('y6-letters','write','thursday','neville','harry',{'y5-ticket':'go'});
+  const owl=(e:string)=>hero({'y2-promise':'given','y4-owl':e});expect(bond(owl('silence'),'draco').score).toBeGreaterThan(bond(owl('told'),'draco').score);expect(bond(owl('silence'),'harry').score).toBeLessThan(bond(owl('told'),'harry').score)});
+ it('każda ciężka krzywda ma drogę naprawy w roku VII albo jest jawnie nieodwracalna',()=>{for(const id of ALLY_IDS)for(const h of BONDS[id].hurts.filter(h=>h.weight>=2&&!h.forever&&typeof h.of==='string'&&h.of.includes('/'))){const [q,e]=(h.of as string).split('/'),own=questOf(ALLIES[id].quest)!,p=hero({[q]:e});const way=!!h.mend||own.steps[0].choices.some(c=>c.next==='s-later'&&JSON.stringify(c.need??{}).includes('"hurt":"'+id+'"'));expect(way,id+' '+h.of).toBe(true);expect(bond(p,id).open.map(x=>x.text),id).toContain(h.text)}});
+ it('naprawa wymaga miesiąca szkolnego przerwy, a koszt widać przed wyborem',()=>{let n=0;for(const q of QUESTS)for(const s of q.steps.filter(s=>s.id==='s-later')){n++;expect(s.wait,q.id).toBe(7);const mend=s.choices.filter(c=>c.effects?.flags?.some(f=>f.endsWith('-mend')));expect(mend,q.id).toHaveLength(1);expect(mend[0].desc,q.id).toMatch(/^Koszt: /);expect(mend[0].effects!.points!,q.id).toBeLessThan(0);
+   const p=hero();p.quests![q.id]={step:s.id,choices:['s1:0'],started:Math.floor(p.time/4)+1,day:Math.floor(p.time/4)+1};p.location=s.location;expect(questBlocked(p,'q:'+q.id+':s-later:0'),q.id).toMatch(/Dalszy ciąg za 7 dni/)}expect(n).toBe(11)});
+});
+describe('1.6.2 zgodność z dawnymi zapisami',()=>{
+ it('finał rozstrzygnięty wcześniej zachowuje sojuszników i kronikę, nowy liczy czyny',()=>{const p=trust(hero({ch14:'dawn',ch10:'name',ch12:'chair','y5-ticket':'stay'}),14,'mira','harry');expect(isAlly(p,'neville')).toBe(true);expect(isAlly(p,'aunt')).toBe(true);const old=chronicle(p)!;const fresh=chronicle(flags(structuredClone(p),'q-ch14-remembered'))!;expect(fresh.allies).toBeLessThan(old.allies);
+  const gone=fresh.people.find(x=>x.name==='Neville')!;expect(gone.by).toBe(false);expect(gone.text).toContain('Bilet do Irlandii');expect(old.people.map(x=>x.text).join()).not.toContain('Bilet do Irlandii')});
+ it('sojusz z siódmego roku wersji 1.6.1 zostaje mimo dawnych krzywd, a wszystkie finały niosą znacznik',()=>{for(const id of ALLY_IDS)expect(isAlly(flags(hero({ch8:'owned',ch12:'blank'}),'q-'+ALLIES[id].quest+'-ally'),id),id).toBe(true);for(const e of questOf('ch14')!.endings)expect(e.effects?.flags,e.id).toContain('q-ch14-remembered')});
+ it('walka zaczęta w starej wersji kończy się z dawnym składem, nowa zapamiętuje swój',()=>{const p=trust(hero(),14,'mira','harry');beginCombat(p,'voldemort');expect(p.combat!.allies).toEqual(alliesOf(p));expect(validateSave(JSON.parse(JSON.stringify(p)))).toBe(true);const old=structuredClone(p);delete old.combat!.allies;expect(helpers(old)).toContain('neville');expect(helpers(p)).not.toContain('neville');const bad=structuredClone(p);bad.combat!.allies=['kto' as never];expect(validateSave(bad)).toBe(false)});
+ it('odczyt niczego nie zapisuje',()=>{const p=hero({ch8:'owned'}),was=JSON.stringify(p);for(const id of ALLY_IDS){bondOf(p,id,ALLIES[id].quest);mendable(p,id)}alliesOf(p);expect(JSON.stringify(p)).toBe(was)});
+});
+describe('1.6.2 skutki',()=>{
+ it('legenda wymaga potęgi 80 i cienia najwyżej 3',()=>{const c=questOf('ch14')!.steps.flatMap(s=>s.choices).find(c=>c.next==='end:legend')!;expect(c.need?.legacy).toEqual({might:80,shadowMax:3});const dark=hero({ch6:'master',ch8:'owned',ch10:'leash',ch12:'blank'});expect(shadowOf(dark)).toHaveLength(4);expect(legacyNeeds(dark,c.need!.legacy!).find(x=>x.text.startsWith('cień'))!.ok).toBe(false)});
+ it('kto wziął winę na siebie, nie wychodzi do końca szóstego roku',()=>{const base=createPlayer({name:'Rowan Ashford',portrait:0,house:'aster',origin:'ordinary',wand:'ash',trait:'mind'}),p=sixth(base,33);p.flags.push('permit-home','q-y6-oath-ban');p.time+=0;expect(placeShut(p,'village')).toMatch(/Zakaz wyjść/);expect(tripsNow(p)).toEqual([]);const next=seventh(p,5*4);next.time=next.years!.start+6*4-4;expect(placeShut(next,'village')??'').not.toMatch(/Zakaz/)});
+ it('przeciwnicy stoją pod ścianą, ale nie zmieniają walki',()=>{const p=hero({ch6:'master',ch8:'owned',ch12:'blank',ch10:'leash'});p.level=24;p.spells={ward:80} as Player['spells'];beginCombat(p,'voldemort');p.combat!.turn=3;const n=battle(p,'ward');expect(n.combat!.log.join(' ')).toMatch(/nie rusza się z miejsca/)});
+ it('nowe questy mają reakcję na każde zakończenie albo wracają w pamięci sojuszników',()=>{const seen=new Set(Object.values(REACTIONS).flatMap(r=>Object.keys(r)));for(const id of ['y2-promise','y3-burn','y4-owl','y4-keys','y5-ticket','y6-letters','y6-oath','y7-return'])for(const e of questOf(id)!.endings)expect(seen.has(id+'/'+e.id),id+'/'+e.id).toBe(true)});
+});

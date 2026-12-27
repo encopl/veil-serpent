@@ -17,7 +17,7 @@ await page.getByText('WAKACJE · 2/3').waitFor();await page.locator('.aside img'
 await page.getByText('Zaczynasz siódmy rok',{exact:false}).waitFor();await page.getByText('Rozdział XIII · Kto gasi świece').waitFor();await shot('return');await button('Rozumiem').click();
 // Pierwsze wydarzenie roku i panel dziedzictwa.
 await page.getByText('Świeca numer sto jeden').first().scrollIntoViewIfNeeded();await shot('candle');await button(/Zapytaj, dlaczego je liczy/).click();await page.getByText('Bo kiedy przestaje się liczyć',{exact:false}).waitFor();await button('Rozumiem').click();await reopen();
-await page.getByText('Dziedzictwo siedmiu lat').click();await page.getByText('Staną obok Ciebie').scrollIntoViewIfNeeded();await shot('legacy');
+await page.getByText('Dziedzictwo: kto przyjdzie').click();await page.getByText('Staną obok Ciebie').scrollIntoViewIfNeeded();await shot('legacy');
 // Rozdział XIII zaczyna się pierwszego dnia, a wybór przetrwa ponowne otwarcie gry.
 const first=page.locator('.quest',{hasText:'Kto gasi świece'}).first();await first.locator('summary').click();await first.scrollIntoViewIfNeeded();await shot('chapter13');await first.locator('.choice:not([disabled])').first().click();await button('Rozumiem').click();await reopen();
 await page.getByRole('button',{name:'Otwórz plan szkolny'}).click();await page.getByText('ROK VII',{exact:false}).first().waitFor();for(const t of ['Plan','Przedmioty','Egzaminy','Puchar']){await page.getByRole('tab',{name:t}).click();await shot('tab-'+t)}
