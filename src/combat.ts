@@ -13,7 +13,8 @@ import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} fr
 import {takeReady,wears} from './craft';
 import {ALLIES,alliesOf,shadowOf} from './legacy';
 import {yearOf,type SchoolYear} from './year';
-import {combatReady,hasTalent,mendPower} from './talents';
+import {combatReady,hasTalent,mendPower,treeOf} from './talents';
+import type {SpecId} from './specializations';
 import {mark,markHit,markWound,validateTally,type DuelRecord,type Tally} from './duelReview';
 export type {Intent} from './enemies';
 export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean;log:string[];kind:EnemyId;
@@ -53,9 +54,19 @@ export function sentinelPhase(c:Combat){return c.hp>step1(c)?0:c.hp>step2(c)?1:2
 const BOSSES:readonly EnemyId[]=['sentinel','voldemort'];
 export const bossPhase=(c:Combat)=>BOSSES.includes(c.kind)?sentinelPhase(c):-1;
 export const sentinelAspect=(c:Combat)=>c.turn%2?'Żar':'Szron';
+/** Ścieżka, która ułatwia dane zaawansowane zaklęcie. */
+const PATH:Partial<Record<SpellId,SpecId>>={bombarda:'duelist',confringo:'duelist',everte:'duelist',expulso:'duelist',baubillious:'duelist',defodio:'transmuter',solem:'scholar',veil:'dark'};
+/** Od 1.6.0 zaawansowana magia bojowa potrzebuje zebranej koncentracji. Bez niej działa słabiej, ale nigdy nie jest zablokowana. */
+export const THIN=.75,TIRED_COST=2;
+const heavy=(k:string)=>isAttack(k)&&SPELLS[k as SpellId].cost>=9;
+export function focusNeed(p:Player,k:SpellId){
+ if(p.combat?.rules!==2||!heavy(k))return 0;const spec=PATH[k],eased=(p.spells[k]??0)>=75||(!!spec&&treeOf(spec).filter(t=>hasTalent(p,t)).length>=2);return Math.max(0,(SPELLS[k].cost>=11?2:1)-(eased?1:0));
+}
+/** Trzecie zaawansowane zaklęcie w pięciu ruchach męczy. */
+export const tired=(p:Player)=>p.combat?.rules===2&&(p.combat.trail??[]).slice(0,4).filter(heavy).length>=2;
 export function spellCost(p:Player,k:SpellId){
  if(p.combat&&hasTalent(p,'synthesis')&&!p.combat.once?.includes('synthesis'))return 0;
- return SPELLS[k].cost+(p.combat?.me?.unfocus?2:0);
+ return SPELLS[k].cost+(p.combat?.me?.unfocus?2:0)+(heavy(k)&&tired(p)?TIRED_COST:0);
 }
 /** Powód, dla którego ruch jest niedostępny, albo null. Wspólne źródło dla silnika i UI. */
 export function moveBlocked(p:Player,a:BattleAction):string|null{
@@ -160,7 +171,7 @@ function hurt(c:Combat,n:number){
  const floor=BOSSES.includes(c.kind)?(c.hp>step1(c)?step1(c):c.hp>step2(c)?step2(c):0):0;c.hp=clamp(c.hp-n,floor,c.max);
 }
 function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=>boolean,say:(t:string)=>void){
- const has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,at=q.attrs;
+ const has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,at=q.attrs,need=focusNeed(q,a),thin=need>c.focus!;
  const cost=spellCost(q,a),missing=Math.max(0,cost-q.mana);q.mana=Math.max(0,q.mana-cost);if(missing){q.hp-=missing*2;say('Płacisz krwią: '+missing*2+' PŻ.')}
  if(has('synthesis')&&!once.includes('synthesis'))once.push('synthesis');
  const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,lord=c.kind==='voldemort'?sentinelPhase(c):-1,wait=expected(c,a),foreseen=adapted(c,a);if(q.spells[a]!==undefined)q.spells[a]=clamp(q.spells[a]+6,0,100);
@@ -221,6 +232,7 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  if(damage>0){
   const tag=SPELL_TAG[a],full=c.focus===MAX_FOCUS;
   if(has('rhythm')&&c.last&&c.last!==a)damage+=3;if(c.empowered){damage*=2;c.empowered=false}if(full){damage*=1.5;c.focus=0;mark(c,'full');say('Pełna koncentracja!')}
+  else if(need){if(thin){damage*=THIN;mark(c,'thin');say('Bez koncentracji czar wychodzi słabiej.')}c.focus=Math.max(0,c.focus!-need)}
   if(phase===2){const hot=sentinelAspect(c)==='Żar';damage*=(hot?tag==='water'||tag==='ice':tag==='fire')?has('insight')?2.6:2:.5;if(hot&&tag==='water')damage+=4}
   else if(a!=='riddikulus'&&tag){if(e.weak.includes(tag)){damage*=has('insight')?1.9:1.5;mark(c,'weak')}if(e.resist.includes(tag)){damage*=c.kind==='boggart'?.3:.5;mark(c,'resist')}}
   if(lord===1&&c.history!.includes(a)){damage*=.34;say('Zna już to zaklęcie na pamięć.')}if(lord===2)damage*=1.25;
@@ -254,7 +266,7 @@ function enemyTurn(q:Player,c:Combat,a:BattleAction,turn:Turn,fresh:Status[],say
  if(c.intent==='close')c.far=false;
  if(turn.barrier){say('Bariera zatrzymuje cały atak.');return}
  if(turn.dodge){const clean=c.intent!=='charge'||!!foe.slow;hit=clean?0:Math.floor(hit/2);if(clean&&!me.unfocus)c.focus=Math.min(MAX_FOCUS,c.focus!+1);if(clean&&attack>0)mark(c,'dodge');say(clean?'Unikasz ataku.':'Unikasz najgorszego.')}
- hit=Math.max(0,hit-turn.shield);if(!turn.dodge&&attack>=6){if(!hit){mark(c,'block');if(c.intent==='charge'&&tires(c)&&!foe.open){foe.open=2;say(e.name+': odsłonięcie po zatrzymanym impulsie.')}}else if(c.intent==='charge'&&turn.shield*2<attack)mark(c,'raw')}
+ hit=Math.max(0,hit-turn.shield);if(!turn.dodge&&attack>=6){if(!hit){mark(c,'block');if(c.intent==='charge'&&c.rules===2&&!me.unfocus)c.focus=Math.min(MAX_FOCUS,c.focus!+1);if(c.intent==='charge'&&tires(c)&&!foe.open){foe.open=2;say(e.name+': odsłonięcie po zatrzymanym impulsie.')}}else if(c.intent==='charge'&&turn.shield*2<attack)mark(c,'raw')}
  if(c.intent!=='guard')c.hits=(c.hits??0)+1;
  q.hp=clamp(q.hp-hit,0,maxHP(q));markWound(c,c.intent,hit);if(hit&&c.rules===2)c.landed=true;if(hit>=10&&c.focus)c.focus--;
  say(attack===0&&e.melee&&c.far?e.name+' nie dosięga.':'Przeciwnik zadaje '+hit+' obrażeń.');

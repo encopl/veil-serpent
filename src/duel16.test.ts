@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import golden from '../tests/fixtures/duels-1.5.0.json';
 import {act,validateSave,type Player} from './engine';
-import {battle,beginCombat,moveBlocked,usableSpells,type BattleAction,type Combat} from './combat';
+import {battle,beginCombat,focusNeed,spellCost,tired,moveBlocked,usableSpells,type BattleAction,type Combat} from './combat';
 import {ENEMIES,ENEMY_IDS,type EnemyId} from './enemies';
 import {SPELLS,type SpellId} from './data';
 import {habit,isAttack,lessons,PLAN_TURNS} from './duelAdapt';
@@ -68,4 +68,11 @@ describe('1.6 adaptacja',()=>{
   const gain=(k:SpellId)=>{const f=(open:boolean)=>400-battle(ready('cedric',{...big,focus:2,intent:'strike',foe:open?{open:1}:{}}),k).combat!.hp;return f(true)/f(false)};expect(gain('diffindo')).toBeGreaterThan(gain('bombarda'));
  });
  it('odrzuca uszkodzone nowe pola',()=>{for(const bad of [{plan:{id:'x',left:1}},{plan:{id:'ready',left:2}},{plan:{id:'breach',left:9}},{breath:99},{trail:['x']},{trail:Array(7).fill('ward')},{rules:3},{wait:-1}])expect(validateSave({...ready('cato'),combat:{...ready('cato').combat,...bad}})).toBe(false)});
+});
+describe('1.6 koncentracja',()=>{
+ it('proste i obronne zaklęcia nie wymagają koncentracji, mocne tak',()=>{const p=ready('cedric');for(const k of all)if(SPELLS[k].category!=='Magia zakazana'&&(SPELLS[k].cost<9||!isAttack(k)))expect(focusNeed(p,k),k).toBe(0);expect(focusNeed(p,'bombarda')).toBe(1);expect(focusNeed(p,'baubillious')).toBe(2);
+  p.spells.bombarda=75;p.spells.baubillious=75;expect(focusNeed(p,'bombarda')).toBe(0);expect(focusNeed(p,'baubillious')).toBe(1);p.path={talents:['first-move','riposte','rhythm']};expect(focusNeed(p,'baubillious')).toBe(1);p.spells.baubillious=40;expect(focusNeed(p,'baubillious')).toBe(1)});
+ it('brak koncentracji osłabia czar do 75%, ale go nie blokuje',()=>{const f=(focus:number)=>battle(ready('cedric',{...big,focus,intent:'strike'}),'bombarda').combat!;expect(f(0).hp).toBeGreaterThan(f(1).hp);expect(400-f(0).hp).toBeGreaterThanOrEqual(Math.floor((400-f(1).hp)*.75)-1);expect(f(1).tally!.n.thin).toBeUndefined();expect(f(0).tally!.n.thin).toBe(1)});
+ it('trzecie mocne zaklęcie z rzędu męczy, a stara walka nie zna tej zasady',()=>{const p=ready('cedric',{trail:['bombarda','spark','expulso']});expect(tired(p)).toBe(true);expect(spellCost(p,'bombarda')).toBe(SPELLS.bombarda.cost+2);expect(spellCost(p,'spark')).toBe(SPELLS.spark.cost);delete p.combat!.rules;expect(tired(p)).toBe(false);expect(focusNeed(p,'bombarda')).toBe(0)});
+ it('gracz ma ruch w każdej sytuacji, także bez energii i ze zmęczeniem',()=>{const p={...ready('moody',{trail:['bombarda','expulso'],focus:0}),mana:0};expect(moveBlocked(p,'focus')).toBeNull();expect(battle(p,'focus')).not.toBe(p)});
 });
