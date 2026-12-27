@@ -4,7 +4,7 @@ import type {Relation} from './engine';
 import type {PotionId} from './craft';
 import type {Acquaintance} from './social';
 export type OrderEffects={rel?:readonly (readonly [Acquaintance,keyof Relation,number])[];moral?:readonly (readonly [Moral,number])[]};
-export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2|3|4|5|6;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
+export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2|3|4|5|6|7;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
 export const ORDERS=[
  {id:'ron-tonic',who:'ron',title:'Trening bez śniadania',monthFrom:0,potion:'tonic',n:1,pay:7,
   text:'Ron zaspał na śniadanie, a za godzinę ma latać. „Mam siedem sykli i pół kanapki. Kanapki nie oddam”.',
@@ -178,6 +178,23 @@ export const ORDERS=[
  {id:'y6-dumbledore-vigor',who:'dumbledore',title:'Przed finałem',year:6,monthFrom:7,potion:'vigor',n:1,pay:30,
   text:'„Mam pewien występ na dziedzińcu”, mówi Dumbledore i ogląda swoje kolana jak dawnych znajomych. „Nie zdradzę, z kim. Chciałbym jedynie, żeby przeciwnik nie musiał mi pomagać wstać po ukłonie”.',
   paid:{result:'Dumbledore płaci monetą, której już nie biją, i drugą, prawdziwą. Wieczorem widać przez okno, jak na pustym dziedzińcu ćwiczy ukłony. Przy ósmym wychodzi mu piruet. Rozgląda się, czy ktoś widział.',rel:[['dumbledore','respect',2]]},
-  gift:{label:'Poćwiczcie ukłony razem',result:'„Z pleców, nie z szyi”, poprawiasz go, a on słucha. Kłaniacie się sobie nawzajem trzydzieści razy, coraz niżej, dopóki oboje nie zostajecie na dole i nie macie jak wstać ze śmiechu. Pomaga Wam McGonagall. Bez komentarza.',rel:[['dumbledore','trust',3]],moral:[['loyalty',1]]}}
+  gift:{label:'Poćwiczcie ukłony razem',result:'„Z pleców, nie z szyi”, poprawiasz go, a on słucha. Kłaniacie się sobie nawzajem trzydzieści razy, coraz niżej, dopóki oboje nie zostajecie na dole i nie macie jak wstać ze śmiechu. Pomaga Wam McGonagall. Bez komentarza.',rel:[['dumbledore','trust',3]],moral:[['loyalty',1]]}},
+ // Siódmy rok.
+ {id:'y7-cho-wit',who:'cho',title:'Program od pierwszej do trzeciej',year:7,monthFrom:0,potion:'wit',n:1,pay:28,
+  text:'Cho nadaje nocą z komórki pod schodami, bo tam jest dobry pogłos. „O drugiej kończą mi się zdania”, przyznaje. „A wtedy ludzie słyszą ciszę i myślą, że ona coś mówi. Masz coś na zdania?”',
+  paid:{result:'Cho płaci i tej nocy opowiada przez dwie godziny o jednym guziku. Rano sowy przynoszą czterdzieści listów. W każdym jest guzik.',rel:[['cho','respect',2]]},
+  gift:{label:'Zostań w studiu i odpowiadaj z nią',result:'Siedzicie kolano w kolano przy jednym mikrofonie. O trzeciej siedem ktoś pyta na antenie: „Czy ktoś tam jest?”. „Tak”, mówicie jednocześnie. Eliksir stoi zamknięty. Nie był potrzebny.',rel:[['cho','trust',3]],moral:[['compassion',1]]}},
+ {id:'y7-ginny-vigor',who:'ginny',title:'Trening o świcie',year:7,monthFrom:2,potion:'vigor',n:1,pay:28,
+  text:'„Drużyna nie śpi”, mówi Ginny. „Wczoraj pałkarz przeprosił tłuczek”. Trzyma się prosto, ale opiera o miotłę. „Potrzebuję, żeby rano ktoś stał na nogach. Najlepiej ja”.',
+  paid:{result:'Ginny płaci, pije i o świcie wyprowadza na boisko dwanaście ziewających duchów. O ósmej są już drużyną. O dziewiątej są nie do zniesienia.',rel:[['ginny','respect',2]]},
+  gift:{label:'Zamień trening na drzemkę',result:'Dwanaście osób śpi pokotem w szatni na stosie szalików, a kapitan pośrodku, z otwartymi ustami. Pilnujesz drzwi. Mecz w sobotę wygrywają różnicą dwustu punktów.',rel:[['ginny','trust',3]],moral:[['compassion',1]]}},
+ {id:'y7-harry-calm',who:'harry',title:'Sala z lustrem',year:7,monthFrom:4,potion:'calm',n:1,pay:30,
+  text:'Harry przysiada się i długo miesza herbatę, w której nie ma cukru. „Ten sen wraca co noc. Ktoś stoi tyłem i zaraz się odwróci. Chciałbym raz dośnić go do końca i się nie obudzić”.',
+  paid:{result:'Harry płaci i śpi do końca. Rano jest blady, ale spokojny. „Odwrócił się”, mówi. „Bał się bardziej niż ja. Nie wiedziałem, że to możliwe”.',rel:[['harry','respect',2]]},
+  gift:{label:'Posiedź przy nim do świtu',result:'O trzeciej siedem Harry siada na łóżku. „Jesteś”, mówi i kładzie się z powrotem. To cała rozmowa tej nocy. Fiolka stoi na parapecie i rano łapie pierwsze światło.',rel:[['harry','trust',3]],moral:[['loyalty',1]]}},
+ {id:'y7-hermione-tonic',who:'hermione',title:'Notatki na najgorszy dzień',year:7,monthFrom:6,potion:'tonic',n:2,pay:36,
+  text:'Hermiona kompletuje torbę. „Bandaże, mapa, zapasowe skarpety, lista imion wszystkich pierwszaków”. Skreśla. „Brakuje dwóch wzmacniających. Mam nadzieję, że się nie przydadzą. Mam bardzo dokładną nadzieję”.',
+  paid:{result:'Hermiona płaci, wkłada fiolki do osobnych skarpet i dopiero wtedy siada. „Teraz mogę się bać spokojnie”, mówi. Boi się przez kwadrans, z zegarkiem w ręku.',rel:[['hermione','respect',2]]},
+  gift:{label:'Dorzuć do torby coś niepraktycznego',result:'Wkładasz tam kolorową kredę i zdjęcie z balu. Hermiona patrzy na nie długo. „Tego nie miałam na liście”, mówi i dopisuje na samej górze. Podkreśla.',rel:[['hermione','trust',3]],moral:[['loyalty',1]]}}
 ] as const satisfies readonly Order[];
 export type OrderId=typeof ORDERS[number]['id'];

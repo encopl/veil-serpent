@@ -4,6 +4,7 @@ import {PRACTICAL_TWO,SECOND_YEAR,THEORY_TWO} from './secondYear';
 import {PRACTICAL_THREE,THEORY_THREE,THIRD_YEAR} from './thirdYear';
 import {FIFTH_YEAR,PRACTICAL_FIVE,THEORY_FIVE} from './fifthYear';
 import {PRACTICAL_SIX,SIXTH_YEAR,THEORY_SIX} from './sixthYear';
+import {PRACTICAL_SEVEN,SEVENTH_YEAR,THEORY_SEVEN} from './seventhYear';
 import {FOURTH_YEAR,PRACTICAL_FOUR,THEORY_FOUR} from './fourthYear';
 import type {SchoolYear} from './year';
 export const SUBJECT_IDS=['charms','defence','transfiguration','herbology','potions','history'] as const;
@@ -117,6 +118,6 @@ export const PRACTICAL_SETS:readonly (readonly Station[])[]=[[
   {text:'Uderzaj Stupefy do skutku',spell:'spark',base:5,result:'Większość czarów rozprysła się na osłonie.'}]}
 ]];
 /** Program, egzaminy i lekcje zależą od roku, a przedmioty, sale i plan tygodnia pozostają te same. */
-export const lessonsIn=(year:SchoolYear,s:SubjectId):readonly Lesson[]=>year===6?SIXTH_YEAR[s]:year===5?FIFTH_YEAR[s]:year===4?FOURTH_YEAR[s]:year===3?THIRD_YEAR[s]:year===2?SECOND_YEAR[s]:SUBJECTS[s].lessons;
-export const theorySets=(year:SchoolYear)=>year===6?THEORY_SIX:year===5?THEORY_FIVE:year===4?THEORY_FOUR:year===3?THEORY_THREE:year===2?THEORY_TWO:THEORY_SETS;
-export const practicalSets=(year:SchoolYear)=>year===6?PRACTICAL_SIX:year===5?PRACTICAL_FIVE:year===4?PRACTICAL_FOUR:year===3?PRACTICAL_THREE:year===2?PRACTICAL_TWO:PRACTICAL_SETS;
+export const lessonsIn=(year:SchoolYear,s:SubjectId):readonly Lesson[]=>year===7?SEVENTH_YEAR[s]:year===6?SIXTH_YEAR[s]:year===5?FIFTH_YEAR[s]:year===4?FOURTH_YEAR[s]:year===3?THIRD_YEAR[s]:year===2?SECOND_YEAR[s]:SUBJECTS[s].lessons;
+export const theorySets=(year:SchoolYear)=>year===7?THEORY_SEVEN:year===6?THEORY_SIX:year===5?THEORY_FIVE:year===4?THEORY_FOUR:year===3?THEORY_THREE:year===2?THEORY_TWO:THEORY_SETS;
+export const practicalSets=(year:SchoolYear)=>year===7?PRACTICAL_SEVEN:year===6?PRACTICAL_SIX:year===5?PRACTICAL_FIVE:year===4?PRACTICAL_FOUR:year===3?PRACTICAL_THREE:year===2?PRACTICAL_TWO:PRACTICAL_SETS;
