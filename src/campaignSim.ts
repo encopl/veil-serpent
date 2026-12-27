@@ -44,7 +44,7 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
  let p:Player=graduate??createPlayer({name:'Kampania '+house,portrait:0,house,origin:'ordinary',wand:'ash',trait:style.attr});
  const go=(a:string,at?:Player['location'])=>{const q=at?move(p,at):p,n=act(q,a);if(n===q)return false;time[kind(a)]+=n.time-p.time;p=n;if(!storyDay&&p.stage===10)storyDay=Math.floor(p.time/DAY)+1;check(p);return true};
  const repeat=(verb:'study'|'drill',s:SubjectId,at:Player['location'])=>{const a='school:'+verb+':'+s,ok=go(a+':'+CYCLE,at)||go(a,at);repeats+=+ok;return ok};
- const duel=()=>{if(p.combat)fights++;for(let i=0;p.combat&&i<80;i++)p=battle(p,thinking(p));if(p.combat)throw Error('walka bez końca: '+p.combat.kind)};
+ const duel=()=>{if(p.combat)fights++;for(let i=0;p.combat&&i<80;i++)p=battle(p,thinking(p));/* Kto zna tylko Lumos, bywa bezradny: poddaje się jak człowiek. */if(p.combat)p=battle(p,'flee');if(p.combat)throw Error('walka bez końca: '+p.combat.kind)};
  const story:readonly (readonly [string,Player['location']])[]=who?.story??[['welcome','hall'],['mira','library'],['open','court'],['report','crypt'],['negotiate','crypt'],['chapter2-start','crypt'],['council-truth','hall'],['house-virtue','dorm'],['investigate-open','library'],['utility-lesson','court'],['library-study','library'],['lesson','court'],['restore-register','crypt'],['show-register','crypt'],['chapter2-friend','crypt'],['chapter2-truth','crypt']];
  if(graduate){go('year:leave','hall');for(let i=0;p.summer;i++)go('year:pick:'+i+':'+i%3);if(yearOf(p)!==yearOf(graduate)+1)throw Error('bot nie przeszedł do następnego roku')}
  for(let guard=0;yearTime(p)<YEAR&&guard<6000;guard++){
