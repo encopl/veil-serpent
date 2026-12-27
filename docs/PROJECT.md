@@ -311,3 +311,17 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Dawne zapisy:** finał rozstrzygnięty przed 1.6.2 (bez flagi `q-ch14-remembered`) zachowuje sojuszników i kronikę. Sojusz zdobyty wcześniej w roku VII (`-ally`) zostaje na zawsze. Walka z Voldemortem zaczęta w starej wersji kończy się z dawnym składem.
 - **Osiem nowych krótkich questów** (`content/quests/pakiet-35.json`): `y2-promise`, `y3-burn`, `y4-owl`, `y4-keys`, `y5-ticket`, `y6-letters`, `y6-oath`, `y7-return`. Każdy stawia dwie osoby albo dwie wartości przeciw sobie i nie ma odpowiedzi dobrej dla wszystkich.
 - **Zakaz wyjść** po wzięciu winy na siebie w `y6-oath` zamyka Hogsmeade i wyprawy do końca roku VI.
+
+## 29. Żywa szkoła (1.7.0)
+
+- **Lekcję się wykonuje.** Każda z 210 lekcji ma własne zadanie w `src/tasks/year1…7.ts`, jedną z dziewięciu mechanik. `src/lessonTasks.ts` jest czysty: z zadania i listy wyborów liczy stan, więc zapis przechowuje tylko numery wyborów.
+- **Poprawna odpowiedź stoi w danych pierwsza.** Kolejność na ekranie miesza `displayOrder` dla każdej postaci osobno. Poprawna nie może być zwykle najdłuższa i pilnuje tego test.
+- **Wynik zadania:** wzorowo, częściowo albo nieudane. Najlepszy wynik jest taki jak przed 1.7.0, więc nauka nie przyspieszyła. Znany czar rozwiązuje jeden krok, raz na lekcję.
+- **Zasady nauczycieli:** Flitwick pozwala powtórzyć krok, u Lupina pierwszy odwrót nie jest błędem, McGonagall każe zapowiedzieć cel, Snape nie podpowiada, Sprout daje dodatkową obserwację, Binns pokazuje wyniki na końcu.
+- **Partnerzy:** Neville i Draco oraz Hermiona, Harry, Ron i Luna, o ile postać już ich zna.
+- **Ćwiczenia zaklęć** (`src/spellTasks.ts`): jedna decyzja, 3 albo 1 punkt praktyki. Zaliczenie to trzy próby, dwie muszą się udać. Po niepowodzeniu wraca się następnego dnia. **Progi, liczba sesji i poziomy się nie zmieniły.**
+- **Powtórki:** dwie pierwsze w roku z przedmiotu są zadaniem, dalej jest cykl do czterech pór. Zatrzymuje się przed lekcją, nowym miesiącem i sesją.
+- **Nauczyciele** (`src/errands.ts`, `src/mentors.ts`): konsultacja raz w miesiącu i 18 zadań. Rozwijają tylko **znane** zaklęcia i nigdy nie uczą nowych.
+- **Egzamin roczny:** teoria 45 odpowiedzi, 45 wiedza, 10 koncentracja; praktyka 90 stacje, 10 koncentracja. Koncentracja zależy od energii i zdrowia.
+- **SUM-y i OWUTEM-y** (`src/degrees.ts`): osobna ocena z przedmiotu, bez punktów domu i doświadczenia. SUM poprawia się do końca października roku VI, OWUTEM zdaje się z najwyżej trzech przedmiotów. Ocena P lub W (od 70) otwiera zadanie nauczyciela bez wymaganego zaufania. Nie zmienia to warunków zakończeń i nie zatrzymuje żadnego roku.
+- **Dawne zapisy:** lekcja, egzamin i ćwiczenia zaczęte przed 1.7.0 kończą się po staremu. Nowe pola są opcjonalne.

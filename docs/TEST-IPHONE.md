@@ -126,5 +126,15 @@
 | 120 | 1.6.2-beta: po naprawie krzywdy wróć do panelu | Przy zdaniu widać „To już naprawione” |
 | 121 | 1.6.2-beta: otwórz postać, która skończyła grę w starszej wersji | Kronika i liczba sojuszników są takie jak dawniej |
 | 122 | 1.6.2-beta: zamknij grę w trakcie oczekiwania na dalszy ciąg, włącz tryb samolotowy i otwórz ją ponownie | Czekanie trwa dalej, nic nie zginęło |
+| 123 | 1.7.0-beta: rok I, wejdź na lekcję i wybierz „Zrób to samodzielnie” | Zadanie w 2–4 krokach, a na końcu omówienie każdej decyzji |
+| 124 | 1.7.0-beta: zamknij grę w połowie zadania i wróć | To samo zadanie i ten sam krok |
+| 125 | 1.7.0-beta: otwórz lekcje z kilku przedmiotów | Zadania różnią się mechaniką; nic nie wymaga szybkiego klikania ani przeciągania |
+| 126 | 1.7.0-beta: w Magii zacznij ćwiczenia zaklęcia, a potem zaliczenie | Ćwiczenia to jedna decyzja, zaliczenie to trzy próby; po nieudanym można wrócić następnego dnia |
+| 127 | 1.7.0-beta: trzeci raz w roku powtórz ten sam przedmiot | Jest cykl do czterech pór jednym dotknięciem, zatrzymuje się przed lekcją |
+| 128 | 1.7.0-beta: Szkoła → Egzaminy z niską energią, potem po odpoczynku | Koncentracja jest pokazana przed wejściem i rośnie po odpoczynku |
+| 129 | 1.7.0-beta: rok V, od kwietnia: SUM z wybranego przedmiotu; rok VII: OWUTEM | Pytanie i stacja, osobna ocena; w roku VII można wybrać najwyżej trzy przedmioty |
+| 130 | 1.7.0-beta: Szkoła → Mentorzy, przy zaufaniu 4+ konsultacja, a przy wyższym zadanie od nauczyciela | Konsultacja omawia ostatni błąd, zadanie ma dwa kroki i drugi nie ma złej odpowiedzi |
+| 131 | 1.7.0-beta: otwórz postać ze starszej wersji zapisaną w połowie lekcji lub egzaminu | Lekcja i egzamin kończą się po staremu, oceny się nie zmieniły |
+| 132 | 1.7.0-beta: włącz większą czcionkę oraz tryb samolotowy i powtórz punkty 123 i 128 | Tekst mieści się na ekranie, wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

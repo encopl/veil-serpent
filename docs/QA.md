@@ -1,3 +1,12 @@
+# Raport QA 1.7.0-beta.1
+
+- TypeScript i build: PASS. Vitest: 1703 z 1703. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).
+- 17 ekranów szkoły w Chromium 430×932, także przy tekście powiększonym o połowę: nic nie wychodzi poza ekran, zero błędów JavaScript.
+- 32 pełne siedmioletnie przebiegi bez błędu, te same finały co w 1.6.2. Osiem dodatkowych z pomyłkami.
+- 32 gry ukończone w 1.6.2 zachowują sojuszników, cień i kronikę, a 224 zapisy z lutego są poprawne.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.7.0.md](RAPORT-1.7.0.md).
+
 # Raport QA 1.6.2-beta.1
 
 - TypeScript i build: PASS. Vitest: 1363 z 1363 w 36 plikach. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).
