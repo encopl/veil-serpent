@@ -48,7 +48,7 @@ const RIVALS:Partial<Record<EnemyId,Rival>>={
  malfoy:{style:'counter',sign:'Cierpliwie czeka na mocny czar. Ryzykuje dopiero, gdy przegrywa.',tell:'Draco uśmiecha się samym kącikiem ust.'},
  mcgonagall:{style:'controller',sign:'Po jej osłonie posadzka zaczyna łapać za buty.',follow:{guard:'curse',curse:'charge'},tell:'McGonagall unosi jeden palec.'},
  flitwick:{style:'tactician',sign:'Zmienia plan, zanim zdążysz się do niego przyzwyczaić.',tell:'Flitwick klaszcze: „Sprytne! Ale już wiem”.'},
- hagrid:{style:'defender',sign:'Długo się zasłania i bardzo się stara nie trafić za mocno.',follow:{guard:'strike'},tell:'Hagrid drapie się po brodzie.'},
+ hagrid:{style:'defender',sign:'Długo się zasłania, ale każdy cios zapowiada z daleka.',follow:{guard:'strike'},tell:'Hagrid drapie się po brodzie.'},
  sprout:{style:'controller',sign:'Najpierw pnącza, potem spokojne leczenie.',follow:{curse:'mend'},tell:'Sprout wbija łopatkę głębiej.'},
  snape:{style:'counter',sign:'Karze powtarzany rodzaj zaklęć i pośpiech.',tell:'Snape cedzi: „Przewidywalne”.'},
  dumbledore:{style:'tactician',sign:'Plan w trzech krokach: osłona, urok, impuls.',script:['guard','curse','charge'],tell:'Dumbledore uśmiecha się znad okularów.'},
