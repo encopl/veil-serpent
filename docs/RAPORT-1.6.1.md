@@ -1,6 +1,6 @@
 # Raport 1.6.1: redakcja opowieści
 
-Wersja `1.6.1-beta.1`, 27 grudnia 2026. Kod gry: commit `a98a17c` na gałęzi `feature/1.6.1-a-finale`. Po nim jest tylko commit z dokumentami. Wersja istnieje **tylko lokalnie**, na GitHub nic nie wysłano. Punkt odniesienia: 1.6.0-beta.1, commit `18eb4a7`, zabezpieczona tagiem i paczką przed rozpoczęciem prac.
+Wersja `1.6.1-beta.1`, 27 grudnia 2026. Kod gry: commit `a98a17c` na gałęzi `feature/1.6.1-a-finale`. Po nim są tylko commity z dokumentami i skryptem pomiaru. Wersja istnieje **tylko lokalnie**, na GitHub nic nie wysłano. Punkt odniesienia: 1.6.0-beta.1, commit `18eb4a7`, zabezpieczona tagiem i paczką przed rozpoczęciem prac.
 
 ## Co się zmieniło
 
