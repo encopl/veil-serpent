@@ -1,9 +1,9 @@
-// Balans walk trzeciego albo czwartego roku: `npm run sim:duels3`, `npm run sim:duels4`. Uczniowie czterech domów po tylu latach nauki walczą rozsądnie i jednym czarem w kółko. `HOUSES` i `STYLES` zawężają zakres.
+// Balans walk od trzeciego do piątego roku: `npm run sim:duels3`, `sim:duels4`, `sim:duels5`. Uczniowie czterech domów po tylu latach nauki walczą rozsądnie i jednym czarem w kółko. `HOUSES` i `STYLES` zawężają zakres.
 import {createServer} from 'vite';
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom',logLevel:'error',optimizeDeps:{noDiscovery:true}});
 try{
  await server.ssrLoadModule('/src/engine.ts');const load=f=>server.ssrLoadModule('/src/'+f+'.ts'),{playYear}=await load('campaignSim'),{fight,thinking,spam}=await load('combatSim'),{HOUSES}=await load('data'),{ENEMIES}=await load('enemies'),{maxHP,maxMana}=await load('engine');
- const target=Number(process.argv[2]??3),foes=[...(target===4?['ron','luna','neville','lupin']:['cho','fred','hermione','harry']),'echo','acromantula','sentinel'],houses=(process.env.HOUSES??Object.keys(HOUSES).join()).split(','),styles=(process.env.STYLES??'calm,learning,ambitious').split(','),N=16;
+ const target=Number(process.argv[2]??3),foes=[...(target===5?['percy','malfoy','mcgonagall','flitwick']:target===4?['ron','luna','neville','lupin']:['cho','fred','hermione','harry']),'echo','acromantula','sentinel'],houses=(process.env.HOUSES??Object.keys(HOUSES).join()).split(','),styles=(process.env.STYLES??'calm,learning,ambitious').split(','),N=16;
  console.log('Każde pole: wygrane rozsądnego gracza / średnia liczba tur / wygrane przy powtarzaniu Stupefy.\n\n| Postać | '+foes.map(f=>ENEMIES[f].name).join(' | ')+' |\n|'+' --- |'.repeat(foes.length+1));
  for(const h of houses)for(const pace of styles){
   let base;for(let year=0;year<target;year++)base=playYear(h,pace,{},undefined,base).p;
