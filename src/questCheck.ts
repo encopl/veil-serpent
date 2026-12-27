@@ -63,7 +63,7 @@ export function questProblems(quests:readonly Quest[]):string[]{
   for(const [n,r] of Object.entries(e.rel??{})){if(!(ACQUAINTANCES as readonly string[]).includes(n))say(at,'rel: nieznana postać '+n);scale(at,'rel.'+n,r,['trust','respect','fear'],-3,3)}
   for(const f of e.flags??[]){if(!f.startsWith('q-'+q.id+'-'))say(at,'flaga spoza przestrzeni questa: '+f);made.set(f,q.id)}
  }
- const text=(at:string,v:unknown,max:number,min=1)=>{const n=typeof v==='string'?[...v].length:0;if(n<min||n>max)say(at,'długość '+n+' poza zakresem '+min+'..'+max)};
+ const text=(at:string,v:unknown,max:number,min=1)=>{const n=typeof v==='string'?[...v].length:0;if(n<min||n>max)say(at,'długość '+n+' poza zakresem '+min+'..'+max);if(typeof v==='string'&&(v.includes('|')||v!==v.trim()))say(at,'zbędny znak | albo odstęp na brzegu')};
  if(byId.size!==quests.length)say('questy','powtórzony identyfikator');
  for(const q of quests){
   year=q.start.year??1;

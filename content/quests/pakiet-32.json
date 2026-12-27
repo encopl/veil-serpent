@@ -453,17 +453,17 @@
    "endings": [
     {
      "id": "council",
-     "title": "Rada przy długim stole |",
+     "title": "Rada przy długim stole",
      "text": "Co piątek przy jednym stole siedzą cztery domy, skrzaty, dwóch duchów i sowa. Protokół prowadzi Hermiona. Na każdej stronie jest nagłówek z pełnym imieniem i nazwiskiem przeciwnika. Ktoś dorysował mu wąsy. Świec jest znowu sto dwie."
     },
     {
      "id": "hunt",
-     "title": "Pięć stłuczonych luster |",
+     "title": "Pięć stłuczonych luster",
      "text": "Potrafisz już wejść do ciemnego pokoju i wiedzieć, w którym kącie stoi. Pięć luster leży w kawałkach. Najsilniejsze zaklęcia przychodzą teraz bez słów. Neville mówi, że kiedy wracasz, robi się na korytarzu cicho. Jak przed burzą."
     },
     {
      "id": "pact",
-     "title": "Znak zapytania |",
+     "title": "Znak zapytania",
      "text": "Co noc o trzeciej siedem lusterko pyta, jak minął dzień. Uczysz się przy nim rzeczy, których nie uczy nikt. Znak na przedramieniu czasem swędzi i układa się prawie w wykrzyknik. Prawie. Nadal możesz postawić po nim, co zechcesz."
     }
    ],
@@ -1347,7 +1347,7 @@
     },
     {
      "id": "morning",
-     "title": "Zwykłe śniadanie |",
+     "title": "Zwykłe śniadanie",
      "text": "Tego dnia owsianka jest przypalona i nikt tak bardzo się z niej nie cieszył. „Prorok” spóźnia się z nagłówkiem o trzy godziny. Wieczorem kłócicie się o Quidditch. To było wszystko, o co chodziło: żeby można było się kłócić o Quidditch."
     },
     {
@@ -1368,7 +1368,7 @@
     },
     {
      "id": "night",
-     "title": "Długa noc |",
+     "title": "Długa noc",
      "text": "Wygrał zamek. Tylko zamek. Trzysta pustych łóżek i kartka na poduszce: „Wrócimy na śniadanie”. Gdzieś w górach, w izbie ukrytej w jednej osobie, Wilf Ambrose liczy głowy. Zgadza się. Zapala świecę. Potem drugą. Historia nie skończyła się tej nocy, tylko wzięła oddech."
     }
    ],
