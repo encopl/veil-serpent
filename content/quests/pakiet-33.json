@@ -54,7 +54,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-neville-ally"
+         "q-y7-neville-came"
         ],
         "moral": {
          "loyalty": 2
@@ -69,7 +69,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-neville-ally"
+         "q-y7-neville-came"
         ],
         "moral": {
          "honesty": 3
@@ -87,6 +87,61 @@
         ],
         "moral": {
          "power": 1
+        }
+       }
+      },
+      {
+       "title": "„Wiem, czemu cofasz się przede mną”",
+       "desc": "Powiedz to pierwsze, bez „ale”",
+       "result": "Mówisz, co to było i kiedy. Neville słucha z łopatką przyciśniętą do brzucha. „Myślałem, że tylko ja pamiętam”, odzywa się. Pokrzywy szumią. „Dziękuję, że to powiedziane na głos. Nie wiem jeszcze, co z tym zrobić. Muszę pobyć z tym sam. Przyjdź za miesiąc, dobrze?”",
+       "next": "s-later",
+       "need": {
+        "hurt": "neville"
+       },
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-later",
+     "location": "greenhouse",
+     "title": "Miesiąc później, ta sama grządka",
+     "monthFrom": 1,
+     "wait": 7,
+     "text": "Neville przekopał grządkę do końca i zostawił jeden rząd. „Ten jest dla Ciebie”, mówi. „Jeśli chcesz. Babcia powtarza, że »przepraszam« się mówi, a potem się kopie”. Łopatka leży na wiadrze, z trzonkiem owiniętym sznurkiem. W sobotę jest pierwszy śnieg i wszyscy idą nad jezioro. „To potrwa cały dzień”, dodaje uczciwie. „I nikt tego nie zobaczy. Ani na lekcji, ani potem”.",
+     "choices": [
+      {
+       "title": "Kop z nim do zmroku",
+       "desc": "Koszt: dzień wolny, 4 punkty domu",
+       "result": "O zmroku macie jednakowe pęcherze. Neville ogląda rząd z obu stron i niczego nie poprawia. „Teraz mnie popchnij”, mówi. Popychasz. Stoi. „Widzisz”, mówi zdziwiony, „przed Tobą też już nie”. Daje łopatce imię po babci i pyta, czy wypada.",
+       "next": "end:named",
+       "effects": {
+        "flags": [
+         "q-y7-neville-came",
+         "q-y7-neville-mend"
+        ],
+        "moral": {
+         "sacrifice": 2,
+         "compassion": 1
+        },
+        "points": -4
+       }
+      },
+      {
+       "title": "Pomóż przez godzinę i idź nad jezioro",
+       "desc": "Bez kosztu. Lepsze to niż nic",
+       "result": "„Dzięki za godzinę”, mówi Neville i naprawdę tak myśli. Resztę rzędu kończy przy latarni. Następnego dnia ćwiczycie razem i jest w porządku. Kiedy unosisz różdżkę trochę za szybko, jego stopa przesuwa się o pół kroku. Oboje to widzicie.",
+       "next": "end:wand",
+       "effects": {
+        "flags": [
+         "q-y7-neville-came"
+        ],
+        "moral": {
+         "honesty": 1
         }
        }
       }
@@ -151,7 +206,7 @@
      }
     }
    ],
-   "notes": "q-y7-neville-ally: sojusznik w finale (src/legacy.ts). q-y7-neville-lost: odtrącony sojusznik, nie stanie w finale."
+   "notes": "q-y7-neville-came: sojusznik w finale (src/legacy.ts). q-y7-neville-lost: odtrącony sojusznik, nie stanie w finale. q-y7-neville-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-harry",
@@ -179,7 +234,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-harry-ally"
+         "q-y7-harry-came"
         ],
         "moral": {
          "loyalty": 2
@@ -194,7 +249,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-harry-ally"
+         "q-y7-harry-came"
         ],
         "moral": {
          "compassion": 2
@@ -210,6 +265,61 @@
         "moral": {
          "ambition": 1,
          "power": 1
+        }
+       }
+      },
+      {
+       "title": "„Najpierw coś, co Ci się należy”",
+       "desc": "Odpowiedz na pytanie sprzed lat",
+       "result": "Harry puszcza róg prześcieradła. Mówisz, o co pytał, czego wtedy nie było w odpowiedzi i dlaczego. Słucha i ani razu nie patrzy na lustro. „Wiesz, co jest głupie?”, mówi na koniec. „Wystarczyłoby mi: »nie mogę powiedzieć, ale stoję obok«. Muszę to przetrawić. Lustro poczeka”.",
+       "next": "s-later",
+       "need": {
+        "hurt": "harry"
+       },
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-later",
+     "location": "crypt",
+     "title": "Czwartki, wszystkie po kolei",
+     "monthFrom": 2,
+     "wait": 7,
+     "text": "Harry przynosi zeszyt z listą na zimę: czwartkowe ćwiczenia, dwudziestu młodszych, szafa. Przy każdej dacie jest jego nazwisko. Przy żadnej nie ma drugiego. „Hermiona mówi, że nie da się przychodzić na każde i spać”, mówi. „Miała rację przez sześć lat, więc pewnie teraz też”. Za jego plecami prześcieradło na lustrze porusza się lekko, chociaż nie ma przeciągu. Harry trzyma ołówek i nie podaje go, tylko trzyma.",
+     "choices": [
+      {
+       "title": "Wpisz się przy każdym czwartku",
+       "desc": "Koszt: zimowe wieczory, 4 punkty domu",
+       "result": "Dopisujesz nazwisko dziesięć razy. Harry ogląda pismo i zamyka zeszyt. Dopiero wtedy ściągacie płótno, każde za swój róg. Tamten po drugiej stronie odwraca się i widzi dwie osoby. „Dziesięć czwartków”, mówi mu Harry. „Mamy zajęte”. Szkło robi się zwykłe.",
+       "next": "end:both",
+       "effects": {
+        "flags": [
+         "q-y7-harry-came",
+         "q-y7-harry-mend"
+        ],
+        "moral": {
+         "sacrifice": 2,
+         "loyalty": 1
+        },
+        "points": -4
+       }
+      },
+      {
+       "title": "„Przyjdę, kiedy tylko się uda”",
+       "desc": "Bez kosztu i bez obietnicy",
+       "result": "„Jasne”, mówi Harry i chowa ołówek. Ściągacie prześcieradło i nic strasznego się nie dzieje. Rozmawiacie potem długo, trochę o Quidditchu. W czwartek trzyma Ci miejsce na ławce do kwadransa po. Potem kładzie tam plecak.",
+       "next": "end:mine",
+       "effects": {
+        "flags": [
+         "q-y7-harry-came"
+        ],
+        "moral": {
+         "honesty": 1
         }
        }
       }
@@ -274,7 +384,7 @@
      }
     }
    ],
-   "notes": "q-y7-harry-ally: sojusznik w finale (src/legacy.ts)."
+   "notes": "q-y7-harry-came: sojusznik w finale (src/legacy.ts). q-y7-harry-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-hermione",
@@ -329,7 +439,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-hermione-ally"
+         "q-y7-hermione-came"
         ],
         "moral": {
          "honesty": 3
@@ -344,7 +454,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-hermione-ally"
+         "q-y7-hermione-came"
         ],
         "moral": {
          "loyalty": 1
@@ -360,6 +470,60 @@
        "effects": {
         "moral": {
          "law": 1
+        }
+       }
+      },
+      {
+       "title": "„Mam sprostowanie. Do dawnego numeru”",
+       "desc": "Prawda, o którą kiedyś pytała",
+       "result": "Hermiona wkręca kartkę i pisze, co mówisz, słowo po słowie, bo tak łatwiej jej słuchać. W trzecim zdaniu przestaje stukać. „Wiedziałam”, mówi. „To znaczy, wiedziałam, że nie wiem”. Wykręca kartkę i składa ją na pół. „Daj mi miesiąc. Muszę sprawdzić, czy umiem to czytać spokojnie”.",
+       "next": "s-later",
+       "need": {
+        "hurt": "hermione"
+       },
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-later",
+     "location": "library",
+     "title": "Rubryka na ostatniej stronie",
+     "monthFrom": 1,
+     "wait": 7,
+     "text": "„Wymyśliłam rubrykę”, mówi Hermiona. „»Sprostowania«. Na samym dole, małym drukiem. Każda gazeta powinna ją mieć”. Pokazuje próbny numer. Rubryka jest pusta. „Nie proszę Cię o to”, dodaje szybko i układa ołówki według długości. „Mówię tylko, że jest pusta i że numer idzie do druku o siódmej. Przeczyta to cała szkoła. I Snape. Snape czyta zawsze od końca”.",
+     "choices": [
+      {
+       "title": "Wpisz tam swoje, z nazwiskiem",
+       "desc": "Koszt: przeczyta cała szkoła, 5 punktów",
+       "result": "Wychodzą cztery linijki. Hermiona poprawia jeden przecinek i niczego więcej. W piątek ktoś czyta to na głos przy śniadaniu i robi się cicho, a potem ktoś inny prosi o dżem. W następnym tygodniu w rubryce są już trzy cudze sprostowania. Jedno jest od Percy’ego.",
+       "next": "end:who",
+       "effects": {
+        "flags": [
+         "q-y7-hermione-came",
+         "q-y7-hermione-mend"
+        ],
+        "moral": {
+         "honesty": 3
+        },
+        "points": -5
+       }
+      },
+      {
+       "title": "„Zostawmy ją pustą”",
+       "desc": "Bez kosztu. Ona i tak już wie",
+       "result": "Hermiona kiwa głową i wstawia tam prognozę pogody. Pracujecie do późna i idzie Wam dobrze. O północy podaje Ci numer do sprawdzenia. „Przeczytaj jeszcze raz Ty”, mówi. „I ja też przeczytam. Po Tobie”. Dawniej tego drugiego nie robiła.",
+       "next": "end:how",
+       "effects": {
+        "flags": [
+         "q-y7-hermione-came"
+        ],
+        "moral": {
+         "ambition": 1
         }
        }
       }
@@ -425,7 +589,7 @@
      }
     }
    ],
-   "notes": "q-y7-hermione-ally: sojusznik w finale (src/legacy.ts)."
+   "notes": "q-y7-hermione-came: sojusznik w finale (src/legacy.ts). q-y7-hermione-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-weasleys",
@@ -453,7 +617,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-weasleys-ally"
+         "q-y7-weasleys-came"
         ],
         "moral": {
          "loyalty": 2
@@ -469,7 +633,7 @@
        "spell": "prior",
        "effects": {
         "flags": [
-         "q-y7-weasleys-ally"
+         "q-y7-weasleys-came"
         ],
         "points": 2
        }
@@ -482,6 +646,61 @@
        "effects": {
         "moral": {
          "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "„Zanim naprawimy: to było przeze mnie”",
+       "desc": "Powiedz im, co i kiedy",
+       "result": "Fred przestaje podrzucać śrubkę. Ron patrzy na Ginny, a Ginny na Ciebie i mówisz do końca. „No”, odzywa się Fred. „To było odważne albo głupie”. „To zwykle to samo”, mówi Ginny. Owija zegar w sweter. „Zabieramy go na razie. Mama musi to usłyszeć i nie od nas”.",
+       "next": "s-later",
+       "need": {
+        "hurt": "weasleys"
+       },
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-later",
+     "location": "dorm",
+     "title": "Obiad o drugiej",
+     "monthFrom": 3,
+     "wait": 7,
+     "text": "Zegar wrócił i stoi na stole, z tarczą do ściany. Obok leży list od pani Weasley: „Niedziela, o drugiej. Proszę przyjść głodnym”. Pod spodem Ron dopisał: „będzie dziewięć osób i Percy”. „Ona nie krzyczy”, uprzedza Ginny. „To jest gorsze. Będzie nakładać i czekać”. Fred obraca w palcach coś małego zawiniętego w bibułę. „Można nie jechać”, mówi. „Powiemy, że sprawdzian”.",
+     "choices": [
+      {
+       "title": "Pojedź i powiedz to przy stole",
+       "desc": "Koszt: cała niedziela, 4 punkty domu",
+       "result": "Mówisz między zupą a bigosem. Nikt nie przestaje jeść, tylko pan Weasley odkłada łyżkę. „Dokładki?”, pyta w końcu pani Weasley i ma mokre oczy. Wieczorem Ron przykręca do zegara dziewiątą wskazówkę. Drży tak samo jak pozostałe, ale jest.",
+       "next": "end:ninth",
+       "effects": {
+        "flags": [
+         "q-y7-weasleys-came",
+         "q-y7-weasleys-mend"
+        ],
+        "moral": {
+         "honesty": 2,
+         "sacrifice": 1
+        },
+        "points": -4
+       }
+      },
+      {
+       "title": "„Powiedzcie, że sprawdzian”",
+       "desc": "Bez kosztu. Oni już wiedzą",
+       "result": "Fred kiwa głową i niczego nie komentuje, co jest u niego rzadkie. Rozkręcacie zegar we czworo i śmiejecie się tylko trochę za głośno. W poniedziałek przychodzi paczka: garnek bigosu i łyżeczka z Twoim imieniem, nieprzykręcona, z karteczką „kiedyś”.",
+       "next": "end:pocket",
+       "effects": {
+        "flags": [
+         "q-y7-weasleys-came"
+        ],
+        "moral": {
+         "loyalty": 1
         }
        }
       }
@@ -500,7 +719,7 @@
        "next": "end:ninth",
        "effects": {
         "flags": [
-         "q-y7-weasleys-ally"
+         "q-y7-weasleys-came"
         ],
         "moral": {
          "compassion": 2
@@ -558,7 +777,7 @@
      }
     }
    ],
-   "notes": "q-y7-weasleys-ally: sojusznik w finale (src/legacy.ts)."
+   "notes": "q-y7-weasleys-came: sojusznik w finale (src/legacy.ts). q-y7-weasleys-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-luna",
@@ -586,7 +805,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-luna-ally"
+         "q-y7-luna-came"
         ],
         "moral": {
          "compassion": 1,
@@ -602,7 +821,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-luna-ally"
+         "q-y7-luna-came"
         ],
         "moral": {
          "loyalty": 1
@@ -685,7 +904,7 @@
      }
     }
    ],
-   "notes": "q-y7-luna-ally: sojusznik w finale (src/legacy.ts)."
+   "notes": "q-y7-luna-came: sojusznik w finale (src/legacy.ts)."
   },
   {
    "id": "y7-teachers",
@@ -713,7 +932,7 @@
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-teachers-ally"
+         "q-y7-teachers-came"
         ],
         "moral": {
          "law": 2
@@ -729,7 +948,7 @@
        "spell": "maxima",
        "effects": {
         "flags": [
-         "q-y7-teachers-ally"
+         "q-y7-teachers-came"
         ],
         "moral": {
          "ambition": 1
@@ -745,6 +964,61 @@
        "effects": {
         "moral": {
          "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "„Zanim zagłosujecie: jest protokół”",
+       "desc": "Powiedz im, co w nim powinno stać",
+       "result": "McGonagall podnosi rękę i Flitwick przestaje pisać. Mówisz stojąc, bo nikt nie zaproponował krzesła. Snape patrzy w sufit, Sprout w swoje dłonie. „Dziękuję”, mówi na koniec McGonagall. „Głosowanie odkładamy. Grono też czasem potrzebuje miesiąca, żeby odrobić lekcję”.",
+       "next": "s-later",
+       "need": {
+        "hurt": "teachers"
+       },
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-later",
+     "location": "classroom",
+     "title": "Zaległa praca",
+     "monthFrom": 4,
+     "wait": 7,
+     "text": "Na każdej ławce leży kartka, a na każdej kartce jedno polecenie. Sprout: skrzynie dla najmłodszych, czterdzieści. Flitwick: sprawdzić osłony na schodach. McGonagall: siedzieć z tymi, którzy nie śpią. Snape napisał tylko „kociołki”. „To nie kara”, mówi McGonagall. „Karę wpisuje się do rejestru”. Snape kładzie na skraju biurka zaklejoną kopertę i cofa rękę. „Decyzję w sprawie czerwca podejmiemy po obejrzeniu wyników”, mówi.",
+     "choices": [
+      {
+       "title": "Zrób wszystkie cztery",
+       "desc": "Koszt: każdy wieczór do ferii, 5 punktów",
+       "result": "Kończysz w ostatni piątek, z odciskami i bez głosu. Flitwick sprawdza osłony, Sprout skrzynie. McGonagall niczego nie sprawdza. „Najmłodsi śpią”, mówi. Cztery ręce idą w górę. Kopertę oddajesz Snape’owi. „Powie nam pan osobiście”. Bierze ją bez słowa.",
+       "next": "end:return",
+       "effects": {
+        "flags": [
+         "q-y7-teachers-came",
+         "q-y7-teachers-mend"
+        ],
+        "moral": {
+         "sacrifice": 2,
+         "law": 1
+        },
+        "points": -5
+       }
+      },
+      {
+       "title": "Weź jedną, najpilniejszą",
+       "desc": "Bez kosztu. Rozsądnie",
+       "result": "Czterdzieści skrzyń stoi równo pod ścianą. „Porządna robota”, chwali Sprout. McGonagall zbiera pozostałe kartki i wsuwa je do swojej teczki. „Dokończymy to sami”, mówi uprzejmie. Kopertę Snape’a dostajesz mimo wszystko. „Na wszelki wypadek”.",
+       "next": "end:keep",
+       "effects": {
+        "flags": [
+         "q-y7-teachers-came"
+        ],
+        "moral": {
+         "law": 1
         }
        }
       }
@@ -805,7 +1079,7 @@
      }
     }
    ],
-   "notes": "q-y7-teachers-ally: sojusznik w finale (src/legacy.ts)."
+   "notes": "q-y7-teachers-came: sojusznik w finale (src/legacy.ts). q-y7-teachers-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   }
  ]
 }

@@ -1,4 +1,5 @@
 /** Postacie do testów questów: rozwinięta i ustawiona pod konkretny warunek. */
+import {BONDS} from '../src/bonds';
 import {SUBJECT_IDS} from '../src/curriculum';
 import {permitted,placeShut} from '../src/travel';
 import {ATTRS,SPELLS,type Attribute,type Location,type SpellId} from '../src/data';
@@ -63,6 +64,7 @@ export function satisfy(p:Player,c:Condition,branch=0):void{
  if(c.trip)p.travel={v:1,tea:{},...p.travel,done:{...p.travel?.done,[c.trip.id as TripId]:{who:TRIPS.find(t=>t.id===c.trip!.id)!.who[0],end:c.trip.end as Mood,day:1}}};
  if(c.house)p.house=c.house[0];for(const [k,v] of Object.entries(c.moral??{}))p.morals[k as keyof Player['morals']]=v;for(const [n,r] of [...Object.entries(c.rel??{}),...Object.entries(c.relMax??{})])for(const k of RELATION_KEYS)if(r[k]!==undefined)changeRelation(p,n as Acquaintance,k,r[k]-relationOf(p,n as Acquaintance)[k]);
  if(c.suspicionMin!==undefined)p.dark={...darkOf(p),suspicion:c.suspicionMin};for(const [m,v] of Object.entries(c.mentorTrust??{}))(p.mentors??={})[m as MentorId]={...mentorOf(p,m as MentorId),trust:v};
+ if(c.hurt){const of=BONDS[c.hurt].hurts.map(h=>h.weight>1&&!h.forever?h.of:'').find((k):k is string=>typeof k==='string'&&k.includes('/'))!,[id,ending]=of.split('/');(p.quests??={})[id]={step:null,choices:[],ending,started:1,day:1}}
  if(c.legacy)inherit(p,c.legacy);
  if(c.talent)p.path={talents:[c.talent]};if(c.any)satisfy(p,c.any[branch]??c.any[0]);
 }

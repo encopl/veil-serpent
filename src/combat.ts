@@ -11,7 +11,7 @@ import {questFightDone,questRecord} from './quests';
 import {darkUsed} from './darkArts';
 import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} from './engine';
 import {takeReady,wears} from './craft';
-import {ALLIES,alliesOf,shadowOf} from './legacy';
+import {ALLIES,ALLY_IDS,alliesOf,bond,helpers,shadowOf,type AllyId} from './legacy';
 import {yearOf,type SchoolYear} from './year';
 import {combatReady,hasTalent,mendPower,treeOf} from './talents';
 import type {SpecId} from './specializations';
@@ -26,7 +26,7 @@ export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean
  history?:SpellId[];past?:Intent[];lastMove?:BattleAction;encounter?:string;
  /** Od 1.6.0. Na dawnych zasadach, bez `rules`, toczą się walki rozpoczęte wcześniej oraz walki ze Strażnikiem i z Voldemortem. */
  rules?:2;tally?:Tally;/** Sześć ostatnich ruchów gracza, od najnowszego. */trail?:BattleAction[];/** Ostatni ruch przeciwnika trafił. */landed?:boolean;
- /** Plan po zauważonym nawyku, przerwa przed następnym i liczba planów w tej walce. */plan?:Plan;wait?:number;learned?:number;/** Oddech przeciwnika. */breath?:number};
+ /** Plan po zauważonym nawyku, przerwa przed następnym i liczba planów w tej walce. */plan?:Plan;wait?:number;learned?:number;/** Oddech przeciwnika. */breath?:number;/** Od 1.6.2, tylko z Voldemortem: kto przyszedł. */allies?:AllyId[]};
 export const MOVES=['focus','dodge','step','tonic','menace','flee'] as const;
 export type BattleAction=SpellId|typeof MOVES[number];
 export const MAX_FOCUS=3,DODGE_COST=3;
@@ -46,7 +46,7 @@ export const growth=(t:number)=>1+.15*Math.min(t,6)+.05*Math.max(0,t-6);
 export const effective=(v:number)=>v<=KNEE?v:Math.floor(KNEE+(v-KNEE)*SLOPE);
 export function beginCombat(q:Player,kind:EnemyId,encounter?:string){
  const old=BOSSES.includes(kind),e=ENEMIES[kind],ways=kind==='voldemort'?questRecord(q,'ch13')?.ending:undefined,base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(old?1+.15*threat(q):growth(threat(q)))),first=hasInitiative(q,kind),ready=takeReady(q);
- q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'||ways==='council'?{carry:(ready==='vigor'?10:0)+(ways==='council'?12:0)}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))*(ways==='hunt'?.4:1)),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],tally:{n:{}},...(old?{}:{rules:2 as const,trail:[]}),...(encounter?{encounter}:{})};if(tires(q.combat))q.combat.breath=MAX_BREATH;
+ q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'||ways==='council'?{carry:(ready==='vigor'?10:0)+(ways==='council'?12:0)}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))*(ways==='hunt'?.4:1)),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],tally:{n:{}},...(old?{}:{rules:2 as const,trail:[]}),...(kind==='voldemort'?{allies:alliesOf(q)}:{}),...(encounter?{encounter}:{})};if(tires(q.combat))q.combat.breath=MAX_BREATH;
 }
 export function startCombat(p:Player,kind:EnemyId):Player{
  if(busy(p)||p.hp<1||!encounterEnemy(p,kind))return p;
@@ -157,8 +157,9 @@ export function battle(p:Player,a:BattleAction):Player{
 export const rally=(allies:number)=>({every:allies<4?3:2,at:allies<9?1:2});
 /** Finał: wkraczają kolejni sojusznicy. Cień odpowiada za tych, którzy nie przyszli. */
 function assist(q:Player,c:Combat,turn:Turn,say:(t:string)=>void){
- const allies=alliesOf(q),shadow=shadowOf(q).length;
+ const allies=helpers(q),shadow=shadowOf(q).length;
  if(shadow>=4&&c.turn%3===0){const n=4+shadow*2;hurt(c,n);say('Cień, który Cię zna, uderza razem z Tobą: '+n+'.')}
+ if(c.allies&&c.turn===3){const against=ALLY_IDS.filter(id=>bond(q,id).state==='opposed').map(id=>ALLIES[id].name);if(against.length)say('Widzisz, kto stoi pod ścianą i nie rusza się z miejsca: '+against.join(', ')+'.')}
  const {every,at}=rally(allies.length),me=c.me!;if(c.turn%every||!allies.length)return;
  for(let i=0;i<at;i++){const a=ALLIES[allies[((c.turn/every-1)*at+i)%allies.length]];say(a.line);switch(a.aid){
   case 'heal':q.hp=clamp(q.hp+16,0,maxHP(q));break;
@@ -310,5 +311,5 @@ export function validateCombat(x:unknown):x is Combat{
   &&opt(c.burn,0,3)&&opt(c.carry,0,1000)&&opt(c.dread,0,3)&&opt(c.hits,0,1e6)&&opt(c.focus,0,MAX_FOCUS)&&opt(c.shell,0,1000)&&opt(c.power,0,20)&&opt(c.seed,0,4294967295)&&opt(c.mends,0,1000)
   &&bool(c.empowered)&&bool(c.far)&&bool(c.hidden)&&validateStatuses(c.foe)&&validateStatuses(c.me)&&list(c.once,20,()=>true)&&list(c.history,3,isSpell)&&list(c.past,3,v=>(INTENTS as readonly string[]).includes(v))
   &&(c.last===undefined||isSpell(c.last))&&(c.lastMove===undefined||isSpell(c.lastMove)||(MOVES as readonly string[]).includes(c.lastMove))&&(c.encounter===undefined||typeof c.encounter==='string')
-  &&(c.rules===undefined||c.rules===2)&&(c.tally===undefined||validateTally(c.tally))&&bool(c.landed)&&(c.plan===undefined||validatePlan(c.plan))&&opt(c.wait,0,9)&&opt(c.learned,0,1000)&&opt(c.breath,0,MAX_BREATH)&&list(c.trail,6,v=>isSpell(v)||(MOVES as readonly string[]).includes(v));
+  &&(c.rules===undefined||c.rules===2)&&(c.tally===undefined||validateTally(c.tally))&&bool(c.landed)&&(c.plan===undefined||validatePlan(c.plan))&&opt(c.wait,0,9)&&opt(c.learned,0,1000)&&opt(c.breath,0,MAX_BREATH)&&list(c.allies,12,v=>(ALLY_IDS as readonly string[]).includes(v))&&list(c.trail,6,v=>isSpell(v)||(MOVES as readonly string[]).includes(v));
 }

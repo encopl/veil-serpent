@@ -625,6 +625,43 @@
         }
        },
        "text": "Grudzień. Na ścianie sklepu wiszą DUŻE LITERY, takie, na jakich stanęło w zeszłym roku. Pod nimi siedzą Fred i George i patrzą na kartkę. „»Szanowni Panowie. Przeczytałam całą etykietę. Kupiłam Płaczki Uśmieszki dla taty, żeby się śmiał. Śmiał się godzinę. Potem płakał. Na etykiecie nie było, co wtedy zrobić. Hazel, lat osiem«”, czyta George. „Ma rację”, mówi Fred. „Nie było”."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "week"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "slip"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "told"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "share"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "night"
+          }
+         }
+        ]
+       },
+       "text": "Grudzień. Na ladzie leży list napisany kredką. „»Kupiłam dla taty Płaczki Uśmieszki. Śmiał się godzinę, potem płakał. Proszę o zwrot dwóch sykli albo o radę. Hazel, lat osiem«”, czyta George i zaraz czyta drugi raz. „Lat osiem”, powtarza Fred. „Barnaby miał jedenaście i też mówiliśmy, że to tylko kichanie”. Sam wyciąga spod lady formularz zgłoszenia, pusty, i kładzie go obok kasy. „Tym razem wypełnię to ja. Tylko pomóżcie mi z pierwszą rubryką”."
       }
      ],
      "choices": [

@@ -352,6 +352,34 @@
       {
        "when": {
         "quest": {
+         "id": "y4-keys",
+         "ending": "told"
+        }
+       },
+       "text": "Październik. „Miesiąc”, mówi Lupin i zapina walizkę, która i tak się otwiera. „W czwartki przychodzi tu dwadzieścioro ludzi, którzy boją się różnych rzeczy”. Zdejmuje z kółka pęk kluczy. Między kluczem do czekolady a kluczem do gabinetu wisi mały, wytarty, dobrze Ci znany. „Ten oddaję osobno”, mówi. „Od dwóch lat wiem, że nie zejdziesz tam bez słowa. Resztę zostawiam z tego samego powodu”."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y4-keys",
+           "ending": "denied"
+          }
+         },
+         {
+          "quest": {
+           "id": "y4-keys",
+           "ending": "half"
+          }
+         }
+        ]
+       },
+       "text": "Październik. „Miesiąc”, mówi Lupin i zapina walizkę, która i tak się otwiera. „W czwartki przychodzi tu dwadzieścioro ludzi, którzy boją się różnych rzeczy”. Kładzie na biurku pęk kluczy i przytrzymuje go dłonią. „Klucz do krypty zostawiłem u Minerwy. Rozumiesz, dlaczego”. To nie jest pytanie. Potem zabiera dłoń. „Światło trzeba zapalać z lewej strony. I proszę nie udawać, że niczego się nie boisz”."
+      },
+      {
+       "when": {
+        "quest": {
          "id": "y5-career",
          "ending": "teach"
         }

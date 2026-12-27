@@ -23,6 +23,8 @@ export const VILLAGE_MONTH=1,WEEKEND=5;
 export const villageEarly=(p:Player)=>yearOf(p)===1&&p.time<VILLAGE_MONTH*WEEK;
 export const PERMITS=['permit-home','permit-teacher','permit-secret'] as const;
 export const permitted=(p:Player)=>PERMITS.some(f=>p.flags.includes(f));
+/** Kto w szóstym roku wziął winę na siebie, zostaje w zamku do lata. */
+export const banned=(p:Player)=>yearOf(p)===6&&p.flags.includes('q-y6-oath-ban');
 /** Powód, dla którego miejsce jest teraz zamknięte, albo null. Wspólne źródło dla silnika, mapy i dziennika. */
 export function placeShut(p:Player,l:Location):string|null{
  const c=calendar(p.time);
@@ -30,7 +32,7 @@ export function placeShut(p:Player,l:Location):string|null{
   case 'crypt':return p.flags.includes('crypt-open')?null:'Zamknięte. Odkryj przejście.';
   case 'lake':return p.stage<1?'Najpierw porozmawiaj z profesorem Lupinem.':null;
   case 'forest':return p.stage<1?'Najpierw porozmawiaj z profesorem Lupinem.':c.period===DAY-1?'Wieczorem Hagrid zamyka furtkę. Otworzy rano.':null;
-  case 'village':return villageEarly(p)?'Wyjścia zaczynają się w październiku.':!permitted(p)?'Potrzebujesz zgody. Zapytaj w Wielkiej Sali.':c.weekday<WEEKEND?'Otwarte w soboty i niedziele.':null;
+  case 'village':return banned(p)?'Zakaz wyjść do końca roku. Tak stoi w aktach.':villageEarly(p)?'Wyjścia zaczynają się w październiku.':!permitted(p)?'Potrzebujesz zgody. Zapytaj w Wielkiej Sali.':c.weekday<WEEKEND?'Otwarte w soboty i niedziele.':null;
   default:return null;
  }
 }
@@ -52,9 +54,9 @@ export const TEA_COST=5;
 const DEPART=4;
 const groupDone=(p:Player,t:Trip)=>(TRIPS as readonly Trip[]).some(x=>(x.id===t.id||(!!t.group&&x.group===t.group))&&(travelOf(p).done[x.id as TripId]||travelOf(p).now?.id===x.id));
 /** Wyjazdy, które można dziś zacząć. */
-export const tripsNow=(p:Player)=>(TRIPS as readonly (Trip&{id:TripId})[]).filter(t=>{const c=calendar(yearTime(p));return p.stage>=1&&(t.year??1)===yearOf(p)&&!c.extended&&c.month===t.month&&c.weekday>=DEPART&&!groupDone(p,t)});
+export const tripsNow=(p:Player)=>(TRIPS as readonly (Trip&{id:TripId})[]).filter(t=>{const c=calendar(yearTime(p));return p.stage>=1&&!banned(p)&&(t.year??1)===yearOf(p)&&!c.extended&&c.month===t.month&&c.weekday>=DEPART&&!groupDone(p,t)});
 /** Najbliższe wyjazdy tego roku, żeby gracz wiedział, na co się szykować. */
-export const tripsAhead=(p:Player)=>(TRIPS as readonly (Trip&{id:TripId})[]).filter(t=>(t.year??1)===yearOf(p)&&yearTime(p)<(t.month+1)*WEEK&&!groupDone(p,t)&&!tripsNow(p).includes(t));
+export const tripsAhead=(p:Player)=>(TRIPS as readonly (Trip&{id:TripId})[]).filter(t=>(t.year??1)===yearOf(p)&&!banned(p)&&yearTime(p)<(t.month+1)*WEEK&&!groupDone(p,t)&&!tripsNow(p).includes(t));
 export const beatNow=(p:Player)=>{const n=travelOf(p).now,t=tripOf(n?.id);return n&&t?{trip:t,who:n.who,index:n.picks.length,beat:t.beats[n.picks.length]}:null};
 export const tripWhen=(t:Trip)=>MONTHS[t.month].toLowerCase()+', od piątku do niedzieli';
 function choiceBlocked(p:Player,c:TripChoice):string|null{

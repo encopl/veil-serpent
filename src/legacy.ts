@@ -2,6 +2,7 @@
  * Dziedzictwo: jedna suma wyborów z siedmiu lat. Czyta zapisane zakończenia, relacje, cechy i zaklęcia, nigdy ich nie zmienia
  * i niczego nie zapisuje, więc działa też dla postaci sprzed 1.5.0. Korzystają z niej finał, walka z Voldemortem i kronika.
  */
+import {bondOf,canMend,willCome,type BondView} from './bonds';
 import type {SpellId} from './data';
 import {darkOf} from './darkArts';
 import type {Player} from './engine';
@@ -15,7 +16,7 @@ export const ALLY_IDS=['neville','draco','harry','hermione','weasleys','luna','l
 export type AllyId=typeof ALLY_IDS[number];
 /** Co sojusznik robi w walce finałowej. Liczby są w combat.ts. */
 export type Aid='heal'|'shield'|'strike'|'focus'|'free'|'strip';
-type Ally={name:string;/** Quest siódmego roku, w którym można go pozyskać mimo dawnych wyborów. */quest:string;base:(p:Player)=>boolean;/** Dlaczego stoi obok. */why:string;/** Czego zabrakło. */missing:string;aid:Aid;line:string};
+type Ally={name:string;/** Quest siódmego roku, w którym można go pozyskać mimo dawnych wyborów. */quest:string;/** Zasada sprzed 1.6.2. Zostaje dla gier ukończonych wcześniej. */base:(p:Player)=>boolean;/** Dlaczego stoi obok. */why:string;/** Czego zabrakło. */missing:string;aid:Aid;line:string};
 export const ALLIES:Record<AllyId,Ally>={
  neville:{name:'Neville',quest:'y7-neville',base:p=>trust(p,'mira')>=12&&end(p,'ch8')!=='owned'&&end(p,'ch12')!=='blank',why:'Od pierwszego roku wie, że można się bać i iść.',missing:'Przestał mówić przy Tobie głośno.',aid:'free',line:'Neville wbija łopatkę w posadzkę. Korzenie wychodzą spod kamieni i trzymają, co trzeba trzymać.'},
  draco:{name:'Draco',quest:'y7-draco',base:p=>trust(p,'dorian')>=12&&(end(p,'ch10')!=='leash'||flag(p,'q-y7-draco-free')),why:'Nauczył się podpisywać własnym imieniem.',missing:'Wciąż pamięta, na jakim papierze go trzymasz.',aid:'strip',line:'Draco staje obok, blady jak ściana. „Nie”, mówi Voldemortowi, i jego osłona pęka na dwoje.'},
@@ -30,20 +31,31 @@ export const ALLIES:Record<AllyId,Ally>={
  rhys:{name:'Rhys i Księga Przyjęć',quest:'y7-rhys',base:p=>!!end(p,'ch12')&&end(p,'ch12')!=='blank',why:'Nie ma magii. Przyszedł i tak.',missing:'Miły chłopak z sowiarni nie wie, że powinien tu być.',aid:'strip',line:'Rhys przebiega przez środek sali z wielką Księgą i czyta na głos: „Riddle, Tom”. Pancerz z cudzego strachu pęka.'},
  guardian:{name:'Strażnik Drugiej Pieczęci',quest:'y7-guardian',base:p=>flag(p,'enc:sentinel:peace')&&!flag(p,'knot-kept'),why:'Ktoś zapytał go kiedyś o imię zamiast go rozbić.',missing:'Pod zamkiem leżą kamienie, które nikomu nie ufają.',aid:'shield',line:'Kamienny Strażnik schodzi z cokołu i zasłania Cię całym sobą. „Kto pyta”, mówi, „tego bronię”.'}
 };
-export const isAlly=(p:Player,id:AllyId)=>flag(p,'q-'+ALLIES[id].quest+'-ally')||(ALLIES[id].base(p)&&!flag(p,'q-'+ALLIES[id].quest+'-lost'));
+const own=(p:Player,id:AllyId,what:string)=>flag(p,'q-'+ALLIES[id].quest+'-'+what);
+/** Finał rozstrzygnięty przed 1.6.2 zachowuje swoich sojuszników i swoją kronikę. */
+export const oldFinale=(p:Player)=>!!end(p,'ch14')&&!flag(p,'q-ch14-remembered');
+const oldAlly=(p:Player,id:AllyId)=>own(p,id,'ally')||(ALLIES[id].base(p)&&!own(p,id,'lost'));
+export const isAlly=(p:Player,id:AllyId)=>oldFinale(p)?oldAlly(p,id):willCome(p,id,ALLIES[id].quest);
+export const bond=(p:Player,id:AllyId):BondView=>bondOf(p,id,ALLIES[id].quest);
+export const mendable=(p:Player,id:AllyId)=>canMend(p,id,ALLIES[id].quest);
+/** Szkoda naprawiona: przed 1.6.2 wystarczał sojusz, dziś trzeba oddać, co zabrano. */
+const righted=(p:Player,id:AllyId)=>own(p,id,'ally')||own(p,id,'mend');
 export const alliesOf=(p:Player):AllyId[]=>ALLY_IDS.filter(id=>isAlly(p,id));
+/** Kto pomaga w toczącej się walce. Lista jest ustalana na początku. Walka zaczęta przed 1.6.2 jej nie ma i kończy się po staremu. */
+export const helpers=(p:Player):AllyId[]=>p.combat?.allies??ALLY_IDS.filter(id=>oldAlly(p,id));
+const gaveBack=(p:Player)=>end(p,'y7-return')==='all';
 /** Czyny, które Voldemort zna i uważa za obietnicę. Krzywda naprawiona w siódmym roku przestaje się liczyć. */
 const DEEDS:readonly {text:string;done:(p:Player)=>boolean}[]=[
  {text:'Oferta Głosu, przyjęta w pierwszym roku',done:p=>p.route==='shadow'},
- {text:'Klucz z czarnego kamienia, zatrzymany dla siebie',done:p=>flag(p,'knot-kept')&&!flag(p,'q-y7-guardian-ally')},
+ {text:'Klucz z czarnego kamienia, zatrzymany dla siebie',done:p=>flag(p,'knot-kept')&&!righted(p,'guardian')},
  {text:'Zakazane zaklęcie, rzucone choć raz',done:p=>flag(p,'dark-used')||darkOf(p).uses>0},
- {text:'Trzynasta ławka, z której rządzi się cudzym głosem',done:p=>end(p,'ch6')==='master'&&!flag(p,'q-y7-voice-ally')},
- {text:'Cudze imię, noszone w kieszeni',done:p=>end(p,'ch7')==='locked'},
- {text:'Niemy portret',done:p=>end(p,'ch8')==='owned'&&!flag(p,'q-y7-voice-ally')},
- {text:'Wiedza o cudzym wstydzie, odłożona na później',done:p=>end(p,'ch9')==='hold'},
- {text:'Papier, na którym trzyma się rodzinę',done:p=>end(p,'ch10')==='leash'&&!flag(p,'q-y7-aunt-ally')&&!flag(p,'q-y7-draco-free')},
- {text:'Praca domowa odrabiana czyimś strachem',done:p=>end(p,'ch11')==='favour'},
- {text:'Chłopak, którego kazano zapomnieć',done:p=>end(p,'ch12')==='blank'&&!flag(p,'q-y7-rhys-ally')},
+ {text:'Trzynasta ławka, z której rządzi się cudzym głosem',done:p=>end(p,'ch6')==='master'&&!righted(p,'voice')},
+ {text:'Cudze imię, noszone w kieszeni',done:p=>end(p,'ch7')==='locked'&&!gaveBack(p)},
+ {text:'Niemy portret',done:p=>end(p,'ch8')==='owned'&&!righted(p,'voice')},
+ {text:'Wiedza o cudzym wstydzie, odłożona na później',done:p=>end(p,'ch9')==='hold'&&!gaveBack(p)},
+ {text:'Papier, na którym trzyma się rodzinę',done:p=>end(p,'ch10')==='leash'&&!righted(p,'aunt')&&!flag(p,'q-y7-draco-free')},
+ {text:'Praca domowa odrabiana czyimś strachem',done:p=>end(p,'ch11')==='favour'&&!gaveBack(p)},
+ {text:'Chłopak, którego kazano zapomnieć',done:p=>end(p,'ch12')==='blank'&&!righted(p,'rhys')},
  {text:'Żądza władzy, której już się nie ukrywa',done:p=>p.morals.power>=14},
  {text:'Okrucieństwo, które weszło w zwyczaj',done:p=>p.morals.cruelty>=6},
  {text:'Znak zapytania na przedramieniu',done:p=>end(p,'ch13')==='pact'},

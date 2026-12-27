@@ -10,7 +10,7 @@ import {ensureSchool,progress} from './education';
 import {ENEMIES,type EnemyId} from './enemies';
 import {armed} from './encounters';
 import {busy,clamp,flag,moral,note,step as pass,xp,type Player,type Relation} from './engine';
-import {legacyNeeds,type Legacy} from './legacy';
+import {legacyNeeds,mendable,type AllyId,type Legacy} from './legacy';
 import {MENTORS,addTrust,mentorTrust,type MentorId} from './mentors';
 import type {PersonId} from './people';
 import {changeRelation,nameOf,relationOf,type Acquaintance} from './social';
@@ -20,10 +20,10 @@ import type {TripId} from './trips';
 /** Rozwój postaci: gracz widzi te progi, dlatego niespełniona opcja jest pokazana razem z powodem. */
 export type Growth={/** Od 1.5.0: suma wyborów z siedmiu lat, liczona w legacy.ts. */legacy?:Legacy;attr?:Partial<Record<Attribute,number>>;levelMin?:number;lessons?:Partial<Record<SubjectId,number>>;knowledge?:Partial<Record<SubjectId,number>>;practice?:Partial<Record<SubjectId,number>>;/** Wymaga znajomości czaru, także przy progu 0. */mastery?:Partial<Record<SpellId,number>>;talent?:TalentId;affinity?:Partial<Record<SpecId,number>>;mentorTrust?:Partial<Record<MentorId,number>>};
 /** Wszystkie pola naraz (AND). Alternatywy zapisuje `any`. */
-export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;/** Rok, do którego należy `monthFrom`, a w `start` także cały quest. Brak oznacza pierwszy. */year?:2|3|4|5|6|7;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};/** Pamiątka: wyjazd zakończony w ten sposób. */trip?:{id:string;end:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
+export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;/** Rok, do którego należy `monthFrom`, a w `start` także cały quest. Brak oznacza pierwszy. */year?:2|3|4|5|6|7;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};/** Pamiątka: wyjazd zakończony w ten sposób. */trip?:{id:string;end:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Od 1.6.2: ta osoba pamięta Ci krzywdę, której jeszcze nie naprawiono. */hurt?:AllyId;any?:readonly Condition[]};
 export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Acquaintance,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>;/** Od 1.0.0: ślad na różdżce. Nikt go nie zauważa od razu. */trace?:number};
 export type QuestChoice={title:string;desc:string;result:string;next?:string;fight?:{enemy:EnemyId;win:string;lose:string};need?:Condition;spell?:SpellId;/** Od 0.8.0: zużywa jedną porcję. */potion?:PotionId;effects?:QuestEffects};
-export type QuestStep={id:string;location:Location;title:string;/** Od 1.0.0: miesiąc roku questa, w którym scena się zaczyna. */monthFrom?:number;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
+export type QuestStep={id:string;location:Location;title:string;/** Od 1.0.0: miesiąc roku questa, w którym scena się zaczyna. */monthFrom?:number;/** Od 1.6.2: ile dni musi minąć od poprzedniej sceny. */wait?:number;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
 export type QuestEnding={id:string;title:string;text:string;effects?:QuestEffects};
 export type QuestSize='short'|'medium'|'long'|'chapter';
 export type Quest={id:string;title:string;size:QuestSize;giver:PersonId;summary:string;start:Condition;first:string;/** Inna pierwsza scena zależna od przeszłości. Pierwszy spełniony wpis zastępuje `first`. */entries?:readonly {when:Condition;step:string}[];steps:readonly QuestStep[];endings:readonly QuestEnding[];notes?:string};
@@ -66,7 +66,7 @@ function storyMet(p:Player,c:Condition):boolean{
   &&(!c.house||c.house.includes(p.house))&&(!c.flagsAll||c.flagsAll.every(f=>p.flags.includes(f)))&&(!c.flagsAny||c.flagsAny.some(f=>p.flags.includes(f)))
   &&(!c.flagsNone||!c.flagsNone.some(f=>p.flags.includes(f)))&&each(c.moral).every(([k,n])=>p.morals[k]>=n)
   &&(!c.quest||questRecord(p,c.quest.id)?.ending===c.quest.ending)
-  &&(!c.trip||p.travel?.done[c.trip.id as TripId]?.end===c.trip.end)
+  &&(!c.hurt||mendable(p,c.hurt))&&(!c.trip||p.travel?.done[c.trip.id as TripId]?.end===c.trip.end)
   &&(!c.rel||(Object.entries(c.rel) as [Acquaintance,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>relationOf(p,who)[k]>=v)))
   &&(!c.relMax||(Object.entries(c.relMax) as [Acquaintance,Partial<Relation>][]).every(([who,r])=>(Object.entries(r) as [keyof Relation,number][]).every(([k,v])=>relationOf(p,who)[k]<=v)));
 }
@@ -93,7 +93,13 @@ export const sceneText=(p:Player,s:QuestStep)=>s.variants?.find(v=>meets(p,v.whe
 export const choiceVisible=(p:Player,c:QuestChoice)=>whyNot(p,c.need)!==HIDDEN;
 /** Kiedy scena się zacznie, jeżeli jest jeszcze za wcześnie. Rozdziały rozkładają się dzięki temu na cały rok. */
 const STEP_YEAR=new Map(QUESTS.flatMap(q=>q.steps.map(s=>[s,q.start.year??1] as const)));
-export const sceneLater=(p:Player,s:QuestStep):string|null=>s.monthFrom===undefined||monthOpen(p,s.monthFrom,STEP_YEAR.get(s))?null:'Dalszy ciąg od miesiąca: '+MONTHS[s.monthFrom].toLowerCase()+'.';
+const STEP_QUEST=new Map(QUESTS.flatMap(q=>q.steps.filter(s=>s.wait).map(s=>[s,q.id] as const)));
+/** Ile dni zostało do sceny, która wymaga przerwy. */
+const waitLeft=(p:Player,s:QuestStep)=>s.wait?Math.max(0,(questRecord(p,STEP_QUEST.get(s)??'')?.day??0)+s.wait-today(p)):0;
+export function sceneLater(p:Player,s:QuestStep):string|null{
+ if(s.monthFrom!==undefined&&!monthOpen(p,s.monthFrom,STEP_YEAR.get(s)))return 'Dalszy ciąg od miesiąca: '+MONTHS[s.monthFrom].toLowerCase()+'.';
+ const days=waitLeft(p,s);return days?'Dalszy ciąg za '+days+(days===1?' dzień.':' dni.'):null;
+}
 /** Akcja `q:<quest>:<krok>:<numer wyboru>`. Krok w akcji sprawia, że powtórzone dotknięcie nic nie robi. */
 function parse(action:string){const [,id,step,n]=action.split(':'),q=questOf(id??''),s=q&&stepOf(q,step??'');return {q,s,n,c:s&&/^\d$/.test(n??'')?s.choices[Number(n)]:undefined}}
 export function questBlocked(p:Player,action:string):string|null{

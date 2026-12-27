@@ -364,6 +364,44 @@
         }
        },
        "text": "Obok uczciwie zdobytej licencji, tej z podpisem na drzwiach, wisi pusta rubryka „produkty”. „Miały rosnąć kły”, mówi Fred grobowym głosem i pokazuje fioletowe pastylki. „Pół Gryffindoru wzięło. Nikomu nic nie urosło. Przestały ich za to boleć głowy”. George zniża głos: „Ludzie mówią nam »dziękuję«. Przy innych”. Pod drzwiami stoi kolejka i ktoś trzyma się za skroń."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "told"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "share"
+          }
+         }
+        ]
+       },
+       "text": "„Miały rosnąć kły”, mówi Fred. Na stole leżą fioletowe pastylki. „Pół Gryffindoru wzięło. Nikomu nic nie urosło. Przestały ich za to boleć głowy”. George kiwa głową. Obaj stoją jednak trochę bokiem, tak żeby widzieć Twoją twarz. „Mówimy Ci od razu”, dodaje Fred. „Zanim zapyta Hermiona. Nauczyliśmy się”. Pod drzwiami stoi kolejka i ktoś trzyma się za skroń."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "week"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "slip"
+          }
+         }
+        ]
+       },
+       "text": "„Miały rosnąć kły”, mówi Fred grobowym głosem. Na stole leżą fioletowe pastylki. „Pół Gryffindoru wzięło. Nikomu nic nie urosło. Przestały ich za to boleć głowy”. George ścisza głos. „Mówimy to najpierw Tobie, bo Ty umiesz nic nie wiedzieć”. To miało być pochwałą. W kolejce pod drzwiami stoi Barnaby i trzyma się za skroń."
       }
      ],
      "choices": [
@@ -390,6 +428,42 @@
         "rel": {
          "fred": {
           "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Ja sprawdzę etykietę, Wy skład”",
+       "desc": "Raz już trzeba było to zgłosić. Teraz zanim ktoś zakicha",
+       "result": "Fred patrzy na Ciebie dłużej niż zwykle. „Czyli tym razem przed, a nie po”, mówi. „Przed”, zgadzasz się. Wyjmuje z kieszeni starą karteczkę: „Nie dawać nikomu poniżej trzynastu lat”, i przylepia ją na słoik. „Barnaby kazał pozdrowić”, dodaje. „Pyta, czy będą kły”.",
+       "next": "s2-check",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "told"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "share"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-y4-useful-again"
+        ],
+        "moral": {
+         "law": 1,
+         "loyalty": 1
+        },
+        "rel": {
+         "fred": {
+          "trust": 2
          }
         }
        }
@@ -571,7 +645,8 @@
       }
      }
     }
-   ]
+   ],
+   "notes": "undefined q-y4-useful-again: naprawia sprawę karmelków z y3-burn (src/bonds.ts)."
   },
   {
    "id": "y4-mistake",

@@ -1116,7 +1116,8 @@
        "next": "end:legend",
        "need": {
         "legacy": {
-         "might": 80
+         "might": 80,
+         "shadowMax": 3
         }
        },
        "effects": {
@@ -1310,7 +1311,10 @@
      "title": "Najpotężniejsza magia wszech czasów",
      "text": "O świcie stoisz na dziedzińcu i wieża zegarowa podnosi się z gruzów, bo o niej myślisz. Takiej mocy nie miał nikt. Ludzie wiwatują, ale zostawiają wokół Ciebie wolny krąg, szeroki na dziesięć kroków. Pierwsza wchodzi w niego McGonagall z kubkiem herbaty. „Gorąca”, uprzedza. „Proszę niczego z nią nie robić”.",
      "effects": {
-      "points": 3
+      "points": 3,
+      "flags": [
+       "q-ch14-remembered"
+      ]
      }
     },
     {
@@ -1318,7 +1322,10 @@
      "title": "Świt sześciuset",
      "text": "Nikt nie umie powiedzieć, kto właściwie pokonał Voldemorta. Aurorzy próbują to zapisać i po dwudziestym nazwisku proszą o więcej papieru. O świcie sześćset osób leży na trawie, ramię przy ramieniu, i czeka, aż przestaną im się trząść ręce. „Czyja to noga?”, pyta ktoś. „Moja”, mówi Neville. „Chyba”.",
      "effects": {
-      "points": 3
+      "points": 3,
+      "flags": [
+       "q-ch14-remembered"
+      ]
      }
     },
     {
@@ -1326,7 +1333,10 @@
      "title": "Trzecie miejsce od końca",
      "text": "Lord Voldemort nie istnieje. Został Tom Riddle, stary i chory, w celi z oknem i stołem. Codziennie ktoś siada naprzeciwko i pyta o swoich bliskich, a on musi odpowiedzieć. Są ludzie, którzy nie podają Ci za to ręki. Matka jednego z zabitych przychodzi co wtorek. Mówi, że teraz przynajmniej wie.",
      "effects": {
-      "points": 3
+      "points": 3,
+      "flags": [
+       "q-ch14-remembered"
+      ]
      }
     },
     {
@@ -1334,7 +1344,10 @@
      "title": "Podwójna gra",
      "text": "Harry stoi przed Tobą na dziedzińcu i nie wie, czy uderzyć Cię, czy objąć. Robi jedno i drugie. „Klęczysz przed nim, a ja patrzę z okna”, mówi. „Wiesz, co wtedy o Tobie myślę?” Wiesz. Przez wiele lat ktoś będzie pytał, w której chwili to było naprawdę. Najczęściej nad ranem i najczęściej Twoim głosem.",
      "effects": {
-      "points": 3
+      "points": 3,
+      "flags": [
+       "q-ch14-remembered"
+      ]
      }
     },
     {
@@ -1342,20 +1355,31 @@
      "title": "Moje za jego",
      "text": "Twoja różdżka jest teraz kawałkiem drewna. Bierzesz ją do ręki co rano i co rano nic się nie dzieje. Voldemort w celi robi to samo i krzyczy. Ty schodzisz na śniadanie. Rhys przesuwa się na ławce. „Trzeba pamiętać o zapałkach”, mówi. „Reszty Cię nauczę”.",
      "effects": {
-      "points": 3
+      "points": 3,
+      "flags": [
+       "q-ch14-remembered"
+      ]
      }
     },
     {
      "id": "morning",
      "title": "Zwykłe śniadanie",
-     "text": "Aurorzy zabierają Toma Riddle’a bocznym wyjściem i mało kto to zauważa. Owsianka jest przypalona. Hannah dostaje dwie porcje. W „Proroku” jeszcze nic nie ma, bo redakcja boi się napisać. Wieczorem ktoś zaczyna spór o spalonego w ostatnim meczu i cała sala rzuca się w to z ogromną ulgą."
+     "text": "Aurorzy zabierają Toma Riddle’a bocznym wyjściem i mało kto to zauważa. Owsianka jest przypalona. Hannah dostaje dwie porcje. W „Proroku” jeszcze nic nie ma, bo redakcja boi się napisać. Wieczorem ktoś zaczyna spór o spalonego w ostatnim meczu i cała sala rzuca się w to z ogromną ulgą.",
+     "effects": {
+      "flags": [
+       "q-ch14-remembered"
+      ]
+     }
     },
     {
      "id": "serve",
      "title": "Drugie krzesło",
      "text": "Dotrzymał słowa, nikt nie zginął po trzeciej dwadzieścia. Rano nad zamkiem wisi inna flaga. Przy śniadaniu słychać tylko łyżki. Siedzisz po jego prawej ręce, w miejscu, z którego widać wszystkie stoły, i żadna z osób, których szukasz wzrokiem, nie podnosi głowy. „Przyzwyczają się”, mówi. „Ty też się przyzwyczaisz”.",
      "effects": {
-      "trace": 3
+      "trace": 3,
+      "flags": [
+       "q-ch14-remembered"
+      ]
      }
     },
     {
@@ -1363,13 +1387,21 @@
      "title": "Imię, którego nikt nie mówi",
      "text": "Jego imię ludzie mówią już głośno, bo nie ma się kogo bać. Twojego nie mówi nikt. Pierwszego dnia podpisujesz jedenaście rozkazów i każdy wydaje się rozsądny. O trzeciej siedem budzisz się bez powodu i podchodzisz do okna. W ciemnej szybie stoi pierwszoroczne dziecko w za dużej szacie. Nie poznaje Cię.",
      "effects": {
-      "trace": 3
+      "trace": 3,
+      "flags": [
+       "q-ch14-remembered"
+      ]
      }
     },
     {
      "id": "night",
      "title": "Długa noc",
-     "text": "Voldemort ma zamek, trzysta pustych łóżek i kartkę na poduszce: „Wrócimy na śniadanie”. Dwa dni drogi dalej, w ukrytej chacie, Wilf Ambrose liczy głowy. Zgadza się, bo ktoś w nocy wrócił do zamku także po Ciebie. Leżysz na noszach pod trzema kocami. „Mówiłem, że nikogo nie zostawimy”, mówi Wilf i stawia przy liście ostatni znaczek."
+     "text": "Voldemort ma zamek, trzysta pustych łóżek i kartkę na poduszce: „Wrócimy na śniadanie”. Dwa dni drogi dalej, w ukrytej chacie, Wilf Ambrose liczy głowy. Zgadza się, bo ktoś w nocy wrócił do zamku także po Ciebie. Leżysz na noszach pod trzema kocami. „Mówiłem, że nikogo nie zostawimy”, mówi Wilf i stawia przy liście ostatni znaczek.",
+     "effects": {
+      "flags": [
+       "q-ch14-remembered"
+      ]
+     }
     }
    ],
    "entries": [
@@ -1383,7 +1415,7 @@
      "step": "s1-pact"
     }
    ],
-   "notes": "q-ch14-letter: gracz zna sto dziesiąty list z Księgi, ten do Toma Riddle’a. q-ch14-double: Dumbledore wie o lusterku. q-ch14-safe: najmłodsi są w bezpiecznym miejscu. Finał zależy od sojuszników, potęgi i cienia liczonych w src/legacy.ts."
+   "notes": "q-ch14-letter: gracz zna sto dziesiąty list z Księgi, ten do Toma Riddle’a. q-ch14-double: Dumbledore wie o lusterku. q-ch14-safe: najmłodsi są w bezpiecznym miejscu. Finał zależy od sojuszników, potęgi i cienia liczonych w src/legacy.ts. q-ch14-remembered: finał rozstrzygnięty według pamięci czynów z 1.6.2 (src/legacy.ts)."
   }
  ]
 }
