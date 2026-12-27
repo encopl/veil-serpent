@@ -5,6 +5,7 @@ import type {Task} from '../lessonTasks';
 import {TASKS_ONE} from './year1';
 import {TASKS_TWO} from './year2';
 import {TASKS_THREE} from './year3';
+import {TASKS_FOUR} from './year4';
 export type YearTasks=Record<SubjectId,readonly [Task,Task,Task,Task,Task]>;
-const TASKS:Partial<Record<SchoolYear,YearTasks>>={1:TASKS_ONE,2:TASKS_TWO,3:TASKS_THREE};
+const TASKS:Partial<Record<SchoolYear,YearTasks>>={1:TASKS_ONE,2:TASKS_TWO,3:TASKS_THREE,4:TASKS_FOUR};
 export const taskOf=(year:SchoolYear,s:SubjectId,lesson:number):Task|undefined=>TASKS[year]?.[s][lesson];

@@ -46,7 +46,7 @@ describe('1.7 zadania z lekcji: treść',()=>{
  });
  it('teksty nie zakładają płci gracza ani nie używają prostych cudzysłowów',()=>{
   const text=JSON.stringify(ALL.map(x=>x.task)),mine=ALL.flatMap(x=>x.task.blocks).flatMap(b=>b.t==='choose'?b.options:[]).join(' ');expect(text.match(/\p{L}+(łeś|łaś|łbyś|łabyś)(?!\p{L})/gu)??[]).toEqual([]);
-  expect((mine.match(/\p{L}+(łem|łam)(?!\p{L})/gu)??[]).filter(w=>!['ciałem','szkłem','światłem','źródłem','stołem','hasłem','tyłem','krzesłem','wołam','odsyłam','wysyłam','posyłam','kołem','skrzydłem','godłem','mydłem','tłem'].includes(w.toLowerCase()))).toEqual([]);expect(text).not.toMatch(/\\"|—|–/);
+  expect((mine.match(/\p{L}+(łem|łam)(?!\p{L})/gu)??[]).filter(w=>!['ciałem','szkłem','światłem','źródłem','stołem','hasłem','tyłem','krzesłem','wołam','odsyłam','wysyłam','przywołam','posyłam','kołem','skrzydłem','godłem','mydłem','tłem'].includes(w.toLowerCase()))).toEqual([]);expect(text).not.toMatch(/\\"|—|–/);
  });
 });
 
