@@ -261,3 +261,12 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Kronika (`src/chronicle.ts`)** ma zdanie dla każdego zakończenia każdego rozdziału, osobne dla jasnego i ciemnego finału, oraz losy dwunastu sojuszników. Nienaprawiona krzywda zostaje w niej otwarta nawet po zwycięstwie.
 - **Test pilnuje, że imię Voldemorta nie pada przed siódmym rokiem.**
 - **To ostatni rok.** `LAST_YEAR` równa się 7, a gra mówi wprost, że zostaje już tylko kronika.
+
+## 26. Decyzje 1.6.0: walka taktyczna
+
+- **Enco zatwierdził cały projekt 27 grudnia 2026** (`docs/PLAN-1.6.0.md`), razem ze słabszym przyrostem cech, koncentracją dla mocnych zaklęć i stosowaniem nowych zasad do istniejących postaci.
+- **Zasady walki mają znacznik `rules: 2`.** Walka bez niego toczy się dokładnie jak w 1.5.0. Tak kończą się walki ze starych zapisów i tak zawsze toczą się walki ze Strażnikiem i z Voldemortem. Pilnuje tego `tests/fixtures/duels-1.5.0.json`, którego nie wolno generować od nowa.
+- **Style rywali są w `src/duelStyles.ts`, adaptacja w `src/duelAdapt.ts`, analiza w `src/duelReview.ts`.** Nowy rywal potrzebuje stylu, znaku rozpoznawczego i zapowiedzi.
+- **Rywal nigdy nie zna przyszłego ruchu.** Plan zawsze jest widoczny przed turą, w której działa, i nie zeruje ruchu. Kary za powtarzanie nie mnożą się.
+- **Trudność rośnie przez zachowanie, a nie przez zdrowie.** Zmiany balansu sprawdza `scripts/duel-audit.mjs` na postaciach z `scripts/personas.mjs`.
+- **Analiza niczego nie nagradza.**

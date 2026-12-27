@@ -1,6 +1,6 @@
 # Projekt techniczny 1.6.0: walka taktyczna i nowe turnieje
 
-**Stan: czeka na zatwierdzenie przez Enco.** Żadna część nie jest wdrożona. Oparte na [audycie 1.5.0](AUDYT-1.5.0.md).
+**Stan: zatwierdzony w całości przez Enco 27 grudnia 2026 i wdrożony lokalnie.** Wynik i różnice opisuje [raport 1.6.0](RAPORT-1.6.0.md). Oparte na [audycie 1.5.0](AUDYT-1.5.0.md).
 
 ## 0. W skrócie
 

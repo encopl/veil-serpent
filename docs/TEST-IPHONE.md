@@ -109,5 +109,10 @@
 | 103 | 1.5.0-beta: dokończ walkę i wybierz zakończenie | Pojawia się kronika siedmiu lat, tekst mieści się na ekranie |
 | 104 | 1.5.0-beta: otwórz Dziennik po finale | Ta sama kronika jest także tutaj |
 | 105 | 1.5.0-beta: powtórz punkty 98–103 w trybie samolotowym | Wszystko działa bez sieci |
+| 106 | 1.6.0-beta: w lutym zacznij walkę turniejową i dotknij nazwy stylu rywala | Rozwija się opis i wskazówka |
+| 107 | 1.6.0-beta: rzuć Protego trzy razy w sześciu ruchach | Od roku II rywal zapowiada „Przełamanie”, plan trwa trzy tury |
+| 108 | 1.6.0-beta: zamknij grę w trakcie planu i wróć | Ten sam plan i ta sama tura |
+| 109 | 1.6.0-beta: rzuć mocne zaklęcie bez koncentracji | Przycisk uprzedza o 75% siły, czar działa |
+| 110 | 1.6.0-beta: dokończ walkę | Pojawia się analiza, zamyka się jednym dotknięciem |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

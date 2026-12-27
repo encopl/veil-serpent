@@ -1,12 +1,12 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 27 grudnia 2026, wersja `1.5.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
+Stan na 27 grudnia 2026, wersja `1.6.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
 
 - **Gra opublikowana (0.7.0, sam pierwszy rok):** https://encopl.github.io/veil-serpent/
 - **Repozytorium:** https://github.com/encopl/veil-serpent
 - Enco decyduje o fabule i kierunku. Enco pisze po polsku.
 
-**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.5.0 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
+**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.6.0 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
 
 **Podział pracy.** Ty proponujesz kierunek, redagujesz i piszesz treść. Claude rozwija kod, sprawdza treść w silniku i testuje. Od roku II fabułę i questy pisał Claude na podstawie tematów wybranych przez Enco.
 
@@ -31,7 +31,7 @@ Mobilna gra fabularna w przeglądarce, po polsku. Działa bez serwera, konta i i
 - **Czas:** dzień ma 4 pory, miesiąc szkolny 7 dni, rok trwa od września do czerwca. Jeden wybór w queście zajmuje jedną porę. Nic nie zależy od prawdziwego zegara.
 - **Nauka:** 6 przedmiotów, egzaminy, punkty i Puchar Domów. Nowa postać zna tylko Lumos. Resztę poznaje przez lekcje i ćwiczenia. Quest nigdy nie uczy zaklęcia.
 - **Rozwój:** 6 specjalizacji, 30 talentów, mentorzy, Patronus zależny od charakteru.
-- **Walka:** turowa, z zapowiedzią ruchu przeciwnika. Co roku jest nowa drabinka turnieju.
+- **Walka:** turowa, z zapowiedzią ruchu przeciwnika. Każdy rywal ma jeden z ośmiu stylów, zauważa nawyki gracza i zapowiada zmianę planu. Mocne zaklęcia potrzebują koncentracji, a proste wykorzystują odsłonięcie. Po walce jest krótka analiza. Co roku jest nowa drabinka turnieju.
 - **Relacje:** każda ważna osoba ma osobne zaufanie, respekt i strach oraz pamięta zakończenia.
 - **Poza lekcjami:** alchemia, handel, wyposażenie i wyprawy z wybranym towarzyszem.
 - **Wakacje:** przed każdym nowym rokiem gra zapisuje kopię postaci i pokazuje świadectwo.
@@ -85,17 +85,17 @@ Na końcu powstaje **Kronika siedmiu lat**: zdanie o każdym rozstrzygniętym ro
 
 ## 4. Co jest sprawdzone, a co nie
 
-- **Przechodzą** wszystkie 1264 testy automatyczne, w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
+- **Przechodzą** wszystkie 1316 testów automatyczne, w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
 - **Nie sprawdzono** nowych wersji na prawdziwym iPhonie ani w silniku Safari (WebKit). Enco potwierdził ogólne działanie wersji opublikowanych do 0.7.0.
 - **Prozy od 0.7.0 nikt nie zredagował.** Pisał ją i czytał tylko Claude.
 
 **Słabości, które pokazały symulacje:**
 
-1. **Turniej jest za łatwy.** Od roku II postać, która się uczy, wygrywa prawie wszystko.
+1. **Turniej przebudowano w 1.6.0.** Przeciętna gra wygrywa teraz od 88% walk w roku I do 50% w roku VII. Postać, która zna mało zaklęć, nadal ma bardzo trudno.
 2. **Kto gra dużo, zbiera 11–12 sojuszników.** Ma wtedy otwarte prawie wszystkie jasne zakończenia, więc wcześniejsze wybory ważą mniej niż ostatnia decyzja.
 3. **Gracz idący samą fabułą ma dużo pustego czasu:** około 135 z 280 pór w latach IV–VII. Pozna też niewiele nowych zaklęć.
 
-**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.5.0 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
+**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.6.0 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
 
 ## 5. W czym możesz pomóc
 
@@ -103,7 +103,7 @@ Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Zapytaj Enco,
 
 1. **Redakcja prozy (najcenniejsza teraz).** Zacznij od rozdziałów XIII i XIV oraz dziewięciu zakończeń. Podawaj listę: quest, scena, obecne zdanie, propozycja, powód.
 2. **Ważniejsze wybory.** Propozycje, które relacje i decyzje powinny się wykluczać, żeby nikt nie zbierał łatwo wszystkich sojuszników.
-3. **Trudniejszy turniej** w latach II–VII, oparty na pomyśle na rywala, a nie na większej liczbie punktów życia.
+3. **Projekt 1.7.0 „Żywa szkoła”.** To następny etap Fazy II po akceptacji 1.6.0. Pomysły na zajęcia, które różnią się od siebie, bez monotonnego powtarzania i bez łatwiejszej nauki zaklęć.
 4. **Treść na wolny czas w latach IV–VII** dla gracza, który omija naukę i eliksiry.
 
 ### Co wolno zmieniać

@@ -1,3 +1,10 @@
+# Raport QA 1.6.0-beta.1
+
+- TypeScript i build: PASS. Vitest: 1316 z 1316. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).
+- `duels-1.5.0.json` wygenerował silnik 1.5.0-beta.1 przed zmianami: 33 walki w toku razem z dalszym przebiegiem.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Balans przed i po: [RAPORT-1.6.0.md](RAPORT-1.6.0.md).
+
 # Raport QA 0.7.0
 
 - TypeScript i build: PASS. Vitest: 547 z 547. Playwright/Chromium: PASS (393×852). WebKit: wynik w Pull Requestach.
