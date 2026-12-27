@@ -618,7 +618,7 @@
       {
        "title": "Zapytaj zbroję, co wie o tamtym dniu",
        "desc": "Stoi tu najdłużej ze wszystkich",
-       "result": "„Płakał”, mówi zbroja. „Powtarzał: »nie wiem«. W rozkazie nie było, co robić, gdy ktoś powtarza »nie wiem«”. Opiera halabardę o mur, pierwszy raz od trzystu lat, i rozprostowuje rękawicę.",
+       "result": "„Płakał”, mówi zbroja. „Powtarzał: »nie wiem«. W rozkazie nie było, co robić, gdy ktoś powtarza »nie wiem«”. Opiera halabardę o mur i rozprostowuje rękawicę.",
        "next": "s3-clock",
        "effects": {
         "flags": [
@@ -956,7 +956,7 @@
      "id": "s2-wayne",
      "location": "dorm",
      "title": "Temblak",
-     "text": "Wayne nie jest zły o ranę. „Pani Pomfrey mówi, że w piątek zapomnę, która to ręka”, wyjaśnia. Chodzi o coś innego. Od wczoraj wszyscy pytają go, jak się czuje Cedrik. „Bo on tak to przeżywa”, mówi Wayne i pierwszy raz podnosi głos. „A ja co? Ja byłem tarczą!”",
+     "text": "Wayne nie jest zły o ranę. „Pani Pomfrey mówi, że w piątek zapomnę, która to ręka”, wyjaśnia. Chodzi o coś innego. Od wczoraj wszyscy pytają go, jak się czuje Cedrik. „Bo on tak to przeżywa”, mówi Wayne i nagle podnosi głos. „A ja co? Ja byłem tarczą!”",
      "choices": [
       {
        "title": "Zapytaj, jak się czuje. Jego",
@@ -1297,7 +1297,7 @@
       {
        "title": "Poproś, żeby sam im to powiedział",
        "desc": "Jednym zdaniem. Stoisz obok",
-       "result": "„Lubię Was, tylko głośno mi”, mówi Edgar do własnych skarpet. Zapada najcichsza cisza, jaką ten pokój słyszał. „To czemu nie mówiłeś?”, pyta ktoś. „Bo było głośno”, odpowiada Edgar i pierwszy raz wszyscy śmieją się z tego samego.",
+       "result": "„Lubię Was, tylko głośno mi”, mówi Edgar do własnych skarpet. Zapada najcichsza cisza, jaką ten pokój słyszał. „To czemu nie mówiłeś?”, pyta ktoś. „Bo było głośno”, odpowiada Edgar i śmieją się wszyscy, Edgar też.",
        "next": "end:quarter",
        "effects": {
         "moral": {

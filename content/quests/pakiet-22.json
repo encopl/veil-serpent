@@ -44,7 +44,7 @@
       {
        "title": "Skreślcie pierwsze zdanie",
        "desc": "Zacznijcie od rośliny, a nie od przeprosin",
-       "result": "Bez „przepraszam” konspekt zaczyna się od słów: „To jest paproć i ona też się dziś denerwuje”. Neville czyta to na głos i pierwszy raz od rana prostuje plecy.",
+       "result": "Bez „przepraszam” konspekt zaczyna się od słów: „To jest paproć i ona też się dziś denerwuje”. Neville czyta to na głos i prostuje plecy.",
        "next": "s2-plan",
        "effects": {
         "moral": {
@@ -848,7 +848,7 @@
       {
        "title": "Stań obok niego, w kurzu",
        "desc": "Cztery ślady zamiast dwóch",
-       "result": "Nick patrzy na Twoje buty. „Na siódmy wieczór nikt się ze mną nie wybierał”, zauważa. „To zmienia statystykę”. Do północy rozmawiacie o niczym. Regał skrzypi raz, przyjaźnie, jak ktoś, kto się przysłuchuje.",
+       "result": "Nick patrzy na Twoje buty. „Na siódmy wieczór nikt się ze mną nie wybierał”, zauważa. „To zmienia statystykę”. Do północy rozmawiacie o niczym. Regał skrzypi raz, przyjaźnie, i nikt z Was nie pyta dlaczego.",
        "next": "s2-stand",
        "effects": {
         "moral": {
@@ -1541,7 +1541,7 @@
       {
        "title": "Porozmawiaj z Eddą",
        "desc": "Ona powie najlepiej",
-       "result": "Edda blednie, kiedy widzi fiolkę. Nie zaprzecza. „Poznał?”, pyta szeptem. „Tylko, że bezbłędny”, odpowiadasz. Siada na schodach i pierwszy raz tego dnia oddycha do samego dna płuc.",
+       "result": "Edda blednie, kiedy widzi fiolkę. Nie zaprzecza. „Poznał?”, pyta szeptem. „Tylko, że bezbłędny”, odpowiadasz. Siada na schodach i długo wypuszcza powietrze.",
        "next": "s3-edda",
        "effects": {
         "moral": {
@@ -1568,7 +1568,7 @@
      "location": "greenhouse",
      "title": "Kiedy nikt nie stoi za plecami",
      "monthFrom": 5,
-     "text": "Edda warzy w kącie szklarni, w starym garnku, przy otwartym oknie. Ruchy ma spokojne jak ktoś, kto kołysze dziecko. „Tutaj umiem”, mówi. „Tam słyszę tylko, jak oddycha”. Miesza cztery razy w lewo. „On ma od zimy ręce, które drżą. Rano, zanim wypije kawę. Nikt nie patrzy na jego ręce, bo wszyscy boją się oczu”.",
+     "text": "Edda warzy w kącie szklarni, w starym garnku, przy otwartym oknie. Ruchy ma spokojne i pewne. „Tutaj umiem”, mówi. „Tam słyszę tylko, jak oddycha”. Miesza cztery razy w lewo. „On ma od zimy ręce, które drżą. Rano, zanim wypije kawę. Nikt nie patrzy na jego ręce, bo wszyscy boją się oczu”.",
      "choices": [
       {
        "title": "„Powinien wiedzieć, że to Ty”",
@@ -1657,7 +1657,7 @@
       {
        "title": "„To ktoś, komu pan stawia »Okropny«”",
        "desc": "Nazwiska nie podasz",
-       "result": "„To ogranicza grono do większości szkoły”, stwierdza Snape. Siada. Pierwszy raz widzisz, jak czyta własny dziennik ocen od początku, powoli, jakby napisał go ktoś, komu przestał ufać.",
+       "result": "„To ogranicza grono do większości szkoły”, stwierdza Snape. Siada. Otwiera własny dziennik ocen i czyta go od początku, powoli, sprawdzając każdy wpis.",
        "next": "s5",
        "effects": {
         "moral": {

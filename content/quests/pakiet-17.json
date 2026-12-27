@@ -879,7 +879,7 @@
       {
        "title": "Złóż kartkę z powrotem, tak jak leżała",
        "desc": "Niech myśli, że nikt nie znalazł",
-       "result": "Przez dwie noce śpicie na zmianę, a kartka leży i czeka. Trzeciej nocy zagięcie jest po drugiej stronie. „Sprawdza”, szepcze Draco. Pierwszy raz widzisz, że jest nie tyle przestraszony, co wściekły.",
+       "result": "Przez dwie noce śpicie na zmianę, a kartka leży i czeka. Trzeciej nocy zagięcie jest po drugiej stronie. „Sprawdza”, szepcze Draco. Nie jest już przestraszony. Jest wściekły.",
        "next": "s4-ask",
        "effects": {
         "moral": {
@@ -1015,7 +1015,7 @@
       {
        "title": "Pomóż mu odpisać jedno zdanie",
        "desc": "„Podpisz się”",
-       "result": "Trzy sylaby na czystej kartce. Szara sowa bierze ją i pierwszy raz się waha. Jedenaście dni później nie przylatuje. Dwudziestego drugiego dnia na parapecie leży kartka bez jednego słowa. Tylko ktoś zaczął pisać pierwszą literę i przestał.",
+       "result": "Trzy sylaby na czystej kartce. Szara sowa bierze ją i waha się na parapecie. Jedenaście dni później nie przylatuje. Dwudziestego drugiego dnia na parapecie leży kartka bez jednego słowa. Tylko ktoś zaczął pisać pierwszą literę i przestał.",
        "next": "end:reply",
        "effects": {
         "moral": {
@@ -1543,7 +1543,7 @@
       {
        "title": "Znajdźcie mu cichy strych",
        "desc": "Nie każdy chce występować",
-       "result": "Na strychu nad Salą Zaklęć stoi szafa z lustrem od wewnątrz. Bogin ogląda swoje odbicie i pierwszy raz widzi, jak naprawdę wygląda. Nikt więcej tego nie zobaczy, ale z miny Lupina wnosisz, że to coś ładnego.",
+       "result": "Na strychu nad Salą Zaklęć stoi szafa z lustrem od wewnątrz. Bogin ogląda swoje odbicie i długo się nie rusza. Nie zmienia się w nic. Nikt więcej tego nie zobaczy, ale z miny Lupina wnosisz, że to coś ładnego.",
        "next": "end:attic",
        "effects": {
         "moral": {

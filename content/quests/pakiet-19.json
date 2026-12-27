@@ -153,7 +153,7 @@
       {
        "title": "Obejrzyj rozdarcie",
        "desc": "Ktoś zostawił rękę, choć nie nazwisko",
-       "result": "Rwano od dołu, lewą ręką, z przerwą w połowie. „Ktoś się zawahał”, mówisz. Snape pochyla się nad kartką i pierwszy raz widzisz, że czegoś nie zauważył. „W połowie jest rycina”, mówi powoli. „Zatem doszedł do ryciny. I rwał dalej”.",
+       "result": "Rwano od dołu, lewą ręką, z przerwą w połowie. „Ktoś się zawahał”, mówisz. Snape pochyla się nad kartką i widać, że sam tego nie zauważył. „W połowie jest rycina”, mówi powoli. „Zatem doszedł do ryciny. I rwał dalej”.",
        "next": "s2",
        "need": {
         "any": [
@@ -505,7 +505,7 @@
       {
        "title": "Zapytaj, co potem, przy minucie i dziesięciu",
        "desc": "Dokładnie. Co wtedy?",
-       "result": "„Wtedy tata”, zaczyna Cedrik i nie kończy. Zaczyna jeszcze raz. „Wtedy zapyta o minutę i dziewięć”. Siedzicie na trawie. Miotła leży między Wami i pierwszy raz od miesiąca nikt jej nie poleruje.",
+       "result": "„Wtedy tata”, zaczyna Cedrik i nie kończy. Zaczyna jeszcze raz. „Wtedy zapyta o minutę i dziewięć”. Siedzicie na trawie. Miotła leży między Wami i nikt jej nie poleruje.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -1157,7 +1157,7 @@
       {
        "title": "Poproś, żeby opowiedział dalej",
        "desc": "Harry nie odważy się sam",
-       "result": "Lupin zerka na Harry’ego i bardzo ostrożnie, jak ktoś, kto niesie szkło, mówi: „Twój ojciec stał mi na stopie. Całą drogę. I nie przestawał się śmiać”. Harry nie notuje. Siedzi z piórem w powietrzu, dopóki atrament nie kapnie na „kanapkę”.",
+       "result": "Lupin zerka na Harry’ego i mówi ostrożnie, słowo po słowie: „Twój ojciec stał mi na stopie. Całą drogę. I nie przestawał się śmiać”. Harry nie notuje. Siedzi z piórem w powietrzu, dopóki atrament nie kapnie na „kanapkę”.",
        "next": "s3",
        "effects": {
         "moral": {

@@ -64,7 +64,7 @@
      "id": "s2",
      "location": "court",
      "title": "Hana patrzy w górę",
-     "text": "Zwrot nie wychodzi piąty raz. Hana zawisa nad boiskiem i patrzy na trybunę. Pierwszy raz od września. Nie woła, nie macha, tylko patrzy, a w jej spojrzeniu jest jedno krótkie pytanie. Cedrik wstaje tak szybko, że notes spada między deski. Potem siada z powrotem. „Jeśli jej powiem”, szepcze, „to będzie mój zwrot. A ma być jej”.",
+     "text": "Zwrot nie wychodzi piąty raz. Hana zawisa nad boiskiem i patrzy na trybunę. Nie woła, nie macha, tylko patrzy, a w jej spojrzeniu jest jedno krótkie pytanie. Cedrik wstaje tak szybko, że notes spada między deski. Potem siada z powrotem. „Jeśli jej powiem”, szepcze, „to będzie mój zwrot. A ma być jej”.",
      "choices": [
       {
        "title": "„Zadaj jej pytanie zamiast odpowiedzi”",
@@ -351,7 +351,7 @@
      "id": "s2-note",
      "location": "dungeon",
      "title": "Odpowiedź osobista",
-     "text": "Snape stoi w drzwiach gabinetu z Twoim listem w ręku. Skrzynia za nim jest zamknięta. „Pieni się od kłamstwa”, odczytuje. „Sto sztuk”. Za jego plecami siedzi trzech czwartoroczniaków, którzy od godziny tłumaczą, że kociołek stopił się sam. Snape odwraca się do nich bardzo powoli. Potem patrzy na skrzynię. Potem na Freda. Pierwszy raz w historii patrzy na Freda z zainteresowaniem.",
+     "text": "Snape stoi w drzwiach gabinetu z Twoim listem w ręku. Skrzynia za nim jest zamknięta. „Pieni się od kłamstwa”, odczytuje. „Sto sztuk”. Za jego plecami siedzi trzech czwartoroczniaków, którzy od godziny tłumaczą, że kociołek stopił się sam. Snape odwraca się do nich bardzo powoli. Potem patrzy na skrzynię. Potem na Freda. Patrzy na niego z zainteresowaniem i Fred robi krok w tył.",
      "choices": [
       {
        "title": "„To byłoby nie w porządku”",
@@ -694,7 +694,7 @@
       {
        "title": "„Może pan zdać teraz, razem z nami”",
        "desc": "Regulamin nie wspomina o duchach",
-       "result": "Hermiona sprawdza trzy razy: rzeczywiście nie wspomina. Binns poprawia krawat, który nie poprawiał się od osiemnastego wieku. „Musiałbym się uczyć”, mówi z przerażeniem. Klasa patrzy na niego i pierwszy raz widzi kogoś znajomego.",
+       "result": "Hermiona sprawdza trzy razy: rzeczywiście nie wspomina. Binns poprawia krawat, który nie poprawiał się od osiemnastego wieku. „Musiałbym się uczyć”, mówi z przerażeniem. Klasa patrzy na niego i kilka osób kiwa głowami, bo znają to uczucie.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -706,7 +706,7 @@
       {
        "title": "„Nikt nie musi wiedzieć”",
        "desc": "Dwieście lat i nikt nie zauważył",
-       "result": "„Ja wiem”, odpowiada Binns z godnością. „Historia to jedyny przedmiot, w którym to wystarczy”. Milczy. „Ale dziękuję”, dodaje i pierwszy raz trafia w Twoje nazwisko. Prawie. Myli tylko dwie litery.",
+       "result": "„Ja wiem”, odpowiada Binns z godnością. „Historia to jedyny przedmiot, w którym to wystarczy”. Milczy. „Ale dziękuję”, dodaje i trafia w Twoje nazwisko. Prawie. Myli tylko dwie litery.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -819,7 +819,7 @@
       {
        "title": "Zabierz ją na dwór bez celu",
        "desc": "Skręcacie tam, gdzie ładniej",
-       "result": "„Dokąd idziemy?”, pyta Hermiona. „Nie wiem”. „A kiedy wrócimy?” „Nie wiem”. Hermiona blednie, a potem bardzo ostrożnie wsuwa ręce do kieszeni. W lewej znajduje kasztan z zeszłego roku. „O”, mówi. To jest pierwsze niezaplanowane słowo dnia.",
+       "result": "„Dokąd idziemy?”, pyta Hermiona. „Nie wiem”. „A kiedy wrócimy?” „Nie wiem”. Hermiona blednie, a potem bardzo ostrożnie wsuwa ręce do kieszeni. W lewej znajduje kasztan z zeszłego roku. „O”, mówi. Tego nie miała w planie.",
        "next": "s2",
        "effects": {
         "moral": {

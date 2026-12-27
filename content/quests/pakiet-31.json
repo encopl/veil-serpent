@@ -282,7 +282,7 @@
      "id": "s2-notes",
      "location": "dungeon",
      "title": "Trzydzieści zeszytów",
-     "text": "Czytacie do północy, on od końca, Ty od początku. Każda próba jest inna, a jedno się nie zmienia: warzył zawsze w niedzielę wieczorem, bo w poniedziałek rano miał pierwszą lekcję. „To, co zrobiono w niedzielę, wie, że jutro poniedziałek”, mówisz powoli. Snape zdejmuje pióro z papieru. Na zeszycie zostaje kleks, pierwszy od jedenastu lat. „Eliksir pamięta, kiedy go zrobiono”, mówi. „To jest szkolny błąd. To jest pierwsza klasa”.",
+     "text": "Czytacie do północy, on od końca, Ty od początku. Każda próba jest inna, a jedno się nie zmienia: warzył zawsze w niedzielę wieczorem, bo w poniedziałek rano miał pierwszą lekcję. „To, co zrobiono w niedzielę, wie, że jutro poniedziałek”, mówisz powoli. Snape zdejmuje pióro z papieru. Na zeszycie zostaje kleks, pierwszy od jedenastu lat. „Eliksir pamięta, kiedy go zrobiono”, mówi. „Uczę tego w pierwszej klasie. Jedenaście lat i nie zauważyłem”.",
      "choices": [
       {
        "title": "„Pomylić się porządnie to też umiejętność”",
@@ -693,7 +693,7 @@
       {
        "title": "Powiedz swoje na głos",
        "desc": "Skoro już wszyscy",
-       "result": "Mówisz. To jest krótkie, a siedziało bardzo głęboko. Nikt nie żartuje, choć obok leży miotła. „To nie wada”, stwierdza George i zapisuje coś na pudełku. „Ludzie śmieją się i robi się w nich miejsce. A w wolne miejsce coś wchodzi”.",
+       "result": "Mówisz. Wystarczają dwa zdania, a zbierały się w Tobie od dawna. Nikt nie żartuje, choć obok leży miotła. „To nie wada”, stwierdza George i zapisuje coś na pudełku. „Ludzie śmieją się i robi się w nich miejsce. A w wolne miejsce coś wchodzi”.",
        "next": "s3",
        "effects": {
         "moral": {
@@ -1175,7 +1175,7 @@
       {
        "title": "Niech otworzy ją Harry",
        "desc": "Złapany po raz pierwszy we dwoje",
-       "result": "Harry kładzie gips na trawie, a zdrową ręką prostuje jej palec po palcu. „Mój pierwszy mało nie połknąłem”, mówi jej na ucho. Kiedy ukazuje się skrzydełko, to on krzyczy pierwszy. Najgłośniej ze wszystkich. Jak ktoś, kto wreszcie wie, po co tu jest.",
+       "result": "Harry kładzie gips na trawie, a zdrową ręką prostuje jej palec po palcu. „Mój pierwszy mało nie połknąłem”, mówi jej na ucho. Kiedy ukazuje się skrzydełko, to on krzyczy pierwszy. Najgłośniej ze wszystkich.",
        "next": "end:both",
        "effects": {
         "moral": {
@@ -1187,7 +1187,7 @@
       {
        "title": "Poczekaj, aż sama będzie gotowa",
        "desc": "Cały stadion może poczekać",
-       "result": "Czterysta osób milczy. To jest niezwykła rzecz do usłyszenia. Mija minuta. Ktoś kicha i ktoś inny szepcze: „Harry?”. Posy parska, a palce otwierają jej się same, ze śmiechu. Znicz siada jej na czapce.",
+       "result": "Czterysta osób milczy. Słychać wiatr w chorągwiach. Mija minuta. Ktoś kicha i ktoś inny szepcze: „Harry?”. Posy parska, a palce otwierają jej się same, ze śmiechu. Znicz siada jej na czapce.",
        "next": "end:hat",
        "effects": {
         "moral": {

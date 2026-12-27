@@ -375,7 +375,7 @@
       {
        "title": "„Jeden klucz jest do czekolady, prawda?”",
        "desc": "Najważniejsze pytanie",
-       "result": "„Najmniejszy”, przyznaje Lupin i pierwszy raz tego dnia wygląda na spokojnego. „Kto o to pyta, ten da sobie radę. Dawkowanie: jedna kostka na jeden wstyd. Przy bardzo dużym wstydzie dwie”. Walizka się otwiera. Pomagasz mu na niej usiąść.",
+       "result": "„Najmniejszy”, przyznaje Lupin i wygląda na spokojniejszego. „Kto o to pyta, ten da sobie radę. Dawkowanie: jedna kostka na jeden wstyd. Przy bardzo dużym wstydzie dwie”. Walizka się otwiera. Pomagasz mu na niej usiąść.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -740,7 +740,7 @@
       {
        "title": "Podziękujcie i zostawcie wszystko, jak jest",
        "desc": "Sejf działa, póki nikt o nim nie wie",
-       "result": "„Dziękuję, że nie pozwoliła mi pani spłonąć”, mówi Hermiona. Pani Pince przestawia lampę z ręki do ręki. „Miałaś ładny charakter pisma”, odpowiada szorstko. „Szkoda by było”. Zamyka kratę i pierwszy raz w dziejach nie przekręca klucza.",
+       "result": "„Dziękuję, że nie pozwoliła mi pani spłonąć”, mówi Hermiona. Pani Pince przestawia lampę z ręki do ręki. „Miałaś ładny charakter pisma”, odpowiada szorstko. „Szkoda by było”. Zamyka kratę i nie przekręca klucza.",
        "next": "end:safe",
        "effects": {
         "moral": {
@@ -858,7 +858,7 @@
       {
        "title": "„Niech spadnie. Zobaczy pan, kim ona jest”",
        "desc": "Prawda przed balem",
-       "result": "Nick zawisa w pół obrotu. „A jeżeli nie?”, pyta. „To tańczcie”. Myśli o tym aż do północy, a potem leci, z kryzą zawiązaną byle jak i z miną kogoś, kto pierwszy raz od czterystu lat idzie w coś wierzyć.",
+       "result": "Nick zawisa w pół obrotu. „A jeżeli nie?”, pyta. „To tańczcie”. Myśli o tym aż do północy, a potem leci, z kryzą zawiązaną byle jak i przy drzwiach zawraca, żeby ją poprawić.",
        "next": "end:bow",
        "effects": {
         "moral": {
@@ -1005,7 +1005,7 @@
       {
        "title": "Obudź ją zaklęciem",
        "desc": "Herbivicus, tylko trochę",
-       "result": "Łodyżka wystrzela na pół łokcia, rozgląda się i siada z powrotem na czterech calach, urażona. „Nie da się jej wmówić, że ktoś czeka”, mówi Neville i pierwszy raz od tygodnia się uśmiecha. „Dobrze. To znaczy, że jak rośnie, to naprawdę”.",
+       "result": "Łodyżka wystrzela na pół łokcia, rozgląda się i siada z powrotem na czterech calach, urażona. „Nie da się jej wmówić, że ktoś czeka”, mówi Neville i uśmiecha się pod nosem. „Dobrze. To znaczy, że jak rośnie, to naprawdę”.",
        "next": "s3",
        "spell": "herbivicus",
        "effects": {

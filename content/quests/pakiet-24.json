@@ -264,7 +264,7 @@
       {
        "title": "Podaj mu zapałkę do świecy",
        "desc": "Światło to światło",
-       "result": "Zapałka trzaska. Świeca rozgarnia cień po kątach i Filch pierwszy raz tego wieczoru opuszcza ramiona. „Pięćdziesiąt lat zapalam w tym zamku wszystkie pochodnie”, mówi powoli. „Codziennie. Co do jednej. Kto tu właściwie świeci?”",
+       "result": "Zapałka trzaska. Świeca rozgarnia cień po kątach i Filch opuszcza ramiona. „Pięćdziesiąt lat zapalam w tym zamku wszystkie pochodnie”, mówi powoli. „Codziennie. Co do jednej. Kto tu właściwie świeci?”",
        "next": "end:match",
        "effects": {
         "moral": {
