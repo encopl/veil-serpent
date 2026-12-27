@@ -1,3 +1,4 @@
+import {finishTask} from './testTools';
 import {ENEMIES} from './enemies';
 import {readFileSync,readdirSync} from 'node:fs';
 import {describe,it,expect} from 'vitest';
@@ -51,7 +52,7 @@ describe('0.4 każdy talent działa',()=>{
   bulwark:()=>expect(battle(duel('strike','bulwark'),'ward').combat!.carry).toBeGreaterThan(battle(duel('strike'),'ward').combat!.carry!),
   'steady-guard':()=>expect(lose(duel('charge','steady-guard'),'focus')).toBeLessThan(lose(duel('charge'),'focus')),
   reflect:()=>expect(dealt(duel('strike','reflect'),'ward')).toBe(6),
-  guardian:()=>{const f=(...t:TalentId[])=>{let p=give(make(),...t);p=act(p,'school:wait:potions');p=act(move(p,SUBJECTS.potions.location),'school:lesson:potions');p=act(act(p,'school:answer:2'),'school:approach:help');return schoolStatus(p).housePoints};expect(f('guardian')).toBeGreaterThan(f())},
+  guardian:()=>{const f=(...t:TalentId[])=>{let p=give(make(),...t);p=act(p,'school:wait:potions');p=act(move(p,SUBJECTS.potions.location),'school:lesson:potions');p=finishTask(act(act(p,'school:answer:2'),'school:approach:help'));return schoolStatus(p).housePoints};expect(f('guardian')).toBeGreaterThan(f())},
   unbroken:()=>{const p=duel('charge','unbroken');p.hp=1;const q=battle(p,'spark');expect(q.hp).toBe(1);expect(q.combat).not.toBeNull();q.combat!.intent='charge';expect(battle(q,'spark').combat).toBeNull()},
   soothing:()=>{const p={...give(make(),'soothing'),hp:5};expect(act(p,'path:mend').hp).toBeGreaterThan(20);expect(act({...p,path:undefined},'path:mend').hp).toBe(5)},
   cleanse:()=>{const h=(...t:TalentId[])=>battle({...duel('charge',...t),hp:20},'mend').hp;expect(h('cleanse')).toBeGreaterThan(h())},

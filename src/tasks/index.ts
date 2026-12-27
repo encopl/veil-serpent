@@ -1,0 +1,8 @@
+/** Zadania lekcji według roku. Kolejność odpowiada lekcjom i trafia do zapisów w trakcie zajęć: nie przestawiaj jej. */
+import type {SubjectId} from '../curriculum';
+import type {SchoolYear} from '../year';
+import type {Task} from '../lessonTasks';
+import {TASKS_ONE} from './year1';
+export type YearTasks=Record<SubjectId,readonly [Task,Task,Task,Task,Task]>;
+const TASKS:Partial<Record<SchoolYear,YearTasks>>={1:TASKS_ONE};
+export const taskOf=(year:SchoolYear,s:SubjectId,lesson:number):Task|undefined=>TASKS[year]?.[s][lesson];

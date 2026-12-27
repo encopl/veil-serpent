@@ -4,6 +4,7 @@ import {HOUSES,SPELLS,type House} from './data';
 import {DAY,WEEK,YEAR,calendar} from './calendar';
 import {PRACTICAL_SETS,SUBJECTS,SUBJECT_IDS,THEORY_SETS,TIMETABLE,type ExamId,type SubjectId} from './curriculum';
 import {blocked,examReadiness,gradeOf,missedLessons,nextExamTime,nextLessonTime,progress,schoolOf} from './education';
+import {finishTask} from './testTools';
 import {cupTable,othersScore} from './cup';
 import {schoolStatus} from './school';
 import old1 from '../tests/fixtures/save-0.1.0-chapter1.json';
@@ -14,12 +15,12 @@ const make=(house:House='aster')=>act(createPlayer({name:'Rowan Ashford',portrai
 const load=(f:{player:unknown})=>structuredClone(f.player) as Player;
 const run=(p:Player,...actions:string[])=>actions.reduce((q,a)=>{const n=act(q,a);if(n===q)throw Error(a+': '+blocked(q,a));return n},p);
 const restore=(p:Player):Player=>({...p,mana:maxMana(p)});
-function attend(p:Player,s:SubjectId,approach='solo',right=true){
+function attend(p:Player,s:SubjectId,approach='solo',right=true,slip=false){
  if(nextLessonTime(p.time,s)!==p.time)p=run(p,'school:wait:'+s);
  p=run(restore(move(p,SUBJECTS[s].location)),'school:lesson:'+s);
  const l=schoolOf(p).active;if(l?.kind!=='lesson')throw Error();
  const c=SUBJECTS[s].lessons[l.lesson].question.correct;
- return run(p,'school:answer:'+(right?c:c===2?1:2),'school:approach:'+approach);
+ return finishTask(run(p,'school:answer:'+(right?c:c===2?1:2),'school:approach:'+approach),slip);
 }
 function sit(p:Player,id:ExamId,pick:(i:number,set:number)=>number){
  // Gdy drugi egzamin jest dziś nadal otwarty, przeczekaj resztę sesji.
@@ -61,9 +62,9 @@ describe('0.3 lekcje',()=>{
  });
  it('odpowiedź, atrybuty i relacje zmieniają wynik bez losowania',()=>{
   const good=attend(make(),'history','solo',true),bad=attend(make(),'history','solo',false);expect(progress(good,'history').knowledge).toBeGreaterThan(progress(bad,'history').knowledge);
-  const p=make(),friend=structuredClone(p);friend.rels.mira.trust=4;friend.rels.dorian.trust=4;expect(progress(attend(friend,'potions','help'),'potions').practice).toBe(16);expect(progress(attend(p,'history','help'),'history')).toMatchObject({practice:0,knowledge:23});expect(progress(attend(friend,'history','help'),'history').knowledge).toBeGreaterThan(progress(attend(p,'history','help'),'history').knowledge);
+  const p=make(),friend=structuredClone(p);friend.rels.mira.trust=4;friend.rels.dorian.trust=4;expect(progress(attend(friend,'potions','help'),'potions').practice).toBe(16);expect(progress(attend(p,'history','help'),'history')).toMatchObject({practice:0,knowledge:27});const slow=structuredClone(p);slow.attrs.mind=1;expect(progress(attend(p,'history','help'),'history').knowledge).toBeGreaterThan(progress(attend(slow,'history','help',true,true),'history').knowledge);
   const strong=structuredClone(p);strong.attrs.resolve=6;expect(progress(attend(strong,'defence','practice'),'defence').practice).toBe(20);
-  const third=(q:Player)=>{q.time=0;q.school={...schoolOf(q),subjects:{...schoolOf(q).subjects,defence:{knowledge:0,practice:0,lessons:2,studies:0,drills:0}}};return progress(attend(q,'defence','practice'),'defence').practice};
+  const third=(q:Player)=>{q.time=0;q.school={...schoolOf(q),subjects:{...schoolOf(q).subjects,defence:{knowledge:0,practice:0,lessons:2,studies:0,drills:0}}};return progress(attend(q,'defence','practice',true,true),'defence').practice};
   expect(third(structuredClone(strong))).toBeGreaterThan(third(structuredClone(p)));
   const feared=structuredClone(p);feared.rels.mira.fear=5;const l=run(move(feared,'library'),'school:lesson:history','school:answer:1');expect(blocked(l,'school:approach:help')).toContain('boi się');expect(blocked(l,'school:approach:solo')).toBeNull();
  });

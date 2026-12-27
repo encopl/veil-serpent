@@ -2,7 +2,8 @@ import React,{useEffect,useRef,useState} from 'react';
 import {ATTRS,HOUSES,LOCATIONS,NPCS,SPELLS,type Location} from './data';
 import {DAY,MONTHS,PERIODS,WEEKDAYS,YEAR,calendar,periodsLabel,slotLabel} from './calendar';
 import {EXAM_IDS,SUBJECTS,SUBJECT_IDS,TIMETABLE,lessonsIn,practicalSets,theorySets,type ExamId,type SubjectId} from './curriculum';
-import {EXAM_NAMES,LESSONS_PER_SUBJECT,programBlocked,inSecondTerm,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,drillMana,examSession,gradeOf,lessonMana,studyGain,lessonNow,missedLessons,nextExamTime,nextLessonTime,partnerOf,practiceNeed,current,repeatGain,schoolOf,type Report} from './education';
+import {EXAM_NAMES,LESSONS_PER_SUBJECT,programBlocked,inSecondTerm,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,drillMana,examSession,gradeOf,studyGain,lessonNow,missedLessons,nextExamTime,nextLessonTime,current,repeatGain,schoolOf,type Report} from './education';
+import {Action,LessonActivity} from './LessonScreen';
 import {FINALS,cupShare,cupTable} from './cup';
 import {MentorList,SceneList} from './TermScreen';
 import {QuestList} from './QuestScreen';
@@ -13,11 +14,6 @@ import {LAST_YEAR,ROMAN,yearOf,yearTime} from './year';
 import {displayOrder} from './shuffle';
 type Props={p:Player;run:(action:string)=>void;go:(l:Location)=>void};
 
-/** Przycisk czynności: powód blokady pochodzi z silnika, UI go nie zgaduje. */
-function Action({p,run,action,title,desc}:{p:Player;run:(a:string)=>void;action:string;title:string;desc:string}){
- const why=blocked(p,action);
- return <button className="choice" disabled={why!==null} onClick={()=>run(action)}><span><b>{title}</b><small>{desc}</small>{why&&<small className="why">{why}</small>}</span><i>›</i></button>;
-}
 export function SchoolReport({report,run}:{report:Report|null|undefined;run:(a:string)=>void}){
  const box=useRef<HTMLElement>(null);useEffect(()=>{box.current?.scrollIntoView({block:'nearest'})},[report]);
  return report?<article ref={box} className="school-event report" role="status"><h3>{report.title}</h3>{report.lines.map((l,i)=><p key={i}>{l}</p>)}<button className="secondary" onClick={()=>run('school:dismiss')}>Rozumiem</button></article>:null;
@@ -31,14 +27,7 @@ export function SchoolActivity({p,run}:Omit<Props,'go'>){
   if(theory){const q=theorySets(year)[a.set][i];return <>{head}<h2>{SUBJECTS[q.subject].name}</h2><p>{q.text}</p>{displayOrder(p,q.text,3).map(n=>[q.answers[n],n] as const).map(([t,n])=><Action key={i+'-'+n} p={p} run={run} action={'school:answer:'+n} title={t} desc="Wybierz odpowiedź"/>)}<p className="muted">Wynik zależy w 60% od odpowiedzi, a w 40% od średniej wiedzy.</p></>}
   const s=practicalSets(year)[a.set][i];return <>{head}<h2>{s.title}</h2><p>{s.text}</p>{displayOrder(p,s.title,s.options.length).map(n=>[s.options[n],n] as const).map(([o,n])=><Action key={i+'-'+n} p={p} run={run} action={'school:answer:'+n} title={o.text} desc={o.spell?'Liczy się opanowanie: '+SPELLS[o.spell].name:'Liczy się cecha: '+ATTRS[o.attr!]}/>)}<p className="muted">Punkty: trafność pomysłu, opanowanie i praktyka z przedmiotu {SUBJECTS[s.subject].name}.</p></>;
  }
- const subject=SUBJECTS[a.subject],year=yearOf(p),lesson=lessonsIn(year,a.subject)[a.lesson],q=lesson.question,partner=NPCS[partnerOf(p,a)];
- return <><div className="eyebrow">{subject.name.toUpperCase()} · LEKCJA {a.lesson+1}/{LESSONS_PER_SUBJECT}</div><h2>{lesson.title}</h2><small>{subject.teacher}</small>
-  {a.answer===null?<><p>{lesson.intro}</p><blockquote>{q.text}</blockquote>{displayOrder(p,q.text,3).map(n=>[q.answers[n],n] as const).map(([t,n])=><Action key={n} p={p} run={run} action={'school:answer:'+n} title={t} desc="Odpowiedz przed klasą"/>)}</>
-  :<><p className={a.answer===q.correct?'good':'warning'}>{a.answer===q.correct?'Dobra odpowiedź.':'To nie to.'} {q.explain}</p><blockquote>{lesson.task}</blockquote>
-   <Action p={p} run={run} action="school:approach:practice" title={subject.practical?'Ćwicz praktycznie':'Pracuj ze źródłem'} desc={lessonMana(p)+' EM · '+(subject.practical?'najwięcej praktyki':'najwięcej wiedzy')+' przy cesze '+ATTRS[subject.attr]+' '+practiceNeed(a.lesson,year)+'+ (masz '+p.attrs[subject.attr]+')'}/>
-   {lesson.trick&&<Action p={p} run={run} action="school:approach:trick" title={lesson.trick.title} desc={SPELLS[lesson.trick.spell].name+' · '+SPELLS[lesson.trick.spell].cost+' EM · zawsze wychodzi wzorowo'}/>}
-   <Action p={p} run={run} action="school:approach:help" title={'Pomóż: '+partner.name} desc="Relacja i punkty domu · lepiej przy empatii 5+ lub zaufaniu 4+"/>
-   <Action p={p} run={run} action="school:approach:solo" title="Zostań przy notatkach" desc="Najwięcej wiedzy · lepiej przy intelekcie 5+"/></>}</>;
+ return <LessonActivity p={p} run={run} a={a}/>;
 }
 /** Zajęcia dostępne w bieżącej lokacji, pokazywane wśród aktywności fabularnych. */
 export function LocationStudies({p,run,openSchool}:{p:Player;run:(a:string)=>void;openSchool:()=>void}){

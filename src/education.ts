@@ -7,11 +7,15 @@ import {noticeTrace} from './darkArts';
 import {clamp,flag,moral,note,rel,step,xp,type Player} from './engine';
 import {certificates,yearOf,yearTime,type SchoolYear} from './year';
 import {SUPERVISED,creditLesson,discover} from './spellcraft';
+import {CAST,discouraged,optionsOf,replay,rightPick,scored,type Progress,type Task} from './lessonTasks';
+import {taskOf} from './tasks';
 
 export type SubjectRecord={knowledge:number;practice:number;lessons:number;studies:number;drills:number};
 /** `marks` to punkty za kolejne pytania lub stacje ostatniego podejścia. */
 export type ExamRecord={attempts:number;best:number|null;last:{score:number;set:number;marks:number[];day:number}|null};
-export type ActiveLesson={kind:'lesson';subject:SubjectId;lesson:number;answer:number|null};
+/** Trwające zadanie. Brak pola oznacza lekcję sprzed wyboru sposobu pracy, także z zapisów sprzed 1.7.0. */
+export type LessonWork={mode:'practice'|'help';picks:number[];/** Znany czar rozwiązał już jeden krok. */cast?:true;/** Flitwick pozwolił powtórzyć jeden krok. */again?:true;/** Cel ogłoszony przed McGonagall: true to praca na wzór, bez zapasu. */bold?:boolean;/** Podpowiedź z konsultacji. */tip?:true};
+export type ActiveLesson={kind:'lesson';subject:SubjectId;lesson:number;answer:number|null;work?:LessonWork};
 export type ActiveExam={kind:'exam';exam:ExamId;set:number;answers:number[]};
 export type Report={title:string;lines:string[]};
 export type SchoolRecord={
@@ -105,6 +109,19 @@ export function examReadiness(p:Player,id:ExamId){
 }
 export const lessonOf=(p:Player,a:{subject:SubjectId;lesson:number})=>lessonsIn(yearOf(p),a.subject)[a.lesson];
 export function hintedWrong(p:Player,a:ActiveLesson){const q=lessonOf(p,a).question;return p.attrs.mind>=5||hasTalent(p,'lecturer')?(q.correct===0?1:0):-1}
+export const taskFor=(p:Player,a:{subject:SubjectId;lesson:number}):Task|undefined=>taskOf(yearOf(p),a.subject,a.lesson);
+/** Stan zadania. Sprout daje obejrzeć więcej tropów, a Lupin nie liczy pierwszego odwrotu jako błędu. */
+export function workOf(p:Player,a:ActiveLesson):Progress|null{const t=taskFor(p,a);return t&&a.work?replay(t,a.work.picks,a.subject==='herbology',a.subject==='defence'):null}
+/** Snape i Binns mówią o błędach dopiero na końcu. */
+export const silentTeacher=(s:SubjectId)=>s==='potions'||s==='history';
+export const teamedUp=(p:Player,a:ActiveLesson)=>hasTalent(p,'guardian')||p.attrs.empathy>=5||p.rels[partnerOf(p,a)].trust>=4;
+/** Kroki, w których ktoś podpowiada: partner w pierwszym, zgrany także w ostatnim, a nauczyciel po konsultacji w drugim. */
+export function hintedSteps(p:Player,a:ActiveLesson):number[]{
+ const t=taskFor(p,a),w=a.work;if(!t||!w)return [];const all=scored(t),out=new Set<number>();
+ if(w.mode==='help'){out.add(all[0]);if(teamedUp(p,a))out.add(all[all.length-1])}
+ if(w.tip)out.add(all.find(i=>!out.has(i))??all[0]);
+ return [...out];
+}
 export const partnerOf=(p:Player,a:ActiveLesson):Npc=>lessonOf(p,a).partner;
 const PRACTICE_NEED:Record<SchoolYear,readonly number[]>={1:[3,4,5,5,6],2:[5,6,6,7,7],3:[6,7,7,8,8],4:[7,8,8,9,9],5:[8,9,9,10,10],6:[9,9,10,10,11],7:[10,10,11,11,12]};
 export const practiceNeed=(lesson:number,year:SchoolYear=1)=>PRACTICE_NEED[year][lesson];
@@ -135,8 +152,11 @@ export function blocked(p:Player,action:string):string|null{
   if(a.exam==='theory')return hasTalent(p,'lecturer')&&i===(theorySets(yearOf(p))[a.set][a.answers.length].correct===0?1:0)?'Wiesz, że to błędny trop.':null;
   const o=practicalSets(yearOf(p))[a.set][a.answers.length].options[i];return optionKnown(p,o)?null:'Nie znasz zaklęcia '+SPELLS[o.spell!].name+'.';
  }
+ if(['pick','undo','cast','again','aim','finish'].includes(verb))return workBlocked(p,verb,arg);
  if(verb==='approach'){
   if(a?.kind!=='lesson'||a.answer===null)return 'Najpierw odpowiedz na pytanie.';
+  if(a.work)return 'Zadanie już trwa.';
+  if(arg==='trick'&&taskFor(p,a))return 'Nieznane podejście.';
   if(arg==='practice')return p.mana<lessonMana(p)?'Wymaga '+LESSON_MANA+' EM.':null;
   if(arg==='help')return p.rels[partnerOf(p,a)].fear>=4?NPCS[partnerOf(p,a)].name+' boi się z Tobą pracować.':null;
   if(arg==='trick'){const t=lessonOf(p,a).trick;return !t?'Nieznane podejście.':p.spells[t.spell]===undefined?'Nie znasz zaklęcia '+SPELLS[t.spell].name+'.':p.mana<SPELLS[t.spell].cost?'Wymaga '+SPELLS[t.spell].cost+' EM.':null}
@@ -191,11 +211,50 @@ export function blocked(p:Player,action:string):string|null{
  }
 }
 
+/** Kroki zadania na lekcji. */
+function workBlocked(p:Player,verb:string,arg?:string):string|null{
+ const a=schoolOf(p).active;if(a?.kind!=='lesson'||!a.work)return 'Nie trwa żadne zadanie.';
+ const w=a.work,at=workOf(p,a)!,now=at.now,last=at.steps[at.steps.length-1];
+ if(verb==='aim')return a.subject!=='transfiguration'?'Ten nauczyciel o to nie pyta.':w.bold!==undefined?'Cel już ogłoszony.':arg==='bold'||arg==='sure'?null:'Nieznany cel.';
+ if(a.subject==='transfiguration'&&w.bold===undefined)return 'Najpierw powiedz profesor McGonagall, jaki masz cel.';
+ if(verb==='finish')return now?'Zadanie jeszcze trwa.':null;
+ if(verb==='again')return a.subject!=='charms'?'Ten nauczyciel nie daje drugiej próby.':w.again?'Druga próba już za Tobą.':!last?.wrong||now?.picks.length?'Nie ma czego powtarzać.':null;
+ if(!now)return 'Zadanie skończone.';
+ if(verb==='undo')return now.picks.length&&now.block.t!=='look'?null:'Nie ma czego cofnąć.';
+ if(verb==='cast'){
+  const t=lessonOf(p,a).trick;
+  return !t?'Nikt nie podsunął tu zaklęcia.':w.cast?'Jeden krok na lekcję wystarczy.':now.block.t==='look'||now.picks.length?'Zaklęcie pomaga na początku kroku.':p.spells[t.spell]===undefined?'Nie znasz zaklęcia '+SPELLS[t.spell].name+'.':p.mana<SPELLS[t.spell].cost?'Wymaga '+SPELLS[t.spell].cost+' EM.':null;
+ }
+ const i=Number(arg);if(!/^\d+$/.test(arg??'')||i>=optionsOf(now.block))return 'Nieznany wybór.';
+ if(now.picks.includes(i))return now.block.t==='look'?'Już sprawdzone.':'Już użyte.';
+ return hintedSteps(p,a).includes(now.index)&&discouraged(now.block)===i?'Wiesz, że to błędny trop.':null;
+}
+/** Wynik zadania: 2 wzorowo, 1 częściowo, 0 słabo. Cecha ratuje jeden błąd, chyba że cel ogłoszono „na wzór”. */
+export function workResult(p:Player,a:ActiveLesson):{quality:0|1|2;mistakes:number;saved:boolean}{
+ const n=workOf(p,a)?.mistakes??0,able=p.attrs[SUBJECTS[a.subject].attr]>=practiceNeed(a.lesson,yearOf(p)),saved=n>0&&able&&!a.work?.bold,left=n-(saved?1:0);
+ return {quality:left<=0?2:left===1?1:0,mistakes:n,saved};
+}
+/** Następna właściwa akcja w trwającym zadaniu. Dla botów i testów, nie dla ekranu. */
+export function solveStep(p:Player,wrong=false):string|null{
+ const a=schoolOf(p).active;if(a?.kind!=='lesson'||!a.work)return null;const at=workOf(p,a)!;
+ if(a.subject==='transfiguration'&&a.work.bold===undefined)return 'school:aim:sure';if(!at.now)return 'school:finish';
+ const {block,picks}=at.now,right=rightPick(block,picks.length),open=Array.from({length:optionsOf(block)},(_,i)=>i).filter(i=>blocked(p,'school:pick:'+i)===null);
+ return 'school:pick:'+(wrong?open.find(i=>i!==right)??right:open.includes(right)?right:open[0]);
+}
+
 function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
  const year=yearOf(q),subject=SUBJECTS[a.subject],lesson=lessonOf(q,a),r=s.subjects[a.subject],right=a.answer===lesson.question.correct,partner=lesson.partner,lines:string[]=[];
  let knowledge=6+(right?10:4),practice=subject.practical?4:0,points=right?1:0,mastered=false;
  lines.push(right?'Twoja odpowiedź była trafna.':'Odpowiedź była błędna, ale omówienie zostaje w pamięci.');
- if(approach==='practice'){
+ if(a.work){
+  const {quality,mistakes,saved}=workResult(q,a),need=practiceNeed(a.lesson,year),attr=ATTRS[subject.attr];mastered=quality===2&&approach==='practice';
+  if(approach==='practice'){if(subject.practical)practice+=[4,9,16][quality];else knowledge+=[5,8,14][quality];points+=quality===2?2:0}
+  else{if(subject.practical){knowledge+=4;practice+=[3,7,12][quality]}else knowledge+=[4,7,11][quality];points+=(quality===2?1:0)+(hasTalent(q,'guardian')?1:0);rel(q,partner,'trust',1);moral(q,'compassion',1)}
+  lines.push(quality===2?'Zadanie wyszło wzorowo.':quality===1?'Zadanie wyszło częściowo.':'Zadanie się posypało, ale wiesz już dlaczego.');
+  if(saved)lines.push(attr+' '+need+'+ pozwala Ci naprawić jeden błąd.');else if(mistakes&&!a.work.bold)lines.push('Jeden błąd uratowałaby cecha '+attr+' '+need+'+.');
+  if(a.work.bold&&quality===2){points++;lines.push('McGonagall unosi brew. „Zapowiedziane i wykonane”.')}
+  if(approach==='help')lines.push(teamedUp(q,a)?NPCS[partner].name+' i Ty rozumiecie się bez słów.':NPCS[partner].name+' docenia, że robicie to razem.');
+ }else if(approach==='practice'){
   q.mana-=lessonMana(q);const good=q.attrs[subject.attr]>=practiceNeed(a.lesson,year);mastered=good;if(subject.practical)practice+=good?16:9;else knowledge+=good?14:8;points+=good?2:0;
   lines.push(good?'Ćwiczenie wyszło wzorowo.':'Ćwiczenie wyszło częściowo. Pomogłaby cecha '+ATTRS[subject.attr]+' '+practiceNeed(a.lesson,year)+'+.');
  }else if(approach==='trick'){
@@ -250,7 +309,16 @@ export function schoolAct(q:Player,action:string):boolean{
   if(a!.kind==='lesson')a!.answer=Number(arg);
   else{a!.answers.push(Number(arg));if(a!.answers.length===examLength(a!.exam))finishExam(q,s,a!)}
   break;
- case 'approach':finishLesson(q,s,a as ActiveLesson,arg);break;
+ case 'approach':{
+  const l=a as ActiveLesson;if(arg==='solo'||!taskFor(q,l)){finishLesson(q,s,l,arg);break}
+  if(arg==='practice')q.mana-=lessonMana(q);l.work={mode:arg as LessonWork['mode'],picks:[]};
+  break;}
+ case 'aim':(a as ActiveLesson).work!.bold=arg==='bold';break;
+ case 'pick':(a as ActiveLesson).work!.picks.push(Number(arg));break;
+ case 'undo':(a as ActiveLesson).work!.picks.pop();break;
+ case 'again':{const l=a as ActiveLesson,done=workOf(q,l)!.steps,n=done[done.length-1].picks.length;l.work!.picks.splice(-n);l.work!.again=true;break;}
+ case 'cast':{const l=a as ActiveLesson,k=lessonOf(q,l).trick!.spell;q.mana-=SPELLS[k].cost;q.spells[k]=clamp((q.spells[k]??0)+5,0,100);l.work!.picks.push(CAST);l.work!.cast=true;break;}
+ case 'finish':finishLesson(q,s,a as ActiveLesson,(a as ActiveLesson).work!.mode);break;
  case 'wait':step(q,arg===undefined?1:(arg==='exam'?nextExamTime(q):arg==='term'?q.time-yearTime(q)+SECOND_TERM*WEEK:nextLessonTime(q.time,arg as SubjectId))-q.time);break;
  case 'lesson':s.active={kind:'lesson',subject:arg as SubjectId,lesson:s.subjects[arg as SubjectId].lessons,answer:null};break;
  case 'makeup':{
@@ -282,11 +350,15 @@ export function validateSchool(x:unknown):x is SchoolRecord{
  if(!Object.values(s.ledger).every(v=>int(v,-50,50)))return false;
  const a=s.active;if(a!==null){
   if(!obj(a))return false;
-  if(a.kind==='lesson'){if(!isSubject(a.subject)||!int(a.lesson,0,LESSONS_PER_SUBJECT-1)||a.lesson!==s.subjects[a.subject].lessons||!(a.answer===null||int(a.answer,0,2)))return false}
+  if(a.kind==='lesson'){if(!isSubject(a.subject)||!int(a.lesson,0,LESSONS_PER_SUBJECT-1)||a.lesson!==s.subjects[a.subject].lessons||!(a.answer===null||int(a.answer,0,2))||(a.work!==undefined&&(a.answer===null||!validWork(a.work))))return false}
   else if(a.kind==='exam'){if(!isExam(a.exam)||!int(a.set,0,1)||!Array.isArray(a.answers)||a.answers.length>=examLength(a.exam)||!a.answers.every(v=>int(v,0,2)))return false}
   else return false;
  }
  if(s.report!==null&&!(obj(s.report)&&typeof s.report.title==='string'&&Array.isArray(s.report.lines)&&s.report.lines.every(l=>typeof l==='string')))return false;
  return s.cup===null||(obj(s.cup)&&int(s.cup.contribution,-1000,1000)&&typeof s.cup.won==='boolean'&&(s.cup.rule===undefined||s.cup.rule===2));
 }
+const maybe=(v:unknown)=>v===undefined||v===true;
+/** Sam kształt. Zgodność wyborów z zadaniem zależy od roku postaci i sprawdza ją `validateWork`. */
+const validWork=(x:unknown):x is LessonWork=>obj(x)&&(x.mode==='practice'||x.mode==='help')&&Array.isArray(x.picks)&&x.picks.length<=40&&x.picks.every(v=>int(v,CAST,9))&&maybe(x.cast)&&maybe(x.again)&&maybe(x.tip)&&(x.bold===undefined||typeof x.bold==='boolean');
+export function validateWork(p:Player):boolean{const a=p.school?.active;return a?.kind!=='lesson'||!a.work||workOf(p,a)!==null}
 const examLength=(id:ExamId)=>(id==='theory'?THEORY_SETS:PRACTICAL_SETS)[0].length;
