@@ -4,7 +4,7 @@ import {DAY,MONTHS,PERIODS,WEEKDAYS,YEAR,calendar,periodsLabel,slotLabel} from '
 import {EXAM_IDS,SUBJECTS,SUBJECT_IDS,TIMETABLE,lessonsIn,practicalSets,theorySets,type ExamId,type SubjectId} from './curriculum';
 import {EXAM_NAMES,LESSONS_PER_SUBJECT,programBlocked,inSecondTerm,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,examSession,gradeOf,lessonNow,missedLessons,nextExamTime,nextLessonTime,current,schoolOf,type Report} from './education';
 import {Action,LessonActivity} from './LessonScreen';
-import {RepeatActions,RepeatActivity,SpellActivity} from './PracticeScreen';
+import {ErrandActivity,RepeatActions,RepeatActivity,SpellActivity} from './PracticeScreen';
 import {FINALS,cupShare,cupTable} from './cup';
 import {MentorList,SceneList} from './TermScreen';
 import {QuestList} from './QuestScreen';
@@ -23,6 +23,7 @@ export function SchoolReport({report,run}:{report:Report|null|undefined;run:(a:s
 export function SchoolActivity({p,run}:Omit<Props,'go'>){
  const a=schoolOf(p).active;if(!a)return null;
  if(a.kind==='spell')return <SpellActivity p={p} run={run} a={a}/>;
+ if(a.kind==='errand')return <ErrandActivity p={p} run={run} a={a}/>;
  if(a.kind==='repeat')return <RepeatActivity p={p} run={run} a={a}/>;
  if(a.kind==='exam'){
   const i=a.answers.length,theory=a.exam==='theory',year=yearOf(p),total=(theory?theorySets(year):practicalSets(year))[a.set].length;

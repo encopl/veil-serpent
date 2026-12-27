@@ -9,6 +9,7 @@ import {TONE,type Finale,type Tone} from './finales';
 import {epilogue,type Part} from './epilogue';
 import {questRecord} from './quests';
 import {LENS,yearNotes} from './chronicleYears';
+import {errandTraces} from './mentors';
 export {TONE,type Finale,type Tone};
 type Entry={year:number;title:string;light:string;/** To samo zdanie po finale, w którym zgasło światło. */dark:string};
 const flag=(p:Player,...f:string[])=>f.some(x=>p.flags.includes(x));
@@ -120,7 +121,7 @@ const LAST:Record<Moral,Record<Tone,string>>={
  cruelty:{light:'Nie każdy wie, co było możliwe tamtej nocy. Ty wiesz. Dlatego nigdy nie podnosisz głosu.',dark:'Mówią, że nie ma w Tobie litości. Kiedyś ktoś by zaprzeczył. Tych, którzy pamiętali powody, już przy Tobie nie ma.',hidden:'W ciemności uczysz się rzeczy, której nie uczono: jak nie być takim jak on. Idzie wolno. Ale idzie.'}
 };
 export type Page={year:number;title:string;text:string};
-export type Chronicle={finale:Finale;tone:Tone;title:string;/** Jak patrzy na te lata ktoś, kto zna finał. */lens:string;/** Co było dalej. */epilogue:Part[];/** Charakter i nauka, rok po roku. */notes:Record<number,string>;pages:Page[];people:{name:string;text:string;by:boolean}[];last:string;might:number;allies:number;shadow:number};
+export type Chronicle={finale:Finale;tone:Tone;title:string;/** Jak patrzy na te lata ktoś, kto zna finał. */lens:string;/** Co było dalej. */epilogue:Part[];/** Charakter i nauka, rok po roku. */notes:Record<number,string>;pages:Page[];/** Ślady zadań od nauczycieli. */traces:string[];people:{name:string;text:string;by:boolean}[];last:string;might:number;allies:number;shadow:number};
 /** Cała kronika albo null, dopóki finał się nie rozstrzygnął. */
 export function chronicle(p:Player):Chronicle|null{
  const finale=finaleOf(p);if(!finale)return null;const tone=TONE[finale],said=(e:{light:string;dark:string;hidden?:string})=>tone==='dark'?e.dark:tone==='hidden'?e.hidden??e.light:e.light;
@@ -129,7 +130,7 @@ export function chronicle(p:Player):Chronicle|null{
  const by=alliesOf(p);
  // Kto nie przyszedł, miał powód. Kroniki zamknięte przed 1.6.2 zostają bez zmian.
  const gone=(id:AllyId)=>{const why=oldFinale(p)?undefined:bond(p,id).open[0]?.text;return FATES[id].gone+(why?' '+why:'')};
- return {finale,tone,title:titleOf(p,finale),lens:LENS[finale],epilogue:epilogue(p,finale,tone),notes:yearNotes(p),pages,people:ALLY_IDS.map(id=>{const on=by.includes(id),f=FATES[id];return {name:ALLIES[id].name,by:on,text:tone==='light'?(on?f.light:gone(id)):on||tone==='dark'?f[tone]:gone(id)}}),last:LAST[leaning(p)][tone],might:mightOf(p),allies:by.length,shadow:shadowOf(p).length};
+ return {finale,tone,title:titleOf(p,finale),lens:LENS[finale],epilogue:epilogue(p,finale,tone),notes:yearNotes(p),pages,traces:errandTraces(p),people:ALLY_IDS.map(id=>{const on=by.includes(id),f=FATES[id];return {name:ALLIES[id].name,by:on,text:tone==='light'?(on?f.light:gone(id)):on||tone==='dark'?f[tone]:gone(id)}}),last:LAST[leaning(p)][tone],might:mightOf(p),allies:by.length,shadow:shadowOf(p).length};
 }
 /** Do testów: każde zdanie kroniki. */
 export const CHRONICLE_TEXTS={CHAPTERS,FATES,LAST,UNMENDED};

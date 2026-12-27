@@ -9,6 +9,7 @@ import {certificates,yearOf,yearTime,type SchoolYear} from './year';
 import {SUPERVISED,answerSpell,creditLesson,discover} from './spellcraft';
 import {CAST,discouraged,optionsOf,replay,rightPick,scored,type Asked,type Progress,type Task} from './lessonTasks';
 import {taskOf} from './tasks';
+import {answerErrand,validErrand,type MentorId,type Tier} from './mentors';
 
 export type SubjectRecord={knowledge:number;practice:number;lessons:number;studies:number;drills:number};
 /** `marks` to punkty za kolejne pytania lub stacje ostatniego podejścia. */
@@ -20,6 +21,8 @@ export type ActiveLesson={kind:'lesson';subject:SubjectId;lesson:number;answer:n
 export type ActiveSpell={kind:'spell';spell:SpellId;trial:boolean;picks:number[]};
 /** Krótkie zadanie na początku nauki własnej i ćwiczeń. */
 export type ActiveRepeat={kind:'repeat';subject:SubjectId;verb:'study'|'drill'};
+/** Zadanie od nauczyciela: umiejętność, a potem wybór. */
+export type ActiveErrand={kind:'errand';mentor:MentorId;tier:Tier;picks:number[]};
 export type ActiveExam={kind:'exam';exam:ExamId;set:number;answers:number[]};
 export type Report={title:string;lines:string[]};
 export type SchoolRecord={
@@ -27,8 +30,12 @@ export type SchoolRecord={
  exams:Record<ExamId,ExamRecord>;
  /** Punkty domu z nauki pod stałymi kluczami. Klucz jest nadpisywany, nie sumowany, więc nic nie nalicza się dwa razy. */
  ledger:Record<string,number>;
- active:ActiveLesson|ActiveExam|ActiveSpell|ActiveRepeat|null;
+ active:ActiveLesson|ActiveExam|ActiveSpell|ActiveRepeat|ActiveErrand|null;
  report:Report|null;
+ /** Ostatni błąd z lekcji danego przedmiotu: o nim mówi konsultacja. */
+ slips?:Partial<Record<SubjectId,{lesson:number;step:number}>>;
+ /** Podpowiedzi z konsultacji, które czekają na następną lekcję. */
+ tips?:SubjectId[];
  /** Zamrożony wkład gracza po rozstrzygnięciu Pucharu Domów. */
  cup:{contribution:number;won:boolean;/** 2 od 0.4.0. Brak oznacza Puchar rozstrzygnięty według zasad z 0.3.0. */rule?:2}|null;
 };
@@ -165,7 +172,7 @@ export function blocked(p:Player,action:string):string|null{
   if(arg==='help')return p.rels[partnerOf(p,a)].fear>=4?NPCS[partnerOf(p,a)].name+' boi się z Tobą pracować.':null;
   return arg==='solo'?null:'Nieznane podejście.';
  }
- if(a)return 'Najpierw dokończ '+({lesson:'lekcję',exam:'egzamin',spell:'ćwiczenia zaklęcia',repeat:'powtórkę'}[a.kind])+'.';
+ if(a)return 'Najpierw dokończ '+({lesson:'lekcję',exam:'egzamin',spell:'ćwiczenia zaklęcia',repeat:'powtórkę',errand:'zadanie od nauczyciela'}[a.kind])+'.';
  if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Lupinem w Wielkiej Sali.';
  const at=(l:Player['location'])=>p.location===l?null:'Udaj się: '+LOCATIONS[l].name+'.';
  switch(verb){
@@ -267,7 +274,7 @@ export function workResult(p:Player,a:ActiveLesson):{quality:0|1|2;mistakes:numb
 }
 /** Następna właściwa akcja w trwającym zadaniu. Dla botów i testów, nie dla ekranu. */
 export function solveStep(p:Player,wrong=false):string|null{
- const a=schoolOf(p).active;if(a?.kind==='spell')return 'school:answer:'+(wrong?1:0);if(a?.kind==='repeat'){const right=repeatQuestion(p,a).correct;return 'school:answer:'+(wrong?(right+1)%3:right)}
+ const a=schoolOf(p).active;if(a?.kind==='spell'||a?.kind==='errand')return 'school:answer:'+(wrong?1:0);if(a?.kind==='repeat'){const right=repeatQuestion(p,a).correct;return 'school:answer:'+(wrong?(right+1)%3:right)}
  if(a?.kind!=='lesson'||!a.work)return null;const at=workOf(p,a)!;
  if(a.subject==='transfiguration'&&a.work.bold===undefined)return 'school:aim:sure';if(!at.now)return 'school:finish';
  const {block,picks}=at.now,right=rightPick(block,picks.length),open=Array.from({length:optionsOf(block)},(_,i)=>i).filter(i=>blocked(p,'school:pick:'+i)===null);
@@ -289,6 +296,7 @@ function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
  }else{
   const good=q.attrs.mind>=5;knowledge+=good?14:10;practice+=subject.practical?2:0;lines.push(good?'Notatki układają się w spójną całość.':'Robisz dokładne notatki.');
  }
+ const slip=a.work&&[...workOf(q,a)!.steps].reverse().find(x=>x.wrong);if(slip)(s.slips??={})[a.subject]={lesson:a.lesson,step:slip.index};
  gain(r,knowledge,practice);r.lessons++;s.ledger['lesson:'+a.subject+':'+a.lesson]=points;
  lines.push('Wiedza +'+knowledge+(practice?' · Praktyka +'+practice:'')+(points?' · Punkty domu +'+points:''));
  lessonRewards(q,a.subject,a.lesson,lines);const session=mastered&&lesson.session?creditLesson(q,lesson.session):null;if(session)lines.push(session);xp(q,8);s.active=null;s.report={title:subject.name+': '+lesson.title,lines};
@@ -338,12 +346,13 @@ export function schoolAct(q:Player,action:string):boolean{
  case 'answer':
   if(a!.kind==='lesson')a!.answer=Number(arg);
   else if(a!.kind==='spell')answerSpell(q,a!,Number(arg));
+  else if(a!.kind==='errand')answerErrand(q,a!,Number(arg));
   else if(a!.kind==='repeat')finishRepeat(q,s,a!,Number(arg));
   else{a!.answers.push(Number(arg));if(a!.answers.length===examLength(a!.exam))finishExam(q,s,a!)}
   break;
  case 'approach':{
   const l=a as ActiveLesson;if(arg==='solo'){finishLesson(q,s,l,arg);break}
-  if(arg==='practice')q.mana-=lessonMana(q);l.work={mode:arg as LessonWork['mode'],picks:[]};
+  if(arg==='practice')q.mana-=lessonMana(q);l.work={mode:arg as LessonWork['mode'],picks:[]};if(s.tips?.includes(l.subject)){l.work.tip=true;s.tips=s.tips.filter(x=>x!==l.subject)}
   break;}
  case 'aim':(a as ActiveLesson).work!.bold=arg==='bold';break;
  case 'pick':(a as ActiveLesson).work!.picks.push(Number(arg));break;
@@ -382,10 +391,13 @@ export function validateSchool(x:unknown):x is SchoolRecord{
   if(!obj(a))return false;
   if(a.kind==='lesson'){if(!isSubject(a.subject)||!int(a.lesson,0,LESSONS_PER_SUBJECT-1)||a.lesson!==s.subjects[a.subject].lessons||!(a.answer===null||int(a.answer,0,2))||(a.work!==undefined&&(a.answer===null||!validWork(a.work))))return false}
   else if(a.kind==='spell'){if(!Object.hasOwn(SPELLS,a.spell)||typeof a.trial!=='boolean'||!Array.isArray(a.picks)||a.picks.length>2||(!a.trial&&a.picks.length>0)||!a.picks.every(v=>int(v,0,2)))return false}
+  else if(a.kind==='errand'){if(!validErrand(a))return false}
   else if(a.kind==='repeat'){if(!isSubject(a.subject)||!(a.verb==='study'||(a.verb==='drill'&&SUBJECTS[a.subject].practical))||!s.subjects[a.subject].lessons||s.subjects[a.subject][a.verb==='study'?'studies':'drills']>=REPEAT_TASKS)return false}
   else if(a.kind==='exam'){if(!isExam(a.exam)||!int(a.set,0,1)||!Array.isArray(a.answers)||a.answers.length>=examLength(a.exam)||!a.answers.every(v=>int(v,0,2)))return false}
   else return false;
  }
+ if(s.slips!==undefined&&!(obj(s.slips)&&Object.entries(s.slips).every(([k,v])=>isSubject(k)&&obj(v)&&int(v.lesson,0,LESSONS_PER_SUBJECT-1)&&int(v.step,0,9))))return false;
+ if(s.tips!==undefined&&!(Array.isArray(s.tips)&&s.tips.length<=SUBJECT_IDS.length&&s.tips.every(isSubject)))return false;
  if(s.report!==null&&!(obj(s.report)&&typeof s.report.title==='string'&&Array.isArray(s.report.lines)&&s.report.lines.every(l=>typeof l==='string')))return false;
  return s.cup===null||(obj(s.cup)&&int(s.cup.contribution,-1000,1000)&&typeof s.cup.won==='boolean'&&(s.cup.rule===undefined||s.cup.rule===2));
 }

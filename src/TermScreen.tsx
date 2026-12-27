@@ -1,7 +1,8 @@
 import React from 'react';
 import {LOCATIONS,SPELLS,type Location} from './data';
 import {MAX_KNOWLEDGE,darkBlocked,darkOf,inquiryOpen,lieWorks,permitted} from './darkArts';
-import {ACCEPT_AT,MAX_MENTORS,MENTORS,MENTOR_IDS,mentorBlocked,mentorOf,mentorPlace,mentorTrust,pupilOf,weakest} from './mentors';
+import {ACCEPT_AT,MAX_MENTORS,MENTORS,MENTOR_IDS,mentorBlocked,mentorOf,mentorPlace,mentorTrust,pupilOf,tierOf,weakest} from './mentors';
+import {ERRANDS} from './errands';
 import {KIND_NAMES,openScenes,sceneBlocked,termScene} from './secondTerm';
 import {ENEMIES} from './enemies';
 import {yearOf,type SchoolYear} from './year';
@@ -37,11 +38,13 @@ export function SceneList({p,go}:{p:Player;go:(l:Location)=>void}){
  return <><h3>Czekają na Ciebie</h3>{inquiryOpen(p)&&<Act why={null} title="Rozmowa z profesorem Lupinem" desc="Pilne · Wielka Sala" onClick={()=>go('hall')}/>}{list.map(id=>{const s=termScene(id)!;return <Act key={id} why={s.location==='crypt'&&!p.flags.includes('crypt-open')?'Krypta jest zamknięta.':null} title={s.title} desc={KIND_NAMES[s.kind]+' · '+LOCATIONS[s.location].name} onClick={()=>go(s.location)}/>})}</>;
 }
 export function MentorList({p,run,go}:Props&{go:(l:Location)=>void}){
- return <><p>Mentor uczy tego, czego nie ma w programie. Liczą się obecność na lekcjach, charakter i wiedza, a nie dom. Możesz mieć najwyżej {MAX_MENTORS} mentorów (masz {pupilOf(p).length}).</p>
-  {MENTOR_IDS.map(id=>{const m=MENTORS[id],r=mentorOf(p,id),trust=mentorTrust(p,id),place=mentorPlace(id),task=m.tasks[r.tasks],spell=weakest(p,id),row=(v:string,title:string,desc:string)=>{const a='mentor:'+id+':'+v;return <Act why={mentorBlocked(p,a)} title={title} desc={desc} onClick={()=>run(a)}/>};
+ return <><p>Każdy nauczyciel może pomóc po lekcjach. Mentor uczy dodatkowo tego, czego nie ma w programie. Liczą się obecność na lekcjach, charakter i wiedza, a nie dom. Możesz mieć najwyżej {MAX_MENTORS} mentorów (masz {pupilOf(p).length}).</p>
+  {MENTOR_IDS.map(id=>{const m=MENTORS[id],r=mentorOf(p,id),trust=mentorTrust(p,id),place=mentorPlace(id),task=m.tasks[r.tasks],spell=weakest(p,id),tier=tierOf(p),own=tier!==null&&r.own?.[tier],row=(v:string,title:string,desc:string)=>{const a='mentor:'+id+':'+v;return <Act why={mentorBlocked(p,a)} title={title} desc={desc} onClick={()=>run(a)}/>};
    return <article className={'spell mentor '+(r.pupil?'mine':'')} key={id}><div className="mentor-head"><img src={MENTOR_ART[id]} alt={'Portret: '+m.name}/><div><h3>{m.name}</h3><small>{LOCATIONS[place].name}{r.pupil&&' · Twój mentor'}</small><p>{m.desc}</p></div></div><small>{m.prefers}</small>
     <div className="meter"><div><span>Zaufanie</span><b>{trust}{!r.pupil&&trust<ACCEPT_AT&&' z '+ACCEPT_AT}</b></div><div className="track"><i style={{width:Math.max(0,Math.min(100,100*trust/(r.pupil?20:ACCEPT_AT)))+'%',background:'#c7ac75'}}/></div></div>
     {row('talk','Porozmawiaj','1 pora dnia · zaufanie +1')}
+    {row('consult','Konsultacja','1 pora dnia · omówienie ostatniego błędu i podpowiedź na następną lekcję · raz w miesiącu')}
+    {tier!==null&&(own?<p className="good">Zadanie „{ERRANDS[id][tier].title}” za Tobą.</p>:row('own','Zadanie od nauczyciela: '+ERRANDS[id][tier].title,'2 pory dnia · dwa kroki · zaufanie, opanowanie znanego czaru i ślad w kronice'))}
     {!r.pupil?row('ask','Poproś o opiekę','1 pora dnia · zadania i trening'):<>{task?row('task','Zadanie: '+task.title,task.desc+(r.tasks===1?' · nagroda: +1 do cechy':'')):<p className="good">Nauka ukończona. „Teraz to Ty uczysz mnie”.</p>}{row('train','Trening indywidualny',spell?SPELLS[spell].name+' +20 opanowania · raz dziennie':'Raz dziennie')}<button className="secondary" disabled={mentorBlocked(p,'mentor:'+id+':leave')!==null} onClick={()=>run('mentor:'+id+':leave')}>Zakończ naukę</button></>}
     {p.location!==place&&<button className="secondary" onClick={()=>go(place)}>Przejdź: {LOCATIONS[place].name}</button>}</article>})}</>;
 }

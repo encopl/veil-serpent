@@ -1,6 +1,6 @@
 import React,{useEffect,useRef} from 'react';
 import {ATTRS,NPCS,SPELLS} from './data';
-import {LESSONS_PER_SUBJECT,blocked,hintedSteps,lessonMana,lessonOf,partnerOf,practiceNeed,silentTeacher,taskFor,teamedUp,workOf,workResult,type ActiveLesson} from './education';
+import {LESSONS_PER_SUBJECT,blocked,hintedSteps,lessonMana,lessonOf,partnerOf,practiceNeed,schoolOf,silentTeacher,taskFor,teamedUp,workOf,workResult,type ActiveLesson} from './education';
 import {SUBJECTS} from './curriculum';
 import {KIND_NAMES,CAST,looks,rightPick,type Block,type Person,type Step} from './lessonTasks';
 import {ACQUAINTANCES,nameOf,relationOf,type Acquaintance} from './social';
@@ -79,7 +79,7 @@ export function LessonActivity({p,run,a}:{p:Player;run:Run;a:ActiveLesson}){
  if(a.answer===null)return <>{head}<p>{lesson.intro}</p><blockquote>{q.text}</blockquote>{displayOrder(p,q.text,3).map(n=><Action key={n} p={p} run={run} action={'school:answer:'+n} title={q.answers[n]} desc="Odpowiedz przed klasą"/>)}</>;
  const need=ATTRS[subject.attr]+' '+practiceNeed(a.lesson,year)+'+ (masz '+p.attrs[subject.attr]+')';
  return <>{head}<p className={a.answer===q.correct?'good':'warning'}>{a.answer===q.correct?'Dobra odpowiedź.':'To nie to.'} {q.explain}</p><blockquote>{lesson.task}</blockquote>
-  <p className="muted">{KIND_NAMES[task.kind]}. {RULE[a.subject]}</p>
+  <p className="muted">{KIND_NAMES[task.kind]}. {RULE[a.subject]}</p>{schoolOf(p).tips?.includes(a.subject)&&<p className="strength">Podpowiedź z konsultacji zadziała w jednym z kroków zadania.</p>}
   <Action p={p} run={run} action="school:approach:practice" title="Zrób to samodzielnie" desc={lessonMana(p)+' EM · '+(subject.practical?'najwięcej praktyki':'najwięcej wiedzy')+' · jeden błąd ratuje '+need}/>
   <Action p={p} run={run} action="school:approach:help" title={'W parze: '+partner.name} desc={'Zaufanie i podpowiedź w pierwszym kroku'+(teamedUp(p,a)?', a także w ostatnim':' · w ostatnim też, przy empatii 5+ lub zaufaniu 4+')}/>
   <Action p={p} run={run} action="school:approach:solo" title="Zostań przy notatkach" desc="Bez zadania · najwięcej wiedzy · lepiej przy intelekcie 5+"/></>;

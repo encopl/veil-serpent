@@ -1,11 +1,13 @@
 import React from 'react';
 import {SPELLS} from './data';
 import {SUBJECTS,type SubjectId} from './curriculum';
-import {CYCLE,REPEAT_TASKS,blocked,current,drillMana,repeatGain,repeatQuestion,repeatTask,runCycle,schoolOf,studyGain,type ActiveRepeat,type ActiveSpell} from './education';
+import {CYCLE,REPEAT_TASKS,blocked,current,drillMana,repeatGain,repeatQuestion,repeatTask,runCycle,schoolOf,studyGain,type ActiveErrand,type ActiveRepeat,type ActiveSpell} from './education';
 import {Action} from './LessonScreen';
 import {PATHS,SPELL_AIMS,TRIALS_NEEDED} from './spellTasks';
 import {RULES,SESSION_PRACTICE,drillsOf,sessionGoal,spellNeed,studyOf} from './spellcraft';
 import {displayOrder} from './shuffle';
+import {ERRANDS} from './errands';
+import {ERRAND_TIME,MENTORS} from './mentors';
 import type {Player} from './engine';
 type Props={p:Player;run:(action:string)=>void};
 /** Ćwiczenia zaklęcia albo zaliczenie: jedna decyzja naraz. */
@@ -21,6 +23,13 @@ export function RepeatActivity({p,run,a}:Props&{a:ActiveRepeat}){
  const q=repeatQuestion(p,a);
  return <><div className="eyebrow">{a.verb==='study'?'NAUKA WŁASNA':'ĆWICZENIA'} · {SUBJECTS[a.subject].name.toUpperCase()}</div><h2>Powtórka: {q.lesson}</h2><blockquote>{q.text}</blockquote>
   {displayOrder(p,'powtórka'+q.text,q.options.length).map(n=><Action key={n} p={p} run={run} action={'school:answer:'+n} title={q.options[n]}/>)}</>;
+}
+/** Zadanie od nauczyciela: najpierw umiejętność, potem wybór bez złej odpowiedzi. */
+export function ErrandActivity({p,run,a}:Props&{a:ActiveErrand}){
+ const e=ERRANDS[a.mentor][a.tier],second=a.picks.length>0,right=a.picks[0]===e.ask.correct;
+ return <><div className="eyebrow">ZADANIE · {MENTORS[a.mentor].name.toUpperCase()} · KROK {second?2:1}/2</div><h2>{e.title}</h2>
+  {second?<><p className={right?'good':'warning'}>{right?'Dobrze. ':'Lepiej: „'+e.ask.options[e.ask.correct]+'”. '}{e.ask.why}</p><p>{e.then}</p>{e.ways.map((w,n)=><Action key={'w'+n} p={p} run={run} action={'school:answer:'+n} title={w.text}/>)}<p className="muted">Tu nie ma złej odpowiedzi. Zadanie zajmie {ERRAND_TIME} pory dnia, a Twój wybór zostanie zapamiętany.</p></>
+   :<><p>{e.lead}</p><blockquote>{e.ask.text}</blockquote>{displayOrder(p,e.ask.text,3).map(n=><Action key={n} p={p} run={run} action={'school:answer:'+n} title={e.ask.options[n]}/>)}</>}</>;
 }
 const periods=(n:number)=>n===1?'1 pora dnia':n+' pory dnia';
 /** Nauka własna albo ćwiczenia: dwa krótkie zadania, a potem cykl z dokładnie wyliczonym wynikiem. */
