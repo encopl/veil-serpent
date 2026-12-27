@@ -10,6 +10,7 @@ import {NPC_ART,personArt} from './art';
 import type {Player} from './engine';
 import {ALLIES,alliesOf} from './legacy';
 import {questRecord} from './quests';
+import {reviewOf,type DuelRecord} from './duelReview';
 const FACES:Partial<Record<string,string>>={duel:NPC_ART.dorian,ginny:personArt('ginny'),cedric:personArt('cedric'),hermione:personArt('hermione'),cho:personArt('cho'),fred:personArt('fred'),harry:personArt('harry'),ron:personArt('ron'),luna:personArt('luna'),neville:NPC_ART.mira,lupin:NPC_ART.warden,percy:personArt('percy'),malfoy:NPC_ART.dorian,mcgonagall:personArt('wray'),flitwick:personArt('marrin'),hagrid:personArt('hagrid'),sprout:personArt('brant'),snape:personArt('crewe'),dumbledore:personArt('dumbledore')};
 const GLYPH:Record<string,string>={duel:'⚔',cato:'⚔',linnea:'◇',perrin:'∞',armour:'♜',shadow:'◈',boggart:'☁',snare:'❦',books:'▤',acromantula:'✳',echo:'≋',sentinel:'♜',tonks:'✺',bill:'✠',moody:'◉',mirror:'◫',voldemort:'☽'};
 /** Kolejność: co drugą turę, co trzecią, co drugą po dwie osoby. */
@@ -38,6 +39,13 @@ export function DuelScreen({p,cast}:{p:Player;cast:(a:BattleAction)=>void}){
   {GROUPS.map((g,i)=>{const list=spells.filter(k=>(g as readonly string[]).includes(SPELLS[k].category));return list.length?<React.Fragment key={i}><h3>{GROUP_NAMES[i]}</h3><div className="moves">{list.map(k=><Move key={k} a={k} title={SPELLS[k].icon+' '+SPELLS[k].name} cost={spellCost(p,k)+' EM'} desc={SPELLS[k].desc}/>)}</div></React.Fragment>:null})}
   <button className="secondary" onClick={()=>setHelp(!help)}>{help?'Ukryj opisy ruchów':'Pokaż opisy ruchów'}</button><p className="muted small">Przy pełnej koncentracji następny atak jest o połowę silniejszy i przebija osłonę.</p>
   {e.tier<3&&<button className="secondary" onClick={()=>cast('flee')}>{e.tier===1?'Poddaj pojedynek':'Wycofaj się'}</button>}</>;
+}
+/** Krótka analiza po walce. Zamyka się jednym dotknięciem. */
+export function DuelReview({d,close}:{d:DuelRecord;close:()=>void}){
+ const r=reviewOf(d);return <article className="school-event duel-review" aria-label="Analiza pojedynku"><div className="eyebrow">ANALIZA POJEDYNKU</div><h3>{r.title}</h3>
+  {r.cause&&<p>{r.cause}</p>}{r.good.length>0&&<><b>Co zadziałało</b><ul>{r.good.map(t=><li key={t}>{t}</li>)}</ul></>}
+  {(r.error||r.missed)&&<><b>Co kosztowało najwięcej</b><ul>{[r.error,r.missed].filter(t=>t!==null).map(t=><li key={t}>{t}</li>)}</ul></>}
+  {r.tip&&<p className="muted">{r.tip}</p>}<button className="secondary" onClick={close}>Zamknij analizę</button></article>;
 }
 /** Spotkania i przeciwnicy dostępni w bieżącej lokacji. */
 export function LocationEncounters({p,run,duel}:{p:Player;run:(a:string)=>void;duel:(k:typeof TRAINING[number])=>void}){
