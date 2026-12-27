@@ -93,7 +93,7 @@ Każdy wątek ma cztery kroki: decyzja, próba, reakcja i wynik w roku VII. Żad
 ### 1. Obietnica dla Dracona (Draco i Harry)
 
 - **Rok II:** Draco prosi, żeby o listach bez podpisu nie mówić nikomu. Można obiecać, odmówić albo powiedzieć, w jakim przypadku obietnica przestanie obowiązywać.
-- **Rok IV:** Harry widzi szarą sowę przy oknie najmłodszych i pyta wprost, czy coś im grozi. Nie wiesz tego na pewno.
+- **Rok IV:** Harry słyszy, że Draco dostawał listy bez podpisu, i pyta wprost, czy komuś w zamku coś grozi. Nie wiesz tego na pewno.
 - **Rok V:** Draco przynosi kolejny list Tobie albo Lupinowi, zależnie od tego, czy słowo zostało dotrzymane.
 - **Rok VII:** przy liście od Voldemorta Draco pyta Cię o radę albo tylko informuje. Harry pamięta, czy odpowiedź wtedy była uczciwa.
 
@@ -112,14 +112,14 @@ Każdy wątek ma cztery kroki: decyzja, próba, reakcja i wynik w roku VII. Żad
 
 ### 4. Zeznanie w sprawie Rhysa (nauczyciele i Hermiona)
 
-- **Rok VI, zima:** szkoła ukrywa Rhysa, a McGonagall razem z nią.
-- **Rok VI, wiosna:** urzędnik pyta Cię, kto wiedział. Prawda kosztuje McGonagall naganę. Kłamstwo obciąża Hermionę, która prowadziła spis. Trzecia droga to wziąć winę na siebie i stracić funkcję, punkty domu oraz miesiąc wyjść.
+- **Rok VI, zima:** szkoła ukrywa Rhysa, a McGonagall razem z nią. Jeśli Rhys został wpisany jawnie, dalsze pytanie dotyczy tego, kto złamał przepis.
+- **Rok VI, wiosna:** urzędnik pyta Cię, kto za tym stał. Prawda kosztuje McGonagall naganę. Kłamstwo obciąża Hermionę, która prowadziła spis. Trzecia droga to wziąć winę na siebie i stracić funkcję, punkty domu oraz miesiąc wyjść.
 - **Rok VII:** grono nauczycielskie i Hermiona zaczynają od tamtego dnia. Rhys też, bo chodziło o niego.
 
 ### 5. Klucze Lupina (Lupin i Twoja niezależność)
 
 - **Rok II:** tajemnica pukania zostaje między Wami albo nie.
-- **Rok IV:** Lupin wie, że ktoś schodzi do krypty, i czeka, aż powiesz sam.
+- **Rok IV:** Lupin wie, że ktoś schodzi do krypty, i czeka, aż to powiesz.
 - **Rok VI:** wyjeżdża i zostawia klucze Tobie albo komuś innemu.
 - **Rok VII:** w noc pełni pozwala Ci iść ze sobą albo zamyka drzwi od środka. Przyznanie się w roku IV wystarcza. W roku VII kosztuje więcej.
 
