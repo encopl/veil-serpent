@@ -5,22 +5,22 @@
 import {WEEK} from './calendar';
 import {EXAM_IDS,SUBJECT_IDS,type ExamId,type SubjectId} from './curriculum';
 import type {Player} from './engine';
-export type SchoolYear=1|2|3|4;
+export type SchoolYear=1|2|3|4|5;
 export type Learned={knowledge:number;practice:number;lessons:number};
 /** Świadectwo ukończonego roku: wyniki, nie pełna historia. */
 export type Certificate={subjects:Record<SubjectId,Learned>;exams:Record<ExamId,number|null>;points:number;won:boolean;tournament:number};
-export type YearRecord={year:2|3|4;/** Chwila rozpoczęcia, zawsze początek tygodnia. */start:number;/** Punkty domu za czyny z poprzedniego roku. Nie liczą się do nowego Pucharu. */base:number;first:Certificate;/** Świadectwo drugiego roku, obecne dokładnie od trzeciego. */second?:Certificate;/** Świadectwo trzeciego roku, obecne dokładnie od czwartego. */third?:Certificate};
+export type YearRecord={year:2|3|4|5;/** Chwila rozpoczęcia, zawsze początek tygodnia. */start:number;/** Punkty domu za czyny z poprzedniego roku. Nie liczą się do nowego Pucharu. */base:number;first:Certificate;/** Świadectwo drugiego roku, obecne dokładnie od trzeciego. */second?:Certificate;/** Świadectwo trzeciego roku, obecne dokładnie od czwartego. */third?:Certificate;/** Świadectwo czwartego roku, obecne dokładnie od piątego. */fourth?:Certificate};
 export const yearOf=(p:Player):SchoolYear=>p.years?.year??1;
 /** Czas od początku bieżącego roku szkolnego. */
 export const yearTime=(p:Player)=>p.time-(p.years?.start??0);
 /** Miesiąc bieżącego roku już nadszedł. Miesiące poprzedniego roku są zawsze za nami. */
 export const monthOpen=(p:Player,month:number,year:SchoolYear=1)=>yearOf(p)>year||(yearOf(p)===year&&yearTime(p)>=month*WEEK);
 /** Świadectwa ukończonych lat, od pierwszego. */
-export const certificates=(p:Player):readonly Certificate[]=>p.years?[p.years.first,p.years.second,p.years.third].filter(c=>c!==undefined):[];
-export const LAST_YEAR:SchoolYear=4;
-export const ROMAN:Record<SchoolYear,string>={1:'I',2:'II',3:'III',4:'IV'};
+export const certificates=(p:Player):readonly Certificate[]=>p.years?[p.years.first,p.years.second,p.years.third,p.years.fourth].filter(c=>c!==undefined):[];
+export const LAST_YEAR:SchoolYear=5;
+export const ROMAN:Record<SchoolYear,string>={1:'I',2:'II',3:'III',4:'IV',5:'V'};
 /** „Świadectwo pierwszego roku”, „lekcje drugiego roku”. */
-export const OF_YEAR:Record<SchoolYear,string>={1:'pierwszego',2:'drugiego',3:'trzeciego',4:'czwartego'};
+export const OF_YEAR:Record<SchoolYear,string>={1:'pierwszego',2:'drugiego',3:'trzeciego',4:'czwartego',5:'piątego'};
 const int=(v:unknown,min:number,max:number)=>typeof v==='number'&&Number.isInteger(v)&&v>=min&&v<=max;
 const obj=(v:unknown):v is object=>!!v&&typeof v==='object'&&!Array.isArray(v);
 function validateCertificate(x:unknown):x is Certificate{
@@ -30,5 +30,5 @@ function validateCertificate(x:unknown):x is Certificate{
 }
 export function validateYears(x:unknown,time:number):x is YearRecord{
  const r=x as YearRecord;
- return obj(r)&&(r.year===2||r.year===3||r.year===4)&&int(r.start,0,time)&&r.start%WEEK===0&&int(r.base,-1000,1000)&&validateCertificate(r.first)&&(r.year>2?validateCertificate(r.second):r.second===undefined)&&(r.year>3?validateCertificate(r.third):r.third===undefined);
+ return obj(r)&&(r.year===2||r.year===3||r.year===4||r.year===5)&&int(r.start,0,time)&&r.start%WEEK===0&&int(r.base,-1000,1000)&&validateCertificate(r.first)&&(r.year>2?validateCertificate(r.second):r.second===undefined)&&(r.year>3?validateCertificate(r.third):r.third===undefined)&&(r.year>4?validateCertificate(r.fourth):r.fourth===undefined);
 }

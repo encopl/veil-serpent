@@ -4,7 +4,7 @@ import type {Relation} from './engine';
 import type {PotionId} from './craft';
 import type {Acquaintance} from './social';
 export type OrderEffects={rel?:readonly (readonly [Acquaintance,keyof Relation,number])[];moral?:readonly (readonly [Moral,number])[]};
-export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2|3|4;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
+export type Order={id:string;who:Acquaintance;title:string;text:string;potion:PotionId;n:number;pay:number;/** Rok, w którym ktoś o to prosi. */year?:2|3|4|5;monthFrom:number;paid:OrderEffects&{result:string};gift:OrderEffects&{label:string;result:string}};
 export const ORDERS=[
  {id:'ron-tonic',who:'ron',title:'Trening bez śniadania',monthFrom:0,potion:'tonic',n:1,pay:7,
   text:'Ron zaspał na śniadanie, a za godzinę ma latać. „Mam siedem sykli i pół kanapki. Kanapki nie oddam”.',
@@ -128,6 +128,31 @@ export const ORDERS=[
  {id:'y4-dumbledore-tonic',who:'dumbledore',title:'Dyrektor biegnie',year:4,monthFrom:7,potion:'tonic',n:2,pay:20,
   text:'Dumbledore postanowił wystartować w wyścigu dookoła jeziora. „Regulamin nie wspomina o górnej granicy wieku. Sprawdziłem, bo sam go pisałem. Poproszę o coś na kolana. Na oba”.',
   paid:{result:'Dyrektor płaci i dobiega trzeci od końca, wymachując brodą. Na mecie żąda medalu z papieru. Nosi go do końca tygodnia, także na radzie nauczycieli.',rel:[['dumbledore','respect',2]]},
-  gift:{label:'Pobiegnij obok niego',result:'Biegniecie bardzo wolno i rozmawiacie o wszystkim oprócz ważnych rzeczy. W połowie drogi okazuje się, że to właśnie one. „Dziękuję za tempo”, mówi na mecie. „Mało kto umie je dobrać”.',rel:[['dumbledore','trust',3]],moral:[['loyalty',1]]}}
+  gift:{label:'Pobiegnij obok niego',result:'Biegniecie bardzo wolno i rozmawiacie o wszystkim oprócz ważnych rzeczy. W połowie drogi okazuje się, że to właśnie one. „Dziękuję za tempo”, mówi na mecie. „Mało kto umie je dobrać”.',rel:[['dumbledore','trust',3]],moral:[['loyalty',1]]}},
+ // Piąty rok.
+ {id:'y5-hermione-calm',who:'hermione',title:'Dziewięć planów nauki',year:5,monthFrom:0,potion:'calm',n:1,pay:24,
+  text:'Hermiona ma dziewięć planów nauki i każdy zaczyna się dzisiaj. „Wiem, że to nierozsądne”, mówi bardzo szybko. „Mam na to osobny plan. Potrzebuję tylko czegoś, żeby usiąść i wybrać”.',
+  paid:{result:'Hermiona płaci, wypija i przez chwilę patrzy w okno. Potem bierze osiem planów i robi z nich łódki. Dziewiąty składa na pół i chowa. „Od jutra”, mówi i jest to najśmielsze zdanie tego tygodnia.',rel:[['hermione','respect',2]]},
+  gift:{label:'Pójdźcie puścić plany na jezioro',result:'Dziewięć papierowych łódek płynie w stronę wysepki. „Historia magii tonie”, zauważa Hermiona z troską. Po chwili się śmieje. Fiolka wraca z Wami pełna i ma zostać na czerwiec.',rel:[['hermione','trust',3]],moral:[['compassion',1]]}},
+ {id:'y5-cedric-vigor',who:'cedric',title:'Rozgrzewka pierwszaków',year:5,monthFrom:1,potion:'vigor',n:1,pay:26,
+  text:'Cedrik prowadzi zajęcia z latania dla najmłodszych i nie nadąża. „Jest ich czternaścioro i każde leci w inną stronę. Ja po prostu chcę dożyć do obiadu”.',
+  paid:{result:'Cedrik płaci i przez godzinę jest jednocześnie w pięciu miejscach. Wszyscy lądują cali. „Nigdy więcej”, mówi, leżąc na trawie. Zapisuje się na następny tydzień.',rel:[['cedric','respect',2]]},
+  gift:{label:'Weź na siebie siódemkę z nich',result:'Dostajesz tych, którzy się boją, i okazuje się, że wystarczy trzymać ich za ogon miotły i nie puszczać, dopóki nie poproszą. Prosi siedmioro z siedmiorga. Cedrik widzi to z drugiego końca boiska i milknie w pół gwizdka.',rel:[['cedric','trust',3]],moral:[['loyalty',1]]}},
+ {id:'y5-cho-wit',who:'cho',title:'Pięć minut na żywo',year:5,monthFrom:2,potion:'wit',n:1,pay:26,
+  text:'Cho ma w sobotę pierwszą audycję w radiu. „Umiem mówić o meczu. Ale zapytali, czy powiem coś zabawnego na początek, i od wtorku nie jestem zabawna. Ani trochę. Sprawdź”.',
+  paid:{result:'Cho płaci, a w sobotę cały zamek słucha przy śniadaniu, jak przez cztery minuty opowiada o sędzi i megafonie. Fred spada z ławki. Piąta minuta jest o Tobie, choć bez nazwiska.',rel:[['cho','respect',2]]},
+  gift:{label:'Posłuchaj wszystkich nieudanych żartów',result:'Jest ich dziewiętnaście. Dwudziesty wymyka się jej przypadkiem, kiedy szuka ciastka, i śmiejecie się tak długo, że zapominacie, o co chodziło. Cho odtwarza go z pamięci w ostatniej chwili, na antenie. Działa.',rel:[['cho','trust',3]],moral:[['honesty',1]]}},
+ {id:'y5-ginny-wiggen',who:'ginny',title:'Dwa tygodnie do sprawdzianu',year:5,monthFrom:4,potion:'wiggen',n:2,pay:38,
+  text:'Ginny ma obejrzeć ktoś z prawdziwej drużyny, a jej ramię zmienia kolor, kiedy myśli, że nikt nie patrzy. „To siniak. Duży. Dwa. Nie waż się mówić pani Hooch”.',
+  paid:{result:'Ginny płaci, smaruje, pije i krzywi się po kolei. W sobotę lata tak, że gość z drużyny zapomina notować. Potem pyta o nazwisko, a ona podaje je dwa razy, żeby dobrze usłyszał.',rel:[['ginny','respect',2]]},
+  gift:{label:'Najpierw idźcie do pani Hooch',result:'Ginny jest wściekła przez cały korytarz i pół schodów. Pani Hooch ogląda ramię i przesuwa sprawdzian o tydzień jednym listem. „To tak można?”, pyta Ginny oszołomiona. Można było zawsze.',rel:[['ginny','trust',3]],moral:[['honesty',1]]}},
+ {id:'y5-harry-sleep',who:'harry',title:'Sen przed Transmutacją',year:5,monthFrom:6,potion:'sleep',n:1,pay:28,
+  text:'Harry nie śpi, i to z powodu tak zwykłego, że aż go to śmieszy. „Boję się egzaminu. Rozumiesz? Egzaminu! Leżę i odmieniam zaklęcia. To jest chyba szczęście, tylko bardzo męczące”.',
+  paid:{result:'Harry płaci i śpi jedenaście godzin. Ron sprawdza dwa razy, czy oddycha. Rano Harry zjada cztery jajka i nie pamięta ani jednego zaklęcia. Do południa wracają wszystkie, wyspane.',rel:[['harry','respect',2]]},
+  gift:{label:'Odmieniajcie zaklęcia razem',result:'Leżycie na dywanie i na zmianę podajecie końcówki. Koło pierwszej Harry myli „evanesco” z „eskargo” i żadne z Was nie jest już w stanie nic powiedzieć. Zasypia w pół śmiechu. Fiolka stoi nietknięta.',rel:[['harry','trust',3]],moral:[['loyalty',1]]}},
+ {id:'y5-draco-tonic',who:'dorian',title:'Dla kogoś, kto nie prosi',year:5,monthFrom:7,potion:'tonic',n:2,pay:24,
+  text:'„To nie dla mnie”, zaczyna Draco, i tym razem to prawda. „Goyle uczy się po nocach i zasypia w zupie. Dosłownie, w środę. Nie powiem mu, że to ode mnie. Ty też nie powiesz”.',
+  paid:{result:'Fiolki pojawiają się na szafce Goyle’a z karteczką „od kuchni”. Goyle dziękuje skrzatom, uściskiem dłoni, każdemu po kolei. Draco patrzy z drugiego końca sali i kruszy grzankę na bardzo drobne kawałki.',rel:[['dorian','respect',2]]},
+  gift:{label:'Namów go, żeby sam mu je dał',result:'„Masz”, mówi Draco i stawia fiolki na stole trochę za głośno. „Bo zasypiasz w zupie”. Goyle patrzy na nie długo. „Zauważyłeś”, mówi. Przez resztę kolacji siedzą obok siebie i nie mówią nic, bardzo zadowoleni.',rel:[['dorian','trust',3]],moral:[['compassion',1]]}}
 ] as const satisfies readonly Order[];
 export type OrderId=typeof ORDERS[number]['id'];

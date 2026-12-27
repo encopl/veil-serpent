@@ -13,7 +13,7 @@ import {busy,clamp,note,step,xp,type Player} from './engine';
 /** Czary, które działają pod okiem nauczyciela, zanim postać je pozna: na szkolnych pojedynkach i przed komisją. */
 export const SUPERVISED:readonly SpellId[]=['spark','ward'];
 export type SpellRule={yearMin:SchoolYear;monthFrom:number;subject:SubjectId;lessons:number;knowledge:number;practice:number;sessions:number;levelMin:number;mastery:Partial<Record<SpellId,number>>;requiresPassedPracticalExam?:boolean;requiresExplicitDarkStoryConsent?:boolean};
-const YEAR_NAME:Record<SchoolYear,string>={1:'pierwszy',2:'drugi',3:'trzeci',4:'czwarty'};
+const YEAR_NAME:Record<SchoolYear,string>={1:'pierwszy',2:'drugi',3:'trzeci',4:'czwarty',5:'piąty'};
 export const RULES=progression.spells as Record<SpellId,SpellRule>;
 export const SPELL_IDS=Object.keys(SPELLS) as SpellId[];
 /** Ukończone ćwiczenia i dzień ostatnich (od 1, 0 oznacza nigdy). */
