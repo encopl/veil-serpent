@@ -175,27 +175,27 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  const cost=spellCost(q,a),missing=Math.max(0,cost-q.mana);q.mana=Math.max(0,q.mana-cost);if(missing){q.hp-=missing*2;say('Płacisz krwią: '+missing*2+' PŻ.')}
  if(has('synthesis')&&!once.includes('synthesis'))once.push('synthesis');
  const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,lord=c.kind==='voldemort'?sentinelPhase(c):-1,wait=expected(c,a),foreseen=adapted(c,a);if(q.spells[a]!==undefined)q.spells[a]=clamp(q.spells[a]+6,0,100);
- let damage=0;const effects:[Status,number][]=[];
+ const neo=c.rules===2,syn=()=>mark(c,'synergy');let damage=0;const effects:[Status,number][]=[];
  switch(a){
  case 'spark':damage=6+at.power+m;if(c.focus===MAX_FOCUS)effects.push(['stun',1]);break;
  case 'ward':{const n=8+at.control+m;turn.shield+=c.lastMove==='ward'?Math.floor(n*.6):n;break}
  case 'bind':damage=3+m;effects.push(['disarm',2]);break;
  case 'mend':q.hp=clamp(q.hp+mendPower(q),0,maxHP(q));if(has('cleanse')){turn.shield+=4;delete me.burn;cure(me,[...CONTROL,'slow'])}break;
  case 'silence':damage=2+m;effects.push(['silence',2]);break;
- case 'dispel':damage=guard||shell?7+at.control+m:2+m;cure(me,['root','silence','confuse','unfocus','slow']);break;
+ case 'dispel':if(neo&&c.plan){c.plan.left=Math.max(1,c.plan.left-1);syn();say('Finite Incantatem psuje przygotowany plan.')}damage=guard||shell?7+at.control+m:2+m;cure(me,['root','silence','confuse','unfocus','slow']);break;
  case 'flame':damage=3+at.power+m;if(!guard&&!shell)effects.push(['burn',3]);break;
  case 'levitate':damage=4+at.control+m;if(has('grand-change')&&c.intent==='charge')turn.broken=true;break;
  case 'repair':once.push('barrier');turn.barrier=true;break;
  case 'veil':flag(q,'dark-used');damage=13+at.power+m;moral(q,'power',1);moral(q,'cruelty',1);if(!has('covered-tracks'))rel(q,'warden','trust',-1);{const seen=darkUsed(q,c.kind);if(seen)say(seen)}break;
- case 'accio':damage=3+m;delete me.disarm;if(guard){turn.broken=true;say('Osłona wyślizguje się przeciwnikowi.')}c.far=false;break;
+ case 'accio':damage=3+m;delete me.disarm;if(guard){turn.broken=true;syn();say('Osłona wyślizguje się przeciwnikowi.')}if(neo&&foe.disarm&&!once.includes('wand')){once.push('wand');foe.disarm++;syn();say('Różdżka przeciwnika odlatuje jeszcze dalej.')}c.far=false;break;
  case 'riddikulus':damage=14+at.mind+m*2;if(c.intent==='curse')turn.broken=true;break;
  case 'petrify':damage=2;effects.push(['stun',1]);break;
  case 'impede':damage=3+m;effects.push(['slow',2]);c.far=true;if(c.intent==='close')turn.broken=true;break;
  case 'confundo':damage=1;effects.push(['confuse',2]);break;
- case 'reducto':damage=8+at.power+m;if(foe.root){damage+=5;cure(foe,['root'])}break;
- case 'diffindo':damage=6+at.control+m;break;
- case 'aguamenti':damage=3+m;delete me.burn;if(foe.burn){damage+=4;delete foe.burn;say('Kłąb pary parzy przeciwnika.')}effects.push(['wet',3]);break;
- case 'glacius':damage=5+at.control+m;if(foe.wet){delete foe.wet;effects.push(['root',2])}break;
+ case 'reducto':damage=8+at.power+m;if(foe.root){damage+=5;syn();cure(foe,['root'])}break;
+ case 'diffindo':damage=6+at.control+m;if(neo&&foe.slow){damage+=4;syn()}break;
+ case 'aguamenti':damage=3+m;delete me.burn;if(foe.burn){damage+=4;syn();delete foe.burn;say('Kłąb pary parzy przeciwnika.')}effects.push(['wet',3]);break;
+ case 'glacius':damage=5+at.control+m;if(foe.wet){delete foe.wet;syn();effects.push(['root',2])}break;
  case 'tickle':damage=2+m;effects.push(['unfocus',2]);break;
  case 'flagrate':turn.shield+=5+m;turn.thorns=true;break;
  case 'impervius':turn.shield+=5+Math.floor(at.control/2)+m;c.carry=5+m;delete me.burn;break;
@@ -208,25 +208,25 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  case 'duro':turn.shield+=3+m;c.carry=8+at.resolve+m;break;
  case 'totalum':turn.shield+=10+at.resolve+m*2;c.carry=6+m;delete me.burn;break;
  case 'bombarda':damage=11+at.power+m;if(shell||guard)damage+=6;turn.shield+=2;break;
- case 'oppugno':damage=6+at.mind+m;if(c.last==='avis')damage+=8;if(!guard)effects.push(['unfocus',2]);break;
+ case 'oppugno':damage=6+at.mind+m;if(c.last==='avis'){damage+=8;syn()}if(!guard)effects.push(['unfocus',2]);break;
  case 'maxima':turn.shield+=14+at.resolve+m*2;cure(me,CONTROL);break;
  case 'piertotum':damage=5+at.control+m;c.carry=9+m;break;
  case 'anapneo':q.hp=clamp(q.hp+Math.floor(mendPower(q)/2)+2+m,0,maxHP(q));cure(me,[...CONTROL,'slow']);delete me.burn;turn.shield+=5+m;break;
- case 'descendo':damage=6+at.control+m;if(c.last==='levitate')damage+=8;c.far=false;break;
+ case 'descendo':damage=6+at.control+m;if(c.last==='levitate'){damage+=8;syn()}c.far=false;break;
  case 'salvio':turn.shield+=9+at.resolve+m;c.carry=4+m;delete me.confuse;if(c.intent==='curse')turn.broken=true;break;
- case 'confringo':damage=12+at.power+m;if(foe.burn)damage+=5;if(!guard&&!shell)effects.push(['burn',3]);break;
+ case 'confringo':damage=12+at.power+m;if(foe.burn){damage+=5;syn()}if(!guard&&!shell)effects.push(['burn',3]);break;
  case 'evanesco':damage=6+at.mind+m;if(shell)damage+=8;if(guard){turn.broken=true;damage+=3}break;
  case 'ferula':q.hp=clamp(q.hp+Math.floor(mendPower(q)*.6)+4+m,0,maxHP(q));turn.shield+=4+m;c.carry=5+m;break;
  case 'arresto':damage=2+m;effects.push(['slow',2]);turn.shield+=7+at.control+m;if(c.intent==='charge'||c.intent==='close')turn.broken=true;break;
  case 'immobulus':damage=4+at.mind+m;effects.push(['root',2]);turn.shield+=5+m;break;
  case 'horribilis':turn.shield+=18+at.resolve+m*2;c.carry=10+m;if(c.intent==='curse')turn.broken=true;break;
- case 'defodio':damage=8+at.control+m;if(shell)damage+=8;if(foe.root)damage+=4;break;
+ case 'defodio':damage=8+at.control+m;if(shell)damage+=8;if(foe.root){damage+=4;syn()}break;
  case 'rennervate':q.hp=clamp(q.hp+Math.floor(mendPower(q)*.6)+2+m,0,maxHP(q));cure(me,[...CONTROL,'slow']);c.focus=Math.min(MAX_FOCUS,c.focus!+1);turn.shield+=4+m;break;
- case 'ventus':damage=5+at.control+m;c.far=true;if(!guard)effects.push(['unfocus',2]);if(c.intent==='charge')turn.broken=true;break;
+ case 'ventus':damage=5+at.control+m;if(neo&&foe.burn){damage+=4;syn();say('Wiatr rozdmuchuje płomienie.')}if(neo&&foe.wet){delete foe.wet;syn();effects.push(['slow',2]);say('Mokry przeciwnik sztywnieje z zimna.')}c.far=true;if(!guard)effects.push(['unfocus',2]);if(c.intent==='charge')turn.broken=true;break;
  case 'everte':damage=10+at.power+m;if(!guard&&!shell&&c.focus===MAX_FOCUS)effects.push(['stun',1]);c.far=true;break;
  case 'solem':damage=11+at.mind+m;if(DARK.includes(c.kind))damage+=7;if(!guard&&!shell)effects.push(['unfocus',1]);break;
  case 'occlumens':turn.shield+=12+at.mind+m;cure(me,['silence','confuse','unfocus']);c.focus=Math.min(MAX_FOCUS,c.focus!+1);if(c.intent==='curse')turn.broken=true;break;
- case 'baubillious':damage=16+at.power+m;if(foe.wet)damage+=8;break;
+ case 'baubillious':damage=16+at.power+m;if(foe.wet){damage+=8;syn()}break;
  case 'vulnera':q.hp=clamp(q.hp+mendPower(q)+8+m,0,maxHP(q));delete me.burn;delete me.slow;break;
  }
  if(damage>0){

@@ -76,3 +76,16 @@ describe('1.6 koncentracja',()=>{
  it('trzecie mocne zaklęcie z rzędu męczy, a stara walka nie zna tej zasady',()=>{const p=ready('cedric',{trail:['bombarda','spark','expulso']});expect(tired(p)).toBe(true);expect(spellCost(p,'bombarda')).toBe(SPELLS.bombarda.cost+2);expect(spellCost(p,'spark')).toBe(SPELLS.spark.cost);delete p.combat!.rules;expect(tired(p)).toBe(false);expect(focusNeed(p,'bombarda')).toBe(0)});
  it('gracz ma ruch w każdej sytuacji, także bez energii i ze zmęczeniem',()=>{const p={...ready('moody',{trail:['bombarda','expulso'],focus:0}),mana:0};expect(moveBlocked(p,'focus')).toBeNull();expect(battle(p,'focus')).not.toBe(p)});
 });
+describe('1.6 synergie',()=>{
+ const hit=(k:SpellId,foe:object,set:Partial<Combat>={})=>{const c=battle(ready('cedric',{...big,intent:'strike',foe,...set}),k).combat!;return {hp:400-c.hp,foe:c.foe!,c}};
+ it('każde nowe połączenie działa i jest liczone w analizie',()=>{
+  expect(hit('diffindo',{slow:2}).hp).toBe(hit('diffindo',{}).hp+4);expect(hit('ventus',{burn:2}).hp).toBe(hit('ventus',{}).hp+4+3);
+  const cold=hit('ventus',{wet:2});expect(cold.foe.slow).toBeGreaterThan(0);expect(cold.foe.wet).toBeUndefined();
+  const a=hit('accio',{disarm:1});expect(a.foe.disarm).toBe(1);expect(hit('accio',{disarm:1},{once:['wand']}).foe.disarm).toBeUndefined();
+  const f=hit('dispel',{},{plan:{id:'breach',left:3}});expect(f.c.plan!.left).toBe(1);for(const x of [cold,a,f])expect(x.c.tally!.n.synergy).toBeGreaterThan(0);
+ });
+ it('żadne dwa zaklęcia na przemian nie pokonują rywali późnych lat',()=>{
+  const pairs:[SpellId,SpellId][]=[['impede','diffindo'],['aguamenti','ventus'],['aguamenti','baubillious'],['flame','ventus'],['bind','accio'],['avis','oppugno']];
+  for(const pair of pairs){let wins=0,n=0;for(const e of ['lupin','malfoy','snape','moody','mirror'] as const)for(let i=0;i<4;i++){n++;wins+=+fight(Object.assign(makeBuild('duelist',i),{spells:Object.fromEntries(all.map(k=>[k,60]))}),e,p=>{const k=pair[(p.combat!.turn-1)%2];return moveBlocked(p,k)===null?k:'focus'}).win}expect(wins/n,pair.join()).toBeLessThan(.5)}
+ });
+});
