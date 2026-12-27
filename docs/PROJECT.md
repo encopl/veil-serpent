@@ -270,3 +270,31 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Rywal nigdy nie zna przyszłego ruchu.** Plan zawsze jest widoczny przed turą, w której działa, i nie zeruje ruchu. Kary za powtarzanie nie mnożą się.
 - **Trudność rośnie przez zachowanie, a nie przez zdrowie.** Zmiany balansu sprawdza `scripts/duel-audit.mjs` na postaciach z `scripts/personas.mjs`.
 - **Analiza niczego nie nagradza.**
+
+## 27. Decyzje 1.6.1: redakcja fabuły
+
+- **Enco wyznaczył nową kolejność wersji 27 grudnia 2026:** 1.6.1 redakcja, 1.6.2 wybory i konsekwencje, 1.7.0 żywa szkoła, 1.8.0 życie w Hogwarcie, 1.9.0 siedem różnych żyć, 2.0.0 wydanie ostateczne. Zastępuje ona numery z Fazy II. Każdy etap kończy się raportem i czeka na słowo Enco.
+- **1.6.1 zmienia tylko teksty i kronikę.** Identyfikatory, kolejność wyborów, warunki, efekty i przejścia są takie jak w 1.6.0. Questy roku I nie zostały ruszone, bo ich wybory są zamrożone od wydania.
+- **Każda osoba mówi inaczej:**
+
+| Osoba | Głos |
+|---|---|
+| Harry | krótko, z ironią, nie znosi uwagi |
+| Hermiona | szybko i dokładnie, wylicza, złości się na siebie |
+| Ron | potocznie, żartuje z siebie, czułość chowa w narzekaniu |
+| Draco | formalnie i z ironią, ucieka w procedury, gdy się boi |
+| Neville | z wahaniem, konkretnie, o rzeczach, które umie |
+| Luna | spokojnie i dosłownie, bez morału |
+| Lupin | łagodnie, z lekką autoironią, winę nazywa raz |
+| Snape | długie, chłodne zdania, nigdy nie przyznaje się do ciepła |
+| McGonagall | sucho, w trybie rozkazującym |
+| Dumbledore | uprzejmie, a potem mówi rzecz trudną |
+| Flitwick | szybko, z podnieceniem, liczy |
+| Voldemort | uprzejmie, zimno, dokładnie, nigdy śmiesznie |
+| Hilda | krótko i po domowemu |
+| Rhys | rzeczowo, wylicza fakty także o własnym strachu |
+
+- **Czego unikamy:** puenty po każdym wyniku, „jak ktoś, kto”, „pierwszy raz, odkąd”, „to jest…” na końcu akapitu, objaśniania uczuć. Częstość liczy `node scripts/prose.mjs`.
+- **Epilog jest w `src/epilogue.ts`, przemiany i nauka rok po roku w `src/chronicleYears.ts`.** Oba pliki tylko czytają postać. Charakter roku odtwarzają z wyborów zapisanych w questach, więc format zapisu się nie zmienił.
+- **Zwycięstwo nie naprawia wszystkiego.** Strach i utracone zaufanie wracają w epilogu także po jasnym finale, a krzywda nienaprawiona w siódmym roku zostaje otwarta w kronice.
+- **Ciotka Dracona nie ma w roku VII imienia w narracji,** bo zależy ono od zakończenia rozdziału X.

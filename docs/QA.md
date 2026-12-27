@@ -1,3 +1,12 @@
+# Raport QA 1.6.1-beta.1
+
+- TypeScript i build: PASS. Vitest: 1330 z 1330 w 35 plikach. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).
+- Kronika pięciu różnych finałów w Chromium 430×932, także przy tekście powiększonym o połowę: nic nie wychodzi poza ekran.
+- Porównanie z 1.6.0-beta.1: zero różnic w identyfikatorach, kolejności wyborów, warunkach, efektach i przejściach questów.
+- 32 pełne siedmioletnie przebiegi (8 stylów × 4 domy) bez błędu, te same finały co w 1.6.0.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.6.1.md](RAPORT-1.6.1.md).
+
 # Raport QA 1.6.0-beta.1
 
 - TypeScript i build: PASS. Vitest: 1316 z 1316. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).

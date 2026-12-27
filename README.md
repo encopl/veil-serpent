@@ -1,4 +1,4 @@
-# Veil of the Serpent · v1.6.0-beta.1
+# Veil of the Serpent · v1.6.1-beta.1
 
 Grywalne dwanaście oryginalnych rozdziałów nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 

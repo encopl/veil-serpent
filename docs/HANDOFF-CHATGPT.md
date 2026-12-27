@@ -1,12 +1,12 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 27 grudnia 2026, wersja `1.6.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
+Stan na 27 grudnia 2026, wersja `1.6.1-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
 
 - **Gra opublikowana (0.7.0, sam pierwszy rok):** https://encopl.github.io/veil-serpent/
 - **Repozytorium:** https://github.com/encopl/veil-serpent
 - Enco decyduje o fabule i kierunku. Enco pisze po polsku.
 
-**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.6.0 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
+**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.6.1 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
 
 **Podział pracy.** Ty proponujesz kierunek, redagujesz i piszesz treść. Claude rozwija kod, sprawdza treść w silniku i testuje. Od roku II fabułę i questy pisał Claude na podstawie tematów wybranych przez Enco.
 
@@ -81,13 +81,17 @@ Walka z Voldemortem ma trzy oblicza, a sojusznicy wkraczają do niej sami. Przeg
 | `usurper` Imię, którego nikt nie mówi | Gracz zajmuje jego miejsce | wygrana walka i cień 4 albo wygrany atak w plecy (cień 4 lub potęga 80) |
 | `night` Długa noc | Ludzie ocaleni, zamek oddany | przegrana walka |
 
-Na końcu powstaje **Kronika siedmiu lat**: zdanie o każdym rozstrzygniętym rozdziale, losy dwunastu sojuszników i tytuł. Po ciemnym finale te same decyzje opisuje inaczej.
+Na końcu powstaje **epilog i Kronika siedmiu lat**, od 1.6.1 napisane od nowa:
+
+- **Epilog** mówi, co było w następnych dniach, co stało się z Hogwartem, co świat mówi o graczu i co zostało z magii. Dalej są: najbliższa osoba, ktoś, kogo zraniono, i do trzech decyzji, których skutek wrócił po latach.
+- **Kronika** opowiada każdy rok: co postanowiono i co z tego wynikło, jak zmieniał się charakter i co osiągnięto w nauce. Po ciemnym finale te same decyzje opisuje inaczej.
+- Epilog ma być różny w tonie. Zwycięstwo nie naprawia strachu ani utraconego zaufania, a przegrana nie unieważnia siedmiu lat.
 
 ## 4. Co jest sprawdzone, a co nie
 
-- **Przechodzą** wszystkie 1316 testów automatyczne, w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
+- **Przechodzą** wszystkie 1330 testów automatycznych, w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
 - **Nie sprawdzono** nowych wersji na prawdziwym iPhonie ani w silniku Safari (WebKit). Enco potwierdził ogólne działanie wersji opublikowanych do 0.7.0.
-- **Prozy od 0.7.0 nikt nie zredagował.** Pisał ją i czytał tylko Claude.
+- **Redakcja 1.6.1** objęła prawie całe rozdziały XIII–XIV, dziewięć zakończeń, wszystkie sprawy roku VII, kluczowe sceny rozdziałów III–XII i pojedyncze zwroty w questach lat II–VI. Wszystkie poprawki z powodami są w `docs/REDAKCJA-1.6.1.md`. Questów roku I nie ruszono. Nikt poza Claude nie czytał jeszcze nowych tekstów.
 
 **Słabości, które pokazały symulacje:**
 
@@ -95,16 +99,18 @@ Na końcu powstaje **Kronika siedmiu lat**: zdanie o każdym rozstrzygniętym ro
 2. **Kto gra dużo, zbiera 11–12 sojuszników.** Ma wtedy otwarte prawie wszystkie jasne zakończenia, więc wcześniejsze wybory ważą mniej niż ostatnia decyzja.
 3. **Gracz idący samą fabułą ma dużo pustego czasu:** około 135 z 280 pór w latach IV–VII. Pozna też niewiele nowych zaklęć.
 
-**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.6.0 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
+**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.6.1 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
 
 ## 5. W czym możesz pomóc
 
 Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Zapytaj Enco, od czego zacząć.
 
-1. **Redakcja prozy (najcenniejsza teraz).** Zacznij od rozdziałów XIII i XIV oraz dziewięciu zakończeń. Podawaj listę: quest, scena, obecne zdanie, propozycja, powód.
-2. **Ważniejsze wybory.** Propozycje, które relacje i decyzje powinny się wykluczać, żeby nikt nie zbierał łatwo wszystkich sojuszników.
-3. **Projekt 1.7.0 „Żywa szkoła”.** To następny etap Fazy II po akceptacji 1.6.0. Pomysły na zajęcia, które różnią się od siebie, bez monotonnego powtarzania i bez łatwiejszej nauki zaklęć.
+1. **Recenzja redakcji 1.6.1.** Przeczytaj rozdział XIV i epilogi świeżym okiem. Podawaj listę: quest, scena, obecne zdanie, propozycja, powód.
+2. **Wersja 1.6.2: wybory i konsekwencje (następna w kolejce, po zgodzie Enco).** Propozycje, które relacje i decyzje powinny się wykluczać, żeby nikt nie zbierał łatwo wszystkich sojuszników.
+3. **Projekt 1.7.0 „Żywa szkoła”.** Pomysły na zajęcia, które różnią się od siebie, bez monotonnego powtarzania i bez łatwiejszej nauki zaklęć.
 4. **Treść na wolny czas w latach IV–VII** dla gracza, który omija naukę i eliksiry.
+
+**Obowiązująca kolejność wersji (Enco, 27 grudnia 2026):** 1.6.1 redakcja fabuły, 1.6.2 wybory i konsekwencje, 1.7.0 żywa szkoła, 1.8.0 życie w Hogwarcie, 1.9.0 siedem różnych żyć, 2.0.0 wydanie ostateczne. Zastępuje numery z Fazy II. Po każdej wersji jest raport i przerwa na decyzję Enco.
 
 ### Co wolno zmieniać
 
@@ -133,6 +139,10 @@ Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Zapytaj Enco,
 - Dialogi w cudzysłowie „…”. Bez myślników w narracji.
 - Postacie z książek i filmów są dozwolone. Ich cytaty, sceny i fabuły nie.
 - Bohaterowie są dziećmi: bez romansów i drastycznej przemocy. Nie podawaj prawdziwych przepisów na niebezpieczne substancje.
+
+**Głosy postaci.** Każda osoba mówi inaczej. Harry krótko i z ironią. Hermiona szybko, wylicza. Draco formalnie, ucieka w procedury, gdy się boi. Neville z wahaniem i konkretnie. Luna dosłownie, bez morału. Lupin łagodnie, winę nazywa raz. Snape chłodnymi, długimi zdaniami, nigdy nie przyznaje się do ciepła. McGonagall sucho. Dumbledore uprzejmie, a potem mówi rzecz trudną. Voldemort uprzejmie, zimno i dokładnie, nigdy śmiesznie. Hilda krótko, po domowemu. Rhys wylicza fakty.
+
+**Czego unikać.** Puenty po każdym wyniku, „jak ktoś, kto”, „pierwszy raz, odkąd”, „to jest…” na końcu akapitu, objaśniania uczuć, patosu i moralizowania.
 
 ### Limity, które sprawdza gra
 

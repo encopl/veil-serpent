@@ -114,5 +114,11 @@
 | 108 | 1.6.0-beta: zamknij grę w trakcie planu i wróć | Ten sam plan i ta sama tura |
 | 109 | 1.6.0-beta: rzuć mocne zaklęcie bez koncentracji | Przycisk uprzedza o 75% siły, czar działa |
 | 110 | 1.6.0-beta: dokończ walkę | Pojawia się analiza, zamyka się jednym dotknięciem |
+| 111 | 1.6.1-beta: otwórz postać z zakończoną grą i przejdź do kroniki | Najpierw „Co było dalej”, potem losy bohaterów, na końcu siedem lat |
+| 112 | 1.6.1-beta: dotknij „Rok I”, potem „Rok IV” | Rok rozwija się i zwija, tekst nie wychodzi poza ekran |
+| 113 | 1.6.1-beta: porównaj kronikę światła, łaski i cienia | Inne następne dni, inny Hogwart, te same decyzje opisane inaczej |
+| 114 | 1.6.1-beta: rozegraj noc finału postacią „wśród swoich” | Voldemort jest groźny, nie śmieszny, a wyniki wyborów czyta się bez przewijania w bok |
+| 115 | 1.6.1-beta: po finale zamknij grę, włącz tryb samolotowy i otwórz ją ponownie | Ta sama kronika, bez internetu |
+| 116 | 1.6.1-beta: włącz większą czcionkę w ustawieniach iPhone’a | Kronika nadal mieści się w szerokości ekranu |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
