@@ -69,9 +69,9 @@ export const mendPower=(p:Player)=>10+p.attrs.empathy+Math.floor((p.spells.mend?
 export function pathAct(q:Player,action:string):boolean{
  if(pathBlocked(q,action)!==null)return false;const [,verb,arg]=action.split(':');
  if(verb==='learn'){(q.path??={talents:[]}).talents.push(arg as TalentId);q.updated=Date.now();note(q,'Poznano talent: '+TALENTS[arg as TalentId].name+'.')}
- else if(verb==='reset'){q.path!.talents=[];q.coins-=RESET_COINS;step(q,2);note(q,'Przemyślałeś swoją drogę. Punkty talentów wróciły do puli.')}
+ else if(verb==='reset'){q.path!.talents=[];q.coins-=RESET_COINS;step(q,2);note(q,'Twoja droga jest przemyślana na nowo. Punkty talentów wróciły do puli.')}
  else if(verb==='mend'){q.mana-=SPELLS.mend.cost;q.hp=clamp(q.hp+mendPower(q),0,maxHP(q));q.updated=Date.now()}
- else{flag(q,'runes-read');xp(q,12);step(q);note(q,'Odczytałeś dawne runy. Opisują strażnika, który słucha tych, co znają jego imię.')}
+ else{flag(q,'runes-read');xp(q,12);step(q);note(q,'Dawne runy odczytane. Opisują strażnika, który słucha tych, co znają jego imię.')}
  return true;
 }
 /** Zaklęcia, które w walce działają tylko dzięki talentom. */

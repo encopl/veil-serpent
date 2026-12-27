@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {act,createPlayer,maxMana,move,validateSave,type Player} from './engine';
+import {act,createPlayer,maxHP,maxMana,move,validateSave,type Player} from './engine';
 import {adapted,battle,beginCombat,incoming,moveBlocked,sentinelPhase,startCombat,momentum,type BattleAction,type Combat} from './combat';
 import {CONTROL,STATUS_IDS,applyStatus,tick,type Statuses} from './combatEffects';
 import {ENEMIES,ENEMY_IDS,INTENTS,type EnemyId} from './enemies';
@@ -87,7 +87,10 @@ describe('0.4 spotkania',()=>{
 describe('0.4 symulacje balansu',()=>{
  /** Rywale turnieju siódmego roku są dla kogoś, kto ma za sobą sześć lat nauki. Sprawdza ich year7.test.ts. */
  const SEVENTH:readonly EnemyId[]=['tonks','bill','moody','mirror'];
- it('każda specjalizacja radzi sobie z każdym zwykłym przeciwnikiem',()=>{for(const b of Object.keys(BUILDS) as (keyof typeof BUILDS)[])for(const e of ENEMY_IDS.filter(x=>ENEMIES[x].tier<3&&!SEVENTH.includes(x))){const r=series(b,e,thinking,8);expect(r.stalled,b+' '+e).toBe(0);expect(r.win,b+' '+e).toBeGreaterThanOrEqual(.6)}},30_000);
+ /** Z tymi rywalami walczy się dopiero od czwartego roku, więc postać dostaje punkty cech z dwunastu dalszych poziomów, rozdane po równo, i sześć zaklęć z dwóch pierwszych lat. */
+ const LATE:readonly EnemyId[]=['ron','luna','neville','lupin','percy','malfoy','mcgonagall','flitwick','hagrid','sprout','snape','dumbledore'];
+ const grown=(b:keyof typeof BUILDS,e:EnemyId)=>{let win=0,stalled=0;for(let i=0;i<8;i++){const p=makeBuild(b,i);p.level=17;for(const k of Object.keys(p.attrs) as (keyof typeof p.attrs)[])p.attrs[k]+=4;for(const k of ['reducto','diffindo','glacius','aguamenti','depulso','impede'] as const)p.spells[k]=60;p.hp=maxHP(p);p.mana=maxMana(p);const r=fight(p,e,thinking);win+=+r.win/8;stalled+=+r.stalled}return {win,stalled}};
+ it('każda specjalizacja radzi sobie z każdym zwykłym przeciwnikiem',()=>{const bad:string[]=[];for(const b of Object.keys(BUILDS) as (keyof typeof BUILDS)[])for(const e of ENEMY_IDS.filter(x=>ENEMIES[x].tier<3&&!SEVENTH.includes(x))){const r=LATE.includes(e)?grown(b,e):series(b,e,thinking,8);expect(r.stalled,b+' '+e).toBe(0);bad.push(...(r.win<.6?[b+' '+e+' '+r.win]:[]))}expect(bad).toEqual([])},30_000);
  it('powtarzanie jednego czaru nie pokonuje wszystkich',()=>{for(const k of ['spark','flame','reducto','levitate','veil','silence','petrify'] as SpellId[]){const b=k==='levitate'?'transmuter':k==='veil'?'dark':'duelist',list=ENEMY_IDS.filter(e=>k!=='veil'||ENEMIES[e].tier>1);const beaten=list.filter(e=>series(b,e,spam(k),6).win>.5);expect(beaten.length,k).toBeLessThan(list.length-1)}});
  it('nowicjusz z każdego domu może wygrać pierwszy pojedynek',()=>{for(const h of Object.keys(HOUSES) as House[]){let p=move(createPlayer({name:'N',portrait:0,house:h,origin:'ordinary',wand:'ash',trait:'power'}),'court');p=startCombat(p,'duel');while(p.combat)p=battle(p,thinking(p));expect(p.location).toBe('court')}});
 });

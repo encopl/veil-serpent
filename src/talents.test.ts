@@ -1,3 +1,4 @@
+import {ENEMIES} from './enemies';
 import {readFileSync,readdirSync} from 'node:fs';
 import {describe,it,expect} from 'vitest';
 import {act,battle,createPlayer,maxHP,maxMana,move,startCombat,validateSave,type Player} from './engine';
@@ -71,7 +72,7 @@ describe('0.4 każdy talent działa',()=>{
   'blood-price':()=>{const p={...duel('guard','blood-price'),mana:3};expect(battle(p,'spark').hp).toBeLessThan(p.hp-3);expect(moveBlocked({...duel(),mana:3},'spark')).toContain('Brakuje')},
   drain:()=>{const f=(...t:TalentId[])=>battle({...duel('strike',...t),hp:20},'spark').hp;expect(f('drain')).toBeGreaterThan(f())},
   'covered-tracks':()=>{const f=(...t:TalentId[])=>{const p=duel('strike',...t);p.combat!.kind='shadow';const q=battle(p,'veil');expect(q.flags).toContain('dark-used');return q.rels.warden.trust};expect(f('covered-tracks')).toBe(f()+1)},
-  dread:()=>{const q=battle(duel('charge','menace','dread'),'menace');q.combat!.intent='charge';expect(incoming(q)).toBe(6)}
+  dread:()=>{const q=battle(duel('charge','menace','dread'),'menace');q.combat!.intent='charge';expect(incoming(q)).toBe(Math.floor(ENEMIES.duel.charge/2))}
  };
  it.each(TALENT_IDS)('%s',id=>checks[id]());
 });

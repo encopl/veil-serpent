@@ -4,6 +4,7 @@ import {MAX_KNOWLEDGE,darkBlocked,darkOf,inquiryOpen,lieWorks,permitted} from '.
 import {ACCEPT_AT,MAX_MENTORS,MENTORS,MENTOR_IDS,mentorBlocked,mentorOf,mentorPlace,mentorTrust,pupilOf,weakest} from './mentors';
 import {KIND_NAMES,openScenes,sceneBlocked,termScene} from './secondTerm';
 import {ENEMIES} from './enemies';
+import {yearOf,type SchoolYear} from './year';
 import {roundOf,roundsOf,tournamentBlocked} from './tournament';
 import {periodsLabel} from './calendar';
 import {MENTOR_ART} from './art';
@@ -18,15 +19,17 @@ export function LocationScenes({p,run}:Props){
   {s.choices.map((c,i)=>{const a='sc:'+id+':'+i;return <Act key={a} why={sceneBlocked(p,a)} title={c.title} desc={c.desc+(c.spell?' · '+SPELLS[c.spell].cost+' EM':'')} onClick={()=>run(a)}/>})}</article>})}
   {p.location==='court'&&inSecondTerm(p)&&p.stage>=1&&<Tournament p={p} run={run}/>}</>;
 }
+/** Czego uczy turniej danego roku. */
+const FOCUS:Record<SchoolYear,string>={1:'Rok I: atak i obrona. Osłona na impuls, unik na szybki atak.',2:'Rok II: zamiary. Każdy rywal ma swoją kolejność ruchów.',3:'Rok III: kontrola. Usuwaj efekty i pilnuj dystansu.',4:'Rok IV: siły. Energia, koncentracja i oddech liczą się bardziej niż jeden mocny czar.',5:'Rok V: adaptacja. Gdy rywal zapowie nowy plan, zmień swój.',6:'Rok VI: strategia. Szukaj planu dłuższego niż jedna tura.',7:'Rok VII: mistrzostwo. Przyda się wszystko, co umiesz.'};
 function Tournament({p,run}:Props){
  const n=roundOf(p),r=roundsOf(p)[n];
- return <article className="school-event challenge"><span className="eyebrow">TURNIEJ POJEDYNKÓW</span><h3>{r?r.name:'Turniej wygrany'}</h3><ol className="rounds">{roundsOf(p).map((x,i)=><li key={x.name} className={i<n?'done':i===n?'now':''}><b>{i<n?'✓':i+1}</b><small>{x.name}<br/>{ENEMIES[x.enemy].name}</small></li>)}</ol>
+ return <article className="school-event challenge"><span className="eyebrow">TURNIEJ POJEDYNKÓW</span><h3>{r?r.name:'Turniej wygrany'}</h3><ol className="rounds">{roundsOf(p).map((x,i)=><li key={x.name} className={i<n?'done':i===n?'now':''}><b>{i<n?'✓':i+1}</b><small>{x.name}<br/>{ENEMIES[x.enemy].name}</small></li>)}</ol>{r&&<p className="muted small">{FOCUS[yearOf(p)]}</p>}
   {r?<Act why={tournamentBlocked(p)} title={'Stań do walki: '+ENEMIES[r.enemy].name} desc="Jedno podejście dziennie · porażka nie wyklucza z turnieju" onClick={()=>run('tour:fight')}/>:<p>Twoje imię wygrawerowano na tablicy przy arenie.</p>}</article>;
 }
 function Inquiry({p,run}:Props){
  const row=(a:string,title:string,desc:string)=><Act why={darkBlocked(p,a)} title={title} desc={desc} onClick={()=>run(a)}/>;
  return <article className="school-event danger"><span className="eyebrow">ROZMOWA Z LUPINEM</span><h3>„Pokaż mi swoją różdżkę”</h3><p>Lupin wie, że w zamku użyto zakazanej magii. Nie wie, że to Ty. Jeszcze pyta.</p>
-  {row('dark:confess','Przyznaj się','Dom traci 10 punktów · zaufanie Lupina rośnie · ślad znika')}{row('dark:lie','Zaprzecz',lieWorks(p)?'Ślad jest słaby. Priori Incantatem nic nie wykaże.':'Ślad jest wyraźny. Zostaniesz przyłapany: 20 punktów i zaufanie Lupina.')}{row('dark:ally','Poproś przyjaciela o wstawiennictwo','Zaufanie 8+ · przyjaciel zapłaci za to zaufaniem do Ciebie')}</article>;
+  {row('dark:confess','Przyznaj się','Dom traci 10 punktów · zaufanie Lupina rośnie · ślad znika')}{row('dark:lie','Zaprzecz',lieWorks(p)?'Ślad jest słaby. Priori Incantatem nic nie wykaże.':'Ślad jest wyraźny. Kłamstwo wyjdzie na jaw: 20 punktów i zaufanie Lupina.')}{row('dark:ally','Poproś przyjaciela o wstawiennictwo','Zaufanie 8+ · przyjaciel zapłaci za to zaufaniem do Ciebie')}</article>;
 }
 /** Skrót w planie: co i gdzie czeka na gracza. */
 export function SceneList({p,go}:{p:Player;go:(l:Location)=>void}){

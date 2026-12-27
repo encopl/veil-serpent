@@ -1,6 +1,6 @@
 import {SPELLS,type SpellId} from './data';
 import {CONTROL,STATUS,applyStatus,cure,tick,validateStatuses,type Status,type Statuses} from './combatEffects';
-import {ENEMIES,INTENTS,SPELL_TAG,type EnemyId,type Intent} from './enemies';
+import {ENEMIES,INTENTS,OLD_HITS,SPELL_TAG,type EnemyId,type Intent} from './enemies';
 import {chooseIntent,forbidden} from './enemyAI';
 import {hash} from './hash';
 import {rivalOf} from './duelStyles';
@@ -40,8 +40,12 @@ export const threat=(p:Player)=>clamp(p.level-2,0,THREAT_CAP[yearOf(p)]);
 const SHADES:readonly EnemyId[]=['shadow','echo'];
 /** Istoty, które ranią prawdziwe światło. */
 const DARK:readonly EnemyId[]=['shadow','echo','voldemort'];
+/** Od 1.6.0 cecha powyżej progu wzmacnia czary o 40% punktu, więc i zdrowie przeciwnika po szóstym stopniu rośnie wolniej (dawniej stale 15%). */
+const KNEE=8,SLOPE=.4;
+export const growth=(t:number)=>1+.15*Math.min(t,6)+.05*Math.max(0,t-6);
+export const effective=(v:number)=>v<=KNEE?v:Math.floor(KNEE+(v-KNEE)*SLOPE);
 export function beginCombat(q:Player,kind:EnemyId,encounter?:string){
- const e=ENEMIES[kind],ways=kind==='voldemort'?questRecord(q,'ch13')?.ending:undefined,base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(1+.15*threat(q))),first=hasInitiative(q,kind),ready=takeReady(q);
+ const e=ENEMIES[kind],ways=kind==='voldemort'?questRecord(q,'ch13')?.ending:undefined,base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*growth(threat(q))),first=hasInitiative(q,kind),ready=takeReady(q);
  q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'||ways==='council'?{carry:(ready==='vigor'?10:0)+(ways==='council'?12:0)}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))*(ways==='hunt'?.4:1)),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],rules:2,tally:{n:{}},trail:[],...(encounter?{encounter}:{})};if(tires(q.combat))q.combat.breath=MAX_BREATH;
 }
 export function startCombat(p:Player,kind:EnemyId):Player{
@@ -94,7 +98,7 @@ export const momentum=(c:Combat)=>clamp(Math.floor((c.turn-9)/2),0,15);
 /** Siła zapowiedzianego ruchu przed osłoną i unikiem. */
 export function incoming(p:Player,c=p.combat){
  if(!c||forbidden(c,c.intent))return 0;const e=ENEMIES[c.kind],s=c.foe??{};
- const up=(c.power??0)+momentum(c)+(c.kind==='voldemort'&&sentinelPhase(c)===2?4:0);let hit={strike:e.strike+up,charge:e.charge+up,guard:2,counter:0,curse:3,mend:0,rest:0,close:Math.floor(e.strike/2)}[c.intent];
+ const up=(c.power??0)+momentum(c)+(c.kind==='voldemort'&&sentinelPhase(c)===2?4:0);const [strike,charge]=c.rules!==2&&OLD_HITS[c.kind]||[e.strike,e.charge];let hit={strike:strike+up,charge:charge+up,guard:2,counter:0,curse:3,mend:0,rest:0,close:Math.floor(strike/2)}[c.intent];
  if(c.far&&c.intent!=='close')hit=e.melee?0:hit*.8;
  if(s.root)hit*=.6;if(s.disarm)hit*=.4;if(s.confuse)hit*=.5;if(s.slow)hit*=.75;
  if(hasTalent(p,'first-move')&&!c.hits)hit*=.5;if(c.dread)hit*=.5;return Math.floor(hit);
@@ -171,7 +175,7 @@ function hurt(c:Combat,n:number){
  const floor=BOSSES.includes(c.kind)?(c.hp>step1(c)?step1(c):c.hp>step2(c)?step2(c):0):0;c.hp=clamp(c.hp-n,floor,c.max);
 }
 function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=>boolean,say:(t:string)=>void){
- const has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,at=q.attrs,need=focusNeed(q,a),thin=need>c.focus!;
+ const has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,at=c.rules===2?Object.fromEntries(Object.entries(q.attrs).map(([k,v])=>[k,effective(v)])) as Player['attrs']:q.attrs,need=focusNeed(q,a),thin=need>c.focus!;
  const cost=spellCost(q,a),missing=Math.max(0,cost-q.mana);q.mana=Math.max(0,q.mana-cost);if(missing){q.hp-=missing*2;say('Płacisz krwią: '+missing*2+' PŻ.')}
  if(has('synthesis')&&!once.includes('synthesis'))once.push('synthesis');
  const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,lord=c.kind==='voldemort'?sentinelPhase(c):-1,wait=expected(c,a),foreseen=adapted(c,a);if(q.spells[a]!==undefined)q.spells[a]=clamp(q.spells[a]+6,0,100);
