@@ -17,7 +17,7 @@ export const LIMITS={title:40,choice:45,desc:60,text:[200,600],result:[100,350]}
 /** Najwięcej punktów domu, jakie może dać jedna droga przez quest. */
 export const MAX_PATH_POINTS=10,CHAPTER_POINTS=15;
 const DATA_KEYS={quest:['id','title','size','giver','summary','start','first','entries','steps','endings','notes'],step:['id','location','title','monthFrom','text','variants','choices'],choice:['title','desc','result','next','fight','need','spell','potion','effects'],ending:['id','title','text','effects']};
-const CONDITION_KEYS=['stageMin','year','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','trip','rel','relMax','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust'];
+const CONDITION_KEYS=['stageMin','year','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','trip','rel','relMax','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust','legacy'];
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
 /** Questy z 0.5.0 rozbudowane w 0.7.0. Obowiązują je te same wymagania co questy z 0.6.0. */
@@ -27,11 +27,11 @@ export const EXTENDED:readonly string[]=[
  'wound','seed','recipe','flitwick','transfiguration','diagnosis','repair','margin','creature','plants',
  'prank','rat','book','shoes','dobby','surname','sealed','shared','kept','reputation',
 ];
-export const isStrict=(id:string)=>/^(v\d+-|y[2-6]-|ch\d+$)/.test(id)||EXTENDED.includes(id);
+export const isStrict=(id:string)=>/^(v\d+-|y[2-7]-|ch\d+$)/.test(id)||EXTENDED.includes(id);
 /** Najkrótsza i najdłuższa dozwolona droga w scenach. */
 export const PATH_SCENES={short:[1,2],medium:[3,4],long:[5,7],chapter:[5,10]} as const;
 export function questProblems(quests:readonly Quest[]):string[]{
- const out:string[]=[];let year:1|2|3|4|5|6=1;const byId=new Map(quests.map(q=>[q.id,q])),made=new Map<string,string>(),used=new Set<string>();
+ const out:string[]=[];let year:1|2|3|4|5|6|7=1;const byId=new Map(quests.map(q=>[q.id,q])),made=new Map<string,string>(),used=new Set<string>();
  const say=(at:string,text:string)=>void out.push(at+': '+text);
  const extra=(at:string,o:unknown,keys:readonly string[])=>{if(!obj(o)){say(at,'to nie jest obiekt');return false}for(const k of Object.keys(o))if(!keys.includes(k))say(at,'nieznane pole '+k);return true};
  const scale=(at:string,name:string,v:unknown,ids:readonly string[],min:number,max:number)=>{if(v===undefined)return;if(!obj(v)||!Object.keys(v).length){say(at,name+' musi zawierać progi');return}for(const [k,n] of Object.entries(v)){if(!ids.includes(k))say(at,name+': nieznany identyfikator '+k);if(!int(n,min,max))say(at,name+'.'+k+' poza zakresem '+min+'..'+max)}};
@@ -39,7 +39,8 @@ export function questProblems(quests:readonly Quest[]):string[]{
  const flags=(at:string,name:string,v:unknown)=>{if(v===undefined)return;if(!Array.isArray(v)||!v.length){say(at,name+' musi być niepustą listą');return}for(const f of v){if(typeof f!=='string'){say(at,name+': flaga musi być tekstem');continue}if(f.startsWith('q-'))used.add(f);else if(!(STORY_FLAGS as readonly string[]).includes(f))say(at,'nieznana flaga '+f)}};
  function condition(at:string,c:Condition){
   if(!extra(at,c,CONDITION_KEYS))return;
-  if(c.year!==undefined&&c.year!==2&&c.year!==3&&c.year!==4&&c.year!==5&&c.year!==6)say(at,'nieznany rok');if(c.stageMin!==undefined&&!int(c.stageMin,0,10))say(at,'stageMin poza zakresem 0..10');if(c.monthFrom!==undefined&&!int(c.monthFrom,0,9))say(at,'monthFrom poza rokiem szkolnym 0..9');
+  if(c.year!==undefined&&c.year!==2&&c.year!==3&&c.year!==4&&c.year!==5&&c.year!==6&&c.year!==7)say(at,'nieznany rok');if(c.stageMin!==undefined&&!int(c.stageMin,0,10))say(at,'stageMin poza zakresem 0..10');if(c.monthFrom!==undefined&&!int(c.monthFrom,0,9))say(at,'monthFrom poza rokiem szkolnym 0..9');
+  if(c.legacy!==undefined){if(!extra(at,c.legacy,['allies','might','shadow','shadowMax']))return;const l=c.legacy;if(![[l.allies,12],[l.might,100],[l.shadow,14],[l.shadowMax,14]].every(([v,max])=>v===undefined||int(v,0,max!)))say(at,'legacy poza zakresem')}
   if(c.suspicionMin!==undefined&&!int(c.suspicionMin,0,30))say(at,'suspicionMin poza zakresem');if(c.levelMin!==undefined&&!int(c.levelMin,1,12))say(at,'levelMin poza zakresem 1..12');
   if(c.house!==undefined&&(!Array.isArray(c.house)||!c.house.length||c.house.some(h=>!Object.hasOwn(HOUSES,h))))say(at,'nieznany dom');
   flags(at,'flagsAll',c.flagsAll);flags(at,'flagsAny',c.flagsAny);flags(at,'flagsNone',c.flagsNone);
@@ -75,12 +76,12 @@ export function questProblems(quests:readonly Quest[]):string[]{
   for(const s of q.steps){
    const at=q.id+'/'+s.id;extra(at,s,DATA_KEYS.step);if(!Object.hasOwn(LOCATIONS,s.location))say(at,'nieznana lokacja '+s.location);if(s.location==='crypt'&&!((q.start.stageMin??0)>=3))say(at,'krypta wymaga stageMin 3');if(['village','forest','lake'].includes(s.location)&&!((q.start.stageMin??0)>=1))say(at,'miejsce poza zamkiem wymaga stageMin 1');if(s.monthFrom!==undefined&&(year<2||!int(s.monthFrom,q.start.monthFrom??0,9)))say(at,'monthFrom sceny poza rokiem');if(s.location==='village'&&year===1&&!((q.start.monthFrom??0)>=1))say(at,'Hogsmeade wymaga monthFrom 1');
    text(at+' title',s.title,LIMITS.title);text(at+' text',s.text,LIMITS.text[1],LIMITS.text[0]);s.variants?.forEach((v,i)=>{extra(at+' variant '+i,v,['when','text']);condition(at+' variant '+i,v.when);text(at+' variant '+i,v.text,LIMITS.text[1],LIMITS.text[0]);if(strict&&v.text.includes(s.text.slice(0,120)))say(at+' variant '+i,'powtarza tekst sceny zamiast go zastąpić')});
-   if(s.choices.length<2||s.choices.length>(strict?4:5))say(at,'liczba wyborów: '+s.choices.length);if(!s.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.fight))say(at,'brak wyboru bez warunków');
+   if(s.choices.length<2||s.choices.length>(q.size==='chapter'?6:strict?4:5))say(at,'liczba wyborów: '+s.choices.length);if(!s.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.fight))say(at,'brak wyboru bez warunków');
    s.choices.forEach((c,i)=>{const w=at+' wybór '+i;extra(w,c,DATA_KEYS.choice);text(w+' title',c.title,LIMITS.choice);text(w+' desc',c.desc,LIMITS.desc);text(w+' result',c.result,LIMITS.result[1],LIMITS.result[0]);if(c.need)condition(w,c.need);effects(w,q,c.effects);
     if(c.spell!==undefined){if(!Object.hasOwn(SPELLS,c.spell))say(w,'nieznane zaklęcie '+c.spell);else taught(w,c.spell)}
     if(c.potion!==undefined){if(!Object.hasOwn(POTIONS,c.potion))say(w,'nieznany eliksir '+c.potion);if(c.spell)say(w,'zaklęcie i eliksir w jednym wyborze')}
     if(!!c.next===!!c.fight)say(w,'potrzebne jest dokładnie jedno z pól next i fight');if(c.next!==undefined)known(w,c.next);
-    if(c.fight){extra(w+' fight',c.fight,['enemy','win','lose']);if(!Object.hasOwn(ENEMIES,c.fight.enemy)||ENEMIES[c.fight.enemy].tier===3)say(w,'niedozwolony przeciwnik '+c.fight.enemy);known(w,c.fight.win);known(w,c.fight.lose);if(strict&&c.fight.win===c.fight.lose)say(w,'porażka prowadzi tam, gdzie wygrana')}});
+    if(c.fight){extra(w+' fight',c.fight,['enemy','win','lose']);if(!Object.hasOwn(ENEMIES,c.fight.enemy)||(ENEMIES[c.fight.enemy].tier===3&&!(c.fight.enemy==='voldemort'&&q.id==='ch14')))say(w,'niedozwolony przeciwnik '+c.fight.enemy);known(w,c.fight.win);known(w,c.fight.lose);if(strict&&c.fight.win===c.fight.lose)say(w,'porażka prowadzi tam, gdzie wygrana')}});
   }
   for(const e of q.endings){extra(q.id+'/'+e.id,e,DATA_KEYS.ending);text(q.id+'/'+e.id+' title',e.title,LIMITS.title);text(q.id+'/'+e.id+' text',e.text,LIMITS.result[1],LIMITS.result[0]);effects(q.id+'/'+e.id,q,e.effects)}
   // Pętle, osiągalność, długość drogi i suma punktów.

@@ -1,30 +1,34 @@
 import React,{useState} from 'react';
 import {SPELLS,type SpellId} from './data';
-import {DODGE_COST,MAX_FOCUS,incoming,momentum,moveBlocked,sentinelAspect,sentinelPhase,spellCost,guided,usableSpells,type BattleAction} from './combat';
+import {DODGE_COST,MAX_FOCUS,incoming,momentum,rally,moveBlocked,sentinelAspect,sentinelPhase,spellCost,guided,usableSpells,type BattleAction} from './combat';
 import {STATUS,STATUS_IDS,type Statuses} from './combatEffects';
-import {ENEMIES,INTENT_INFO,SENTINEL_PHASES,TAGS} from './enemies';
+import {ENEMIES,INTENT_INFO,SENTINEL_PHASES,TAGS,VOLDEMORT_PHASES} from './enemies';
 import {ENCOUNTERS,ENCOUNTER_IDS,HELP_TIME,HELP_XP,TRAINING,doneEncounter,encounterBlocked,encounterOf} from './encounters';
 import {combatReady,hasTalent} from './talents';
 import {periodsLabel} from './calendar';
 import {NPC_ART,personArt} from './art';
 import type {Player} from './engine';
+import {ALLIES,alliesOf} from './legacy';
+import {questRecord} from './quests';
 const FACES:Partial<Record<string,string>>={duel:NPC_ART.dorian,ginny:personArt('ginny'),cedric:personArt('cedric'),hermione:personArt('hermione'),cho:personArt('cho'),fred:personArt('fred'),harry:personArt('harry'),ron:personArt('ron'),luna:personArt('luna'),neville:NPC_ART.mira,lupin:NPC_ART.warden,percy:personArt('percy'),malfoy:NPC_ART.dorian,mcgonagall:personArt('wray'),flitwick:personArt('marrin'),hagrid:personArt('hagrid'),sprout:personArt('brant'),snape:personArt('crewe'),dumbledore:personArt('dumbledore')};
-const GLYPH:Record<string,string>={duel:'⚔',cato:'⚔',linnea:'◇',perrin:'∞',armour:'♜',shadow:'◈',boggart:'☁',snare:'❦',books:'▤',acromantula:'✳',echo:'≋',sentinel:'♜'};
+const GLYPH:Record<string,string>={duel:'⚔',cato:'⚔',linnea:'◇',perrin:'∞',armour:'♜',shadow:'◈',boggart:'☁',snare:'❦',books:'▤',acromantula:'✳',echo:'≋',sentinel:'♜',tonks:'✺',bill:'✠',moody:'◉',mirror:'◫',voldemort:'☽'};
+/** Kolejność: co drugą turę, co trzecią, co drugą po dwie osoby. */
+const HELP=['Co drugą turę ktoś z nich wkracza.','Co trzecią turę ktoś z nich wkracza.','Co drugą turę wkraczają dwie osoby naraz.'];
 const GROUPS=[['Ofensywa','Magia zakazana'],['Kontrola'],['Obrona','Leczenie','Użytkowe']] as const,GROUP_NAMES=['Atak','Kontrola','Obrona i wsparcie'];
 function Effects({of,side}:{of:Statuses|undefined;side:'foe'|'me'}){
  const list=STATUS_IDS.filter(s=>of?.[s]);if(!list.length)return null;
  return <ul className={'effects '+side}>{list.map(s=><li key={s}><b>{STATUS[s].icon} {STATUS[s].name}</b><span>{of![s]}</span><small>{STATUS[s][side]}{side==='me'&&s!=='steady'&&' '+STATUS[s].cure}</small></li>)}</ul>;
 }
 export function DuelScreen({p,cast}:{p:Player;cast:(a:BattleAction)=>void}){
- const [help,setHelp]=useState(false);const c=p.combat;if(!c)return null;const e=ENEMIES[c.kind],hide=c.hidden||c.me?.confuse,intent=INTENT_INFO[c.intent],phase=c.kind==='sentinel'?SENTINEL_PHASES[sentinelPhase(c)]:null,speed=momentum(c);
+ const [help,setHelp]=useState(false);const c=p.combat;if(!c)return null;const e=ENEMIES[c.kind],hide=(c.hidden||c.me?.confuse),intent=INTENT_INFO[c.intent],phase=c.kind==='sentinel'?SENTINEL_PHASES[sentinelPhase(c)]:c.kind==='voldemort'?VOLDEMORT_PHASES[sentinelPhase(c)]:null,seer=hasTalent(p,'insight')||(c.kind==='voldemort'&&questRecord(p,'ch13')?.ending==='pact'),speed=momentum(c);
  const Move=({a,title,desc,cost}:{a:BattleAction;title:string;desc:string;cost?:string})=>{const why=moveBlocked(p,a);return <button className="move" disabled={why!==null} onClick={()=>cast(a)}><b>{title}</b><em>{cost}</em>{(help||why)&&<small className={why?'why':''}>{why??desc}</small>}</button>};
  const spells=usableSpells(p).filter(k=>combatReady(p,k)&&(k!=='riddikulus'||c.kind==='boggart'));
  return <><div className="foe"><div className="foe-face" aria-hidden="true">{FACES[c.kind]?<img src={FACES[c.kind]} alt=""/>:GLYPH[c.kind]}</div><div><span className="eyebrow">{['TRENING','NIEBEZPIECZEŃSTWO','BOSS'][e.tier-1]} · TURA {c.turn}</span><h2>{e.name}</h2></div></div>
   <div className="meter"><div><span>Zdrowie przeciwnika</span><b>{c.hp}/{c.max}</b></div><div className="track"><i style={{width:100*c.hp/c.max+'%',background:'#c88278'}}/></div></div>
   {!!c.shell&&<p className="shell">◆ Powłoka: {c.shell}</p>}
   {phase&&<div className="phase"><b>{phase.name}{phase.name==='Żar i Szron'&&' · teraz '+sentinelAspect(c)}</b><small>{phase.tip}</small></div>}
-  <div className={'intent '+(hide?'':c.intent)}><small>Następny ruch</small><b>{hide?'Nieznany':intent.name}{!hide&&hasTalent(p,'insight')&&' · siła '+incoming(p)}</b><small>{hide?(c.hidden?'Przeciwnik przejął inicjatywę. Osłona lub unik to bezpieczny wybór.':'Dezorientacja ukrywa zamiary.'):intent.tip}</small></div>
-  <Effects of={c.foe} side="foe"/>{hasTalent(p,'insight')&&<p className="muted small">Słabości: {e.weak.map(t=>TAGS[t]).join(', ')||'brak'} · Odporności: {e.resist.map(t=>TAGS[t]).join(', ')||'brak'}</p>}
+  <div className={'intent '+(hide?'':c.intent)}><small>Następny ruch</small><b>{hide?'Nieznany':intent.name}{!hide&&seer&&' · siła '+incoming(p)}</b><small>{hide?(c.hidden?'Przeciwnik przejął inicjatywę. Osłona lub unik to bezpieczny wybór.':'Dezorientacja ukrywa zamiary.'):intent.tip}</small></div>
+  <Effects of={c.foe} side="foe"/>{c.kind==='voldemort'&&<p className="muted small">{alliesOf(p).length?'Obok Ciebie: '+alliesOf(p).map(a=>ALLIES[a].name).join(', ')+'. '+HELP[rally(alliesOf(p).length).every-2+(rally(alliesOf(p).length).at>1?2:0)]:'Nikt nie stoi obok Ciebie.'}</p>}{seer&&<p className="muted small">Słabości: {e.weak.map(t=>TAGS[t]).join(', ')||'brak'} · Odporności: {e.resist.map(t=>TAGS[t]).join(', ')||'brak'}</p>}
   <div className="stance"><span>Koncentracja <b aria-label={(c.focus??0)+' z '+MAX_FOCUS}>{'●'.repeat(c.focus??0)}{'○'.repeat(MAX_FOCUS-(c.focus??0))}</b></span><span>{c.far?'Na dystans':'W zwarciu'}</span></div>
   {spells.some(k=>guided(p,k))&&<p className="muted small">Nauczyciel czuwa: {spells.filter(k=>guided(p,k)).map(k=>SPELLS[k].name).join(' i ')} działa tu mimo braku opanowania. Poza nadzorem najpierw trzeba je poznać.</p>}
   {speed>0&&<p className="warning small">Przeciwnik nabiera rozpędu: +{speed} do ataków.</p>}

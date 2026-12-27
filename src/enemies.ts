@@ -2,14 +2,14 @@ import type {Status} from './combatEffects';
 import type {SpellId} from './data';
 export type Tag='impact'|'fire'|'water'|'ice'|'cut'|'mind'|'dark'|'charm';
 export const TAGS:Record<Tag,string>={impact:'uderzenie',fire:'ogień',water:'woda',ice:'lód',cut:'cięcie',mind:'umysł',dark:'klątwy',charm:'uroki'};
-export const SPELL_TAG:Partial<Record<SpellId,Tag>>={spark:'impact',bind:'charm',silence:'mind',dispel:'charm',flame:'fire',levitate:'impact',veil:'dark',accio:'charm',petrify:'charm',impede:'charm',confundo:'mind',reducto:'impact',diffindo:'cut',aguamenti:'water',glacius:'ice',tickle:'charm',expulso:'impact',flagrate:'fire',riddikulus:'charm',depulso:'impact',relashio:'charm',incarcerous:'charm',avis:'charm',bombarda:'impact',oppugno:'charm',piertotum:'impact',descendo:'impact',confringo:'fire',evanesco:'charm',arresto:'charm',immobulus:'charm',defodio:'cut'};
+export const SPELL_TAG:Partial<Record<SpellId,Tag>>={spark:'impact',bind:'charm',silence:'mind',dispel:'charm',flame:'fire',levitate:'impact',veil:'dark',accio:'charm',petrify:'charm',impede:'charm',confundo:'mind',reducto:'impact',diffindo:'cut',aguamenti:'water',glacius:'ice',tickle:'charm',expulso:'impact',flagrate:'fire',riddikulus:'charm',depulso:'impact',relashio:'charm',incarcerous:'charm',avis:'charm',bombarda:'impact',oppugno:'charm',piertotum:'impact',descendo:'impact',confringo:'fire',evanesco:'charm',arresto:'charm',immobulus:'charm',defodio:'cut',ventus:'impact',everte:'impact',solem:'fire',baubillious:'fire'};
 export const INTENTS=['strike','charge','guard','counter','curse','mend','close'] as const;
 export type Intent=typeof INTENTS[number];
 export const INTENT_INFO:Record<Intent,{name:string;tip:string}>={
  strike:{name:'Szybki atak',tip:'Unik omija go w całości.'},charge:{name:'Potężny impuls',tip:'Przerwij go, osłoń się albo zmniejsz unikiem o połowę.'},guard:{name:'Osłona',tip:'Zatrzymuje połowę obrażeń. Przebija ją Finite Incantatem i Reducto.'},
  counter:{name:'Kontrzaklęcie',tip:'Odbije zaklęcie ofensywne. Wykorzystaj turę na coś innego.'},curse:{name:'Urok',tip:'Nałoży efekt. Pomaga osłona, unik lub przerwanie.'},mend:{name:'Leczenie',tip:'Odzyska zdrowie, jeśli mu nie przerwiesz.'},close:{name:'Skraca dystans',tip:'Zaraz będzie w zwarciu. Impedimenta go zatrzyma.'}
 };
-export const ENEMY_IDS=['duel','cato','linnea','perrin','armour','shadow','boggart','snare','books','acromantula','echo','sentinel','ginny','cedric','hermione','cho','fred','harry','ron','luna','neville','lupin','percy','malfoy','mcgonagall','flitwick','hagrid','sprout','snape','dumbledore'] as const;
+export const ENEMY_IDS=['duel','cato','linnea','perrin','armour','shadow','boggart','snare','books','acromantula','echo','sentinel','ginny','cedric','hermione','cho','fred','harry','ron','luna','neville','lupin','percy','malfoy','mcgonagall','flitwick','hagrid','sprout','snape','dumbledore','tonks','bill','moody','mirror','voldemort'] as const;
 export type EnemyId=typeof ENEMY_IDS[number];
 export type Enemy={
  name:string;tier:1|2|3;desc:string;opening:string;hp:number;strike:number;charge:number;speed:number;
@@ -53,6 +53,11 @@ export const ENEMIES:Record<EnemyId,Enemy>={
  sprout:{name:'Profesor Sprout',tier:1,desc:'Cierpliwa jak ziemia. Goi się szybciej, niż myślisz, i plącze Ci nogi pnączami.',opening:'Sprout wbija łopatkę w bruk. „No, to siejemy!”',hp:60,strike:9,charge:14,speed:9,wits:2,moves:{strike:4,charge:2,guard:2,curse:2,mend:1},first:'curse',curse:'root',weak:['fire','ice'],resist:['water'],immune:['root']},
  snape:{name:'Profesor Snape',tier:1,desc:'Nie marnuje ani ruchu, ani słowa. Odpowiada dokładnie na to, co zrobisz.',opening:'Snape odkłada pelerynę. „Proszę mnie czymś zaskoczyć. Czekam od pierwszej klasy”.',hp:60,strike:9,charge:15,speed:12,wits:3,moves:{strike:3,charge:3,counter:3,curse:2},first:'counter',curse:'silence',weak:['impact','charm'],resist:['dark','mind'],immune:['confuse']},
  dumbledore:{name:'Profesor Dumbledore',tier:1,desc:'Bawi się znakomicie. W przerwach między zaklęciami częstuje publiczność dropsami.',opening:'Dumbledore zdejmuje kapelusz i kłania się pierwszy. „Od czterdziestu lat nikt mnie nie zaprosił”.',hp:62,strike:9,charge:14,speed:12,wits:2,moves:{strike:4,charge:2,counter:2,guard:2,curse:1},first:'guard',curse:'unfocus',weak:['cut','impact'],resist:['fire'],immune:['stun']},
+ tonks:{name:'Nimfadora Tonks',tier:1,desc:'Aurorka na przepustce. Potyka się o własny płaszcz i trafia z podłogi.',opening:'Tonks zmienia włosy na barwy Twojego domu. „Żeby było sprawiedliwie”.',hp:70,strike:10,charge:16,speed:13,wits:2,moves:{strike:4,charge:3,counter:2,curse:2},first:'strike',curse:'confuse',weak:['ice','mind'],resist:['fire'],immune:['confuse']},
+ bill:{name:'Bill Weasley',tier:1,desc:'Łamacz klątw. Rozbiera Twoje zaklęcia na części, zanim dolecą.',opening:'Bill zawija rękawy. „Mama kazała nie oszczędzać. Ciebie”.',hp:74,shell:6,strike:10,charge:16,speed:12,wits:2,moves:{strike:3,charge:3,guard:2,curse:3},first:'curse',curse:'unfocus',weak:['impact','water'],resist:['fire','dark'],immune:['slow']},
+ moody:{name:'Alastor Moody',tier:1,desc:'Stała czujność. Widzi Twój następny ruch, bo ma do tego osobne oko.',opening:'Moody nie kłania się. „Ukłon to moment, w którym nie patrzysz!”',hp:78,strike:11,charge:16,speed:14,wits:3,moves:{strike:4,charge:3,counter:3,curse:1},first:'charge',curse:'disarm',weak:['ice','cut'],resist:['mind','dark'],immune:['confuse','unfocus']},
+ mirror:{name:'Twoje odbicie',tier:1,desc:'Lustro ze starej sali pojedynków. Zna wszystkie Twoje ruchy, bo to Twoje ruchy.',opening:'Odbicie kłania się w tej samej chwili co Ty. Potem uśmiecha się pierwsze.',hp:80,strike:11,charge:16,speed:13,wits:3,moves:{strike:3,charge:3,counter:3,guard:2,mend:1},first:'counter',weak:['impact'],resist:['charm'],immune:['silence','unfocus']},
+ voldemort:{name:'Lord Voldemort',tier:3,desc:'Trzy oblicza: Cudze Głosy, Skradzione Imiona i Tom. Każde wymaga czegoś innego.',opening:'„Siedem lat”, mówi cicho. „Czekam na Ciebie od pierwszego”.',hp:105,shell:14,strike:16,charge:24,speed:14,wits:2,moves:{strike:4,charge:3,counter:1,curse:3},first:'curse',curse:'silence',weak:[],resist:['dark'],immune:['disarm','confuse','silence','stun']},
  sentinel:{name:'Strażnik Drugiej Pieczęci',tier:3,desc:'Trzy oblicza: Kamień, Zwierciadło, Żar i Szron. Każde wymaga innej odpowiedzi.',opening:'Posąg otwiera oczy. „Kto pyta, ten odpowiada”.',hp:45,shell:12,strike:9,charge:14,speed:6,wits:2,moves:{strike:4,charge:3,guard:1,curse:2},first:'strike',curse:'slow',weak:[],resist:['mind'],immune:['disarm','confuse']}
 };
 /** Oblicza bossa wynikają z jego zdrowia. */
@@ -60,4 +65,10 @@ export const SENTINEL_PHASES=[
  {name:'Kamień',tip:'Rozbij kamienną powłokę. Finite Incantatem, Reducto i Expulso działają na nią w pełni, reszta w jednej czwartej.'},
  {name:'Zwierciadło',tip:'Odbija każde zaklęcie ofensywne użyte w dwóch poprzednich ruchach. Zmieniaj czary.'},
  {name:'Żar i Szron',tip:'Co turę zmienia naturę. Na Żar działa woda i lód, na Szron ogień. Reszta działa w połowie.'}
+] as const;
+/** Oblicza Voldemorta, na tej samej zasadzie. */
+export const VOLDEMORT_PHASES=[
+ {name:'Cudze Głosy',tip:'Osłania go wszystko, czego inni bali się powiedzieć. Rozbij pancerz: Finite Incantatem, Reducto i Expulso działają w pełni, reszta w połowie.'},
+ {name:'Skradzione Imiona',tip:'Zna każde zaklęcie, które już słyszał. Czar użyty w trzech ostatnich ruchach działa w jednej trzeciej.'},
+ {name:'Tom',tip:'Boi się, więc bije mocniej. Ale nic go już nie chroni: Twoje ciosy też są mocniejsze.'}
 ] as const;

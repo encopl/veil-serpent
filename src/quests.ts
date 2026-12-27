@@ -10,6 +10,7 @@ import {ensureSchool,progress} from './education';
 import {ENEMIES,type EnemyId} from './enemies';
 import {armed} from './encounters';
 import {busy,clamp,flag,moral,note,step as pass,xp,type Player,type Relation} from './engine';
+import {legacyNeeds,type Legacy} from './legacy';
 import {MENTORS,addTrust,mentorTrust,type MentorId} from './mentors';
 import type {PersonId} from './people';
 import {changeRelation,nameOf,relationOf,type Acquaintance} from './social';
@@ -17,9 +18,9 @@ import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
 import {TALENTS,hasTalent,type TalentId} from './talents';
 import type {TripId} from './trips';
 /** Rozwój postaci: gracz widzi te progi, dlatego niespełniona opcja jest pokazana razem z powodem. */
-export type Growth={attr?:Partial<Record<Attribute,number>>;levelMin?:number;lessons?:Partial<Record<SubjectId,number>>;knowledge?:Partial<Record<SubjectId,number>>;practice?:Partial<Record<SubjectId,number>>;/** Wymaga znajomości czaru, także przy progu 0. */mastery?:Partial<Record<SpellId,number>>;talent?:TalentId;affinity?:Partial<Record<SpecId,number>>;mentorTrust?:Partial<Record<MentorId,number>>};
+export type Growth={/** Od 1.5.0: suma wyborów z siedmiu lat, liczona w legacy.ts. */legacy?:Legacy;attr?:Partial<Record<Attribute,number>>;levelMin?:number;lessons?:Partial<Record<SubjectId,number>>;knowledge?:Partial<Record<SubjectId,number>>;practice?:Partial<Record<SubjectId,number>>;/** Wymaga znajomości czaru, także przy progu 0. */mastery?:Partial<Record<SpellId,number>>;talent?:TalentId;affinity?:Partial<Record<SpecId,number>>;mentorTrust?:Partial<Record<MentorId,number>>};
 /** Wszystkie pola naraz (AND). Alternatywy zapisuje `any`. */
-export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;/** Rok, do którego należy `monthFrom`, a w `start` także cały quest. Brak oznacza pierwszy. */year?:2|3|4|5|6;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};/** Pamiątka: wyjazd zakończony w ten sposób. */trip?:{id:string;end:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
+export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;/** Rok, do którego należy `monthFrom`, a w `start` także cały quest. Brak oznacza pierwszy. */year?:2|3|4|5|6|7;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};/** Pamiątka: wyjazd zakończony w ten sposób. */trip?:{id:string;end:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;any?:readonly Condition[]};
 export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Acquaintance,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>;/** Od 1.0.0: ślad na różdżce. Nikt go nie zauważa od razu. */trace?:number};
 export type QuestChoice={title:string;desc:string;result:string;next?:string;fight?:{enemy:EnemyId;win:string;lose:string};need?:Condition;spell?:SpellId;/** Od 0.8.0: zużywa jedną porcję. */potion?:PotionId;effects?:QuestEffects};
 export type QuestStep={id:string;location:Location;title:string;/** Od 1.0.0: miesiąc roku questa, w którym scena się zaczyna. */monthFrom?:number;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
@@ -42,6 +43,7 @@ const each=<K extends string>(r:Partial<Record<K,number>>|undefined)=>Object.ent
 /** Progi rozwoju z warunku, gotowe do pokazania graczowi. Wyłącznie odczyt istniejącego stanu. */
 function growth(p:Player,c:Growth):{ok:boolean;text:string}[]{
  const out:{ok:boolean;text:string}[]=[],need=(ok:boolean,text:string)=>void out.push({ok,text});
+ if(c.legacy)out.push(...legacyNeeds(p,c.legacy));
  for(const [k,n] of each(c.attr))need(p.attrs[k]>=n,ATTRS[k]+' '+n);
  if(c.levelMin!==undefined)need(p.level>=c.levelMin,'poziom '+c.levelMin);
  for(const [k,n] of each(c.lessons))need(progress(p,k).lessons>=n,'lekcje: '+SUBJECTS[k].name+' '+n);

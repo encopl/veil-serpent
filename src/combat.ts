@@ -4,10 +4,11 @@ import {ENEMIES,INTENTS,SPELL_TAG,type EnemyId,type Intent} from './enemies';
 import {chooseIntent,forbidden,hash} from './enemyAI';
 import {encounterEnemy,encounterWon} from './encounters';
 import {SUPERVISED} from './spellcraft';
-import {questFightDone} from './quests';
+import {questFightDone,questRecord} from './quests';
 import {darkUsed} from './darkArts';
 import {busy,clamp,flag,maxHP,maxMana,moral,note,rel,settle,step,type Player} from './engine';
 import {takeReady,wears} from './craft';
+import {ALLIES,alliesOf,shadowOf} from './legacy';
 import {yearOf,type SchoolYear} from './year';
 import {combatReady,hasTalent,mendPower} from './talents';
 export type {Intent} from './enemies';
@@ -23,15 +24,17 @@ export type BattleAction=SpellId|typeof MOVES[number];
 export const MAX_FOCUS=3,DODGE_COST=3;
 export const initiative=(p:Player)=>p.attrs.perception+p.attrs.control;
 export const hasInitiative=(p:Player,kind:EnemyId)=>hasTalent(p,'first-move')||initiative(p)>=ENEMIES[kind].speed;
-/** Rozpoczyna walkę bez sprawdzania miejsca. Warunki dostępu należą do encounters.ts. */
+/** Rozpoczyna walkę bez sprawdzania miejsca. Warunki dostępu należą do encounters.ts. W finale liczy się droga z rozdziału XIII: łowy kruszą pancerz, Rada osłania pierwszą turę, pakt odsłania zamiary. */
 /** Przeciwnicy rosną z poziomem postaci od poziomu 3, żeby trening i spotkania nie traciły sensu. */
-const THREAT_CAP:Record<SchoolYear,number>={1:8,2:12,3:16,4:20,5:24,6:28};
+const THREAT_CAP:Record<SchoolYear,number>={1:8,2:12,3:16,4:20,5:24,6:28,7:28};
 export const threat=(p:Player)=>clamp(p.level-2,0,THREAT_CAP[yearOf(p)]);
 /** Cienie i echa: jedyne istoty, które Patronus rani. */
 const SHADES:readonly EnemyId[]=['shadow','echo'];
+/** Istoty, które ranią prawdziwe światło. */
+const DARK:readonly EnemyId[]=['shadow','echo','voldemort'];
 export function beginCombat(q:Player,kind:EnemyId,encounter?:string){
- const e=ENEMIES[kind],base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(1+.15*threat(q))),first=hasInitiative(q,kind),ready=takeReady(q);
- q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'?{carry:10}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],...(encounter?{encounter}:{})};
+ const e=ENEMIES[kind],ways=kind==='voldemort'?questRecord(q,'ch13')?.ending:undefined,base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(1+.15*threat(q))),first=hasInitiative(q,kind),ready=takeReady(q);
+ q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'||ways==='council'?{carry:(ready==='vigor'?10:0)+(ways==='council'?12:0)}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))*(ways==='hunt'?.4:1)),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],...(encounter?{encounter}:{})};
 }
 export function startCombat(p:Player,kind:EnemyId):Player{
  if(busy(p)||p.hp<1||!encounterEnemy(p,kind))return p;
@@ -39,6 +42,9 @@ export function startCombat(p:Player,kind:EnemyId):Player{
 }
 const step1=(c:Combat)=>Math.round(c.max*2/3),step2=(c:Combat)=>Math.round(c.max/3);
 export function sentinelPhase(c:Combat){return c.hp>step1(c)?0:c.hp>step2(c)?1:2}
+/** Przeciwnicy o trzech obliczach. Żadnego nie da się przeskoczyć jednym ciosem. */
+const BOSSES:readonly EnemyId[]=['sentinel','voldemort'];
+export const bossPhase=(c:Combat)=>BOSSES.includes(c.kind)?sentinelPhase(c):-1;
 export const sentinelAspect=(c:Combat)=>c.turn%2?'Żar':'Szron';
 export function spellCost(p:Player,k:SpellId){
  if(p.combat&&hasTalent(p,'synthesis')&&!p.combat.once?.includes('synthesis'))return 0;
@@ -70,7 +76,7 @@ export const momentum=(c:Combat)=>clamp(Math.floor((c.turn-9)/2),0,15);
 /** Siła zapowiedzianego ruchu przed osłoną i unikiem. */
 export function incoming(p:Player,c=p.combat){
  if(!c||forbidden(c,c.intent))return 0;const e=ENEMIES[c.kind],s=c.foe??{};
- const up=(c.power??0)+momentum(c);let hit={strike:e.strike+up,charge:e.charge+up,guard:2,counter:0,curse:3,mend:0,close:Math.floor(e.strike/2)}[c.intent];
+ const up=(c.power??0)+momentum(c)+(c.kind==='voldemort'&&sentinelPhase(c)===2?4:0);let hit={strike:e.strike+up,charge:e.charge+up,guard:2,counter:0,curse:3,mend:0,close:Math.floor(e.strike/2)}[c.intent];
  if(c.far&&c.intent!=='close')hit=e.melee?0:hit*.8;
  if(s.root)hit*=.6;if(s.disarm)hit*=.4;if(s.confuse)hit*=.5;if(s.slow)hit*=.75;
  if(hasTalent(p,'first-move')&&!c.hits)hit*=.5;if(c.dread)hit*=.5;return Math.floor(hit);
@@ -103,6 +109,7 @@ export function battle(p:Player,a:BattleAction):Player{
  else if(a==='tonic'){const n=has('field-medic')?2:1;q.items.tonic!--;once.push('tonic');q.hp=clamp(q.hp+18*n,0,maxHP(q));q.mana=clamp(q.mana+8*n,0,maxMana(q));say('Wypijasz napój regeneracyjny.')}
  else if(a==='menace'){once.push('menace');turn.broken=true;moral(q,'cruelty',1);if(has('dread'))c.dread=3;say('Twoje słowa mrożą krew w żyłach.')}
  else cast(q,c,a,turn,afflict,say);
+ if(c.kind==='voldemort'&&c.hp>0)assist(q,c,turn,say);
  // Zapowiedziany ruch przepada, jeżeli nałożony efekt go uniemożliwia.
  if(!turn.broken&&forbidden(c,intentBefore)&&!forbidden(p.combat!,intentBefore))turn.broken=true;
  if(turn.broken){if(has('riposte'))q.mana=clamp(q.mana+4,0,maxMana(q));if(has('initiative')&&a!=='menace')c.empowered=true}
@@ -117,16 +124,32 @@ export function battle(p:Player,a:BattleAction):Player{
  if(c.dread&&a!=='menace')c.dread--;
  c.past=[intentBefore,...c.past!].slice(0,3);c.lastMove=a;c.hidden=false;c.turn++;c.intent=chooseIntent(q,c,maxHP(q));c.log=c.log.slice(0,10);return q;
 }
+/** Co ile tur ktoś wkracza i ilu naraz. Im więcej osób przyszło, tym gęściej. */
+export const rally=(allies:number)=>({every:allies<4?3:2,at:allies<9?1:2});
+/** Finał: wkraczają kolejni sojusznicy. Cień odpowiada za tych, którzy nie przyszli. */
+function assist(q:Player,c:Combat,turn:Turn,say:(t:string)=>void){
+ const allies=alliesOf(q),shadow=shadowOf(q).length;
+ if(shadow>=4&&c.turn%3===0){const n=4+shadow*2;hurt(c,n);say('Cień, który Cię zna, uderza razem z Tobą: '+n+'.')}
+ const {every,at}=rally(allies.length),me=c.me!;if(c.turn%every||!allies.length)return;
+ for(let i=0;i<at;i++){const a=ALLIES[allies[((c.turn/every-1)*at+i)%allies.length]];say(a.line);switch(a.aid){
+  case 'heal':q.hp=clamp(q.hp+16,0,maxHP(q));break;
+  case 'shield':turn.shield+=14;break;
+  case 'strike':if(c.shell)c.shell=Math.max(0,c.shell-12);else hurt(c,18);break;
+  case 'focus':c.focus=Math.min(MAX_FOCUS,c.focus!+1);q.mana=clamp(q.mana+10,0,maxMana(q));break;
+  case 'free':cure(me,[...CONTROL,'slow','unfocus']);turn.shield+=8;break;
+  case 'strip':if(c.shell)c.shell=Math.max(0,c.shell-20);else hurt(c,12);break;
+ }}
+}
 type Turn={shield:number;barrier:boolean;dodge:boolean;broken:boolean;reflect:number;freshBurn:boolean;thorns:boolean};
 function hurt(c:Combat,n:number){
  // Boss nie może przeskoczyć oblicza jednym ciosem.
- const floor=c.kind==='sentinel'?(c.hp>step1(c)?step1(c):c.hp>step2(c)?step2(c):0):0;c.hp=clamp(c.hp-n,floor,c.max);
+ const floor=BOSSES.includes(c.kind)?(c.hp>step1(c)?step1(c):c.hp>step2(c)?step2(c):0):0;c.hp=clamp(c.hp-n,floor,c.max);
 }
 function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=>boolean,say:(t:string)=>void){
  const has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,at=q.attrs;
  const cost=spellCost(q,a),missing=Math.max(0,cost-q.mana);q.mana=Math.max(0,q.mana-cost);if(missing){q.hp-=missing*2;say('Płacisz krwią: '+missing*2+' PŻ.')}
  if(has('synthesis')&&!once.includes('synthesis'))once.push('synthesis');
- const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,foreseen=adapted(c,a);if(q.spells[a]!==undefined)q.spells[a]=clamp(q.spells[a]+6,0,100);
+ const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,lord=c.kind==='voldemort'?sentinelPhase(c):-1,foreseen=adapted(c,a);if(q.spells[a]!==undefined)q.spells[a]=clamp(q.spells[a]+6,0,100);
  let damage=0;const effects:[Status,number][]=[];
  switch(a){
  case 'spark':damage=6+at.power+m;if(c.focus===MAX_FOCUS)effects.push(['stun',1]);break;
@@ -174,6 +197,11 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  case 'horribilis':turn.shield+=18+at.resolve+m*2;c.carry=10+m;if(c.intent==='curse')turn.broken=true;break;
  case 'defodio':damage=8+at.control+m;if(shell)damage+=8;if(foe.root)damage+=4;break;
  case 'rennervate':q.hp=clamp(q.hp+Math.floor(mendPower(q)*.6)+2+m,0,maxHP(q));cure(me,[...CONTROL,'slow']);c.focus=Math.min(MAX_FOCUS,c.focus!+1);turn.shield+=4+m;break;
+ case 'ventus':damage=5+at.control+m;c.far=true;if(!guard)effects.push(['unfocus',2]);if(c.intent==='charge')turn.broken=true;break;
+ case 'everte':damage=10+at.power+m;if(!guard&&!shell&&c.focus===MAX_FOCUS)effects.push(['stun',1]);c.far=true;break;
+ case 'solem':damage=11+at.mind+m;if(DARK.includes(c.kind))damage+=7;if(!guard&&!shell)effects.push(['unfocus',1]);break;
+ case 'occlumens':turn.shield+=12+at.mind+m;cure(me,['silence','confuse','unfocus']);c.focus=Math.min(MAX_FOCUS,c.focus!+1);if(c.intent==='curse')turn.broken=true;break;
+ case 'baubillious':damage=16+at.power+m;if(foe.wet)damage+=8;break;
  case 'vulnera':q.hp=clamp(q.hp+mendPower(q)+8+m,0,maxHP(q));delete me.burn;delete me.slow;break;
  }
  if(damage>0){
@@ -181,6 +209,7 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
   if(has('rhythm')&&c.last&&c.last!==a)damage+=3;if(c.empowered){damage*=2;c.empowered=false}if(full){damage*=1.5;c.focus=0;say('Pełna koncentracja!')}
   if(phase===2){const hot=sentinelAspect(c)==='Żar';damage*=(hot?tag==='water'||tag==='ice':tag==='fire')?has('insight')?2.6:2:.5;if(hot&&tag==='water')damage+=4}
   else if(a!=='riddikulus'&&tag){if(e.weak.includes(tag))damage*=has('insight')?1.9:1.5;if(e.resist.includes(tag))damage*=c.kind==='boggart'?.3:.5}
+  if(lord===1&&c.history!.includes(a)){damage*=.34;say('Zna już to zaklęcie na pamięć.')}if(lord===2)damage*=1.25;
   if(foe.wet&&tag==='fire')damage*=.5;if(me.disarm)damage*=.5;if(c.far&&a!=='impede'&&a!=='expulso'&&a!=='depulso')damage*=.8;
   if(guard&&!turn.broken&&!full&&!PIERCE.includes(a))damage*=has('breaker')?.75:.5;
   if(foreseen){damage*=.6;effects.length=0;say(e.name+' przewiduje powtórzony ruch.')}
@@ -188,7 +217,7 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
   if(phase===1&&c.history!.slice(0,2).includes(a)){turn.reflect=Math.min(15,damage);damage=0;effects.length=0;say('Zwierciadło odbija znajome zaklęcie.')}
   else if(c.intent==='counter'&&!turn.broken&&!effects.some(([s])=>['disarm','silence','stun'].includes(s)&&!foe.steady&&!CONTROL.some(k=>foe[k])&&!e.immune.includes(s))){turn.reflect=Math.floor(damage/2);damage=Math.ceil(damage/2);effects.length=0}
   let dealt=damage;
-  if(shell&&damage){const n=phase===0&&!BREAK.includes(a)?Math.max(1,Math.floor(damage*(has('insight')?.6:.25))):damage;c.shell=Math.max(0,shell-n);say(SPELLS[a].name+' • '+Math.min(n,shell)+' w pancerz.'+(c.shell?'':' Powłoka pęka!'));dealt=0}
+  if(shell&&damage){const n=(phase===0||lord===0)&&!BREAK.includes(a)?Math.max(1,Math.floor(damage*(lord===0?.5:has('insight')?.6:.25))):damage;c.shell=Math.max(0,shell-n);say(SPELLS[a].name+' • '+Math.min(n,shell)+' w pancerz.'+(c.shell?'':' Powłoka pęka!'));dealt=0}
   else say(SPELLS[a].name+(damage?' • '+damage+' obrażeń.':'.'));
   const before=c.hp;hurt(c,dealt);if(has('drain'))q.hp=clamp(q.hp+Math.floor((before-c.hp)/4),0,maxHP(q));
   // Nadwyżka po przejściu w następne oblicze nie nakłada efektów na nowe.
@@ -220,7 +249,7 @@ function enemyTurn(q:Player,c:Combat,a:BattleAction,turn:Turn,fresh:Status[],say
 }
 function survive(q:Player,c:Combat,say:(t:string)=>void){if(!hasTalent(q,'unbroken')||c.once!.includes('unbroken'))return false;c.once!.push('unbroken');q.hp=1;say('Nie padasz. Jeszcze nie teraz.');return true}
 function lose(p:Player,q:Player){
- note(q,'Porażka. Nauczyciele sprowadzili Cię do komnaty.');q.location='dorm';q.hp=Math.ceil(maxHP(q)/2);q.mana=Math.max(q.mana,Math.ceil(maxMana(q)/2));questFightDone(q,q.combat?.encounter,false);q.combat=null;step(q);return settle(p,q);
+ if(q.combat?.kind==='voldemort')note(q,'Kolana uginają się pod Tobą. Ale to jeszcze nie koniec.');else{note(q,'Porażka. Nauczyciele sprowadzili Cię do komnaty.');q.location='dorm'}q.hp=Math.ceil(maxHP(q)/2);q.mana=Math.max(q.mana,Math.ceil(maxMana(q)/2));questFightDone(q,q.combat?.encounter,false);q.combat=null;step(q);return settle(p,q);
 }
 function flee(p:Player,q:Player){
  const c=q.combat!,e=ENEMIES[c.kind],free=e.tier===1||c.far||!!(c.foe!.root||c.foe!.stun||c.foe!.slow);
