@@ -18,7 +18,7 @@ const hero=(at=0,fate:string='returned')=>{const p=fifth(fresh(),at);p.flags.pus
 /** Cały tekst roku, razem z wyprawami. */
 const TEXT=[...NEW.flatMap(q=>[q.summary,...q.steps.flatMap(s=>[s.text,...(s.variants??[]).map(v=>v.text),...s.choices.flatMap(c=>[c.title,c.desc,c.result])]),...q.endings.map(e=>e.text)]),...trips.flatMap(t=>[...t.beats.flatMap(b=>[b.text,...Object.values(b.asides),...b.choices.flatMap(c=>[c.title,c.desc,c.result])]),...Object.values(t.endings).map(e=>e.text)])];
 /** Słowa skierowane w cytatach do Dracona, Lucjusza, Hermiony i Narcyzy. */
-const TO_OTHERS=['Wyrosłeś','byłeś','Osiwiałeś','dorosłeś','urodziłeś','Zapytałaś','Płakałaś','znałaś'];
+const TO_OTHERS=['Wyrosłeś','byłeś','Osiwiałeś','dorosłeś','urodziłeś','Zapytałaś','Pisałeś','Płakałaś','znałaś'];
 const refs=(c:Condition|undefined):string[]=>!c?[]:[...(c.quest?[c.quest.id]:[]),...(c.any??[]).flatMap(refs)];
 describe('1.3 fabuła piątego roku: zakres',()=>{
  it('dwa rozdziały, dwanaście questów i cztery wyprawy w różnych miesiącach',()=>{expect(NEW).toHaveLength(14);expect(side).toHaveLength(12);expect(trips).toHaveLength(4);expect(new Set(trips.map(t=>t.month)).size).toBe(4);expect(new Set(side.map(q=>q.start.monthFrom??0)).size).toBeGreaterThanOrEqual(7)});
