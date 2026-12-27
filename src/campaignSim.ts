@@ -51,7 +51,7 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
   const trip=beatNow(p);if(trip){const n=[0,1,2].map(i=>(i+p.time)%3).find(i=>travelBlocked(p,'trip:pick:'+trip.index+':'+i)===null)!;go('trip:pick:'+trip.index+':'+n);continue}
   const a=schoolOf(p).active;
   if(a?.kind==='lesson'&&a.work){if(go('school:cast'))continue;go(solveStep(p,slip(a.work.picks.length+7*a.lesson+3*SUBJECT_IDS.indexOf(a.subject)))!);continue}
-  if(a?.kind==='lesson'){if(slip(a.lesson+SUBJECT_IDS.indexOf(a.subject))){const c=lessonsIn(yearOf(p),a.subject)[a.lesson].question.correct;if(!go('school:answer:'+(c+1)%3))go('school:answer:'+(c+2)%3)}else go('school:answer:'+lessonsIn(yearOf(p),a.subject)[a.lesson].question.correct);if(!go('school:approach:trick')&&!go('school:approach:practice'))go('school:approach:solo');continue}
+  if(a?.kind==='lesson'){if(slip(a.lesson+SUBJECT_IDS.indexOf(a.subject))){const c=lessonsIn(yearOf(p),a.subject)[a.lesson].question.correct;if(!go('school:answer:'+(c+1)%3))go('school:answer:'+(c+2)%3)}else go('school:answer:'+lessonsIn(yearOf(p),a.subject)[a.lesson].question.correct);if(!go('school:approach:practice'))go('school:approach:solo');continue}
   if(a?.kind==='exam'){const i=a.answers.length,o=practicalSets(yearOf(p))[a.set][i]?.options;go('school:answer:'+(a.exam==='theory'?theorySets(yearOf(p))[a.set][i].correct:o.map((x,n)=>({n,b:optionKnown(p,x)?x.base:-1})).sort((x,y)=>y.b-x.b)[0].n));continue}
   if(p.hp<maxHP(p)*.6||p.mana<maxMana(p)*.4){go('rest','dorm');continue}
   if(who?.dark&&(inquiryOpen(p)?go('dark:lie','hall'):go('dark:read','library')))continue;

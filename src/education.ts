@@ -109,15 +109,15 @@ export function examReadiness(p:Player,id:ExamId){
 }
 export const lessonOf=(p:Player,a:{subject:SubjectId;lesson:number})=>lessonsIn(yearOf(p),a.subject)[a.lesson];
 export function hintedWrong(p:Player,a:ActiveLesson){const q=lessonOf(p,a).question;return p.attrs.mind>=5||hasTalent(p,'lecturer')?(q.correct===0?1:0):-1}
-export const taskFor=(p:Player,a:{subject:SubjectId;lesson:number}):Task|undefined=>taskOf(yearOf(p),a.subject,a.lesson);
+export const taskFor=(p:Player,a:{subject:SubjectId;lesson:number}):Task=>taskOf(yearOf(p),a.subject,a.lesson);
 /** Stan zadania. Sprout daje obejrzeć więcej tropów, a Lupin nie liczy pierwszego odwrotu jako błędu. */
-export function workOf(p:Player,a:ActiveLesson):Progress|null{const t=taskFor(p,a);return t&&a.work?replay(t,a.work.picks,a.subject==='herbology',a.subject==='defence'):null}
+export function workOf(p:Player,a:ActiveLesson):Progress|null{return a.work?replay(taskFor(p,a),a.work.picks,a.subject==='herbology',a.subject==='defence'):null}
 /** Snape i Binns mówią o błędach dopiero na końcu. */
 export const silentTeacher=(s:SubjectId)=>s==='potions'||s==='history';
 export const teamedUp=(p:Player,a:ActiveLesson)=>hasTalent(p,'guardian')||p.attrs.empathy>=5||p.rels[partnerOf(p,a)].trust>=4;
 /** Kroki, w których ktoś podpowiada: partner w pierwszym, zgrany także w ostatnim, a nauczyciel po konsultacji w drugim. */
 export function hintedSteps(p:Player,a:ActiveLesson):number[]{
- const t=taskFor(p,a),w=a.work;if(!t||!w)return [];const all=scored(t),out=new Set<number>();
+ const t=taskFor(p,a),w=a.work;if(!w)return [];const all=scored(t),out=new Set<number>();
  if(w.mode==='help'){out.add(all[0]);if(teamedUp(p,a))out.add(all[all.length-1])}
  if(w.tip)out.add(all.find(i=>!out.has(i))??all[0]);
  return [...out];
@@ -156,10 +156,8 @@ export function blocked(p:Player,action:string):string|null{
  if(verb==='approach'){
   if(a?.kind!=='lesson'||a.answer===null)return 'Najpierw odpowiedz na pytanie.';
   if(a.work)return 'Zadanie już trwa.';
-  if(arg==='trick'&&taskFor(p,a))return 'Nieznane podejście.';
   if(arg==='practice')return p.mana<lessonMana(p)?'Wymaga '+LESSON_MANA+' EM.':null;
   if(arg==='help')return p.rels[partnerOf(p,a)].fear>=4?NPCS[partnerOf(p,a)].name+' boi się z Tobą pracować.':null;
-  if(arg==='trick'){const t=lessonOf(p,a).trick;return !t?'Nieznane podejście.':p.spells[t.spell]===undefined?'Nie znasz zaklęcia '+SPELLS[t.spell].name+'.':p.mana<SPELLS[t.spell].cost?'Wymaga '+SPELLS[t.spell].cost+' EM.':null}
   return arg==='solo'?null:'Nieznane podejście.';
  }
  if(a)return 'Najpierw dokończ '+(a.kind==='lesson'?'lekcję':'egzamin')+'.';
@@ -254,15 +252,6 @@ function finishLesson(q:Player,s:SchoolRecord,a:ActiveLesson,approach:string){
   if(saved)lines.push(attr+' '+need+'+ pozwala Ci naprawić jeden błąd.');else if(mistakes&&!a.work.bold)lines.push('Jeden błąd uratowałaby cecha '+attr+' '+need+'+.');
   if(a.work.bold&&quality===2){points++;lines.push('McGonagall unosi brew. „Zapowiedziane i wykonane”.')}
   if(approach==='help')lines.push(teamedUp(q,a)?NPCS[partner].name+' i Ty rozumiecie się bez słów.':NPCS[partner].name+' docenia, że robicie to razem.');
- }else if(approach==='practice'){
-  q.mana-=lessonMana(q);const good=q.attrs[subject.attr]>=practiceNeed(a.lesson,year);mastered=good;if(subject.practical)practice+=good?16:9;else knowledge+=good?14:8;points+=good?2:0;
-  lines.push(good?'Ćwiczenie wyszło wzorowo.':'Ćwiczenie wyszło częściowo. Pomogłaby cecha '+ATTRS[subject.attr]+' '+practiceNeed(a.lesson,year)+'+.');
- }else if(approach==='trick'){
-  // Znany czar pracuje na lekcji: tyle samo nauki co wzorowe ćwiczenie i trochę opanowania.
-  const t=lesson.trick!;q.mana-=SPELLS[t.spell].cost;q.spells[t.spell]=clamp((q.spells[t.spell]??0)+5,0,100);if(subject.practical)practice+=16;else knowledge+=14;points+=2;lines.push(t.result,'Opanowanie '+SPELLS[t.spell].name+' +5.');
- }else if(approach==='help'){
-  const guardian=hasTalent(q,'guardian'),good=guardian||q.attrs.empathy>=5||q.rels[partner].trust>=4;if(subject.practical){knowledge+=4;practice+=good?12:7}else knowledge+=good?11:7;points+=(good?1:0)+(guardian?1:0);rel(q,partner,'trust',1);moral(q,'compassion',1);
-  lines.push(good?NPCS[partner].name+' i Ty rozumiecie się bez słów. Uczycie się nawzajem.':'Pomoc idzie nieporadnie, ale '+NPCS[partner].name+' to docenia.');
  }else{
   const good=q.attrs.mind>=5;knowledge+=good?14:10;practice+=subject.practical?2:0;lines.push(good?'Notatki układają się w spójną całość.':'Robisz dokładne notatki.');
  }
@@ -310,7 +299,7 @@ export function schoolAct(q:Player,action:string):boolean{
   else{a!.answers.push(Number(arg));if(a!.answers.length===examLength(a!.exam))finishExam(q,s,a!)}
   break;
  case 'approach':{
-  const l=a as ActiveLesson;if(arg==='solo'||!taskFor(q,l)){finishLesson(q,s,l,arg);break}
+  const l=a as ActiveLesson;if(arg==='solo'){finishLesson(q,s,l,arg);break}
   if(arg==='practice')q.mana-=lessonMana(q);l.work={mode:arg as LessonWork['mode'],picks:[]};
   break;}
  case 'aim':(a as ActiveLesson).work!.bold=arg==='bold';break;

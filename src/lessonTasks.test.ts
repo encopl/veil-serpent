@@ -8,8 +8,8 @@ import {CAST,DUEL,RETREAT,discouraged,optionsOf,replay,rightPick,scored,type Tas
 import {taskOf} from './tasks';
 import type {SchoolYear} from './year';
 
-const YEARS=([1,2,3,4,5,6,7] as const).filter(y=>taskOf(y as SchoolYear,'charms',0));
-const ALL=YEARS.flatMap(y=>SUBJECT_IDS.flatMap(s=>[0,1,2,3,4].map(i=>({y:y as SchoolYear,s,i,task:taskOf(y as SchoolYear,s,i)!,name:y+' '+s+' '+(i+1)}))));
+const YEARS=[1,2,3,4,5,6,7] as const;
+const ALL=YEARS.flatMap(y=>SUBJECT_IDS.flatMap(s=>[0,1,2,3,4].map(i=>({y:y as SchoolYear,s,i,task:taskOf(y as SchoolYear,s,i),name:y+' '+s+' '+(i+1)}))));
 const solve=(t:Task,patient=false)=>{const picks:number[]=[];for(;;){const at=replay(t,picks,patient)!;if(!at.now)return picks;picks.push(rightPick(at.now.block,at.now.picks.length))}};
 /** Postać na lekcji z wybranym sposobem pracy. */
 export function inClass(s:SubjectId,lesson=0,year:SchoolYear=1,mode:'practice'|'help'='practice',change:(p:Player)=>void=()=>{}):Player{
@@ -38,7 +38,7 @@ describe('1.7 zadania z lekcji: treść',()=>{
   const patient=s==='herbology',picks=solve(t,patient);expect(replay(t,picks,patient)).toMatchObject({now:null,mistakes:0});expect(picks.length).toBeLessThanOrEqual(14);
  });
  it('przedmiot ma co najmniej trzy rodzaje zadań w roku i nigdy dwóch takich samych z rzędu',()=>{
-  for(const y of YEARS)for(const s of SUBJECT_IDS){const k=[0,1,2,3,4].map(i=>taskOf(y as SchoolYear,s,i)!.kind);expect(new Set(k).size,y+s).toBeGreaterThanOrEqual(3);k.forEach((x,i)=>{if(i)expect(x,y+s+(i+1)).not.toBe(k[i-1])})}
+  for(const y of YEARS)for(const s of SUBJECT_IDS){const k=[0,1,2,3,4].map(i=>taskOf(y as SchoolYear,s,i).kind);expect(new Set(k).size,y+s).toBeGreaterThanOrEqual(3);k.forEach((x,i)=>{if(i)expect(x,y+s+(i+1)).not.toBe(k[i-1])})}
  });
  it('długość odpowiedzi nie zdradza rozwiązania',()=>{
   const asks=ALL.flatMap(x=>x.task.blocks).flatMap(b=>b.t==='choose'&&!b.fixed?[b]:[]),n=asks.filter(b=>b.options.every((o,i)=>i===b.correct||o.length<b.options[b.correct].length)).length;

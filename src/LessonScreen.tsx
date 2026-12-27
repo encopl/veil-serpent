@@ -75,13 +75,12 @@ function Task({p,run,a}:{p:Player;run:Run;a:ActiveLesson}){
 export function LessonActivity({p,run,a}:{p:Player;run:Run;a:ActiveLesson}){
  const subject=SUBJECTS[a.subject],year=yearOf(p),lesson=lessonOf(p,a),q=lesson.question,partner=NPCS[partnerOf(p,a)],task=taskFor(p,a);
  const head=<><div className="eyebrow">{subject.name.toUpperCase()} · LEKCJA {a.lesson+1}/{LESSONS_PER_SUBJECT}</div><h2>{lesson.title}</h2><small>{subject.teacher}</small></>;
- if(a.work&&task)return <>{head}<Task p={p} run={run} a={a}/></>;
+ if(a.work)return <>{head}<Task p={p} run={run} a={a}/></>;
  if(a.answer===null)return <>{head}<p>{lesson.intro}</p><blockquote>{q.text}</blockquote>{displayOrder(p,q.text,3).map(n=><Action key={n} p={p} run={run} action={'school:answer:'+n} title={q.answers[n]} desc="Odpowiedz przed klasą"/>)}</>;
  const need=ATTRS[subject.attr]+' '+practiceNeed(a.lesson,year)+'+ (masz '+p.attrs[subject.attr]+')';
  return <>{head}<p className={a.answer===q.correct?'good':'warning'}>{a.answer===q.correct?'Dobra odpowiedź.':'To nie to.'} {q.explain}</p><blockquote>{lesson.task}</blockquote>
-  {task&&<p className="muted">{KIND_NAMES[task.kind]}. {RULE[a.subject]}</p>}
-  <Action p={p} run={run} action="school:approach:practice" title={task?'Zrób to samodzielnie':subject.practical?'Ćwicz praktycznie':'Pracuj ze źródłem'} desc={lessonMana(p)+' EM · '+(subject.practical?'najwięcej praktyki':'najwięcej wiedzy')+(task?' · jeden błąd ratuje ':' przy cesze ')+need}/>
-  {!task&&lesson.trick&&<Action p={p} run={run} action="school:approach:trick" title={lesson.trick.title} desc={SPELLS[lesson.trick.spell].name+' · '+SPELLS[lesson.trick.spell].cost+' EM · zawsze wychodzi wzorowo'}/>}
-  <Action p={p} run={run} action="school:approach:help" title={task?'W parze: '+partner.name:'Pomóż: '+partner.name} desc={task?'Zaufanie i podpowiedź w pierwszym kroku'+(teamedUp(p,a)?', a także w ostatnim':' · w ostatnim też, przy empatii 5+ lub zaufaniu 4+'):'Relacja i punkty domu · lepiej przy empatii 5+ lub zaufaniu 4+'}/>
-  <Action p={p} run={run} action="school:approach:solo" title="Zostań przy notatkach" desc={(task?'Bez zadania · n':'N')+'ajwięcej wiedzy · lepiej przy intelekcie 5+'}/></>;
+  <p className="muted">{KIND_NAMES[task.kind]}. {RULE[a.subject]}</p>
+  <Action p={p} run={run} action="school:approach:practice" title="Zrób to samodzielnie" desc={lessonMana(p)+' EM · '+(subject.practical?'najwięcej praktyki':'najwięcej wiedzy')+' · jeden błąd ratuje '+need}/>
+  <Action p={p} run={run} action="school:approach:help" title={'W parze: '+partner.name} desc={'Zaufanie i podpowiedź w pierwszym kroku'+(teamedUp(p,a)?', a także w ostatnim':' · w ostatnim też, przy empatii 5+ lub zaufaniu 4+')}/>
+  <Action p={p} run={run} action="school:approach:solo" title="Zostań przy notatkach" desc="Bez zadania · najwięcej wiedzy · lepiej przy intelekcie 5+"/></>;
 }
