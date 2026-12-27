@@ -1,9 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {ATTRS,HOUSES,LOCATIONS,NPCS,SPELLS,type Location} from './data';
+import {ATTRS,HOUSES,LOCATIONS,type Location} from './data';
 import {DAY,MONTHS,PERIODS,WEEKDAYS,YEAR,calendar,periodsLabel,slotLabel} from './calendar';
-import {EXAM_IDS,SUBJECTS,SUBJECT_IDS,TIMETABLE,lessonsIn,practicalSets,theorySets,type ExamId,type SubjectId} from './curriculum';
-import {EXAM_NAMES,LESSONS_PER_SUBJECT,programBlocked,inSecondTerm,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,examSession,gradeOf,lessonNow,missedLessons,nextExamTime,nextLessonTime,current,schoolOf,type Report} from './education';
+import {EXAM_IDS,SUBJECTS,SUBJECT_IDS,TIMETABLE,lessonsIn,practicalSets,type ExamId} from './curriculum';
+import {EXAM_NAMES,LESSONS_PER_SUBJECT,programBlocked,inSecondTerm,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,examSession,focusOf,gradeOf,lessonNow,missedLessons,nextExamTime,nextLessonTime,current,schoolOf,type Report} from './education';
 import {Action,LessonActivity} from './LessonScreen';
+import {DegreePanel,DegreesHere,ExamActivity,FinalActivity,Focus,TheoryReview} from './ExamScreen';
 import {ErrandActivity,RepeatActions,RepeatActivity,SpellActivity} from './PracticeScreen';
 import {FINALS,cupShare,cupTable} from './cup';
 import {MentorList,SceneList} from './TermScreen';
@@ -12,7 +13,6 @@ import {schoolStatus} from './school';
 import type {Player} from './engine';
 import {CertificateCard} from './SummerScreen';
 import {LAST_YEAR,ROMAN,yearOf,yearTime} from './year';
-import {displayOrder} from './shuffle';
 type Props={p:Player;run:(action:string)=>void;go:(l:Location)=>void};
 
 export function SchoolReport({report,run}:{report:Report|null|undefined;run:(a:string)=>void}){
@@ -25,12 +25,8 @@ export function SchoolActivity({p,run}:Omit<Props,'go'>){
  if(a.kind==='spell')return <SpellActivity p={p} run={run} a={a}/>;
  if(a.kind==='errand')return <ErrandActivity p={p} run={run} a={a}/>;
  if(a.kind==='repeat')return <RepeatActivity p={p} run={run} a={a}/>;
- if(a.kind==='exam'){
-  const i=a.answers.length,theory=a.exam==='theory',year=yearOf(p),total=(theory?theorySets(year):practicalSets(year))[a.set].length;
-  const head=<div className="eyebrow">{EXAM_NAMES[a.exam].toUpperCase()} · {i+1}/{total}</div>;
-  if(theory){const q=theorySets(year)[a.set][i];return <>{head}<h2>{SUBJECTS[q.subject].name}</h2><p>{q.text}</p>{displayOrder(p,q.text,3).map(n=>[q.answers[n],n] as const).map(([t,n])=><Action key={i+'-'+n} p={p} run={run} action={'school:answer:'+n} title={t} desc="Wybierz odpowiedź"/>)}<p className="muted">Wynik zależy w 60% od odpowiedzi, a w 40% od średniej wiedzy.</p></>}
-  const s=practicalSets(year)[a.set][i];return <>{head}<h2>{s.title}</h2><p>{s.text}</p>{displayOrder(p,s.title,s.options.length).map(n=>[s.options[n],n] as const).map(([o,n])=><Action key={i+'-'+n} p={p} run={run} action={'school:answer:'+n} title={o.text} desc={o.spell?'Liczy się opanowanie: '+SPELLS[o.spell].name:'Liczy się cecha: '+ATTRS[o.attr!]}/>)}<p className="muted">Punkty: trafność pomysłu, opanowanie i praktyka z przedmiotu {SUBJECTS[s.subject].name}.</p></>;
- }
+ if(a.kind==='exam')return <ExamActivity p={p} run={run} a={a}/>;
+ if(a.kind==='final')return <FinalActivity p={p} run={run} a={a}/>;
  return <LessonActivity p={p} run={run} a={a}/>;
 }
 /** Zajęcia dostępne w bieżącej lokacji, pokazywane wśród aktywności fabularnych. */
@@ -40,7 +36,7 @@ export function LocationStudies({p,run,openSchool}:{p:Player;run:(a:string)=>voi
  const drills=SUBJECT_IDS.filter(s=>SUBJECTS[s].practical&&SUBJECTS[s].location===p.location&&schoolOf(p).subjects[s].lessons>0);
  return <>{here&&<Action p={p} run={run} action={'school:lesson:'+here} title={'Lekcja: '+SUBJECTS[here].name} desc={lessonsIn(yearOf(p),here)[current(p,here).lessons].title+' · 1 pora dnia'}/>}
   {drills.map(s=><React.Fragment key={s}><p className="label">{SUBJECTS[s].name}</p><RepeatActions p={p} run={run} id={s} verb="drill"/></React.Fragment>)}
-  {p.location==='hall'&&EXAM_IDS.filter(e=>blocked(p,'school:exam:'+e)===null).map(e=><Action key={e} p={p} run={run} action={'school:exam:'+e} title={EXAM_NAMES[e]} desc="Sesja trwa · 1 pora dnia"/>)}
+  {p.location==='hall'&&EXAM_IDS.filter(e=>blocked(p,'school:exam:'+e)===null).map(e=><Action key={e} p={p} run={run} action={'school:exam:'+e} title={EXAM_NAMES[e]} desc={'Sesja trwa · 1 pora dnia · koncentracja '+focusOf(p)+'/10'}/>)}{p.location==='hall'&&<DegreesHere p={p} run={run}/>}
   <button className="choice" onClick={openSchool}><span><b>Plan i nauka</b><small>Kalendarz, przedmioty, egzaminy i Puchar Domów</small></span><i>›</i></button></>;
 }
 const TABS=[['plan','Plan'],['subjects','Przedmioty'],['exams','Egzaminy'],['cup','Puchar'],['mentors','Mentorzy']] as const;
@@ -66,12 +62,12 @@ export function SchoolScreen({p,run,go}:Props){
    <RepeatActions p={p} run={run} id={id} verb="study"/>
    {x.practical&&<RepeatActions p={p} run={run} id={id} verb="drill"/>}</article>})}{goTo('library')}</>;
  const exam=(id:ExamId)=>{const e=s.exams[id],r=examReadiness(p,id),best=e.best===null?null:gradeOf(e.best),last=e.last;return <article className="spell" key={id}><h3>{EXAM_NAMES[id]}</h3>
-  <p>{id==='theory'?'Sześć pytań, po jednym z każdego przedmiotu.':'Trzy stacje oceniane za pomysł, umiejętność i praktykę. Koszt: '+PRACTICAL_MANA+' EM.'}</p>
+  <p>{id==='theory'?'Sześć zadań, po jednym z każdego przedmiotu: pytania, kolejność, szukanie błędu i źródła.':'Trzy stacje oceniane za pomysł, umiejętność i praktykę. Koszt: '+PRACTICAL_MANA+' EM.'}</p>
   <small>Gotowość: {r.field==='knowledge'?'wiedza':'praktyka'} {r.level}+ w {r.subjects} przedmiotach</small><div className="chips">{r.pool.map(x=><span key={x} className={r.met.includes(x)?'ok':''}>{r.met.includes(x)?'✓ ':''}{SUBJECTS[x].name} {current(p,x)[r.field]}</span>)}</div>
   {best&&<p>Najlepsza ocena: <b className="gold">{best.name}</b> ({e.best}/100) · podejścia: {e.attempts}</p>}
   <Action p={p} run={run} action={'school:exam:'+id} title={best?'Popraw egzamin':'Przystąp do egzaminu'} desc="1 pora dnia · Wielka Sala · liczy się najlepszy wynik"/>
-  {last&&<details><summary>Omówienie ostatniego podejścia ({last.score}/100)</summary>{id==='theory'?theorySets(year)[last.set].map((q,i)=><p key={i}>{last.marks[i]?'✓':'✗'} <b>{SUBJECTS[q.subject].name}.</b> {q.explain}</p>):practicalSets(year)[last.set].map((q,i)=><p key={i}><b>{q.title}:</b> {last.marks[i]}/35 pkt. {last.marks[i]<18?'Warto poćwiczyć: '+SUBJECTS[q.subject].name+'.':'Mocna stacja.'}</p>)}</details>}</article>};
- const exams=()=><><p>Sesje odbywają się w środy wieczorem oraz w soboty do popołudnia. Niezaliczony egzamin można poprawić na kolejnej sesji.</p>{EXAM_IDS.map(exam)}{goTo('hall')}
+  {last&&<details><summary>Omówienie ostatniego podejścia ({last.score}/100)</summary>{id==='theory'?<TheoryReview p={p} set={last.set} marks={last.marks} focus={last.focus}/>:practicalSets(year)[last.set].map((q,i)=><p key={i}><b>{q.title}:</b> {last.marks[i]}/35 pkt. {last.marks[i]<18?'Warto poćwiczyć: '+SUBJECTS[q.subject].name+'.':'Mocna stacja.'}</p>)}</details>}</article>};
+ const exams=()=><><p>Sesje odbywają się w środy wieczorem oraz w soboty do popołudnia. Niezaliczony egzamin można poprawić na kolejnej sesji.</p><Focus p={p}/>{EXAM_IDS.map(exam)}{goTo('hall')}<DegreePanel p={p} run={run}/>
   <h3>Po zaliczeniu</h3><Action p={p} run={run} action="school:seminar:theory" title="Seminarium teorii magii" desc="Raz w roku · 1 pora dnia · 1 punkt rozwoju"/><Action p={p} run={run} action="school:seminar:practical" title="Klub Pojedynków" desc="Raz w roku · 1 pora dnia · +15 opanowania czarów pojedynkowych"/><CertificateCard p={p}/></>;
  const cup=()=>{const rows=cupTable(p),own=schoolStatus(p).housePoints,most=Math.max(1,...rows.map(r=>r.total));return <><p>{s.cup?'Puchar Domów rozstrzygnięty. '+(s.cup.won?'Twój dom zwyciężył!':'Tym razem zwyciężył inny dom.'):'Tabela zmienia się z każdym dniem fabularnym. Rozstrzygnięcie nastąpi po czerwcu, w dniu '+(YEAR/DAY+1)+'.'}</p>
   {rows.map(r=><div className={'cup-row '+(r.house===p.house?'own':'')} key={r.house}><span>{r.place}.</span><div><b style={{color:HOUSES[r.house].color}}>{HOUSES[r.house].symbol} {HOUSES[r.house].name}</b><div className="track"><i style={{width:Math.max(0,100*r.total/most)+'%',background:HOUSES[r.house].color}}/></div>{r.house===p.house&&<small>Inni uczniowie {r.others} · Ty {r.player>0?'+':''}{r.player}</small>}</div><b>{r.total}</b></div>)}

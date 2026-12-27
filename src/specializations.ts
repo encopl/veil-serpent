@@ -76,16 +76,16 @@ export const MILESTONES:readonly Milestone[]=[
  {id:'exam-practical-4',label:'Egzamin praktyczny czwartego roku',points:1,year:4,done:p=>(examInYear(p,'practical',4)??0)>=PASS},
  {id:'tournament-4',label:'Zwycięstwo w turnieju czwartego roku',points:1,year:4,done:has('tour-won-4')},
  {id:'level-22',label:'Poziom 22',points:1,year:5,done:p=>yearOf(p)>4&&p.level>=22},
- {id:'exam-theory-5',label:'SUM z teorii',points:1,year:5,done:p=>(examInYear(p,'theory',5)??0)>=PASS},
- {id:'exam-practical-5',label:'SUM z praktyki',points:1,year:5,done:p=>(examInYear(p,'practical',5)??0)>=PASS},
+ {id:'exam-theory-5',label:'Egzamin teoretyczny piątego roku',points:1,year:5,done:p=>(examInYear(p,'theory',5)??0)>=PASS},
+ {id:'exam-practical-5',label:'Egzamin praktyczny piątego roku',points:1,year:5,done:p=>(examInYear(p,'practical',5)??0)>=PASS},
  {id:'tournament-5',label:'Zwycięstwo w turnieju piątego roku',points:1,year:5,done:has('tour-won-5')},
  {id:'level-24',label:'Poziom 24',points:1,year:6,done:p=>yearOf(p)>5&&p.level>=24},
  {id:'exam-theory-6',label:'Egzamin z teorii szóstego roku',points:1,year:6,done:p=>(examInYear(p,'theory',6)??0)>=PASS},
  {id:'exam-practical-6',label:'Egzamin praktyczny szóstego roku',points:1,year:6,done:p=>(examInYear(p,'practical',6)??0)>=PASS},
  {id:'tournament-6',label:'Zwycięstwo w turnieju szóstego roku',points:1,year:6,done:has('tour-won-6')},
  {id:'level-26',label:'Poziom 26',points:1,year:7,done:p=>yearOf(p)>6&&p.level>=26},
- {id:'exam-theory-7',label:'Owutemy: teoria',points:1,year:7,done:p=>(examInYear(p,'theory',7)??0)>=PASS},
- {id:'exam-practical-7',label:'Owutemy: praktyka',points:1,year:7,done:p=>(examInYear(p,'practical',7)??0)>=PASS},
+ {id:'exam-theory-7',label:'Egzamin teoretyczny siódmego roku',points:1,year:7,done:p=>(examInYear(p,'theory',7)??0)>=PASS},
+ {id:'exam-practical-7',label:'Egzamin praktyczny siódmego roku',points:1,year:7,done:p=>(examInYear(p,'practical',7)??0)>=PASS},
  {id:'tournament-7',label:'Zwycięstwo w turnieju siódmego roku',points:1,year:7,done:has('tour-won-7')}
 ];
 export const earnedPoints=(p:Player)=>MILESTONES.reduce((n,m)=>n+(m.done(p)?m.points:0),0);

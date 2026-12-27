@@ -14,7 +14,7 @@ try{
     years.push({year,level:p.level,time:y.time,fights:y.fights,repeats:y.repeats,spells:SPELL_IDS.filter(k=>p.spells[k]!==undefined).length,mastered:SPELL_IDS.filter(k=>(p.spells[k]??0)>=60).length,theory:p.school?.exams.theory.best??0,practical:p.school?.exams.practical.best??0,tournament:p.tournament?.round??0,quests:extra.filter(q=>p.quests?.[q.id]?.ending).length,of:extra.length,coins:p.coins,allies:alliesOf(p).length,might:mightOf(p),shadow:shadowOf(p).length,cup:!!p.school?.cup.won,february})}
    catch(e){error='rok '+year+': '+e.message;break}
   }
-  out.push({id,house,error,years,endings:Object.fromEntries(Object.entries(p.quests??{}).filter(([k])=>/^ch\d/.test(k)).map(([k,v])=>[k,v.ending??'w toku'])),allies:alliesOf(p),deeds:shadowOf(p),attrs:p.attrs,morals:p.morals,talents:p.path?.talents??[],affinity:Object.fromEntries(SPEC_IDS.map(s=>[s,affinity(p,s)])),certificates:certificates(p).length});
+  out.push({id,house,error,years,endings:Object.fromEntries(Object.entries(p.quests??{}).filter(([k])=>/^ch\d/.test(k)).map(([k,v])=>[k,v.ending??'w toku'])),allies:alliesOf(p),deeds:shadowOf(p),attrs:p.attrs,morals:p.morals,talents:p.path?.talents??[],affinity:Object.fromEntries(SPEC_IDS.map(s=>[s,affinity(p,s)])),degrees:p.degrees??{},certificates:certificates(p).length});
   console.log(id,house,error??'ok',years.map(y=>y.level+'/'+y.allies+'/'+y.might+'/'+y.shadow+'/t'+y.tournament).join(' '),out.at(-1).endings.ch14);
   writeFileSync(process.argv[3],JSON.stringify(out));
  }

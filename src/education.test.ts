@@ -2,8 +2,8 @@ import {describe,it,expect,vi} from 'vitest';
 import {act,battle,clock,createPlayer,maxMana,move,startCombat,train,validateSave,type Player} from './engine';
 import {HOUSES,SPELLS,type House} from './data';
 import {DAY,WEEK,YEAR,calendar} from './calendar';
-import {PRACTICAL_SETS,SUBJECTS,SUBJECT_IDS,THEORY_SETS,TIMETABLE,type ExamId,type SubjectId} from './curriculum';
-import {blocked,examReadiness,gradeOf,missedLessons,nextExamTime,nextLessonTime,progress,schoolOf} from './education';
+import {PRACTICAL_SETS,SUBJECTS,SUBJECT_IDS,TIMETABLE,type ExamId,type SubjectId} from './curriculum';
+import {blocked,examProgress,examReadiness,gradeOf,missedLessons,nextExamTime,nextLessonTime,progress,schoolOf,solveStep} from './education';
 import {finishTask,repeatOnce} from './testTools';
 import {cupTable,othersScore} from './cup';
 import {schoolStatus} from './school';
@@ -22,13 +22,19 @@ function attend(p:Player,s:SubjectId,approach='solo',right=true,slip=false){
  const c=SUBJECTS[s].lessons[l.lesson].question.correct;
  return finishTask(run(p,'school:answer:'+(right?c:c===2?1:2),'school:approach:'+approach),slip);
 }
-function sit(p:Player,id:ExamId,pick:(i:number,set:number)=>number){
+/** Wejście na najbliższą sesję, na której ten egzamin jest jeszcze możliwy. */
+function enter(p:Player,id:ExamId){
  // Gdy drugi egzamin jest dziś nadal otwarty, przeczekaj resztę sesji.
  do p=run(p,nextExamTime(p)===p.time?'school:wait':'school:wait:exam');while(nextExamTime(p)!==p.time||schoolOf(p).exams[id].last?.day===calendar(p.time).day);
- p=run(restore(move(p,'hall')),'school:exam:'+id);
- for(let i=0;schoolOf(p).active;i++){const a=schoolOf(p).active;p=run(p,'school:answer:'+pick(i,a?.kind==='exam'?a.set:0))}return p;
+ return run(restore(move(p,'hall')),'school:exam:'+id);
 }
-const correct=(i:number,set:number)=>THEORY_SETS[set][i].correct;
+function sit(p:Player,id:ExamId,pick:(i:number,set:number)=>number){
+ p=enter(p,id);for(let i=0;schoolOf(p).active;i++){const a=schoolOf(p).active;p=run(p,'school:answer:'+pick(i,a?.kind==='exam'?a.set:0))}return p;
+}
+/** Arkusz teorii: pierwsze `good` zadań dobrze, reszta źle. */
+function paper(p:Player,good:number){
+ p=enter(p,'theory');for(let a=schoolOf(p).active;a?.kind==='exam';a=schoolOf(p).active)p=run(p,solveStep(p,examProgress(p,a)!.now!.index>=good)!);return p;
+}
 function graduate(p:Player,approach='practice',lessons=3){for(let n=0;n<lessons;n++)for(const s of SUBJECT_IDS)p=attend(p,s,approach);return p}
 
 describe('0.3 kalendarz',()=>{
@@ -82,15 +88,15 @@ describe('0.3 lekcje',()=>{
 describe('0.3 egzaminy',()=>{
  it('gotowość wynika z wiedzy i praktyki, nie z upływu czasu',()=>{const p=move({...make(),time:20*DAY+0},'hall');for(let t=0;t<WEEK;t++)expect(blocked({...p,time:100+t},'school:exam:theory')).toContain('Wiedza 35+');expect(examReadiness(p,'practical').ready).toBe(false)});
  it('egzamin teoretyczny da się oblać, a potem poprawić, z wypłatą tylko różnicy',()=>{
-  let p=graduate(make());p=sit(p,'theory',(i,s)=>(correct(i,s)+1)%3);const e=()=>schoolOf(p).exams.theory;
+  let p=graduate(make());p=paper(p,0);const e=()=>schoolOf(p).exams.theory;
   expect(gradeOf(e().best!).points).toBe(0);expect(schoolOf(p).ledger['exam:theory']).toBeUndefined();const staff=schoolStatus(p).staff;
   expect(act(p,'school:exam:theory')).toBe(p);expect(e().last!.marks).toEqual([0,0,0,0,0,0]);
-  p=sit(p,'theory',(i,s)=>i<4?correct(i,s):(correct(i,s)+1)%3);const first=gradeOf(e().best!);expect(first.points).toBeGreaterThan(0);expect(e().last!.set).toBe(1);expect(schoolStatus(p).staff).toBeGreaterThan(staff);
-  p=sit(p,'theory',correct);const best=gradeOf(e().best!);expect(best.min).toBeGreaterThan(first.min);expect(schoolOf(p).ledger['exam:theory']).toBe(best.points);
+  p=paper(p,4);const first=gradeOf(e().best!);expect(first.points).toBeGreaterThan(0);expect(e().last!.set).toBe(1);expect(schoolStatus(p).staff).toBeGreaterThan(staff);
+  p=paper(p,6);const best=gradeOf(e().best!);expect(best.min).toBeGreaterThan(first.min);expect(schoolOf(p).ledger['exam:theory']).toBe(best.points);
  });
  it('słabsze podejście nie obniża oceny ani nie dopłaca nagród',()=>{
-  let p=graduate(make(),'solo');p=sit(p,'theory',(i,s)=>i<4?correct(i,s):(correct(i,s)+1)%3);const best=schoolOf(p).exams.theory.best,points=schoolStatus(p).housePoints,total=p.level*1e4+p.xp;
-  expect(best).toBeLessThan(85);p=sit(p,'theory',(i,s)=>(correct(i,s)+1)%3);expect(schoolOf(p).exams.theory.best).toBe(best);expect(schoolStatus(p).housePoints).toBe(points);expect(p.level*1e4+p.xp).toBe(total);
+  let p=graduate(make(),'solo');p=paper(p,4);const best=schoolOf(p).exams.theory.best,points=schoolStatus(p).housePoints,total=p.level*1e4+p.xp;
+  expect(best).toBeLessThan(85);p=paper(p,0);expect(schoolOf(p).exams.theory.best).toBe(best);expect(schoolStatus(p).housePoints).toBe(points);expect(p.level*1e4+p.xp).toBe(total);
  });
  it('egzamin praktyczny nagradza trafny pomysł i karze siłowe rozwiązania',()=>{
   const best=(i:number,set:number)=>{const o=PRACTICAL_SETS[set][i].options;return o.reduce((m,x,n)=>x.base>o[m].base&&(!x.spell||['ward','bind','flame','dispel'].includes(x.spell))?n:m,0)};
@@ -99,15 +105,15 @@ describe('0.3 egzaminy',()=>{
   const w=sit(p,'practical',worst),b=sit(p,'practical',best);expect(schoolOf(w).exams.practical.best).toBeLessThan(50);expect(schoolOf(b).exams.practical.best).toBeGreaterThanOrEqual(50);
   expect(schoolOf(sit(w,'practical',best)).exams.practical.best).toBeGreaterThanOrEqual(50);
  });
- it('po podejściu wskazuje kolejny dzień sesji, jeśli dziś nie ma już czego zdawać',()=>{let p=sit(graduate(make(),'solo'),'theory',correct);expect(examReadiness(p,'practical').ready).toBe(false);expect(calendar(nextExamTime(p)).day).toBeGreaterThan(calendar(p.time-1).day)});
+ it('po podejściu wskazuje kolejny dzień sesji, jeśli dziś nie ma już czego zdawać',()=>{let p=paper(graduate(make(),'solo'),6);expect(examReadiness(p,'practical').ready).toBe(false);expect(calendar(nextExamTime(p)).day).toBeGreaterThan(calendar(p.time-1).day)});
  it('zaliczenie otwiera jednorazowe seminarium',()=>{
-  let p=graduate(make());expect(blocked(p,'school:seminar:theory')).toContain('Wymaga zaliczenia');p=move(sit(p,'theory',correct),'library');const points=p.points;p=run(p,'school:seminar:theory');expect(p.points).toBeGreaterThan(points);expect(act(p,'school:seminar:theory')).toBe(p);
+  let p=graduate(make());expect(blocked(p,'school:seminar:theory')).toContain('Wymaga zaliczenia');p=move(paper(p,6),'library');const points=p.points;p=run(p,'school:seminar:theory');expect(p.points).toBeGreaterThan(points);expect(act(p,'school:seminar:theory')).toBe(p);
  });
  it('każda stacja ma opcję dostępną bez dodatkowych zaklęć',()=>{for(const st of PRACTICAL_SETS.flat())expect(st.options.some(o=>o.attr||['spark','ward','light'].includes(o.spell!))).toBe(true)});
  it('nawet same błędne odpowiedzi nie zamykają drogi do gotowości i zaliczenia',()=>{
   let p=make('thorn');for(const s of SUBJECT_IDS)p=attend(p,s,'solo',false);for(let n=0;n<300&&!(examReadiness(p,'theory').ready&&examReadiness(p,'practical').ready);n++){
    const s=SUBJECT_IDS[n%6];p=restore(move(p,'library'));if(!blocked(p,'school:study:'+s))p=repeatOnce(p,'school:study:'+s,true);p=restore(move(p,SUBJECTS[s].location));if(!blocked(p,'school:drill:'+s))p=repeatOnce(p,'school:drill:'+s,true)}
-  expect(examReadiness(p,'theory').ready).toBe(true);expect(examReadiness(p,'practical').ready).toBe(true);p=sit(p,'theory',correct);expect(schoolOf(p).exams.theory.best).toBeGreaterThanOrEqual(50);
+  expect(examReadiness(p,'theory').ready).toBe(true);expect(examReadiness(p,'practical').ready).toBe(true);p=paper(p,6);expect(schoolOf(p).exams.theory.best).toBeGreaterThanOrEqual(50);
  });
 });
 
@@ -144,7 +150,7 @@ describe('0.3 zgodność zapisów',()=>{
   expect(bad(q=>{q.school!.subjects.charms.knowledge=999})).toBe(false);expect(bad(q=>{(q.school as any).exams={}})).toBe(false);expect(bad(q=>{(q.school as any).ledger['x']='9'})).toBe(false);expect(bad(q=>{(q as any).school=null})).toBe(false);expect(bad(q=>{q.school!.active={kind:'lesson',subject:'history',lesson:0,answer:null}})).toBe(false);expect(bad(q=>{q.location='azkaban' as any})).toBe(false);
  });
  it.each(Object.keys(HOUSES) as House[])('dom %s kończy program, oba egzaminy i rok',h=>{
-  let p=graduate(make(h),'help');p=sit(p,'theory',correct);for(const s of SUBJECT_IDS)p=restore(move(p,SUBJECTS[s].location));
+  let p=graduate(make(h),'help');p=paper(p,6);for(const s of SUBJECT_IDS)p=restore(move(p,SUBJECTS[s].location));
   p=sit(p,'practical',i=>1);expect(schoolOf(p).exams.theory.best).toBeGreaterThanOrEqual(50);expect(schoolOf(p).exams.practical.attempts).toBe(1);while(p.time<YEAR)p=run(p,'school:wait');expect(schoolOf(p).cup).not.toBeNull();expect(validateSave(p)).toBe(true);
  });
 });

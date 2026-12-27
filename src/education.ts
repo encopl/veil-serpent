@@ -4,16 +4,19 @@ import {DAY,WEEK,calendar,slotLabel} from './calendar';
 import {SUBJECTS,SUBJECT_IDS,TIMETABLE,EXAM_IDS,EXAM_SLOTS,THEORY_SETS,PRACTICAL_SETS,lessonsIn,practicalSets,theorySets,type ExamId,type StationOption,type SubjectId} from './curriculum';
 import {hasTalent} from './talents';
 import {noticeTrace} from './darkArts';
-import {clamp,flag,moral,note,rel,step,xp,type Player} from './engine';
+import {clamp,flag,maxHP,maxMana,moral,note,rel,step,xp,type Player} from './engine';
 import {certificates,yearOf,yearTime,type SchoolYear} from './year';
 import {SUPERVISED,answerSpell,creditLesson,discover} from './spellcraft';
 import {CAST,discouraged,optionsOf,replay,rightPick,scored,type Asked,type Progress,type Task} from './lessonTasks';
 import {taskOf} from './tasks';
+import {answerDegree,degreeBlocked,degreesOpen,sheetOf,startDegree,wayBlocked} from './degrees';
+import type {Level} from './degreeSheets';
+import {sheetTask} from './examSheet';
 import {answerErrand,validErrand,type MentorId,type Tier} from './mentors';
 
 export type SubjectRecord={knowledge:number;practice:number;lessons:number;studies:number;drills:number};
 /** `marks` to punkty za kolejne pytania lub stacje ostatniego podejścia. */
-export type ExamRecord={attempts:number;best:number|null;last:{score:number;set:number;marks:number[];day:number}|null};
+export type ExamRecord={attempts:number;best:number|null;last:{score:number;set:number;marks:number[];day:number;/** Koncentracja 0–10. Brak oznacza arkusz i zasady sprzed 1.7.0. */focus?:number}|null};
 /** Trwające zadanie. Brak pola oznacza lekcję sprzed wyboru sposobu pracy, także z zapisów sprzed 1.7.0. */
 export type LessonWork={mode:'practice'|'help';picks:number[];/** Znany czar rozwiązał już jeden krok. */cast?:true;/** Flitwick pozwolił powtórzyć jeden krok. */again?:true;/** Cel ogłoszony przed McGonagall: true to praca na wzór, bez zapasu. */bold?:boolean;/** Podpowiedź z konsultacji. */tip?:true};
 export type ActiveLesson={kind:'lesson';subject:SubjectId;lesson:number;answer:number|null;work?:LessonWork};
@@ -23,14 +26,16 @@ export type ActiveSpell={kind:'spell';spell:SpellId;trial:boolean;picks:number[]
 export type ActiveRepeat={kind:'repeat';subject:SubjectId;verb:'study'|'drill'};
 /** Zadanie od nauczyciela: umiejętność, a potem wybór. */
 export type ActiveErrand={kind:'errand';mentor:MentorId;tier:Tier;picks:number[]};
-export type ActiveExam={kind:'exam';exam:ExamId;set:number;answers:number[]};
+export type ActiveExam={kind:'exam';exam:ExamId;set:number;answers:number[];/** Koncentracja przy wejściu, 0–10. Brak oznacza egzamin zaczęty przed 1.7.0, dokończony po staremu. */focus?:number};
+/** SUM albo OWUTEM z jednego przedmiotu: pytanie, a potem stacja. */
+export type ActiveFinal={kind:'final';level:Level;subject:SubjectId;set:0|1;picks:number[]};
 export type Report={title:string;lines:string[]};
 export type SchoolRecord={
  subjects:Record<SubjectId,SubjectRecord>;
  exams:Record<ExamId,ExamRecord>;
  /** Punkty domu z nauki pod stałymi kluczami. Klucz jest nadpisywany, nie sumowany, więc nic nie nalicza się dwa razy. */
  ledger:Record<string,number>;
- active:ActiveLesson|ActiveExam|ActiveSpell|ActiveRepeat|ActiveErrand|null;
+ active:ActiveLesson|ActiveExam|ActiveSpell|ActiveRepeat|ActiveErrand|ActiveFinal|null;
  report:Report|null;
  /** Ostatni błąd z lekcji danego przedmiotu: o nim mówi konsultacja. */
  slips?:Partial<Record<SubjectId,{lesson:number;step:number}>>;
@@ -104,8 +109,8 @@ export const lessonNow=(time:number)=>SUBJECT_IDS.find(s=>inSlot(time,TIMETABLE[
 export const nextLessonTime=(time:number,s:SubjectId)=>nextSlot(time,TIMETABLE[s]);
 /** Po dzisiejszym podejściu wskazuje kolejny dzień, chyba że drugi egzamin nadal można dziś zdać. */
 export function nextExamTime(p:Player){
- const exams=schoolOf(p).exams,today=calendar(p.time).day,tried=EXAM_IDS.some(id=>exams[id].last?.day===today);
- const open=EXAM_IDS.some(id=>exams[id].last?.day!==today&&(exams[id].best??0)<GRADES[0].min&&examReadiness(p,id).ready);
+ const exams=schoolOf(p).exams,today=calendar(p.time).day,tried=EXAM_IDS.some(id=>exams[id].last?.day===today)||Object.values(p.degrees??{}).some(l=>Object.values(l).some(r=>r.day===today));
+ const open=EXAM_IDS.some(id=>exams[id].last?.day!==today&&(exams[id].best??0)<GRADES[0].min&&examReadiness(p,id).ready)||degreesOpen(p);
  return nextSlot(tried&&!open?today*DAY:p.time,EXAM_SLOTS);
 }
 export function missedLessons(p:Player,s:SubjectId){
@@ -158,12 +163,15 @@ export function blocked(p:Player,action:string):string|null{
  if(p.combat)return 'Najpierw zakończ pojedynek.';
  if(verb==='dismiss')return s.report?null:'Brak raportu.';
  if(verb==='answer'){
-  const i=Number(arg);if(!a||!['0','1','2'].includes(arg))return 'Nie trwają zajęcia.';
+  const i=Number(arg);if(!a||!/^\d$/.test(arg??'')||(i>2&&!(a.kind==='final'&&a.picks.length&&i===3)&&!(a.kind==='exam'&&a.exam==='theory'&&a.focus!==undefined)))return 'Nie trwają zajęcia.';
   if(a.kind==='lesson')return a.answer!==null?'Odpowiedź już padła.':hintedWrong(p,a)===i?'Wiesz, że to błędny trop.':null;
+  if(a.kind==='final')return a.picks.length?wayBlocked(p,sheetOf(a).ways[i]):hasTalent(p,'lecturer')&&discouraged(sheetOf(a).ask)===i?'Wiesz, że to błędny trop.':null;
   if(a.kind!=='exam')return null;
+  if(a.exam==='theory'&&a.focus!==undefined){const now=examProgress(p,a)?.now;return !now?'Nie trwają zajęcia.':i>=optionsOf(now.block)?'Nieznany wybór.':now.picks.includes(i)?'Już użyte.':hasTalent(p,'lecturer')&&!now.picks.length&&discouraged(now.block)===i?'Wiesz, że to błędny trop.':null}
   if(a.exam==='theory')return hasTalent(p,'lecturer')&&i===(theorySets(yearOf(p))[a.set][a.answers.length].correct===0?1:0)?'Wiesz, że to błędny trop.':null;
   const o=practicalSets(yearOf(p))[a.set][a.answers.length].options[i];return optionKnown(p,o)?null:'Nie znasz zaklęcia '+SPELLS[o.spell!].name+'.';
  }
+ if(verb==='undo'&&a?.kind==='exam')return a.exam==='theory'&&a.focus!==undefined&&examProgress(p,a)?.now?.picks.length?null:'Nie ma czego cofnąć.';
  if(['pick','undo','cast','again','aim','finish'].includes(verb))return workBlocked(p,verb,arg);
  if(verb==='approach'){
   if(a?.kind!=='lesson'||a.answer===null)return 'Najpierw odpowiedz na pytanie.';
@@ -172,7 +180,7 @@ export function blocked(p:Player,action:string):string|null{
   if(arg==='help')return p.rels[partnerOf(p,a)].fear>=4?NPCS[partnerOf(p,a)].name+' boi się z Tobą pracować.':null;
   return arg==='solo'?null:'Nieznane podejście.';
  }
- if(a)return 'Najpierw dokończ '+({lesson:'lekcję',exam:'egzamin',spell:'ćwiczenia zaklęcia',repeat:'powtórkę',errand:'zadanie od nauczyciela'}[a.kind])+'.';
+ if(a)return 'Najpierw dokończ '+({lesson:'lekcję',exam:'egzamin',spell:'ćwiczenia zaklęcia',repeat:'powtórkę',errand:'zadanie od nauczyciela',final:'egzamin'}[a.kind])+'.';
  if(p.stage<1)return 'Najpierw porozmawiaj z profesorem Lupinem w Wielkiej Sali.';
  const at=(l:Player['location'])=>p.location===l?null:'Udaj się: '+LOCATIONS[l].name+'.';
  switch(verb){
@@ -214,6 +222,7 @@ export function blocked(p:Player,action:string):string|null{
   if(!inSlot(p.time,EXAM_SLOTS))return 'Najbliższa sesja: '+slotLabel(nextExamTime(p))+'.';
   if(e.last?.day===today)return 'Kolejne podejście jest możliwe na następnej sesji.';
   return at('hall')??(arg==='practical'&&p.mana<PRACTICAL_MANA?'Wymaga '+PRACTICAL_MANA+' EM.':null);}
+ case 'degree':return isSubject(many)?degreeBlocked(p,arg,many):'Nieznany przedmiot.';
  case 'seminar':
   if(!isExam(arg))return 'Nieznane seminarium.';
   if(p.flags.includes(seminarFlag(p,arg)))return 'Seminarium ukończone.';
@@ -243,7 +252,7 @@ function repeatOnce(q:Player,s:SubjectId,verb:'study'|'drill',slip=false):number
 function cycleStop(p:Player,s:SubjectId,verb:'study'|'drill'):string|null{
  const now=lessonNow(p.time);if(now&&!programBlocked(p,now))return 'zaczyna się lekcja: '+SUBJECTS[now].name;
  if(yearTime(p)%WEEK===0)return 'zaczyna się nowy miesiąc';
- if(examSession(p.time)&&EXAM_IDS.some(id=>{const e=schoolOf(p).exams[id];return (e.best??0)<PASS&&e.last?.day!==calendar(p.time).day&&examReadiness(p,id).ready}))return 'trwa sesja egzaminów';
+ if(examSession(p.time)&&(degreesOpen(p)||EXAM_IDS.some(id=>{const e=schoolOf(p).exams[id];return (e.best??0)<PASS&&e.last?.day!==calendar(p.time).day&&examReadiness(p,id).ready})))return 'trwa sesja egzaminów';
  return blocked(p,'school:'+verb+':'+s);
 }
 /** Przebieg cyklu na podanym stanie. Ekran woła go na kopii, żeby pokazać dokładny wynik przed decyzją. */
@@ -274,7 +283,11 @@ export function workResult(p:Player,a:ActiveLesson):{quality:0|1|2;mistakes:numb
 }
 /** Następna właściwa akcja w trwającym zadaniu. Dla botów i testów, nie dla ekranu. */
 export function solveStep(p:Player,wrong=false):string|null{
- const a=schoolOf(p).active;if(a?.kind==='spell'||a?.kind==='errand')return 'school:answer:'+(wrong?1:0);if(a?.kind==='repeat'){const right=repeatQuestion(p,a).correct;return 'school:answer:'+(wrong?(right+1)%3:right)}
+ const a=schoolOf(p).active;if(a?.kind==='spell'||a?.kind==='errand')return 'school:answer:'+(wrong?1:0);if(a?.kind==='final'){if(!a.picks.length)return 'school:answer:'+(wrong?1:0);const w=sheetOf(a).ways,open=w.map((x,i)=>i).filter(i=>wayBlocked(p,w[i])===null).sort((x,y)=>w[y].base-w[x].base);return 'school:answer:'+(wrong?open[open.length-1]:open[0])}
+ if(a?.kind==='exam'){const t=a.exam==='theory',now=t&&a.focus!==undefined?examProgress(p,a)!.now!:null;if(now){const r=rightPick(now.block,now.picks.length);if(!wrong)return 'school:answer:'+r;return 'school:answer:'+Array.from({length:optionsOf(now.block)},(_,i)=>i).reverse().find(i=>i!==r&&blocked(p,'school:answer:'+i)===null)}
+  const c=t?theorySets(yearOf(p))[a.set][a.answers.length].correct:0;if(t)return 'school:answer:'+(wrong?[2,1,0].find(i=>i!==c&&blocked(p,'school:answer:'+i)===null):c);
+  const o=practicalSets(yearOf(p))[a.set][a.answers.length].options,open=o.map((x,i)=>i).filter(i=>optionKnown(p,o[i])).sort((x,y)=>o[y].base-o[x].base);return 'school:answer:'+(wrong?open[open.length-1]:open[0])}
+ if(a?.kind==='repeat'){const right=repeatQuestion(p,a).correct;return 'school:answer:'+(wrong?(right+1)%3:right)}
  if(a?.kind!=='lesson'||!a.work)return null;const at=workOf(p,a)!;
  if(a.subject==='transfiguration'&&a.work.bold===undefined)return 'school:aim:sure';if(!at.now)return 'school:finish';
  const {block,picks}=at.now,right=rightPick(block,picks.length),open=Array.from({length:optionsOf(block)},(_,i)=>i).filter(i=>blocked(p,'school:pick:'+i)===null);
@@ -320,20 +333,28 @@ function optionScore(p:Player,subject:SubjectId,o:StationOption){
  const skill=o.spell?p.spells[o.spell]===undefined?0:2+Math.floor(p.spells[o.spell]!*6/100):clamp(p.attrs[o.attr!]-2,0,8);
  return o.base+skill+Math.floor(current(p,subject).practice*12/100);
 }
+/** Od 1.7.0: teoria to odpowiedzi 45, wiedza 45 i koncentracja 10, a praktyka stacje 90 i koncentracja 10. */
+export const EXAM_WEIGHTS={answers:45,knowledge:45,stations:90,focus:10} as const;
+/** Koncentracja: po połowie z energii i zdrowia w chwili wejścia na salę. */
+export const focusOf=(p:Player)=>clamp(Math.round(5*p.mana/maxMana(p)+5*p.hp/maxHP(p)),0,EXAM_WEIGHTS.focus);
+/** Stan arkusza teorii. Null oznacza odpowiedzi, które do niego nie pasują. */
+export const examProgress=(p:Player,a:ActiveExam):Progress|null=>replay(sheetTask(yearOf(p),a.set),a.answers);
 function finishExam(q:Player,s:SchoolRecord,a:ActiveExam){
  const record=s.exams[a.exam];let marks:number[],score:number;
  if(a.exam==='theory'){
-  marks=theorySets(yearOf(q))[a.set].map((x,i)=>x.correct===a.answers[i]?10:0);
-  score=marks.reduce((x,y)=>x+y,0)+Math.round(SUBJECT_IDS.reduce((n,id)=>n+current(q,id).knowledge,0)/SUBJECT_IDS.length*.4);
+  const known=SUBJECT_IDS.reduce((n,id)=>n+current(q,id).knowledge,0)/SUBJECT_IDS.length;
+  if(a.focus===undefined){marks=theorySets(yearOf(q))[a.set].map((x,i)=>x.correct===a.answers[i]?10:0);score=marks.reduce((x,y)=>x+y,0)+Math.round(known*.4)}
+  // Każde z sześciu zadań jest warte 7,5 punktu. Zamiana dwóch miejsc w kolejności zabiera połowę.
+  else{marks=examProgress(q,a)!.steps.map(x=>x.wrong===0?2:x.wrong===1&&x.block.t==='order'?1:0);score=Math.round(marks.reduce((x,y)=>x+y,0)*EXAM_WEIGHTS.answers/12+known*EXAM_WEIGHTS.knowledge/100)+a.focus}
  }else{
   marks=practicalSets(yearOf(q))[a.set].map((x,i)=>optionScore(q,x.subject,x.options[a.answers[i]]));
-  score=marks.reduce((x,y)=>x+y,0);
+  score=marks.reduce((x,y)=>x+y,0);if(a.focus!==undefined)score=Math.round(Math.min(100,score)*EXAM_WEIGHTS.stations/100)+a.focus;
  }
  score=clamp(score,0,100);const grade=gradeOf(score),before=record.best===null?null:gradeOf(record.best);
- record.attempts++;record.last={score,set:a.set,marks,day:calendar(q.time).day};record.best=Math.max(record.best??0,score);
+ record.attempts++;record.last={score,set:a.set,marks,day:calendar(q.time).day,...(a.focus===undefined?{}:{focus:a.focus})};record.best=Math.max(record.best??0,score);
  // Poprawa dopłaca wyłącznie różnicę względem najlepszej dotychczasowej oceny.
  const best=gradeOf(record.best),bonus=best.xp-(before?.xp??0);if(best.points)s.ledger['exam:'+a.exam]=best.points;if(bonus>0)xp(q,bonus);
- s.active=null;s.report={title:EXAM_NAMES[a.exam]+': '+grade.name,lines:[score+'/100 punktów.',score>=PASS?'Egzamin zaliczony.':'Egzamin niezaliczony. Możesz poprawić go na kolejnej sesji.',...(before&&best===before&&score>=PASS?['Najlepsza ocena pozostaje bez zmian: '+best.name+'.']:[])]};
+ s.active=null;s.report={title:EXAM_NAMES[a.exam]+': '+grade.name,lines:[score+'/100 punktów.'+(a.focus===undefined?'':' Koncentracja: '+a.focus+'/10.'),score>=PASS?'Egzamin zaliczony.':'Egzamin niezaliczony. Możesz poprawić go na kolejnej sesji.',...(before&&best===before&&score>=PASS?['Najlepsza ocena pozostaje bez zmian: '+best.name+'.']:[])]};
  note(q,EXAM_NAMES[a.exam]+': '+grade.name+' ('+score+'/100).');step(q);
 }
 
@@ -346,9 +367,10 @@ export function schoolAct(q:Player,action:string):boolean{
  case 'answer':
   if(a!.kind==='lesson')a!.answer=Number(arg);
   else if(a!.kind==='spell')answerSpell(q,a!,Number(arg));
+  else if(a!.kind==='final')answerDegree(q,a!,Number(arg));
   else if(a!.kind==='errand')answerErrand(q,a!,Number(arg));
   else if(a!.kind==='repeat')finishRepeat(q,s,a!,Number(arg));
-  else{a!.answers.push(Number(arg));if(a!.answers.length===examLength(a!.exam))finishExam(q,s,a!)}
+  else{a!.answers.push(Number(arg));if(a!.exam==='theory'&&a!.focus!==undefined?!examProgress(q,a!)!.now:a!.answers.length===examLength(a!.exam))finishExam(q,s,a!)}
   break;
  case 'approach':{
   const l=a as ActiveLesson;if(arg==='solo'){finishLesson(q,s,l,arg);break}
@@ -356,7 +378,7 @@ export function schoolAct(q:Player,action:string):boolean{
   break;}
  case 'aim':(a as ActiveLesson).work!.bold=arg==='bold';break;
  case 'pick':(a as ActiveLesson).work!.picks.push(Number(arg));break;
- case 'undo':(a as ActiveLesson).work!.picks.pop();break;
+ case 'undo':if(a?.kind==='exam')a.answers.pop();else (a as ActiveLesson).work!.picks.pop();break;
  case 'again':{const l=a as ActiveLesson,done=workOf(q,l)!.steps,n=done[done.length-1].picks.length;l.work!.picks.splice(-n);l.work!.again=true;break;}
  case 'cast':{const l=a as ActiveLesson,k=lessonOf(q,l).trick!.spell;q.mana-=SPELLS[k].cost;q.spells[k]=clamp((q.spells[k]??0)+5,0,100);l.work!.picks.push(CAST);l.work!.cast=true;break;}
  case 'finish':finishLesson(q,s,a as ActiveLesson,(a as ActiveLesson).work!.mode);break;
@@ -369,8 +391,9 @@ export function schoolAct(q:Player,action:string):boolean{
   const id=arg as SubjectId;if(repeatTask(q,id,verb)){s.active={kind:'repeat',subject:id,verb};break}
   const {gain,done,why}=runCycle(q,id,verb,Number(many??1));repeatReport(q,s,id,verb,gain,done>1?['Pory dnia: '+done+'.'+(why?' Dalej nie: '+why.replace(/\.$/,'')+'.':'')]:[]);break;}
  case 'exam':{
-  const id=arg as ExamId;if(id==='practical')q.mana-=PRACTICAL_MANA;
-  s.active={kind:'exam',exam:id,set:s.exams[id].attempts%2,answers:[]};break;}
+  const id=arg as ExamId,focus=focusOf(q);if(id==='practical')q.mana-=PRACTICAL_MANA;
+  s.active={kind:'exam',exam:id,set:s.exams[id].attempts%2,answers:[],focus};break;}
+ case 'degree':s.active=startDegree(q,arg as Level,many as SubjectId);break;
  case 'seminar':
   flag(q,seminarFlag(q,arg));
   if(arg==='theory'){q.points++;xp(q,10);s.report={title:'Seminarium teorii magii',lines:['Otrzymujesz 1 punkt rozwoju i 10 doświadczenia.']};note(q,'Ukończono seminarium teorii magii.')}
@@ -385,7 +408,7 @@ const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Ar
 export function validateSchool(x:unknown):x is SchoolRecord{
  if(!obj(x)||!obj(x.subjects)||!obj(x.exams)||!obj(x.ledger))return false;const s=x as SchoolRecord;
  if(!SUBJECT_IDS.every(id=>{const r=s.subjects[id];return obj(r)&&int(r.knowledge,0,100)&&int(r.practice,0,100)&&int(r.lessons,0,LESSONS_PER_SUBJECT)&&int(r.studies,0,1e6)&&int(r.drills,0,1e6)}))return false;
- if(!EXAM_IDS.every(id=>{const e=s.exams[id];return obj(e)&&int(e.attempts,0,1e6)&&(e.best===null||int(e.best,0,100))&&(e.last===null||(obj(e.last)&&int(e.last.score,0,100)&&int(e.last.set,0,1)&&int(e.last.day,1,1e9)&&Array.isArray(e.last.marks)&&e.last.marks.length===examLength(id)&&e.last.marks.every(m=>int(m,0,100))))}))return false;
+ if(!EXAM_IDS.every(id=>{const e=s.exams[id];return obj(e)&&int(e.attempts,0,1e6)&&(e.best===null||int(e.best,0,100))&&(e.last===null||(obj(e.last)&&int(e.last.score,0,100)&&int(e.last.set,0,1)&&int(e.last.day,1,1e9)&&(e.last.focus===undefined||int(e.last.focus,0,EXAM_WEIGHTS.focus))&&Array.isArray(e.last.marks)&&e.last.marks.length===examLength(id)&&e.last.marks.every(m=>int(m,0,100))))}))return false;
  if(!Object.values(s.ledger).every(v=>int(v,-50,50)))return false;
  const a=s.active;if(a!==null){
   if(!obj(a))return false;
@@ -393,7 +416,8 @@ export function validateSchool(x:unknown):x is SchoolRecord{
   else if(a.kind==='spell'){if(!Object.hasOwn(SPELLS,a.spell)||typeof a.trial!=='boolean'||!Array.isArray(a.picks)||a.picks.length>2||(!a.trial&&a.picks.length>0)||!a.picks.every(v=>int(v,0,2)))return false}
   else if(a.kind==='errand'){if(!validErrand(a))return false}
   else if(a.kind==='repeat'){if(!isSubject(a.subject)||!(a.verb==='study'||(a.verb==='drill'&&SUBJECTS[a.subject].practical))||!s.subjects[a.subject].lessons||s.subjects[a.subject][a.verb==='study'?'studies':'drills']>=REPEAT_TASKS)return false}
-  else if(a.kind==='exam'){if(!isExam(a.exam)||!int(a.set,0,1)||!Array.isArray(a.answers)||a.answers.length>=examLength(a.exam)||!a.answers.every(v=>int(v,0,2)))return false}
+  else if(a.kind==='exam'){if(!isExam(a.exam)||!int(a.set,0,1)||!Array.isArray(a.answers)||!(a.focus===undefined||int(a.focus,0,EXAM_WEIGHTS.focus)))return false;const sheet=a.exam==='theory'&&a.focus!==undefined;if(a.answers.length>=(sheet?20:examLength(a.exam))||!a.answers.every(v=>int(v,0,sheet?9:2)))return false}
+  else if(a.kind==='final'){if(!(a.level==='sum'||a.level==='owutem')||!isSubject(a.subject)||!int(a.set,0,1)||!Array.isArray(a.picks)||a.picks.length>1||!a.picks.every(v=>int(v,0,2)))return false}
   else return false;
  }
  if(s.slips!==undefined&&!(obj(s.slips)&&Object.entries(s.slips).every(([k,v])=>isSubject(k)&&obj(v)&&int(v.lesson,0,LESSONS_PER_SUBJECT-1)&&int(v.step,0,9))))return false;
@@ -404,5 +428,5 @@ export function validateSchool(x:unknown):x is SchoolRecord{
 const maybe=(v:unknown)=>v===undefined||v===true;
 /** Sam kształt. Zgodność wyborów z zadaniem zależy od roku postaci i sprawdza ją `validateWork`. */
 const validWork=(x:unknown):x is LessonWork=>obj(x)&&(x.mode==='practice'||x.mode==='help')&&Array.isArray(x.picks)&&x.picks.length<=40&&x.picks.every(v=>int(v,CAST,9))&&maybe(x.cast)&&maybe(x.again)&&maybe(x.tip)&&(x.bold===undefined||typeof x.bold==='boolean');
-export function validateWork(p:Player):boolean{const a=p.school?.active;return a?.kind!=='lesson'||!a.work||workOf(p,a)!==null}
+export function validateWork(p:Player):boolean{const a=p.school?.active;if(a?.kind==='exam'&&a.exam==='theory'&&a.focus!==undefined)return !!examProgress(p,a)?.now;return a?.kind!=='lesson'||!a.work||workOf(p,a)!==null}
 const examLength=(id:ExamId)=>(id==='theory'?THEORY_SETS:PRACTICAL_SETS)[0].length;

@@ -4,6 +4,7 @@ import {SUBJECTS,type SubjectId} from './curriculum';
 import {darkOf,inquiryOpen} from './darkArts';
 import {LESSONS_PER_SUBJECT,ensureSchool,lessonOf,progress,schoolOf,taskFor,type ActiveErrand} from './education';
 import {ERRANDS,TIERS} from './errands';
+import {doorOpen} from './degrees';
 import {yearOf} from './year';
 import {busy,clamp,flag,moral,note,step,xp,type Player} from './engine';
 import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
@@ -69,7 +70,7 @@ export function mentorBlocked(p:Player,action:string):string|null{
   return mentorTrust(p,id)<CONSULT_AT?'Wymaga zaufania '+CONSULT_AT+' (masz '+mentorTrust(p,id)+').':!lessons?'Najpierw pójdź na pierwszą lekcję w tym roku.':lessons>=LESSONS_PER_SUBJECT?'Program tego roku już za Tobą.':schoolOf(p).tips?.includes(m.subject)?'Podpowiedź czeka już na następną lekcję.':r.consulted===month(p)?'Kolejna konsultacja w następnym miesiącu.':here;}
  case 'own':{
   const t=tierOf(p);if(t===null)return 'Pierwsze takie zadanie czeka w drugim roku.';
-  return r.own?.[t]?'To zadanie już za Tobą.':mentorTrust(p,id)<TIERS[t].trust?'Wymaga zaufania '+TIERS[t].trust+' (masz '+mentorTrust(p,id)+').':here;}
+  return r.own?.[t]?'To zadanie już za Tobą.':mentorTrust(p,id)<TIERS[t].trust&&!(t===2&&doorOpen(p,m.subject))?'Wymaga zaufania '+TIERS[t].trust+' (masz '+mentorTrust(p,id)+')'+(t===2?' albo SUM-u na P':'')+'.':here;}
  default:return 'Nieznana czynność.';
  }
 }
