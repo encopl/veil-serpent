@@ -1,0 +1,811 @@
+{
+ "package": 33,
+ "quests": [
+  {
+   "id": "y7-neville",
+   "title": "Miecz do połowy pokrzyw",
+   "size": "short",
+   "giver": "mira",
+   "summary": "Neville chce nauczyć się stać, kiedy wszyscy inni uciekają. Prosi Cię, żeby uczyć się tego razem.",
+   "start": {
+    "year": 7,
+    "stageMin": 10,
+    "monthFrom": 0
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "greenhouse",
+     "title": "Kto stoi, ten rośnie",
+     "text": "„Policzyłem”, mówi Neville. „Przez sześć lat cofałem się przeciętnie raz na dwa dni”. Stoi po kolana w pokrzywach i trzyma łopatkę jak miecz. „Chcę umieć jedno: nie zrobić kroku w tył. Tylko tyle. Popchniesz mnie?” Czerwieni się. „Zaklęciem. Naprawdę. Ale powiedz mi potem, czy było warto”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "ch12",
+           "ending": "blank"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch8",
+           "ending": "owned"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch10",
+           "ending": "leash"
+          }
+         }
+        ]
+       },
+       "text": "Neville stoi po kolana w pokrzywach i trzyma łopatkę jak miecz. Na Twój widok robi krok w tył. Patrzy na swoją stopę. „Widzisz”, mówi. „Przed Tobą też. Od jakiegoś czasu nawet głównie przed Tobą”. Głos mu drży, ale nie przestaje. „Chcę się tego oduczyć. Najlepiej na Tobie. Popchniesz mnie? Zaklęciem?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "Popchnij go, a potem zamieńcie się",
+       "desc": "Też umiesz się cofać",
+       "result": "Lądujecie w pokrzywach po równo, trzy do trzech. Przy siódmym razie Neville nawet nie drgnie. Pnącze trzyma go za kostkę, delikatnie, jak ręka na ramieniu. „Nie prosiłem go o to”, mówi zdumiony. „Samo”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-neville-ally"
+        ],
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Czym zasługuję na ten krok w tył?”",
+       "desc": "Zapytaj i wysłuchaj do końca",
+       "result": "Neville mówi. Nie wszystko jest miłe i ani jedna rzecz nie jest zmyślona. Słuchasz, stojąc w pokrzywach, i nie poprawiasz ani słowa. Kiedy kończy, robi krok. W przód. „No”, mówi zdziwiony. „Czyli tak to się robi”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-neville-ally"
+        ],
+        "moral": {
+         "honesty": 3
+        }
+       }
+      },
+      {
+       "title": "„Stać trzeba umieć w pojedynkę”",
+       "desc": "Lekcja bez taryfy ulgowej",
+       "result": "Pchasz raz, mocno. Wstaje. Pchasz drugi raz. Wstaje. Przy dziesiątym nie prosi już, żeby mu powiedzieć, czy było warto. Otrzepuje kolana. „Dziękuję”, mówi grzecznie, tak jak dziękuje się nauczycielowi, którego się nie lubi.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-neville-lost"
+        ],
+        "moral": {
+         "power": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "greenhouse",
+     "title": "Imię dla łopatki",
+     "text": "Wieczorem szklarnia pachnie mokrą ziemią. Neville siedzi na odwróconym wiadrze i owija trzonek łopatki sznurkiem. „Bohaterowie mają miecze z imionami”, mówi. „Mnie babcia dała to. Trzy pokolenia przekopały tym ogródek. Myślisz, że to śmieszne, gdybym wziął ją ze sobą? W czerwcu? Tam?”",
+     "choices": [
+      {
+       "title": "„Weź. I nadaj jej imię”",
+       "desc": "Każda broń potrzebuje powodu",
+       "result": "„Augusta”, mówi od razu, jakby czekał sześć lat, aż ktoś zapyta. Pani Sprout, która podsłuchuje zza paproci, wydmuchuje nos w fartuch. Łopatka lekko świeci. Może to od wilgoci. Może nie.",
+       "next": "end:named",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "„Weź różdżkę. Łopatkę zostaw w domu”",
+       "desc": "Rozsądek też jest troską",
+       "result": "„Wezmę obie”, postanawia po namyśle. „Jedną do walki, a drugą na potem. Po wszystkim i tak trzeba będzie coś posadzić”. Trudno się z tym spierać i nawet nie próbujesz.",
+       "next": "end:wand",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "named",
+     "title": "Augusta",
+     "text": "W czerwcu przeciwnicy Neville’a będą opowiadać o ogromnym rycerzu ze świecącym ostrzem. Nikt im nie uwierzy, że to był chłopak w swetrze, który pilnował przebiśniegów. On też nie będzie prostował.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "mira": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "wand",
+     "title": "Jedna na potem",
+     "text": "Od tego wieczora Neville nosi za pasem łopatkę i nie cofa się nawet przed Snape’em. Snape zauważa to pierwszy. „Dwa punkty”, mówi w przestrzeń, „za postawę. Proszę nie przywyknąć”.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "mira": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ],
+   "notes": "q-y7-neville-ally: sojusznik w finale (src/legacy.ts). q-y7-neville-lost: odtrącony sojusznik, nie stanie w finale."
+  },
+  {
+   "id": "y7-harry",
+   "title": "Lustro na strychu",
+   "size": "short",
+   "giver": "harry",
+   "summary": "Harry’emu śni się sala z lustrem i ktoś, kto stoi tyłem. Chce tam pójść naprawdę.",
+   "start": {
+    "year": 7,
+    "stageMin": 10,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "crypt",
+     "title": "Kto stoi tyłem",
+     "text": "„To tu”, szepcze Harry. W bocznej wnęce krypty stoi lustro, wysokie, zakryte prześcieradłem. „Śni mi się, że go odsłaniam i że on się odwraca. Zawsze się wtedy budzę”. Trzyma róg płótna i nie ciągnie. „Dumbledore mówi, że to nie jest żadna przepowiednia. Tylko zaproszenie. A ja mam dość bycia zapraszanym w pojedynkę”.",
+     "choices": [
+      {
+       "title": "Odsłońcie je razem",
+       "desc": "Każde za swój róg",
+       "result": "Płótno spada. W szkle stoi ktoś wysoki, odwrócony plecami, i czeka na Harry’ego. Widzi Was dwoje i waha się. Nie przygotował się na dwoje. „Dzień dobry”, mówi Harry i zaczyna się śmiać z nerwów. Szkło matowieje.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-harry-ally"
+        ],
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Stań z tyłu i pilnuj drzwi",
+       "desc": "To jego lustro",
+       "result": "Harry odsłania je sam. Stoi długo. Słyszysz, jak mówi cicho: „Nie, dziękuję. Mam już z kim”. Potem jeszcze ciszej: „Pokazał mi salę pełną ludzi, którzy na mnie patrzą. Skąd on wie, że to najgorsze?”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-harry-ally"
+        ],
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "„Zapytaj go, co oferuje”",
+       "desc": "Wiedza przyda się w czerwcu",
+       "result": "Harry patrzy na Ciebie dziwnie, ale pyta. Odpowiedź trwa minutę i nikt z Was nie powtórzy jej głośno. „Na końcu powiedział, że Ty już wiesz”, mówi Harry, składając prześcieradło bardzo równo. „Wiesz?”",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "power": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "crypt",
+     "title": "Po drugiej stronie prześcieradła",
+     "text": "Siedzicie na schodach i jecie kanapki, bo Harry wziął cztery, na wszelki wypadek. „Wszyscy zawsze mówią, że to ja będę musiał”, mówi z pełnymi ustami. „Od urodzenia. A ja patrzę na Ciebie od siedmiu lat i myślę: a jeśli to nie ja? Jeśli to nigdy nie miałem być ja?” Nie wygląda na zazdrosnego. Wygląda jak ktoś, komu zdjęto plecak.",
+     "choices": [
+      {
+       "title": "„To będziemy my. Wszyscy”",
+       "desc": "Nikt nie musi być wybrany",
+       "result": "„Dobra”, mówi Harry. Zapomina przełknąć. „Dobra. To lepsze”. Gwiżdże przez całą drogę na górę i przeskakuje fałszywy stopień dwa razy, dla przyjemności. Prześcieradło zostawiacie złożone na podłodze.",
+       "next": "end:both",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "„Tak. To będę ja”",
+       "desc": "Weź od niego ten plecak",
+       "result": "Mówisz to i czujesz, ile waży. Harry kiwa głową, bardzo poważnie, i oddaje Ci ostatnią kanapkę, jakby to było berło. „To ja będę z lewej”, mówi. „Uderzam lepiej, kiedy nikt nie patrzy”.",
+       "next": "end:mine",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "both",
+     "title": "Z lewej",
+     "text": "Sen już nie wraca. Zamiast niego Harry’emu śni się przegrany mecz z Puchonami, co uważa za ogromny postęp. Cedrik, kiedy to słyszy, prosi o szczegóły i o wynik na piśmie.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "harry": {
+        "trust": 3
+       }
+      }
+     }
+    },
+    {
+     "id": "mine",
+     "title": "Ostatnia kanapka",
+     "text": "Od tego dnia, kiedy ktoś na korytarzu szepcze „to on, wybrany”, Harry ogląda się i pokazuje kciukiem na Ciebie. Robi to z czystą, niczym nie zmąconą radością.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "harry": {
+        "respect": 3
+       }
+      }
+     }
+    }
+   ],
+   "notes": "q-y7-harry-ally: sojusznik w finale (src/legacy.ts)."
+  },
+  {
+   "id": "y7-hermione",
+   "title": "Osiemdziesiąt dwa odstępy",
+   "size": "short",
+   "giver": "hermione",
+   "summary": "W gazecie od lata brakuje jednego słowa. Hermiona chce wydrukować je z powrotem.",
+   "start": {
+    "year": 7,
+    "stageMin": 10,
+    "monthFrom": 0
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Wycięte",
+     "text": "Na stole leżą wszystkie numery „Proroka” od lipca. W każdym jest odstęp wielkości jednego słowa. „Osiemdziesiąt dwa”, mówi Hermiona. „Redaktorzy wycinają je sami. Nikt im nie kazał”. Zdejmuje z kolan zakurzoną maszynę do pisania. „Założyłam gazetę. Ma na razie jeden numer i jednego redaktora. Szukam drugiej osoby, która się nie boi i umie w przecinki”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "ch11",
+           "ending": "favour"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch9",
+           "ending": "hold"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch7",
+           "ending": "locked"
+          }
+         }
+        ]
+       },
+       "text": "Hermiona zasłania ręką maszynę do pisania. Dookoła leżą gazety z pustymi miejscami po jednym, zawsze tym samym słowie. Przez chwilę po prostu na Ciebie patrzy. „Zakładam gazetę. Pierwsza zasada: nie mamy tajemnic, którymi kogoś trzymamy. Ty masz. Wiem o jednej na pewno. Mimo to chcę robić ją z Tobą. Ale najpierw o tym usłyszę”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Usiądź i powiedz jej wszystko",
+       "desc": "Cały artykuł, bez skrótów",
+       "result": "Mówisz długo. Hermiona nie notuje, co jest u niej rzadkością. Na końcu kładzie dłoń na klawiszach. „Tego nie wydrukujemy”, mówi. „To jest Twoje. Ale dziękuję, że wiem”. Potem podsuwa Ci krzesło i drugi kubek.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-hermione-ally"
+        ],
+        "moral": {
+         "honesty": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zacznij pisać: „Voldemort”",
+       "desc": "Wielką czcionką, na pierwszej stronie",
+       "result": "Maszyna stuka jak serce. Dziewięć liter i kropka. Hermiona patrzy na nie z przechyloną głową. „Wygląda mniejszy”, zauważa. „Zawsze tak jest, kiedy się coś napisze”. Dopisuje pod spodem: „str. 2: pogoda”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-hermione-ally"
+        ],
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "„To niebezpieczne. Nie teraz”",
+       "desc": "Ostrożność czy strach?",
+       "result": "„Tak mówią w »Proroku«”, odpowiada Hermiona i wkręca kartkę. Nie jest zła. Jest rozczarowana, co jest gorsze. Stuka dwoma palcami, wolno, i nie prosi Cię już o przecinki. Zostajesz jednak przy stole.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Numer drugi",
+     "text": "O północy macie cztery strony. Jest imię, jest pogoda, jest przepis na zupę i lista stopni, które się zapadają. Zostało miejsce na jedną rzecz na samym dole. „Zawsze daje się tam coś, co czytelnik zapamięta”, mówi Hermiona i ziewa tak, że maszyna przeskakuje o wiersz. „Co ludzie powinni pamiętać? W czerwcu. Kiedy będzie ciemno”.",
+     "choices": [
+      {
+       "title": "„Że mogą zapytać: kto jest obok?”",
+       "desc": "I że ktoś odpowie",
+       "result": "Drukujecie sześćset egzemplarzy zaklęciem kopiującym. Rano ludzie czytają je na schodach, w łazience i pod stołem. Na samym dole, małą czcionką: „Kto jest obok? Zapytaj”. Do południa cały zamek pyta.",
+       "next": "end:who",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "„Jak wygląda jego osłona i gdzie pęka”",
+       "desc": "Praktyczne i konkretne",
+       "result": "Hermiona rysuje schemat, Ty dopisujesz strzałki. „On zawsze zaczyna od ramienia”, odkrywa nagle nad trzecim szkicem. „Zawsze! Spójrz!” Obudziliście panią Pince. Pani Pince czyta schemat i prosi o dwa egzemplarze.",
+       "next": "end:how",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "who",
+     "title": "Mała czcionka",
+     "text": "Gazeta nazywa się „Odstęp” i wychodzi w każdy czwartek. „Prorok” pisze o niej z oburzeniem i przez nieuwagę drukuje przy tym całe nazwisko. Hermiona oprawia ten numer w ramkę i kłania mu się co rano.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "hermione": {
+        "trust": 3
+       }
+      }
+     }
+    },
+    {
+     "id": "how",
+     "title": "Schemat na lodówkę",
+     "text": "Schemat wisi w każdym domu, w kuchni i, nie wiadomo jak, w gabinecie Snape’a. Dopisano na nim zielonym atramentem trzy poprawki. Wszystkie słuszne. Hermiona pyta, kto to. Snape radzi nie pytać.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "hermione": {
+        "trust": 2,
+        "respect": 1
+       }
+      }
+     }
+    }
+   ],
+   "notes": "q-y7-hermione-ally: sojusznik w finale (src/legacy.ts)."
+  },
+  {
+   "id": "y7-weasleys",
+   "title": "Zegar z ósmą wskazówką",
+   "size": "short",
+   "giver": "ron",
+   "summary": "Zegar pani Weasley pokazuje „śmiertelne niebezpieczeństwo” wszystkim naraz. Ron chce coś z tym zrobić.",
+   "start": {
+    "year": 7,
+    "stageMin": 10,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Wszystkie w jedną stronę",
+     "text": "Ron stawia na stole zegar. Osiem wskazówek i wszystkie pokazują to samo pole. „Mama nie może na niego patrzeć, a nie umie przestać”, mówi. „Dała mi go, żebym go naprawił. Jakbym umiał”. Fred zagląda od góry. „Możemy zmienić napis”, proponuje. „Na »lekki przeciąg«”. Nikt się nie śmieje. Fred też nie. Ginny trzyma śrubokręt i czeka.",
+     "choices": [
+      {
+       "title": "Dołóżcie nowe pole na tarczy",
+       "desc": "Czegoś na niej brakuje",
+       "result": "Malujecie je we czworo, pędzelkiem do brwi. Kiedy farba schnie, wskazówki drgają. Najpierw Ginny, potem Ron, potem wszystkie, jedna po drugiej, z cichym cykaniem, przesuwają się na nowe pole: „razem”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-weasleys-ally"
+        ],
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Rozbierz mechanizm i zobacz, czego się boi",
+       "desc": "Priori Incantatem",
+       "result": "Nad zegarem wychodzą po kolei wszystkie „w domu” z ostatnich dwudziestu lat, tysiące, jak wieczorne okna. Ron siada. „Pokażę to mamie”, mówi ochryple. „Nie powiem jej, że płakałem”. „Powiemy”, obiecuje Fred.",
+       "next": "s2",
+       "spell": "prior",
+       "effects": {
+        "flags": [
+         "q-y7-weasleys-ally"
+        ],
+        "points": 2
+       }
+      },
+      {
+       "title": "„Zostawcie. Przynajmniej jest szczery”",
+       "desc": "Zegar mówi prawdę",
+       "result": "Ginny odkłada śrubokręt. „Szczery to nie to samo co pomocny”, mówi. Owija zegar szalikiem, żeby mama nie musiała patrzeć, i sadza go w fotelu przy kominku jak chorego krewnego. Fred przykrywa go kocem.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "dorm",
+     "title": "Dziewiąta",
+     "text": "Pani Weasley przysyła paczkę: bigos, skarpety i małe zawiniątko w bibule. W środku jest dziewiąta wskazówka, świeżo wycięta z łyżeczki. Wyryto na niej Twoje imię, trochę krzywo, bo pan Weasley robił to przy świecy. Ron ogląda swoje buty. „No”, mówi. „Ona tak ma. Nie musisz. To tylko łyżeczka”. Ginny kopie go w kostkę.",
+     "choices": [
+      {
+       "title": "Przykręćcie ją od razu",
+       "desc": "Jest jeszcze jedna śrubka",
+       "result": "Wskazówka kręci się dwa razy dookoła, jakby się rozglądała, i staje przy pozostałych. Fred przygląda się. „Teraz zegar jest za ciasny”, ogłasza. „Doskonale. Dokładnie jak w domu”. Bigos zjadacie z garnka.",
+       "next": "end:ninth",
+       "effects": {
+        "flags": [
+         "q-y7-weasleys-ally"
+        ],
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "„Zatrzymam ją w kieszeni”",
+       "desc": "Na czerwiec",
+       "result": "Ron kiwa głową, jakby rozumiał więcej, niż powiedziano. „Dobrze”, mówi. „Tylko ją oddaj. Potem. Osobiście. Mama liczy sztućce”. Łyżeczka jest ciepła przez całą zimę, nawet na mrozie.",
+       "next": "end:pocket",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "ninth",
+     "title": "Lekki przeciąg",
+     "text": "Pani Weasley przysyła list z jednym zdaniem, sześć razy przekreślonym i siedem razy napisanym od nowa: „Obiad w niedziele o drugiej, zawsze, bez względu na to, co się będzie działo”.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "ron": {
+        "trust": 2
+       },
+       "ginny": {
+        "trust": 2
+       },
+       "fred": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "pocket",
+     "title": "Policzone sztućce",
+     "text": "W szufladzie w Norze leży widelec z karteczką: „czeka na łyżeczkę”. Pan Weasley dopisał: „i na osobę”. Zegar tyka spokojniej, odkąd wszyscy wiedzą, że ktoś ma coś do oddania.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "ron": {
+        "respect": 2
+       },
+       "ginny": {
+        "trust": 1
+       }
+      }
+     }
+    }
+   ],
+   "notes": "q-y7-weasleys-ally: sojusznik w finale (src/legacy.ts)."
+  },
+  {
+   "id": "y7-luna",
+   "title": "Drzwi na łące",
+   "size": "short",
+   "giver": "luna",
+   "summary": "Luna zbudowała latem drzwi bez domu. Ktoś zaczął pukać w nie od drugiej strony.",
+   "start": {
+    "year": 7,
+    "stageMin": 10,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "lake",
+     "title": "Puk",
+     "text": "Luna przyniosła drzwi do Hogwartu, na plecach. Stoją teraz nad jeziorem, w samej framudze, i można obejść je dookoła. „Puka”, mówi spokojnie. Rzeczywiście. Trzy razy, bardzo uprzejmie. „Mówi, że jest stamtąd zimno i że wystarczy uchylić. Ja myślę, że nie kłamie, że mu zimno. Tylko nie mówi, że to on”. Podaje Ci klamkę. Osobno.",
+     "choices": [
+      {
+       "title": "„Zapukajmy do niego”",
+       "desc": "Niech też nie wie, kto to",
+       "result": "Pukacie, we dwoje, w rytmie piosenki o sowie. Po drugiej stronie robi się cicho. „Kto tam?”, pyta szept podejrzliwie. „Nikt ważny”, odpowiada Luna radośnie. Cisza trwa tak długo, że zaczyna padać śnieg.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-luna-ally"
+        ],
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zamknij drzwi porządnie",
+       "desc": "Colloportus to za mało, trzeba słowa",
+       "result": "„Dobranoc”, mówisz do drewna i przekręcasz klamkę w górę. Luna kiwa głową. „Nikt mu tego nie mówi”, zauważa. „Wszyscy tylko krzyczą albo uciekają. Dobranoc jest bardzo mocnym słowem. Kończy rzeczy”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-luna-ally"
+        ],
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Uchyl na palec",
+       "desc": "Ciekawość",
+       "result": "Zimno wchodzi jak nóż w masło i coś wciąga Ci szalik na drugą stronę. Luna opiera się o drzwi całym ciałem i domyka je biodrem. „Lubiłam ten szalik”, mówi. „Teraz będzie wiedział, czym pachniesz”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "power": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "lake",
+     "title": "Dokąd prowadzą",
+     "text": "Siedzicie w trawie i patrzycie na jezioro przez framugę. Wygląda tak samo jak obok, ale jednak lepiej się patrzy. „Tata pytał, po co drzwi bez domu”, mówi Luna. „Powiedziałam, że dom jest po obu stronach, tylko ludzie zapominają wchodzić”. Zakłada Ci na głowę wianek z rdestu. „W czerwcu wszyscy będą chcieli wyjść. Dobrze, żeby gdzieś stały drzwi, prawda?”",
+     "choices": [
+      {
+       "title": "Postawcie je w Wielkiej Sali",
+       "desc": "Jako wyjście, którego on nie zna",
+       "result": "Stoją teraz za stołem nauczycieli, pomalowane na niebiesko. Prowadzą na łąkę za domem Luny, gdzie czeka jej tata z kocami i bardzo dużą ilością zupy z rzodkiewek. Wilf dopisuje je do planu.",
+       "next": "end:exit",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zostawcie je tu i przychodźcie czasem",
+       "desc": "Nie wszystko musi być na wojnę",
+       "result": "W pierwszą ciepłą sobotę przez drzwi przechodzi pół szkoły, jedno po drugim, i każdy mówi po drugiej stronie, że jest inaczej. Snape przechodzi ostatni, wieczorem, kiedy myśli, że nikt nie widzi. Uśmiecha się. Luna widzi.",
+       "next": "end:frame",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "exit",
+     "title": "Zupa z rzodkiewek",
+     "text": "Na drzwiach wisi kartka: „W razie końca świata pchać”. Pod spodem, pismem McGonagall: „Nie biegać”. Pukanie ucichło. Luna mówi, że pewnie mu głupio.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "luna": {
+        "trust": 2,
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "frame",
+     "title": "Inaczej",
+     "text": "Framuga zarasta powojem. Zakochani umawiają się przy niej, pierwszaki grają w niej w klasy, a kałamarnica przynosi pod próg muszle. „Widzisz”, mówi Luna. „Już jest dom”.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "luna": {
+        "trust": 3
+       }
+      }
+     }
+    }
+   ],
+   "notes": "q-y7-luna-ally: sojusznik w finale (src/legacy.ts)."
+  },
+  {
+   "id": "y7-teachers",
+   "title": "Rada pedagogiczna",
+   "size": "short",
+   "giver": "wray",
+   "summary": "Nauczyciele głosują, czy pozwolić uczniom walczyć. McGonagall prosi, żeby ktoś z Was przyszedł i coś powiedział.",
+   "start": {
+    "year": 7,
+    "stageMin": 10,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Sześć krzeseł i jedno za małe",
+     "text": "Siedzą w ławkach dla uczniów, bo sala jest zajęta, i wszyscy wyglądają niewygodnie. Snape w ogóle się nie mieści. „Pytanie jest proste”, zaczyna McGonagall. „W czerwcu odsyłamy Państwa do domu czy nie”. „To dzieci”, mówi Sprout. „To najlepszy rocznik od pół wieku”, piszczy Flitwick. Wszyscy naraz patrzą na Ciebie. „Stoisz przed katedrą”, zauważa Lupin łagodnie. „To chyba znaczy, że słuchamy”.",
+     "choices": [
+      {
+       "title": "„Najmłodsi nie. Reszta niech wybierze”",
+       "desc": "Każdy podpisuje się za siebie",
+       "result": "Sprout notuje, Flitwick kiwa głową. „A rodzice?”, pyta Lupin. „Zapytamy ich. Listem. Z prawdą w środku”. Snape unosi brew. „Z prawdą”, powtarza. „Cóż za nowatorska metoda”. Nie jest to głos przeciw.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-teachers-ally"
+        ],
+        "moral": {
+         "law": 2
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "„Nauczyliście nas. Zobaczcie czego”",
+       "desc": "Pokaz zamiast przemowy",
+       "result": "Wychodzicie na dziedziniec: Ty i sześć osobistych najgorszych koszmarów każdego ucznia. Uderzają naraz. Osłona ani drgnie. McGonagall opuszcza różdżkę ostatnia. „To jest moje zaklęcie”, mówi cicho Flitwick. „Tylko lepsze”.",
+       "next": "s2",
+       "spell": "maxima",
+       "effects": {
+        "flags": [
+         "q-y7-teachers-ally"
+        ],
+        "moral": {
+         "ambition": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "„I tak byśmy nie posłuchali”",
+       "desc": "Szczerość do bólu",
+       "result": "„Wiemy”, mówi pięć głosów zmęczonych od lat. „Dlatego głosujemy, czy udawać, że się zgadzamy”, dodaje Snape. McGonagall zdejmuje okulary i trze nos. Jest w tej sali jakoś domowo i bardzo smutno.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "classroom",
+     "title": "Kto podnosi rękę",
+     "text": "Cztery ręce za, jedna przeciw. To ręka Snape’a. „Ktoś musi być przeciw”, mówi. „Żeby było wiadomo, że to przemyślano”. Potem wstaje, ławka wstaje razem z nim, i podaje Ci kopertę. „Proszę to otworzyć tylko wtedy, gdy mnie tam nie będzie. To przepis na wszystko, czego nie zdążyłem Państwu powiedzieć na lekcjach. Zajmuje pół strony”.",
+     "choices": [
+      {
+       "title": "Oddaj mu ją: „Powie nam pan osobiście”",
+       "desc": "Po egzaminach",
+       "result": "Snape patrzy na kopertę, jakby nigdy żadnej mu nie zwrócono. „Impertynencja”, mówi. Chowa ją do wewnętrznej kieszeni. Przez resztę zebrania siedzi prosto i dwa razy zapomina być przeciw.",
+       "next": "end:return",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "mentor": {
+         "crewe": 2
+        }
+       }
+      },
+      {
+       "title": "Weź ją i schowaj",
+       "desc": "Obietnica to obietnica",
+       "result": "Jest lekka. „Dziękuję”, mówi Snape i jest to słowo tak rzadkie, że Flitwick spada z podręczników. Koperta leży pod Twoją poduszką do czerwca. Nie otwierasz jej ani razu. Raz ją wąchasz: mięta.",
+       "next": "end:keep",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "mentor": {
+         "crewe": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "return",
+     "title": "Jeden przeciw",
+     "text": "W protokole zapisano: „Uchwalono. Pan Snape był przeciw, po czym został do końca i poprawił wszystkim plan obrony”. Podpisało go całe grono. Pod spodem jest odcisk kociej łapki. Wszyscy udają, że to pani Norris.",
+     "effects": {
+      "points": 1
+     }
+    },
+    {
+     "id": "keep",
+     "title": "Koperta pod poduszką",
+     "text": "Od świąt każdy nauczyciel zaczyna lekcję tym samym zdaniem: „To się przyda”. I przydaje się. Uczniowie po raz pierwszy w historii szkoły przychodzą na historię magii przed dzwonkiem.",
+     "effects": {
+      "points": 1
+     }
+    }
+   ],
+   "notes": "q-y7-teachers-ally: sojusznik w finale (src/legacy.ts)."
+  }
+ ]
+}

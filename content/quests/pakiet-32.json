@@ -1,0 +1,1389 @@
+{
+ "package": 32,
+ "quests": [
+  {
+   "id": "ch13",
+   "title": "Rozdział XIII: Kto gasi świece",
+   "size": "chapter",
+   "giver": "dumbledore",
+   "summary": "Co noc o trzeciej siedem gaśnie jedna świeca. Ktoś czyta listę imion z całego zamku i jest już przy Twoim.",
+   "start": {
+    "year": 7,
+    "stageMin": 10,
+    "any": [
+     {
+      "quest": {
+       "id": "ch12",
+       "ending": "chair"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch12",
+       "ending": "gate"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch12",
+       "ending": "letters"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch12",
+       "ending": "blank"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Trzecia siedem",
+     "text": "Wrzesień. Dumbledore czeka na Ciebie przy pustym stole, w szlafroku w gwiazdy. Nad nim gaśnie świeca. Nikt jej nie dotknął. „Czwarta od poniedziałku”, mówi. „I za każdym razem ktoś w zamku budzi się i nie pamięta jednego słowa. Dziś kucharka zapomniała »sól«. Wczoraj Hannah, jak miała na imię jej babcia”. Składa dłonie. „Ktoś czyta naszą listę. Po kolei. Boję się, że wiem kto”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch12",
+         "ending": "blank"
+        }
+       },
+       "text": "Wrzesień. Dumbledore czeka przy pustym stole, w szlafroku w gwiazdy. Nad nim gaśnie świeca. „Czwarta od poniedziałku”, mówi i nie patrzy na Ciebie. „Za każdym razem ktoś budzi się i nie pamięta jednego słowa. W czerwcu ja też czegoś zapomniałem. Nie wiem czego. Wiem tylko, że ktoś nauczył się od nas, jak to się robi”. Milczy długo. „Pomożesz mi?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Proszę powiedzieć to imię”",
+       "desc": "Ktoś musi zacząć",
+       "result": "„Voldemort”, mówi Dumbledore zwyczajnie, jakby podawał godzinę. Płomienie kładą się na bok i wracają. „Proszę zauważyć”, dodaje. „Nic się nie stało. Pół wieku uczymy się wzajemnie, że coś się stanie”. Wyjmuje z rękawa stare zdjęcie.",
+       "next": "s2-photo",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zostań w sali do następnej nocy",
+       "desc": "Trzeba go zobaczyć przy pracy",
+       "result": "Koc przynosi Ci Zgredek, a kakao, ku zdumieniu wszystkich, Filch. „Też nie śpię”, burczy i siada trzy krzesła dalej. Pani Norris wskakuje Ci na kolana. O drugiej w nocy we troje pilnujecie dziewięćdziesięciu ośmiu świec.",
+       "next": "s2-watch",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zbierz wszystkie zapomniane słowa",
+       "desc": "Może układają się w zdanie",
+       "result": "Sól. Rosemary. Czwartek. Kołysanka. Hermiona zapisuje je na karteczkach i przesuwa po stole do rana. „To nie zdanie”, mówi wreszcie, blada. „To rzeczy, które ludzie mówią sobie w domu. On zabiera dom, po jednym słowie”.",
+       "next": "s2-photo",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-photo",
+     "location": "library",
+     "title": "Prefekt, który się nie rusza",
+     "monthFrom": 1,
+     "text": "Październik. Na zdjęciu sprzed pół wieku stoi przystojny chłopak z odznaką. Wszyscy wokół mrugają i poprawiają kołnierze. On jeden stoi nieruchomo i patrzy prosto w obiektyw. „Tom Riddle”, czyta Hermiona. „Najlepszy uczeń, jakiego miał Hogwart. Tak piszą wszyscy. Tym samym zdaniem”. Pochyla się. „Przed chwilą patrzył w lewo”.",
+     "choices": [
+      {
+       "title": "Zapytaj portrety, jaki był",
+       "desc": "Oleje pamiętają więcej niż klisza",
+       "result": "„Czarujący”, mówi pierwszy. „Czarujący”, mówi drugi. Dopiero gruba dama z naszyjnikiem kręci głową. „Kłaniał się nam codziennie. A potem raz zapomniał, że patrzymy, i zobaczyłam jego twarz bez ukłonu. Zmieniłam wtedy ścianę”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Sprawdź, kogo kazał się bać",
+       "desc": "Strach też zostawia papiery",
+       "result": "W rocznikach nie ma żadnego oskarżenia. Są za to prośby: o inne łóżko, o inną ławkę, o powrót do domu przed świętami. Czternaście próśb i ani jednego powodu. „Napisali »bez powodu«”, mówi Hermiona. „Wszyscy. Własną ręką”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Odwróć zdjęcie i podświetl",
+       "desc": "Lumos Solem",
+       "result": "Słońce przechodzi przez papier. Na odwrocie, odciśnięte od spodu, widać litery, które ktoś przestawiał jak klocki, aż z „Tom Riddle” zrobiło się coś innego. „Wymyślił je sobie w bibliotece”, szepcze Hermiona. „Przy tym stoliku. Miał szesnaście lat”.",
+       "next": "s3",
+       "spell": "solem",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-watch",
+     "location": "hall",
+     "title": "Ten, kto czyta",
+     "monthFrom": 1,
+     "text": "Październik, trzecia siedem. Pani Norris jeży się pierwsza. Potem słychać szept, cichy i uprzejmy, jak w urzędzie: „Abbott, Hannah. Ambrose, Wilf”. Przy każdym imieniu płomień jednej świecy schyla się, jakby się kłaniał. W czarnej szybie okna stoi wysoka postać i trzyma listę. Przesuwa palec niżej. Zatrzymuje się na Twoim nazwisku. I uśmiecha.",
+     "choices": [
+      {
+       "title": "„Jestem. Proszę czytać dalej”",
+       "desc": "Na apelu też tak się odpowiada",
+       "result": "Postać podnosi głowę. Nikt nigdy nie odpowiedział. „Ach”, mówi szept. „To Ty. Pamiętam Cię z krypty. Ktoś wtedy pytał, czego pragniesz. Słuchałem z drugiego pokoju”. Świeca, która miała zgasnąć, pali się dalej.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch13-spoke"
+        ],
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Osłoń świece do rana",
+       "desc": "Protego Horribilis",
+       "result": "Kopuła obejmuje cały stół i dziewięćdziesiąt osiem płomieni staje prosto. Szept urywa się w pół litery. Do świtu słychać tylko, jak Filch liczy pod nosem. Zgadza się. „No”, mówi. To największa pochwała, jaką kiedykolwiek od niego słyszano.",
+       "next": "s3",
+       "spell": "horribilis",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zgaś jedną samodzielnie i patrz, co zrobi",
+       "desc": "Ciekawość ma swoją cenę",
+       "result": "Szept milknie, zdziwiony. „Pomagasz mi?”, pyta. W szybie widać teraz twarz, a raczej miejsce na nią. „Większość czeka, aż zrobię to sam. Zapamiętam”. Filch patrzy na Ciebie, jakby pierwszy raz żałował kakao.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch13-spoke"
+        ],
+        "moral": {
+         "power": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "crypt",
+     "title": "Drugi słuchacz",
+     "monthFrom": 2,
+     "text": "Listopad. Schody do krypty znasz na pamięć, a i tak jest ich o jeden więcej. Tam, gdzie w pierwszym roku drżał w powietrzu odłam, stoi teraz lustro. Nie widać w nim Ciebie. Widać kryptę sprzed siedmiu lat i kogoś małego, w za dużej szacie, kto właśnie słyszy pytanie: „Czego pragniesz?”. A za plecami tego kogoś, w cieniu, stoi drugi słuchacz i robi notatki.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch6",
+         "ending": "master"
+        }
+       },
+       "text": "Listopad. Trzynasta ławka jest zajęta. Na Twoim miejscu, z rękami na oparciu, siedzi czyjś cień. „Wygodna”, mówi. „Lata temu szukałem jej i nie znalazłem. Ty umiesz siedzieć tam, skąd się rządzi”. W lustrze za nim widać kryptę sprzed siedmiu lat i kogoś małego, w za dużej szacie, kto słyszy pytanie: „Czego pragniesz?”. Cień robi notatki."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Powiedz małej osobie w lustrze: „Dasz radę”",
+       "desc": "Szkło czasem przepuszcza",
+       "result": "Mała postać odwraca głowę. Nie może Cię słyszeć, ale prostuje plecy. Pamiętasz to: tamten dziwny moment w krypcie, kiedy nagle zrobiło się lżej i nie było wiadomo dlaczego. Teraz już wiadomo. Cień przestaje pisać.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zmierz się z tym, co wyszło ze szkła",
+       "desc": "Echo ma cudzą twarz",
+       "result": "Lustro pęka na krzyż. Z rysy sypie się popiół i dziesiątki cichych „Sami-Wiecie-Kto”, które ktoś kiedyś wyszeptał i tu zostawił. „Z tego się zrobił”, rozumiesz. „Z naszych niedokończonych zdań”.",
+       "fight": {
+        "enemy": "echo",
+        "win": "s4",
+        "lose": "s3-shard"
+       },
+       "effects": {
+        "points": 1,
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Przeczytaj jego notatki",
+       "desc": "Leżą po Twojej stronie",
+       "result": "Siedem kartek, po jednej na rok. Zapisał wszystko, co było dla Ciebie trudne, i przy każdej rzeczy postawił mały znak: plus albo minus. Pod ostatnią kreską jest pytanie: „Czy potrafi stać się tym, czym ja się nie stałem?”.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-shard",
+     "location": "crypt",
+     "title": "Popiół na rękawie",
+     "monthFrom": 2,
+     "text": "Budzi Cię zimna posadzka. Lustro stoi całe i pokazuje już tylko Ciebie, siwego od popiołu. Na podłodze leżą dziesiątki cichych „Sami-Wiecie-Kto”, które ktoś kiedyś wyszeptał i tu zostawił. Szeleszczą jak liście. Schodami schodzi Filch z miotłą i lampą. „Wiedziałem, że narobisz”, mówi. Podaje Ci drugą miotłę.",
+     "choices": [
+      {
+       "title": "Zamiećcie je razem",
+       "desc": "Każdy szept na szufelkę",
+       "result": "Filch zamiata dokładnie, od ściany. „Z tego się zrobił”, rozumiesz nad trzecią szufelką. „Z naszych niedokończonych zdań”. Filch mruczy, że zawsze mówił: kto nie sprząta po sobie, ten hoduje licho.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Przeczytaj jeden na głos",
+       "desc": "I dokończ go",
+       "result": "„Sami-Wiecie-Kto”, szepcze liść. „Voldemort”, odpowiadasz. Liść rozsypuje się natychmiast, z ulgą. Filch wzdryga się, a potem pochyla nad następnym i mówi to samo. Głos mu się łamie, ale mówi.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "dorm",
+     "title": "Rozmowa przez szron",
+     "monthFrom": 3,
+     "text": "Grudzień. Szyba zarasta szronem i ktoś pisze po nim od drugiej strony. „Dobry wieczór. Nie lubię krzyczeć. Obserwuję Cię od siedmiu lat i zauważyłem coś, czego nie widzą inni: ludzie wokół Ciebie robią się silniejsi. To wielka moc i marnujesz ją na zadania domowe”. Litery topnieją i układają się w nowe. „Jest obok mnie jedno krzesło”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch10",
+         "ending": "leash"
+        }
+       },
+       "text": "Grudzień. Na szronie pojawia się pismo, piękne i równe. „Dobry wieczór. Widziałem dokument, na którym trzymasz Malfoyów. Doskonała robota. Lucjusz drżał przede mną latami, a przed Tobą kłania się pierwszy. Nauczyłem się czegoś, czytając Cię”. Litery topnieją i układają się w nowe. „Jest obok mnie jedno krzesło. Myślę, że od dawna je przymierzasz”."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "ch12",
+         "ending": "blank"
+        }
+       },
+       "text": "Grudzień. Na szronie pojawia się pismo. „Dobry wieczór. Przez pół wieku próbowałem sprawić, żeby zamek o kimś zapomniał. Zajęło mi to lata i nigdy nie udało się całkiem. A Tobie wystarczył czerwiec. Jak miał na imię ten chłopak? Widzisz. Nawet ja nie wiem. Podziwiam to”. Litery topnieją. „Jest obok mnie jedno krzesło”."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "ch8",
+         "ending": "owned"
+        }
+       },
+       "text": "Grudzień. Na szronie pojawia się pismo. „Dobry wieczór. Masz w kieszeni głos piekarki, a ja mam lustra pełne cudzych słów. Jesteśmy kolekcjonerami. Reszta tylko mówi”. Litery topnieją i układają się w nowe. „Obserwuję Cię od siedmiu lat. Ludzie wokół Ciebie są silni albo milczą. Jest obok mnie jedno krzesło”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Mam już miejsce przy stole”",
+       "desc": "Z wykrzyknikiem palcem na szybie",
+       "result": "Długo nic się nie dzieje. Potem na szkle pojawia się jedno słowo, drżącą ręką, jakby pisał je ktoś znacznie młodszy: „Przy którym?”. I natychmiast znika, starte rękawem. To był pierwszy błąd, jaki popełnił.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "„Co dostanę, jeśli usiądę?”",
+       "desc": "Zapytać to jeszcze nie zgoda",
+       "result": "„Wszystko, o co wstydzisz się prosić”, odpowiada natychmiast. Wymienia trzy rzeczy. Dwie są śmieszne. Trzecia jest prawdziwa i nikomu jej nie mówisz. Szron na szybie układa się w Twój profil, starszy o dziesięć lat. Bardzo piękny.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "power": 2
+        }
+       }
+      },
+      {
+       "title": "„Czego się boisz?”",
+       "desc": "Grzecznie, skoro lubi grzecznie",
+       "result": "Szyba pęka w rogu. „Ja?”, pisze. Potem: „Niczego”. Potem to wymazuje. Potem pisze jeszcze raz. Po czwartym razie szron jest tak starty, że widać przez niego prawdziwe gwiazdy i nikogo pod nimi.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "dungeon",
+     "title": "Człowiek, który usiadł",
+     "monthFrom": 3,
+     "text": "Snape zamyka drzwi i podwija lewy rękaw. Robi to jak ktoś, kto zdejmuje opatrunek. „Mnie też zaproponowano krzesło”, mówi. „Miałem dwadzieścia lat i nikt mnie nigdy nie zaprosił do żadnego stołu. Nie obiecywał potęgi. Powiedział, że mnie zauważył”. Opuszcza rękaw. „Jest wygodne przez tydzień. Potem okazuje się, że nie ma nóg i trzyma się tylko na tym, kto siedzi”.",
+     "choices": [
+      {
+       "title": "„Jak pan wstał?”",
+       "desc": "Tego nie ma w podręcznikach",
+       "result": "„Nie wstałem”, mówi Snape. „Przesunąłem je. Po centymetrze, przez siedemnaście lat, tak żeby stało po właściwej stronie stołu”. Dolewa Ci herbaty. Pierwszy raz, odkąd się znacie. „Nie polecam tej metody”, dodaje.",
+       "next": "s6",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "mentor": {
+         "crewe": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Proszę nauczyć mnie zamykać drzwi”",
+       "desc": "Oklumencja do północy",
+       "result": "Pukanie rozlega się raz, drugi, dziesiąty. Przy jedenastym Snape cofa się i opiera o stół. „Zamknięte”, mówi z czymś, co u niego jest dumą. „Kto ma w środku tyle krzeseł, ten nie potrzebuje jeszcze jednego”.",
+       "next": "s6",
+       "spell": "occlumens",
+       "effects": {
+        "flags": [
+         "q-ch13-closed"
+        ],
+        "points": 2
+       }
+      },
+      {
+       "title": "„A jeśli usiądę i wygram?”",
+       "desc": "Pytanie, od którego zimno w lochu",
+       "result": "Snape patrzy na Ciebie bardzo długo i nie mówi, że to niemożliwe. „To pytanie zadał sobie każdy z nas”, mówi w końcu. „Jedyna różnica jest taka, że Tobie mogłoby się to udać. I to jest w tym najgorsze”.",
+       "next": "s6",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "power": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "location": "hall",
+     "title": "Odpowiedź do pełnego kalendarza",
+     "monthFrom": 4,
+     "text": "Styczeń. Na szybach w całym zamku ukazuje się jedno zdanie: „Przyjdę w czerwcu. Wtedy odpowiesz”. Zostało sześćdziesiąt świec. Dumbledore stawia na stole trzy rzeczy: długą listę nazwisk, mapę z pięcioma czerwonymi punktami i zwykłe lusterko, zaparowane od środka. „Są trzy sposoby”, mówi. „Jeden wymaga ludzi, drugi siły, a trzeci tego, żeby nam na chwilę zaufać mniej niż jemu. Wybór musi być Twój”.",
+     "choices": [
+      {
+       "title": "Weź listę: „Powiedzmy to wszystkim”",
+       "desc": "Rada przy długim stole",
+       "result": "Jeszcze tego wieczora na stole leży wielki arkusz. Podpisuje się Neville, potem kucharka, potem Pani Norris, łapą. „Voldemort”, mówią na początku każdego zebrania, dla wprawy. Przy trzecim nikt już się nie wzdryga. Świece przestają gasnąć.",
+       "next": "end:council",
+       "effects": {
+        "moral": {
+         "loyalty": 3
+        },
+        "points": 3
+       }
+      },
+      {
+       "title": "Weź mapę: „Znajdę jego lustra”",
+       "desc": "Pięć miejsc, pięć nocy",
+       "result": "Pierwsze lustro wisi w opuszczonym sklepie z zabawkami. Drugie leży na dnie studni. Trzecie jest w kapliczce, czwarte w szkole, której już nie ma. Po każdym wracasz bledszą nocą i z większą siłą. Ostatnie tłucze się w Twoich rękach.",
+       "next": "end:hunt",
+       "effects": {
+        "moral": {
+         "ambition": 2,
+         "sacrifice": 2
+        },
+        "points": 3
+       }
+      },
+      {
+       "title": "Weź lusterko: „Usiądę obok niego”",
+       "desc": "Od środka widać najlepiej. Albo wcale",
+       "result": "Szkło jest ciepłe. „Mądrze”, mówi głos. Na przedramieniu pojawia się coś, co nie jest jeszcze znakiem, tylko znakiem zapytania. Dumbledore patrzy na niego i nie zabiera Ci lusterka. „Będę czekał przy stole”, mówi. „Bez względu na to, z której strony wrócisz”.",
+       "next": "end:pact",
+       "effects": {
+        "moral": {
+         "power": 3,
+         "loyalty": -2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "council",
+     "title": "Rada przy długim stole |",
+     "text": "Co piątek przy jednym stole siedzą cztery domy, skrzaty, dwóch duchów i sowa. Protokół prowadzi Hermiona. Na każdej stronie jest nagłówek z pełnym imieniem i nazwiskiem przeciwnika. Ktoś dorysował mu wąsy. Świec jest znowu sto dwie."
+    },
+    {
+     "id": "hunt",
+     "title": "Pięć stłuczonych luster |",
+     "text": "Potrafisz już wejść do ciemnego pokoju i wiedzieć, w którym kącie stoi. Pięć luster leży w kawałkach. Najsilniejsze zaklęcia przychodzą teraz bez słów. Neville mówi, że kiedy wracasz, robi się na korytarzu cicho. Jak przed burzą."
+    },
+    {
+     "id": "pact",
+     "title": "Znak zapytania |",
+     "text": "Co noc o trzeciej siedem lusterko pyta, jak minął dzień. Uczysz się przy nim rzeczy, których nie uczy nikt. Znak na przedramieniu czasem swędzi i układa się prawie w wykrzyknik. Prawie. Nadal możesz postawić po nim, co zechcesz."
+    }
+   ],
+   "notes": "q-ch13-spoke: gracz odpowiedział Voldemortowi pierwszy. q-ch13-closed: Snape nauczył zamykać umysł. Tom Riddle zostawił w zamku lustra ze swoimi odbiciami. Siła bierze się z ciszy wokół jego imienia."
+  },
+  {
+   "id": "ch14",
+   "title": "Rozdział XIV: Noc siedmiu lat",
+   "size": "chapter",
+   "giver": "wray",
+   "summary": "W czerwcu przyjdzie po odpowiedź. Do tego czasu trzeba wiedzieć, kto stanie obok Ciebie i kim jesteś po siedmiu latach.",
+   "start": {
+    "year": 7,
+    "stageMin": 10,
+    "monthFrom": 5,
+    "any": [
+     {
+      "quest": {
+       "id": "ch13",
+       "ending": "council"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch13",
+       "ending": "hunt"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch13",
+       "ending": "pact"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Kto gdzie staje",
+     "monthFrom": 5,
+     "text": "Luty. McGonagall rozkłada na stole plan zamku i stawia na nim figury szachowe. „Wieża to wieża”, mówi. „Goniec to pan Weasley, bo i tak nie ustoi”. Każda figura ma nazwisko. Jednej brakuje. McGonagall obraca ją w palcach: to król, a może królowa, sylwetka jest starta od dotykania. „Państwo wszyscy będziecie patrzeć w to jedno miejsce”, mówi. „Gdzie mam Cię postawić?”",
+     "variants": [
+      {
+       "when": {
+        "legacy": {
+         "allies": 9
+        }
+       },
+       "text": "Luty. McGonagall rozkłada plan zamku i sięga po figury szachowe. Brakuje. Trzeba dobrać z drugiego kompletu, potem z trzeciego, potem Goyle przynosi pionki do warcabów. „Nie pamiętam”, mówi McGonagall, patrząc na zatłoczony stół, „żeby zgłosiło się tylu ludzi. Ani razu”. W ręku trzyma ostatnią figurę, startą od dotykania. „Przyszli, bo zapytano ich o Ciebie. Gdzie mam Cię postawić?”"
+      },
+      {
+       "when": {
+        "legacy": {
+         "shadow": 5
+        }
+       },
+       "text": "Luty. McGonagall rozkłada plan zamku i stawia na nim figury. Jest ich niewiele i stoją daleko od siebie. „Zapytałam, kto stanie obok Ciebie”, mówi wprost. „Zapadła cisza. Nie powiem, że niezasłużona”. Obraca w palcach ostatnią figurę, startą od dotykania. „Do czerwca jest cztery miesiące. W tyle czasu można odzyskać więcej, niż się wydaje. Gdzie mam Cię postawić?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "„W bramie”",
+       "desc": "Tam, gdzie wejdzie pierwszy",
+       "result": "McGonagall stawia figurę na kresce oznaczającej próg. Długo jej nie puszcza. „Siedem lat temu”, mówi, „ktoś bardzo mały zapytał mnie, czy schody gryzą. Tylko tyle chciałam powiedzieć”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Przy najmłodszych”",
+       "desc": "Ktoś musi ich wyprowadzić",
+       "result": "Plan ma już tajne przejście, kosz kanapek i listę stu czterech imion, każde z numerem buta. Wilf Ambrose sprawdza sumy. „Zgadza się”, mówi. „Tylko nie ma na niej Ciebie”. Dopisujesz się na końcu. Dla porządku.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch14-safe"
+        ],
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Wszędzie po trochu”",
+       "desc": "Trening od świtu do nocy",
+       "result": "Od tej pory uczysz się z każdym: z Flitwickiem o świcie, z Moodym w południe, z Lupinem po kolacji. W marcu przestajesz potrzebować słów. W kwietniu Moody pierwszy raz mówi „dobrze”, a potem sprawdza, czy nikt nie słyszał.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-pact",
+     "location": "dorm",
+     "title": "Zadanie domowe",
+     "monthFrom": 5,
+     "text": "Luty. Lusterko budzi Cię o trzeciej siedem. „Czas na coś prostego”, mówi głos. „W czerwcu otworzysz mi bramę. Od środka. Niczego więcej nie trzeba. Żadnych krzyków, żadnych ruin. Wejdę, usiądę i wszyscy odetchną, że to już”. Znak na przedramieniu jest prawie ciepły. Za ścianą ktoś kaszle przez sen. „Komu powiesz?”, pyta głos z ciekawością. „Bo zawsze komuś się mówi”.",
+     "choices": [
+      {
+       "title": "Powiedz Dumbledore’owi, wszystko",
+       "desc": "Tej samej nocy, boso",
+       "result": "Dumbledore otwiera, zanim zapukasz. Słucha do końca i nie zadaje pytań. „Od dziś trudniej będzie Ci niż jemu”, mówi. „On musi okłamywać tylko innych”. Potem robi grzanki, bo jest czwarta rano i czasem tylko to można zrobić.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch14-double"
+        ],
+        "moral": {
+         "honesty": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Nikomu”",
+       "desc": "I to jest prawda",
+       "result": "„Tak”, mówi głos z ogromną satysfakcją. „Wiedziałem”. Przez resztę nocy uczy Cię, jak sprawić, żeby pokój ucichł, zanim się do niego wejdzie. Rano przy śniadaniu próbujesz. Działa. Neville patrzy na Ciebie i odkłada łyżkę.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "power": 2
+        }
+       }
+      },
+      {
+       "title": "Rozbij lusterko",
+       "desc": "Można zmienić zdanie",
+       "result": "Pęka jak lód na kałuży, a Tobie pęka głowa z bólu. Znak na ręce blednie do czterech kropek. „Szkoda”, mówi głos z kawałków, naprawdę zdziwiony. „Nikt dotąd nie oddał mi krzesła”. Zamiatasz szkło sam na sam z miotłą.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "sacrifice": 2,
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "village",
+     "title": "Ostatni gasi światło",
+     "monthFrom": 6,
+     "text": "Marzec. Hogsmeade się pakuje. Wózki, klatki, zegar, który nie chce wyjść bez swojego kąta. Nikt nie płacze, bo wszyscy są zajęci. Pani Rosmerta nalewa na drogę, a stary sowiarz wypuszcza sowy, po jednej, i każdej mówi coś do ucha. „Prosił, żebym mu kłaniał się w bramie”, mówi o Voldemorcie piekarz. „A ja mam chleb w piecu”. Patrzy na Ciebie. „To jak? Zostajemy czy idziemy?”",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch12",
+         "ending": "blank"
+        }
+       },
+       "text": "Marzec. Hogsmeade się pakuje. Miły chłopak z sowiarni nosi cudze kufry i nie bierze zapłaty. „Śnił mi się zamek”, mówi, mijając Cię w drzwiach. „Dziwne. Nigdy tam nie byłem, a wiedziałem, który stopień skrzypi”. Stawia skrzynię na wozie i ociera czoło. Piekarz wyciera ręce. „To jak?”, pyta Ciebie. „Zostajemy czy idziemy? Bo mówią, że Ty będziesz wiedzieć”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Do zamku. Wszyscy. Z piecem”",
+       "desc": "Miejsce się znajdzie",
+       "result": "Procesja idzie przez most do wieczora. Zegar wjeżdża na wózku i wybija siedemnastą, choć jest dwunasta. Piec staje w bocznej sieni i do rana pachnie nim cała wieża. „Teraz mają co zdobywać”, mówi piekarz i zakasuje rękawy.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch14-safe"
+        ],
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Ukryj wioskę w jednej osobie",
+       "desc": "Zaklęcie Fideliusa",
+       "result": "Strażniczką zostaje dziewczynka z ostatniego domu, bo nikt jej nigdy o nic nie pyta. Mówisz formułę i Hogsmeade znika: najpierw dachy, potem kominy, na końcu zapach chleba. Dziewczynka uśmiecha się i nie mówi nikomu ani słowa.",
+       "next": "s3",
+       "spell": "fidelius",
+       "effects": {
+        "flags": [
+         "q-ch14-safe"
+        ],
+        "points": 1,
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "„Każdy niech wybierze za siebie”",
+       "desc": "To też trzeba umieć powiedzieć",
+       "result": "Połowa odjeżdża i nikt nie patrzy na nią krzywo. Druga połowa siada na kufrach. „No to zostaliśmy”, mówi piekarz, trochę zdziwiony. Jest ich trzydziestu dwóch, w tym chór kościelny i trzy babcie z parasolkami. Parasolki są szpiczaste.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "library",
+     "title": "Drogi panie Riddle",
+     "monthFrom": 7,
+     "text": "Kwiecień. Księga Przyjęć leży otwarta i nikt jej nie otwierał. Na ostatniej stronie jest list, sprzed pół wieku, urwany w połowie. „Drogi Tomie”, zaczyna się, a potem ktoś przekreślił „Tomie” i napisał „Panie Riddle”, bo tak wypada. „Zauważyliśmy, że nie ma dokąd wracać na święta. Czy zechciałby Pan”. I koniec. Kleks. „Ktoś zaczął i wyszedł na obiad”, mówi McGonagall bezbarwnie. „I nigdy nie wrócił do biurka”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch12",
+         "ending": "letters"
+        }
+       },
+       "text": "Kwiecień. Rhys kładzie przed Tobą sto dziesiąty list i odsuwa ręce. „Pióro go nie tknie. Ja też nie. Myślę, że czeka na Ciebie”. Papier ma pół wieku. „Drogi Tomie”, przekreślone, „Panie Riddle, zauważyliśmy, że nie ma dokąd wracać na święta. Czy zechciałby Pan”. I kleks. „Ktoś zaczął i poszedł na obiad”, mówi Rhys. „Jedno zdanie. Czasem myślę, że wszystko się od tego zaczęło”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Dokończ to zdanie",
+       "desc": "„…zostać z nami”",
+       "result": "Pióro waży tyle co łopata. Trzy słowa schną do wieczora. Kiedy kropka robi się matowa, w zamku zapala się świeca, której nikt nie dotknął, sto trzecia. „To go nie usprawiedliwia”, mówi McGonagall. „Nie”, odpowiadasz. „Ale jest prawdziwe”.",
+       "next": "s4",
+       "effects": {
+        "flags": [
+         "q-ch14-letter"
+        ],
+        "moral": {
+         "compassion": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Weź list. Każdy ma słabe miejsce",
+       "desc": "Wiedza to też różdżka",
+       "result": "Składasz papier na cztery i wkładasz go do rękawa jak nóż. McGonagall otwiera usta, ale nic nie mówi. Księga zatrzaskuje się powoli, bez hałasu, tak jak zamyka się drzwi przy kimś, kto śpi. Albo przy kimś, komu się nie ufa.",
+       "next": "s4",
+       "effects": {
+        "flags": [
+         "q-ch14-letter"
+        ],
+        "moral": {
+         "ambition": 1,
+         "power": 2
+        }
+       }
+      },
+      {
+       "title": "Zostaw go otwarty na stole",
+       "desc": "Niech wie, że tu leży",
+       "result": "Przez tydzień każdy, kto przechodzi, czyta to jedno zdanie i idzie dalej trochę wolniej. W piątek o trzeciej siedem ktoś w czarnej szybie pochyla się nad stołem. Czyta. Stoi do świtu. Tej nocy nie gaśnie ani jedna świeca.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "hall",
+     "title": "Ostatnia zwykła kolacja",
+     "monthFrom": 8,
+     "text": "Maj. Na stole jest pudding, kłótnia o Quidditch i ktoś, kto rozlał sok. Za oknami od rana stoi mgła i nie rusza się z miejsca. Wszyscy ją widzą i wszyscy proszą o dokładkę. Neville wstaje, siada, znowu wstaje. „Chciałem tylko powiedzieć”, zaczyna i zapomina co. „To samo”, mówi Draco z drugiego końca. Robi się cicho i nagle cała sala patrzy na Ciebie.",
+     "variants": [
+      {
+       "when": {
+        "legacy": {
+         "allies": 10
+        }
+       },
+       "text": "Maj. Nie ma już stołów czterech domów. Ktoś zsunął je w jeden, długi, i nikt nie pamięta kiedy. Siedzą przy nim uczniowie, nauczyciele, skrzaty, duchy, pół Hogsmeade i ktoś w trzech swetrach, kto przypłynął łódką. Za oknami stoi mgła. „Policzyłem”, mówi Wilf Ambrose. „Nikogo nie brakuje”. Robi się cicho. Cała sala, od końca do końca, patrzy na Ciebie."
+      },
+      {
+       "when": {
+        "legacy": {
+         "shadow": 5
+        }
+       },
+       "text": "Maj. Kiedy siadasz, ławka obok robi się pusta. Nikt nie wstał ostentacyjnie. Po prostu każdy nagle potrzebował soli z innego stołu. Za oknami stoi mgła i ma cierpliwość. Naprzeciwko Ciebie zostaje tylko Wilf Ambrose, bo nie zdążył usłyszeć, że trzeba się bać. „Będziesz jeść ten pudding?”, pyta. I nagle cała sala patrzy, co odpowiesz."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Boję się. Ktoś jeszcze?”",
+       "desc": "Najkrótsze przemówienie w dziejach",
+       "result": "Podnosi się jedna ręka, potem dwadzieścia, potem wszystkie, łącznie z ręką Snape’a, który udaje, że poprawia włosy. Ktoś zaczyna się śmiać. „No to jesteśmy w komplecie”, mówi Dumbledore i nakłada sobie trzeci pudding.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Kiedy przyjdzie, stójcie za mną”",
+       "desc": "Głos niesie się bez zaklęcia",
+       "result": "Mówisz to cicho, a słychać w ostatnim rzędzie. Kilka osób prostuje plecy. Kilka opuszcza wzrok. Wilf patrzy na Ciebie szeroko otwartymi oczami. „A kto będzie stał za Tobą?”, pyta zupełnie poważnie. Nikt się nie śmieje.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "ambition": 2,
+         "power": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Podziękuj każdemu z osobna",
+       "desc": "Potrwa to do północy",
+       "result": "Obchodzisz stół dookoła. Każdemu mówisz jedną rzecz, której nikt inny o nim nie wie. Goyle’owi, że widziano koc. Filchowi, że pamiętasz kakao. Kiedy wracasz na miejsce, pudding jest zimny i najlepszy w życiu.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "loyalty": 2,
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "court",
+     "title": "Brama",
+     "monthFrom": 9,
+     "text": "Czerwiec, trzecia siedem. Mgła rozstępuje się jak kurtyna. Za bramą stoją setki zamaskowanych postaci i nie mają cieni. Przed nimi jeden człowiek w czarnej szacie, bosy, bardzo spokojny. „Dobry wieczór”, mówi Voldemort i słychać go w każdym pokoju zamku. „Siedem lat temu ktoś zapytał Cię, czego pragniesz. Przyszedłem po odpowiedź. Wyjdź do mnie, a nikomu nic się nie stanie. Albo zostań i patrz”. Wyciąga rękę. Jest zupełnie pusta.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch13",
+         "ending": "hunt"
+        }
+       },
+       "text": "Czerwiec, trzecia siedem. Mgła rozstępuje się i w bramie staje jeden człowiek w czarnej szacie, bosy. Za nim setki zamaskowanych postaci, ale co piąta migocze jak obraz w pękniętym szkle. Pięć luster leży w kawałkach i on to czuje. „Dobry wieczór”, mówi Voldemort. Głos ma rysę. „Umiesz już chodzić po moich pokojach. Nikt tego nie potrafił. Przyszedłem po odpowiedź”. Wyciąga rękę."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "ch13",
+         "ending": "pact"
+        }
+       },
+       "text": "Czerwiec, trzecia siedem. Znak na przedramieniu budzi Cię minutę wcześniej. Mgła rozstępuje się i za bramą stoi człowiek w czarnej szacie, bosy, a za nim setki postaci bez cieni. „Dobry wieczór”, mówi Voldemort i uśmiecha się tak, jak uśmiecha się nauczyciel do najlepszego ucznia. „Klucz masz w kieszeni. Krzesło czeka. Cały zamek patrzy z okien, komu otworzysz”. Wyciąga rękę."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zamknij bramę i stań w niej",
+       "desc": "„To jest moja odpowiedź”",
+       "result": "Zawiasy jęczą i trafiają w kamień. Za plecami słyszysz kroki. Nie odwracasz się, ale liczysz: jedne, drugie, dziesiąte, potem już nie da się liczyć, bo idzie cały zamek. Voldemort opuszcza rękę. Powoli. „Szkoda”, mówi.",
+       "next": "s6",
+       "effects": {
+        "moral": {
+         "sacrifice": 2,
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Dobry wieczór, Tom”",
+       "desc": "Imię, którego nikt mu nie mówi",
+       "result": "Coś mija po jego twarzy, szybko, jak ptak za oknem. Postacie za jego plecami oglądają się na siebie. „Nie masz prawa”, mówi i po raz pierwszy nie jest uprzejmy. Mgła robi krok do tyłu. Ty stawiasz krok do przodu.",
+       "next": "s6",
+       "need": {
+        "flagsAll": [
+         "q-ch14-letter"
+        ]
+       },
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Podaj mu rękę i uklęknij",
+       "desc": "Tak też można odpowiedzieć",
+       "result": "Dłoń ma zimną i lekką jak papier. W oknach za Tobą gaśnie jedno światło, potem następne. Ktoś krzyczy Twoje imię i milknie w połowie. „Nareszcie”, mówi Voldemort tak cicho, że to tylko dla Ciebie. „Siedem lat to długo”.",
+       "next": "s6-kneel",
+       "effects": {
+        "moral": {
+         "power": 3,
+         "loyalty": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "location": "court",
+     "title": "Zamek wstaje",
+     "text": "Pierwszy czar trafia w wieżę i wieża go oddaje. Zaraz potem wszystko dzieje się naraz: mgła przelewa się przez mur, zbroje schodzą z cokołów, ktoś śpiewa hymn szkoły, każdy na inną melodię. Weasleyowie zrzucają z dachu coś różowego. McGonagall stoi na schodach z rozwianymi włosami i wygląda na dwadzieścia lat. Voldemort idzie przez środek dziedzińca, bez pośpiechu, prosto do Wielkiej Sali. Trzeba tam być przed nim.",
+     "variants": [
+      {
+       "when": {
+        "legacy": {
+         "allies": 10
+        }
+       },
+       "text": "Pierwszy czar trafia w wieżę i wieża go oddaje. A potem zamek naprawdę wstaje. Korzenie wierzby zamykają bramę. Kamienny Strażnik wychodzi z krypty i kłania się Tobie. Na jeziorze zapala się lampa, pod nią płynie flota z łódek pierwszoroczniaków, a na dziobie stoi ktoś w trzech swetrach. „Naprzód!”, woła piekarz. Voldemort zatrzymuje się na środku dziedzińca. Pierwszy raz w życiu jest ich mniej niż Was. Potem rusza do Wielkiej Sali. Trzeba tam być przed nim."
+      },
+      {
+       "when": {
+        "legacy": {
+         "shadow": 5
+        }
+       },
+       "text": "Pierwszy czar trafia w wieżę i nikt go nie oddaje. Zamek milczy, jakby się zastanawiał. Na murach walczy garstka: McGonagall, Lupin, kilkoro uczniów w za dużych rękawicach. Nie oglądają się na Ciebie. Za to Twój cień wydłuża się na bruku i rusza przodem, bez Ciebie, a mgła rozstępuje się przed nim z szacunkiem. Voldemort idzie do Wielkiej Sali i nawet się nie spieszy. Trzeba tam być przed nim."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Obudź wszystkie zbroje",
+       "desc": "Piertotum Locomotor",
+       "result": "Trzysta hełmów odwraca się w Twoją stronę. „Hogwart prosi”, mówisz, dokładnie tak, jak uczyła McGonagall. Z powodem i z szacunkiem. Idą. Dziedziniec dudni jak bęben, a McGonagall śmieje się w głos. Nikt nigdy tego nie słyszał.",
+       "next": "s7",
+       "spell": "piertotum",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zbierz po drodze każdego, kto upadł",
+       "desc": "Nawet jeśli będziesz później",
+       "result": "Troje, pięcioro, ósma osoba niesie już dziewiątą. Jeden z zamaskowanych siedzi pod murem i trzyma maskę w ręku. Ma może dziewiętnaście lat. „Mogę?”, pyta. Bierzesz go pod ramię. Przychodzicie do sali spóźnieni i razem.",
+       "next": "s7",
+       "effects": {
+        "moral": {
+         "compassion": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Idź prosto, przez sam środek",
+       "desc": "Niech wszyscy widzą",
+       "result": "Zaklęcia zakręcają wokół Ciebie jak woda wokół kamienia. Nie podnosisz różdżki. Nie musisz. Zamaskowani cofają się, a potem sami nie wiedzą, dlaczego się cofnęli. Voldemort ogląda się przez ramię. Przyspiesza. O pół kroku.",
+       "next": "s7",
+       "effects": {
+        "moral": {
+         "power": 1,
+         "ambition": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6-kneel",
+     "location": "court",
+     "title": "Po jego prawej ręce",
+     "text": "„Wstań”, mówi. Wstajesz. Z tego miejsca zamek wygląda inaczej: jest mały i ma dużo okien. W każdym ktoś stoi. Voldemort daje Ci czarny płaszcz, który pasuje, jakby ktoś wziął miarę siedem lat temu. „Oni zaraz spróbują walczyć”, mówi. „Powiedz im, żeby nie próbowali. Ciebie posłuchają”. Odwraca się plecami. Pierwszy raz od pół wieku stoi do kogoś plecami.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-ch14-double"
+        ]
+       },
+       "text": "„Wstań”, mówi. Wstajesz i narzucasz na ramiona czarny płaszcz. Pasuje. W oknie na trzecim piętrze stoi Dumbledore i trzyma w ręku grzankę. To jest znak: „jeszcze nie teraz”. Pięć miesięcy kłamstw prowadziło do tej minuty. „Powiedz im, żeby nie walczyli”, mówi Voldemort. „Ciebie posłuchają”. I odwraca się plecami. Pierwszy raz od pół wieku stoi do kogoś plecami. Dumbledore odkłada grzankę."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Powiedz im, żeby złożyli różdżki",
+       "desc": "I bądź tym głosem",
+       "result": "Twój głos idzie przez wszystkie piętra i jest bardzo spokojny. Różdżki opadają jedna po drugiej, nie ze strachu przed nim. Dlatego że to mówisz Ty. Neville zostaje na schodach ostatni. Nie podnosi ręki. Patrzy, aż zgaśnie światło.",
+       "next": "end:serve",
+       "effects": {
+        "moral": {
+         "power": 3,
+         "cruelty": 3
+        }
+       }
+      },
+      {
+       "title": "Uderz go w plecy. Tron jest jeden",
+       "desc": "Zmierz się z nim o wszystko",
+       "result": "Wstajesz szybciej, niż pozwala na to klękanie. „Nareszcie”, mówi Voldemort i w jego głosie jest coś bardzo podobnego do dumy. Nikt na dziedzińcu już nie wie, komu kibicować. Tron jest jeden. Dwie różdżki podnoszą się w tej samej chwili.",
+       "need": {
+        "any": [
+         {
+          "legacy": {
+           "shadow": 4
+          }
+         },
+         {
+          "legacy": {
+           "might": 80
+          }
+         }
+        ]
+       },
+       "fight": {
+        "enemy": "voldemort",
+        "win": "s8-throne",
+        "lose": "end:serve"
+       },
+       "effects": {
+        "moral": {
+         "power": 3
+        }
+       }
+      },
+      {
+       "title": "„Teraz!”",
+       "desc": "Cały zamek czekał na to słowo",
+       "result": "Ze wszystkich okien naraz strzela światło. Voldemort odwraca się i pierwszy raz nie rozumie. „Siedziałem obok Ciebie”, mówi. „Tak”, odpowiadasz i wytrącasz mu różdżkę. „I ani razu nie zapytałeś, jak się czuję”. Dumbledore biegnie przez dziedziniec w kapciach.",
+       "next": "end:mask",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch14-double"
+          ]
+         },
+         {
+          "legacy": {
+           "allies": 7
+          }
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "loyalty": 3,
+         "sacrifice": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "location": "hall",
+     "title": "Dwoje na środku sali",
+     "text": "Wielka Sala jest pusta i pali się w niej jedna świeca. Voldemort stoi pośrodku i ogląda sufit, na którym właśnie robi się burza. „Tu siedziałem”, mówi, nie odwracając się. „Trzecie miejsce od końca. Nikt nigdy nie zapytał, czy zajęte”. Potem patrzy na Ciebie i w całej sali robi się zimno. „Jesteś najlepszą rzeczą, jaką wydała ta szkoła od czasu, kiedy wydała mnie. Zobaczmy, kto z nas odrobił lekcje”.",
+     "variants": [
+      {
+       "when": {
+        "legacy": {
+         "allies": 10
+        }
+       },
+       "text": "Wielka Sala jest pusta i pali się w niej jedna świeca. Voldemort stoi pośrodku. „Tu siedziałem”, mówi. „Trzecie miejsce od końca”. Drzwi za Tobą otwierają się. Wchodzi Neville i zapala drugą świecę. Potem Luna trzecią. Potem Draco, i Rhys, i Lupin, i kucharka, aż robi się jasno jak w południe. Nikt nic nie mówi. Stają pod ścianami. „Miało być sam na sam”, mówi Voldemort. „Jest”, odpowiadasz. „Tak wygląda sam na sam ze mną”."
+      },
+      {
+       "when": {
+        "legacy": {
+         "shadow": 5
+        }
+       },
+       "text": "Wielka Sala jest pusta. Voldemort stoi pośrodku i patrzy nie na Ciebie, tylko na Twój cień, który dotarł tu pierwszy. „Popatrz”, mówi niemal z czułością. „Kłania mi się. Twój cień mnie zna. Karmisz go od lat: kluczem, głosem, cudzym imieniem”. Unosi różdżkę. „Kiedy z Tobą skończę, przygarnę go. Chyba że to on skończy ze mną. Byłoby to niezwykle interesujące”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Podnieś różdżkę",
+       "desc": "Ostatni pojedynek",
+       "result": "Różdżka jest lekka, jakby niosło ją sześćset rąk. Voldemort zdejmuje rękawiczki, powoli, palec po palcu. „Zawsze zaczynam od ramienia”, uprzedza uprzejmie. Świece przestają się chwiać. Cały zamek wstrzymuje oddech na cztery uderzenia serca.",
+       "fight": {
+        "enemy": "voldemort",
+        "win": "s8",
+        "lose": "s8-fallen"
+       },
+       "effects": {
+        "points": 1,
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Opuść różdżkę",
+       "desc": "„Nie będę z Tobą walczyć”",
+       "result": "„Szlachetnie”, mówi Voldemort i jednym ruchem posyła Twoją różdżkę pod ścianę. „Szlachetnie i bardzo głupio”. Nie rzuca następnego zaklęcia. Podchodzi bliżej, jakby chciał obejrzeć z bliska coś, czego jeszcze nie widział.",
+       "next": "s8-fallen",
+       "effects": {
+        "moral": {
+         "compassion": 2,
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Przeczytaj mu list, do końca",
+       "desc": "„…czy zechciałby Pan zostać z nami”",
+       "result": "Czytasz jego list, spóźniony o pół wieku. Różdżka drży mu w ręku. Jego cienie zdejmują maski, jeden po drugim, i słuchają. „Kłamiesz”, mówi. „Sprawdź pieczęć”, odpowiadasz. Sprawdza. Potem siada, ciężko, na trzecim miejscu od końca.",
+       "next": "s8",
+       "need": {
+        "flagsAll": [
+         "q-ch14-letter"
+        ],
+        "legacy": {
+         "allies": 8,
+         "shadowMax": 3
+        }
+       },
+       "effects": {
+        "moral": {
+         "compassion": 3
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "location": "hall",
+     "title": "Co z nim zrobisz",
+     "text": "Na podłodze siedzi człowiek. Nie potwór, nie imię, tylko stary, bosy człowiek z twarzą chłopca ze zdjęcia. Jego różdżka leży bliżej Ciebie niż jego. Nad sufitem przestaje padać. Wokół Was krąży wszystko, co przez lata zabrał: słowa, imiona, głosy, cała jego potęga, jak chmura szukająca, gdzie ma opaść. „No”, mówi ochryple. „Teraz Ty. Każdy na Twoim miejscu coś by zrobił”. Cały zamek wstrzymuje oddech.",
+     "choices": [
+      {
+       "title": "Przyjmij całą jego moc i ujarzmij ją",
+       "desc": "Nikt przed Tobą tego nie uniósł",
+       "result": "Chmura spada na Ciebie jak morze. Każdy inny by utonął. Ty stoisz. Słowo po słowie, imię po imieniu, układasz to w sobie i oddajesz właścicielom, a to, co zostaje, jest czystą siłą i słucha Cię jak pies. Podnosisz dłoń. W całym zamku zapalają się świece.",
+       "next": "end:legend",
+       "need": {
+        "legacy": {
+         "might": 80
+        }
+       },
+       "effects": {
+        "moral": {
+         "ambition": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Podaj ręce tym, którzy stoją obok",
+       "desc": "Niech opadnie na wszystkich",
+       "result": "Łańcuch rąk przechodzi przez salę, schody i dziedziniec aż do jeziora. Moc, która jednego człowieka zamieniła w potwora, dzieli się na sześćset kawałków i nikomu nie robi krzywdy. Każdy dostaje akurat tyle, ile uniesie. Goyle zaczyna świecić.",
+       "next": "end:dawn",
+       "need": {
+        "legacy": {
+         "allies": 6
+        }
+       },
+       "effects": {
+        "moral": {
+         "loyalty": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Trzecie miejsce od końca jest wolne”",
+       "desc": "Daj mu to, czego nikt mu nie dał",
+       "result": "„Nie rozumiesz, co zrobiłem”, mówi. „Rozumiem. Usiądziesz tam i będziesz to opowiadać. Każdemu, kto zapyta. Po kolei. Do końca”. To jest wyrok. I to jest zaproszenie. Tom Riddle długo patrzy na ławkę. A potem zaczyna płakać, jakby nie robił tego nigdy.",
+       "next": "end:mercy",
+       "need": {
+        "flagsAll": [
+         "q-ch14-letter"
+        ],
+        "legacy": {
+         "allies": 4,
+         "shadowMax": 3
+        }
+       },
+       "effects": {
+        "moral": {
+         "compassion": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Weź jego różdżkę i jego krzesło",
+       "desc": "Ktoś musi rządzić",
+       "result": "Chmura nie musi pytać, dokąd ma opaść. Zna drogę. Twój cień wstaje z podłogi i kłania się Tobie. Na dworze zamaskowani klękają, najpierw niepewnie, potem wszyscy naraz. Ktoś w drzwiach mówi Twoje imię i milknie, i nikt już nigdy go głośno nie powie.",
+       "next": "end:usurper",
+       "need": {
+        "legacy": {
+         "shadow": 4
+        }
+       },
+       "effects": {
+        "moral": {
+         "power": 3,
+         "cruelty": 2
+        }
+       }
+      },
+      {
+       "title": "Zwiąż go własną magią, na zawsze",
+       "desc": "Kosztuje dokładnie wszystko",
+       "result": "Zaklęcie jest bardzo stare i ma jedną linijkę: „moje za jego”. Czujesz, jak wychodzi z Ciebie Lumos, potem Protego, potem pierwsze piórko. Na końcu robi się cicho. Voldemort patrzy na swoje puste dłonie. Ty na swoje. Uśmiechasz się tylko Ty.",
+       "next": "end:price",
+       "effects": {
+        "moral": {
+         "sacrifice": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Złam jego różdżkę i chodźmy na śniadanie",
+       "desc": "Bez fajerwerków",
+       "result": "Trzask jest cichy, jak łamana gałązka. Chmura rozprasza się w poranek i okazuje się, że to była tylko mgła. Aurorzy przychodzą kwadrans później. „Gdzie on jest?”, pyta zdyszany Moody. „Siedzi”, mówisz. „Zupełnie zwyczajnie siedzi”.",
+       "next": "end:morning",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "law": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8-fallen",
+     "location": "hall",
+     "title": "Na kolanach",
+     "text": "Różdżka toczy się po posadzce. Podnosisz głowę i widzisz jego bose stopy, a dalej otwarte drzwi, dziedziniec, dym. „Lekcje odrobione bardzo dobrze”, mówi Voldemort bez gniewu. „Tylko że ja miałem więcej czasu”. Unosi rękę i czeka. To najdziwniejsze: czeka. „Jest jeszcze krzesło”, przypomina. W całej sali słychać tylko świecę.",
+     "choices": [
+      {
+       "title": "Obejrzyj się na drzwi",
+       "desc": "Ktoś w nich stoi",
+       "result": "Neville podnosi Twoją różdżkę i podaje Ci ją rękojeścią. Obok staje Draco, Luna, Harry, Ron, Hermiona, Lupin. Nikt nie krzyczy. Po prostu wchodzą, coraz więcej, aż Voldemort robi krok w tył i potyka się o ławkę. Trzecią od końca.",
+       "next": "s8",
+       "need": {
+        "legacy": {
+         "allies": 7
+        }
+       },
+       "effects": {
+        "moral": {
+         "loyalty": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Moje za jego”",
+       "desc": "Stare zaklęcie, jedna linijka",
+       "result": "Nie potrzeba do niego różdżki. Trzeba tylko naprawdę chcieć oddać. Czujesz, jak wychodzi z Ciebie każde zaklęcie, od ostatniego do pierwszego. Voldemort krzyczy, bo wreszcie rozumie, że przeciwko temu nie ma osłony. A potem jest już tylko dwoje zwykłych ludzi w wielkiej sali.",
+       "next": "end:price",
+       "effects": {
+        "moral": {
+         "sacrifice": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Przyjmuję”",
+       "desc": "Krzesło jest nadal puste",
+       "result": "Podaje Ci rękę i pomaga wstać, prawie delikatnie. „Nie wstydź się”, mówi. „Wszyscy, którzy zaszli daleko, zaczynali od kolan”. W drzwiach ktoś upuszcza świecę. Nie odwracasz się, żeby sprawdzić, kto to był. Wiesz.",
+       "next": "end:serve",
+       "effects": {
+        "moral": {
+         "power": 3,
+         "loyalty": -3
+        }
+       }
+      },
+      {
+       "title": "Kup im czas. Niech uciekają",
+       "desc": "Zamek to ludzie, nie mury",
+       "result": "„Mam jeszcze jedno pytanie”, mówisz. On uwielbia pytania. Zadajesz ich siedem, po jednym na każdy rok, i każda odpowiedź trwa kwadrans. O świcie Voldemort milknie w pół zdania. Zamek jest pusty. Wszystkie łóżka, wszystkie klatki. Nawet zegar zabrali.",
+       "next": "end:night",
+       "effects": {
+        "moral": {
+         "compassion": 3,
+         "sacrifice": 3
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8-throne",
+     "location": "court",
+     "title": "Tron jest jeden",
+     "text": "Voldemort leży w trawie i patrzy w gwiazdy. Setki zamaskowanych postaci stoją nieruchomo i czekają, komu się ukłonić. Wszystko, co zabrał przez pół wieku, krąży nad Twoją głową i prosi, żeby je wziąć. W oknach zamku nikt nie wiwatuje. Oni też nie wiedzą, kto właśnie wygrał. Na schodach stoi Neville. „Hej”, mówi. Tylko tyle. To pytanie.",
+     "choices": [
+      {
+       "title": "Usiądź na jego miejscu",
+       "desc": "Imię, którego będą się bać",
+       "result": "Zamaskowani klękają jak trawa, gdy zawieje wiatr. To jest przyjemne i to jest najgorsze. Neville stoi jeszcze chwilę. Potem cofa się o krok, jeden, dokładnie tak, jak w pierwszym roku cofał się przed Malfoyem. Mgła podaje Ci koronę.",
+       "next": "end:usurper",
+       "effects": {
+        "moral": {
+         "power": 3,
+         "cruelty": 3
+        }
+       }
+      },
+      {
+       "title": "„Hej”, odpowiedz i zdejmij płaszcz",
+       "desc": "Można jeszcze wrócić",
+       "result": "Płaszcz spada w trawę i jest tylko płaszczem. Chmura nad głową rozchodzi się, urażona. Neville schodzi trzy stopnie i podaje Ci sweter, zielono-czerwono-niebiesko-żółty. „Zmarzniesz”, mówi. Zamaskowani patrzą po sobie i nie wiedzą, co zrobić z rękami.",
+       "next": "end:morning",
+       "effects": {
+        "moral": {
+         "loyalty": 3,
+         "honesty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "legend",
+     "title": "Najpotężniejsza magia wszech czasów",
+     "text": "Takiej mocy nie miał nikt: ani założyciele, ani Dumbledore, ani on. Stoisz na środku dziedzińca o wschodzie słońca i trawa rośnie tam, gdzie patrzysz. „Prorok” drukuje jedno słowo na całej stronie: Twoje imię. Najpotężniejszy czarodziej wszech czasów prosi o herbatę. Z cytryną.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "dawn",
+     "title": "Świt sześciuset",
+     "text": "W kronikach nie ma nazwiska zwycięzcy, bo ktoś musiałby wpisać ich sześćset. Voldemorta pokonał Hogwart. O świcie wszyscy leżą na trawie, ramię przy ramieniu, i nikt nie wie, czyja to noga. „Moja”, mówi Neville. Śmiejecie się, aż wschodzi słońce.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "mercy",
+     "title": "Trzecie miejsce od końca",
+     "text": "Lord Voldemort umarł tamtej nocy, choć nikt nikogo nie zabił. Został Tom, stary i przerażony, w celi z oknem i stołem. Każdego dnia ktoś przychodzi i słucha do końca, co zrobił. Historycy spierają się, czy to była łaska. On nie. On wie, że tak.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "mask",
+     "title": "Podwójna gra",
+     "text": "Przez lata będą pytać, w której chwili było to naprawdę. Kiedy klękasz? Kiedy krzyczysz „teraz”? Tylko Dumbledore nie pyta. Stawia przed Tobą grzankę i mówi: „Dziękuję, że to po Tobie nie widać. I że po Tobie widać”. Na przedramieniu zostaje wykrzyknik.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "price",
+     "title": "Moje za jego",
+     "text": "Różdżka jest już tylko ładnym patykiem. Rhys uczy Cię, jak nosić cztery wiadra naraz, a świat jest pełen czarów, które robią inni i od razu biegną Ci pokazać. Pokonany nigdy nie zrozumiał, dlaczego ktoś mógłby to zrobić. Wszyscy inni zrozumieli od razu.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "morning",
+     "title": "Zwykłe śniadanie |",
+     "text": "Tego dnia owsianka jest przypalona i nikt tak bardzo się z niej nie cieszył. „Prorok” spóźnia się z nagłówkiem o trzy godziny. Wieczorem kłócicie się o Quidditch. To było wszystko, o co chodziło: żeby można było się kłócić o Quidditch."
+    },
+    {
+     "id": "serve",
+     "title": "Drugie krzesło",
+     "text": "Rano nad zamkiem wisi inna flaga. Nikt nie ucierpiał, tak jak obiecał. Wszyscy chodzą cicho, mówią „proszę” i nie patrzą w górę. Siedzisz po jego prawej ręce i masz wszystko, o co wstyd było prosić. Po lewej stoi puste krzesło. Jest dokładnie Twojego rozmiaru.",
+     "effects": {
+      "trace": 3
+     }
+    },
+    {
+     "id": "usurper",
+     "title": "Imię, którego nikt nie mówi",
+     "text": "Jego imię wymawia się teraz bez strachu, bo jest już tylko historią. To Twojego nikt nie mówi. O trzeciej siedem w całym kraju ludzie budzą się i nie wiedzą dlaczego. Ty wiesz. W czarnej szybie okna stoi ktoś mały, w za dużej szacie, i patrzy na Ciebie jak na obcego.",
+     "effects": {
+      "trace": 3
+     }
+    },
+    {
+     "id": "night",
+     "title": "Długa noc |",
+     "text": "Wygrał zamek. Tylko zamek. Trzysta pustych łóżek i kartka na poduszce: „Wrócimy na śniadanie”. Gdzieś w górach, w izbie ukrytej w jednej osobie, Wilf Ambrose liczy głowy. Zgadza się. Zapala świecę. Potem drugą. Historia nie skończyła się tej nocy, tylko wzięła oddech."
+    }
+   ],
+   "entries": [
+    {
+     "when": {
+      "quest": {
+       "id": "ch13",
+       "ending": "pact"
+      }
+     },
+     "step": "s1-pact"
+    }
+   ],
+   "notes": "q-ch14-letter: gracz zna sto dziesiąty list z Księgi, ten do Toma Riddle’a. q-ch14-double: Dumbledore wie o lusterku. q-ch14-safe: najmłodsi są w bezpiecznym miejscu. Finał zależy od sojuszników, potęgi i cienia liczonych w src/legacy.ts."
+  }
+ ]
+}
