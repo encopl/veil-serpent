@@ -9,7 +9,8 @@ import {QuestList} from './QuestScreen';
 import {schoolStatus} from './school';
 import type {Player} from './engine';
 import {CertificateCard} from './SummerScreen';
-import {ROMAN,yearOf,yearTime} from './year';
+import {LAST_YEAR,ROMAN,yearOf,yearTime} from './year';
+import {displayOrder} from './shuffle';
 type Props={p:Player;run:(action:string)=>void;go:(l:Location)=>void};
 
 /** Przycisk czynności: powód blokady pochodzi z silnika, UI go nie zgaduje. */
@@ -27,12 +28,12 @@ export function SchoolActivity({p,run}:Omit<Props,'go'>){
  if(a.kind==='exam'){
   const i=a.answers.length,theory=a.exam==='theory',year=yearOf(p),total=(theory?theorySets(year):practicalSets(year))[a.set].length;
   const head=<div className="eyebrow">{EXAM_NAMES[a.exam].toUpperCase()} · {i+1}/{total}</div>;
-  if(theory){const q=theorySets(year)[a.set][i];return <>{head}<h2>{SUBJECTS[q.subject].name}</h2><p>{q.text}</p>{q.answers.map((t,n)=><Action key={i+'-'+n} p={p} run={run} action={'school:answer:'+n} title={t} desc="Wybierz odpowiedź"/>)}<p className="muted">Wynik zależy w 60% od odpowiedzi, a w 40% od średniej wiedzy.</p></>}
-  const s=practicalSets(year)[a.set][i];return <>{head}<h2>{s.title}</h2><p>{s.text}</p>{s.options.map((o,n)=><Action key={i+'-'+n} p={p} run={run} action={'school:answer:'+n} title={o.text} desc={o.spell?'Liczy się opanowanie: '+SPELLS[o.spell].name:'Liczy się cecha: '+ATTRS[o.attr!]}/>)}<p className="muted">Punkty: trafność pomysłu, opanowanie i praktyka z przedmiotu {SUBJECTS[s.subject].name}.</p></>;
+  if(theory){const q=theorySets(year)[a.set][i];return <>{head}<h2>{SUBJECTS[q.subject].name}</h2><p>{q.text}</p>{displayOrder(p,q.text,3).map(n=>[q.answers[n],n] as const).map(([t,n])=><Action key={i+'-'+n} p={p} run={run} action={'school:answer:'+n} title={t} desc="Wybierz odpowiedź"/>)}<p className="muted">Wynik zależy w 60% od odpowiedzi, a w 40% od średniej wiedzy.</p></>}
+  const s=practicalSets(year)[a.set][i];return <>{head}<h2>{s.title}</h2><p>{s.text}</p>{displayOrder(p,s.title,s.options.length).map(n=>[s.options[n],n] as const).map(([o,n])=><Action key={i+'-'+n} p={p} run={run} action={'school:answer:'+n} title={o.text} desc={o.spell?'Liczy się opanowanie: '+SPELLS[o.spell].name:'Liczy się cecha: '+ATTRS[o.attr!]}/>)}<p className="muted">Punkty: trafność pomysłu, opanowanie i praktyka z przedmiotu {SUBJECTS[s.subject].name}.</p></>;
  }
  const subject=SUBJECTS[a.subject],year=yearOf(p),lesson=lessonsIn(year,a.subject)[a.lesson],q=lesson.question,partner=NPCS[partnerOf(p,a)];
  return <><div className="eyebrow">{subject.name.toUpperCase()} · LEKCJA {a.lesson+1}/{LESSONS_PER_SUBJECT}</div><h2>{lesson.title}</h2><small>{subject.teacher}</small>
-  {a.answer===null?<><p>{lesson.intro}</p><blockquote>{q.text}</blockquote>{q.answers.map((t,n)=><Action key={n} p={p} run={run} action={'school:answer:'+n} title={t} desc="Odpowiedz przed klasą"/>)}</>
+  {a.answer===null?<><p>{lesson.intro}</p><blockquote>{q.text}</blockquote>{displayOrder(p,q.text,3).map(n=>[q.answers[n],n] as const).map(([t,n])=><Action key={n} p={p} run={run} action={'school:answer:'+n} title={t} desc="Odpowiedz przed klasą"/>)}</>
   :<><p className={a.answer===q.correct?'good':'warning'}>{a.answer===q.correct?'Dobra odpowiedź.':'To nie to.'} {q.explain}</p><blockquote>{lesson.task}</blockquote>
    <Action p={p} run={run} action="school:approach:practice" title={subject.practical?'Ćwicz praktycznie':'Pracuj ze źródłem'} desc={lessonMana(p)+' EM · '+(subject.practical?'najwięcej praktyki':'najwięcej wiedzy')+' przy cesze '+ATTRS[subject.attr]+' '+practiceNeed(a.lesson,year)+'+ (masz '+p.attrs[subject.attr]+')'}/>
    {lesson.trick&&<Action p={p} run={run} action="school:approach:trick" title={lesson.trick.title} desc={SPELLS[lesson.trick.spell].name+' · '+SPELLS[lesson.trick.spell].cost+' EM · zawsze wychodzi wzorowo'}/>}
@@ -54,7 +55,7 @@ export function SchoolScreen({p,run,go}:Props){
  const [view,setView]=useState<typeof TABS[number][0]>('plan');const s=schoolOf(p),year=yearOf(p),c=calendar(yearTime(p));
  const goTo=(l:Location)=>p.location===l?null:<button className="secondary" onClick={()=>go(l)}>Przejdź: {LOCATIONS[l].name}</button>;
  const plan=()=>{const now=lessonNow(p.time),dayStart=p.time-c.period,exam=nextExamTime(p);
-  return <><h2>{WEEKDAYS[c.weekday]}, {PERIODS[c.period].toLowerCase()}</h2><p>{MONTHS[c.month]}, semestr {c.semester}. Dzień {c.day}.{c.extended?' Rok szkolny dobiegł końca, ale możesz spokojnie dokończyć naukę i egzaminy.'+(year===1?' Kiedy zechcesz ruszyć dalej, zajrzyj do Wielkiej Sali.':' Trzeci rok jeszcze nie istnieje.'):''}</p>
+  return <><h2>{WEEKDAYS[c.weekday]}, {PERIODS[c.period].toLowerCase()}</h2><p>{MONTHS[c.month]}, semestr {c.semester}. Dzień {c.day}.{c.extended?' Rok szkolny dobiegł końca, ale możesz spokojnie dokończyć naukę i egzaminy.'+(year<LAST_YEAR?' Kiedy zechcesz ruszyć dalej, zajrzyj do Wielkiej Sali.':' To był ostatni rok szkoły, więc możesz się nie śpieszyć.'):''}</p>
    <div className="day-plan">{PERIODS.map((name,i)=>{const id=lessonNow(dayStart+i),exams=examSession(dayStart+i),done=id&&programBlocked(p,id)!==null;return <div key={name} className={i===c.period?'now':i<c.period?'past':''} aria-current={i===c.period?'time':undefined}><small>{name}</small><b>{id?SUBJECTS[id].name:exams?'Sesja egzaminów':'Czas wolny'}</b><small>{id?(done?(s.subjects[id].lessons>=LESSONS_PER_SUBJECT?'Program ukończony':'Ciąg dalszy w lutym'):LOCATIONS[SUBJECTS[id].location].name):exams?'Wielka Sala':'Nauka własna lub odpoczynek'}</small></div>})}</div>
    {now&&!programBlocked(p,now)&&<><Action p={p} run={run} action={'school:lesson:'+now} title={'Weź udział: '+SUBJECTS[now].name} desc={lessonsIn(yearOf(p),now)[s.subjects[now].lessons].title+' · 1 pora dnia'}/>{p.stage>=1&&goTo(SUBJECTS[now].location)}</>}
    <Action p={p} run={run} action="school:wait" title="Poczekaj" desc="Mija 1 pora dnia, bez odpoczynku i nagród"/>

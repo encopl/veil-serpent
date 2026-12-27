@@ -1,6 +1,6 @@
 # Projekt 1.7.0: Żywa szkoła
 
-**Stan: czeka na zgodę Enco.** Data: 27 grudnia 2026. Punkt odniesienia: 1.6.2-beta.1. Kodu gry jeszcze nie ma.
+**Stan: zatwierdzony w całości przez Enco 27 grudnia 2026.** Punkt odniesienia: 1.6.2-beta.1.
 
 ## 0. W skrócie
 
