@@ -33,6 +33,10 @@ export function third(source:Player,at=0):Player{
 export function fourth(source:Player,at=0):Player{
  const p=third(source),start=3*YEAR;p.time=start+at;p.years={...p.years!,year:4,start,third:structuredClone(p.years!.first)};return p;
 }
+/** Ta sama postać w piątym roku. */
+export function fifth(source:Player,at=0):Player{
+ const p=fourth(source),start=4*YEAR;p.time=start+at;p.years={...p.years!,year:5,start,fourth:structuredClone(p.years!.first)};return p;
+}
 /** Idzie na miejsce. Jeśli jest zamknięte, czeka na porę, w której się otwiera. */
 export function reach(p:Player,l:Location):Player{
  if(placeShut(p,l)===null)return move(p,l);const q=structuredClone(p);if(l==='village'&&!permitted(q))q.flags.push('permit-home');for(let i=0;placeShut(q,l)!==null&&i<30;i++)q.time++;return move(q,l);

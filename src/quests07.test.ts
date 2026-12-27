@@ -9,7 +9,7 @@ import type {House,SpellId} from './data';
 import {contexts,grown,satisfy} from '../tests/questPlayer';
 import type {Contract} from './questContract';
 import contract6 from '../tests/fixtures/contract-0.6.0.json';
-const FROZEN=(contract6 as unknown as Contract).quests,OLD=QUESTS.filter(q=>!/^(v\d+-|y[234]-|ch\d$)/.test(q.id));
+const FROZEN=(contract6 as unknown as Contract).quests,OLD=QUESTS.filter(q=>!/^(v\d+-|y[2-5]-|ch\d+$)/.test(q.id));
 /** Wybory dopisane w 0.7.0: nowe sceny oraz końcówki list w scenach z 0.5.0. */
 const added=(q:Quest):QuestChoice[]=>{const old=FROZEN.find(x=>x.id===q.id)!;return q.steps.flatMap(s=>s.choices.slice(old.steps.find(x=>x.id===s.id)?.choices.length??0))};
 const inside=(c:Condition|undefined,test:(c:Condition)=>boolean):boolean=>!!c&&(test(c)||(c.any??[]).some(x=>inside(x,test)));

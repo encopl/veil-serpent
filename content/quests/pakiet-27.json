@@ -1,0 +1,1009 @@
+{
+ "package": 27,
+ "quests": [
+  {
+   "id": "y5-stand",
+   "title": "Miejsce obok",
+   "size": "short",
+   "giver": "cedric",
+   "summary": "Cedrik został na rok, żeby pomagać przy treningach. Hana pozwoliła mu siedzieć na trybunie i nic poza tym.",
+   "start": {
+    "year": 5,
+    "stageMin": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Sektor C, rząd trzeci",
+     "text": "Cedrik siedzi na pustej trybunie z notesem na kolanach i trzyma się poręczy. „Hana powiedziała, że mogę patrzeć”, wyjaśnia. „Patrzenie jest o wiele trudniejsze niż latanie”. Na boisku drużyna ćwiczy zwrot, który sam wymyślił, i robi go źle. Notes jest już cały zapisany. Obok niego jest wolne miejsce, przykryte szalikiem, żeby nikt go nie zajął przez pomyłkę.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y4-standby",
+         "ending": "whistle"
+        }
+       },
+       "text": "Na szyi Cedrika nadal wisi gwizdek, ten, który oddał Hanie i który od niej dostał z powrotem na lato. „Nie dmucham”, zapewnia od razu. „Tylko trzymam”. Na boisku drużyna ćwiczy zwrot, który sam wymyślił, i robi go źle. Notes na jego kolanach jest zapisany do ostatniej strony. Miejsce obok przykrył szalikiem, żeby nikt nie zajął go przez pomyłkę."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Usiądź i patrz razem z nim",
+       "desc": "We dwoje łatwiej milczeć",
+       "result": "Zabiera szalik i nic nie mówi. Przez kwadrans widać na jego twarzy każdy błąd drużyny. Przy siódmym podajesz mu jabłko. Trudno krzyczeć z pełnymi ustami i, jak się okazuje, właśnie o to chodziło.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "cedric": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Poproś, żeby pokazał Ci notes",
+       "desc": "Coś tam jednak pisze",
+       "result": "Czterdzieści stron uwag. „Łokieć”, „za wcześnie”, „łokieć!!!”. Na ostatniej jest tylko jedno zdanie: „Dziewiątka śmieje się w zakręcie”. „To akurat nie jest błąd”, mówi Cedrik po chwili. „Zapisałem, bo zapomniałem, że tak można”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "court",
+     "title": "Hana patrzy w górę",
+     "text": "Zwrot nie wychodzi piąty raz. Hana zawisa nad boiskiem i patrzy na trybunę. Pierwszy raz od września. Nie woła, nie macha, tylko patrzy, a w jej spojrzeniu jest jedno krótkie pytanie. Cedrik wstaje tak szybko, że notes spada między deski. Potem siada z powrotem. „Jeśli jej powiem”, szepcze, „to będzie mój zwrot. A ma być jej”.",
+     "choices": [
+      {
+       "title": "„Zadaj jej pytanie zamiast odpowiedzi”",
+       "desc": "Trener też może nie wiedzieć",
+       "result": "„Hana!”, woła Cedrik. „A gdzie ty byś skręciła?” Zapada cisza. Hana mruży oczy, zawraca i skręca zupełnie gdzie indziej, niż stoi w notesie. Wychodzi piękniej. Cedrik siada powoli. „No właśnie”, mówi do nikogo.",
+       "next": "end:question",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Zejdź i pokaż. Raz”",
+       "desc": "Pomoc to nie to samo co rządzenie",
+       "result": "Pokazuje raz, wolno, na najgorszej miotle z szopy. Potem oddaje ją pierwszemu z brzegu i wraca na trybunę, choć nogi same chcą zostać. Hana salutuje mu dwoma palcami. Zwrot wychodzi za trzecim razem.",
+       "next": "end:once",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "cedric": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "question",
+     "title": "A gdzie Ty byś skręciła?",
+     "text": "Pytanie przyjęło się w drużynie. Zadają je sobie nawzajem, potem w bibliotece, potem na eliksirach. Zwrot nazywa się teraz „Hana” i nikt nie pamięta, że miał kiedyś innego autora. Cedrik pamięta i jest z tego dumny.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "cedric": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "once",
+     "title": "Raz",
+     "text": "Raz w miesiącu Hana kiwa na niego głową i Cedrik schodzi na boisko na dokładnie kwadrans. Przez pozostałe dni siedzi w trzecim rzędzie. Mówi, że nauczył się tam więcej niż przez sześć lat w powietrzu.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "cedric": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-radio",
+   "title": "Cisza na antenie",
+   "size": "short",
+   "giver": "cho",
+   "summary": "Cho ma w soboty swoje pięć minut w radiu. W tę sobotę boi się, że nie ma o czym mówić.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Pięć minut o niczym",
+     "text": "W kącie czytelni stoi radio, skrzynka z drutami i Cho, z kartką, na której jest tylko tytuł: „Sobota”. Za kwadrans wchodzi na antenę, prosto z zamku. „Mecz odwołano, bo pada”, mówi. „Miałam mówić o meczu. Zostało mi pięć minut deszczu”. Pani Pince pozwoliła na audycję w bibliotece pod jednym warunkiem: że będzie cicho.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y3-loud",
+           "ending": "fair"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-loud",
+           "ending": "kind"
+          }
+         }
+        ]
+       },
+       "text": "Na skrzynce z drutami leży serwetka Lee Jordana, ta z komentatorki, na szczęście. Cho siedzi obok i patrzy na kartkę, na której jest tylko tytuł: „Sobota”. „Umiem mówić, kiedy coś się dzieje”, wyznaje. „Mecz odwołano, bo pada. Za kwadrans mam pięć minut deszczu na całą Szkocję”. Pani Pince pozwoliła na audycję w czytelni pod warunkiem, że będzie cicho."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„To opowiedz ten deszcz”",
+       "desc": "Jak mecz: kto prowadzi, kto goni",
+       "result": "„Kropla numer siedem wychodzi na prowadzenie”, próbuje Cho szeptem przy szybie. „Ale uwaga, ósma ścina zakręt przy ołowiu...”. Pani Pince podnosi głowę znad katalogu. „I co z ósmą?”, pyta po chwili surowo.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "cho": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, dla kogo mówi",
+       "desc": "Ktoś siedzi przy odbiorniku",
+       "result": "Cho myśli o realizatorze, o mamie, o jakiejś latarni. „Dostałam kartkę”, przypomina sobie. „Od pani, która prasuje w soboty. Napisała, że wtedy jest jakby ktoś w domu”. Kartkę z tytułem odwraca na drugą stronę.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "cho": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Czerwone światełko",
+     "text": "Zapala się czerwone światełko. Cho otwiera usta i nic. Jedna sekunda, druga, trzecia. Na antenie cisza jest głośniejsza niż gdziekolwiek indziej. Pani Pince znieruchomiała z książką w powietrzu. Deszcz bębni o szybę. Cho patrzy na Ciebie oczami kogoś, kto zgubił znicz i miotłę jednocześnie. Mikrofon stoi między Wami, malutki, i słucha.",
+     "choices": [
+      {
+       "title": "Otwórz okno, niech deszcz powie resztę",
+       "desc": "Trzymaj mikrofon na parapecie",
+       "result": "Deszcz wchodzi na antenę bez tremy. Rynna, liście, kałuża, daleki grzmot. Po minucie Cho nachyla się i mówi bardzo cicho: „Dobry wieczór. U nas pada. A u Państwa?”. I już wie, co dalej.",
+       "next": "end:rain",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zadaj jej na antenie zwykłe pytanie",
+       "desc": "„Co dziś było na śniadanie?”",
+       "result": "„Owsianka”, odpowiada Cho odruchowo. „Ron zjadł trzy”. I rusza. Mówi o Ronie, o przemokniętej sowie, o tym, że w sobotę zamek pachnie mokrą wełną. Kiedy światełko gaśnie, minęło jedenaście minut. Realizator płacze ze śmiechu.",
+       "next": "end:talk",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "rain",
+     "title": "U nas pada",
+     "text": "Przychodzi sto czternaście kartek. Na większości jest tylko pogoda: „U nas mgła”. „U nas bez zmian, ale miło, że ktoś pyta”. Cho czyta je co sobotę, po kolei, i nigdy więcej nie zabrakło jej pięciu minut.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "cho": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "talk",
+     "title": "Owsianka, trzy",
+     "text": "Audycja nazywa się teraz „Co było na śniadanie” i słucha jej podobno samo ministerstwo. Masz w niej stałą rolę: osoby, która pyta. Pani Pince udaje, że nie słyszy, i zawsze przesuwa krzesło bliżej.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "cho": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-saturday",
+   "title": "Dowóz w soboty",
+   "size": "medium",
+   "giver": "fred",
+   "summary": "Sklep bliźniaków dowozi do zamku w każdą sobotę. Tym razem dwie paczki się zamieniły.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Oficjalnie, z papierem od Filcha",
+     "text": "Fred i George wjeżdżają do holu na jednej miotle z trzema skrzyniami. „Dowóz oficjalny!”, oznajmia Fred i macha papierem od Filcha, w ramce. Jest głośno i wesoło, dopóki George nie zagląda do ostatniej skrzyni. Nagle obaj cichną. To się nie zdarza. „Fred”, mówi George. „Tu są korzenie waleriany. To znaczy, że profesor Snape dostał...”. „O nie”, mówi Fred.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y4-useful",
+         "ending": "shop"
+        }
+       },
+       "text": "Klucz do sklepu z grubą podłogą wciąż masz w kieszeni, więc to do Ciebie Fred biegnie najpierw. „Pytanie zawodowe”, mówi szybko. „Gdyby ktoś zamienił dwie paczki i do lochów pojechało sto sztuk Pianki Prawdomównej, a tu zostały korzenie waleriany, to ile mamy czasu?” George patrzy na zegar. „Snape rozpakowuje dostawy o czwartej”, mówi. Jest za dziesięć."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Biegnijcie do lochów",
+       "desc": "Dziesięć minut to dużo",
+       "result": "Biegniecie we troje, a za Wami toczy się skrzynia, która najwyraźniej też się przejęła. „Co robi ta pianka?”, pytasz na zakręcie. „Pieni się”, dyszy George. „Kiedy ktoś kłamie. Dużo”. Fred dodaje: „Cały loch”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Napisz do Snape’a prawdę, zanim otworzy",
+       "desc": "Sowa jest szybsza niż schody",
+       "result": "„Szanowny Panie Profesorze, proszę nie otwierać skrzyni”, dyktujesz. „Nikt nigdy tego do niego nie napisał przed faktem”, mówi Fred z nabożnym lękiem. Sowa wraca po minucie z jednym słowem: „Dlaczego?”. Jest za sześć czwarta.",
+       "next": "s2-note",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "dungeon",
+     "title": "Za minutę czwarta",
+     "text": "Skrzynia stoi na środku gabinetu, otwarta. Snape trzyma słoik dwoma palcami, daleko od siebie. „Weasley”, mówi. „Weasley. I towarzystwo. Czy to jest moja waleriana?” Fred otwiera usta. „Tak jest, panie profesorze”, mówi odruchowo. Słoik robi cichutkie „puf” i spod wieczka wychodzi pierwszy, malutki obłoczek różowej piany.",
+     "choices": [
+      {
+       "title": "Powiedz prawdę, zanim wyjdzie reszta",
+       "desc": "Piana żywi się czymś innym",
+       "result": "„Nie. Zamieniliśmy paczki, to jest towar ze sklepu i pieni się od kłamstwa”. Piana przystaje, wącha powietrze i cofa się do słoika. Snape patrzy na słoik bardzo długo. Coś mu w nim zaczyna się podobać i to jest najbardziej niepokojące ze wszystkiego.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Usuń pianę, dopóki jest mała",
+       "desc": "Evanesco",
+       "result": "Obłoczek znika bez śladu. „Dobrze rzucone”, przyznaje Snape. „Miło pana widzieć!”, dodaje George z nerwów. PUF. Piana sięga teraz do kolan. Snape zamyka oczy. „Proszę przestać mówić uprzejmości”, cedzi. „Obaj”.",
+       "next": "s3",
+       "spell": "evanesco",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-note",
+     "location": "dungeon",
+     "title": "Odpowiedź osobista",
+     "text": "Snape stoi w drzwiach gabinetu z Twoim listem w ręku. Skrzynia za nim jest zamknięta. „Pieni się od kłamstwa”, odczytuje. „Sto sztuk”. Za jego plecami siedzi trzech czwartoroczniaków, którzy od godziny tłumaczą, że kociołek stopił się sam. Snape odwraca się do nich bardzo powoli. Potem patrzy na skrzynię. Potem na Freda. Pierwszy raz w historii patrzy na Freda z zainteresowaniem.",
+     "choices": [
+      {
+       "title": "„To byłoby nie w porządku”",
+       "desc": "Nikt się na to nie zgodził",
+       "result": "Snape unosi brew. „Uczniowie nie wiedzą, że ma Pan tę skrzynię”, dodajesz. Mija pięć sekund. „Słusznie”, mówi Snape i jest to tak niespodziewane, że jeden z czwartoroczniaków sam przyznaje się do kociołka. I do dwóch poprzednich.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Proszę najpierw spróbować na sobie”",
+       "desc": "Producent zawsze tak robi",
+       "result": "Snape otwiera słoik. „Lubię uczyć”, mówi sucho do piany. Wszyscy wstrzymują oddech. Nic. Ani bąbelka. Snape zamyka słoik szybciej, niż go otworzył. „Wadliwy egzemplarz”, stwierdza. PUF.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dungeon",
+     "title": "Waleriana wraca na miejsce",
+     "text": "Waleriana stoi na właściwej półce. Skrzynia z pianką stoi pośrodku, a po trzech jej stronach stoją trzy osoby, z których każda ma na nią pomysł. Snape widzi narzędzie. George widzi stratę. Fred widzi reklamę: „Jedyny produkt, którego przestraszył się Snape”. „Nie przestraszyłem się”, mówi Snape. PUF. Wszyscy patrzą na Ciebie, bo ktoś musi to rozstrzygnąć.",
+     "choices": [
+      {
+       "title": "„Zostaw jeden słoik na biurku. Zamknięty”",
+       "desc": "Sam widok wystarczy",
+       "result": "Snape rozważa to w milczeniu. „Zamknięty”, zgadza się. Fred pisze na etykiecie: „NIE OTWIERAĆ, CHYBA ŻE”. Nikt nie wie, co jest po „chyba że”. Na tym polega cały urok.",
+       "next": "end:jar",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Napiszcie na pudełku, co ta pianka robi”",
+       "desc": "Kto otwiera, ten ma wiedzieć",
+       "result": "„Dużymi literami”, dodajesz. George wzdycha, wyciąga pędzel i maluje. „Uczciwa etykieta”, mówi z odrazą. Potem odsuwa się i przekrzywia głowę. „Ty, Fred. To wygląda jeszcze lepiej”.",
+       "next": "end:label",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "„Oddajcie cenę waleriany i dwie godziny”",
+       "desc": "Dostawa była spóźniona",
+       "result": "Bliźniacy szorują kociołki w lochach, rozmawiając bez przerwy. Snape poprawia prace i nie każe im milczeć. O szóstej bez słowa stawia na stole trzy kubki. W ostatnim jest za dużo cukru. To chyba przypadek.",
+       "next": "end:work",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "fred": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "jar",
+     "title": "Chyba że",
+     "text": "Słoik stoi na biurku Snape’a do dziś. Liczba kociołków, które „stopiły się same”, spadła do zera. Fred uważa to za największy sukces firmy i nie może się nim pochwalić, bo przyrzekł. Mówi o tym wszystkim.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "fred": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "label",
+     "title": "Duże litery",
+     "text": "Pianka Prawdomówna sprzedaje się teraz parom przed ślubem i jednemu sędziemu. Na pudełku stoi: „Działa. Zastanów się dwa razy”. W sobotę bliźniacy sprawdzają każdą paczkę po trzy razy i jedną, dla pewności, wąchają.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "fred": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "work",
+     "title": "Trzy kubki",
+     "text": "W następną sobotę waleriana przyjeżdża pierwsza, na osobnej miotle, przewiązana wstążką. Na bileciku: „Bez piany”. Snape odkłada wstążkę do szuflady. W tej szufladzie leży już podobno kilka rzeczy, o których się nie mówi.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "fred": {
+        "trust": 1,
+        "respect": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-hat",
+   "title": "Tiara ma dziurę",
+   "size": "medium",
+   "giver": "wray",
+   "summary": "Tiara Przydziału prosi McGonagall o nitkę. I o rozmowę, ale tego nie mówi od razu.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Trzy centymetry pod rondem",
+     "text": "McGonagall stawia na biurku Tiarę Przydziału i pudełko z nićmi. „Ma dziurę”, wyjaśnia. „Trzy centymetry pod rondem. Prosiła, żeby nie był to nikt z nauczycieli”. Tiara milczy. Kiedy za McGonagall zamykają się drzwi, szew układa się w usta. „Dziura jest od tysiąca lat”, mówi. „Chciałam po prostu, żeby ktoś został po lekcji. Od września do września mówię cztery słowa. Znasz je wszystkie”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch8",
+         "ending": "named"
+        }
+       },
+       "text": "McGonagall stawia na biurku Tiarę i pudełko z nićmi. „Ma dziurę”, mówi. „Prosiła o Ciebie”. Kiedy zamykają się drzwi, szew układa się w usta. „Podobno komuś w tym zamku udało się wybrać sobie imię”, zaczyna Tiara. „I że masz w tym swój udział. Dziura jest od tysiąca lat, nie przejmuj się dziurą. Ja mam cztery słowa i wszystkie są o innych. Chciałam o tym z kimś posiedzieć”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Nawlecz igłę i słuchaj",
+       "desc": "Ręce zajęte, uszy wolne",
+       "result": "Szyjesz wolno. Tiara opowiada o głowach. O gorących, o pustych, o takich, w których ktoś szeptał: „tylko nie tam”. „Wszyscy pytają, gdzie pasują”, mówi. „Przez tysiąc lat jedna dziewczynka zapytała, czy mi wygodnie”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, czy kiedyś się pomyliła",
+       "desc": "Od dawna chciałoby się wiedzieć",
+       "result": "Szew zaciska się w cienką kreskę. „Nikt mnie o to nie pyta”, mówi. „Pytają, czy pomyliłam się przy nich. To co innego”. Bardzo długa cisza. „Tak”, mówi Tiara. „Raz na pewno. Zamknij drzwi”.",
+       "next": "s2-wrong",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "classroom",
+     "title": "Piosenka na wrzesień",
+     "text": "„Co roku układam piosenkę”, mówi Tiara. „Mam na to jedenaście miesięcy. O męstwie, o sprycie, o pracy, o rozumie. Zawsze te same rymy. W tym roku zaczęłam pisać inną”. Chrząka. Śpiewa cicho i trochę fałszywie, o kimś, kto przez całe życie siedzi na półce i pamięta wszystkich, a nikt nie pamięta, że to ktoś. Potem milknie. „Oczywiście tego nie zaśpiewam”, dodaje szybko.",
+     "choices": [
+      {
+       "title": "„Dlaczego nie?”",
+       "desc": "Wrzesień i tak jest długi",
+       "result": "„Bo oni się boją”, odpowiada. „Mają jedenaście lat, mokre buty i sto oczu na plecach. Piosenka jest dla nich, nie dla mnie”. Zastanawia się. „Chociaż”, mówi powoli, „może by się mniej bali, gdyby wiedzieli, że ja też”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Załóż ją jeszcze raz",
+       "desc": "Tym razem to Ty zapytasz",
+       "result": "Ciemno, ciepło, pachnie kurzem i szamponem tysiąca głów. „O, wyrosło się”, mówi Tiara w Twojej głowie. „A u pani jak?”, myślisz. Zapada taka cisza, że słychać kurz. „Wygodnie”, odpowiada w końcu, zdumiona. „Dziś wygodnie”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-wrong",
+     "location": "classroom",
+     "title": "Ten jeden raz",
+     "text": "„Chłopiec”, mówi Tiara. „Prosił o Hufflepuff. Bardzo cicho. A ja usłyszałam jego ojca, tak głośno stał mu w głowie, i krzyknęłam to, co chciał ojciec”. Szew drży. „Skończył szkołę ze świetnymi ocenami. Nigdy się nie uśmiechnął na zdjęciu klasowym. Mam wszystkie zdjęcia, McGonagall mi pokazuje. Ma teraz pewnie sześćdziesiąt lat. Hoduje pszczoły”. Znowu milknie. „Borsuki lubią miód”, dodaje bardzo cicho.",
+     "choices": [
+      {
+       "title": "„Napiszmy do niego”",
+       "desc": "Pszczelarze mają czas na listy",
+       "result": "Tiara dyktuje, Ty piszesz. Pierwsze zdanie powstaje kwadrans: „Usłyszałam wtedy nie tę osobę”. Reszta idzie szybko. Odpowiedź przychodzi z małym, ciężkim słoikiem. „Wiem”, pisze pszczelarz. „Ale dziękuję. Pszczoły mam żółto-czarne”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Co by pani dziś zrobiła inaczej?”",
+       "desc": "Wrzesień będzie znowu",
+       "result": "„Czekałabym”, mówi Tiara. „Aż ojciec skończy krzyczeć. Aż matka. Aż starszy brat. Na dole zawsze siedzi ktoś mały i mówi najciszej”. Szew wygładza się. „We wrześniu niektórzy siedzieli pod Tiarą cztery minuty. Teraz wiesz czemu”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "classroom",
+     "title": "Ostatni ścieg",
+     "text": "Dziura jest zaszyta, trochę krzywo, zieloną nitką, bo innej nie było. McGonagall stoi w drzwiach od dłuższej chwili i nie udaje, że dopiero przyszła. „Minerwo”, mówi Tiara. „Czy ja zawsze muszę wracać na tę półkę?” McGonagall patrzy na wysoką półkę w gabinecie dyrektora, na zakurzone szkło i na Ciebie. Zdejmuje okulary. „Nikt nigdy nie pytał”, odpowiada. „Dokąd by chciała?”",
+     "choices": [
+      {
+       "title": "„Do czytelni, obok ludzi”",
+       "desc": "Tam zawsze ktoś siedzi",
+       "result": "Pani Pince wydaje Tiarze kartę biblioteczną, bo przepis to przepis. Zakłada ją na globus. „Byle bez śpiewania”, uprzedza. Tiara mruczy tylko, cichutko, przy cudzych wypracowaniach. Podobno pomaga na przecinki.",
+       "next": "end:reading",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Na głowę każdego, kto ma zły dzień”",
+       "desc": "Bez krzyczenia nazw domów",
+       "result": "Pierwszy zgłasza się Goyle. Siedzi pod nią kwadrans, nic nie mówi i wychodzi wyprostowany. „Co mu pani powiedziała?”, pytasz. „Nic”, odpowiada Tiara. „Tylko posiedziałam. Miło być na czyjejś głowie i nie musieć decydować”.",
+       "next": "end:lend",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "„Na półkę. Ale niżej, przy oknie”",
+       "desc": "Zmiana nie musi być duża",
+       "result": "Z nowego miejsca widać jezioro, boisko i kawałek chaty Hagrida. „Tam zawsze było tyle rzeczy?”, pyta Tiara. Dumbledore przysuwa sobie fotel obok. Odtąd wieczorami w gabinecie słychać dwa głosy, które bardzo się o coś spierają.",
+       "next": "end:window",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "reading",
+     "title": "Karta numer jeden",
+     "text": "Na karcie bibliotecznej Tiary jest już dziewięć książek, same tomiki poezji. W rubryce „zawód” wpisano: „słucha”. Zielona nitka pod rondem trochę wystaje i Tiara nie pozwala jej obciąć.",
+     "effects": {
+      "points": 3,
+      "mentor": {
+       "wray": 1
+      }
+     }
+    },
+    {
+     "id": "lend",
+     "title": "Zły dzień",
+     "text": "W sekretariacie leży teraz zeszyt zapisów. Najczęściej wpisują się pierwszoroczni, zaraz po nich profesor Snape, zawsze jako „S.”. Tiara nie zdradza, co kto myślał. Mówi tylko, że ludzie w środku są o wiele milsi niż na zewnątrz.",
+     "effects": {
+      "points": 3,
+      "mentor": {
+       "wray": 1
+      }
+     }
+    },
+    {
+     "id": "window",
+     "title": "Niżej, przy oknie",
+     "text": "We wrześniu Tiara zaśpiewa inną piosenkę, już to wiadomo, bo ćwiczy ją przy otwartym oknie i słychać ją na boisku. Jest o kimś, kto też trochę się boi. Na końcu nikt nie krzyczy. Drużyna Hany nuci ją w szatni.",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "wray": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-binns",
+   "title": "Zaległy egzamin",
+   "size": "short",
+   "giver": "quill",
+   "summary": "Profesor Binns odkrył w archiwum, że sam nigdy nie zdał SUM-ów. Termin minął dwieście lat temu.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Brak wpisu",
+     "text": "Profesor Binns unosi się nad katedrą, wyraźnie bledszy niż zwykle. „Znalazłem swoje świadectwo”, mówi tonem kogoś, kto znalazł w zupie guzik. „W rubryce »Historia magii« jest pusto. Zachorowałem. Miałem zdawać we wrześniu. Potem, jak sądzę, o tym zapomniałem”. Po raz pierwszy od niepamiętnych czasów cała klasa nie śpi. „Uczę Was bez uprawnień”, kończy słabym głosem.",
+     "choices": [
+      {
+       "title": "„Może pan zdać teraz, razem z nami”",
+       "desc": "Regulamin nie wspomina o duchach",
+       "result": "Hermiona sprawdza trzy razy: rzeczywiście nie wspomina. Binns poprawia krawat, który nie poprawiał się od osiemnastego wieku. „Musiałbym się uczyć”, mówi z przerażeniem. Klasa patrzy na niego i pierwszy raz widzi kogoś znajomego.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Nikt nie musi wiedzieć”",
+       "desc": "Dwieście lat i nikt nie zauważył",
+       "result": "„Ja wiem”, odpowiada Binns z godnością. „Historia to jedyny przedmiot, w którym to wystarczy”. Milczy. „Ale dziękuję”, dodaje i pierwszy raz trafia w Twoje nazwisko. Prawie. Myli tylko dwie litery.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "mentor": {
+         "quill": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Powtórka z Binnsa",
+     "text": "Binns siedzi w czytelni nad własnymi wykładami i nie może ich znieść. „Kto to mówił?”, pyta wstrząśnięty. „Wojna goblinów trwa tu trzy tygodnie i ani razu nie pada, że komuś było zimno”. Obok siedzi pół piątego roku z tymi samymi notatkami. Nikt się nie śmieje, bo każdy z nich spał na tym wykładzie, i Binns właśnie zaczyna rozumieć dlaczego.",
+     "choices": [
+      {
+       "title": "Przepytaj go z tego, czego nie ma w notatkach",
+       "desc": "Kto tam był i co jadł?",
+       "result": "„Rzepę”, odpowiada Binns i ożywia się, co u niego robi wrażenie. „Moja babka tam była. Mówiła, że gobliny śpiewały”. Zapada cisza. „Dlaczego ja Wam tego nigdy nie powiedziałem?” Dwadzieścia piór zaczyna pisać jednocześnie.",
+       "next": "end:people",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Uczcie się razem, po ludzku",
+       "desc": "Na zmianę: on data, wy żart",
+       "result": "„1612”. „Tyle goblinów, ile Ron zjadł grzanek”. Binns nie rozumie żartu, zapisuje go, analizuje przez godzinę i nagle śmieje się tak, że przelatuje przez regał. Następnego dnia pamięta datę. I Wy też.",
+       "next": "end:study",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "people",
+     "title": "Rzepa i śpiew",
+     "text": "Egzaminatorka pisze na pracy Binnsa: „Nareszcie”. Od stycznia historia magii ma na każdej lekcji jedną osobę z imienia, która coś jadła albo gdzieś marzła. Zasypiają już tylko dwie osoby, w tym jedna z przyzwyczajenia.",
+     "effects": {
+      "points": 3,
+      "mentor": {
+       "quill": 2
+      }
+     }
+    },
+    {
+     "id": "study",
+     "title": "Powyżej oczekiwań",
+     "text": "Binns zdaje na P i oprawia świadectwo. Wisi w klasie, tuż obok okna, a on co rano zawisa przed nim na chwilę. „Zdałem ze szkolnym zespołem”, mówi każdemu. Nazwiska członków zespołu zna wszystkie i bezbłędnie.",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "quill": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-wednesday",
+   "title": "Wolna środa",
+   "size": "medium",
+   "giver": "hermione",
+   "summary": "Hermiona wpisała do planu nauki trzy godziny niczego. Nie wie, jak się to robi.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "15:00–18:00: nic",
+     "text": "Na planie Hermiony, między runami a transmutacją, jest puste pole z ramką: „Środa, 15:00–18:00: NIC (obowiązkowe)”. Jest 15:04. Hermiona siedzi nad zamkniętą książką i trzyma na niej obie dłonie, żeby się nie otworzyła. „Minęły cztery minuty”, mówi z rozpaczą. „Co się teraz robi? Szukałam w katalogu. Nie ma nic pod »nic«”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y4-mistake",
+           "ending": "snow"
+          }
+         },
+         {
+          "quest": {
+           "id": "y4-mistake",
+           "ending": "floor"
+          }
+         }
+        ]
+       },
+       "text": "Rok temu Hermiona nauczyła się robić błędy, więc w tym roku postanowiła pójść o krok dalej. Na jej planie jest puste pole z ramką: „Środa, 15:00–18:00: NIC (obowiązkowe)”. Jest 15:04. „Błąd przynajmniej można zrobić porządnie”, mówi i przytrzymuje obiema dłońmi zamkniętą książkę. „A tego? Szukałam w katalogu. Nie ma nic pod »nic«”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zabierz ją na dwór bez celu",
+       "desc": "Skręcacie tam, gdzie ładniej",
+       "result": "„Dokąd idziemy?”, pyta Hermiona. „Nie wiem”. „A kiedy wrócimy?” „Nie wiem”. Hermiona blednie, a potem bardzo ostrożnie wsuwa ręce do kieszeni. W lewej znajduje kasztan z zeszłego roku. „O”, mówi. To jest pierwsze niezaplanowane słowo dnia.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, czego się boi, kiedy nic nie robi",
+       "desc": "Książka się nie obrazi",
+       "result": "Hermiona otwiera usta z gotową odpowiedzią. Zamyka. „Że ktoś zauważy”, mówi w końcu. „Że bez tego wszystkiego to jestem po prostu ja”. Patrzy na książkę, nie na Ciebie. „Nie wiem, czy to wystarczy. Nigdy nie sprawdzałam”.",
+       "next": "s2-why",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "hermione": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "court",
+     "title": "Ławka bez powodu",
+     "text": "Siedzicie na dziedzińcu. Nic się nie dzieje. Wróbel, chmura, Filch z miotłą. O 15:40 Hermiona zaczyna liczyć okna. O 15:50 przestaje. „To dziwne”, mówi. „W głowie mam taki szum i on cichnie. Myślałam, że to jest myślenie”. Przez bramę wchodzi Ron z torbą. Widzi Hermionę bez książki i upuszcza torbę. „Kto umarł?!”, woła.",
+     "choices": [
+      {
+       "title": "„Nikt. Siadaj, robimy nic”",
+       "desc": "Ron ma do tego talent",
+       "result": "Ron siada i robi nic od pierwszej sekundy, perfekcyjnie, z lekko otwartymi ustami. Hermiona obserwuje go z fascynacją badacza. „On nawet nie próbuje”, szepcze. „To jest niesamowite”. „Co?”, pyta Ron.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Połóżcie się i zgadujcie chmury",
+       "desc": "Bez punktów za poprawność",
+       "result": "„Cumulus”, mówi Hermiona. Czekasz. „To znaczy”, poprawia się powoli, „smok w szlafroku”. Potem jest koń na schodach, potem McGonagall z parasolem. Ta ostatnia chmura kręci głową i odpływa. Hermiona śmieje się na głos.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-why",
+     "location": "library",
+     "title": "Po prostu ja",
+     "text": "Czytelnia pustoszeje. Hermiona wyjmuje z torby wszystkie swoje świadectwa, układa je w równy stos i odsuwa na koniec stołu. Potem odznaki. Potem listę lektur. Stół robi się pusty. „No i?”, pyta, a głos ma mniejszy niż zwykle. „Co widzisz?” Na jej policzku jest smuga atramentu. W tle pani Pince udaje, że od pięciu minut odkurza jedną książkę.",
+     "choices": [
+      {
+       "title": "Powiedz jej trzy rzeczy, których tam nie ma",
+       "desc": "Żadnej oceny. Same prawdy",
+       "result": "„Płakałaś nad ropuchą, której nie znałaś. Śmiejesz się z żartów Rona o trzy sekundy za późno. Pamiętasz, kto nie lubi marchewki”. Hermiona słucha z ustami lekko otwartymi. „To nie są osiągnięcia”, mówi. „No właśnie”, odpowiadasz.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Odwróć pytanie: co widzi u innych?",
+       "desc": "Tam jej idzie o wiele lepiej",
+       "result": "Bez wahania wymienia: Ron jest dobry, zanim pomyśli. Neville zawsze zostaje dłużej. Harry słucha całym sobą. „A oni nie muszą nic robić, żeby...”, zaczyna i urywa. Słychać prawie, jak coś w niej wskakuje na miejsce. „Aha”, mówi Hermiona Granger.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "court",
+     "title": "Za pięć szósta",
+     "text": "Za pięć szósta. Hermiona patrzy na zegar na wieży i nie wierzy. „To są trzy godziny?”, pyta. „Całe trzy?” Słońce siedzi już na murze. W torbie czekają runy, transmutacja i lista rzeczy pilnych. Hermiona zakłada torbę na ramię i zdejmuje ją z powrotem. „Zostało pięć minut”, mówi tonem kogoś, kto odkrył w kieszeni pieniądze. „Szkoda by było je zmarnować na coś pożytecznego”.",
+     "choices": [
+      {
+       "title": "Zostańcie do ostatniej sekundy",
+       "desc": "Dzwon powie kiedy",
+       "result": "Siedzicie i patrzycie, jak cień dochodzi do studni. Dzwon bije sześć razy. Przy szóstym Hermiona wzdycha tak głęboko, jakby przez cały rok nie miała na to czasu. „Za tydzień”, mówi. „O tej samej porze. Punktualnie”.",
+       "next": "end:bell",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zaproponuj, żeby zaprosić innych",
+       "desc": "Piąty rok wygląda na zmęczony",
+       "result": "„Klub Niczego”, mówi Hermiona i już sięga po pióro, żeby napisać statut. Patrzysz na pióro. Hermiona patrzy na pióro. „Paragraf pierwszy”, mówi powoli i odkłada je. „Nie ma paragrafów”.",
+       "next": "end:club",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Wymaż resztę planu na dziś",
+       "desc": "Jeden cały wieczór, tylko dziś",
+       "result": "Hermiona drze dzisiejszą kartkę na pół. Nie robi z niej łódki, nie skleja, tylko wrzuca do kosza. Wieczorem gra z Ronem w eksplodującego durnia i przegrywa jedenaście razy. Prosi o dwunasty.",
+       "next": "end:evening",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "bell",
+     "title": "Punktualnie nic",
+     "text": "W każdą środę o trzeciej Hermiona zamyka książkę w pół zdania. Zakładką jest liść. Pytana o wyniki eksperymentu, odpowiada, że nie prowadzi notatek. Potem uśmiecha się w taki sposób, że nikt nie dopytuje.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "hermione": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "club",
+     "title": "Klub Niczego",
+     "text": "Do grudnia klub ma trzydzieści osób, brak składek, brak zebrań i brak protokołów. Raz przyszedł Snape, posiedział kwadrans, powiedział „hm” i wyszedł. Oceny piątego roku poszły w górę. Hermiona nie chce znać wyjaśnienia.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "hermione": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "evening",
+     "title": "Dwunasty raz",
+     "text": "Dwunastego razu też nie wygrała. Rano oddała wypracowanie o jeden akapit krótsze niż zwykle i dostała tę samą ocenę. Nosi je w torbie jako dowód. Nie wiadomo czego dokładnie. Ale dowód.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "hermione": {
+        "trust": 3
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

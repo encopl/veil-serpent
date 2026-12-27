@@ -27,11 +27,11 @@ export const EXTENDED:readonly string[]=[
  'wound','seed','recipe','flitwick','transfiguration','diagnosis','repair','margin','creature','plants',
  'prank','rat','book','shoes','dobby','surname','sealed','shared','kept','reputation',
 ];
-export const isStrict=(id:string)=>/^(v\d+-|y[234]-|ch\d$)/.test(id)||EXTENDED.includes(id);
+export const isStrict=(id:string)=>/^(v\d+-|y[2-5]-|ch\d+$)/.test(id)||EXTENDED.includes(id);
 /** Najkrótsza i najdłuższa dozwolona droga w scenach. */
 export const PATH_SCENES={short:[1,2],medium:[3,4],long:[5,7],chapter:[5,10]} as const;
 export function questProblems(quests:readonly Quest[]):string[]{
- const out:string[]=[];let year:1|2|3|4=1;const byId=new Map(quests.map(q=>[q.id,q])),made=new Map<string,string>(),used=new Set<string>();
+ const out:string[]=[];let year:1|2|3|4|5=1;const byId=new Map(quests.map(q=>[q.id,q])),made=new Map<string,string>(),used=new Set<string>();
  const say=(at:string,text:string)=>void out.push(at+': '+text);
  const extra=(at:string,o:unknown,keys:readonly string[])=>{if(!obj(o)){say(at,'to nie jest obiekt');return false}for(const k of Object.keys(o))if(!keys.includes(k))say(at,'nieznane pole '+k);return true};
  const scale=(at:string,name:string,v:unknown,ids:readonly string[],min:number,max:number)=>{if(v===undefined)return;if(!obj(v)||!Object.keys(v).length){say(at,name+' musi zawierać progi');return}for(const [k,n] of Object.entries(v)){if(!ids.includes(k))say(at,name+': nieznany identyfikator '+k);if(!int(n,min,max))say(at,name+'.'+k+' poza zakresem '+min+'..'+max)}};
@@ -39,7 +39,7 @@ export function questProblems(quests:readonly Quest[]):string[]{
  const flags=(at:string,name:string,v:unknown)=>{if(v===undefined)return;if(!Array.isArray(v)||!v.length){say(at,name+' musi być niepustą listą');return}for(const f of v){if(typeof f!=='string'){say(at,name+': flaga musi być tekstem');continue}if(f.startsWith('q-'))used.add(f);else if(!(STORY_FLAGS as readonly string[]).includes(f))say(at,'nieznana flaga '+f)}};
  function condition(at:string,c:Condition){
   if(!extra(at,c,CONDITION_KEYS))return;
-  if(c.year!==undefined&&c.year!==2&&c.year!==3&&c.year!==4)say(at,'nieznany rok');if(c.stageMin!==undefined&&!int(c.stageMin,0,10))say(at,'stageMin poza zakresem 0..10');if(c.monthFrom!==undefined&&!int(c.monthFrom,0,9))say(at,'monthFrom poza rokiem szkolnym 0..9');
+  if(c.year!==undefined&&c.year!==2&&c.year!==3&&c.year!==4&&c.year!==5)say(at,'nieznany rok');if(c.stageMin!==undefined&&!int(c.stageMin,0,10))say(at,'stageMin poza zakresem 0..10');if(c.monthFrom!==undefined&&!int(c.monthFrom,0,9))say(at,'monthFrom poza rokiem szkolnym 0..9');
   if(c.suspicionMin!==undefined&&!int(c.suspicionMin,0,30))say(at,'suspicionMin poza zakresem');if(c.levelMin!==undefined&&!int(c.levelMin,1,12))say(at,'levelMin poza zakresem 1..12');
   if(c.house!==undefined&&(!Array.isArray(c.house)||!c.house.length||c.house.some(h=>!Object.hasOwn(HOUSES,h))))say(at,'nieznany dom');
   flags(at,'flagsAll',c.flagsAll);flags(at,'flagsAny',c.flagsAny);flags(at,'flagsNone',c.flagsNone);
