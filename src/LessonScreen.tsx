@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useEffect,useRef} from 'react';
 import {ATTRS,NPCS,SPELLS} from './data';
 import {LESSONS_PER_SUBJECT,blocked,hintedSteps,lessonMana,lessonOf,partnerOf,practiceNeed,silentTeacher,taskFor,teamedUp,workOf,workResult,type ActiveLesson} from './education';
 import {SUBJECTS} from './curriculum';
@@ -21,7 +21,7 @@ const RULE={charms:'Flitwick pozwala raz powtórzyć krok, wolniej.',defence:'Pi
 function Result({s,silent}:{s:Step;silent:boolean}){
  if(s.block.t==='look')return null;
  if(silent)return <p className="muted">Zapisane. Nauczyciel nie mówi nic.</p>;
- return <p className={s.wrong?'warning':'good'}>{s.picks[0]===CAST?'Zaklęcie załatwiło ten krok. ':s.wrong?'To nie to. ':'Dobrze. '}{s.block.why}</p>;
+ return <p className={s.wrong?'warning':'good'}>{s.picks[0]===CAST?'Zaklęcie załatwiło ten krok. ':s.wrong?s.block.t==='choose'?'To nie to. Lepiej: „'+s.block.options[s.block.correct]+'”. ':(s.block.t==='order'?'Nie w tej kolejności. ':'Nie do końca. '):'Dobrze. '}{s.block.why}</p>;
 }
 /** Tropy, które już sprawdzono. Zostają na ekranie do końca zadania. */
 function Clues({p,a}:{p:Player;a:ActiveLesson}){
@@ -49,10 +49,13 @@ function BlockView({p,run,a,b,picks,index}:{p:Player;run:Run;a:ActiveLesson;b:Bl
  return <><blockquote>{b.text}</blockquote>{ids.map(i=><Action key={index+'-'+i} p={p} run={run} action={pick(i)} title={(b.fixed==='lines'?(i+1)+'. ':'')+b.options[i]}/>)}</>;
 }
 function Task({p,run,a}:{p:Player;run:Run;a:ActiveLesson}){
+ const top=useRef<HTMLDivElement>(null),done=workOf(p,a)!.steps.length;
+ // Po zamknięciu kroku następny zaczyna się od góry, a nie w miejscu, w którym był palec.
+ useEffect(()=>{if(done)top.current?.scrollIntoView({block:'start'})},[done]);
  const t=taskFor(p,a)!,at=workOf(p,a)!,steps=at.steps,last=steps[steps.length-1],silent=silentTeacher(a.subject),trick=lessonOf(p,a).trick,w=a.work!;
  if(a.subject==='transfiguration'&&w.bold===undefined)return <><p>{t.lead}</p><blockquote>„Jaki ma być efekt?”, pyta McGonagall. „Proszę powiedzieć to, zanim ruszy różdżka”.</blockquote>
   <Action p={p} run={run} action="school:aim:sure" title="Pewna robota" desc="Cecha może uratować jeden błąd"/><Action p={p} run={run} action="school:aim:bold" title="Wzorowa robota" desc="Bez zapasu na błąd · dodatkowy punkt domu, jeśli wyjdzie"/></>;
- const progress=<div className="eyebrow">{KIND_NAMES[t.kind].toUpperCase()} · {at.now?'KROK '+(at.now.index+1)+'/'+t.blocks.length:'OMÓWIENIE'}</div>;
+ const progress=<div ref={top} className="eyebrow task-step">{KIND_NAMES[t.kind].toUpperCase()} · {at.now?'KROK '+(at.now.index+1)+'/'+t.blocks.length:'OMÓWIENIE'}</div>;
  if(!at.now){
   const r=workResult(p,a);
   return <div>{progress}<h2>{r.quality===2?'Wzorowo':r.quality===1?'Częściowo':'Do powtórki'}</h2>
