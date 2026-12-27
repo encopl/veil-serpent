@@ -30,11 +30,11 @@ describe('1.2 fabuła czwartego roku: zakres',()=>{
  it('każdy czar czwartego roku przydaje się w fabule, a zakazany nie jest nikomu dany',()=>{const used=new Set([...NEW.flatMap(q=>q.steps.flatMap(s=>s.choices.map(c=>c.spell))),...trips.flatMap(t=>t.beats.flatMap(b=>b.choices.map(c=>c.spell)))]);expect(SPELL_IDS.filter(k=>RULES[k].yearMin===4&&!FORBIDDEN.includes(k)&&!used.has(k))).toEqual([]);for(const k of FORBIDDEN)expect(used.has(k),k).toBe(false)});
  it('narracja nie zdradza płci gracza',()=>{expect(TEXT.flatMap(t=>[...t.matchAll(/(?<![\p{L}])[\p{L}]+(łeś|łaś|łbyś|łabyś)(?![\p{L}])/giu)].filter(m=>!TO_OTHERS.includes(m[0])).map(m=>t.slice(Math.max(0,m.index-40),m.index+30)))).toEqual([])});
 });
-/** Cztery lata przez publiczne akcje. */
+/** Cztery lata przez publiczne akcje. Od 1.6.0 turniej można przegrać, a bez 20 sykli nagrody botowi może zabraknąć na trzeci z czterech wyjazdów. */
 describe('1.2 fabuła mieści się w roku',()=>{
  it.each((Object.keys(HOUSES) as House[]).map((h,i)=>[h,(['learning','explorer'] as Pace[])[i%2]] as const))('dom %s, %s: oba rozdziały, nowe czary i wyprawy',(h,pace)=>{
   let three=playYear(h,pace).p;for(let n=2;n<4;n++)three=playYear(h,pace,{travel:true},undefined,three).p;const p:Player=playYear(h,pace,{travel:true},x=>expect(validateSave(x)).toBe(true),three).p;expect(yearOf(p)).toBe(4);
   expect(questRecord(p,'ch7')?.ending,'VII').toBeTruthy();expect(questRecord(p,'ch8')?.ending,'VIII').toBeTruthy();expect(chapterStep(p)).toEqual({title:'Rok IV · Po ostatnim słowie',next:null});
-  expect(SPELL_IDS.filter(k=>RULES[k].yearMin===4&&p.spells[k]!==undefined).length).toBeGreaterThanOrEqual(6);expect(trips.filter(t=>(travelOf(p).done as Record<string,unknown>)[t.id]).length).toBeGreaterThanOrEqual(3);
+  expect(SPELL_IDS.filter(k=>RULES[k].yearMin===4&&p.spells[k]!==undefined).length).toBeGreaterThanOrEqual(6);expect(trips.filter(t=>(travelOf(p).done as Record<string,unknown>)[t.id]).length).toBeGreaterThanOrEqual(2);
   expect(side.filter(q=>questRecord(p,q.id)?.step===null).length).toBeGreaterThanOrEqual(6)},90_000);
 });

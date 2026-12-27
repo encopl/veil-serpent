@@ -10,7 +10,7 @@ try{
  const SHIELD=['Obrona'];
  /** Podstawa i cecha z combat.ts, brak koncentracji i zapowiedziany plan: tyle widzi gracz, który czyta ekran. */
  const DMG={spark:[6,'power'],flame:[6,'power'],reducto:[8,'power'],expulso:[12,'power'],bombarda:[11,'power'],confringo:[15,'power'],everte:[10,'power'],baubillious:[16,'power'],diffindo:[6,'control'],glacius:[5,'control'],depulso:[5,'control'],piertotum:[5,'control'],descendo:[6,'control'],defodio:[8,'control'],ventus:[5,'control'],avis:[4,'mind'],oppugno:[6,'mind'],evanesco:[6,'mind'],immobulus:[4,'mind'],solem:[11,'mind'],bind:[3],silence:[2]};
- const worth=(p,k)=>DMG[k]?(DMG[k][0]+(DMG[k][1]?effective(p.attrs[DMG[k][1]]):0))*(focusNeed(p,k)>(p.combat.focus??0)?.75:1)*expected(p.combat,k):0;
+ const worth=(p,k)=>DMG[k]?(DMG[k][0]+(DMG[k][1]?(p.combat.rules===2?effective:v=>v)(p.attrs[DMG[k][1]]):0))*(focusNeed(p,k)>(p.combat.focus??0)?.75:1)*expected(p.combat,k):0;
  /** Rozdanie punktów cech: jak w kampanii, po równo, albo połowa w jedną cechę i reszta po równo. Suma się nie zmienia. */
  const build=(p,kind)=>{if(kind==='kampania')return;const keys=Object.keys(p.attrs),sum=keys.reduce((n,k)=>n+p.attrs[k],0);if(kind==='równo')keys.forEach((k,i)=>p.attrs[k]=Math.floor(sum/6)+(i<sum%6?1:0));else{const main=Math.floor(sum/2),rest=sum-main;keys.forEach(k=>p.attrs[k]=Math.floor(rest/5));p.attrs[{moc:'power',kontrola:'control',intelekt:'mind',determinacja:'resolve'}[kind]]=main}};
  /** Przeciętny gracz: osłania się przed silnym ciosem, leczy się poniżej 40% i poza tym bije najmocniejszym według opisu czarem innym niż ostatni. Nie liczy skutków. */

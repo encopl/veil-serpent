@@ -24,7 +24,7 @@ export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean
  once?:string[];last?:SpellId;carry?:number;empowered?:boolean;dread?:number;hits?:number;
  foe?:Statuses;me?:Statuses;focus?:number;far?:boolean;shell?:number;power?:number;seed?:number;hidden?:boolean;mends?:number;
  history?:SpellId[];past?:Intent[];lastMove?:BattleAction;encounter?:string;
- /** Od 1.6.0. Walka bez `rules` zaczęła się wcześniej i kończy się na dawnych zasadach. */
+ /** Od 1.6.0. Na dawnych zasadach, bez `rules`, toczą się walki rozpoczęte wcześniej oraz walki ze Strażnikiem i z Voldemortem. */
  rules?:2;tally?:Tally;/** Sześć ostatnich ruchów gracza, od najnowszego. */trail?:BattleAction[];/** Ostatni ruch przeciwnika trafił. */landed?:boolean;
  /** Plan po zauważonym nawyku, przerwa przed następnym i liczba planów w tej walce. */plan?:Plan;wait?:number;learned?:number;/** Oddech przeciwnika. */breath?:number};
 export const MOVES=['focus','dodge','step','tonic','menace','flee'] as const;
@@ -45,8 +45,8 @@ const KNEE=8,SLOPE=.4;
 export const growth=(t:number)=>1+.15*Math.min(t,6)+.05*Math.max(0,t-6);
 export const effective=(v:number)=>v<=KNEE?v:Math.floor(KNEE+(v-KNEE)*SLOPE);
 export function beginCombat(q:Player,kind:EnemyId,encounter?:string){
- const e=ENEMIES[kind],ways=kind==='voldemort'?questRecord(q,'ch13')?.ending:undefined,base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*growth(threat(q))),first=hasInitiative(q,kind),ready=takeReady(q);
- q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'||ways==='council'?{carry:(ready==='vigor'?10:0)+(ways==='council'?12:0)}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))*(ways==='hunt'?.4:1)),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],rules:2,tally:{n:{}},trail:[],...(encounter?{encounter}:{})};if(tires(q.combat))q.combat.breath=MAX_BREATH;
+ const old=BOSSES.includes(kind),e=ENEMIES[kind],ways=kind==='voldemort'?questRecord(q,'ch13')?.ending:undefined,base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(old?1+.15*threat(q):growth(threat(q)))),first=hasInitiative(q,kind),ready=takeReady(q);
+ q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'||ways==='council'?{carry:(ready==='vigor'?10:0)+(ways==='council'?12:0)}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))*(ways==='hunt'?.4:1)),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],tally:{n:{}},...(old?{}:{rules:2 as const,trail:[]}),...(encounter?{encounter}:{})};if(tires(q.combat))q.combat.breath=MAX_BREATH;
 }
 export function startCombat(p:Player,kind:EnemyId):Player{
  if(busy(p)||p.hp<1||!encounterEnemy(p,kind))return p;

@@ -76,6 +76,9 @@ describe('1.6 koncentracja',()=>{
  it('trzecie mocne zaklęcie z rzędu męczy, a stara walka nie zna tej zasady',()=>{const p=ready('cedric',{trail:['bombarda','spark','expulso']});expect(tired(p)).toBe(true);expect(spellCost(p,'bombarda')).toBe(SPELLS.bombarda.cost+2);expect(spellCost(p,'spark')).toBe(SPELLS.spark.cost);delete p.combat!.rules;expect(tired(p)).toBe(false);expect(focusNeed(p,'bombarda')).toBe(0)});
  it('gracz ma ruch w każdej sytuacji, także bez energii i ze zmęczeniem',()=>{const p={...ready('moody',{trail:['bombarda','expulso'],focus:0}),mana:0};expect(moveBlocked(p,'focus')).toBeNull();expect(battle(p,'focus')).not.toBe(p)});
 });
+describe('1.6 bossowie',()=>{
+ it('Strażnik i Voldemort walczą na dawnych zasadach, ale zostawiają analizę',()=>{for(const e of ['sentinel','voldemort'] as const){let p=ready(e);const old=golden.find(g=>g.enemy===e)!.start as unknown as Player,level=structuredClone(old);level.combat=null;beginCombat(level,e);expect(level.combat!.max).toBe(old.combat!.max);expect(p.combat!.rules).toBeUndefined();expect(focusNeed(p,'baubillious')).toBe(0);while(p.combat)p=battle(p,random(p,1));expect(p.duel?.kind).toBe(e)}});
+});
 describe('1.6 synergie',()=>{
  const hit=(k:SpellId,foe:object,set:Partial<Combat>={})=>{const c=battle(ready('cedric',{...big,intent:'strike',foe,...set}),k).combat!;return {hp:400-c.hp,foe:c.foe!,c}};
  it('każde nowe połączenie działa i jest liczone w analizie',()=>{
