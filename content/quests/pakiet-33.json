@@ -18,7 +18,7 @@
      "id": "s1",
      "location": "greenhouse",
      "title": "Kto stoi, ten rośnie",
-     "text": "„Policzyłem”, mówi Neville. „Przez sześć lat cofałem się przeciętnie raz na dwa dni”. Stoi po kolana w pokrzywach i trzyma łopatkę jak miecz. „Chcę umieć jedno: nie zrobić kroku w tył. Tylko tyle. Popchniesz mnie?” Czerwieni się. „Zaklęciem. Naprawdę. Ale powiedz mi potem, czy było warto”.",
+     "text": "Neville stoi po kolana w pokrzywach i trzyma łopatkę przed sobą, trochę jak miecz, a trochę jak tacę. „Zapisywałem”, mówi. „Sześć lat. Wychodzi, że cofam się mniej więcej co drugi dzień. Przed Snape’em, przed schodami, raz przed gęsią”. Bierze oddech. „W czerwcu chciałbym nie. Tylko tyle. Popchnij mnie. No, zaklęciem. I mów, kiedy zrobię krok, bo ja tego nie czuję”.",
      "variants": [
       {
        "when": {
@@ -43,14 +43,14 @@
          }
         ]
        },
-       "text": "Neville stoi po kolana w pokrzywach i trzyma łopatkę jak miecz. Na Twój widok robi krok w tył. Patrzy na swoją stopę. „Widzisz”, mówi. „Przed Tobą też. Od jakiegoś czasu nawet głównie przed Tobą”. Głos mu drży, ale nie przestaje. „Chcę się tego oduczyć. Najlepiej na Tobie. Popchniesz mnie? Zaklęciem?”"
+       "text": "Neville stoi po kolana w pokrzywach i trzyma łopatkę przed sobą. Kiedy podchodzisz, robi krok w tył. Patrzy na swoją stopę, jakby go zdradziła. „No i właśnie”, mówi. „Przed Tobą też. Od zeszłego roku głównie przed Tobą”. Głos mu się trzęsie, ale nie ucieka wzrokiem. „Chciałbym się tego oduczyć. Popchnij mnie. Zaklęciem. A potem, jeśli możesz, powiedz mi, czemu to tak wyszło”."
       }
      ],
      "choices": [
       {
        "title": "Popchnij go, a potem zamieńcie się",
        "desc": "Też umiesz się cofać",
-       "result": "Lądujecie w pokrzywach po równo, trzy do trzech. Przy siódmym razie Neville nawet nie drgnie. Pnącze trzyma go za kostkę, delikatnie, jak ręka na ramieniu. „Nie prosiłem go o to”, mówi zdumiony. „Samo”.",
+       "result": "Lądujecie w pokrzywach po równo, trzy do trzech. Za siódmym razem Neville nie robi kroku. Pnącze owinęło mu się wokół kostki i trzyma. „Nie prosiłem go”, mówi i rozgląda się, jakby roślina mogła się obrazić. „Jeszcze raz? Tylko mocniej. Tamten nie będzie uprzedzał”.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -65,7 +65,7 @@
       {
        "title": "„Czym zasługuję na ten krok w tył?”",
        "desc": "Zapytaj i wysłuchaj do końca",
-       "result": "Neville mówi. Nie wszystko jest miłe i ani jedna rzecz nie jest zmyślona. Słuchasz, stojąc w pokrzywach, i nie poprawiasz ani słowa. Kiedy kończy, robi krok. W przód. „No”, mówi zdziwiony. „Czyli tak to się robi”.",
+       "result": "Neville wylicza, najpierw cicho. Są tam rzeczy, o których nie wiesz, że je zauważył. Nie poprawiasz go ani razu. Kiedy kończy, ma czerwoną szyję i oddycha jak po biegu. „Myślałem, że się wściekniesz”, mówi. Stoi w tym samym miejscu, w którym zaczął. Oboje patrzycie na jego buty.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -79,7 +79,7 @@
       {
        "title": "„Stać trzeba umieć w pojedynkę”",
        "desc": "Lekcja bez taryfy ulgowej",
-       "result": "Pchasz raz, mocno. Wstaje. Pchasz drugi raz. Wstaje. Przy dziesiątym nie prosi już, żeby mu powiedzieć, czy było warto. Otrzepuje kolana. „Dziękuję”, mówi grzecznie, tak jak dziękuje się nauczycielowi, którego się nie lubi.",
+       "result": "Pchasz go mocno. Wstaje. Pchasz drugi raz i trzeci. Za dziesiątym nie prosi już, żeby liczyć kroki. Otrzepuje kolana, zbiera połamane pokrzywy i układa je na kupkę. „Dziękuję za pomoc”, mówi bardzo grzecznie. Tak samo zwraca się do Snape’a.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -96,12 +96,12 @@
      "id": "s2",
      "location": "greenhouse",
      "title": "Imię dla łopatki",
-     "text": "Wieczorem szklarnia pachnie mokrą ziemią. Neville siedzi na odwróconym wiadrze i owija trzonek łopatki sznurkiem. „Bohaterowie mają miecze z imionami”, mówi. „Mnie babcia dała to. Trzy pokolenia przekopały tym ogródek. Myślisz, że to śmieszne, gdybym wziął ją ze sobą? W czerwcu? Tam?”",
+     "text": "Wieczorem Neville siedzi w szklarni na odwróconym wiadrze i owija trzonek łopatki sznurkiem. „To babci”, mówi. „A wcześniej jej mamy. Przekopały tym pół hrabstwa”. Zaciąga węzeł, poprawia, zaciąga jeszcze raz. „Harry ma pelerynę, a taki Gryffindor miał miecz. Gdybym w czerwcu wziął to ze sobą, ludzie by się śmiali?” Milknie na chwilę. „Ja bym się chyba śmiał. Ale lepiej mi się z nią stoi”.",
      "choices": [
       {
        "title": "„Weź. I nadaj jej imię”",
        "desc": "Każda broń potrzebuje powodu",
-       "result": "„Augusta”, mówi od razu, jakby czekał sześć lat, aż ktoś zapyta. Pani Sprout, która podsłuchuje zza paproci, wydmuchuje nos w fartuch. Łopatka lekko świeci. Może to od wilgoci. Może nie.",
+       "result": "„Augusta”, odpowiada od razu i czerwienieje. „Po babci. Nie mów jej”. Zza paproci słychać, jak pani Sprout wydmuchuje nos. Neville udaje, że to wentylacja. Wyskrobuje imię na trzonku gwoździem i robi w nim jeden błąd, bo się spieszy. Zostawia go.",
        "next": "end:named",
        "effects": {
         "moral": {
@@ -112,7 +112,7 @@
       {
        "title": "„Weź różdżkę. Łopatkę zostaw w domu”",
        "desc": "Rozsądek też jest troską",
-       "result": "„Wezmę obie”, postanawia po namyśle. „Jedną do walki, a drugą na potem. Po wszystkim i tak trzeba będzie coś posadzić”. Trudno się z tym spierać i nawet nie próbujesz.",
+       "result": "„Wezmę obie”, postanawia po namyśle. „Różdżkę na wtedy. Łopatkę na potem, bo ktoś będzie musiał zasypać doły”. Mówi to zwyczajnie, tak jak planuje się grządkę, i dopiero po chwili oboje rozumiecie, o jakich dołach mowa. Podajesz mu drugi koniec sznurka.",
        "next": "end:wand",
        "effects": {
         "moral": {
@@ -170,12 +170,12 @@
      "id": "s1",
      "location": "crypt",
      "title": "Kto stoi tyłem",
-     "text": "„To tu”, szepcze Harry. W bocznej wnęce krypty stoi lustro, wysokie, zakryte prześcieradłem. „Śni mi się, że go odsłaniam i że on się odwraca. Zawsze się wtedy budzę”. Trzyma róg płótna i nie ciągnie. „Dumbledore mówi, że to nie jest żadna przepowiednia. Tylko zaproszenie. A ja mam dość bycia zapraszanym w pojedynkę”.",
+     "text": "„To tu”, mówi Harry. W bocznej wnęce krypty stoi wysokie lustro pod prześcieradłem. „Śni mi się od września. Ściągam to, on się odwraca i koniec, budzę się. Ron twierdzi, że gadam przez sen. Nie chce powiedzieć co”. Łapie róg płótna i puszcza. „Dumbledore uważa, że to zaproszenie. Dostaję takie od pierwszego roku. Zawsze na jedną osobę”. Patrzy na Ciebie. „Masz godzinę?”",
      "choices": [
       {
        "title": "Odsłońcie je razem",
        "desc": "Każde za swój róg",
-       "result": "Płótno spada. W szkle stoi ktoś wysoki, odwrócony plecami, i czeka na Harry’ego. Widzi Was dwoje i waha się. Nie przygotował się na dwoje. „Dzień dobry”, mówi Harry i zaczyna się śmiać z nerwów. Szkło matowieje.",
+       "result": "Płótno spada. W szkle ktoś wysoki stoi tyłem i czeka. Zaczyna się odwracać i nieruchomieje w połowie, bo widzi dwie osoby. „Dobry wieczór”, mówi Harry trochę za głośno. „Przyszliśmy razem. Mam nadzieję, że to nie kłopot”. Szkło matowieje. Harry trzyma Cię za rękaw i puszcza dopiero na schodach.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -190,7 +190,7 @@
       {
        "title": "Stań z tyłu i pilnuj drzwi",
        "desc": "To jego lustro",
-       "result": "Harry odsłania je sam. Stoi długo. Słyszysz, jak mówi cicho: „Nie, dziękuję. Mam już z kim”. Potem jeszcze ciszej: „Pokazał mi salę pełną ludzi, którzy na mnie patrzą. Skąd on wie, że to najgorsze?”.",
+       "result": "Harry stoi przed lustrem długo, z rękami w kieszeniach. „Nie, dziękuję”, słyszysz w końcu. „Mam już z kim”. Naciąga prześcieradło z powrotem. „Pokazał mi salę pełną ludzi, którzy patrzą i czekają, aż coś zrobię”, mówi na schodach. „Skąd on wie, że tego nie znoszę?”",
        "next": "s2",
        "effects": {
         "flags": [
@@ -204,7 +204,7 @@
       {
        "title": "„Zapytaj go, co oferuje”",
        "desc": "Wiedza przyda się w czerwcu",
-       "result": "Harry patrzy na Ciebie dziwnie, ale pyta. Odpowiedź trwa minutę i nikt z Was nie powtórzy jej głośno. „Na końcu powiedział, że Ty już wiesz”, mówi Harry, składając prześcieradło bardzo równo. „Wiesz?”",
+       "result": "Harry waha się, ale pyta. Odpowiedź trwa minutę i dotyczy jego rodziców. Kiedy zasłania lustro, składa materiał róg do rogu, bardzo starannie. „Zapytałem, bo Cię to ciekawiło”, mówi. „Następnym razem pytaj sam na sam ze sobą”. Na schodach idzie dwa stopnie przed Tobą.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -219,12 +219,12 @@
      "id": "s2",
      "location": "crypt",
      "title": "Po drugiej stronie prześcieradła",
-     "text": "Siedzicie na schodach i jecie kanapki, bo Harry wziął cztery, na wszelki wypadek. „Wszyscy zawsze mówią, że to ja będę musiał”, mówi z pełnymi ustami. „Od urodzenia. A ja patrzę na Ciebie od siedmiu lat i myślę: a jeśli to nie ja? Jeśli to nigdy nie miałem być ja?” Nie wygląda na zazdrosnego. Wygląda jak ktoś, komu zdjęto plecak.",
+     "text": "Siedzicie na schodach i jecie kanapki, bo Harry wziął cztery. „Ludzie mówią mi, że to ja będę musiał”, odzywa się z pełnymi ustami. „Obcy. W pociągu. Jedna pani dotknęła mi czoła, na szczęście”. Przełyka. „A od paru lat, kiedy coś się dzieje, wszyscy patrzą na Ciebie. Ja też. I wiesz, co wtedy czuję? Ulgę. Strasznie mi głupio”. Podsuwa Ci ostatnią kanapkę. „Wkurza Cię to?”",
      "choices": [
       {
        "title": "„To będziemy my. Wszyscy”",
        "desc": "Nikt nie musi być wybrany",
-       "result": "„Dobra”, mówi Harry. Zapomina przełknąć. „Dobra. To lepsze”. Gwiżdże przez całą drogę na górę i przeskakuje fałszywy stopień dwa razy, dla przyjemności. Prześcieradło zostawiacie złożone na podłodze.",
+       "result": "„Dobra”, mówi Harry. Zastanawia się, czy to nie jest tylko ładnie powiedziane, i chyba uznaje, że nie. „Dobra. To mi pasuje”. W drodze na górę przeskakuje fałszywy stopień, wraca i przeskakuje go jeszcze raz. Pierwszy raz od września gwiżdże.",
        "next": "end:both",
        "effects": {
         "moral": {
@@ -235,7 +235,7 @@
       {
        "title": "„Tak. To będę ja”",
        "desc": "Weź od niego ten plecak",
-       "result": "Mówisz to i czujesz, ile waży. Harry kiwa głową, bardzo poważnie, i oddaje Ci ostatnią kanapkę, jakby to było berło. „To ja będę z lewej”, mówi. „Uderzam lepiej, kiedy nikt nie patrzy”.",
+       "result": "Mówisz to i od razu żałujesz trochę, że tak głośno. Harry nie dziękuje. „To ja biorę lewą stronę”, mówi. „Tam zawsze zostaje dziura, sprawdzałem”. Zawija resztę kanapki i chowa do kieszeni. „I nie idź beze mnie. Mówię poważnie. Zawsze myślałem, że lepiej iść bez nikogo, i to jest bzdura”.",
        "next": "end:mine",
        "effects": {
         "moral": {
@@ -293,7 +293,7 @@
      "id": "s1",
      "location": "library",
      "title": "Wycięte",
-     "text": "Na stole leżą wszystkie numery „Proroka” od lipca. W każdym jest odstęp wielkości jednego słowa. „Osiemdziesiąt dwa”, mówi Hermiona. „Redaktorzy wycinają je sami. Nikt im nie kazał”. Zdejmuje z kolan zakurzoną maszynę do pisania. „Założyłam gazetę. Ma na razie jeden numer i jednego redaktora. Szukam drugiej osoby, która się nie boi i umie w przecinki”.",
+     "text": "Na stole leżą wszystkie numery „Proroka” od lipca. W każdym jest odstęp szerokości jednego słowa. „Osiemdziesiąt dwa”, mówi Hermiona. „I nie ma żadnego zakazu, sprawdziłam, pytałam nawet w Ministerstwie. Robią to sami, na zapas!” Zdejmuje z krzesła starą maszynę do pisania i sapie, bo jest ciężka. „Więc będzie druga gazeta. Mam jeden numer, jedną redaktorkę i dwanaście literówek. Umiesz przecinki?”",
      "variants": [
       {
        "when": {
@@ -318,14 +318,14 @@
          }
         ]
        },
-       "text": "Hermiona zasłania ręką maszynę do pisania. Dookoła leżą gazety z pustymi miejscami po jednym, zawsze tym samym słowie. Przez chwilę po prostu na Ciebie patrzy. „Zakładam gazetę. Pierwsza zasada: nie mamy tajemnic, którymi kogoś trzymamy. Ty masz. Wiem o jednej na pewno. Mimo to chcę robić ją z Tobą. Ale najpierw o tym usłyszę”."
+       "text": "Hermiona zakrywa maszynę do pisania obiema rękami. Dookoła leżą gazety z pustymi miejscami po jednym, zawsze tym samym słowie. „Zakładam gazetę”, mówi. „Taką, w której niczego się nie przemilcza. I nie mogę jej robić z kimś, kto trzyma innych na tym, co o nich wie. A Ty trzymasz. O jednej osobie wiem na pewno”. Głos ma opanowany, tylko uszy czerwone. „Usiądź i opowiedz. Potem zdecyduję, czy umiesz przecinki”."
       }
      ],
      "choices": [
       {
        "title": "Usiądź i powiedz jej wszystko",
        "desc": "Cały artykuł, bez skrótów",
-       "result": "Mówisz długo. Hermiona nie notuje, co jest u niej rzadkością. Na końcu kładzie dłoń na klawiszach. „Tego nie wydrukujemy”, mówi. „To jest Twoje. Ale dziękuję, że wiem”. Potem podsuwa Ci krzesło i drugi kubek.",
+       "result": "Mówisz długo. Hermiona ani razu nie sięga po pióro i pewnie dużo ją to kosztuje. Na końcu milczy tak długo, że słychać zegar. „Jestem zła”, mówi. „Uprzedzam, że jeszcze trochę będę”. Potem przysuwa Ci krzesło i korektę. „Trzeci akapit. Szukaj powtórzeń”.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -340,7 +340,7 @@
       {
        "title": "Zacznij pisać: „Voldemort”",
        "desc": "Wielką czcionką, na pierwszej stronie",
-       "result": "Maszyna stuka jak serce. Dziewięć liter i kropka. Hermiona patrzy na nie z przechyloną głową. „Wygląda mniejszy”, zauważa. „Zawsze tak jest, kiedy się coś napisze”. Dopisuje pod spodem: „str. 2: pogoda”.",
+       "result": "Dziesięć liter wychodzi krzywo, bo przeskakuje taśma. Hermiona pochyla się nad kartką. „Myślałam, że coś poczuję”, przyznaje. „Coś strasznego. A widzę głównie, że trzeba wymienić czcionkę”. Stawia pod spodem linię i dopisuje: „Strona druga: pogoda”. Wygląda, jakby ktoś zdjął jej but, który od miesięcy uwierał.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -355,7 +355,7 @@
       {
        "title": "„To niebezpieczne. Nie teraz”",
        "desc": "Ostrożność czy strach?",
-       "result": "„Tak mówią w »Proroku«”, odpowiada Hermiona i wkręca kartkę. Nie jest zła. Jest rozczarowana, co jest gorsze. Stuka dwoma palcami, wolno, i nie prosi Cię już o przecinki. Zostajesz jednak przy stole.",
+       "result": "„To samo powiedziano mi w »Proroku«”, odpowiada Hermiona. „Co do słowa”. Wkręca kartkę i zaczyna stukać dwoma palcami. O przecinki już nie pyta. Zostajesz przy stole i po godzinie bez słowa podsuwa Ci stronę do sprawdzenia, ale nie tę pierwszą.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -369,12 +369,12 @@
      "id": "s2",
      "location": "library",
      "title": "Numer drugi",
-     "text": "O północy macie cztery strony. Jest imię, jest pogoda, jest przepis na zupę i lista stopni, które się zapadają. Zostało miejsce na jedną rzecz na samym dole. „Zawsze daje się tam coś, co czytelnik zapamięta”, mówi Hermiona i ziewa tak, że maszyna przeskakuje o wiersz. „Co ludzie powinni pamiętać? W czerwcu. Kiedy będzie ciemno”.",
+     "text": "O północy macie cztery strony: nagłówek z pełnym nazwiskiem, pogodę, listę zapadających się stopni i przepis na zupę z kuchni. Hermiona sprawdza wszystko trzeci raz. „Na dole zostało sześć wierszy”, mówi i ziewa tak, że maszyna przeskakuje. „Ludzie zapamiętują to, co jest na dole. Kiedy w czerwcu zgasną światła, nikt nie będzie szukał strony trzeciej. Co im tam wpiszemy? Tylko krótko. Krótko, powiedziałam. Mówię do siebie”.",
      "choices": [
       {
        "title": "„Że mogą zapytać: kto jest obok?”",
        "desc": "I że ktoś odpowie",
-       "result": "Drukujecie sześćset egzemplarzy zaklęciem kopiującym. Rano ludzie czytają je na schodach, w łazience i pod stołem. Na samym dole, małą czcionką: „Kto jest obok? Zapytaj”. Do południa cały zamek pyta.",
+       "result": "Kopiujecie sześćset egzemplarzy zaklęciem. Rano ktoś czyta gazetę na schodach, ktoś w łazience, a Colin Creevey na głos i z błędami. Na dole małymi literami stoi: „Kto jest obok? Zapytaj”. Do obiadu trzy osoby podchodzą do Ciebie z tym pytaniem. Jedna z nich nigdy wcześniej się do Ciebie nie odezwała.",
        "next": "end:who",
        "effects": {
         "moral": {
@@ -385,7 +385,7 @@
       {
        "title": "„Jak wygląda jego osłona i gdzie pęka”",
        "desc": "Praktyczne i konkretne",
-       "result": "Hermiona rysuje schemat, Ty dopisujesz strzałki. „On zawsze zaczyna od ramienia”, odkrywa nagle nad trzecim szkicem. „Zawsze! Spójrz!” Obudziliście panią Pince. Pani Pince czyta schemat i prosi o dwa egzemplarze.",
+       "result": "Hermiona rysuje, Ty dopisujesz strzałki. „Zaczyna od ramienia”, mówi nad trzecim szkicem i chwyta drugi, potem pierwszy. „Za każdym razem! We wszystkich zeznaniach! Dlaczego nikt tego nie zestawił?” Budzi tym panią Pince. Pani Pince czyta schemat w szlafroku, poprawia jedno słowo i prosi o egzemplarz.",
        "next": "end:how",
        "effects": {
         "moral": {
@@ -444,12 +444,12 @@
      "id": "s1",
      "location": "dorm",
      "title": "Wszystkie w jedną stronę",
-     "text": "Ron stawia na stole zegar. Osiem wskazówek i wszystkie pokazują to samo pole. „Mama nie może na niego patrzeć, a nie umie przestać”, mówi. „Dała mi go, żebym go naprawił. Jakbym umiał”. Fred zagląda od góry. „Możemy zmienić napis”, proponuje. „Na »lekki przeciąg«”. Nikt się nie śmieje. Fred też nie. Ginny trzyma śrubokręt i czeka.",
+     "text": "Ron stawia na stole zegar owinięty w sweter. Osiem wskazówek, wszystkie na jednym polu: „śmiertelne niebezpieczeństwo”. „Mama nie może na to patrzeć i patrzy cały czas”, mówi. „Tata powiedział, żebym to naprawił. Dlaczego ja? Ja zepsułem toster”. „Zmieńmy napis”, proponuje Fred. „Na »lekki przeciąg«”. Czeka, aż ktoś się zaśmieje, i jego własny uśmiech gaśnie ostatni. Ginny trzyma śrubokręt. „No?”, mówi do Ciebie.",
      "choices": [
       {
        "title": "Dołóżcie nowe pole na tarczy",
        "desc": "Czegoś na niej brakuje",
-       "result": "Malujecie je we czworo, pędzelkiem do brwi. Kiedy farba schnie, wskazówki drgają. Najpierw Ginny, potem Ron, potem wszystkie, jedna po drugiej, z cichym cykaniem, przesuwają się na nowe pole: „razem”.",
+       "result": "Na tarczy brakuje miejsca, więc nowe pole wychodzi wąskie i krzywe. Malujecie je pędzelkiem do brwi, a Ginny pilnuje liter. Kiedy farba schnie, pierwsza rusza się wskazówka Rona. Potem pozostałe, jedna po drugiej. Na nowym polu napisaliście „razem”. Ron musi nagle poszukać czegoś w kufrze.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -464,7 +464,7 @@
       {
        "title": "Rozbierz mechanizm i zobacz, czego się boi",
        "desc": "Priori Incantatem",
-       "result": "Nad zegarem wychodzą po kolei wszystkie „w domu” z ostatnich dwudziestu lat, tysiące, jak wieczorne okna. Ron siada. „Pokażę to mamie”, mówi ochryple. „Nie powiem jej, że płakałem”. „Powiemy”, obiecuje Fred.",
+       "result": "Nad zegarem przesuwają się wszystkie dawne wskazania: „w domu”, „w szkole”, „w domu”, „u Munga”, „w domu”, przez dwadzieścia lat. Nikt się nie odzywa. „Pokażę to mamie”, mówi Ron ochryple. „Tylko nie mówcie jej, że się rozkleiłem”. „Powiemy”, odpowiada Fred i wyciera oczy jego rękawem.",
        "next": "s2",
        "spell": "prior",
        "effects": {
@@ -477,7 +477,7 @@
       {
        "title": "„Zostawcie. Przynajmniej jest szczery”",
        "desc": "Zegar mówi prawdę",
-       "result": "Ginny odkłada śrubokręt. „Szczery to nie to samo co pomocny”, mówi. Owija zegar szalikiem, żeby mama nie musiała patrzeć, i sadza go w fotelu przy kominku jak chorego krewnego. Fred przykrywa go kocem.",
+       "result": "„Świetnie”, mówi Ginny. „Napiszę do mamy, że zegar działa”. Odkłada śrubokręt tak mocno, że podskakują kubki. Ron zawija zegar z powrotem w sweter. Nikt nie ma do Ciebie pretensji i nikt przez resztę wieczoru nie prosi Cię już o radę.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -491,12 +491,12 @@
      "id": "s2",
      "location": "dorm",
      "title": "Dziewiąta",
-     "text": "Pani Weasley przysyła paczkę: bigos, skarpety i małe zawiniątko w bibule. W środku jest dziewiąta wskazówka, świeżo wycięta z łyżeczki. Wyryto na niej Twoje imię, trochę krzywo, bo pan Weasley robił to przy świecy. Ron ogląda swoje buty. „No”, mówi. „Ona tak ma. Nie musisz. To tylko łyżeczka”. Ginny kopie go w kostkę.",
+     "text": "W paczce od pani Weasley są skarpety, garnek bigosu i coś małego zawiniętego w bibułę: dziewiąta wskazówka, wycięta z łyżeczki. Ma wygrawerowane Twoje imię, krzywo, bo pan Weasley robił to przy świecy. Ron bardzo długo ogląda swoje buty. „Ona tak ma”, mówi. „Harry też dostał sweter, zanim ktokolwiek go o to pytał. Jak nie chcesz, to nie musisz, serio, to tylko łyżeczka”. Ginny kopie go pod stołem w kostkę.",
      "choices": [
       {
        "title": "Przykręćcie ją od razu",
        "desc": "Jest jeszcze jedna śrubka",
-       "result": "Wskazówka kręci się dwa razy dookoła, jakby się rozglądała, i staje przy pozostałych. Fred przygląda się. „Teraz zegar jest za ciasny”, ogłasza. „Doskonale. Dokładnie jak w domu”. Bigos zjadacie z garnka.",
+       "result": "Wskazówka kręci się dwa razy w kółko i staje przy innych. „Ciasno”, stwierdza Fred, przyglądając się tarczy. „Zaraz ktoś kogoś szturchnie i będzie jak w domu”. Bigos jecie prosto z garnka, na podłodze. Ron opowiada o tosterze. Ta historia jest znacznie gorsza, niż dało się przypuszczać.",
        "next": "end:ninth",
        "effects": {
         "flags": [
@@ -510,7 +510,7 @@
       {
        "title": "„Zatrzymam ją w kieszeni”",
        "desc": "Na czerwiec",
-       "result": "Ron kiwa głową, jakby rozumiał więcej, niż powiedziano. „Dobrze”, mówi. „Tylko ją oddaj. Potem. Osobiście. Mama liczy sztućce”. Łyżeczka jest ciepła przez całą zimę, nawet na mrozie.",
+       "result": "„Jasne”, mówi Ron. Odprowadza Cię do drzwi i dopiero tam dodaje: „Tylko ją potem oddaj. Osobiście. Mama liczy łyżeczki”. Razem z Fredem pilnuje wzrokiem, żeby naprawdę trafiła do kieszeni. W nocy sprawdzasz, czy tam jest. Jest i trochę grzeje.",
        "next": "end:pocket",
        "effects": {
         "moral": {
@@ -577,12 +577,12 @@
      "id": "s1",
      "location": "lake",
      "title": "Puk",
-     "text": "Luna przyniosła drzwi do Hogwartu, na plecach. Stoją teraz nad jeziorem, w samej framudze, i można obejść je dookoła. „Puka”, mówi spokojnie. Rzeczywiście. Trzy razy, bardzo uprzejmie. „Mówi, że jest stamtąd zimno i że wystarczy uchylić. Ja myślę, że nie kłamie, że mu zimno. Tylko nie mówi, że to on”. Podaje Ci klamkę. Osobno.",
+     "text": "Nad jeziorem stoją drzwi w samej framudze. Można je obejść dookoła. „Przyniosłam je na plecach”, mówi Luna. „Cztery razy odpoczywałam”. Ktoś puka od drugiej strony, trzy razy, uprzejmie. „To on”, dodaje takim tonem, jakim mówi się o listonoszu. „Skarży się na zimno. W to akurat wierzę, bo klamka była zamarznięta. Ale nie przedstawił się, więc nie otworzyłam”. Podaje Ci klamkę. Osobno. „Wyjęłam, na wszelki wypadek”.",
      "choices": [
       {
        "title": "„Zapukajmy do niego”",
        "desc": "Niech też nie wie, kto to",
-       "result": "Pukacie, we dwoje, w rytmie piosenki o sowie. Po drugiej stronie robi się cicho. „Kto tam?”, pyta szept podejrzliwie. „Nikt ważny”, odpowiada Luna radośnie. Cisza trwa tak długo, że zaczyna padać śnieg.",
+       "result": "Pukacie razem, w rytmie piosenki o sowie. Po drugiej stronie robi się cicho. „Kto tam?”, pyta w końcu szept. „My”, odpowiada Luna. „A kto tam u Pana?” Długo nikt się nie odzywa. Potem słychać, jak ktoś odchodzi po śniegu. „Nie miał nikogo do powiedzenia”, stwierdza Luna. „Szkoda”.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -598,7 +598,7 @@
       {
        "title": "Zamknij drzwi porządnie",
        "desc": "Colloportus to za mało, trzeba słowa",
-       "result": "„Dobranoc”, mówisz do drewna i przekręcasz klamkę w górę. Luna kiwa głową. „Nikt mu tego nie mówi”, zauważa. „Wszyscy tylko krzyczą albo uciekają. Dobranoc jest bardzo mocnym słowem. Kończy rzeczy”.",
+       "result": "„Dobranoc”, mówisz do drewna i przekręcasz klamkę. Pukanie urywa się w połowie. Luna przykłada ucho do drzwi i słucha. „Odszedł”, mówi. „Mój tata też tak robi z akwizytorami”. Wyjmuje klamkę i wkłada ją do buta, bo tam jej zdaniem nikt nie zagląda.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -613,7 +613,7 @@
       {
        "title": "Uchyl na palec",
        "desc": "Ciekawość",
-       "result": "Zimno wchodzi jak nóż w masło i coś wciąga Ci szalik na drugą stronę. Luna opiera się o drzwi całym ciałem i domyka je biodrem. „Lubiłam ten szalik”, mówi. „Teraz będzie wiedział, czym pachniesz”.",
+       "result": "Zimno wchodzi przez szparę i coś łapie Cię za szalik. Szarpiecie się przez chwilę, Ty i ktoś, kogo nie widać. Luna opiera się o drzwi plecami i zapiera nogami w ziemię. Zamek zaskakuje. Szalika nie ma. „On teraz wie, jak pachniesz”, mówi. Pierwszy raz widzisz, że się boi.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -628,12 +628,12 @@
      "id": "s2",
      "location": "lake",
      "title": "Dokąd prowadzą",
-     "text": "Siedzicie w trawie i patrzycie na jezioro przez framugę. Wygląda tak samo jak obok, ale jednak lepiej się patrzy. „Tata pytał, po co drzwi bez domu”, mówi Luna. „Powiedziałam, że dom jest po obu stronach, tylko ludzie zapominają wchodzić”. Zakłada Ci na głowę wianek z rdestu. „W czerwcu wszyscy będą chcieli wyjść. Dobrze, żeby gdzieś stały drzwi, prawda?”",
+     "text": "Siedzicie w trawie i patrzycie przez framugę na jezioro. „Zbudowałam je, bo brakowało mi mamy”, mówi Luna. „Pomyślałam, że gdyby chciała wejść, musiałaby mieć którędy. Nie weszła. Ale tata zaczął przez nie chodzić po gazetę i mówi, że lepiej mu się wtedy wraca”. Zakłada Ci na głowę wianek z rdestu i odchyla się, żeby sprawdzić, czy prosto. „W czerwcu wielu ludzi będzie szukało wyjścia. Gdzie je postawimy?”",
      "choices": [
       {
        "title": "Postawcie je w Wielkiej Sali",
        "desc": "Jako wyjście, którego on nie zna",
-       "result": "Stoją teraz za stołem nauczycieli, pomalowane na niebiesko. Prowadzą na łąkę za domem Luny, gdzie czeka jej tata z kocami i bardzo dużą ilością zupy z rzodkiewek. Wilf dopisuje je do planu.",
+       "result": "Stoją teraz za stołem nauczycieli, pomalowane na niebiesko. Po drugiej stronie jest łąka za domem Luny i jej tata z kocami. Wilf Ambrose sprawdza przejście ze stoperem. „Czterdzieści osób na minutę”, notuje. „Jeżeli nikt nie będzie się żegnał”. Luna prosi, żeby doliczył czas na pożegnania.",
        "next": "end:exit",
        "effects": {
         "moral": {
@@ -645,7 +645,7 @@
       {
        "title": "Zostawcie je tu i przychodźcie czasem",
        "desc": "Nie wszystko musi być na wojnę",
-       "result": "W pierwszą ciepłą sobotę przez drzwi przechodzi pół szkoły, jedno po drugim, i każdy mówi po drugiej stronie, że jest inaczej. Snape przechodzi ostatni, wieczorem, kiedy myśli, że nikt nie widzi. Uśmiecha się. Luna widzi.",
+       "result": "W pierwszą ciepłą sobotę przechodzi przez nie pół szkoły. Każdy staje potem po drugiej stronie i sprawdza, czy coś się zmieniło. Snape przychodzi wieczorem, kiedy myśli, że nikogo nie ma. Stoi przed framugą dziesięć minut i nie przechodzi. „Może jutro”, mówi Luna, gdy już go nie ma.",
        "next": "end:frame",
        "effects": {
         "moral": {
@@ -704,12 +704,12 @@
      "id": "s1",
      "location": "classroom",
      "title": "Sześć krzeseł i jedno za małe",
-     "text": "Siedzą w ławkach dla uczniów, bo sala jest zajęta, i wszyscy wyglądają niewygodnie. Snape w ogóle się nie mieści. „Pytanie jest proste”, zaczyna McGonagall. „W czerwcu odsyłamy Państwa do domu czy nie”. „To dzieci”, mówi Sprout. „To najlepszy rocznik od pół wieku”, piszczy Flitwick. Wszyscy naraz patrzą na Ciebie. „Stoisz przed katedrą”, zauważa Lupin łagodnie. „To chyba znaczy, że słuchamy”.",
+     "text": "Rada siedzi w ławkach dla uczniów i Snape nie mieści się w swojej. „W czerwcu odsyłamy Państwa do domów albo nie”, mówi McGonagall. „To dzieci, Minerwo”, odpowiada Sprout. „Czternaścioro z nich zdejmie Expelliarmusem każdego w tej sali”, piszczy Flitwick. „Czternaścioro z dwustu osiemdziesięciu”, mówi Snape. „Resztę proszę umieścić w kosztorysie”. Zapada cisza. Lupin odsuwa krzesło pod ścianą. „Może zapytamy kogoś, kogo to dotyczy”.",
      "choices": [
       {
        "title": "„Najmłodsi nie. Reszta niech wybierze”",
        "desc": "Każdy podpisuje się za siebie",
-       "result": "Sprout notuje, Flitwick kiwa głową. „A rodzice?”, pyta Lupin. „Zapytamy ich. Listem. Z prawdą w środku”. Snape unosi brew. „Z prawdą”, powtarza. „Cóż za nowatorska metoda”. Nie jest to głos przeciw.",
+       "result": "Sprout zapisuje. „A rodzice?”, pyta Lupin. „Napiszemy do nich”, odpowiadasz. „Prawdę, ze wszystkimi szczegółami”. „Dostaniemy dwieście osiemdziesiąt wyjców”, zauważa Snape. McGonagall odkręca pióro. „Zatem dostaniemy dwieście osiemdziesiąt wyjców”, mówi. „Proszę dyktować”.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -724,7 +724,7 @@
       {
        "title": "„Nauczyliście nas. Zobaczcie czego”",
        "desc": "Pokaz zamiast przemowy",
-       "result": "Wychodzicie na dziedziniec: Ty i sześć osobistych najgorszych koszmarów każdego ucznia. Uderzają naraz. Osłona ani drgnie. McGonagall opuszcza różdżkę ostatnia. „To jest moje zaklęcie”, mówi cicho Flitwick. „Tylko lepsze”.",
+       "result": "Na dziedzińcu uderza w Ciebie sześcioro nauczycieli naraz, bo tak zażądała McGonagall. Osłona wygina się, trzeszczy i trzyma. Flitwick opuszcza różdżkę ostatni. „To mój układ dłoni”, mówi. „Sprzed trzech lat. Ktoś go poprawił”. Sprout nic nie mówi. Płacze i wcale tego nie ukrywa.",
        "next": "s2",
        "spell": "maxima",
        "effects": {
@@ -740,7 +740,7 @@
       {
        "title": "„I tak byśmy nie posłuchali”",
        "desc": "Szczerość do bólu",
-       "result": "„Wiemy”, mówi pięć głosów zmęczonych od lat. „Dlatego głosujemy, czy udawać, że się zgadzamy”, dodaje Snape. McGonagall zdejmuje okulary i trze nos. Jest w tej sali jakoś domowo i bardzo smutno.",
+       "result": "„Wiemy”, mówi Lupin. „W piętnastym roku życia też bym nie posłuchał”. „I właśnie dlatego głosujemy”, ucina McGonagall. „Żeby w razie czego winni byli dorośli, a nie Państwo”. Trze nasadę nosa. Kilkoro nauczycieli patrzy w blaty, na których ktoś przed laty wydrapał inicjały.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -754,12 +754,12 @@
      "id": "s2",
      "location": "classroom",
      "title": "Kto podnosi rękę",
-     "text": "Cztery ręce za, jedna przeciw. To ręka Snape’a. „Ktoś musi być przeciw”, mówi. „Żeby było wiadomo, że to przemyślano”. Potem wstaje, ławka wstaje razem z nim, i podaje Ci kopertę. „Proszę to otworzyć tylko wtedy, gdy mnie tam nie będzie. To przepis na wszystko, czego nie zdążyłem Państwu powiedzieć na lekcjach. Zajmuje pół strony”.",
+     "text": "Cztery głosy za, jeden przeciw. „Zawsze ktoś powinien być przeciw”, mówi Snape. „Inaczej nikt nie sprawdza rachunków”. Czeka, aż pozostali wyjdą. Potem kładzie przed Tobą kopertę i od razu cofa rękę. „To na wypadek, gdyby ktoś musiał prowadzić zajęcia z eliksirów zamiast mnie”, mówi. „Plan do końca roku. Uwagi o trojgu uczniach, którzy nie proszą o pomoc. I pół strony, która nie dotyczy szkoły. Proszę jej nie czytać bez potrzeby”.",
      "choices": [
       {
        "title": "Oddaj mu ją: „Powie nam pan osobiście”",
        "desc": "Po egzaminach",
-       "result": "Snape patrzy na kopertę, jakby nigdy żadnej mu nie zwrócono. „Impertynencja”, mówi. Chowa ją do wewnętrznej kieszeni. Przez resztę zebrania siedzi prosto i dwa razy zapomina być przeciw.",
+       "result": "Snape patrzy na kopertę, jakby nikt mu nigdy żadnej nie zwrócił. „To bezczelność”, mówi. Chowa ją do wewnętrznej kieszeni. Przy drzwiach zatrzymuje się na moment. „Jeden z tych trojga siedzi w pierwszej ławce i udaje, że rozumie. Proszę mieć na niego oko, dopóki sam tego nie zrobię”.",
        "next": "end:return",
        "effects": {
         "moral": {
@@ -773,7 +773,7 @@
       {
        "title": "Weź ją i schowaj",
        "desc": "Obietnica to obietnica",
-       "result": "Jest lekka. „Dziękuję”, mówi Snape i jest to słowo tak rzadkie, że Flitwick spada z podręczników. Koperta leży pod Twoją poduszką do czerwca. Nie otwierasz jej ani razu. Raz ją wąchasz: mięta.",
+       "result": "Chowasz ją do kufra. „Dziękuję”, mówi Snape i wychodzi tak szybko, że nie zdążysz odpowiedzieć. Do czerwca widzisz tę kopertę codziennie, na samym dnie, pod zimowym swetrem. Ani razu jej nie otwierasz. Raz śni Ci się, że trzeba.",
        "next": "end:keep",
        "effects": {
         "moral": {
