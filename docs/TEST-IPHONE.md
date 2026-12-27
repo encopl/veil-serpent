@@ -101,5 +101,13 @@
 | 95 | 1.4.0-beta: Szkoła → Egzaminy | Pięć świadectw, każde się rozwija |
 | 96 | 1.4.0-beta: w lutym zacznij turniej | Pierwszym rywalem jest Hagrid, w finale czeka Dumbledore |
 | 97 | 1.4.0-beta: powtórz punkty 90–95 w trybie samolotowym | Wszystko działa bez sieci |
+| 98 | 1.5.0-beta: wczytaj postać z końca szóstego roku i wyjedź na wakacje | Trzy sceny, potem „Zaczynasz siódmy rok”, a na liście jest kopia postaci |
+| 99 | 1.5.0-beta: w Wielkiej Sali rozwiń „Dziedzictwo siedmiu lat” | Widać potęgę, sojuszników, cień i kogo jeszcze można pozyskać |
+| 100 | 1.5.0-beta: zacznij „Rozdział XIII: Kto gasi świece”, dokonaj wyboru, zamknij grę i wróć | Wybór został, widać następną scenę |
+| 101 | 1.5.0-beta: odzyskaj sojusznika w jego queście | Liczba sojuszników w panelu rośnie |
+| 102 | 1.5.0-beta: w czerwcu zacznij walkę z Voldemortem i zamknij grę w jej trakcie | Ta sama tura i to samo oblicze |
+| 103 | 1.5.0-beta: dokończ walkę i wybierz zakończenie | Pojawia się kronika siedmiu lat, tekst mieści się na ekranie |
+| 104 | 1.5.0-beta: otwórz Dziennik po finale | Ta sama kronika jest także tutaj |
+| 105 | 1.5.0-beta: powtórz punkty 98–103 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

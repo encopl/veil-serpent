@@ -1,4 +1,4 @@
-# Veil of the Serpent · v1.4.0-beta.1
+# Veil of the Serpent · v1.5.0-beta.1
 
 Grywalne dwanaście oryginalnych rozdziałów nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -22,7 +22,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
 - 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
-- 144 questy z rozgałęzieniami i 434 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
+- 159 questów z rozgałęzieniami i 477 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
 - Osobne zaufanie, respekt i strach każdej osoby oraz dziennik ze śledzeniem, kategoriami i filtrami.
 - 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
 - Miejsca poza zamkiem: Hogsmeade w weekendy, skraj Zakazanego Lasu i brzeg jeziora. Dziewięć wyjazdów w dwóch latach, z wybranym towarzyszem i 27 możliwymi pamiątkami.
@@ -37,6 +37,8 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - Czwarty rok szkolny: trzecie wakacje, 30 lekcji, 8 zaklęć, rozdziały VII i VIII, 12 questów, cztery wyprawy i finał turnieju z Lupinem.
 - Piąty rok szkolny: czwarte wakacje, 30 lekcji i egzaminy SUM, 8 zaklęć, rozdziały IX i X, 12 questów, cztery wyprawy i finał turnieju z Flitwickiem.
 - Szósty rok szkolny: piąte wakacje, 30 lekcji, 8 zaklęć, rozdziały XI i XII, 12 questów, cztery wyprawy i finał turnieju z Dumbledore’em.
+- Siódmy rok szkolny: szóste wakacje, 30 lekcji i owutemy, 8 zaklęć, rozdziały XIII i XIV, 13 questów i cztery wyprawy.
+- Finał z dziewięcioma zakończeniami, który liczy sojuszników, potęgę i cień z siedmiu lat, walka z Voldemortem oraz kronika złożona z decyzji gracza.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
 `npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią i wyjazdami, `npm run sim:year2` symulację drugiego roku, `npm run sim:duels2` walki drugiego roku, `npm run sim:year3` i `npm run sim:duels3` to samo dla trzeciego, `npm run sim:year4` i `npm run sim:duels4` dla czwartego, `npm run sim:year5` i `npm run sim:duels5` dla piątego, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-1.3.0.md](docs/RAPORT-1.3.0.md), [docs/RAPORT-1.2.0-A-D.md](docs/RAPORT-1.2.0-A-D.md), [docs/RAPORT-1.1.0-A-D.md](docs/RAPORT-1.1.0-A-D.md), [docs/RAPORT-1.0.0-A-D.md](docs/RAPORT-1.0.0-A-D.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).

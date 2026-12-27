@@ -246,3 +246,18 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Nowy pierwszoroczny to Tobiasz Reed.** Owen, Finch i Orla były zajęte, stąd Rhys, Quigg i Morna.
 - **Quest `y6-skates` nie pojawia się po zakończeniu `leash` rozdziału X**, bo wtedy ciotka znikła z wysepką. W pozostałych zakończeniach questy szóstego roku nazywają ją ciotką, bo gracz nie zawsze zna jej imię.
 - **Rozdział XII domyka historię Rhysa.** Siódmy rok wymaga nowego tematu i słowa Enco.
+
+## 25. Decyzje 1.5.0: siódmy rok szkolny i finał
+
+- **Enco poprosił 27 grudnia 2026 o siódmy rok z finałem, który wynika ze wszystkich wyborów**, z możliwością zostania najpotężniejszym czarodziejem, pokonania Voldemorta albo przystąpienia do niego. Tekst napisał Claude.
+- **Kanon:** Tom Riddle pół wieku wcześniej siedział w Wielkiej Sali na trzecim miejscu od końca. Oferta Głosu z krypty, trzynasta ławka i zapomnienie z Księgi były kolejno jego notatkami. Zabrał ludziom to, czego bali się powiedzieć, i z tego jest zrobiona jego moc. W Księdze Przyjęć leży sto dziesiąty, nigdy niewysłany list, zaadresowany do niego.
+- **Dziedzictwo (`src/legacy.ts`) niczego nie zapisuje.** Sojusznicy (12), potęga (0–100) i cień (14 czynów) liczą się za każdym razem z zakończeń, relacji, cech i zaklęć. Dzięki temu działa także postać sprzed 1.5.0.
+- **Dawną krzywdę można naprawić.** Quest siódmego roku przywraca sojusznika mimo złego zakończenia sprzed lat i kasuje odpowiadający mu cień. Odwrotnie też: można odtrącić kogoś, kto by przyszedł.
+- **Warunek `legacy` w questach** pokazuje graczowi próg i jego obecny wynik.
+- **Rozdział XIII wybiera drogę:** Rada osłania pierwszą turę finałowej walki, łowy na lustra kruszą pancerz, a pakt odsłania zamiary Voldemorta.
+- **Voldemort ma trzy oblicza** i jest tylko w rozdziale XIV. Im więcej sojuszników, tym częściej ktoś wkracza do walki. Przegrana nie kończy gry: otwiera inne wyjścia.
+- **Dziewięć zakończeń:** `legend`, `dawn`, `mercy`, `mask`, `price`, `morning`, `serve`, `usurper`, `night`. „Zwykłe śniadanie”, „moje za jego”, służba i ucieczka są dostępne dla każdego. Pozostałe zależą od siedmiu lat.
+- **Po stronie Voldemorta nie ma scen okrucieństwa.** Ciemne finały pokazują ciszę, puste krzesła i to, co mówią inni.
+- **Kronika (`src/chronicle.ts`)** ma zdanie dla każdego zakończenia każdego rozdziału, osobne dla jasnego i ciemnego finału, oraz losy dwunastu sojuszników. Nienaprawiona krzywda zostaje w niej otwarta nawet po zwycięstwie.
+- **Test pilnuje, że imię Voldemorta nie pada przed siódmym rokiem.**
+- **To ostatni rok.** `LAST_YEAR` równa się 7, a gra mówi wprost, że zostaje już tylko kronika.
