@@ -19,7 +19,7 @@ export const RETREAT=3;
 export const CAST=-1;
 
 // Skróty, w których pisane są zadania. Poprawna odpowiedź zawsze stoi pierwsza, a ekran i tak zmienia kolejność.
-type Asked=Extract<Block,{t:'choose'}>;
+export type Asked=Extract<Block,{t:'choose'}>;
 export const ask=(text:string,good:string,bad:string,worse:string,why:string):Asked=>({t:'choose',text,options:[good,bad,worse],correct:0,why});
 /** Cztery tropy, z których sprawdza się tylko część, a potem diagnoza. */
 export const look=(lead:string,clues:readonly (readonly [string,string])[],...asks:Asked[]):Task=>({kind:'look',lead,blocks:[{t:'look',clues},...asks]});

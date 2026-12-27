@@ -4,7 +4,7 @@ import {HOUSES,SPELLS,type House} from './data';
 import {DAY,WEEK,YEAR,calendar} from './calendar';
 import {PRACTICAL_SETS,SUBJECTS,SUBJECT_IDS,THEORY_SETS,TIMETABLE,type ExamId,type SubjectId} from './curriculum';
 import {blocked,examReadiness,gradeOf,missedLessons,nextExamTime,nextLessonTime,progress,schoolOf} from './education';
-import {finishTask} from './testTools';
+import {finishTask,repeatOnce} from './testTools';
 import {cupTable,othersScore} from './cup';
 import {schoolStatus} from './school';
 import old1 from '../tests/fixtures/save-0.1.0-chapter1.json';
@@ -106,7 +106,7 @@ describe('0.3 egzaminy',()=>{
  it('każda stacja ma opcję dostępną bez dodatkowych zaklęć',()=>{for(const st of PRACTICAL_SETS.flat())expect(st.options.some(o=>o.attr||['spark','ward','light'].includes(o.spell!))).toBe(true)});
  it('nawet same błędne odpowiedzi nie zamykają drogi do gotowości i zaliczenia',()=>{
   let p=make('thorn');for(const s of SUBJECT_IDS)p=attend(p,s,'solo',false);for(let n=0;n<300&&!(examReadiness(p,'theory').ready&&examReadiness(p,'practical').ready);n++){
-   const s=SUBJECT_IDS[n%6];p=restore(move(p,'library'));if(!blocked(p,'school:study:'+s))p=run(p,'school:study:'+s);p=restore(move(p,SUBJECTS[s].location));if(!blocked(p,'school:drill:'+s))p=run(p,'school:drill:'+s)}
+   const s=SUBJECT_IDS[n%6];p=restore(move(p,'library'));if(!blocked(p,'school:study:'+s))p=repeatOnce(p,'school:study:'+s,true);p=restore(move(p,SUBJECTS[s].location));if(!blocked(p,'school:drill:'+s))p=repeatOnce(p,'school:drill:'+s,true)}
   expect(examReadiness(p,'theory').ready).toBe(true);expect(examReadiness(p,'practical').ready).toBe(true);p=sit(p,'theory',correct);expect(schoolOf(p).exams.theory.best).toBeGreaterThanOrEqual(50);
  });
 });

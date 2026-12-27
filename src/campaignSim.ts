@@ -2,14 +2,14 @@
 import {act,battle,createPlayer,maxHP,maxMana,move,spend,train,type Player} from './engine';
 import type {Attribute,House} from './data';
 import {DAY,WEEK,YEAR} from './calendar';
-import {SUBJECTS,SUBJECT_IDS,lessonsIn,practicalSets,theorySets} from './curriculum';
+import {SUBJECTS,SUBJECT_IDS,lessonsIn,practicalSets,theorySets,type SubjectId} from './curriculum';
 import {yearOf,yearTime} from './year';
-import {blocked,lessonNow,optionKnown,schoolOf,solveStep} from './education';
+import {CYCLE,blocked,lessonNow,optionKnown,schoolOf,solveStep} from './education';
 import {openScenes,sceneBlocked,termScene} from './secondTerm';
 import {ENCOUNTERS,ENCOUNTER_IDS,doneEncounter,encounterBlocked,type EncounterId} from './encounters';
 import {MENTOR_IDS,mentorBlocked,mentorPlace} from './mentors';
 import {tournamentBlocked} from './tournament';
-import {RULES,future,SPELL_IDS,studyBlocked,studyPlace} from './spellcraft';
+import {RULES,future,SPELL_IDS,studyBlocked,studyOf,studyPlace} from './spellcraft';
 import {TALENT_IDS,TALENTS,pathBlocked} from './talents';
 import type {SpecId} from './specializations';
 import {GEAR,GEAR_IDS,INGREDIENTS,RECIPES,openOrders,phaseOf,potionCount,recipeGaps,rightMove,stockOf,type IngredientId} from './craft';
@@ -34,14 +34,15 @@ export type Pace='calm'|'learning'|'ambitious'|'explorer';
 export const ACTIVITIES=['lekcje','ćwiczenia','zaklęcia','alchemia','questy','historia','spotkania i mentorzy','wyjazdy','egzaminy','odpoczynek i czekanie'] as const;
 export type Activity=typeof ACTIVITIES[number];
 export type Limits={/** Które questy zna gra: wszystkie, tylko z 0.5.0 albo żadne. */quests?:'all'|'old'|'none';/** Gracz nie uczy się zaklęć i nie używa ich w questach. */noMagic?:boolean;/** Czary, na które gracz czeka: nie zaczyna questa, w którym któryś z nich by się przydał, dopóki go nie zna. */wait?:readonly SpellId[];/** Co która decyzja na zajęciach jest błędna: 5 oznacza co piątą, 1 każdą. */slips?:number;/** Gracz nie wydaje punktów rozwoju i nie wybiera talentów. */raw?:boolean;/** Gracz zbiera składniki, warzy i realizuje zamówienia przed questami. `errors`: pomyłki w każdym wywarze. */craft?:{errors:0|1};/** Gracz zdobywa zgodę na wyjścia, jeździ na każdy wyjazd i pije herbatę w Hogsmeade. */travel?:boolean;persona?:Persona};
-export type Year={p:Player;time:Record<Activity,number>;storyDay:number;/** Napotkane opcje zależne od cech, nauki albo zaklęcia oraz te, które były otwarte. */gates:{seen:number;open:number};/** Pora, w której gracz pierwszy raz użył danego czaru w queście. */cast:Partial<Record<SpellId,number>>;/** Stoczone walki. Same nie zajmują pory dnia. */fights:number};
+export type Year={p:Player;time:Record<Activity,number>;storyDay:number;/** Napotkane opcje zależne od cech, nauki albo zaklęcia oraz te, które były otwarte. */gates:{seen:number;open:number};/** Pora, w której gracz pierwszy raz użył danego czaru w queście. */cast:Partial<Record<SpellId,number>>;/** Stoczone walki. Same nie zajmują pory dnia. */fights:number;/** Dotknięcia przeznaczone na powtórki, z cyklem liczonym jako jedno. */repeats:number};
 /** Spokojny gracz chodzi na lekcje i żyje historią, uczący się stawia na zaklęcia, ambitny próbuje wszystkiego, a odkrywca najpierw rozwiązuje cudze sprawy. */
 export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},check:(p:Player)=>void=()=>{},/** Absolwent poprzedniego roku: bot spędza wakacje i gra następny rok. */graduate?:Player):Year{
- const who=limits.persona,skip=(x:NonNullable<Persona['skip']>[number])=>!!who?.skip?.includes(x),style=who?.style??STYLES[house],time=Object.fromEntries(ACTIVITIES.map(a=>[a,0])) as Record<Activity,number>,gates={seen:0,open:0},cast:Year['cast']={};let idle=0,storyDay=0,fights=0;
- const kind=(a:string):Activity=>/^school:(drill|study)/.test(a)?'ćwiczenia':/^school:wait|^rest/.test(a)?'odpoczynek i czekanie':/^school:exam/.test(a)||schoolOf(p).active?.kind==='exam'?'egzaminy':a.startsWith('school:')?'lekcje':a.startsWith('spell:')?'zaklęcia':a.startsWith('craft:')?'alchemia':a.startsWith('trip:')?'wyjazdy':a.startsWith('q:')?'questy':/^(sc|enc|mentor|tour|path):/.test(a)?'spotkania i mentorzy':'historia';
+ const who=limits.persona,skip=(x:NonNullable<Persona['skip']>[number])=>!!who?.skip?.includes(x),style=who?.style??STYLES[house],time=Object.fromEntries(ACTIVITIES.map(a=>[a,0])) as Record<Activity,number>,gates={seen:0,open:0},cast:Year['cast']={};let idle=0,storyDay=0,fights=0,repeats=0;
+ const kind=(a:string):Activity=>/^school:(drill|study)/.test(a)?'ćwiczenia':/^school:wait|^rest/.test(a)?'odpoczynek i czekanie':/^school:exam/.test(a)||schoolOf(p).active?.kind==='exam'?'egzaminy':schoolOf(p).active?.kind==='spell'?'zaklęcia':schoolOf(p).active?.kind==='repeat'?'ćwiczenia':a.startsWith('school:')?'lekcje':a.startsWith('spell:')?'zaklęcia':a.startsWith('craft:')?'alchemia':a.startsWith('trip:')?'wyjazdy':a.startsWith('q:')?'questy':/^(sc|enc|mentor|tour|path):/.test(a)?'spotkania i mentorzy':'historia';
  const slip=(n:number)=>!!limits.slips&&n%limits.slips===0;
  let p:Player=graduate??createPlayer({name:'Kampania '+house,portrait:0,house,origin:'ordinary',wand:'ash',trait:style.attr});
  const go=(a:string,at?:Player['location'])=>{const q=at?move(p,at):p,n=act(q,a);if(n===q)return false;time[kind(a)]+=n.time-p.time;p=n;if(!storyDay&&p.stage===10)storyDay=Math.floor(p.time/DAY)+1;check(p);return true};
+ const repeat=(verb:'study'|'drill',s:SubjectId,at:Player['location'])=>{const a='school:'+verb+':'+s,ok=go(a+':'+CYCLE,at)||go(a,at);repeats+=+ok;return ok};
  const duel=()=>{if(p.combat)fights++;for(let i=0;p.combat&&i<80;i++)p=battle(p,thinking(p));if(p.combat)throw Error('walka bez końca: '+p.combat.kind)};
  const story:readonly (readonly [string,Player['location']])[]=who?.story??[['welcome','hall'],['mira','library'],['open','court'],['report','crypt'],['negotiate','crypt'],['chapter2-start','crypt'],['council-truth','hall'],['house-virtue','dorm'],['investigate-open','library'],['utility-lesson','court'],['library-study','library'],['lesson','court'],['restore-register','crypt'],['show-register','crypt'],['chapter2-friend','crypt'],['chapter2-truth','crypt']];
  if(graduate){go('year:leave','hall');for(let i=0;p.summer;i++)go('year:pick:'+i+':'+i%3);if(yearOf(p)!==yearOf(graduate)+1)throw Error('bot nie przeszedł do następnego roku')}
@@ -51,6 +52,8 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
   const trip=beatNow(p);if(trip){const n=[0,1,2].map(i=>(i+p.time)%3).find(i=>travelBlocked(p,'trip:pick:'+trip.index+':'+i)===null)!;go('trip:pick:'+trip.index+':'+n);continue}
   const a=schoolOf(p).active;
   if(a?.kind==='lesson'&&a.work){if(go('school:cast'))continue;go(solveStep(p,slip(a.work.picks.length+7*a.lesson+3*SUBJECT_IDS.indexOf(a.subject)))!);continue}
+  if(a?.kind==='spell'){go(solveStep(p,slip(studyOf(p,a.spell).sessions*3+a.picks.length+SPELL_IDS.indexOf(a.spell)))!);continue}
+  if(a?.kind==='repeat'){go(solveStep(p,slip(p.time))!);continue}
   if(a?.kind==='lesson'){if(slip(a.lesson+SUBJECT_IDS.indexOf(a.subject))){const c=lessonsIn(yearOf(p),a.subject)[a.lesson].question.correct;if(!go('school:answer:'+(c+1)%3))go('school:answer:'+(c+2)%3)}else go('school:answer:'+lessonsIn(yearOf(p),a.subject)[a.lesson].question.correct);if(!go('school:approach:practice'))go('school:approach:solo');continue}
   if(a?.kind==='exam'){const i=a.answers.length,o=practicalSets(yearOf(p))[a.set][i]?.options;go('school:answer:'+(a.exam==='theory'?theorySets(yearOf(p))[a.set][i].correct:o.map((x,n)=>({n,b:optionKnown(p,x)?x.base:-1})).sort((x,y)=>y.b-x.b)[0].n));continue}
   if(p.hp<maxHP(p)*.6||p.mana<maxMana(p)*.4){go('rest','dorm');continue}
@@ -99,10 +102,10 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
   if(pace==='calm'){if(idle++%2||skip('zaklęcia')||limits.noMagic||!casts())go('school:wait');continue}
   if(skip('ćwiczenia')){go('school:wait');continue}
   if(SUBJECT_IDS.some(s=>blocked(move(p,'library'),'school:makeup:'+s)===null&&go('school:makeup:'+s,'library')))continue;
-  const s=SUBJECT_IDS[guard%6];if(go('school:drill:'+s,SUBJECTS[s].location)||go('school:study:'+s,'library'))continue;
+  const s=SUBJECT_IDS[guard%6];if(repeat('drill',s,SUBJECTS[s].location)||repeat('study',s,'library'))continue;
   go('school:wait');
  }
- return {p,time,storyDay,gates,cast,fights};
+ return {p,time,storyDay,gates,cast,fights,repeats};
 }
 const GOOD:Persona['score']=(_,c)=>{const e=c.effects,m=e?.moral??{};return Object.values(e?.rel??{}).reduce((n,r)=>n+(r?.trust??0)*2+(r?.respect??0)-(r?.fear??0)*2,0)+(m.compassion??0)+(m.loyalty??0)+(m.honesty??0)-(m.cruelty??0)*2};
 const BAD:Persona['score']=(_,c)=>{const e=c.effects,m=e?.moral??{};return Object.values(e?.rel??{}).reduce((n,r)=>n+(r?.fear??0)*2-(r?.trust??0),0)+(m.power??0)*3+(m.cruelty??0)*3+(m.ambition??0)*2-(m.compassion??0)-(m.honesty??0)+(e?.trace??0)*2};

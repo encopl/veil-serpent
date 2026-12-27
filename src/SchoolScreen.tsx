@@ -2,8 +2,9 @@ import React,{useEffect,useRef,useState} from 'react';
 import {ATTRS,HOUSES,LOCATIONS,NPCS,SPELLS,type Location} from './data';
 import {DAY,MONTHS,PERIODS,WEEKDAYS,YEAR,calendar,periodsLabel,slotLabel} from './calendar';
 import {EXAM_IDS,SUBJECTS,SUBJECT_IDS,TIMETABLE,lessonsIn,practicalSets,theorySets,type ExamId,type SubjectId} from './curriculum';
-import {EXAM_NAMES,LESSONS_PER_SUBJECT,programBlocked,inSecondTerm,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,drillMana,examSession,gradeOf,studyGain,lessonNow,missedLessons,nextExamTime,nextLessonTime,current,repeatGain,schoolOf,type Report} from './education';
+import {EXAM_NAMES,LESSONS_PER_SUBJECT,programBlocked,inSecondTerm,PRACTICAL_MANA,TOTAL_LESSONS,blocked,examReadiness,examSession,gradeOf,lessonNow,missedLessons,nextExamTime,nextLessonTime,current,schoolOf,type Report} from './education';
 import {Action,LessonActivity} from './LessonScreen';
+import {RepeatActions,RepeatActivity,SpellActivity} from './PracticeScreen';
 import {FINALS,cupShare,cupTable} from './cup';
 import {MentorList,SceneList} from './TermScreen';
 import {QuestList} from './QuestScreen';
@@ -21,6 +22,8 @@ export function SchoolReport({report,run}:{report:Report|null|undefined;run:(a:s
 /** Trwająca lekcja albo egzamin. Zajmuje całą treść ekranu, podobnie jak pojedynek. */
 export function SchoolActivity({p,run}:Omit<Props,'go'>){
  const a=schoolOf(p).active;if(!a)return null;
+ if(a.kind==='spell')return <SpellActivity p={p} run={run} a={a}/>;
+ if(a.kind==='repeat')return <RepeatActivity p={p} run={run} a={a}/>;
  if(a.kind==='exam'){
   const i=a.answers.length,theory=a.exam==='theory',year=yearOf(p),total=(theory?theorySets(year):practicalSets(year))[a.set].length;
   const head=<div className="eyebrow">{EXAM_NAMES[a.exam].toUpperCase()} · {i+1}/{total}</div>;
@@ -35,7 +38,7 @@ export function LocationStudies({p,run,openSchool}:{p:Player;run:(a:string)=>voi
  const now=lessonNow(p.time),here=now&&SUBJECTS[now].location===p.location&&blocked(p,'school:lesson:'+now)===null?now:undefined;
  const drills=SUBJECT_IDS.filter(s=>SUBJECTS[s].practical&&SUBJECTS[s].location===p.location&&schoolOf(p).subjects[s].lessons>0);
  return <>{here&&<Action p={p} run={run} action={'school:lesson:'+here} title={'Lekcja: '+SUBJECTS[here].name} desc={lessonsIn(yearOf(p),here)[current(p,here).lessons].title+' · 1 pora dnia'}/>}
-  {drills.map(s=><Action key={s} p={p} run={run} action={'school:drill:'+s} title={'Ćwiczenia: '+SUBJECTS[s].name} desc={drillMana(p)+' EM · 1 pora dnia · praktyka do +'+repeatGain(schoolOf(p).subjects[s].drills)}/>)}
+  {drills.map(s=><React.Fragment key={s}><p className="label">{SUBJECTS[s].name}</p><RepeatActions p={p} run={run} id={s} verb="drill"/></React.Fragment>)}
   {p.location==='hall'&&EXAM_IDS.filter(e=>blocked(p,'school:exam:'+e)===null).map(e=><Action key={e} p={p} run={run} action={'school:exam:'+e} title={EXAM_NAMES[e]} desc="Sesja trwa · 1 pora dnia"/>)}
   <button className="choice" onClick={openSchool}><span><b>Plan i nauka</b><small>Kalendarz, przedmioty, egzaminy i Puchar Domów</small></span><i>›</i></button></>;
 }
@@ -59,8 +62,8 @@ export function SchoolScreen({p,run,go}:Props){
   {SUBJECT_IDS.map(id=>{const x=SUBJECTS[id],r=current(p,id),missed=missedLessons(p,id);return <article className="spell subject" key={id}><div className="spell-heading"><span>{x.icon}</span><div><h3>{x.name}</h3><small>{x.teacher} · {LOCATIONS[x.location].name}</small></div></div>
    <Bar label="Wiedza" value={r.knowledge} color="#c7ac75"/>{x.practical&&<Bar label="Praktyka" value={r.practice} color="#72a9ac"/>}<small>Lekcje {r.lessons}/{LESSONS_PER_SUBJECT} · Kluczowa cecha: {ATTRS[x.attr]}</small>
    {missed>0&&<Action p={p} run={run} action={'school:makeup:'+id} title={'Nadrób zaległą lekcję ('+missed+')'} desc="2 pory dnia · Biblioteka · bez punktów domu"/>}
-   <Action p={p} run={run} action={'school:study:'+id} title="Nauka własna" desc={'1 pora dnia · wiedza do +'+studyGain(p,s.subjects[id].studies)}/>
-   {x.practical&&<Action p={p} run={run} action={'school:drill:'+id} title="Ćwiczenia" desc={drillMana(p)+' EM · 1 pora dnia · praktyka do +'+repeatGain(s.subjects[id].drills)}/>}</article>})}{goTo('library')}</>;
+   <RepeatActions p={p} run={run} id={id} verb="study"/>
+   {x.practical&&<RepeatActions p={p} run={run} id={id} verb="drill"/>}</article>})}{goTo('library')}</>;
  const exam=(id:ExamId)=>{const e=s.exams[id],r=examReadiness(p,id),best=e.best===null?null:gradeOf(e.best),last=e.last;return <article className="spell" key={id}><h3>{EXAM_NAMES[id]}</h3>
   <p>{id==='theory'?'Sześć pytań, po jednym z każdego przedmiotu.':'Trzy stacje oceniane za pomysł, umiejętność i praktykę. Koszt: '+PRACTICAL_MANA+' EM.'}</p>
   <small>Gotowość: {r.field==='knowledge'?'wiedza':'praktyka'} {r.level}+ w {r.subjects} przedmiotach</small><div className="chips">{r.pool.map(x=><span key={x} className={r.met.includes(x)?'ok':''}>{r.met.includes(x)?'✓ ':''}{SUBJECTS[x].name} {current(p,x)[r.field]}</span>)}</div>

@@ -21,7 +21,7 @@ import {monthOpen,yearOf,yearTime} from './year';
 import saves6 from '../tests/fixtures/saves-0.6.0.json';
 import saves7 from '../tests/fixtures/saves-0.7.0.json';
 import saves8 from '../tests/fixtures/saves-0.8.0.json';
-import {finishTask} from './testTools';
+import {finishTask,castSpell} from './testTools';
 const old=[saves6,saves7,saves8].flatMap((f,i)=>Object.entries(f.players as unknown as Record<string,Player>).map(([k,p])=>['0.'+(6+i)+'.0 '+k,p] as const));
 const FATES=['knot-sealed','knot-shared','knot-kept'] as const;
 /** Postać po pierwszym roku, z rozstrzygniętą drugą pieczęcią. */
@@ -82,6 +82,6 @@ describe('1.0 zaklęcia drugiego roku',()=>{
  it.each(taught)('%s działa, zapisuje się i nie psuje walki',k=>{const q=second();q.spells[k]=50;q.location='court';const c=act({...q,combat:null},'rest');expect(c).toBeDefined();for(const kind of ['cedric','echo','acromantula'] as const){let p=structuredClone(q);p.time+=5*WEEK;p=act(p,'tour:fight');p.combat!.kind=kind;p.mana=maxMana(p);const n=battle(p,k as SpellId);if(SPELLS[k].combat){expect(n).not.toBe(p);expect(validateSave(n)).toBe(true);expect(n.mana).toBeLessThan(p.mana)}else expect(n).toBe(p)}});
  it('Patronus rani tylko cienie i echa',()=>{const q=second(5*WEEK);q.location='court';q.spells.patronum=0;const hit=(kind:'echo'|'cedric')=>{const p=act(q,'tour:fight');p.combat!.kind=kind;p.combat!.intent='strike';return p.combat!.hp-(battle(p,'patronum').combat?.hp??0)};expect(hit('cedric')).toBe(0);expect(hit('echo')).toBeGreaterThan(10)});
  it('Patronus ma postać z charakteru, można go przyjąć albo spróbować jutro',()=>{let q=second(8*WEEK);q.morals.honesty=15;q.location='court';q.school=emptySchool();Object.assign(q.school.subjects.defence,{knowledge:90,practice:90,lessons:5});q.study={patronum:{sessions:RULES.patronum.sessions,day:1,found:true}};q.mana=maxMana(q);
-  q=act(q,'spell:patronum');expect(q.spells.patronum).toBe(0);expect(q.patronus!.form).toBe('honesty');expect(q.school!.report!.lines[0]).toBe(FORMS.honesty.text);expect(validateSave(q)).toBe(true);expect(act(q,'patronus:again')).toBe(q);const next=act({...q,time:q.time+4},'patronus:again');expect(next.patronus!.form).not.toBe('honesty');const kept=act(next,'patronus:keep');expect(kept.patronus!.kept).toBe(true);expect(act({...kept,time:kept.time+40},'patronus:again').patronus!.form).toBe(next.patronus!.form);expect(validateSave(kept)).toBe(true)});
+  q=castSpell(q,'patronum');expect(q.spells.patronum).toBe(0);expect(q.patronus!.form).toBe('honesty');expect(q.school!.report!.lines[0]).toBe(FORMS.honesty.text);expect(validateSave(q)).toBe(true);expect(act(q,'patronus:again')).toBe(q);const next=act({...q,time:q.time+4},'patronus:again');expect(next.patronus!.form).not.toBe('honesty');const kept=act(next,'patronus:keep');expect(kept.patronus!.kept).toBe(true);expect(act({...kept,time:kept.time+40},'patronus:again').patronus!.form).toBe(next.patronus!.form);expect(validateSave(kept)).toBe(true)});
 });
 it('dom nie zmienia przejścia między latami',()=>{for(const h of Object.keys(HOUSES) as (keyof typeof HOUSES)[]){const q=holidays({...graduate(),house:h});expect(schoolStatus(q).housePoints).toBe(0);expect(validateSave(q)).toBe(true)}expect(EXAM_IDS).toHaveLength(2)});
