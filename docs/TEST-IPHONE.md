@@ -93,5 +93,13 @@
 | 87 | 1.3.0-beta: Szkoła → Egzaminy | Cztery świadectwa, każde się rozwija |
 | 88 | 1.3.0-beta: w lutym zacznij turniej | Pierwszym rywalem jest Percy, w finale czeka Flitwick |
 | 89 | 1.3.0-beta: powtórz punkty 82–87 w trybie samolotowym | Wszystko działa bez sieci |
+| 90 | 1.4.0-beta: po rozdziale X i czerwcu zakończ piąty rok | Trzy sceny wakacji, potem „Rok VI · Wrzesień” i kopia postaci na liście |
+| 91 | 1.4.0-beta: Wielka Sala, wydarzenie „Pusta kartka z domu” | Posy przedstawia Tobiasza Reeda |
+| 92 | 1.4.0-beta: zacznij „Rozdział XI: O jedno krzesło za dużo”, dokonaj wyboru, zamknij grę i wróć | Wybór został, widać następną scenę |
+| 93 | 1.4.0-beta: dokończ rozdział XI i poczekaj do lutego | Pojawia się rozdział XII |
+| 94 | 1.4.0-beta: dokończ rozdział XII | Nagłówek zmienia się na „Rok VI · Policzone talerze” |
+| 95 | 1.4.0-beta: Szkoła → Egzaminy | Pięć świadectw, każde się rozwija |
+| 96 | 1.4.0-beta: w lutym zacznij turniej | Pierwszym rywalem jest Hagrid, w finale czeka Dumbledore |
+| 97 | 1.4.0-beta: powtórz punkty 90–95 w trybie samolotowym | Wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

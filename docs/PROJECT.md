@@ -235,3 +235,14 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **W zakończeniu `own` ciotka nazywa się Ada**, po tamtej koleżance. W `stitch` imię nie pada, a w `leash` znika z wysepką.
 - **Zakończenia rozdziału X domykają historię listów Dracona.** Szósty rok wymaga nowego tematu i słowa Enco.
 - **SUM-y to zwykłe egzaminy silnika** z nowymi pytaniami. Zasady ocen się nie zmieniły.
+
+## 24. Decyzje 1.4.0: szósty rok szkolny i uczeń bez listu
+
+- **Enco wybrał 27 grudnia 2026 temat „Uczeń, którego nikt nie przyjął”.** Tekst napisał Claude.
+- **Kanon:** Rhys Pike, wnuk sowiarza z Hogsmeade, nie ma magii. Siedzi przy stołach od pierwszego roku gracza, bo Hagrid powiedział mu kiedyś „posuń się, siadaj”. Każdy dom myślał, że jest z innego. Snape wiedział od pierwszej lekcji.
+- **Pióro i Księga:** Pióro zaczęło jego list, ale Księga Przyjęć się zatrzasnęła. Pióro próbowało sześć razy, a pięć zaczętych listów ukrył dziadek. Księga nie była okrutna, bała się o niego.
+- **Reguła Założycieli nr 4:** „Kto trzy razy zaproszony, ten przyjęty, choćby i Księga się gniewała”. Przeciw niej stoi paragraf 14 o zapomnieniu, którego z ramienia Ministerstwa pilnuje Percy.
+- **Rhys nie dostaje magii w żadnym zakończeniu.** `chair` daje mu miejsce z nazwiskiem, `gate` własną szkołę przy sowiarni, `letters` pracę przy listach, a w `blank` nikt go nie pamięta. Zakończenie `blank` otwiera się tylko po wcześniejszych decyzjach przeciw niemu.
+- **Nowy pierwszoroczny to Tobiasz Reed.** Owen, Finch i Orla były zajęte, stąd Rhys, Quigg i Morna.
+- **Quest `y6-skates` nie pojawia się po zakończeniu `leash` rozdziału X**, bo wtedy ciotka znikła z wysepką. W pozostałych zakończeniach questy szóstego roku nazywają ją ciotką, bo gracz nie zawsze zna jej imię.
+- **Rozdział XII domyka historię Rhysa.** Siódmy rok wymaga nowego tematu i słowa Enco.
