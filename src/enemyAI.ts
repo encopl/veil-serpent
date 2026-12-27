@@ -2,7 +2,8 @@ import {ENEMIES,INTENTS,type Intent} from './enemies';
 import {CONTROL} from './combatEffects';
 import type {Combat} from './combat';
 import type {Player} from './engine';
-export function hash(text:string){let h=2166136261;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);h^=h>>>16;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);return (h^h>>>16)>>>0}
+import {hash} from './hash';
+import {rivalOf,styleWeights} from './duelStyles';
 /** Ruchy niemożliwe przy obecnych efektach. Zapowiedziany ruch, który stanie się niemożliwy, przepada. */
 export function forbidden(c:Combat,i:Intent):boolean{
  const s=c.foe??{};
@@ -26,12 +27,14 @@ export function chooseIntent(p:Player,c:Combat,maxHp:number):Intent{
  if(e.wits>=1&&c.lastMove==='ward'){add('curse',2);add('charge',-2)}
  if(e.wits>=1&&c.lastMove==='dodge')add('charge',2);
  if(e.wits>=2&&used[0]&&used[0]===used[1])add('counter',4);
+ const rival=rivalOf(p,c);if(rival)styleWeights(p,c,rival,maxHp,add,i=>{w[i]=0});
  if(CONTROL.some(k=>p.combat?.me?.[k]||p.combat?.me?.steady))w.curse=0;
  if((c.mends??0)>=2)w.mend=0;
  if(last)w[last]*=last==='strike'?.6:.15;
  // Bez impasu: po dwóch turach bez ataku przeciwnik musi zaatakować.
  const passive=(i?:Intent)=>i==='guard'||i==='counter'||i==='mend';if(passive(past[0])&&passive(past[1]))w.guard=w.counter=w.mend=0;
  for(const i of INTENTS)if(forbidden(c,i)&&!c.foe?.stun)w[i]=0;
+ const step=rival?.script&&rival.script[(c.turn-1)%rival.script.length];if(step&&!forbidden(c,step)&&!(step==='curse'&&!w.curse))return step;
  const total=INTENTS.reduce((n,i)=>n+w[i],0);if(!total)return 'strike';
  let roll=hash((c.seed??0)+'|'+c.turn)%1000/1000*total;for(const i of INTENTS){roll-=w[i];if(roll<0)return i}return 'strike';
 }
