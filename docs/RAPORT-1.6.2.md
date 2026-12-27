@@ -22,7 +22,7 @@ Wersja `1.6.2-beta.1`, 27 grudnia 2026. Kod gry: commit `c955da1` na gałęzi `f
 - **Naprawa krzywd w roku VII ma trzy części:** prawda, miesiąc szkolny przerwy i czyn, którego koszt widać przed wyborem. Obok jest zawsze tańsza droga, która niczego nie naprawia. Hermiona nie wybacza wymazania Rhysa.
 - **Finał:** Najpotężniejsza magia wszech czasów wymaga teraz potęgi 80 i cienia najwyżej 3. W walce pomagają tylko ci, którzy naprawdę przyszli, a przeciwnicy stoją pod ścianą.
 - **Kronika i epilog** podają, dlaczego ktoś nie przyszedł, i wracają do nowych decyzji.
-- **Reakcje:** 40 dawnych zakończeń, których nikt nie wspominał, dostało zdanie na ekranie osób, a do tego każde zakończenie nowych questów. Trzy dawne questy mają nowe początki zależne od tych decyzji.
+- **Reakcje:** 39 dawnych zakończeń, których nikt nie wspominał, dostało zdanie na ekranie osób, a do tego każde zakończenie nowych questów. Trzy dawne questy mają nowe początki zależne od tych decyzji.
 
 | Podwójna gra | Życzliwa postać | Naprawa |
 |---|---|---|
@@ -67,7 +67,7 @@ Pełne nowe teksty: [questy-1.6.2.md](questy-1.6.2.md). Zdradzają fabułę.
 
 ## Znalezione problemy
 
-- **Błąd w planie, naprawiony:** podałem, że 286 z 477 zakończeń nigdy nie wraca. Audyt pominął reakcje na ekranie osób. Całkiem zapomnianych było 122. Po tej wersji zostają 82, głównie drobne sprawy, z tego 43 w roku I.
+- **Błąd w planie, naprawiony:** podałem, że 286 z 477 zakończeń nigdy nie wraca. Audyt pominął reakcje na ekranie osób. Całkiem zapomnianych było 122. Po tej wersji zostają 83, głównie drobne sprawy, z tego 44 w roku I.
 - **Naprawione:** panel zachęcał do naprawy także wtedy, gdy sprawa była już zamknięta.
 - **Zmieniony test:** przebieg roku III dostaje na start 30 sykli. Bot trafiał na wyprawę bez pieniędzy, a test sprawdza kalendarz, nie portfel.
 
