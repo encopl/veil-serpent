@@ -1,12 +1,12 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 27 grudnia 2026, wersja `1.6.1-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
+Stan na 27 grudnia 2026, wersja `1.6.2-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
 
 - **Gra opublikowana (0.7.0, sam pierwszy rok):** https://encopl.github.io/veil-serpent/
 - **Repozytorium:** https://github.com/encopl/veil-serpent
 - Enco decyduje o fabule i kierunku. Enco pisze po polsku.
 
-**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.6.1 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
+**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.6.2 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
 
 **Podział pracy.** Ty proponujesz kierunek, redagujesz i piszesz treść. Claude rozwija kod, sprawdza treść w silniku i testuje. Od roku II fabułę i questy pisał Claude na podstawie tematów wybranych przez Enco.
 
@@ -19,7 +19,7 @@ Mobilna gra fabularna w przeglądarce, po polsku. Działa bez serwera, konta i i
 | Lata szkolne | 7, każdy po 280 pór dnia |
 | Rozdziały głównej historii | 14, do tego misja „Druga pieczęć” |
 | Questy poboczne | 147 |
-| Questy i rozdziały III–XIV razem | 159 wątków, 707 scen, 1926 wyborów, 477 zakończeń |
+| Questy i rozdziały III–XIV razem | 167 wątków, 739 scen, 2007 wyborów, 509 zakończeń |
 | Zaklęcia do nauczenia | 71 |
 | Lekcje | 210 |
 | Wyprawy poza zamek | 29 |
@@ -61,17 +61,19 @@ Mobilna gra fabularna w przeglądarce, po polsku. Działa bez serwera, konta i i
 
 ## 3. Finał: suma siedmiu lat
 
-Przez cały siódmy rok gracz widzi panel „Dziedzictwo siedmiu lat” z trzema wartościami:
+Przez cały siódmy rok gracz widzi panel „Dziedzictwo: kto przyjdzie i dlaczego” z trzema wartościami:
 
-- **Sojusznicy (0–12):** Neville, Draco, Harry, Hermiona, Weasleyowie, Luna, Lupin, grono nauczycielskie, Głos i Osmund, ciotka z wysepki, Rhys z Księgą, Strażnik Drugiej Pieczęci. Decydują relacje i dawne zakończenia. Quest siódmego roku może kogoś odzyskać albo odtrącić.
+- **Sojusznicy (0–12):** Neville, Draco, Harry, Hermiona, Weasleyowie, Luna, Lupin, grono nauczycielskie, Głos i Osmund, ciotka z wysepki, Rhys z Księgą, Strażnik Drugiej Pieczęci. Decyduje to, co te osoby pamiętają (niżej).
 - **Potęga (0–100):** poziom, zaklęcia i ich opanowanie, turnieje, egzaminy.
 - **Cień (0–14):** czyny, które Voldemort uważa za obietnicę, na przykład przyjęta oferta Głosu, cudze imię noszone w kieszeni albo zapomniany Rhys.
+
+**Pamięć czynów (od 1.6.2).** Każda z dwunastu osób jest w jednym z pięciu stanów: zdecydowana, warunkowa, neutralna, nieufna, przeciwna. Zaufanie waży najwyżej tyle co trzy wspólne sprawy, a otwartej krzywdy nie da się przykryć sympatią. Osoba warunkowa przychodzi dopiero po wspólnej sprawie roku VII. Naprawa to prawda, miesiąc przerwy i czyn z kosztem pokazanym przed wyborem. Hermiona nie wybacza wymazania Rhysa. Dokładne zasady: `docs/PROJECT.md`, sekcja 28.
 
 Walka z Voldemortem ma trzy oblicza, a sojusznicy wkraczają do niej sami. Przegrana nie kończy gry, tylko otwiera inne wyjścia.
 
 | Zakończenie | Co się dzieje | Wymaga |
 |---|---|---|
-| `legend` Najpotężniejsza magia wszech czasów | Gracz zostaje najpotężniejszy w historii | wygrana walka i potęga 80 |
+| `legend` Najpotężniejsza magia wszech czasów | Gracz zostaje najpotężniejszy w historii | wygrana walka, potęga 80, cień najwyżej 3 |
 | `dawn` Świt sześciuset | Voldemorta pokonuje cały Hogwart | wygrana walka i 6 sojuszników |
 | `mercy` Trzecie miejsce od końca | Voldemort znika, zostaje stary, przerażony Tom | wygrana walka, list z Księgi, 4 sojuszników, cień najwyżej 3 |
 | `mask` Podwójna gra | Gracz klęka, żeby zdradzić go w ostatniej chwili | wtajemniczony Dumbledore albo 7 sojuszników |
@@ -89,24 +91,24 @@ Na końcu powstaje **epilog i Kronika siedmiu lat**, od 1.6.1 napisane od nowa:
 
 ## 4. Co jest sprawdzone, a co nie
 
-- **Przechodzą** wszystkie 1330 testów automatycznych, w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
+- **Przechodzą** wszystkie 1363 testy automatycznych, w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
 - **Nie sprawdzono** nowych wersji na prawdziwym iPhonie ani w silniku Safari (WebKit). Enco potwierdził ogólne działanie wersji opublikowanych do 0.7.0.
 - **Redakcja 1.6.1** objęła prawie całe rozdziały XIII–XIV, dziewięć zakończeń, wszystkie sprawy roku VII, kluczowe sceny rozdziałów III–XII i pojedyncze zwroty w questach lat II–VI. Wszystkie poprawki z powodami są w `docs/REDAKCJA-1.6.1.md`. Questów roku I nie ruszono. Nikt poza Claude nie czytał jeszcze nowych tekstów.
 
 **Słabości, które pokazały symulacje:**
 
 1. **Turniej przebudowano w 1.6.0.** Przeciętna gra wygrywa teraz od 88% walk w roku I do 50% w roku VII. Postać, która zna mało zaklęć, nadal ma bardzo trudno.
-2. **Kto gra dużo, zbiera 11–12 sojuszników.** Ma wtedy otwarte prawie wszystkie jasne zakończenia, więc wcześniejsze wybory ważą mniej niż ostatnia decyzja.
+2. **Sojusznicy zależą od decyzji.** Po 1.6.2 aktywny gracz zbiera 7–10 z 12 (było 9–12), podwójna gra 2–3, ciemna droga 0.
 3. **Gracz idący samą fabułą ma dużo pustego czasu:** około 135 z 280 pór w latach IV–VII. Pozna też niewiele nowych zaklęć.
 
-**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.6.1 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
+**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.6.2 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
 
 ## 5. W czym możesz pomóc
 
 Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Zapytaj Enco, od czego zacząć.
 
 1. **Recenzja redakcji 1.6.1.** Przeczytaj rozdział XIV i epilogi świeżym okiem. Podawaj listę: quest, scena, obecne zdanie, propozycja, powód.
-2. **Wersja 1.6.2: wybory i konsekwencje (następna w kolejce, po zgodzie Enco).** Propozycje, które relacje i decyzje powinny się wykluczać, żeby nikt nie zbierał łatwo wszystkich sojuszników.
+2. **Recenzja ośmiu nowych questów 1.6.2** (lista w sekcji 10, treść w `docs/questy-1.6.2.md`). Czy każda decyzja naprawdę boli i czy nikt nie mówi nieswoim głosem?
 3. **Projekt 1.7.0 „Żywa szkoła”.** Pomysły na zajęcia, które różnią się od siebie, bez monotonnego powtarzania i bez łatwiejszej nauki zaklęć.
 4. **Treść na wolny czas w latach IV–VII** dla gracza, który omija naukę i eliksiry.
 
@@ -193,6 +195,7 @@ Wszystkie podane pola muszą być spełnione. Alternatywę zapisuje `"any": [war
 | `talent` | `"peacemaker"` | Poznany talent |
 | `affinity` | `{"healer": 25}` | Biegłość w specjalizacji |
 | `mentorTrust` | `{"brant": 6}` | Zaufanie nauczyciela |
+| `hurt` | `"neville"` | Ta osoba pamięta krzywdę, którą da się jeszcze naprawić (od 1.6.2) |
 | `legacy` | `{"allies": 6}` | Dziedzictwo: `allies` 0–12, `might` 0–100, `shadow` i `shadowMax` 0–14 |
 
 Brakujący próg rozwoju (od `attr` w dół) gra pokazuje jako powód blokady. Pozostałe niespełnione warunki ukrywają wybór. Wybór z `spell` jest widoczny zawsze, więc jego opis nie może zdradzać tajemnicy.
@@ -317,7 +320,7 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `v7-boat` Łódź numer siedem (Luna, średni): `seat` Miejsce czwarte, `friend` Korespondencja, `rest` Zwykła łódka
 - `v7-lamplighter` Mapa z czwartą drogą (Hermiona, długi): `watch` Dobranoc, siódmy, `named` Strażnik Obchodu, `silent` Bez uwag
 
-### Rok II (22)
+### Rok II (23)
 
 - `ch3` Rozdział III: Cztery oddechy (Lupin, rozdział): `friends` Ktoś odpukał, `teacher` Zapis w rejestrze, `secret` Dwie strony drzwi
 - `ch4` Rozdział IV: Obchód (Lupin, rozdział): `watch` Zmiana warty, `word` Dotrzymane słowo, `seal` Nowa pieczęć, `open` Otwarte drzwi
@@ -341,8 +344,9 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y2-roots` Korzenie pod murem (Sprout, średni): `hole` Dzień dobry, `garden` Od piwnic po mur, `seeds` Słoik „bezcenne”
 - `y2-harry` Rzeczy, które pamiętam dobrze (Harry, średni): `silver` Też mi ktoś stoi na stopie, `page` Można było wyjść, `evening` Dwie minuty nad wodą
 - `y2-photo` Zdjęcie całej szkoły (Dumbledore, długi): `true` Kiedy nikt nie patrzy, `laugh` Dyniowy pasztet, `each` W lewo, w prawo
+- `y2-promise` Trzeci stopień od góry (Draco, krótki): `given` Zwykłe słowo, `limit` Słowo z dziurą, `refused` Bez słowa
 
-### Rok III (18)
+### Rok III (19)
 
 - `ch5` Rozdział V: Izba Pożegnań (Lupin, rozdział): `open-book` Otwarta karta, `keeper` Szpara w regale, `threshold` Ślad na czole
 - `ch6` Rozdział VI: Pierwszy głos (Lupin, rozdział): `hour` Godzina na jedno zdanie, `rest` Dość, `farewell` Do widzenia, `master` Trzynasta ławka
@@ -362,8 +366,9 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y3-casket` Rzecz, którą trzeba przywieźć (Draco, długi): `own` Kasztan, `name` Dziura po kimś, `sealed` Szkło z kamienia
 - `y3-vial` Fiolka z datą (Snape, długi): `asked` Od stycznia, `number` Numer siedem, `shelf` Najwyższa półka
 - `y3-ahead` Dokąd dalej (Dumbledore, średni): `box` Na cztery lata, `nell` Czyj trzeci rok, `pocket` Ołówkiem
+- `y3-burn` Tydzień dla Freda (Fred, krótki): `week` Siedem dni, `slip` Osiem stopni, `told` Dopisek na wieku, `share` Kociołek od wojny goblinów, `night` Druga strona zgłoszenia
 
-### Rok IV (14)
+### Rok IV (16)
 
 - `ch7` Rozdział VII: Dziura po imieniu (Lupin, rozdział): `hers` Miesiąc na decyzję, `register` Piekarka. Matka., `locked` Rzecz w kieszeni
 - `ch8` Rozdział VIII: Zaraz wracam (Lupin, rozdział): `returned` Głos wraca do domu, `named` Ktoś, `together` Kto wejdzie, niech wyjdzie, `owned` Niemy portret
@@ -379,8 +384,10 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y4-praise` Kto to napisał (Snape, krótki): `quiet` Stanowisko drugie i trzecie, `both` Niewystarczające
 - `y4-standby` Drugi po Cedriku (Cedrik, średni): `whistle` Moja przegrana, `team` Osiem rąk, `pair` Remis
 - `y4-next` Ławka przy drzwiach (Dumbledore, średni): `words` Tu jest miejsce, `nothing` Miodowe drewno, `pot` Druga ławka
+- `y4-owl` Pytanie wprost (Harry, krótki): `silence` Słowo to słowo, `guard` Kubek bez ucha, `told` Poczta dla synka, `own` Jabłko na schodach, `three` Pod przymusem
+- `y4-keys` Drugie krzesło (Lupin, krótki): `told` Trzydziesta druga linijka, `half` Raz, `denied` Zimna herbata
 
-### Rok V (14)
+### Rok V (15)
 
 - `ch9` Rozdział IX: Wypalone miejsce (Draco, rozdział): `lamp` Szalik w czwartek, `record` Sesja nadzwyczajna, `hold` Liczenie
 - `ch10` Rozdział X: Światło na wyspie (Draco, rozdział): `name` Letycja, `own` Ada, za pozwoleniem, `stitch` Krzywy ścieg, `leash` Człowiek z papierem
@@ -396,8 +403,9 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y5-trial` Trzy minuty dla skautki (Ginny, średni): `team` Mam!, `own` Czwartki i tak, `rest` Czterdzieści dziewięć
 - `y5-clock` Zegar z siedmioma wskazówkami (Ron, średni): `beside` Obok, `free` Puste miejsce, `mum` Przyjedź i zobacz
 - `y5-found` Rzeczy, które się znajdują (Luna, krótki): `ring` Pozycja sto, `back` Znalezione, puszczone
+- `y5-ticket` Cztery tygodnie w styczniu (Harry, krótki): `go` Walizka na styczeń, `stay` List w bucie, `chose` Uprzejmie i okropnie, `cover` Cztery daty na pomoście
 
-### Rok VI (14)
+### Rok VI (16)
 
 - `ch11` Rozdział XI: O jedno krzesło za dużo (McGonagall, rozdział): `counted` Atramentem, `quiet` Jaki Rhys?, `favour` Zapasowe pióro
 - `ch12` Rozdział XII: Pióro i Księga (McGonagall, rozdział): `chair` Krzesło z nazwiskiem, `gate` Sześć ławek, `letters` Sto dziewięć zdań, `blank` Uprzejmy nieznajomy
@@ -413,8 +421,10 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y6-shop` Zwrot towaru (Fred, średni): `together` Dla kogoś obok, `name` „Miejsce”, `hazel` Punkt trzeci: zupa
 - `y6-radio` Sobota bez Cho (Cho, krótki): `weather` U nas przestało, `truth` Miód z cytryną
 - `y6-final` Ostatni mecz Ginny (Ginny, długi): `flight` Wszyscy widzieli lot, `hat` Minuta ciszy z kichnięciem, `both` Cztery ręce
+- `y6-letters` Siódma wieczór (Neville, krótki): `write` Kwadrans, `thursday` Ślad w popiele, `half` Dwadzieścia jeden twarzy, `sorry` Róże w lipcu, `home` Pusta walizka
+- `y6-oath` Puste miejsce w protokole (McGonagall, krótki): `truth` Pinezka, `amends` Kocia łapa, `blame` Granger, H., `mine` Bardzo ładne pismo
 
-### Rok VII (15)
+### Rok VII (16)
 
 - `ch13` Rozdział XIII: Kto gasi świece (Dumbledore, rozdział): `council` Rada przy długim stole, `hunt` Pięć stłuczonych luster, `pact` Znak zapytania
 - `ch14` Rozdział XIV: Noc siedmiu lat (McGonagall, rozdział): `legend` Najpotężniejsza magia wszech czasów, `dawn` Świt sześciuset, `mercy` Trzecie miejsce od końca, `mask` Podwójna gra, `price` Moje za jego, `morning` Zwykłe śniadanie, `serve` Drugie krzesło, `usurper` Imię, którego nikt nie mówi, `night` Długa noc
@@ -431,6 +441,7 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y7-rhys` Chłopak z wiadrami (McGonagall, średni): `beside` Krok w krok, `edge` Siedem lat praktyki, `turn` Dwadzieścia dwa guziki
 - `y7-guardian` Kamień pamięta (Flitwick, krótki): `free` Co chcesz, `ask` Dopisek dłutem, `claim` Zobaczymy
 - `y7-dark` Rozdział, którego nie wydano (Snape, średni): `ash` Pasek papieru, `blank` Co nam jednak powiedzieli, `keep` Na wszelki wypadek
+- `y7-return` Trzy rzeczy z kieszeni (Hermiona, krótki): `all` Pusta kieszeń, `work` Podpisane na nowo, `none` Na guzik
 
 ## 11. Spis wypraw
 

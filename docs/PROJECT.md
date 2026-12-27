@@ -298,3 +298,16 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Epilog jest w `src/epilogue.ts`, przemiany i nauka rok po roku w `src/chronicleYears.ts`.** Oba pliki tylko czytają postać. Charakter roku odtwarzają z wyborów zapisanych w questach, więc format zapisu się nie zmienił.
 - **Zwycięstwo nie naprawia wszystkiego.** Strach i utracone zaufanie wracają w epilogu także po jasnym finale, a krzywda nienaprawiona w siódmym roku zostaje otwarta w kronice.
 - **Ciotka Dracona nie ma w roku VII imienia w narracji,** bo zależy ono od zakończenia rozdziału X.
+
+## 28. Wybory i konsekwencje (1.6.2)
+
+- **Jeden system relacji.** `src/bonds.ts` tylko czyta zapis: zaufanie, szacunek i strach z `social.ts` oraz zakończenia questów. Nie ma własnych liczników i niczego nie zapisuje.
+- **Pięć stanów sojusznika:** zdecydowany, warunkowy, neutralny, nieufny, przeciwny. Zaufanie daje najwyżej 3 punkty, wspólne sprawy 3, sprawa roku VII 2. Krzywda odejmuje swoją wagę (1 zgrzyt, 2 zawód, 3 i więcej ciężka krzywda).
+- **Sympatią nie da się przykryć krzywdy.** Otwarta krzywda o wadze 3 lub większej zatrzymuje osobę na neutralności, o wadze 2 na stanie warunkowym. Farmienie zaufania nic nie zmienia.
+- **Kto przychodzi:** zdecydowany zawsze, warunkowy po wspólnej sprawie roku VII i bez otwartej krzywdy o wadze 2. Nie ma limitu liczby sojuszników.
+- **Naprawa ma trzy części:** prawda, co najmniej miesiąc szkolny przerwy (`wait` w scenie), a potem czyn, którego koszt widać przed wyborem. Dopiero czyn ustawia flagę `q-y7-…-mend`. Tańsza droga jest zawsze obok i nie naprawia.
+- **Nie wszystko da się naprawić.** Hermiona nie wybacza wymazania Rhysa. Pakt z rozdziału XIII bez wtajemniczenia Dumbledore’a zamyka drogę Harry’ego, Weasleyów i Lupina.
+- **Legenda** wymaga potęgi 80 i cienia najwyżej 3. Pozostałych progów finału nie zmieniono.
+- **Dawne zapisy:** finał rozstrzygnięty przed 1.6.2 (bez flagi `q-ch14-remembered`) zachowuje sojuszników i kronikę. Sojusz zdobyty wcześniej w roku VII (`-ally`) zostaje na zawsze. Walka z Voldemortem zaczęta w starej wersji kończy się z dawnym składem.
+- **Osiem nowych krótkich questów** (`content/quests/pakiet-35.json`): `y2-promise`, `y3-burn`, `y4-owl`, `y4-keys`, `y5-ticket`, `y6-letters`, `y6-oath`, `y7-return`. Każdy stawia dwie osoby albo dwie wartości przeciw sobie i nie ma odpowiedzi dobrej dla wszystkich.
+- **Zakaz wyjść** po wzięciu winy na siebie w `y6-oath` zamyka Hogsmeade i wyprawy do końca roku VI.

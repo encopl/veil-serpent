@@ -120,5 +120,11 @@
 | 114 | 1.6.1-beta: rozegraj noc finału postacią „wśród swoich” | Voldemort jest groźny, nie śmieszny, a wyniki wyborów czyta się bez przewijania w bok |
 | 115 | 1.6.1-beta: po finale zamknij grę, włącz tryb samolotowy i otwórz ją ponownie | Ta sama kronika, bez internetu |
 | 116 | 1.6.1-beta: włącz większą czcionkę w ustawieniach iPhone’a | Kronika nadal mieści się w szerokości ekranu |
+| 117 | 1.6.2-beta: rok VII, w Wielkiej Sali rozwiń „Dziedzictwo: kto przyjdzie i dlaczego” | Każda osoba ma stan i do trzech wspomnień z Twojej gry, bez liczb |
+| 118 | 1.6.2-beta: rok II, „Trzeci stopień od góry”, potem rok IV, „Pytanie wprost” | Harry pyta o to, o czym obiecano Draconowi milczeć; oba wybory kogoś kosztują |
+| 119 | 1.6.2-beta: rok VII, w sprawie osoby, którą skrzywdzono, wybierz przyznanie się | Dalszy ciąg jest zamknięty przez 7 dni, a potem jeden wybór pokazuje koszt |
+| 120 | 1.6.2-beta: po naprawie krzywdy wróć do panelu | Przy zdaniu widać „To już naprawione” |
+| 121 | 1.6.2-beta: otwórz postać, która skończyła grę w starszej wersji | Kronika i liczba sojuszników są takie jak dawniej |
+| 122 | 1.6.2-beta: zamknij grę w trakcie oczekiwania na dalszy ciąg, włącz tryb samolotowy i otwórz ją ponownie | Czekanie trwa dalej, nic nie zginęło |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

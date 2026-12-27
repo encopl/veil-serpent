@@ -18,10 +18,12 @@ Decyzje dla Ciebie są w punkcie 8.
 | --- | --- |
 | Sceny, w których jakikolwiek wybór psuje czyjeś zaufanie lub szacunek | **20 z 707** |
 | Wybory, po których jedna osoba ufa bardziej, a inna mniej | **1 z 1926** (rok I, „Zakazana strona”) |
-| Zakończenia questów, do których nic później nie wraca, poza zdaniem w kronice | **około 286 z 477** |
-| W tym w latach II–VI | około 144 z 227 |
+| Zakończenia questów, do których nic później nie wraca, poza zdaniem w kronice | **286 z 477**, z tego 122 bez żadnej reakcji |
+| W tym w latach II–VI | około 144 z 227 (sprostowanie niżej) |
 | Sprawy sojuszników w roku VII, w których pomoc dostaje się za jedną życzliwą odpowiedź | **wszystkie 12** |
 | Finały otwarte na ostatnim ekranie po wygranej | 4 lub 5 u każdego stylu gry, także przy samej fabule |
+
+**Sprostowanie z 27 grudnia 2026, po zatwierdzeniu planu.** Pierwsza wersja audytu pominęła reakcje osób na ekranie ludzi (`src/reactions.ts`). Bez późniejszej sceny, warunku i zdania w epilogu jest 286 z 477 zakończeń, ale 164 z nich mają krótką reakcję osoby. Całkiem zapomnianych było 122: 57 w roku I i 65 w latach II–VII. Kierunek planu się nie zmienił.
 
 Liczby „około” pochodzą z automatycznego przeszukania warunków i kodu, które może pominąć nietypowe odwołania.
 

@@ -1,3 +1,11 @@
+# Raport QA 1.6.2-beta.1
+
+- TypeScript i build: PASS. Vitest: 1363 z 1363 w 36 plikach. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).
+- 32 pełne siedmioletnie przebiegi bez błędu, te same finały co w 1.6.1. Wszystkie dziewięć finałów osiągnięto w pełnych grach.
+- 32 gry ukończone w 1.6.1 zachowują sojuszników, cień i kronikę.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.6.2.md](RAPORT-1.6.2.md).
+
 # Raport QA 1.6.1-beta.1
 
 - TypeScript i build: PASS. Vitest: 1330 z 1330 w 35 plikach. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).
