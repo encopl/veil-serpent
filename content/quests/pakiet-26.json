@@ -393,7 +393,7 @@
       {
        "title": "Opowiedzcie jej, co było w tym roku",
        "desc": "Dwadzieścia pięć lat bez nowin",
-       "result": "O turnieju, o szlabanach, o krówkach przy obiedzie. Kobieta siada na progu i śmieje się. Śmieje się za głośno. Od lodu odbija się echo i Draco patrzy na nią tak, jakby usłyszał muzykę, którą ktoś w jego domu od dawna nucił bez słów.",
+       "result": "Opowiadacie o turnieju, o szlabanach, o krówkach przy obiedzie. Kobieta siada na progu i śmieje się, trochę za głośno. Potem pyta, kto teraz siedzi po lewej stronie stołu w dużej jadalni. „Nikt”, mówi Draco. „Zawsze stoi tam krzesło i nikomu nie wolno go ruszać”. Kobieta przestaje się śmiać. „To moje”, mówi.",
        "next": "s7",
        "effects": {
         "moral": {
@@ -457,7 +457,7 @@
       {
        "title": "Zostaw Draconowi pytanie, odpowiedź weź sobie",
        "desc": "Lucjusz pamięta. To się może przydać",
-       "result": "Draco patrzy na wschód, więc nie widzi Twojej twarzy. Widzi ją kobieta, już przezroczysta. „Pan Thrale też tak patrzył”, mówi. „Jakby liczył”. Kiedy słońce wschodzi, na lodzie zostają dwie pary śladów. Jedna idzie prosto. Druga trochę obok.",
+       "result": "Draco patrzy na wschód, więc nie widzi Twojej twarzy. Widzi ją kobieta, już przezroczysta. „Pan Thrale też tak patrzył”, mówi do Ciebie cicho. „Kiedy liczył, ile to będzie warte”. Potem jej nie ma. „Co mówiła?”, pyta Draco. „Żeby uważać na lód”, odpowiadasz. Wierzy Ci. Idzie przodem i sprawdza lód także dla Ciebie.",
        "next": "end:hold",
        "effects": {
         "moral": {
@@ -615,7 +615,7 @@
       {
        "title": "Powiedz mu wszystko, przy Thrale’u",
        "desc": "Prawda bez „ale”. Teraz",
-       "result": "„Twój ojciec ją pamięta. Wiem to od stycznia, a mówię dopiero dziś”. Draco odstawia kubki. Trwa to długo. „Zły moment”, ocenia wreszcie. „Ale lepszy niż żaden. Pan już pójdzie, panie Thrale. Pan siedzi na moim miejscu”.",
+       "result": "„Twój ojciec ją pamięta. Wiem to od stycznia, a mówię dopiero dziś”. Draco odstawia kubki tak ostrożnie, jakby były pełne po brzegi. „Pytałem dwa razy”, mówi. „Tak”. „Wrócimy do tego”. Odwraca się do Thrale’a. „Pan już pójdzie. Pan siedzi na moim miejscu”. Głos drży mu dopiero, gdy drzwi się zamykają.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -631,7 +631,7 @@
       {
        "title": "„Porozmawiajmy, panie Thrale”",
        "desc": "Dwoje ludzi, jedna tajemnica",
-       "result": "Draco zostawia oba kubki na stole i wychodzi. Herbata stygnie. Thrale opowiada Ci, gdzie leży protokół i ile jest wart, i ani razu nie nazywa jej człowiekiem. Kiwasz głową we właściwych miejscach. To jest zaskakująco łatwe.",
+       "result": "Draco zostawia oba kubki na stole i wychodzi. Nie trzaska drzwiami. Thrale opowiada Ci, gdzie leży protokół i ile jest wart, i ani razu nie nazywa jej człowiekiem. Kiwasz głową we właściwych miejscach. Kiedy kończy, herbata Dracona jeszcze paruje. Wystarczyłoby wstać i pójść za nim. Dolewasz sobie z dzbanka.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -841,7 +841,7 @@
       {
        "title": "Połóż protokół na stole i nic nie mów",
        "desc": "Podpis przemówi za Ciebie",
-       "result": "Lucjusz widzi własne nazwisko, trzy razy zaczynane. Mija minuta. „Ojciec powiedział: ona albo ty”, mówi do kartki. „Powiedziałem sobie, że zdążę to odkręcić. Że najpierw dorosnę”. Pierwszy raz, odkąd go znacie, wygląda na kogoś, kto nie wie, gdzie położyć ręce.",
+       "result": "Lucjusz widzi własne nazwisko, trzy razy zaczynane. Mija minuta. „Ojciec powiedział: ona albo ty”, mówi do kartki. „Miałem dziewiętnaście lat. Powiedziałem sobie, że podpiszę, a potem to odkręcę. Potem pojawił się syn”. Draco czeka. „I trzeba było znowu wybierać”, kończy Lucjusz. „Wybierałem co roku. Zawsze tak samo”.",
        "next": "s5",
        "effects": {
         "flags": [
@@ -872,7 +872,7 @@
       {
        "title": "„Ten papier kosztuje”",
        "desc": "Rada, nazwisko, przysługi. Na zawsze",
-       "result": "„Ile?”, pyta Lucjusz natychmiast, prawie z ulgą, bo to język, który zna. Rozmawiacie rzeczowo przez cztery minuty. Draco stoi obok. Kiedy kończycie, mówi tylko: „Myślałem, że różnica jest większa”. I nie patrzy przy tym na ojca.",
+       "result": "„Ile?”, pyta Lucjusz natychmiast, prawie z ulgą, bo to język, który zna. Ustalacie szczegóły w cztery minuty. Draco stoi obok i słucha do końca. „W zeszłym tygodniu mówiłem jej o Tobie”, odzywa się potem. „Że jest jedna osoba, której nie trzeba się bać”. Zbiera ze stołu rękawiczki ojca i podaje mu je. Na Ciebie nie patrzy.",
        "next": "s5",
        "need": {
         "flagsAll": [
@@ -975,7 +975,7 @@
       {
        "title": "„Proszę je powiedzieć. Jesteśmy obok”",
        "desc": "Świadek, z własnej woli, na głos",
-       "result": "„Letycja”, mówi Lucjusz. Cicho, potem drugi raz, głośniej, jakby sprawdzał, czy jezioro wytrzyma. „Letycja Malfoy. Moja siostra”. Wschodzi słońce i nic nie znika. Pionowa kreska w liście Dracona sama dorysowuje sobie nóżkę. „L”, czyta Draco. „To było L”.",
+       "result": "„Letycja”, mówi Lucjusz. Prawie bezgłośnie. Ona nie rusza się z miejsca. „Głośniej”, prosi. „Dwadzieścia pięć lat nikt”. „Letycja Malfoy”, mówi Lucjusz. „Moja siostra”. Wschodzi słońce i nic nie znika. Pionowa kreska w liście Dracona sama dorysowuje sobie nóżkę. Nikt poza nim tego nie widzi, bo wszyscy patrzą na próg.",
        "next": "end:name",
        "need": {
         "any": [
@@ -1032,7 +1032,7 @@
       {
        "title": "„Imię zostaje u mnie”",
        "desc": "Trzymasz protokół, więc trzymasz wszystkich",
-       "result": "Wyjmujesz protokół i Lucjusz zamyka usta. Rozumie natychmiast. Kobieta w progu też. „Aha”, mówi bez gniewu. „Czyli to znowu ktoś z papierem”. Robi się przezroczysta, najpierw swetry, potem włosy, na końcu dłoń, którą wyciągnęła do Dracona.",
+       "result": "Wyjmujesz protokół i Lucjusz zamyka usta. Kobieta w progu też już rozumie. „Aha”, mówi bez gniewu. „Znowu ktoś z papierem”. Wyciąga rękę do Dracona i on rzuca się naprzód, wchodzi do wody po kolana, ale chwyta tylko powietrze. Wysepki nie ma. Stoi tak jeszcze, kiedy Lucjusz i Ty jesteście już z powrotem na brzegu.",
        "next": "end:leash",
        "need": {
         "flagsAll": [

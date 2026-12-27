@@ -698,7 +698,7 @@
       {
        "title": "„I co mu pani odpowiedziała?”",
        "desc": "Usiądź na progu",
-       "result": "„Zapytałam, czy jego matka też robiła na drutach”, mówi Letycja. „Zamilkł. Tego chyba nie miał przygotowanego. A potem powiedziałam, że w czwartek mam gości i że lampa zostaje”. Ręce wciąż jej się trzęsą. Draco siada obok niej na progu i bez słowa bierze od niej kłębek, żeby miała czym je zająć.",
+       "result": "„Zapytałam, czy jego matka też robiła na drutach”, mówi ona. „Zamilkł. Tego chyba nie miał przygotowanego. A potem powiedziałam, że w czwartek mam gości i że lampa zostaje”. Ręce wciąż jej się trzęsą. Draco siada obok niej na progu i bez słowa bierze od niej kłębek, żeby miała czym je zająć.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -727,7 +727,7 @@
      "id": "s2",
      "location": "lake",
      "title": "Szalik na czerwiec",
-     "text": "Za kwadrans będzie jasno. Na stole leży szalik, zielony i bardzo długi. „Sto dziewięć łokci”, mówi Letycja. „Kiedy mnie wypalono, zaczęłam go robić dla brata. Myślałam, że gdy skończę, przyjdzie”. Dotyka brzegu. „Lucjusz nie przyszedł, więc nie kończyłam. A teraz myślę, że w czerwcu będzie Wam zimno. Od nich zawsze ciągnie zimnem”. Podnosi druty. „Skrócić czy robić dalej?”",
+     "text": "Za kwadrans będzie jasno. Na stole leży szalik, zielony i bardzo długi. „Sto dziewięć łokci”, mówi ciotka. „Kiedy mnie wypalono, zaczęłam go robić dla brata. Miał być gotowy, kiedy po mnie przyjdzie. Długo nie przychodził, więc robiłam dalej”. Dotyka brzegu. „A teraz myślę, że w czerwcu będzie Wam zimno. Od tamtego zawsze ciągnie zimnem”. Podnosi druty. „Skrócić czy robić dalej?”",
      "choices": [
       {
        "title": "„Dalej robić”",
@@ -744,7 +744,7 @@
       {
        "title": "„Proszę przypłynąć razem z nim”",
        "desc": "Szalik i osoba w środku",
-       "result": "„Do ludzi?”, pyta i dotyka włosów. Nie widziało jej naraz więcej niż czworo ludzi, odkąd ją wypalono. „A jeśli ktoś powie moje nazwisko głośno?”. „To odpowiem ja”, mówi Draco. „Mam takie samo”. Letycja liczy dni na palcach i wychodzi jej, że lampa zapali się akurat w noc czerwcową. „W takim razie nie mam wymówki”.",
+       "result": "„Do ludzi?”, pyta i dotyka włosów. Odkąd ją wypalono, nie widziało jej naraz więcej niż kilka osób. „A jeśli ktoś zapyta, czyja jestem?”. „To odpowiem ja”, mówi Draco. „Moja”. Ciotka liczy dni na palcach i wychodzi jej, że lampa zapali się akurat w noc czerwcową. „W takim razie nie mam wymówki”.",
        "next": "end:boat",
        "effects": {
         "moral": {
@@ -760,7 +760,7 @@
     {
      "id": "long",
      "title": "Sto dziewięć łokci i dalej",
-     "text": "W grudniu szalik nie mieści się już w domku i wychodzi przez okno na pomost. Na samym początku, od strony, której nikt nie ogląda, widać dwie wyszyte litery: L i L. Druga jest świeższa. Draco udaje, że nie wie, kto przysłał nitkę.",
+     "text": "W grudniu szalik nie mieści się już w domku i wychodzi przez okno na pomost. W jednym miejscu ścieg jest krzywy i ma inny odcień zieleni. Ktoś dorobił ten kawałek niewprawną ręką. Zgredek poznał włóczkę z domu Malfoyów. Draco udaje, że nic o tym nie wie.",
      "effects": {
       "points": 1,
       "rel": {
@@ -773,7 +773,7 @@
     {
      "id": "boat",
      "title": "Akurat wypada",
-     "text": "Przy drzwiach stoi spakowana walizka: trzy swetry, lampa i słoik konfitur. Letycja codziennie ją przestawia i codziennie wraca do niej wzrokiem. Nie rozpakowała jej ani razu. Draco mówi, że to z ich strony rodziny rzadkość.",
+     "text": "Przy drzwiach stoi spakowana walizka: trzy swetry, lampa i słoik konfitur. Ciotka codziennie ją przestawia i codziennie wraca do niej wzrokiem. Nie rozpakowała jej ani razu. Draco mówi, że w ich rodzinie to rzadkość.",
      "effects": {
       "points": 1,
       "rel": {
