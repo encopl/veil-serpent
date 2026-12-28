@@ -18,7 +18,7 @@ const hero=(at=0,fate:string='name')=>{const p=sixth(fresh(),at);p.flags.push('c
 /** Cały tekst roku, razem z wyprawami. */
 const TEXT=[...NEW.flatMap(q=>[q.summary,...q.steps.flatMap(s=>[s.text,...(s.variants??[]).map(v=>v.text),...s.choices.flatMap(c=>[c.title,c.desc,c.result])]),...q.endings.map(e=>e.text)]),...trips.flatMap(t=>[...t.beats.flatMap(b=>[b.text,...Object.values(b.asides),...b.choices.flatMap(c=>[c.title,c.desc,c.result])]),...Object.values(t.endings).map(e=>e.text)])];
 /** Słowa skierowane w cytatach do Snape’a, Rhysa i Hermiony. */
-const TO_OTHERS:string[]=['Zestarzałeś','powiedziałeś','Miałaś'];
+const TO_OTHERS:string[]=['Zestarzałeś','powiedziałeś','Miałaś','zgubiłeś'];
 const refs=(c:Condition|undefined):string[]=>!c?[]:[...(c.quest?[c.quest.id]:[]),...(c.any??[]).flatMap(refs)];
 describe('1.4 fabuła szóstego roku: zakres',()=>{
  it('dwa rozdziały, czternaście questów i cztery wyprawy w różnych miesiącach',()=>{const plot=(q:{id:string})=>!/^y\d-(way|house)-/.test(q.id);expect(NEW.filter(plot)).toHaveLength(16);expect(side.filter(plot)).toHaveLength(14);expect(trips).toHaveLength(4);expect(new Set(trips.map(t=>t.month)).size).toBe(4);expect(new Set(side.map(q=>q.start.monthFrom??0)).size).toBeGreaterThanOrEqual(7)});

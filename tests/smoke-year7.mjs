@@ -12,7 +12,7 @@ await page.locator('input[type=file]').setInputFiles(new URL('./fixtures/save-1.
 await button(/Zakończ rok i jedź do domu/).click();await page.getByText('kopię postaci z końca szóstego roku',{exact:false}).scrollIntoViewIfNeeded();await shot('leave');await button(/Wsiądź do pociągu/).click();
 await page.getByText('WAKACJE · 1/3').waitFor();await shot('summer-1');await page.locator('.choice').first().click();
 // Zamknięcie gry w środku wakacji: ta sama scena i kopia z końca szóstego roku na liście.
-await page.getByText('WAKACJE · 2/3').waitFor();await page.getByText('Zapisano lokalnie').waitFor();await page.reload();await page.locator('.save').nth(1).waitFor();assert.equal(await page.getByText('kopia z końca roku').count(),1);await page.locator('.save > button',{hasNotText:'kopia'}).first().click();
+await page.getByText('WAKACJE · 2/3').waitFor();await page.getByText('Zapisano lokalnie').waitFor();await page.reload();await page.getByText('Kopie z końca roku (1)').click();await page.locator('.save').nth(1).waitFor();assert.equal(await page.getByText('kopia z końca roku').count(),1);await page.locator('.save > button',{hasNotText:'kopia'}).first().click();
 await page.getByText('WAKACJE · 2/3').waitFor();await page.locator('.aside img').waitFor();await shot('summer-2');await page.locator('.choice').nth(1).click();await page.getByText('WAKACJE · 3/3').waitFor();await shot('summer-3');await page.locator('.choice').nth(2).click();
 await page.getByText('Zaczynasz siódmy rok',{exact:false}).waitFor();await page.getByText('Rozdział XIII · Kto gasi świece').waitFor();await shot('return');await button('Rozumiem').click();
 // Pierwsze wydarzenie roku i panel dziedzictwa.
@@ -24,7 +24,7 @@ await page.getByRole('button',{name:'Otwórz plan szkolny'}).click();await page.
 await page.getByRole('tab',{name:'Egzaminy'}).click();for(const y of ['pierwszego','drugiego','trzeciego','czwartego','piątego','szóstego'])await page.getByText('Świadectwo '+y+' roku').click();await page.getByText('Świadectwo szóstego roku').scrollIntoViewIfNeeded();await shot('certificates');
 await tab('Magia');await page.getByRole('tab',{name:'Wszystkie'}).click();const row=page.locator('.spell',{hasText:'Baubillious'}).first();await row.locator('.spell-toggle').click();await row.getByText('Siódmy rok.',{exact:false}).first().scrollIntoViewIfNeeded();await shot('baubillious');
 // Kopia z końca szóstego roku pozostaje osobną, grywalną postacią.
-await page.reload();await page.locator('.save > button',{hasText:'kopia'}).click();await page.getByText('Kufry stoją już w holu').waitFor();
+await page.reload();await page.getByText('Kopie z końca roku (1)').click();await page.locator('.save > button',{hasText:'kopia'}).click();await page.getByText('Kufry stoją już w holu').waitFor();
 // Finał: walka przerwana zamknięciem gry, a potem dokończona, i kronika złożona z wyborów.
 await page.reload();await page.locator('input[type=file]').setInputFiles(new URL('./fixtures/save-1.5.0-finale.json',import.meta.url).pathname);
 const last=page.locator('.quest',{hasText:'Noc siedmiu lat'}).first();await last.waitFor();if(!await last.getByRole('button',{name:/Podnieś różdżkę/}).isVisible())await last.locator('summary').click();await last.scrollIntoViewIfNeeded();await shot('finale');await last.getByRole('button',{name:/Podnieś różdżkę/}).click();

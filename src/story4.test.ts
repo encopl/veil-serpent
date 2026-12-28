@@ -18,7 +18,7 @@ const hero=(at=0,fate:string='hour')=>{const p=fourth(fresh(),at);p.flags.push('
 /** Cały tekst roku, razem z wyprawami. */
 const TEXT=[...NEW.flatMap(q=>[q.summary,...q.steps.flatMap(s=>[s.text,...(s.variants??[]).map(v=>v.text),...s.choices.flatMap(c=>[c.title,c.desc,c.result])]),...q.endings.map(e=>e.text)]),...trips.flatMap(t=>[...t.beats.flatMap(b=>[b.text,...Object.values(b.asides),...b.choices.flatMap(c=>[c.title,c.desc,c.result])]),...Object.values(t.endings).map(e=>e.text)])];
 /** Słowa skierowane w cytatach do Osmunda, Dracona, Cedrika i Hany. */
-const TO_OTHERS=['Jadłeś','jadłeś','Pomyliłeś','patrzyłaś'];
+const TO_OTHERS=['Jadłeś','jadłeś','Pomyliłeś','patrzyłaś','głaskałeś','zeskrobałaś','uczyłeś','zgubiłeś'];
 const refs=(c:Condition|undefined):string[]=>!c?[]:[...(c.quest?[c.quest.id]:[]),...(c.any??[]).flatMap(refs)];
 describe('1.2 fabuła czwartego roku: zakres',()=>{
  it('dwa rozdziały, czternaście questów i cztery wyprawy w różnych miesiącach',()=>{const plot=(q:{id:string})=>!/^y\d-(way|house)-/.test(q.id);expect(NEW.filter(plot)).toHaveLength(16);expect(side.filter(plot)).toHaveLength(14);expect(trips).toHaveLength(4);expect(new Set(trips.map(t=>t.month)).size).toBe(4);expect(new Set(side.map(q=>q.start.monthFrom??0)).size).toBeGreaterThanOrEqual(7)});
