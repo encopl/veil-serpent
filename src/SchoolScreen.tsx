@@ -8,6 +8,7 @@ import {DegreePanel,DegreesHere,ExamActivity,FinalActivity,Focus,TheoryReview} f
 import {ErrandActivity,RepeatActions,RepeatActivity,SpellActivity} from './PracticeScreen';
 import {FINALS,cupShare,cupTable} from './cup';
 import {MentorList,SceneList} from './TermScreen';
+import {QuidditchPlan,QuidditchTable} from './QuidditchScreen';
 import {QuestList} from './QuestScreen';
 import {schoolStatus} from './school';
 import type {Player} from './engine';
@@ -49,7 +50,7 @@ export function SchoolScreen({p,run,go}:Props){
    {now&&!programBlocked(p,now)&&<><Action p={p} run={run} action={'school:lesson:'+now} title={'Weź udział: '+SUBJECTS[now].name} desc={lessonsIn(yearOf(p),now)[s.subjects[now].lessons].title+' · 1 pora dnia'}/>{p.stage>=1&&goTo(SUBJECTS[now].location)}</>}
    <Action p={p} run={run} action="school:wait" title="Poczekaj" desc="Mija 1 pora dnia, bez odpoczynku i nagród"/>
    {!inSecondTerm(p)&&blocked(p,'school:wait:term')===null&&<Action p={p} run={run} action="school:wait:term" title="Przejdź do drugiego semestru" desc="Czas płynie do lutego, bez nagród i odpoczynku"/>}
-   <SceneList p={p} go={go}/><QuestList p={p} go={go}/>
+   <QuidditchPlan p={p} run={run} go={go}/><SceneList p={p} go={go}/><QuestList p={p} go={go}/>
    <h3>Najbliższe terminy</h3>
    {SUBJECT_IDS.filter(id=>!programBlocked(p,id)&&nextLessonTime(p.time,id)!==p.time).sort((a,b)=>nextLessonTime(p.time,a)-nextLessonTime(p.time,b)).slice(0,3).map(id=>{const t=nextLessonTime(p.time,id);return <Action key={id} p={p} run={run} action={'school:wait:'+id} title={SUBJECTS[id].name+' · '+slotLabel(t)} desc={'Poczekaj do zajęć · '+periodsLabel(t-p.time)}/>})}
    {exam!==p.time&&<Action p={p} run={run} action="school:wait:exam" title={'Sesja egzaminów · '+slotLabel(exam)} desc={'Poczekaj do sesji · '+periodsLabel(exam-p.time)}/>}
@@ -72,7 +73,7 @@ export function SchoolScreen({p,run,go}:Props){
  const cup=()=>{const rows=cupTable(p),own=schoolStatus(p).housePoints,most=Math.max(1,...rows.map(r=>r.total));return <><p>{s.cup?'Puchar Domów rozstrzygnięty. '+(s.cup.won?'Twój dom zwyciężył!':'Tym razem zwyciężył inny dom.'):'Tabela zmienia się z każdym dniem fabularnym. Rozstrzygnięcie nastąpi po czerwcu, w dniu '+(YEAR/DAY+1)+'.'}</p>
   {rows.map(r=><div className={'cup-row '+(r.house===p.house?'own':'')} key={r.house}><span>{r.place}.</span><div><b style={{color:HOUSES[r.house].color}}>{HOUSES[r.house].symbol} {HOUSES[r.house].name}</b><div className="track"><i style={{width:Math.max(0,100*r.total/most)+'%',background:HOUSES[r.house].color}}/></div>{r.house===p.house&&<small>Inni uczniowie {r.others} · Ty {r.player>0?'+':''}{r.player}</small>}</div><b>{r.total}</b></div>)}
   <div className="school-metrics"><div><small>Twój osobisty wkład</small><b>{own}</b></div><div><small>Lekcje</small><b>{schoolStatus(p).lessons}/{TOTAL_LESSONS+(year===1?3:0)}</b></div></div>
-  <p className="muted">Osobisty wkład to punkty za Twoje decyzje, lekcje i egzaminy. Wynik domu to Twój wkład oraz punkty innych uczniów. Wszystkie domy zdobywają je według tych samych zasad. Do Pucharu liczy się w całości pierwsze 40 Twoich punktów, następne 60 w połowie, a reszta w jednej piątej: teraz {cupShare(own)}. W drugim semestrze sobotnie zawody są warte {FINALS} punktów.</p></>};
+  <p className="muted">Osobisty wkład to punkty za Twoje decyzje, lekcje i egzaminy. Wynik domu to Twój wkład oraz punkty innych uczniów. Wszystkie domy zdobywają je według tych samych zasad. Do Pucharu liczy się w całości pierwsze 40 Twoich punktów, następne 60 w połowie, a reszta w jednej piątej: teraz {cupShare(own)}. W drugim semestrze sobotnie zawody są warte {FINALS} punktów.</p><QuidditchTable p={p}/></>};
  return <section><div className="eyebrow">ROK {ROMAN[year]} · {MONTHS[c.month].toUpperCase()}</div><h1>Szkoła</h1><div className="segments" role="tablist">{TABS.map(([k,l])=><button key={k} role="tab" aria-selected={view===k} className={view===k?'active':''} onClick={()=>setView(k)}>{l}</button>)}</div><SchoolReport report={s.report} run={run}/>{view==='plan'?plan():view==='subjects'?subjects():view==='exams'?exams():view==='cup'?cup():<MentorList p={p} run={run} go={go}/>}</section>;
 }
 function Bar({label,value,color}:{label:string;value:number;color:string}){return <div className="meter"><div><span>{label}</span><b>{value}/100</b></div><div className="track"><i style={{width:value+'%',background:color}}/></div></div>}

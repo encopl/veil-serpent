@@ -982,7 +982,7 @@
    "title": "Ostatni mecz Ginny",
    "size": "long",
    "giver": "ginny",
-   "summary": "Finał jest za miesiąc. Ginny ma drużynę, plan i kontuzjowanego szukającego. Harry zapomniał, że to on.",
+   "summary": "Mecz pożegnalny jest za miesiąc. Ginny ma drużynę, plan i kontuzjowanego szukającego. Harry zapomniał, że to on.",
    "start": {
     "year": 6,
     "stageMin": 1,
@@ -994,7 +994,7 @@
      "id": "s1",
      "location": "court",
      "title": "Nadgarstek",
-     "text": "Kwiecień. „Nic mi nie jest”, mówi Harry i podaje Ginny miotłę lewą ręką. Harry jest praworęczny. Ginny patrzy na miotłę, na rękę i na niego. „Kto chce to powiedzieć pierwszy?”, pyta. „Złamany?”, zgaduje Ron. „Pęknięty”, przyznaje się Harry. „Od wtorku. Finał jest za miesiąc. Zagram. Nikt nie musi wiedzieć”. Za jego plecami stoi pani Hooch i od pewnego czasu wie.",
+     "text": "Kwiecień. „Nic mi nie jest”, mówi Harry i podaje Ginny miotłę lewą ręką. Harry jest praworęczny. Ginny patrzy na miotłę, na rękę i na niego. „Kto chce to powiedzieć pierwszy?”, pyta. „Złamany?”, zgaduje Ron. „Pęknięty”, przyznaje się Harry. „Od wtorku. Mecz pożegnalny jest za miesiąc. Zagram. Nikt nie musi wiedzieć”. Za jego plecami stoi pani Hooch i od pewnego czasu wie.",
      "variants": [
       {
        "when": {
@@ -1098,7 +1098,7 @@
       },
       {
        "title": "Zróbcie z tego zabawę z kurtkami",
-       "desc": "Bez słowa „finał”",
+       "desc": "Bez słowa „ostatni”",
        "result": "Zabawa nazywa się „Gdzie jest mucha”. Posy wygrywa z każdym, z Harrym też, nawet kiedy Harry się stara. Zwłaszcza kiedy się stara. Po trzecim dniu pyta podejrzliwie: „To nie jest chyba zabawa, prawda?”. Nikt nie ma sumienia skłamać.",
        "next": "s3",
        "effects": {
@@ -1112,7 +1112,7 @@
     {
      "id": "s3",
      "location": "court",
-     "title": "Noc przed finałem",
+     "title": "Noc przed meczem",
      "monthFrom": 8,
      "text": "Maj. O północy na schodach siedzi cała siódemka, bo nikt nie śpi. Posy trzyma miotłę po Harrym, za dużą o dwa numery. „A jak nie złapię?”, pyta. Zapada cisza. Wszyscy szukają mądrego zdania, a mądre zdania o północy chowają się bardzo dobrze. Ginny patrzy na Ciebie. Kapitanowi też czasem brakuje słów.",
      "choices": [
@@ -1146,7 +1146,7 @@
     {
      "id": "s4",
      "location": "court",
-     "title": "Finał",
+     "title": "Mecz pożegnalny",
      "monthFrom": 8,
      "text": "Trybuny ryczą. Jest sto trzydzieści do stu trzydziestu, a nad boiskiem rośnie coś, co wcale nie jest burzą. Ktoś z drugiej trybuny wypuścił czarną chmurę z puszki. Zniczu nie widać, Posy też już prawie nie. Pani Hooch ma gwizdek w ustach i liczy sekundy. W środku tego wszystkiego mała postać na za dużej miotle zaczyna schodzić zbyt stromo.",
      "choices": [
@@ -1239,7 +1239,7 @@
     {
      "id": "flight",
      "title": "Wszyscy widzieli lot",
-     "text": "Puchar stoi w gablocie, a obok niego za duża miotła i czapka z dwoma śladami po skrzydełkach. Ginny trzyma w kieszeni kartkę od Harpii: „Za rok. I kto to był na końcu?”. Odpisała: „Za sześć lat. Proszę czekać”.",
+     "text": "Pamiątkowa piłka stoi w gablocie, a obok niej za duża miotła i czapka z dwoma śladami po skrzydełkach. Ginny trzyma w kieszeni kartkę od Harpii: „Za rok. I kto to był na końcu?”. Odpisała: „Za sześć lat. Proszę czekać”.",
      "effects": {
       "points": 3,
       "rel": {
