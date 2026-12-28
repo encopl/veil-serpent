@@ -1,3 +1,4 @@
+import {play,setSound} from './sound';
 import React,{useEffect,useState} from 'react';
 import type {Player} from './engine';
 import {exportAll,keepSaves} from './storage';
@@ -19,6 +20,7 @@ export function SettingsScreen({slots,set,change,back,load,version}:{slots:reado
  const [kept,setKept]=useState<boolean|null>(null),[done,setDone]=useState('');useEffect(()=>{void keepSaves().then(setKept)},[]);
  return <main className="create settings"><button className="back" onClick={back}>‹ Wstecz</button><h1>Ustawienia</h1><UpdateNotice/>
   <h2>Wygląd</h2><p className="label" id="text-size">Wielkość tekstu</p><div className="segments three" role="radiogroup" aria-labelledby="text-size">{(Object.keys(TEXT_SIZES) as TextSize[]).map(k=><button key={k} role="radio" aria-checked={set.text===k} className={set.text===k?'active':''} onClick={()=>change({...set,text:k})}>{TEXT_SIZES[k]}</button>)}</div>
+  <Switch on={set.sound} set={sound=>{change({...set,sound});if(sound){setSound(true);play(['charm'])}}} title="Dźwięk" text="Ciche efekty i tło trzech miejsc. Bez muzyki. Działa bez internetu."/>
   <Switch on={set.calm} set={calm=>change({...set,calm})} title="Bez animacji" text="Wyłącza przejścia i ruch. Ustawienie telefonu działa niezależnie."/>
   {slots.length>1&&<Switch on={set.marks} set={marks=>change({...set,marks})} title="Pokazuj wybory innych postaci" text="Mały dopisek przy decyzji, którą inna Twoja postać już podjęła."/>}
   <h2>Kopia zapasowa</h2><p className="muted">Postacie: {slots.length}. {kept===true?'Urządzenie obiecało nie usuwać zapisów, gdy zabraknie miejsca.':kept===false?'Urządzenie może usunąć zapisy, gdy zabraknie miejsca. Dodaj grę do ekranu początkowego i co jakiś czas rób kopię.':'Ta przeglądarka nie mówi, czy zachowa zapisy. Rób kopię co jakiś czas.'}</p>
