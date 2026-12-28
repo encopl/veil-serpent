@@ -26,7 +26,7 @@ export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean
  history?:SpellId[];past?:Intent[];lastMove?:BattleAction;encounter?:string;
  /** Od 1.6.0. Na dawnych zasadach, bez `rules`, toczą się walki rozpoczęte wcześniej oraz walki ze Strażnikiem i z Voldemortem. */
  rules?:2;tally?:Tally;/** Sześć ostatnich ruchów gracza, od najnowszego. */trail?:BattleAction[];/** Ostatni ruch przeciwnika trafił. */landed?:boolean;
- /** Plan po zauważonym nawyku, przerwa przed następnym i liczba planów w tej walce. */plan?:Plan;wait?:number;learned?:number;/** Oddech przeciwnika. */breath?:number;/** Od 1.6.2, tylko z Voldemortem: kto przyszedł. */allies?:AllyId[]};
+ /** Plan po zauważonym nawyku, przerwa przed następnym i liczba planów w tej walce. */plan?:Plan;wait?:number;learned?:number;/** Oddech przeciwnika. */breath?:number;/** Od 1.6.2, tylko z Voldemortem: kto przyszedł. */allies?:AllyId[];/** Od 1.9.0: najwyższa cecha wspiera pozostałe. Walki rozpoczęte wcześniej kończą się bez tego, także z dawną energią. */lead?:true;/** Od 1.9.0: rywal z turnieju, z którym już raz przegrano. */known?:true};
 export const MOVES=['focus','dodge','step','tonic','menace','flee'] as const;
 export type BattleAction=SpellId|typeof MOVES[number];
 export const MAX_FOCUS=3,DODGE_COST=3;
@@ -43,10 +43,20 @@ const DARK:readonly EnemyId[]=['shadow','echo','voldemort'];
 /** Od 1.6.0 cecha powyżej progu wzmacnia czary o 40% punktu, więc i zdrowie przeciwnika po szóstym stopniu rośnie wolniej (dawniej stale 15%). */
 const KNEE=8,SLOPE=.4;
 export const growth=(t:number)=>1+.15*Math.min(t,6)+.05*Math.max(0,t-6);
+/** Od 1.9.0 siła ciosów rywala po dwudziestym stopniu rośnie wolniej: w latach VI i VII rozstrzyga plan, a nie jeden nieosłonięty cios. */
+export const pressure=(t:number)=>Math.floor(.7*Math.min(t,20)+.3*Math.max(0,t-20));
 export const effective=(v:number)=>v<=KNEE?v:Math.floor(KNEE+(v-KNEE)*SLOPE);
+/** Najwyższa cecha postaci zastępuje brakującą w 80%, żeby każda miała sens w walce, a nie tylko Kontrola. Specjalista i tak jest lepszy we własnych czarach. */
+export const LEAD=.8;
+export const leadOf=(p:Player)=>Math.max(...Object.values(p.attrs));
+/** Cechy widziane przez czary. Strażnik i Voldemort liczą je po dawnemu. */
+export function fightAttrs(p:Player,c:Combat):Player['attrs']{
+ if(c.rules!==2)return p.attrs;const least=c.lead?Math.floor(effective(leadOf(p))*LEAD):0;
+ return Object.fromEntries(Object.entries(p.attrs).map(([k,v])=>[k,Math.max(least,effective(v))])) as Player['attrs'];
+}
 export function beginCombat(q:Player,kind:EnemyId,encounter?:string){
  const old=BOSSES.includes(kind),e=ENEMIES[kind],ways=kind==='voldemort'?questRecord(q,'ch13')?.ending:undefined,base=kind==='shadow'&&q.flags.includes('reported')?30:e.hp,hp=Math.round(base*(old?1+.15*threat(q):growth(threat(q)))),first=hasInitiative(q,kind),ready=takeReady(q);
- q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'||ways==='council'?{carry:(ready==='vigor'?10:0)+(ways==='council'?12:0)}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))*(ways==='hunt'?.4:1)),power:Math.floor(threat(q)*.7),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],tally:{n:{}},...(old?{}:{rules:2 as const,trail:[]}),...(kind==='voldemort'?{allies:alliesOf(q)}:{}),...(encounter?{encounter}:{})};if(tires(q.combat))q.combat.breath=MAX_BREATH;
+ q.combat={hp,max:hp,turn:1,intent:e.first,guard:false,log:[e.opening],kind,once:[],foe:{},me:{},focus:(first?1:0)+(ready==='calm'?1:0),...(ready==='vigor'||ways==='council'?{carry:(ready==='vigor'?10:0)+(ways==='council'?12:0)}:{}),far:!!e.far,shell:Math.round((e.shell??0)*(1+.1*threat(q))*(ways==='hunt'?.4:1)),power:old?Math.floor(threat(q)*.7):pressure(threat(q)),seed:hash(q.name+q.time+kind+q.hp),hidden:!first&&!wears(q,'sneak'),history:[],past:[],tally:{n:{}},lead:true,...(old?{}:{rules:2 as const,trail:[]}),...(kind==='voldemort'?{allies:alliesOf(q)}:{}),...(encounter?{encounter}:{})};if(tires(q.combat))q.combat.breath=MAX_BREATH;
 }
 export function startCombat(p:Player,kind:EnemyId):Player{
  if(busy(p)||p.hp<1||!encounterEnemy(p,kind))return p;
@@ -176,7 +186,7 @@ function hurt(c:Combat,n:number){
  const floor=BOSSES.includes(c.kind)?(c.hp>step1(c)?step1(c):c.hp>step2(c)?step2(c):0):0;c.hp=clamp(c.hp-n,floor,c.max);
 }
 function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=>boolean,say:(t:string)=>void){
- const has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,at=c.rules===2?Object.fromEntries(Object.entries(q.attrs).map(([k,v])=>[k,effective(v)])) as Player['attrs']:q.attrs,need=focusNeed(q,a),thin=need>c.focus!;
+ const has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t),e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,once=c.once!,at=fightAttrs(q,c),need=focusNeed(q,a),thin=need>c.focus!;
  const cost=spellCost(q,a),missing=Math.max(0,cost-q.mana);q.mana=Math.max(0,q.mana-cost);if(missing){q.hp-=missing*2;say('Płacisz krwią: '+missing*2+' PŻ.')}
  if(has('synthesis')&&!once.includes('synthesis'))once.push('synthesis');
  const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,lord=c.kind==='voldemort'?sentinelPhase(c):-1,wait=expected(c,a),foreseen=adapted(c,a);if(q.spells[a]!==undefined)q.spells[a]=clamp(q.spells[a]+6,0,100);
@@ -309,7 +319,7 @@ export function validateCombat(x:unknown):x is Combat{
  if(!x||typeof x!=='object')return false;const c=x as Combat;
  return Object.hasOwn(ENEMIES,c.kind)&&(INTENTS as readonly string[]).includes(c.intent)&&[c.hp,c.max,c.turn].every(v=>int(v,0,1e6))&&Array.isArray(c.log)&&c.log.every(l=>typeof l==='string')
   &&opt(c.burn,0,3)&&opt(c.carry,0,1000)&&opt(c.dread,0,3)&&opt(c.hits,0,1e6)&&opt(c.focus,0,MAX_FOCUS)&&opt(c.shell,0,1000)&&opt(c.power,0,20)&&opt(c.seed,0,4294967295)&&opt(c.mends,0,1000)
-  &&bool(c.empowered)&&bool(c.far)&&bool(c.hidden)&&validateStatuses(c.foe)&&validateStatuses(c.me)&&list(c.once,20,()=>true)&&list(c.history,3,isSpell)&&list(c.past,3,v=>(INTENTS as readonly string[]).includes(v))
+  &&bool(c.known)&&bool(c.empowered)&&bool(c.far)&&bool(c.hidden)&&validateStatuses(c.foe)&&validateStatuses(c.me)&&list(c.once,20,()=>true)&&list(c.history,3,isSpell)&&list(c.past,3,v=>(INTENTS as readonly string[]).includes(v))
   &&(c.last===undefined||isSpell(c.last))&&(c.lastMove===undefined||isSpell(c.lastMove)||(MOVES as readonly string[]).includes(c.lastMove))&&(c.encounter===undefined||typeof c.encounter==='string')
-  &&(c.rules===undefined||c.rules===2)&&(c.tally===undefined||validateTally(c.tally))&&bool(c.landed)&&(c.plan===undefined||validatePlan(c.plan))&&opt(c.wait,0,9)&&opt(c.learned,0,1000)&&opt(c.breath,0,MAX_BREATH)&&list(c.allies,12,v=>(ALLY_IDS as readonly string[]).includes(v))&&list(c.trail,6,v=>isSpell(v)||(MOVES as readonly string[]).includes(v));
+  &&(c.rules===undefined||c.rules===2)&&(c.lead===undefined||c.lead===true)&&(c.tally===undefined||validateTally(c.tally))&&bool(c.landed)&&(c.plan===undefined||validatePlan(c.plan))&&opt(c.wait,0,9)&&opt(c.learned,0,1000)&&opt(c.breath,0,MAX_BREATH)&&list(c.allies,12,v=>(ALLY_IDS as readonly string[]).includes(v))&&list(c.trail,6,v=>isSpell(v)||(MOVES as readonly string[]).includes(v));
 }
