@@ -3,6 +3,7 @@
  * Los zależy od postaci, roku, meczu i akcji, więc wczytanie zapisu niczego nie zmienia. Liczby pochodzą z `scripts/quidditch-proto.mjs`,
  * a gotowe zasady sprawdza `scripts/quidditch-sim.mjs`. Quidditch nie daje punktów rozwoju ani Potęgi i nikt nie musi w niego grać.
  */
+import {hasPerk} from './way';
 import {HOUSES,type House} from './data';
 import {DAY,WEEK,periodsLabel} from './calendar';
 import {ensureSchool} from './education';
@@ -198,7 +199,7 @@ export function quidditchAct(q:Player,action:string):boolean{
   s.role=role;lines.push('Masz miejsce w drużynie: '+roleName(role).toLowerCase()+'. '+(role==='reserve'?'Zagrasz w lutym, a pozostałe mecze obejrzysz z ławki.':POSITIONS[role].job));report('Nabór do drużyny',...lines);note(q,'Quidditch: '+roleName(role).toLowerCase()+', drużyna '+HOUSES[q.house].name+'.');xp(q,6);step(q);return true}
  case 'train':{
   const next=nextOwn(q)!;s.trained.push(Math.floor(yearTime(q)/WEEK));
-  if(a==='drill'){const before=s.team;s.team=Math.min(TEAM_MAX,s.team+2);const mate=pick(q,'trening|'+s.trained.length,teamOf(q.house,yearOf(q),s.role==='reserve'?undefined:s.role!));report('Trening',mate.name+' leci obok Ciebie przez całą godzinę. '+mate.who,'Zgranie +'+(s.team-before)+'.')}
+  if(a==='drill'){const before=s.team;s.team=Math.min(TEAM_MAX,s.team+(hasPerk(q,'team')?3:2));const mate=pick(q,'trening|'+s.trained.length,teamOf(q.house,yearOf(q),s.role==='reserve'?undefined:s.role!));report('Trening',mate.name+' leci obok Ciebie przez całą godzinę. '+mate.who,'Zgranie +'+(s.team-before)+'.')}
   else{s.scouted=next.game;const h=fixtureOf(q,next.game).away;report('Notatki o rywalach','Godzina na pustej trybunie, lornetka i termos. '+HOUSES[h].name+': '+STYLES[h].name.toLowerCase()+'. '+STYLES[h].desc,'W najbliższym meczu prawie zawsze rozpoznasz ich ustawienie.')}
   step(q);return true}
  case 'match':{const f=gameNow(q)!;r.match={game:f.game,us:0,them:0,ini:0,st:STAMINA,last:-1,turn:0,line:'Pani Hooch wypuszcza piłki. '+HOUSES[f.away].name+': '+STYLES[f.away].name.toLowerCase()+'. '+STYLES[f.away].desc,hits:0};if(q.school)q.school.report=null;return true}

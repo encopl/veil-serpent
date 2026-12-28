@@ -1,4 +1,5 @@
 /** Silnik questów z pakietów `content/quests`. Treść jest danymi, a ten moduł jako jedyny zmienia stan questa. */
+import {fieldCost,wayOf} from './way';
 import {ATTRS,LOCATIONS,MORALS,SPELLS,type Attribute,type House,type Location,type Moral,type SpellId} from './data';
 import {DAY,MONTHS} from './calendar';
 import {monthOpen,yearOf} from './year';
@@ -20,7 +21,7 @@ import type {TripId} from './trips';
 /** Rozwój postaci: gracz widzi te progi, dlatego niespełniona opcja jest pokazana razem z powodem. */
 export type Growth={/** Od 1.5.0: suma wyborów z siedmiu lat, liczona w legacy.ts. */legacy?:Legacy;attr?:Partial<Record<Attribute,number>>;levelMin?:number;lessons?:Partial<Record<SubjectId,number>>;knowledge?:Partial<Record<SubjectId,number>>;practice?:Partial<Record<SubjectId,number>>;/** Wymaga znajomości czaru, także przy progu 0. */mastery?:Partial<Record<SpellId,number>>;talent?:TalentId;affinity?:Partial<Record<SpecId,number>>;mentorTrust?:Partial<Record<MentorId,number>>};
 /** Wszystkie pola naraz (AND). Alternatywy zapisuje `any`. */
-export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;/** Rok, do którego należy `monthFrom`, a w `start` także cały quest. Brak oznacza pierwszy. */year?:2|3|4|5|6|7;monthFrom?:number;suspicionMin?:number;house?:readonly House[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};/** Pamiątka: wyjazd zakończony w ten sposób. */trip?:{id:string;end:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Od 1.6.2: ta osoba pamięta Ci krzywdę, której jeszcze nie naprawiono. */hurt?:AllyId;any?:readonly Condition[]};
+export type Condition=Growth&{moral?:Partial<Record<Moral,number>>;flagsNone?:readonly string[];stageMin?:number;/** Rok, do którego należy `monthFrom`, a w `start` także cały quest. Brak oznacza pierwszy. */year?:2|3|4|5|6|7;monthFrom?:number;suspicionMin?:number;house?:readonly House[];/** Od 1.9.0: główna droga. */way?:readonly SpecId[];flagsAll?:readonly string[];flagsAny?:readonly string[];quest?:{id:string;ending:string};/** Pamiątka: wyjazd zakończony w ten sposób. */trip?:{id:string;end:string};rel?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Najwyżej tyle: chłód albo brak zaufania. */relMax?:Partial<Record<Acquaintance,Partial<Relation>>>;/** Od 1.6.2: ta osoba pamięta Ci krzywdę, której jeszcze nie naprawiono. */hurt?:AllyId;any?:readonly Condition[]};
 export type QuestEffects={flags?:readonly string[];points?:number;moral?:Partial<Record<Moral,number>>;rel?:Partial<Record<Acquaintance,Partial<Relation>>>;mentor?:Partial<Record<MentorId,number>>;/** Od 1.0.0: ślad na różdżce. Nikt go nie zauważa od razu. */trace?:number};
 export type QuestChoice={title:string;desc:string;result:string;next?:string;fight?:{enemy:EnemyId;win:string;lose:string};need?:Condition;spell?:SpellId;/** Od 0.8.0: zużywa jedną porcję. */potion?:PotionId;effects?:QuestEffects};
 export type QuestStep={id:string;location:Location;title:string;/** Od 1.0.0: miesiąc roku questa, w którym scena się zaczyna. */monthFrom?:number;/** Od 1.6.2: ile dni musi minąć od poprzedniej sceny. */wait?:number;text:string;variants?:readonly {when:Condition;text:string}[];choices:readonly QuestChoice[]};
@@ -63,7 +64,7 @@ export function strengths(p:Player,c:Condition|undefined):string[]{
 /** Warunki fabularne: przeszłość, charakter i relacje. O ich niespełnieniu gracz się nie dowiaduje. */
 function storyMet(p:Player,c:Condition):boolean{
  return (c.stageMin===undefined||p.stage>=c.stageMin)&&(!c.year||yearOf(p)>=c.year)&&(c.monthFrom===undefined||monthOpen(p,c.monthFrom,c.year))&&(c.suspicionMin===undefined||darkOf(p).suspicion>=c.suspicionMin)
-  &&(!c.house||c.house.includes(p.house))&&(!c.flagsAll||c.flagsAll.every(f=>p.flags.includes(f)))&&(!c.flagsAny||c.flagsAny.some(f=>p.flags.includes(f)))
+  &&(!c.house||c.house.includes(p.house))&&(!c.way||(!!wayOf(p)&&c.way.includes(wayOf(p)!)))&&(!c.flagsAll||c.flagsAll.every(f=>p.flags.includes(f)))&&(!c.flagsAny||c.flagsAny.some(f=>p.flags.includes(f)))
   &&(!c.flagsNone||!c.flagsNone.some(f=>p.flags.includes(f)))&&each(c.moral).every(([k,n])=>p.morals[k]>=n)
   &&(!c.quest||questRecord(p,c.quest.id)?.ending===c.quest.ending)
   &&(!c.hurt||mendable(p,c.hurt))&&(!c.trip||p.travel?.done[c.trip.id as TripId]?.end===c.trip.end)
@@ -110,7 +111,7 @@ export function questBlocked(p:Player,action:string):string|null{
  const later=sceneLater(p,s);if(later)return later;
  if(p.location!==s.location)return 'Udaj się: '+LOCATIONS[s.location].name+'.';
  const gap=whyNot(p,c.need);if(gap)return 'Wymaga: '+String(gap)+'.';
- if(c.spell){if(p.spells[c.spell]===undefined)return 'Nie znasz zaklęcia '+SPELLS[c.spell].name+'.';if(p.mana<SPELLS[c.spell].cost)return 'Za mało energii: '+SPELLS[c.spell].name+' wymaga '+SPELLS[c.spell].cost+' EM, masz '+p.mana+'.'}
+ if(c.spell){if(p.spells[c.spell]===undefined)return 'Nie znasz zaklęcia '+SPELLS[c.spell].name+'.';if(p.mana<fieldCost(p,c.spell))return 'Za mało energii: '+SPELLS[c.spell].name+' wymaga '+fieldCost(p,c.spell)+' EM, masz '+p.mana+'.'}
  if(c.potion&&!potionCount(p,c.potion))return 'Nie masz: '+POTIONS[c.potion].name+'.';
  if(c.fight){if(p.hp<1)return 'Najpierw odpocznij.';if(ENEMIES[c.fight.enemy].tier>1&&!armed(p))return 'Najpierw poznaj zaklęcie, które rani.'}
  return null;
@@ -141,7 +142,7 @@ export function questAct(q:Player,action:string):boolean{
  if(questBlocked(q,action)!==null)return false;const {q:quest,s,c,n}=parse(action);if(!quest||!s||!c)return false;
  const r=(q.quests??={})[quest.id]??={step:s.id,choices:[],started:today(q),day:today(q)};
  r.choices.push(s.id+':'+n);
- if(c.spell){q.mana-=SPELLS[c.spell].cost;q.spells[c.spell]=clamp((q.spells[c.spell]??0)+10,0,100)}
+ if(c.spell){q.mana-=fieldCost(q,c.spell);q.spells[c.spell]=clamp((q.spells[c.spell]??0)+10,0,100)}
  if(c.potion)addPotion(q,c.potion,-1);
  const gains=apply(q,quest.id,c.effects);
  if(c.fight){r.step=s.id;beginCombat(q,c.fight.enemy,action);q.combat!.log.unshift(c.result);return true}

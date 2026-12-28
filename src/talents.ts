@@ -1,4 +1,5 @@
 import {affinity,earnedPoints,SPECIALIZATIONS,TIERS,type SpecId} from './specializations';
+import {SKILL_COST,takeSkill,takeWay,validWay,wayBlocked,type SkillId,type WayRecord} from './way';
 import {SPELLS,type SpellId} from './data';
 import {clamp,flag,maxHP,note,step,xp,type Player} from './engine';
 /** Identyfikatory talentów trafiają do zapisów. Nie zmieniaj ich znaczenia. */
@@ -37,13 +38,20 @@ export const TALENTS:Record<TalentId,Talent>={
  menace:{spec:'dark',tier:0,name:'Zastraszenie',desc:'Raz na starcie możesz zastraszyć przeciwnika: jego przygotowany atak przepada. Rośnie okrucieństwo.'},
  'blood-price':{spec:'dark',tier:1,name:'Cena krwi',desc:'Gdy brakuje Ci energii na zaklęcie, każdy brakujący punkt płacisz 2 PŻ.'},
  drain:{spec:'dark',tier:2,name:'Wyssanie sił',desc:'Zaklęcia ofensywne przywracają Ci jedną czwartą zadanych obrażeń.',excludes:'covered-tracks'},
- 'covered-tracks':{spec:'dark',tier:2,name:'Zatarte ślady',desc:'Rzucenie Crucio nie obniża natychmiast zaufania Lupina. Późniejsze wykrycie nadal jest możliwe.',excludes:'drain'},
+ 'covered-tracks':{spec:'dark',tier:2,name:'Zatarte ślady',desc:'Każda zakazana czynność zostawia na różdżce o połowę słabszy ślad. Późniejsze wykrycie nadal jest możliwe.',excludes:'drain'},
  dread:{spec:'dark',tier:3,name:'Groza',desc:'Po Zastraszeniu przeciwnik przez trzy tury zadaje połowę obrażeń.'}
 };
 export const treeOf=(spec:SpecId)=>TALENT_IDS.filter(t=>TALENTS[t].spec===spec);
 export const talentsOf=(p:Player)=>p.path?.talents??[];
 export const hasTalent=(p:Player,id:TalentId)=>talentsOf(p).includes(id);
-export const spentPoints=(p:Player)=>talentsOf(p).reduce((n,t)=>n+COST[TALENTS[t].tier],0);
+export const spentPoints=(p:Player)=>talentsOf(p).reduce((n,t)=>n+COST[TALENTS[t].tier],0)+(p.path?.skills?.length??0)*SKILL_COST;
+/** Od 1.9.0: Mistrzem jest się w jednej drodze, a Znawcą w głównej i jednej drugiej. Talenty poznane wcześniej zostają. */
+export function tierLimit(p:Player,id:TalentId):string|null{
+ const {spec,tier}=TALENTS[id],way=p.path?.way,owners=(n:number)=>new Set(talentsOf(p).filter(t=>TALENTS[t].tier===n).map(t=>TALENTS[t].spec));
+ if(tier===3)return way?way===spec?null:'Talent Mistrza tylko w głównej drodze: '+SPECIALIZATIONS[way].name+'.':owners(3).size?'Jeden talent Mistrza, dopóki nie wybierzesz głównej drogi.':null;
+ if(tier===2&&spec!==way&&!owners(2).has(spec)&&[...owners(2)].filter(s=>s!==way).length>=(way?1:2))return way?'Talent Znawcy tylko w głównej drodze i jednej drugiej.':'Talenty Znawcy najwyżej w dwóch drogach.';
+ return null;
+}
 export const freePoints=(p:Player)=>earnedPoints(p)-spentPoints(p);
 export const RESET_COINS=10;
 const isTalent=(x:string):x is TalentId=>(TALENT_IDS as readonly string[]).includes(x);
@@ -57,8 +65,10 @@ export function pathBlocked(p:Player,action:string):string|null{
   if(t.excludes&&hasTalent(p,t.excludes))return 'Wyklucza się z talentem: '+TALENTS[t.excludes].name+'.';
   if(affinity(p,t.spec)<TIERS[t.tier].need)return 'Wymaga biegłości '+TIERS[t.tier].need+' ('+SPECIALIZATIONS[t.spec].name+').';
   if(t.tier>0&&!treeOf(t.spec).some(x=>TALENTS[x].tier===t.tier-1&&hasTalent(p,x)))return 'Najpierw poznaj talent poprzedniego stopnia.';
+  const limit=tierLimit(p,arg);if(limit)return limit;
   return freePoints(p)<COST[t.tier]?'Brakuje punktów talentów: koszt '+COST[t.tier]+'.':null;
  }
+ if(verb==='way'||verb==='skill')return wayBlocked(p,verb,arg);
  if(verb==='reset')return !talentsOf(p).length?'Nie masz jeszcze talentów.':p.location!=='dorm'?'Udaj się: Pokój wspólny.':p.coins<RESET_COINS?'Wymaga '+RESET_COINS+' sykli.':null;
  if(verb==='mend')return !hasTalent(p,'soothing')?'Wymaga talentu Kojące dłonie.':p.spells.mend===undefined?'Nie znasz Episkey.':p.hp>=maxHP(p)?'Masz pełne zdrowie.':p.mana<SPELLS.mend.cost?'Wymaga '+SPELLS.mend.cost+' EM.':null;
  if(verb==='runes')return !hasTalent(p,'old-runes')?'Wymaga talentu Dawne runy.':p.flags.includes('runes-read')?'Runy odczytane.':p.location!=='library'?'Udaj się: Biblioteka.':null;
@@ -69,6 +79,7 @@ export const mendPower=(p:Player)=>10+p.attrs.empathy+Math.floor((p.spells.mend?
 export function pathAct(q:Player,action:string):boolean{
  if(pathBlocked(q,action)!==null)return false;const [,verb,arg]=action.split(':');
  if(verb==='learn'){(q.path??={talents:[]}).talents.push(arg as TalentId);q.updated=Date.now();note(q,'Poznano talent: '+TALENTS[arg as TalentId].name+'.')}
+ else if(verb==='way')takeWay(q,arg as SpecId);else if(verb==='skill')takeSkill(q,arg as SkillId);
  else if(verb==='reset'){q.path!.talents=[];q.coins-=RESET_COINS;step(q,2);note(q,'Twoja droga jest przemyślana na nowo. Punkty talentów wróciły do puli.')}
  else if(verb==='mend'){q.mana-=SPELLS.mend.cost;q.hp=clamp(q.hp+mendPower(q),0,maxHP(q));q.updated=Date.now()}
  else{flag(q,'runes-read');xp(q,12);step(q);note(q,'Dawne runy odczytane. Opisują strażnika, który słucha tych, co znają jego imię.')}
@@ -76,8 +87,8 @@ export function pathAct(q:Player,action:string):boolean{
 }
 /** Zaklęcia, które w walce działają tylko dzięki talentom. */
 export const combatReady=(p:Player,k:SpellId)=>SPELLS[k].combat||(k==='levitate'&&(hasTalent(p,'animate')||hasTalent(p,'grand-change')))||(k==='repair'&&hasTalent(p,'barrier'));
-export type PathRecord={talents:TalentId[]};
+export type PathRecord={talents:TalentId[]}&WayRecord;
 export function validatePath(x:unknown):x is PathRecord{
  const t=(x as PathRecord|null)?.talents;
- return Array.isArray(t)&&t.every(v=>typeof v==='string'&&isTalent(v))&&new Set(t).size===t.length&&t.every(v=>!TALENTS[v].excludes||!t.includes(TALENTS[v].excludes!));
+ return validWay(x)&&Array.isArray(t)&&t.every(v=>typeof v==='string'&&isTalent(v))&&new Set(t).size===t.length&&t.every(v=>!TALENTS[v].excludes||!t.includes(TALENTS[v].excludes!));
 }

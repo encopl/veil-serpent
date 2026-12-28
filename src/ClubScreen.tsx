@@ -3,7 +3,7 @@ import React,{useState} from 'react';
 import {LOCATIONS,type Location} from './data';
 import {MONTHS} from './calendar';
 import type {Player} from './engine';
-import {CLUBS,CLUB_IDS,MAX_TRIES,MEETING_MONTHS,beastState,clubBlocked,clubNow,clubPlace,clubsOf,duelState,encode,introOf,meetingOpen,nextMeeting,puzzleOf,storyOf,type ClubId} from './clubs';
+import {CLUBS,CLUB_IDS,triesOf,MEETING_MONTHS,beastState,clubBlocked,clubNow,clubPlace,clubsOf,duelState,encode,introOf,meetingOpen,nextMeeting,puzzleOf,storyOf,type ClubId} from './clubs';
 import {ALARM,MOVES,brewRun,legal,type Intent,type Op} from './clubPuzzles';
 import {BEASTS,BREW_NAMES,HERB_SETTINGS,HERB_SIGNS} from './clubTexts';
 import {puzzleNumber} from './clubs';
@@ -58,7 +58,7 @@ const VIEW:Record<ClubId,(x:Puzzle)=>React.JSX.Element>={duel:Duel,brew:Brew,her
 /** Trwające spotkanie z zagadką. */
 export function ClubScreen({p,run}:{p:Player;run:Run}){
  const now=clubNow(p);if(!now)return null;const m=now.n?storyOf(p,now.club).b:storyOf(p,now.club).a,View=VIEW[now.club],a=(n:number)=>'club:try:'+(now.picks.length+now.tries*100)+':'+n;
- return <><div className="eyebrow">{CLUBS[now.club].name.toUpperCase()}</div><h2>{m[0]}</h2><p>{introOf(p,now.club,now.n)}</p><div className="section-rule"/><h3>{CLUBS[now.club].task}</h3>{now.line&&<p className="why" role="status">{now.line} {now.club!=='herb'&&'Próba '+(now.tries+1)+' z '+MAX_TRIES+'.'}</p>}
+ return <><div className="eyebrow">{CLUBS[now.club].name.toUpperCase()}</div><h2>{m[0]}</h2><p>{introOf(p,now.club,now.n)}</p><div className="section-rule"/><h3>{CLUBS[now.club].task}</h3>{now.line&&<p className="why" role="status">{now.line} {now.club!=='herb'&&'Próba '+(now.tries+1)+' z '+triesOf(p)+'.'}</p>}
   <View p={p} send={n=>run(a(n))} can={n=>clubBlocked(p,a(n))===null}/>
   <button className="secondary" onClick={()=>run('club:skip')}>Pomiń zagadkę</button><p className="muted small">Historia klubu idzie dalej także bez rozwiązania, tylko nagroda jest mniejsza.</p></>;
 }

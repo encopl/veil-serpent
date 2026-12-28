@@ -14,6 +14,7 @@ import {THIRD_SCENES} from './thirdTerm';
 import {FIFTH_SCENES} from './fifthTerm';
 import {SIXTH_SCENES} from './sixthTerm';
 import {SEVENTH_SCENES} from './seventhTerm';
+import {WAY_SCENES} from './wayTerm';
 import {FOURTH_SCENES} from './fourthTerm';
 import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
 type Effect={xp:number;/** Punkty domu, zapisywane raz pod stałym kluczem. */points?:number;coins?:number;tonic?:number;moral?:readonly [Moral,number][];rel?:readonly [Acquaintance,keyof Relation,number][];mentor?:readonly [MentorId,number][];mastery?:readonly SpellId[];trace?:readonly [number,number];flags?:readonly string[]};
@@ -101,7 +102,7 @@ export const TERM_SCENES={
  'class-scholar':{kind:'class',location:'library',periods:2,title:'Klasa mistrzowska: Ukryte pismo',when:path('scholar'),text:'Binns wskazuje Ci pustą kartę. „Została zapisana trzykrotnie. Przeczytaj choć raz”.',choices:[
   {title:'Zapytaj światła',desc:'Lumos i Flagrate +15',result:'Pierwsza warstwa to list miłosny, druga rachunek za węgiel. Trzeciej Binns każe Ci nie czytać.',effect:{xp:15,mastery:['light','flagrate']}},{title:'Zapytaj atramentu',desc:'Silencio i Confundo +15',result:'Zaklęcie strzegące karty na chwilę zapomniało, czego strzeże.',effect:{xp:15,mastery:['silence','confundo']}}]},
  'class-dark':{kind:'class',location:'dungeon',periods:2,title:'Klasa bez nazwy',when:path('dark'),text:'Snape zamyka drzwi i zdejmuje z półki fiolkę bez etykiety. „Są dwa sposoby, by poznać ciemność. Jeden z nich zostawia ślady”.',choices:[
-  {title:'Zrozum ją, żeby ją rozpoznać',desc:'Finite Incantatem i Confundo +15',result:'„Rozsądnie” — mówi Snape. Brzmi to niemal jak ulga.',effect:{xp:15,mastery:['dispel','confundo'],mentor:[['crewe',1]]}},{title:'Poczuj ją',desc:'Crucio +15, jeśli je znasz. Zostawia ślad.',result:'Przez chwilę cała sala wydaje się mniejsza od Ciebie. Potem ręka długo drży.',effect:{xp:15,mastery:['veil'],trace:[3,0],moral:[['power',2]]}}]},
+  {title:'Zrozum ją, żeby ją rozpoznać',desc:'Finite Incantatem i Confundo +15',result:'„Rozsądnie” — mówi Snape. Brzmi to niemal jak ulga.',effect:{xp:15,mastery:['dispel','confundo'],mentor:[['crewe',1]]}},{title:'Poczuj ją',desc:'Zostawia ślad na różdżce.',result:'Przez chwilę cała sala wydaje się mniejsza od Ciebie. Potem ręka długo drży.',effect:{xp:15,mastery:['veil'],trace:[3,0],moral:[['power',2]]}}]},
  // Zajęcia mistrzowskie drugiego roku: biegłość 40 i drugi semestr.
  'master-duelist':{kind:'class',year:2,location:'court',periods:2,title:'Zajęcia mistrzowskie: Pierwszy ukłon',when:master('duelist'),text:'Flitwick, dawny mistrz pojedynków, staje na skrzynce i kłania Ci się nisko. „Większość walk rozstrzyga się w ukłonie. Proszę mi pokazać swój”.',choices:[
   {title:'Ukłon, po którym nikt nie chce walczyć',desc:'Depulso i Expelliarmus +15',result:'Flitwick opuszcza różdżkę pierwszy. „No i właśnie. A teraz to samo z kimś, kto Cię nie lubi”.',effect:{xp:18,mastery:['depulso','bind'],moral:[['compassion',1]]}},{title:'Ukłon, w którym czar jest już gotowy',desc:'Stupefy i Reducto +15',result:'Skrzynka przewraca się, a Flitwick ląduje na nogach i śmieje się w głos. „Trzydzieści lat na to czekam!”',effect:{xp:18,mastery:['spark','reducto'],moral:[['ambition',1]]}}]},
@@ -143,7 +144,8 @@ export const TERM_SCENES={
  ...SIXTH_SCENES,
  ...LIFE_SCENES,
  ...TEMPTATIONS,
- ...SEVENTH_SCENES
+ ...SEVENTH_SCENES,
+ ...WAY_SCENES
 } as const satisfies Record<string,TermScene>;
 export type TermSceneId=keyof typeof TERM_SCENES;
 export const TERM_IDS=Object.keys(TERM_SCENES) as TermSceneId[];

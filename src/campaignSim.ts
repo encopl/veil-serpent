@@ -1,6 +1,6 @@
 /** Bot rozgrywający cały rok przez publiczne akcje. Używają go testy i `npm run sim:year`; do paczki gry nie trafia. */
 import {act,battle,createPlayer,maxHP,maxMana,move,spend,train,type Player} from './engine';
-import type {Attribute,House} from './data';
+import {HOUSES,type Attribute,type House} from './data';
 import {DAY,WEEK,YEAR,calendar} from './calendar';
 import {SUBJECTS,SUBJECT_IDS,lessonsIn,type SubjectId} from './curriculum';
 import {yearOf,yearTime} from './year';
@@ -12,7 +12,8 @@ import {MENTOR_IDS,mentorBlocked,mentorPlace} from './mentors';
 import {tournamentBlocked} from './tournament';
 import {RULES,future,SPELL_IDS,studyBlocked,studyOf,studyPlace} from './spellcraft';
 import {TALENT_IDS,TALENTS,pathBlocked} from './talents';
-import type {SpecId} from './specializations';
+import {affinity,type SpecId} from './specializations';
+import {WAY_YEAR,pairOf,wayOf} from './way';
 import {GEAR,GEAR_IDS,INGREDIENTS,RECIPES,openOrders,phaseOf,potionCount,recipeGaps,rightMove,stockOf,type IngredientId} from './craft';
 import {beatNow,teaGuests,travelBlocked,tripsNow} from './travel';
 import {thinking} from './combatSim';
@@ -28,7 +29,8 @@ import {inquiryOpen} from './darkArts';
  * Osobowość bota: czego szuka i co pomija. Dodana w audycie przed 1.6.0. Bez niej bot gra dokładnie tak jak wcześniej,
  * dlatego dawne tabele w `docs/baseline` pozostają porównywalne.
  */
-export type Persona={/** Zakończenia, do których bot dąży, o ile są osiągalne. */goals?:Readonly<Record<string,readonly string[]>>;/** Ocena wyboru w queście. */score?:(p:Player,c:QuestChoice)=>number;/** Które questy w ogóle zaczyna. */takes?:(q:Quest)=>boolean;/** Co pomija. */skip?:readonly ('lekcje'|'egzaminy'|'zaklęcia'|'turniej'|'mentorzy'|'spotkania'|'sceny'|'ćwiczenia')[];/** Od 1.8.0: rola w drużynie quidditcha albo kibicowanie. Brak oznacza postać, której sport nie obchodzi. */evenings?:true;/** Łamie regulamin, gdy kusi. Bez tego bot wybiera drogę legalną. */rebel?:true;sport?:Role|'fan';/** Kluby, do których postać należy przez całą szkołę. */clubs?:readonly ClubId[];/** Turniej i mentorzy przed questami. */duelsFirst?:boolean;/** Własna droga przez rozdziały I i II. */story?:readonly (readonly [string,Player['location']])[];/** Kolejność prób w scenach semestru. */scene?:(id:string)=>readonly number[];/** Czyta zakazane księgi i kłamie w dochodzeniu. */dark?:boolean;style?:{attr:Attribute;specs:readonly SpecId[]}};
+const HOUSE_IDS=Object.keys(HOUSES) as House[];
+export type Persona={/** Od 1.9.0: główna droga. Brak oznacza tę, w której bot jest najbieglejszy. */way?:SpecId;/** Zakończenia, do których bot dąży, o ile są osiągalne. */goals?:Readonly<Record<string,readonly string[]>>;/** Ocena wyboru w queście. */score?:(p:Player,c:QuestChoice)=>number;/** Które questy w ogóle zaczyna. */takes?:(q:Quest)=>boolean;/** Co pomija. */skip?:readonly ('lekcje'|'egzaminy'|'zaklęcia'|'turniej'|'mentorzy'|'spotkania'|'sceny'|'ćwiczenia')[];/** Od 1.8.0: rola w drużynie quidditcha albo kibicowanie. Brak oznacza postać, której sport nie obchodzi. */evenings?:true;/** Łamie regulamin, gdy kusi. Bez tego bot wybiera drogę legalną. */rebel?:true;sport?:Role|'fan';/** Kluby, do których postać należy przez całą szkołę. */clubs?:readonly ClubId[];/** Turniej i mentorzy przed questami. */duelsFirst?:boolean;/** Własna droga przez rozdziały I i II. */story?:readonly (readonly [string,Player['location']])[];/** Kolejność prób w scenach semestru. */scene?:(id:string)=>readonly number[];/** Czyta zakazane księgi i kłamie w dochodzeniu. */dark?:boolean;style?:{attr:Attribute;specs:readonly SpecId[]}};
 /** Czy z tej sceny da się dojść do jednego z podanych zakończeń (bez sprawdzania warunków po drodze). */
 function leads(q:Quest,next:string|undefined,ends:readonly string[],seen=new Set<string>()):boolean{
  if(!next||seen.has(next))return false;if(next.startsWith('end:'))return ends.includes(next.slice(4));seen.add(next);
@@ -66,6 +68,7 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
  if(graduate){go('year:leave','hall');for(let i=0;p.summer;i++)go('year:pick:'+i+':'+i%3);if(yearOf(p)!==yearOf(graduate)+1)throw Error('bot nie przeszedł do następnego roku')}
  for(let guard=0;yearTime(p)<YEAR&&guard<6000;guard++){
   while(p.points&&!limits.raw)p=spend(p,p.attrs[style.attr]<7?style.attr:p.attrs.resolve<6?'resolve':'control');
+  if(!limits.raw&&yearOf(p)>=WAY_YEAR){if(!wayOf(p)){const best=who?.way??[...style.specs].sort((a,b)=>affinity(p,b)-affinity(p,a))[0];if(go('path:way:'+best,'dorm'))continue}else for(const y of [4,5,6,7] as const)if(y<=yearOf(p))go('path:skill:'+pairOf(wayOf(p)!,y)[(HOUSE_IDS.indexOf(house)+y)%2])}
   for(const t of limits.raw?[]:TALENT_IDS)if(style.specs.includes(TALENTS[t].spec)&&pathBlocked(p,'path:learn:'+t)===null)go('path:learn:'+t);
   const trip=beatNow(p);if(trip){const n=[0,1,2].map(i=>(i+p.time)%3).find(i=>travelBlocked(p,'trip:pick:'+trip.index+':'+i)===null)!;go('trip:pick:'+trip.index+':'+n);continue}
   const a=schoolOf(p).active;

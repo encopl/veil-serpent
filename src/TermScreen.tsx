@@ -1,10 +1,11 @@
+import {hasPerk} from './way';
 import React from 'react';
 import {LOCATIONS,SPELLS,type Location} from './data';
 import {MAX_KNOWLEDGE,darkBlocked,darkOf,inquiryOpen,lieWorks,permitted} from './darkArts';
 import {ACCEPT_AT,MAX_MENTORS,MENTORS,MENTOR_IDS,mentorBlocked,mentorOf,mentorPlace,mentorTrust,pupilOf,tierOf,weakest} from './mentors';
 import {ERRANDS} from './errands';
 import {KIND_NAMES,openScenes,sceneBlocked,termScene} from './secondTerm';
-import {ENEMIES} from './enemies';
+import {ENEMIES,TAGS} from './enemies';
 import {yearOf,type SchoolYear} from './year';
 import {penanceNow,penancePlace,rulesOf,PENALTY,riskLine,ruleBlocked} from './regulations';
 import {EVENINGS,HOST_IDS,eveningBlocked,eveningFree,eveningsSeen,greeting,nextEvening,promise} from './evenings';
@@ -29,13 +30,13 @@ function Penance({p,run}:Props){
 /** Wolny wieczór w pokoju wspólnym. Nagroda albo jej brak są znane przed wyborem. */
 export function EveningBoard({p,run}:Props){
  if(p.location!=='dorm'||!eveningFree(p))return null;
- return <details className="school-event"><summary><b>Wolny wieczór</b> <small>Raz w miesiącu, wieczorem</small></summary><p>Nie każdy wieczór coś daje. Niektóre po prostu się pamięta.</p>{HOST_IDS.filter(h=>nextEvening(p,h)).map(h=>{const said=greeting(p,h);return <Act key={h} why={eveningBlocked(p,'eve:'+h)} title={EVENINGS[h].name+' ('+eveningsSeen(p,h)+' z 4)'} desc={EVENINGS[h].desc+' · '+promise(p,h)+(said?' · '+said:'')} onClick={()=>run('eve:'+h)}/>})}</details>;
+ return <details className="school-event"><summary><b>Wolny wieczór</b> <small>{hasPerk(p,'evening')?'Dwa razy w miesiącu':'Raz w miesiącu'}, wieczorem</small></summary><p>Nie każdy wieczór coś daje. Niektóre po prostu się pamięta.</p>{HOST_IDS.filter(h=>nextEvening(p,h)).map(h=>{const said=greeting(p,h);return <Act key={h} why={eveningBlocked(p,'eve:'+h)} title={EVENINGS[h].name+' ('+eveningsSeen(p,h)+' z 4)'} desc={EVENINGS[h].desc+' · '+promise(p,h)+(said?' · '+said:'')} onClick={()=>run('eve:'+h)}/>})}</details>;
 }
 /** Czego uczy turniej danego roku. */
 const FOCUS:Record<SchoolYear,string>={1:'Rok I: atak i obrona. Osłona na impuls, unik na szybki atak.',2:'Rok II: zamiary. Każdy rywal ma swoją kolejność ruchów.',3:'Rok III: kontrola. Usuwaj efekty i pilnuj dystansu.',4:'Rok IV: siły. Energia, koncentracja i oddech liczą się bardziej niż jeden mocny czar.',5:'Rok V: adaptacja. Gdy rywal zapowie nowy plan, zmień swój.',6:'Rok VI: strategia. Szukaj planu dłuższego niż jedna tura.',7:'Rok VII: mistrzostwo. Przyda się wszystko, co umiesz.'};
 function Tournament({p,run}:Props){
  const n=roundOf(p),r=roundsOf(p)[n];
- return <article className="school-event challenge"><span className="eyebrow">TURNIEJ POJEDYNKÓW</span><h3>{r?r.name:'Turniej wygrany'}</h3><ol className="rounds">{roundsOf(p).map((x,i)=><li key={x.name} className={i<n?'done':i===n?'now':''}><b>{i<n?'✓':i+1}</b><small>{x.name}<br/>{ENEMIES[x.enemy].name}</small></li>)}</ol>{r&&<p className="muted small">{FOCUS[yearOf(p)]}</p>}
+ return <article className="school-event challenge"><span className="eyebrow">TURNIEJ POJEDYNKÓW</span><h3>{r?r.name:'Turniej wygrany'}</h3><ol className="rounds">{roundsOf(p).map((x,i)=><li key={x.name} className={i<n?'done':i===n?'now':''}><b>{i<n?'✓':i+1}</b><small>{x.name}<br/>{ENEMIES[x.enemy].name}</small></li>)}</ol>{r&&<p className="muted small">{FOCUS[yearOf(p)]}</p>}{r&&(rhythm(p)>0||hasPerk(p,'prime'))&&<p className="muted small">Słabości: {ENEMIES[r.enemy].weak.map(t=>TAGS[t]).join(', ')||'brak'} · Odporności: {ENEMIES[r.enemy].resist.map(t=>TAGS[t]).join(', ')||'brak'}</p>}
   {r?<Act why={tournamentBlocked(p)} title={'Stań do walki: '+ENEMIES[r.enemy].name} desc={rhythm(p)?'Znasz już słabości i rytm tego rywala: ciosy słabsze o '+rhythm(p)*RHYTHM:'Jedno podejście dziennie · po porażce znasz słabości rywala, a jego ciosy słabną'} onClick={()=>run('tour:fight')}/>:<p>Twoje imię wygrawerowano na tablicy przy arenie.</p>}</article>;
 }
 function Inquiry({p,run}:Props){

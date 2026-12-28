@@ -1,3 +1,4 @@
+import {hasPerk} from './way';
 import {LOCATIONS,SPELLS,type Attribute,type Location,type Moral,type SpellId} from './data';
 import {DAY,WEEK} from './calendar';
 import {SUBJECTS,type SubjectId} from './curriculum';
@@ -82,7 +83,7 @@ export function answerErrand(q:Player,a:ActiveErrand,pick:number){
  a.picks.push(pick);if(a.picks.length<2)return;const s=ensureSchool(q),m=MENTORS[a.mentor],e=ERRANDS[a.mentor][a.tier],well=a.picks[0]===e.ask.correct,way=e.ways[pick],r=(q.mentors??={})[a.mentor]??={trust:0,tasks:0,pupil:false,talked:0,trained:0};
  s.active=null;(r.own??={})[a.tier]={way:pick,well};const trust=well?2:1,gain=ERRAND_GAIN[well?'well':'done'],k=e.spells.find(x=>q.spells[x]!==undefined);r.trust+=trust;moral(q,way.trait,1);xp(q,10);
  const lines=[way.result,'Zaufanie +'+trust+' · 10 doświadczenia.'];if(k){q.spells[k]=clamp(q.spells[k]!+gain,0,100);lines.push(SPELLS[k].name+': opanowanie +'+gain+'.')}
- s.report={title:e.title,lines};note(q,m.name+', „'+e.title+'”: ukończone.');step(q,ERRAND_TIME);
+ s.report={title:e.title,lines};note(q,m.name+', „'+e.title+'”: ukończone.');step(q,hasPerk(q,'errand')?1:ERRAND_TIME);
 }
 /** Ślady wszystkich ukończonych zadań, w kolejności lat. */
 export const errandTraces=(p:Player):string[]=>TIERS.flatMap((_,t)=>MENTOR_IDS.flatMap(id=>{const o=mentorOf(p,id).own?.[t as Tier];return o?[ERRANDS[id][t].ways[o.way].trace]:[]}));

@@ -18,7 +18,7 @@ export const LIMITS={title:40,choice:45,desc:60,text:[200,600],result:[100,350]}
 /** Najwięcej punktów domu, jakie może dać jedna droga przez quest. */
 export const MAX_PATH_POINTS=10,CHAPTER_POINTS=15;
 const DATA_KEYS={quest:['id','title','size','giver','summary','start','first','entries','steps','endings','notes'],step:['id','location','title','monthFrom','wait','text','variants','choices'],choice:['title','desc','result','next','fight','need','spell','potion','effects'],ending:['id','title','text','effects']};
-const CONDITION_KEYS=['stageMin','year','monthFrom','suspicionMin','house','flagsAll','flagsAny','flagsNone','quest','trip','rel','relMax','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust','legacy','hurt'];
+const CONDITION_KEYS=['stageMin','year','monthFrom','suspicionMin','house','way','flagsAll','flagsAny','flagsNone','quest','trip','rel','relMax','any','attr','levelMin','moral','lessons','knowledge','practice','mastery','talent','affinity','mentorTrust','legacy','hurt'];
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
 /** Questy z 0.5.0 rozbudowane w 0.7.0. Obowiązują je te same wymagania co questy z 0.6.0. */
@@ -45,6 +45,7 @@ export function questProblems(quests:readonly Quest[]):string[]{
   if(c.hurt!==undefined&&!(ALLY_IDS as readonly string[]).includes(c.hurt))say(at,'nieznany sojusznik '+c.hurt);
   if(c.suspicionMin!==undefined&&!int(c.suspicionMin,0,30))say(at,'suspicionMin poza zakresem');if(c.levelMin!==undefined&&!int(c.levelMin,1,12))say(at,'levelMin poza zakresem 1..12');
   if(c.house!==undefined&&(!Array.isArray(c.house)||!c.house.length||c.house.some(h=>!Object.hasOwn(HOUSES,h))))say(at,'nieznany dom');
+  if(c.way!==undefined&&(!Array.isArray(c.way)||!c.way.length||c.way.some(w=>!(SPEC_IDS as readonly string[]).includes(w))))say(at,'nieznana droga');
   flags(at,'flagsAll',c.flagsAll);flags(at,'flagsAny',c.flagsAny);flags(at,'flagsNone',c.flagsNone);
   for(const f of c.flagsNone??[])if(c.flagsAll?.includes(f))say(at,'sprzeczny warunek na flagę '+f);
   if(c.quest!==undefined&&!byId.get(c.quest?.id)?.endings.some(e=>e.id===c.quest!.ending))say(at,'nieznane zakończenie '+c.quest?.id+'/'+c.quest?.ending);

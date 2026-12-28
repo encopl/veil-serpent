@@ -1,3 +1,4 @@
+import {hasPerk} from './way';
 import {DAY} from './calendar';
 import {beginCombat} from './combat';
 import {inquiryOpen} from './darkArts';
@@ -31,7 +32,7 @@ export function tournamentBlocked(p:Player):string|null{
 /** Porażka nie wyklucza z turnieju: tę samą rundę można powtórzyć następnego dnia. */
 export function tournamentAct(q:Player):boolean{
  if(tournamentBlocked(q)!==null)return false;const n=roundOf(q),known=rhythm(q);q.tournament={round:n,day:today(q),tries:(q.tournament?.tries??0)+1};beginCombat(q,roundsOf(q)[n].enemy,TOURNAMENT);
- const c=q.combat!;c.max=c.hp=Math.round(c.hp*(1+.1*n));if(known){c.known=true;c.power=Math.max(0,(c.power??0)-known*RHYTHM);c.log.push('Znasz już rytm i słabości tego rywala. Ciosy słabsze o '+known*RHYTHM+'.')}return true;
+ const c=q.combat!;c.max=c.hp=Math.round(c.hp*(1+.1*n));if(hasPerk(q,'prime'))c.known=true;if(known){c.known=true;c.power=Math.max(0,(c.power??0)-known*RHYTHM);c.log.push('Znasz już rytm i słabości tego rywala. Ciosy słabsze o '+known*RHYTHM+'.')}return true;
 }
 export function tournamentWon(q:Player){
  const n=roundOf(q),r=roundsOf(q)[n];if(!r)return;q.tournament={round:n+1,day:q.tournament?.day??today(q)};

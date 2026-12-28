@@ -1,3 +1,5 @@
+import {fieldCost} from './way';
+import {foresee} from './foresight';
 import React,{useState} from 'react';
 import {placeShut} from './travel';
 import {LOCATIONS,SPELLS,type Location} from './data';
@@ -12,7 +14,7 @@ const parts=(p:Player,q:Quest)=>{const n=questRecord(p,q.id)?.choices.length??0;
 function Scene({p,q,run}:{p:Player;q:Quest;run:(a:string)=>void}){
  const s=questScene(p,q)!,later=sceneLater(p,s);if(later)return <><h4>{s.title}</h4><p className="muted">{later}</p></>;
  return <><h4>{s.title}</h4><p>{sceneText(p,s)}</p>{s.choices.map((c,i)=>{if(!choiceVisible(p,c))return null;const a='q:'+q.id+':'+s.id+':'+i,why=questBlocked(p,a),by=strengths(p,c.need);
-  return <button className="choice" key={a} disabled={why!==null} onClick={()=>run(a)}><span><b>{c.title}</b><small>{c.desc}{c.spell&&' · '+SPELLS[c.spell].cost+' EM'}{c.potion&&' · zużywa: '+POTIONS[c.potion].name}{c.fight&&' · starcie'}</small>{by.length>0&&<small className="strength">Dzięki Tobie: {by.join(', ')}</small>}{why&&<small className="why">{why}</small>}</span><i>›</i></button>})}</>;
+  return <button className="choice" key={a} disabled={why!==null} onClick={()=>run(a)}><span><b>{c.title}</b><small>{c.desc}{c.spell&&' · '+fieldCost(p,c.spell)+' EM'}{c.potion&&' · zużywa: '+POTIONS[c.potion].name}{c.fight&&' · starcie'}</small>{foresee(p,q,c).map(t=><small className="strength" key={t}>{t}</small>)}{by.length>0&&<small className="strength">Dzięki Tobie: {by.join(', ')}</small>}{why&&<small className="why">{why}</small>}</span><i>›</i></button>})}</>;
 }
 /** Questy, których bieżąca scena rozgrywa się tutaj. Rozpoczęte są otwarte, najwyżej trzy nowe czekają zwinięte, a reszta mieści się pod jednym przyciskiem. */
 export function LocationQuests({p,run}:{p:Player;run:(a:string)=>void}){
