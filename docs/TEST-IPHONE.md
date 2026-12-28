@@ -146,5 +146,17 @@
 | 140 | 1.8.0-beta: wybierz pokusę, na przykład skrzynkę w roku III | Kara jest dokładnie taka, jak zapowiadał opis |
 | 141 | 1.8.0-beta: Dziennik → Relacje | Przy osobach jest „Co o Tobie sądzi” i pasuje do ostatnich wyników |
 | 142 | 1.8.0-beta: włącz większą czcionkę oraz tryb samolotowy i powtórz punkty 134 i 138 | Tekst mieści się na ekranie, wszystko działa bez sieci |
+| 143 | 1.9.0-beta: rok III, wrzesień, Pokój wspólny: wybierz główną drogę | Przed wyborem widać ślad dotychczasowej nauki; bez wyboru gra toczy się dalej |
+| 144 | 1.9.0-beta: Postać → Ścieżki: kup jedną z dwóch umiejętności | Druga z tej pary się zamyka, a talenty zostają |
+| 145 | 1.9.0-beta: otwórz quest, w którym jest wybór z dopiskiem „droga” | Widzi go tylko postać na tej drodze, a następna scena do niego wraca |
+| 146 | 1.9.0-beta: rok II lub późniejszy, Pokój wspólny: historia domu | Każdy dom ma inną; dwie postacie z różnych domów nie widzą tych samych scen |
+| 147 | 1.9.0-beta: rok V, od stycznia, Wielka Sala: „Odznaka w owsiance” | Pięć odpowiedzi, w tym przyjęcie i odmowa; prefekt nie może już przymykać oka |
+| 148 | 1.9.0-beta: Postać → Karta: „Kim się stajesz” | Nazwa, opis i trzy Twoje decyzje; na początku gry prośba o cierpliwość |
+| 149 | 1.9.0-beta: Postać → Karta: Tytuły | Zdobyte mają nazwę, reszta to tylko liczba |
+| 150 | 1.9.0-beta: menu główne z ukończoną historią | Osobna półka, kopie z końca roku zwinięte pod postacią; nic nie zniknęło |
+| 151 | 1.9.0-beta: otwórz ukończoną historię i porównaj ją z drugą | Lata rozwijają się, tekst mieści się w szerokości, nie ma nazw niewidzianych zakończeń |
+| 152 | 1.9.0-beta: włącz „Pokazuj wybory innych postaci” | Przy tej samej decyzji innej postaci pojawia się dopisek; po wyłączeniu znika |
+| 153 | 1.9.0-beta: przegraj pojedynek w turnieju i wróć następnego dnia | Słabości rywala są już znane |
+| 154 | 1.9.0-beta: większa czcionka i tryb samolotowy, powtórz punkty 148 i 151 | Tekst mieści się na ekranie, wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

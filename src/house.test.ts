@@ -22,6 +22,7 @@ describe('historie domów',()=>{
   const all=QUESTS.filter(q=>/^y\d-house-/.test(q.id));expect(all).toHaveLength(8);
   for(const h of NAMES)for(const y of [4,6] as const){const q=all.find(x=>x.id==='y'+y+'-house-'+h)!;expect(q.endings).toHaveLength(3);for(const o of NAMES)expect(questStatus(pupil(o,y),q)).toBe(o===h?'available':'hidden')}
  });
+ it('finał nie pyta o dom, drogę ani profil, więc każdy ma dostęp do wszystkich dziewięciu zakończeń',()=>{for(const id of ['ch13','ch14'])expect(JSON.stringify(QUESTS.find(q=>q.id===id))).not.toMatch(/"(house|way|profile)":/);expect(QUESTS.find(q=>q.id==='ch14')!.endings).toHaveLength(9)});
  it('teksty nie zdradzają płci gracza i nie wstawiają romansów',()=>{const all=JSON.stringify(HOUSE_SCENES)+OWN.map(id=>sceneText(pupil('sol',2),termScene(id)!)).join();
   expect((all.match(/\S+(ałeś|ałaś|iłeś|iłaś|yłeś|yłaś|łbyś|łabyś)/g)??[]).filter(w=>!/szukałeś|chciałeś|zabrałeś|dałaś|Dobrze/.test(w))).toEqual([]);expect(all).not.toMatch(/zakochan|randk/i)});
 });

@@ -338,3 +338,16 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Wolny wieczór** (`src/evenings.ts`): zaufanie najwyżej +1, a przy nienaprawionej krzywdzie zero. Zasada z 1.6.2 zostaje: sympatią nie da się jej przykryć.
 - **„Co o Tobie sądzi”** (`src/remarks.ts`) i wspomnienia z wypraw (`src/tripMemory.ts`) tylko czytają zapis. To nie jest drugi system relacji.
 - **Dawne zapisy:** pola `quidditch`, `clubs`, `evenings` i `rules` są opcjonalne. Kto wczyta postać z roku V, zaczyna od historii klubu z roku V.
+
+## 31. Siedem różnych żyć (1.9.0)
+
+- **Główna droga** (`src/way.ts`, `skills.ts`): jedna od roku III, do zmiany raz w roku, we wrześniu. Talent Mistrza jest tylko w niej, a poza nią drzewo kończy się na trzecim poziomie. Starsze postacie nie tracą żadnego talentu.
+- **48 umiejętności:** w latach IV–VII jedna z dwóch, za 2 punkty. Dotyczą całej gry, a nie tylko walki. Żadna para nie ma lepszej odpowiedzi i nikt nie poznaje przez nie zaklęć.
+- **Wybór drogi w queście** jest warunkiem fabularnym `way` i pozostaje ukryty dla innych. Dopisuje się go na końcu listy. Następna scena do niego wraca (`wayEcho.ts`).
+- **Questy dróg** (`pakiet-36`, rok V) wracają podczas ostatniej kolacji i jednym zdaniem w kronice (`wayFate.ts`).
+- **Domy** (`houseThorn.ts`, `houseVeyr.ts`, `houseAster.ts`, `houseSol.ts`, `pakiet-37`). Kanon: Księga wyzwań zapisuje to, czego ludzie najbardziej wstydzą się nie zrobić. Dług z Listy przysług to noc, w której Ismena Burke pilnowała drzwi. Kołatkę zrobiła matka, której nikt nie powiedział prawdy. Jasper Toddle bierze i wie, że zawsze mu wybaczą. **W żadnym domu nie ma odpowiedzi uznanej przez grę za słuszną.**
+- **Prefekt** (`y5-badge`, odpowiedzi dopisane na końcu): obowiązki do końca szkoły i brak wyborów „nie widzę”. Bez premii.
+- **Profil** (`src/character.ts`): część wykorzystanych okazji w porównaniu z kimś, kto wybiera na ślepo. Dwa ostatnie lata liczą się potrójnie. Tylko opisuje. Nie wolno od niego uzależniać wyborów, nagród ani zakończeń.
+- **Tytuły** (`src/titles.ts`) liczą się z zapisu i nie mają własnego pola. Nieodkryte widać tylko jako liczbę.
+- **Archiwum** (`src/archive.ts`): kopia z końca roku należy do postaci o tym samym imieniu, domu, portrecie, pochodzeniu i różdżce. Porównanie nie wymienia zakończeń, których żadna z postaci nie widziała. Nowa postać nigdy nic nie dziedziczy.
+- **Walka:** najwyższa cecha zastępuje brakującą w 80%, także przy energii. Walki zaczęte wcześniej kończą się na starych zasadach (brak pola `lead`). Po przegranej w turnieju słabości rywala są znane, a jego siła spada o 2 za próbę, najwyżej trzy razy.

@@ -14,7 +14,7 @@ const MARKS='veil-other-lives';
 export const marksOn=()=>{try{return localStorage.getItem(MARKS)==='1'}catch{return false}};
 const saveMarks=(on:boolean)=>{try{localStorage.setItem(MARKS,on?'1':'0')}catch{/* Prywatne okno: ustawienie działa do zamknięcia gry. */}};
 export const othersOf=(p:Player,slots:readonly Player[])=>slots.filter(x=>x.id!==p.id&&!sameHero(x,p));
-export function Taken({k}:{k:string}){const names=takenBy(useContext(Others),k);return names.length?<small className="other-life">Tak zdecydowała inna Twoja postać: {names.join(', ')}</small>:null}
+export function Taken({k}:{k:string}){const names=takenBy(useContext(Others),k);return names.length?<small className="other-life">Tak zdecydowała inna Twoja postać: {names.slice(0,2).join(', ')}{names.length>2&&' i jeszcze '+(names.length-2)}</small>:null}
 export function MarksSwitch({on,set}:{on:boolean;set:(on:boolean)=>void}){return <label className="switch"><input type="checkbox" checked={on} onChange={e=>{saveMarks(e.target.checked);set(e.target.checked)}}/><span><b>Pokazuj wybory innych postaci</b><small>Mały dopisek przy decyzji, którą inna Twoja postać już podjęła.</small></span></label>}
 /** Kim się stajesz: profil i trzy decyzje, z których wynika. */
 export function ProfileCard({p}:{p:Player}){
@@ -25,10 +25,11 @@ export function Titles({p}:{p:Player}){
 }
 const Face=({p}:{p:Player})=><span className="crest" style={{color:HOUSES[p.house].color}}><img src={PLAYER_ART[p.portrait]} alt={'Portret '+p.name}/></span>;
 const Row=({d,a,b}:{d:Difference;a:string;b:string})=><li><b>{d.title}</b><span>{a}: {d.a??'nie było tego w tej historii'}</span><span>{b}: {d.b??'nie było tego w tej historii'}</span></li>;
+const both=(d:Difference)=>d.a!==null&&d.b!==null;
 function Compare({a,b}:{a:Player;b:Player}){
  const years=compare(a,b).filter(y=>y.list.length||y.same),names=a.name===b.name?[a.name+' (1)',b.name+' (2)']:[a.name,b.name];
  return <><div className="compare-head">{[a,b].map((p,i)=><div key={p.id}><Face p={p}/><b>{names[i]}</b><small>{HOUSES[p.house].name}</small><small>{wayName(p)}</small><small>{profileName(p)}</small><small>{endingTitle(p)}</small></div>)}</div>
-  {years.map(y=><details className="chronicle-year" key={y.year}><summary>Rok {ROMAN[y.year as SchoolYear]} · inaczej: {y.list.length}, tak samo: {y.same}</summary><ul className="compare">{y.list.map(d=><Row key={d.title} d={d} a={names[0]} b={names[1]}/>)}</ul></details>)}</>;
+  {years.map(y=><details className="chronicle-year" key={y.year}><summary>Rok {ROMAN[y.year as SchoolYear]} <small>inaczej: {y.list.filter(both).length} · tak samo: {y.same} · tylko jedna postać: {y.list.filter(d=>!both(d)).length}</small></summary><ul className="compare">{y.list.map(d=><Row key={d.title} d={d} a={names[0]} b={names[1]}/>)}</ul></details>)}</>;
 }
 /** Osobny ekran jednej ukończonej historii. */
 export function HistoryScreen({p,all,back,open}:{p:Player;all:readonly Player[];back:()=>void;open:(p:Player)=>void}){
