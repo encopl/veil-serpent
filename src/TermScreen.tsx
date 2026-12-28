@@ -1,3 +1,4 @@
+import {Taken} from './ArchiveScreen';
 import {hasPerk} from './way';
 import React from 'react';
 import {LOCATIONS,SPELLS,type Location} from './data';
@@ -15,12 +16,12 @@ import {MENTOR_ART} from './art';
 import {inSecondTerm} from './education';
 import type {Player} from './engine';
 type Props={p:Player;run:(a:string)=>void};
-function Act({why,title,desc,onClick}:{why:string|null;title:string;desc:string;onClick:()=>void}){return <button className="choice" disabled={why!==null} onClick={onClick}><span><b>{title}</b><small>{desc}</small>{why&&<small className="why">{why}</small>}</span><i>›</i></button>}
+function Act({why,title,desc,onClick,k}:{why:string|null;title:string;desc:string;onClick:()=>void;k?:string}){return <button className="choice" disabled={why!==null} onClick={onClick}><span><b>{title}</b><small>{desc}</small>{k&&<Taken k={k}/>}{why&&<small className="why">{why}</small>}</span><i>›</i></button>}
 const textOf=(p:Player,t:string|((p:Player)=>string))=>typeof t==='string'?t:t(p);
 /** Wydarzenia, zajęcia, wyzwania i misja dostępne w bieżącej lokacji. */
 export function LocationScenes({p,run}:Props){
  return <>{inquiryOpen(p)&&<Inquiry p={p} run={run}/>}{openScenes(p).filter(id=>termScene(id)!.location===p.location).map(id=>{const s=termScene(id)!;return <article className={'school-event '+s.kind} key={id}><span className="eyebrow">{KIND_NAMES[s.kind].toUpperCase()}</span><h3>{s.title}</h3><p>{textOf(p,s.text)}</p>{(s.periods??1)>1&&<small>Trwa {periodsLabel(s.periods!)}</small>}
-  {s.choices.map((c,i)=>{const a='sc:'+id+':'+i;return <Act key={a} why={sceneBlocked(p,a)} title={c.title} desc={c.desc+(c.spell?' · '+SPELLS[c.spell].cost+' EM':'')+(c.risk?' · '+riskLine(p,c.risk):'')} onClick={()=>run(a)}/>})}</article>})}{penancePlace(p)===p.location&&<Penance p={p} run={run}/>}
+  {s.choices.map((c,i)=>{const a='sc:'+id+':'+i;return <Act key={a} k={a} why={sceneBlocked(p,a)} title={c.title} desc={c.desc+(c.spell?' · '+SPELLS[c.spell].cost+' EM':'')+(c.risk?' · '+riskLine(p,c.risk):'')} onClick={()=>run(a)}/>})}</article>})}{penancePlace(p)===p.location&&<Penance p={p} run={run}/>}
   {p.location==='court'&&inSecondTerm(p)&&p.stage>=1&&<Tournament p={p} run={run}/>}</>;
 }
 /** Szlaban albo zadanie naprawcze: krótka scena z nauczycielem. */
