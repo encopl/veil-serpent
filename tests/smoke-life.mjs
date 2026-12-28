@@ -1,0 +1,23 @@
+// Wolny wieczór, klub, mecz i regulamin, bez sieci. Osobny plik, żeby mógł iść równolegle z pozostałymi.
+import {readFileSync} from 'node:fs';
+import {chromium,webkit} from 'playwright';
+import assert from 'node:assert/strict';
+const engine=process.env.BROWSER==='webkit'?'webkit':'chromium',browser=await (engine==='webkit'?webkit.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']}));
+const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true,deviceScaleFactor:2}),page=await context.newPage(),errors=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(String(e)));
+const overflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.game-content')].every(e=>e.scrollWidth<=e.clientWidth)),true);
+const shot=async name=>{await page.screenshot({path:'/tmp/veil-life-'+name+'-'+engine+'.png'});await overflow()};
+const tab=n=>page.getByRole('button',{name:n,exact:false}).last().click(),button=n=>page.getByRole('button',{name:n});
+const reopen=async()=>{await page.getByText('Zapisano lokalnie').waitFor();await page.reload();await page.locator('.save > button',{hasNotText:'kopia'}).first().click()};
+await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173/');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);await context.setOffline(true);await page.reload();
+const saves=JSON.parse(readFileSync(new URL('./fixtures/saves-1.8.0-life.json',import.meta.url),'utf8')),load=async i=>{await page.locator('input[type=file]').setInputFiles({name:'p.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saves[i]))})},open=n=>page.locator('.save > button',{hasText:n}).click(),again=async n=>{await page.getByText('Zapisano lokalnie').waitFor();await page.reload();await open(n)};
+// Wieczór: cena i nagroda widoczne wcześniej, drugi raz dopiero za miesiąc.
+await load(0);await page.locator('summary',{hasText:'Wolny wieczór'}).click();await button(/Pokój wspólny \(0 z 4\).*bez punktów/).click();await page.getByText('Konkurs na najgorszy żart',{exact:false}).first().waitFor();await shot('evening');assert.equal(await page.locator('summary',{hasText:'Wolny wieczór'}).count(),0);await button('Rozumiem').click();
+// Klub: zapis, zagadka przerwana zamknięciem gry i pominięcie.
+await page.locator('summary',{hasText:'Tablica ogłoszeń'}).click();await button(/Szachy Czarodziejów/).click();await tab('Mapa');await button(/Wielka Sala/).first().click();await button(/Idź na spotkanie/).click();await page.getByText('Daj mata w jednym ruchu.').waitFor();await shot('club');await again('Wieczór');await page.getByText('Daj mata w jednym ruchu.').waitFor();await button('Pomiń zagadkę').click();await page.getByText('Harry Potter: zaufanie +1',{exact:false}).or(page.getByText('Ron Weasley: zaufanie +1',{exact:false})).first().waitFor();await shot('club-done');
+// Mecz przerwany po dwóch decyzjach i dokończony.
+await page.reload();await load(1);await button(/Wyjdź na boisko|Wybiegnij|Zagraj/).first().click();for(let i=0;i<14;i++){if(i===2)await again('Mecz');const c=page.locator('.choice:not([disabled])').first();if(await button('Rozumiem').count())break;await c.click();await page.waitForTimeout(80)}
+await page.getByText('Hufflepuff',{exact:false}).first().waitFor();await shot('match');await button('Rozumiem').click();
+// Pokusa: ryzyko jest zapisane przy wyborze, a szlaban dokładnie taki, jak zapowiedziano.
+await tab('Mapa');await button(/Pokój wspólny/).first().click();const risk=button(/Przechowaj ją/);await risk.scrollIntoViewIfNeeded();assert.match(await risk.textContent(),/Filch przeszukuje.*Grozi: szlaban na jedną porę/);await shot('risk');await risk.click();await page.getByText('Kara: szlaban na jedną porę',{exact:false}).waitFor();await button('Rozumiem').click();await again('Mecz');
+await tab('Mapa');await button(/Wielka Sala/).first().click();await button(/Wypoleruj ten medal/).click();await page.getByText('Sprawa zamknięta',{exact:false}).waitFor();await shot('penance');await button('Rozumiem').click();await tab('Dziennik');await page.getByText('Co o Tobie sądzi').first().scrollIntoViewIfNeeded();await shot('remarks');
+assert.deepEqual(errors,[]);console.log('PASS '+engine+': evening, club puzzle interrupted and skipped, match interrupted and finished, visible risk, detention, remarks, offline, no JS errors or horizontal overflow.');await browser.close();
