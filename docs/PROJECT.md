@@ -352,3 +352,16 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Archiwum** (`src/archive.ts`): kopia z końca roku należy do postaci o tym samym imieniu, domu, portrecie, pochodzeniu i różdżce. Porównanie nie wymienia zakończeń, których żadna z postaci nie widziała. Nowa postać nigdy nic nie dziedziczy.
 - **Walka:** najwyższa cecha zastępuje brakującą w 80%, także przy energii. Walki zaczęte wcześniej kończą się na starych zasadach (brak pola `lead`). Po przegranej w turnieju słabości rywala są znane, a jego siła spada o 2 za próbę, najwyżej trzy razy.
 - **Od 1.9.1** w roku VII słabości rywala z turnieju widać przed pierwszą walką (`scouted`), a odporności nie. Każdy rywal z roku VII musi mieć słabość na uderzenie albo ogień, bo tym walczy Pojedynkowicz.
+
+## 32. Wydanie ostateczne (2.0.0)
+
+- **Zapisy** (`src/backup.ts`, `storage.ts`): jeden plik ma wszystkie postacie. Import nigdy niczego nie nadpisuje: identyczne postacie pomija, a zmienione dostają nowe `id`.
+- **Aktualizacja** (`src/update.ts`, `scripts/pwa.mjs`): nowa wersja pobiera się w tle i czeka na zgodę gracza. Otwarta gra działa do końca na starych plikach.
+- **Ustawienia** (`src/settings.ts`) należą do urządzenia, nie do postaci. Nie trafiają do zapisu ani do kopii.
+- **Tekst** ma najmniej 12 pikseli, a wielkości mnoży zmienna `--t`. Przycisk ma co najmniej 44×44.
+- **Portret bohatera** (`src/HeroFace.tsx`, `art.ts`): `heroArt(portret, rok)` szuka `src/assets/ages/portrait-N-young.webp` (lata I–II) i `portrait-N-middle.webp` (III–V). Gdy pliku nie ma, zostaje portret podstawowy. Rama i odznaki tylko czytają zapis.
+- **Rywale:** obraz `src/assets/foes/<rywal>.webp` zastępuje znak. Odbicie używa twarzy gracza.
+- **Obrazy miejsc** powstają w Blenderze i przechodzą przez jeden filtr malarski. Źródła są w plikach projektu (`art-src/2.0.0`), poza repozytorium. Przy portretach nie może być podobieństwa do aktora, napisu ani znaku wodnego.
+- **Dźwięk** (`src/soundWaves.ts`, `sound.ts`): fale liczone wzorami, bez plików i bez muzyki. Domyślnie wyłączony i wtedy silnik audio w ogóle nie powstaje. Efekt wynika z różnicy między zapisami, więc zasady gry nic o dźwięku nie wiedzą.
+- **Dumbledore w roku VI** ma 78 zdrowia zamiast 98, a jego słabości widać przed finałem. Pozostałe rundy roku VI są bez zmian.
+- **Teksty wydanych questów:** kontrakt zamraża także opis i wynik wyboru oraz treść zakończeń. Poprawiać wolno tylko tekst sceny i jej wariantów.
