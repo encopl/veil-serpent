@@ -10,12 +10,8 @@ import {TITLES,titlesOf} from './titles';
 import {ROMAN,yearOf,type SchoolYear} from './year';
 /** Pozostałe postacie na tym urządzeniu. Pusta lista, gdy znacznik jest wyłączony. */
 export const Others=createContext<readonly Player[]>([]);
-const MARKS='veil-other-lives';
-export const marksOn=()=>{try{return localStorage.getItem(MARKS)==='1'}catch{return false}};
-const saveMarks=(on:boolean)=>{try{localStorage.setItem(MARKS,on?'1':'0')}catch{/* Prywatne okno: ustawienie działa do zamknięcia gry. */}};
 export const othersOf=(p:Player,slots:readonly Player[])=>slots.filter(x=>x.id!==p.id&&!sameHero(x,p));
 export function Taken({k}:{k:string}){const names=takenBy(useContext(Others),k);return names.length?<small className="other-life">Tak zdecydowała inna Twoja postać: {names.slice(0,2).join(', ')}{names.length>2&&' i jeszcze '+(names.length-2)}</small>:null}
-export function MarksSwitch({on,set}:{on:boolean;set:(on:boolean)=>void}){return <label className="switch"><input type="checkbox" checked={on} onChange={e=>{saveMarks(e.target.checked);set(e.target.checked)}}/><span><b>Pokazuj wybory innych postaci</b><small>Mały dopisek przy decyzji, którą inna Twoja postać już podjęła.</small></span></label>}
 /** Kim się stajesz: profil i trzy decyzje, z których wynika. */
 export function ProfileCard({p}:{p:Player}){
  const v=profileOf(p);return <><h2>Kim się stajesz</h2>{!v?<p className="muted">Jeszcze za wcześnie, żeby to powiedzieć. Zapytaj po kilku decyzjach.</p>:<article className="school-event profile"><h3>{PROFILES[v.id].name}</h3><p>{PROFILES[v.id].text}</p>{v.why.length>0&&<><small className="eyebrow">Skąd to wiadomo</small><ul>{v.why.map(d=><li key={d.from+d.title}><b>{d.title.replace(/[.]$/,'')}</b><small>{d.from} · rok {ROMAN[d.year as SchoolYear]}</small></li>)}</ul></>}<p className="fine">To opis Twoich decyzji. Niczego nie blokuje i nic nie dodaje.</p></article>}</>;

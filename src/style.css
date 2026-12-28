@@ -67,3 +67,6 @@ details{border-top:1px solid #34473f;margin-top:10px}summary{min-height:44px;dis
 .compare-head small{opacity:.8}
 .compare-head .crest img{width:72px;height:72px;object-fit:cover;border-radius:12px;display:block}
 .chronicle-year summary small{display:block;font:400 12px/1.5 Inter,system-ui,sans-serif;opacity:.75}
+.notice{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px;margin:0 0 16px;background:var(--panel)}
+.notice b,.notice small{display:block}.notice small{color:var(--muted);margin:4px 0 10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.notice .secondary{margin:0}
+:root[data-calm] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
