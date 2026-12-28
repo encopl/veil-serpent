@@ -1,6 +1,6 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 28 grudnia 2026, wersja `2.0.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
+Stan na 28 grudnia 2026, wersja `2.0.1-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
 
 - **Gra opublikowana (0.7.0, sam pierwszy rok):** https://encopl.github.io/veil-serpent/
 - **Repozytorium:** https://github.com/encopl/veil-serpent
@@ -40,6 +40,7 @@ Mobilna gra fabularna w przeglądarce, po polsku. Działa bez serwera, konta i i
 - **Dom (od 1.9.0):** własna historia na sześć lat, dwanaście wydarzeń i dwa questy. W roku V można przyjąć albo odesłać odznakę prefekta.
 - **Wygoda (od 2.0.0):** zwarta księga zaklęć z wyszukiwaniem, dziennik w trzech zakładkach, trzy wielkości tekstu, dźwięk do włączenia, jedna kopia wszystkich postaci i aktualizacja, która czeka na zgodę.
 - **Obrazy (od 2.0.0):** cztery pokoje wspólne, malowane miejsca, twarze rywali i rama portretu z odznakami. Opisy brakujących portretów są w `docs/PORTRETY-2.0.0.md`. Każdy portret ma własne rysy, bez podobieństwa do aktora.
+- **Drogi (od 2.0.1):** talenty Mistrza Transmutacji wzmacniają 10 czarów zmieniających rzeczy, a talenty Uzdrowiciela każdy czar leczący, nie tylko Episkey.
 - **Profil, tytuły i archiwum (od 1.9.0):** gra nazywa charakter na podstawie decyzji, przyznaje 24 tytuły bez premii, a ukończone postacie można porównać rok po roku. Nic z tego nie wpływa na rozgrywkę.
 - **Rozwój:** 6 specjalizacji, 30 talentów, mentorzy, Patronus zależny od charakteru.
 - **Walka:** turowa, z zapowiedzią ruchu przeciwnika. Każdy rywal ma jeden z ośmiu stylów, zauważa nawyki gracza i zapowiada zmianę planu. Mocne zaklęcia potrzebują koncentracji, a proste wykorzystują odsłonięcie. Po walce jest krótka analiza. Co roku jest nowa drabinka turnieju.

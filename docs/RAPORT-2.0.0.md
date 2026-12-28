@@ -9,7 +9,7 @@ Wersja `2.0.0-beta.1`, 28 grudnia 2026, gałąź `feature/2.0.0-e-final` (na nie
 - **Wygoda:** księga zaklęć ma 5 ekranów zamiast 18, dziennik trzy zakładki zamiast 21 ekranów, a menu przycisk „Graj dalej”. Tekst ma trzy wielkości i najmniej 12 pikseli.
 - **Miejsca:** każdy dom ma własny pokój wspólny. Hogsmeade, jezioro, Las i Pokątna powstały od nowa, a sześć innych miejsc dostało ten sam malarski wygląd.
 - **Postacie:** rama portretu w kolorach domu z odznakami prefekta, drogi i drużyny. Ośmioro rywali ma obraz zamiast znaku, a odbicie ma twarz gracza.
-- **Portrety od Enco:** wstawione są Harry, Ron, Neville i Luna. Brakuje 15 osób i ośmiu młodszych wersji bohatera. Gra przyjmuje je pojedynczo, a do tego czasu zostają obecne obrazy.
+- **Portrety od Enco:** wstawione są Harry, Ron, Neville, Luna i Snape. Brakuje 14 osób i ośmiu młodszych wersji bohatera. Gra przyjmuje je pojedynczo, a do tego czasu zostają obecne obrazy.
 - **Dźwięk:** 14 krótkich efektów i tło trzech miejsc, bez plików i bez muzyki. Domyślnie wyłączony.
 - **Dumbledore w roku VI:** jego słabości widać przed finałem, a zdrowie spadło z 98 na 78.
 - **Teksty:** automat przejrzał całą treść gry pod kątem literówek, powtórzeń, cudzysłowów i form „-łeś/-łaś”. Poprawiono kilkanaście miejsc. **Nie był to pełny odczyt wszystkich 181 questów zdanie po zdaniu.**
@@ -43,7 +43,7 @@ Przeciętny gracz z połową punktów w głównej cesze, 48 walk na drogę:
 | Mistrz Transmutacji | 10% | **0%** |
 | Uzdrowiciel | 6% | 73% |
 
-Średnia mieści się w celu, ale Mistrz Transmutacji nadal prawie nie ma szans, także za drugim razem. Turniej można pominąć, więc nie zmieniałem tego dalej bez Twojej decyzji.
+Średnia mieści się w celu, ale Mistrz Transmutacji nadal prawie nie ma szans, także za drugim razem. Turniej można pominąć, więc nie zmieniałem tego dalej bez Twojej decyzji. **Poprawione w [2.0.1](RAPORT-2.0.1.md).**
 
 ## Testy
 
