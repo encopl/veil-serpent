@@ -1,6 +1,6 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 28 grudnia 2026, wersja `1.9.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
+Stan na 28 grudnia 2026, wersja `1.9.1-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
 
 - **Gra opublikowana (0.7.0, sam pierwszy rok):** https://encopl.github.io/veil-serpent/
 - **Repozytorium:** https://github.com/encopl/veil-serpent
@@ -101,7 +101,7 @@ Na końcu powstaje **epilog i Kronika siedmiu lat**, od 1.6.1 napisane od nowa:
 
 ## 4. Co jest sprawdzone, a co nie
 
-- **Przechodzą** testy automatyczne (1934), w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
+- **Przechodzą** testy automatyczne (1936), w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
 - **Nie sprawdzono** nowych wersji na prawdziwym iPhonie ani w silniku Safari (WebKit). Enco potwierdził ogólne działanie wersji opublikowanych do 0.7.0.
 - **Redakcja 1.6.1** objęła prawie całe rozdziały XIII–XIV, dziewięć zakończeń, wszystkie sprawy roku VII, kluczowe sceny rozdziałów III–XII i pojedyncze zwroty w questach lat II–VI. Wszystkie poprawki z powodami są w `docs/REDAKCJA-1.6.1.md`. Questów roku I nie ruszono. Nikt poza Claude nie czytał jeszcze nowych tekstów.
 

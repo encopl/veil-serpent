@@ -351,3 +351,4 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Tytuły** (`src/titles.ts`) liczą się z zapisu i nie mają własnego pola. Nieodkryte widać tylko jako liczbę.
 - **Archiwum** (`src/archive.ts`): kopia z końca roku należy do postaci o tym samym imieniu, domu, portrecie, pochodzeniu i różdżce. Porównanie nie wymienia zakończeń, których żadna z postaci nie widziała. Nowa postać nigdy nic nie dziedziczy.
 - **Walka:** najwyższa cecha zastępuje brakującą w 80%, także przy energii. Walki zaczęte wcześniej kończą się na starych zasadach (brak pola `lead`). Po przegranej w turnieju słabości rywala są znane, a jego siła spada o 2 za próbę, najwyżej trzy razy.
+- **Od 1.9.1** w roku VII słabości rywala z turnieju widać przed pierwszą walką (`scouted`), a odporności nie. Każdy rywal z roku VII musi mieć słabość na uderzenie albo ogień, bo tym walczy Pojedynkowicz.

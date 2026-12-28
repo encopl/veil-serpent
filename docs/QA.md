@@ -1,3 +1,9 @@
+# Raport QA 1.9.1-beta.1
+
+- TypeScript i build: PASS. Vitest: 1936 z 1936. Playwright/Chromium: PASS, dziewięć scenariuszy (393×852, offline).
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.9.1.md](RAPORT-1.9.1.md).
+
 # Raport QA 1.9.0-beta.1
 
 - TypeScript i build: PASS. Vitest: 1930 z 1934 w pełnym przebiegu, cztery błędy poprawione i sprawdzone osobno. Playwright/Chromium: PASS, dziewięć scenariuszy (393×852, offline).
