@@ -117,7 +117,7 @@ Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Zapytaj Enco,
 2. **Recenzja ośmiu nowych questów 1.6.2** (lista w sekcji 10, treść w `docs/questy-1.6.2.md`). Czy każda decyzja naprawdę boli i czy nikt nie mówi nieswoim głosem?
 3. **Recenzja szkoły 1.7.0.** Zadania z lekcji są w `src/tasks/`, zadania nauczycieli w `src/errands.ts`, arkusze SUM i OWUTEM w `src/degreeSheets.ts`. Które pytania są zbyt oczywiste, a które niesprawiedliwe?
 4. **Recenzja 1.8.0.** Teksty meczów są w `src/quidditchTexts.ts`, klubów w `src/clubTexts.ts`, wydarzeń w `src/lifeTerm.ts`, pokus w `src/temptations.ts`, wieczorów w `src/eveningTexts.ts`. Czy żarty się nie powtarzają i czy każdy mówi swoim głosem?
-5. **Pomysły na 1.9.0 „Siedem różnych żyć”:** co ma się naprawdę różnić przy drugim przejściu gry. Projekt zatwierdza Enco.
+5. **Recenzja planu 1.9.0 „Siedem różnych żyć”** (`docs/PLAN-1.9.0.md`). Projekt czeka na decyzję Enco, kodu jeszcze nie ma.
 
 **Obowiązująca kolejność wersji (Enco, 27 grudnia 2026):** 1.6.1 redakcja fabuły, 1.6.2 wybory i konsekwencje, 1.7.0 żywa szkoła, 1.8.0 życie w Hogwarcie, 1.9.0 siedem różnych żyć, 2.0.0 wydanie ostateczne. Zastępuje numery z Fazy II. Po każdej wersji jest raport i przerwa na decyzję Enco.
 
