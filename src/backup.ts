@@ -18,4 +18,4 @@ export function unpack(data:unknown,have:readonly Player[],id:()=>string):Unpack
 }
 const many=(n:number,one:string,few:string,lots:string)=>n+' '+(n===1?one:n%10>1&&n%10<5&&(n%100<10||n%100>20)?few:lots);
 export const importText=(r:Unpacked)=>[r.add.length?'Dodano: '+many(r.add.length,'postać','postacie','postaci')+'.':'Nic nowego do dodania.',r.same?'Już tu były: '+r.same+'.':'',r.bad?'Nie udało się odczytać: '+r.bad+'.':''].filter(Boolean).join(' ');
-export const monthsText=(n:number)=>many(n,'miesiąc szkolny','miesiące szkolne','miesięcy szkolnych');
+export const monthsText=(n:number)=>n>10?'ponad rok szkolny':many(n,'miesiąc szkolny','miesiące szkolne','miesięcy szkolnych');

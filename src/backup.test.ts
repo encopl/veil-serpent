@@ -16,7 +16,7 @@ describe('kopia wszystkich postaci',()=>{
 });
 describe('przypomnienie o kopii',()=>{
  it('liczy miesiące szkolne wszystkich postaci, bez kopii z końca roku',()=>{const a=make('Ala',2*WEEK),b=make('Olek',WEEK),c={...make('Ala',9*WEEK),copy:true as const};expect(playedTime([a,b,c])).toBe(REMIND_AFTER);expect(monthsSince([a,b,c],0)).toBe(3);expect(monthsSince([a,b],1)).toBe(0);expect(monthsSince([],50)).toBe(0)});
- it('odmienia liczby',()=>{expect([1,2,5,12,22,25].map(monthsText)).toEqual(['1 miesiąc szkolny','2 miesiące szkolne','5 miesięcy szkolnych','12 miesięcy szkolnych','22 miesiące szkolne','25 miesięcy szkolnych']);expect(importText({add:[make('A')],same:2,bad:0})).toBe('Dodano: 1 postać. Już tu były: 2.')});
+ it('odmienia liczby',()=>{expect([1,2,5,10,11,300].map(monthsText)).toEqual(['1 miesiąc szkolny','2 miesiące szkolne','5 miesięcy szkolnych','10 miesięcy szkolnych','ponad rok szkolny','ponad rok szkolny']);expect(importText({add:[make('A')],same:2,bad:0})).toBe('Dodano: 1 postać. Już tu były: 2.')});
 });
 describe('ustawienia',()=>{
  it('zaczynają się od zwykłego tekstu i ciszy, a uszkodzone wracają do początkowych',()=>{for(const x of [null,'','{','5','null','{"text":"toString","sound":1,"backup":-4}'])expect(readSettings(x)).toEqual(DEFAULTS)});

@@ -34,7 +34,9 @@ export function HistoryScreen({p,all,back,open}:{p:Player;all:readonly Player[];
   {rest.length>0&&<><h2>Porównaj z inną postacią</h2>{rest.map(x=><button className="choice" key={x.id} onClick={()=>setOther(x.id)}><span><b>{x.name}</b><small>{HOUSES[x.house].name} · {wayName(x)} · {endingTitle(x)}</small></span><i>›</i></button>)}</>}
   <button className="secondary" onClick={()=>open(p)}>Wróć do zamku tą postacią</button></>}</main>;
 }
+const SHELF=3;
 export function FinishedShelf({list,copies,show,remove}:{list:readonly Player[];copies:(p:Player)=>React.ReactNode;show:(p:Player)=>void;remove:(p:Player)=>void}){
- return list.length?<><h2>Ukończone historie</h2>{list.map(p=><React.Fragment key={p.id}><div className="save finished"><button onClick={()=>show(p)}><Face p={p}/><span><b>{p.name}</b><small>{HOUSES[p.house].name} · {wayName(p)} · {profileName(p)}</small><small className="ending">{endingTitle(p)}</small></span><span>›</span></button><button className="delete" aria-label={'Usuń '+p.name} onClick={()=>remove(p)}>×</button></div>{copies(p)}</React.Fragment>)}</>:null;
+ const row=(p:Player)=><React.Fragment key={p.id}><div className="save finished"><button onClick={()=>show(p)}><Face p={p}/><span><b>{p.name}</b><small>{HOUSES[p.house].name} · {wayName(p)} · {profileName(p)}</small><small className="ending">{endingTitle(p)}</small></span><span>›</span></button><button className="delete" aria-label={'Usuń '+p.name} onClick={()=>remove(p)}>×</button></div>{copies(p)}</React.Fragment>;
+ return list.length?<><h2>Ukończone historie</h2>{list.slice(0,SHELF).map(row)}{list.length>SHELF&&<details className="training"><summary>Pozostałe historie ({list.length-SHELF})</summary>{list.slice(SHELF).map(row)}</details>}</>:null;
 }
 export {shelf};
