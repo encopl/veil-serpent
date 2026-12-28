@@ -167,6 +167,23 @@
          "sacrifice": 1
         }
        }
+      },
+      {
+       "title": "Zmień szybę w coś, co ustąpi",
+       "desc": "Dach, który umie się przeciągnąć",
+       "result": "Jedna tafla robi się miękka jak skrzydło ważki. Bluszcz próbuje ją palcem, znajduje luz i przestaje napierać. „Na ile?”, pyta Filch. „Do niedzieli”, mówisz uczciwie. Szkło pamięta, że było szkłem. Sprout głaszcze je przez rękawicę i ono lekko mruczy.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s2-time",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
       }
      ]
     },
@@ -442,6 +459,23 @@
          "compassion": 1
         }
        }
+      },
+      {
+       "title": "Przerób mydło, zamiast je opisywać",
+       "desc": "Niech mówi prawdę tylko wtedy, gdy ktoś zapyta",
+       "result": "Pracujesz nad nim do kolacji. Teraz mydło milczy, dopóki się go nie zapyta, a wtedy najpierw upewnia się: „Na pewno?” George pyta. Mydło odpowiada mu szeptem. George kiwa głową i zawija je w papier jak coś kruchego. „To jest lepszy żart”, mówi. „Ten z czekaniem”.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "ambition": 1
+        }
+       }
       }
      ]
     },
@@ -605,6 +639,22 @@
          "honesty": 1
         },
         "points": 1
+       }
+      },
+      {
+       "title": "Sprawdź, kto miał prawo skończyć tę karę",
+       "desc": "Zamek słucha regulaminu, nie ludzi",
+       "result": "Paragraf jest na dole, pismem wielkości maku: karę może zakończyć „nauczyciel albo ten, komu na tym zależy”. Hermiona czyta to trzy razy. „To przecież każdy”, mówi. „Każdy, kto tu przyszedł przed nami, mógł. I nikt nie doczytał do dołu”.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
        }
       }
      ]
@@ -949,6 +999,23 @@
          }
         }
        }
+      },
+      {
+       "title": "Stań do tego samego pojedynku za Wayne’a",
+       "desc": "Te same ukłony, ten sam zwrot",
+       "result": "Cedrik blednie, ale się kłania. Przy tym samym zwrocie robi się cicho i Twoja osłona zaczyna drżeć dokładnie w tym samym miejscu. Cedrik puszcza różdżkę. Zwyczajnie, na bruk. „Dało się”, mówi. „Przez cały czas się dało”.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s2-cedric",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "law": 1
+        }
+       }
       }
      ]
     },
@@ -1262,6 +1329,22 @@
        "spell": "vulnera",
        "effects": {
         "points": 2
+       }
+      },
+      {
+       "title": "Zapytaj, które miejsce boli najciszej",
+       "desc": "Tego pytania nie ma w karcie pacjenta",
+       "result": "Edgar zaczyna od łokcia, z przyzwyczajenia. Potem odkłada książkę. „Uszy”, mówi. „Ale od środka”. W dormitorium śpi z pięcioma osobami, z których cztery śpiewają. Pani Pomfrey za parawanem bardzo cicho skreśla w karcie dwa łokcie.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
        }
       }
      ]

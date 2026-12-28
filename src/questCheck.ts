@@ -13,7 +13,7 @@ import {TALENT_IDS} from './talents';
 import {TRIPS,type Trip} from './trips';
 import type {Condition,Quest,QuestEffects} from './quests';
 /** Flagi ustawiane poza questami, do których treść może się odwoływać. Test pilnuje, że każdą ustawia kod gry. */
-export const STORY_FLAGS=['reported','peaceful','shadow-defeated','council-truth','council-secret','chapter2-truth','chapter2-secret','chapter2-friend','house-virtue','house-temptation','dark-used','dark-exposed','detention-served','dorian-letter','second-sign','sentinel-name','rook-hint','library-arson','knot-rook','knot-alone','knot-friends','knot-done','knot-sealed','knot-shared','knot-kept','duel-win','tour-won','mentor-graduate','runes-read','permit-home','permit-teacher','permit-secret'] as const;
+export const STORY_FLAGS=['w4-contract','reported','peaceful','shadow-defeated','council-truth','council-secret','chapter2-truth','chapter2-secret','chapter2-friend','house-virtue','house-temptation','dark-used','dark-exposed','detention-served','dorian-letter','second-sign','sentinel-name','rook-hint','library-arson','knot-rook','knot-alone','knot-friends','knot-done','knot-sealed','knot-shared','knot-kept','duel-win','tour-won','mentor-graduate','runes-read','permit-home','permit-teacher','permit-secret'] as const;
 export const LIMITS={title:40,choice:45,desc:60,text:[200,600],result:[100,350]} as const;
 /** Najwięcej punktów domu, jakie może dać jedna droga przez quest. */
 export const MAX_PATH_POINTS=10,CHAPTER_POINTS=15;

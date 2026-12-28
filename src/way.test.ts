@@ -9,7 +9,9 @@ import {eveningFree} from './evenings';
 import {foresee} from './foresight';
 import {penalty,penaltyText} from './regulations';
 import {SUBJECT_IDS} from './curriculum';
-import {QUESTS} from './quests';
+import {QUESTS,choiceVisible,questBlocked,questStatus,wayEcho,wayFateTraces} from './quests';
+import {WAY_ECHO} from './wayEcho';
+import {WAY_FATE} from './wayFate';
 import {TERM_IDS,openScenes,termScene} from './secondTerm';
 import {PERKS,SKILLS,SKILL_IDS,type Perk} from './skills';
 import {SPEC_IDS,affinity,type SpecId} from './specializations';
@@ -69,4 +71,23 @@ describe('sceny drogi',()=>{
    p.location=scene.location;for(let i=0;i<3;i++){const q=act(p,'sc:'+id+':'+i);expect(q).not.toBe(p);expect(yearOf(q)).toBe(y);expect(openScenes(q)).not.toContain(id)}
    for(const c of scene.choices){expect(c.need).toBeUndefined();expect(c.title.length).toBeLessThanOrEqual(60);expect(c.result.length).toBeGreaterThan(100);expect(c.effect.xp).toBe(scene.choices[0].effect.xp)}}});
  it('teksty nie zdradzają płci gracza i nie wstawiają romansów',()=>{const all=JSON.stringify(WAY_SCENES)+JSON.stringify(SKILLS)+JSON.stringify(WAYS);expect(all).not.toMatch(/(ałeś|ałaś|iłeś|iłaś|yłeś|yłaś|łbyś|łabyś)/);expect(all).not.toMatch(/pocał|zakochan|randk/i)});
+});
+describe('questy głównej drogi',()=>{
+ const own=QUESTS.flatMap(q=>q.steps.flatMap(s=>s.choices.map((c,i)=>({q,s,c,i})))).filter(x=>x.c.need?.way&&!x.q.id.startsWith('y5-way-'));
+ it('48 wyborów, po osiem na drogę, zawsze na końcu listy, ze śladem w następnej scenie, jeśli po wyborze jest jeszcze scena',()=>{
+  expect(own).toHaveLength(48);for(const w of SPEC_IDS)expect(own.filter(x=>x.c.need!.way!.includes(w)),w).toHaveLength(8);
+  for(const {q,s,i} of own){expect(s.choices.slice(i).every(c=>c.need?.way),q.id+'/'+s.id).toBe(true);if(!s.choices[i].next!.startsWith('end:'))expect(WAY_ECHO[q.id+':'+s.id+':'+i],q.id+'/'+s.id+'/'+i).toBeTruthy()}
+  expect(Object.keys(WAY_ECHO)).toHaveLength(45);
+ });
+ it('wybór innej drogi jest ukryty, a własnej widoczny',()=>{
+  for(const {c} of own){const w=c.need!.way![0],p=pupil(5);expect(choiceVisible(p,{...c,need:{way:[w]}})).toBe(false);p.path={talents:[],way:w,since:3};expect(choiceVisible(p,{...c,need:{way:[w]}})).toBe(true)}
+ });
+ it.each(SPEC_IDS)('quest drogi: %s ma trzy zakończenia, a każde wraca w siódmym roku i w kronice',w=>{
+  const q=QUESTS.find(x=>x.id==='y5-way-'+w)!,p=pupil(5);date(p,5,24*WEEK);expect(questStatus(p,q)).toBe('hidden');p.path={talents:[],way:w,since:3};expect(questStatus(p,q)).toBe('available');
+  expect(q.endings).toHaveLength(3);const found=new Set<string>();
+  const walk=(x:Player,depth:number)=>{if(depth>6)throw Error('pętla');const r=x.quests?.[q.id],e=r?.ending;if(e){found.add(e);expect(wayFateTraces(x)).toEqual([WAY_FATE[q.id+':'+e].after]);expect(WAY_FATE[q.id+':'+e].supper).toBeTruthy();expect(validateSave(structuredClone(x))).toBe(true);return}
+   const s=q.steps.find(y=>y.id===(r?.step??q.first))!;s.choices.forEach((_,i)=>{const y=structuredClone(x);y.location=s.location;const a='q:'+q.id+':'+s.id+':'+i;if(!questBlocked(y,a))walk(act(y,a),depth+1)})};
+  walk(p,0);expect(found.size).toBe(3);
+ });
+ it('w ostatniej kolacji odzywa się tylko przeżyta historia',()=>{const q=QUESTS.find(x=>x.id==='ch14')!,p=pupil(7);p.quests={ch14:{step:'s4',choices:['s3:0']}} as unknown as Player['quests'];expect(wayEcho(p,q)).toBeUndefined();p.quests!['y5-way-healer']={choices:['s1:0'],ending:'walk'} as never;expect(wayEcho(p,q)).toBe(WAY_FATE['y5-way-healer:walk'].supper)});
 });

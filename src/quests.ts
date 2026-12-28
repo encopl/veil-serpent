@@ -1,5 +1,7 @@
 /** Silnik questów z pakietów `content/quests`. Treść jest danymi, a ten moduł jako jedyny zmienia stan questa. */
 import {fieldCost,wayOf} from './way';
+import {WAY_ECHO} from './wayEcho';
+import {WAY_FATE} from './wayFate';
 import {ATTRS,LOCATIONS,MORALS,SPELLS,type Attribute,type House,type Location,type Moral,type SpellId} from './data';
 import {DAY,MONTHS} from './calendar';
 import {monthOpen,yearOf} from './year';
@@ -90,6 +92,11 @@ export const entryStep=(p:Player,q:Quest)=>q.entries?.find(e=>meets(p,e.when))?.
 /** Scena do rozegrania: bieżąca albo pierwsza, jeżeli quest dopiero czeka. */
 export function questScene(p:Player,q:Quest):QuestStep|undefined{const s=questStatus(p,q);return s==='available'?stepOf(q,entryStep(p,q)):s==='active'?stepOf(q,questRecord(p,q.id)!.step!):undefined}
 export const sceneText=(p:Player,s:QuestStep)=>s.variants?.find(v=>meets(p,v.when))?.text??s.text;
+/** Zdanie o tym, co w poprzedniej scenie zmieniła główna droga. */
+const wayFates=(p:Player)=>Object.entries(WAY_FATE).filter(([k])=>{const [id,end]=k.split(':');return questRecord(p,id)?.ending===end}).map(e=>e[1]);
+/** Co zostało z questa głównej drogi, jednym zdaniem do kroniki. */
+export const wayFateTraces=(p:Player):string[]=>wayFates(p).map(f=>f.after);
+export const wayEcho=(p:Player,q:Quest):string|undefined=>{if(q.id==='ch14'&&questScene(p,q)?.id==='s4')return wayFates(p)[0]?.supper;const last=questRecord(p,q.id)?.choices.at(-1);return last?WAY_ECHO[q.id+':'+last]:undefined};
 /** Opcja z niespełnionym warunkiem fabularnym jest ukryta. Opcja, której brakuje tylko rozwoju, jest widoczna z powodem blokady. */
 export const choiceVisible=(p:Player,c:QuestChoice)=>whyNot(p,c.need)!==HIDDEN;
 /** Kiedy scena się zacznie, jeżeli jest jeszcze za wcześnie. Rozdziały rozkładają się dzięki temu na cały rok. */
