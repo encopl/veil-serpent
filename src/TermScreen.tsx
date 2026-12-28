@@ -10,7 +10,7 @@ import {ENEMIES,TAGS} from './enemies';
 import {yearOf,type SchoolYear} from './year';
 import {penanceNow,penancePlace,rulesOf,PENALTY,riskLine,ruleBlocked} from './regulations';
 import {EVENINGS,HOST_IDS,eveningBlocked,eveningFree,eveningsSeen,greeting,nextEvening,promise} from './evenings';
-import {RHYTHM,rhythm,roundOf,roundsOf,tournamentBlocked} from './tournament';
+import {RHYTHM,rhythm,scouted,roundOf,roundsOf,tournamentBlocked} from './tournament';
 import {periodsLabel} from './calendar';
 import {MENTOR_ART} from './art';
 import {inSecondTerm} from './education';
@@ -37,8 +37,8 @@ export function EveningBoard({p,run}:Props){
 const FOCUS:Record<SchoolYear,string>={1:'Rok I: atak i obrona. Osłona na impuls, unik na szybki atak.',2:'Rok II: zamiary. Każdy rywal ma swoją kolejność ruchów.',3:'Rok III: kontrola. Usuwaj efekty i pilnuj dystansu.',4:'Rok IV: siły. Energia, koncentracja i oddech liczą się bardziej niż jeden mocny czar.',5:'Rok V: adaptacja. Gdy rywal zapowie nowy plan, zmień swój.',6:'Rok VI: strategia. Szukaj planu dłuższego niż jedna tura.',7:'Rok VII: mistrzostwo. Przyda się wszystko, co umiesz.'};
 function Tournament({p,run}:Props){
  const n=roundOf(p),r=roundsOf(p)[n];
- return <article className="school-event challenge"><span className="eyebrow">TURNIEJ POJEDYNKÓW</span><h3>{r?r.name:'Turniej wygrany'}</h3><ol className="rounds">{roundsOf(p).map((x,i)=><li key={x.name} className={i<n?'done':i===n?'now':''}><b>{i<n?'✓':i+1}</b><small>{x.name}<br/>{ENEMIES[x.enemy].name}</small></li>)}</ol>{r&&<p className="muted small">{FOCUS[yearOf(p)]}</p>}{r&&(rhythm(p)>0||hasPerk(p,'prime'))&&<p className="muted small">Słabości: {ENEMIES[r.enemy].weak.map(t=>TAGS[t]).join(', ')||'brak'} · Odporności: {ENEMIES[r.enemy].resist.map(t=>TAGS[t]).join(', ')||'brak'}</p>}
-  {r?<Act why={tournamentBlocked(p)} title={'Stań do walki: '+ENEMIES[r.enemy].name} desc={rhythm(p)?'Znasz już słabości i rytm tego rywala: ciosy słabsze o '+rhythm(p)*RHYTHM:'Jedno podejście dziennie · po porażce znasz słabości rywala, a jego ciosy słabną'} onClick={()=>run('tour:fight')}/>:<p>Twoje imię wygrawerowano na tablicy przy arenie.</p>}</article>;
+ return <article className="school-event challenge"><span className="eyebrow">TURNIEJ POJEDYNKÓW</span><h3>{r?r.name:'Turniej wygrany'}</h3><ol className="rounds">{roundsOf(p).map((x,i)=><li key={x.name} className={i<n?'done':i===n?'now':''}><b>{i<n?'✓':i+1}</b><small>{x.name}<br/>{ENEMIES[x.enemy].name}</small></li>)}</ol>{r&&<p className="muted small">{FOCUS[yearOf(p)]}</p>}{r&&(rhythm(p)>0||hasPerk(p,'prime')||scouted(p))&&<p className="muted small">Słabości: {ENEMIES[r.enemy].weak.map(t=>TAGS[t]).join(', ')||'brak'}{rhythm(p)>0||hasPerk(p,'prime')?' · Odporności: '+(ENEMIES[r.enemy].resist.map(t=>TAGS[t]).join(', ')||'brak'):'. Widać je na treningach.'}</p>}
+  {r?<Act why={tournamentBlocked(p)} title={'Stań do walki: '+ENEMIES[r.enemy].name} desc={rhythm(p)?'Znasz już słabości i rytm tego rywala: ciosy słabsze o '+rhythm(p)*RHYTHM:'Jedno podejście dziennie · po porażce znasz rywala lepiej, a jego ciosy słabną'} onClick={()=>run('tour:fight')}/>:<p>Twoje imię wygrawerowano na tablicy przy arenie.</p>}</article>;
 }
 function Inquiry({p,run}:Props){
  const row=(a:string,title:string,desc:string)=><Act why={darkBlocked(p,a)} title={title} desc={desc} onClick={()=>run(a)}/>;

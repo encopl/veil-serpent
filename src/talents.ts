@@ -12,8 +12,8 @@ export const COST=[1,1,2,3] as const;
 export const TALENTS:Record<TalentId,Talent>={
  'first-move':{spec:'duelist',tier:0,name:'Pierwszy ruch',desc:'Zawsze masz inicjatywę, a pierwszy atak przeciwnika zadaje połowę obrażeń.'},
  riposte:{spec:'duelist',tier:1,name:'Kontrzaklęcie',desc:'Przerwanie ataku zwraca 4 EM.'},
- breaker:{spec:'duelist',tier:2,name:'Przełamanie',desc:'Osłona przeciwnika zatrzymuje jedną czwartą obrażeń zamiast połowy.',excludes:'rhythm'},
- rhythm:{spec:'duelist',tier:2,name:'Rytm pojedynku',desc:'Zaklęcie bojowe inne niż poprzednie zadaje 3 obrażenia więcej.',excludes:'breaker'},
+ breaker:{spec:'duelist',tier:2,name:'Przełamanie',desc:'Osłona przeciwnika zatrzymuje jedną czwartą obrażeń zamiast połowy, a ataki zadają 2 obrażenia więcej.',excludes:'rhythm'},
+ rhythm:{spec:'duelist',tier:2,name:'Rytm pojedynku',desc:'Zaklęcie bojowe inne niż poprzednie zadaje 4 obrażenia więcej.',excludes:'breaker'},
  initiative:{spec:'duelist',tier:3,name:'Przejęta inicjatywa',desc:'Po przerwaniu ataku następne zaklęcie ofensywne zadaje podwójne obrażenia.'},
  bulwark:{spec:'defender',tier:0,name:'Trwała osłona',desc:'Połowa niewykorzystanej osłony Protego przechodzi na następną turę.'},
  'steady-guard':{spec:'defender',tier:1,name:'Pewna garda',desc:'Skupienie daje osłonę 6 zamiast 2.'},

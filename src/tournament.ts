@@ -11,6 +11,8 @@ import {busy,flag,note,rel,xp,type Player} from './engine';
 export type TournamentRecord={round:number;day:number;/** Od 1.9.0: podejścia do bieżącej rundy. */tries?:number};
 /** Kto wraca do tego samego rywala, zna już jego rytm: ciosy są słabsze o 2 za każdą porażkę, najwyżej trzy razy. */
 export const RHYTHM=2,MAX_RHYTHM=3;
+/** W ostatnim turnieju rywale ćwiczą przy całej szkole, więc ich słabości widać przed pierwszą walką. Odporności zostają tajemnicą. */
+export const scouted=(p:Player)=>yearOf(p)===7;
 export const rhythm=(p:Player)=>Math.min(MAX_RHYTHM,p.tournament?.tries??0);
 export const TOURNAMENT='tournament';
 export const ROUNDS:readonly {enemy:EnemyId;name:string;points:number}[]=[{enemy:'perrin',name:'Eliminacje',points:3},{enemy:'linnea',name:'Ćwierćfinał',points:6},{enemy:'cato',name:'Półfinał',points:10},{enemy:'duel',name:'Finał',points:18}];
@@ -32,7 +34,7 @@ export function tournamentBlocked(p:Player):string|null{
 /** Porażka nie wyklucza z turnieju: tę samą rundę można powtórzyć następnego dnia. */
 export function tournamentAct(q:Player):boolean{
  if(tournamentBlocked(q)!==null)return false;const n=roundOf(q),known=rhythm(q);q.tournament={round:n,day:today(q),tries:(q.tournament?.tries??0)+1};beginCombat(q,roundsOf(q)[n].enemy,TOURNAMENT);
- const c=q.combat!;c.max=c.hp=Math.round(c.hp*(1+.1*n));if(hasPerk(q,'prime'))c.known=true;if(known){c.known=true;c.power=Math.max(0,(c.power??0)-known*RHYTHM);c.log.push('Znasz już rytm i słabości tego rywala. Ciosy słabsze o '+known*RHYTHM+'.')}return true;
+ const c=q.combat!;c.max=c.hp=Math.round(c.hp*(1+.1*n));if(scouted(q))c.scouted=true;if(hasPerk(q,'prime'))c.known=true;if(known){c.known=true;c.power=Math.max(0,(c.power??0)-known*RHYTHM);c.log.push('Znasz już rytm i słabości tego rywala. Ciosy słabsze o '+known*RHYTHM+'.')}return true;
 }
 export function tournamentWon(q:Player){
  const n=roundOf(q),r=roundsOf(q)[n];if(!r)return;q.tournament={round:n+1,day:q.tournament?.day??today(q)};
