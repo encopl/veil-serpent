@@ -37,6 +37,8 @@ dark sol serve → serve 0 13 96
 dark sol usurper → usurper 0 13 96 
 dark sol night → night 0 13 96 
 kindA sol dawn → dawn 11 0 75 neville,draco,harry,weasleys,luna,lupin,teachers,voice,aunt,rhys,guardian
+kindB sol dawn → dawn 10 0 75 draco,harry,hermione,weasleys,luna,lupin,voice,aunt,rhys,guardian
+kindGrey sol mask → serve 3 5 98 draco,luna,guardian
 social thorn legend → dawn 10 0 75 
 social thorn dawn → dawn 10 0 75 
 social thorn mercy → mercy 10 0 75 
@@ -56,6 +58,8 @@ dark thorn serve → serve 0 13 96
 dark thorn usurper → usurper 0 13 96 
 dark thorn night → night 0 12 96 
 kindA thorn dawn → dawn 10 0 75 neville,draco,weasleys,luna,lupin,teachers,voice,aunt,rhys,guardian
+kindB thorn dawn → dawn 10 0 75 draco,harry,hermione,weasleys,luna,lupin,voice,aunt,rhys,guardian
+kindGrey thorn mask → serve 3 5 94 draco,luna,guardian
 social veyr legend → dawn 10 0 75 
 social veyr dawn → dawn 10 0 75 
 social veyr mercy → mercy 10 0 75 
@@ -75,4 +79,6 @@ dark veyr serve → serve 0 12 96
 dark veyr usurper → usurper 0 12 96 
 dark veyr night → night 0 12 96 
 kindA veyr dawn → dawn 10 0 75 neville,draco,weasleys,luna,lupin,teachers,voice,aunt,rhys,guardian
+kindB veyr dawn → dawn 10 0 75 draco,harry,hermione,weasleys,luna,lupin,voice,aunt,rhys,guardian
+kindGrey veyr mask → serve 2 6 98 draco,guardian
 ```
