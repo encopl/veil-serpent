@@ -11,6 +11,10 @@ Tu są gotowe opisy do ChatGPT. Najważniejsze jest pierwszych dziewięć osób.
 
 Kadrowanie, kolory i rozmiar robię ja. Do gry nie wejdzie obraz, na którym widać podobieństwo do aktora, napis albo znak wodny.
 
+## Gdy generator odmówi
+
+ChatGPT może zablokować portret znanej postaci (28.12.2026 odmówił Harry'ego i zaproponował autorskiego czarodzieja). Przyjmij wtedy jego propozycję: własne rysy, bez nazwiska i bez znaków rozpoznawczych. Nie obchodź blokady. Osoba bez obrazu zostaje przy obecnej sylwetce.
+
 ## Osoby
 
 **1. Harry Potter**

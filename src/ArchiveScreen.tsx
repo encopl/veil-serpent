@@ -1,7 +1,7 @@
 /** Karta charakteru, tytuły i półka ukończonych historii. Wszystko tylko czyta zapisy. */
 import React,{createContext,useContext,useState} from 'react';
 import {compare,endingTitle,profileName,sameHero,shelf,takenBy,wayName,type Difference} from './archive';
-import {PLAYER_ART} from './art';
+import {HeroFace} from './HeroFace';
 import {PROFILES,profileOf} from './character';
 import {HOUSES} from './data';
 import type {Player} from './engine';
@@ -19,7 +19,7 @@ export function ProfileCard({p}:{p:Player}){
 export function Titles({p}:{p:Player}){
  const have=titlesOf(p),left=TITLES.length-have.length;return <><h2>Tytuły</h2>{have.length?<ul className="titles">{have.map(t=><li key={t.id}><b>{t.name}</b><span>{t.text}</span></li>)}</ul>:<p className="muted">Jeszcze żadnego.</p>}{left>0&&<p className="fine">Nieodkryte: {left}. Niektóre wykluczają się nawzajem, więc jedna postać nie zbierze wszystkich.</p>}</>;
 }
-const Face=({p}:{p:Player})=><span className="crest" style={{color:HOUSES[p.house].color}}><img src={PLAYER_ART[p.portrait]} alt={'Portret '+p.name}/></span>;
+const Face=({p}:{p:Player})=><HeroFace p={p} className="crest"/>;
 const Row=({d,a,b}:{d:Difference;a:string;b:string})=><li><b>{d.title}</b><span>{a}: {d.a??'nie było tego w tej historii'}</span><span>{b}: {d.b??'nie było tego w tej historii'}</span></li>;
 const both=(d:Difference)=>d.a!==null&&d.b!==null;
 function Compare({a,b}:{a:Player;b:Player}){
