@@ -70,6 +70,8 @@ const EMPTY:CraftRecord={v:1,stock:{},potions:{},made:{},gear:[],worn:{},gathere
 /** Odczyt niczego nie dopisuje do zapisu. */
 export const craftOf=(p:Player):CraftRecord=>p.craft??EMPTY;
 const ensure=(q:Player):CraftRecord=>q.craft??=structuredClone(EMPTY);
+/** Składnik w prezencie: z klubu albo na święta. */
+export function addStock(q:Player,k:IngredientId,n:number){ensure(q).stock[k]=stockOf(q,k)+n}
 export const stockOf=(p:Player,k:IngredientId)=>craftOf(p).stock[k]??0;
 /** Napój regeneracyjny od 0.1.0 leży w `items` i tam zostaje. */
 export const potionCount=(p:Player,k:PotionId)=>k==='tonic'?p.items.tonic??0:craftOf(p).potions[k]??0;

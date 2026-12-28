@@ -19,13 +19,14 @@ import {thinking} from './combatSim';
 import type {SpellId} from './data';
 import {choiceVisible,questBlocked,questScene,questsWith,type Quest,type QuestChoice} from './quests';
 import {startCombat} from './combat';
+import {clubNow,clubPlace,clubsOf,meetingOpen,solution,type ClubId} from './clubs';
 import {FAN_WAYS,PLAYS,catchChance,gameNow,matchNow,oddsOf,positionIn,type Role} from './quidditch';
 import {inquiryOpen} from './darkArts';
 /**
  * Osobowość bota: czego szuka i co pomija. Dodana w audycie przed 1.6.0. Bez niej bot gra dokładnie tak jak wcześniej,
  * dlatego dawne tabele w `docs/baseline` pozostają porównywalne.
  */
-export type Persona={/** Zakończenia, do których bot dąży, o ile są osiągalne. */goals?:Readonly<Record<string,readonly string[]>>;/** Ocena wyboru w queście. */score?:(p:Player,c:QuestChoice)=>number;/** Które questy w ogóle zaczyna. */takes?:(q:Quest)=>boolean;/** Co pomija. */skip?:readonly ('lekcje'|'egzaminy'|'zaklęcia'|'turniej'|'mentorzy'|'spotkania'|'sceny'|'ćwiczenia')[];/** Od 1.8.0: rola w drużynie quidditcha albo kibicowanie. Brak oznacza postać, której sport nie obchodzi. */sport?:Role|'fan';/** Turniej i mentorzy przed questami. */duelsFirst?:boolean;/** Własna droga przez rozdziały I i II. */story?:readonly (readonly [string,Player['location']])[];/** Kolejność prób w scenach semestru. */scene?:(id:string)=>readonly number[];/** Czyta zakazane księgi i kłamie w dochodzeniu. */dark?:boolean;style?:{attr:Attribute;specs:readonly SpecId[]}};
+export type Persona={/** Zakończenia, do których bot dąży, o ile są osiągalne. */goals?:Readonly<Record<string,readonly string[]>>;/** Ocena wyboru w queście. */score?:(p:Player,c:QuestChoice)=>number;/** Które questy w ogóle zaczyna. */takes?:(q:Quest)=>boolean;/** Co pomija. */skip?:readonly ('lekcje'|'egzaminy'|'zaklęcia'|'turniej'|'mentorzy'|'spotkania'|'sceny'|'ćwiczenia')[];/** Od 1.8.0: rola w drużynie quidditcha albo kibicowanie. Brak oznacza postać, której sport nie obchodzi. */sport?:Role|'fan';/** Kluby, do których postać należy przez całą szkołę. */clubs?:readonly ClubId[];/** Turniej i mentorzy przed questami. */duelsFirst?:boolean;/** Własna droga przez rozdziały I i II. */story?:readonly (readonly [string,Player['location']])[];/** Kolejność prób w scenach semestru. */scene?:(id:string)=>readonly number[];/** Czyta zakazane księgi i kłamie w dochodzeniu. */dark?:boolean;style?:{attr:Attribute;specs:readonly SpecId[]}};
 /** Czy z tej sceny da się dojść do jednego z podanych zakończeń (bez sprawdzania warunków po drodze). */
 function leads(q:Quest,next:string|undefined,ends:readonly string[],seen=new Set<string>()):boolean{
  if(!next||seen.has(next))return false;if(next.startsWith('end:'))return ends.includes(next.slice(4));seen.add(next);
@@ -40,7 +41,7 @@ export type Year={p:Player;time:Record<Activity,number>;storyDay:number;/** Napo
 /** Spokojny gracz chodzi na lekcje i żyje historią, uczący się stawia na zaklęcia, ambitny próbuje wszystkiego, a odkrywca najpierw rozwiązuje cudze sprawy. */
 export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},check:(p:Player)=>void=()=>{},/** Absolwent poprzedniego roku: bot spędza wakacje i gra następny rok. */graduate?:Player):Year{
  const who=limits.persona,skip=(x:NonNullable<Persona['skip']>[number])=>!!who?.skip?.includes(x),style=who?.style??STYLES[house],time=Object.fromEntries(ACTIVITIES.map(a=>[a,0])) as Record<Activity,number>,gates={seen:0,open:0},cast:Year['cast']={};let idle=0,storyDay=0,fights=0,repeats=0;
- const kind=(a:string):Activity=>/^quid:/.test(a)?'życie szkolne':/^school:(drill|study)/.test(a)?'ćwiczenia':/^school:wait|^rest/.test(a)?'odpoczynek i czekanie':/^school:(exam|degree)/.test(a)||['exam','final'].includes(schoolOf(p).active?.kind??'')?'egzaminy':schoolOf(p).active?.kind==='spell'?'zaklęcia':schoolOf(p).active?.kind==='repeat'?'ćwiczenia':schoolOf(p).active?.kind==='errand'?'spotkania i mentorzy':a.startsWith('school:')?'lekcje':a.startsWith('spell:')?'zaklęcia':a.startsWith('craft:')?'alchemia':a.startsWith('trip:')?'wyjazdy':a.startsWith('q:')?'questy':/^(sc|enc|mentor|tour|path):/.test(a)?'spotkania i mentorzy':'historia';
+ const kind=(a:string):Activity=>/^(quid|club):/.test(a)?'życie szkolne':/^school:(drill|study)/.test(a)?'ćwiczenia':/^school:wait|^rest/.test(a)?'odpoczynek i czekanie':/^school:(exam|degree)/.test(a)||['exam','final'].includes(schoolOf(p).active?.kind??'')?'egzaminy':schoolOf(p).active?.kind==='spell'?'zaklęcia':schoolOf(p).active?.kind==='repeat'?'ćwiczenia':schoolOf(p).active?.kind==='errand'?'spotkania i mentorzy':a.startsWith('school:')?'lekcje':a.startsWith('spell:')?'zaklęcia':a.startsWith('craft:')?'alchemia':a.startsWith('trip:')?'wyjazdy':a.startsWith('q:')?'questy':/^(sc|enc|mentor|tour|path):/.test(a)?'spotkania i mentorzy':'historia';
  const slip=(n:number)=>!!limits.slips&&n%limits.slips===0;
  let p:Player=graduate??createPlayer({name:'Kampania '+house,portrait:0,house,origin:'ordinary',wand:'ash',trait:style.attr});
  const go=(a:string,at?:Player['location'])=>{const q=at?move(p,at):p,n=act(q,a);if(n===q)return false;time[kind(a)]+=n.time-p.time;p=n;if(!storyDay&&p.stage===10)storyDay=Math.floor(p.time/DAY)+1;check(p);return true};
@@ -55,6 +56,11 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
   for(let m=matchNow(p);m;m=matchNow(p)){if(m.sight){go(!m.waited&&catchChance(p,m)<48?'quid:hold':'quid:dive');continue}
    const worth=PLAYS[positionIn(p,m.game)].map((x,n)=>{const o=oddsOf(p,m!,n),left=m!.st-x.c;return (o.low+o.high)/200*(x.us+x.them+x.i*20)+Math.min(4,left)*5-(left<0?14:0)});go('quid:play:'+m.turn+':'+worth.indexOf(Math.max(...worth)))}
   return true};
+ /** Klub: zagadkę rozwiązuje, a co `slips`-tą pomija. W decyzjach zmienia zdanie z roku na rok. */
+ const clubs=(ids:readonly ClubId[])=>ids.some(id=>{
+  if(!clubsOf(p).member.includes(id))go('club:join:'+id);if(!clubsOf(p).member.includes(id)||!meetingOpen(p,id))return false;const at=clubPlace(p,id);
+  if(!go('club:go:'+id,at))return [2,0,1].some(k=>go('club:pick:'+id+':'+(k+yearOf(p))%3,at));
+  if(slip(p.time)&&go('club:skip'))return true;for(const n of solution(p)){const c=clubNow(p)!;go('club:try:'+(c.picks.length+c.tries*100)+':'+n)}return !clubNow(p)});
  if(graduate){go('year:leave','hall');for(let i=0;p.summer;i++)go('year:pick:'+i+':'+i%3);if(yearOf(p)!==yearOf(graduate)+1)throw Error('bot nie przeszedł do następnego roku')}
  for(let guard=0;yearTime(p)<YEAR&&guard<6000;guard++){
   while(p.points&&!limits.raw)p=spend(p,p.attrs[style.attr]<7?style.attr:p.attrs.resolve<6?'resolve':'control');
@@ -70,6 +76,7 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
   if(a?.kind==='final'){go(solveStep(p,slip(a.picks.length+SUBJECT_IDS.indexOf(a.subject)))!);continue}
   if(p.hp<maxHP(p)*.6||p.mana<maxMana(p)*.4){go('rest','dorm');continue}
   if(who?.sport&&sport(who.sport))continue;
+  if(who?.clubs&&clubs(who.clubs))continue;
   if(who?.dark&&(inquiryOpen(p)?go('dark:lie','hall'):go('dark:read','library')))continue;
   const now=skip('lekcje')?null:lessonNow(p.time);if(now&&go('school:lesson:'+now,SUBJECTS[now].location))continue;
   if(!skip('egzaminy')&&(['practical','theory'] as const).some(e=>(schoolOf(p).exams[e].best??0)<70&&go('school:exam:'+e,'hall')))continue;

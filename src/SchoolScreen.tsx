@@ -8,6 +8,7 @@ import {DegreePanel,DegreesHere,ExamActivity,FinalActivity,Focus,TheoryReview} f
 import {ErrandActivity,RepeatActions,RepeatActivity,SpellActivity} from './PracticeScreen';
 import {FINALS,cupShare,cupTable} from './cup';
 import {MentorList,SceneList} from './TermScreen';
+import {ClubPlan} from './ClubScreen';
 import {QuidditchPlan,QuidditchTable} from './QuidditchScreen';
 import {QuestList} from './QuestScreen';
 import {schoolStatus} from './school';
@@ -50,7 +51,7 @@ export function SchoolScreen({p,run,go}:Props){
    {now&&!programBlocked(p,now)&&<><Action p={p} run={run} action={'school:lesson:'+now} title={'Weź udział: '+SUBJECTS[now].name} desc={lessonsIn(yearOf(p),now)[s.subjects[now].lessons].title+' · 1 pora dnia'}/>{p.stage>=1&&goTo(SUBJECTS[now].location)}</>}
    <Action p={p} run={run} action="school:wait" title="Poczekaj" desc="Mija 1 pora dnia, bez odpoczynku i nagród"/>
    {!inSecondTerm(p)&&blocked(p,'school:wait:term')===null&&<Action p={p} run={run} action="school:wait:term" title="Przejdź do drugiego semestru" desc="Czas płynie do lutego, bez nagród i odpoczynku"/>}
-   <QuidditchPlan p={p} run={run} go={go}/><SceneList p={p} go={go}/><QuestList p={p} go={go}/>
+   <QuidditchPlan p={p} run={run} go={go}/><ClubPlan p={p} go={go}/><SceneList p={p} go={go}/><QuestList p={p} go={go}/>
    <h3>Najbliższe terminy</h3>
    {SUBJECT_IDS.filter(id=>!programBlocked(p,id)&&nextLessonTime(p.time,id)!==p.time).sort((a,b)=>nextLessonTime(p.time,a)-nextLessonTime(p.time,b)).slice(0,3).map(id=>{const t=nextLessonTime(p.time,id);return <Action key={id} p={p} run={run} action={'school:wait:'+id} title={SUBJECTS[id].name+' · '+slotLabel(t)} desc={'Poczekaj do zajęć · '+periodsLabel(t-p.time)}/>})}
    {exam!==p.time&&<Action p={p} run={run} action="school:wait:exam" title={'Sesja egzaminów · '+slotLabel(exam)} desc={'Poczekaj do sesji · '+periodsLabel(exam-p.time)}/>}
