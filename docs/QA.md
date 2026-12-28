@@ -1,3 +1,11 @@
+# Raport QA 1.9.0-beta.1
+
+- TypeScript i build: PASS. Vitest: 1930 z 1934 w pełnym przebiegu, cztery błędy poprawione i sprawdzone osobno. Playwright/Chromium: PASS, dziewięć scenariuszy (393×852, offline).
+- 32 pełne siedmioletnie przebiegi bez błędu, wszystkie dziewięć finałów osiągnięte w każdym domu.
+- 1449 wcześniejszych zapisów jest poprawnych, gra dalej i nie traci talentów.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.9.0.md](RAPORT-1.9.0.md).
+
 # Raport QA 1.8.0-beta.1
 
 - TypeScript i build: PASS. Vitest: 1806 z 1806. Playwright/Chromium: PASS, dziewięć scenariuszy (393×852, offline).
