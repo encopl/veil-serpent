@@ -14,6 +14,7 @@ import {THIRD_SCENES} from './thirdTerm';
 import {FIFTH_SCENES} from './fifthTerm';
 import {SIXTH_SCENES} from './sixthTerm';
 import {SEVENTH_SCENES} from './seventhTerm';
+import {HOUSE_SCENES} from './houseTerm';
 import {WAY_SCENES} from './wayTerm';
 import {FOURTH_SCENES} from './fourthTerm';
 import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
@@ -145,7 +146,8 @@ export const TERM_SCENES={
  ...LIFE_SCENES,
  ...TEMPTATIONS,
  ...SEVENTH_SCENES,
- ...WAY_SCENES
+ ...WAY_SCENES,
+ ...HOUSE_SCENES
 } as const satisfies Record<string,TermScene>;
 export type TermSceneId=keyof typeof TERM_SCENES;
 export const TERM_IDS=Object.keys(TERM_SCENES) as TermSceneId[];

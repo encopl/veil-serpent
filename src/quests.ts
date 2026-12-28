@@ -96,6 +96,8 @@ export const sceneText=(p:Player,s:QuestStep)=>s.variants?.find(v=>meets(p,v.whe
 const wayFates=(p:Player)=>Object.entries(WAY_FATE).filter(([k])=>{const [id,end]=k.split(':');return questRecord(p,id)?.ending===end}).map(e=>e[1]);
 /** Co zostało z questa głównej drogi, jednym zdaniem do kroniki. */
 export const wayFateTraces=(p:Player):string[]=>wayFates(p).map(f=>f.after);
+/** Historia domu w kronice: tytuł zakończenia i jego pierwsze zdanie. */
+export const houseTraces=(p:Player):string[]=>QUESTS.filter(q=>/^y\d-house-/.test(q.id)).flatMap(q=>{const e=q.endings.find(x=>x.id===questRecord(p,q.id)?.ending);return e?[q.title+': „'+e.title.replace(/[„”]/g,'')+'”. '+e.text.slice(0,e.text.indexOf('. ')+1)]:[]});
 export const wayEcho=(p:Player,q:Quest):string|undefined=>{if(q.id==='ch14'&&questScene(p,q)?.id==='s4')return wayFates(p)[0]?.supper;const last=questRecord(p,q.id)?.choices.at(-1);return last?WAY_ECHO[q.id+':'+last]:undefined};
 /** Opcja z niespełnionym warunkiem fabularnym jest ukryta. Opcja, której brakuje tylko rozwoju, jest widoczna z powodem blokady. */
 export const choiceVisible=(p:Player,c:QuestChoice)=>whyNot(p,c.need)!==HIDDEN;
