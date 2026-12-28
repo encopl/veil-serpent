@@ -133,3 +133,5 @@ export function validateClubs(x:unknown,p:Player):x is ClubRecord{
  for(const n of a.picks){if(!int(n,0,9999))return false;const v=judge(shadow,n as number);if(!v||v.end)return false;shadow.clubs!.now!.picks.push(n as number)}
  return true;
 }
+/** Ile zagadek postać rozwiązała sama i ile spotkań ma za sobą w każdym klubie. */
+export function clubTally(p:Player){const by:Partial<Record<ClubId,number>>={};let solved=0;for(const [k,m] of Object.entries(clubsOf(p).done)){const id=k.split(':')[0] as ClubId;by[id]=(by[id]??0)+1;if(m==='s')solved++}return {solved,by}}

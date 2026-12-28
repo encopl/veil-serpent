@@ -6,15 +6,19 @@ import {busy,clamp,flag,moral,note,rel,step,xp,type Player,type Relation} from '
 import {MENTORS,addTrust,type MentorId} from './mentors';
 import {schoolStatus} from './school';
 import {monthOpen,yearOf} from './year';
+import {offend,type Risk} from './regulations';
+import {TEMPTATIONS} from './temptations';
+import {LIFE_SCENES} from './lifeTerm';
+import {changeRelation,type Acquaintance} from './social';
 import {THIRD_SCENES} from './thirdTerm';
 import {FIFTH_SCENES} from './fifthTerm';
 import {SIXTH_SCENES} from './sixthTerm';
 import {SEVENTH_SCENES} from './seventhTerm';
 import {FOURTH_SCENES} from './fourthTerm';
 import {SPECIALIZATIONS,affinity,type SpecId} from './specializations';
-type Effect={xp:number;/** Punkty domu, zapisywane raz pod stałym kluczem. */points?:number;coins?:number;tonic?:number;moral?:readonly [Moral,number][];rel?:readonly [Npc,keyof Relation,number][];mentor?:readonly [MentorId,number][];mastery?:readonly SpellId[];trace?:readonly [number,number];flags?:readonly string[]};
+type Effect={xp:number;/** Punkty domu, zapisywane raz pod stałym kluczem. */points?:number;coins?:number;tonic?:number;moral?:readonly [Moral,number][];rel?:readonly [Acquaintance,keyof Relation,number][];mentor?:readonly [MentorId,number][];mastery?:readonly SpellId[];trace?:readonly [number,number];flags?:readonly string[]};
 type Need=(p:Player)=>string|null;
-export type TermChoice={title:string;desc:string;need?:Need;/** Zużywa energię i wymaga znajomości. */spell?:SpellId;result:string;effect:Effect};
+export type TermChoice={title:string;desc:string;need?:Need;/** Zużywa energię i wymaga znajomości. */spell?:SpellId;result:string;effect:Effect;/** Od 1.8.0: złamanie regulaminu, zawsze z widocznym ryzykiem. */risk?:Risk};
 export type TermScene={kind:'event'|'class'|'challenge'|'mission';title:string;/** Brak oznacza pierwszy rok. */year?:2|3|4|5|6|7;text:string|((p:Player)=>string);location:Location;when:(p:Player)=>boolean;periods?:number;choices:readonly TermChoice[]};
 const has=(...f:string[])=>(p:Player)=>f.some(x=>p.flags.includes(x));
 const need=(ok:(p:Player)=>boolean,text:string):Need=>p=>ok(p)?null:'Wymaga: '+text+'.';
@@ -137,6 +141,8 @@ export const TERM_SCENES={
  ...FOURTH_SCENES,
  ...FIFTH_SCENES,
  ...SIXTH_SCENES,
+ ...LIFE_SCENES,
+ ...TEMPTATIONS,
  ...SEVENTH_SCENES
 } as const satisfies Record<string,TermScene>;
 export type TermSceneId=keyof typeof TERM_SCENES;
@@ -163,16 +169,16 @@ export function sceneBlocked(p:Player,action:string):string|null{
  return c.need?.(p)??null;
 }
 export function sceneAct(q:Player,action:string):boolean{
- if(sceneBlocked(q,action)!==null)return false;const [,id,n]=action.split(':'),s=termScene(id)!,c=s.choices[Number(n)],e=c.effect,lines=[c.result],gains=[e.xp+' doświadczenia'];
+ if(sceneBlocked(q,action)!==null)return false;const [,id,n]=action.split(':'),s=termScene(id)!,c:TermChoice=s.choices[Number(n)],e=c.effect,lines=(c.risk&&offend(q,id,c.risk))??[c.result],gains=[e.xp+' doświadczenia'];
  flag(q,'sc:'+id+':'+n);for(const f of e.flags??[])flag(q,f);
  if(c.spell)q.mana-=SPELLS[c.spell].cost;
  if(e.points){ensureSchool(q).ledger['scene:'+id]=e.points;gains.push('punkty domu +'+e.points)}
- if(e.coins){q.coins+=e.coins;gains.push(e.coins+' sykli')}
+ if(e.coins){q.coins=Math.max(0,q.coins+e.coins);gains.push((e.coins<0?'−'+-e.coins:e.coins)+' sykli')}
  if(e.tonic){q.items.tonic=(q.items.tonic??0)+e.tonic;gains.push('napój ×'+e.tonic)}
  for(const [k,v] of e.moral??[])moral(q,k,v);
- for(const [who,k,v] of e.rel??[])rel(q,who,k,v);
+ for(const [who,k,v] of e.rel??[])changeRelation(q,who,k,v);
  for(const [m,v] of e.mentor??[]){addTrust(q,m,v);gains.push('zaufanie: '+MENTORS[m].name+' +'+v)}
  for(const k of e.mastery??[])if(q.spells[k]!==undefined){q.spells[k]=clamp(q.spells[k]!+MASTERY,0,100);gains.push(SPELLS[k].name+' +'+MASTERY)}
  if(e.trace){addTrace(q,...e.trace);gains.push('ślad na różdżce')}
- xp(q,e.xp);ensureSchool(q).report={title:s.title,lines:[...lines,gains.join(' · ')+'.']};note(q,s.title+'. '+c.result);step(q,s.periods??1);return true;
+ xp(q,e.xp);ensureSchool(q).report={title:s.title,lines:[...lines,gains.join(' · ')+'.']};note(q,s.title+'. '+lines[0]);step(q,s.periods??1);return true;
 }

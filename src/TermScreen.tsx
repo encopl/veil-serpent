@@ -6,6 +6,8 @@ import {ERRANDS} from './errands';
 import {KIND_NAMES,openScenes,sceneBlocked,termScene} from './secondTerm';
 import {ENEMIES} from './enemies';
 import {yearOf,type SchoolYear} from './year';
+import {penanceNow,penancePlace,rulesOf,PENALTY,riskLine,ruleBlocked} from './regulations';
+import {EVENINGS,HOST_IDS,eveningBlocked,eveningFree,eveningsSeen,greeting,nextEvening,promise} from './evenings';
 import {roundOf,roundsOf,tournamentBlocked} from './tournament';
 import {periodsLabel} from './calendar';
 import {MENTOR_ART} from './art';
@@ -17,8 +19,17 @@ const textOf=(p:Player,t:string|((p:Player)=>string))=>typeof t==='string'?t:t(p
 /** Wydarzenia, zajęcia, wyzwania i misja dostępne w bieżącej lokacji. */
 export function LocationScenes({p,run}:Props){
  return <>{inquiryOpen(p)&&<Inquiry p={p} run={run}/>}{openScenes(p).filter(id=>termScene(id)!.location===p.location).map(id=>{const s=termScene(id)!;return <article className={'school-event '+s.kind} key={id}><span className="eyebrow">{KIND_NAMES[s.kind].toUpperCase()}</span><h3>{s.title}</h3><p>{textOf(p,s.text)}</p>{(s.periods??1)>1&&<small>Trwa {periodsLabel(s.periods!)}</small>}
-  {s.choices.map((c,i)=>{const a='sc:'+id+':'+i;return <Act key={a} why={sceneBlocked(p,a)} title={c.title} desc={c.desc+(c.spell?' · '+SPELLS[c.spell].cost+' EM':'')} onClick={()=>run(a)}/>})}</article>})}
+  {s.choices.map((c,i)=>{const a='sc:'+id+':'+i;return <Act key={a} why={sceneBlocked(p,a)} title={c.title} desc={c.desc+(c.spell?' · '+SPELLS[c.spell].cost+' EM':'')+(c.risk?' · '+riskLine(p,c.risk):'')} onClick={()=>run(a)}/>})}</article>})}{penancePlace(p)===p.location&&<Penance p={p} run={run}/>}
   {p.location==='court'&&inSecondTerm(p)&&p.stage>=1&&<Tournament p={p} run={run}/>}</>;
+}
+/** Szlaban albo zadanie naprawcze: krótka scena z nauczycielem. */
+function Penance({p,run}:Props){
+ const s=penanceNow(p)!;return <article className="school-event danger"><span className="eyebrow">{rulesOf(p).due!.repair?'ZADANIE NAPRAWCZE':'SZLABAN'}</span><h3>{s.title}</h3><p>{s.text}</p>{s.choices.map((c,i)=><Act key={i} why={ruleBlocked(p,'rule:serve:'+i)} title={c.title} desc={'1 pora dnia · '+c.desc} onClick={()=>run('rule:serve:'+i)}/>)}</article>;
+}
+/** Wolny wieczór w pokoju wspólnym. Nagroda albo jej brak są znane przed wyborem. */
+export function EveningBoard({p,run}:Props){
+ if(p.location!=='dorm'||!eveningFree(p))return null;
+ return <details className="school-event"><summary><b>Wolny wieczór</b> <small>Raz w miesiącu, wieczorem</small></summary><p>Nie każdy wieczór coś daje. Niektóre po prostu się pamięta.</p>{HOST_IDS.filter(h=>nextEvening(p,h)).map(h=>{const said=greeting(p,h);return <Act key={h} why={eveningBlocked(p,'eve:'+h)} title={EVENINGS[h].name+' ('+eveningsSeen(p,h)+' z 4)'} desc={EVENINGS[h].desc+' · '+promise(p,h)+(said?' · '+said:'')} onClick={()=>run('eve:'+h)}/>})}</details>;
 }
 /** Czego uczy turniej danego roku. */
 const FOCUS:Record<SchoolYear,string>={1:'Rok I: atak i obrona. Osłona na impuls, unik na szybki atak.',2:'Rok II: zamiary. Każdy rywal ma swoją kolejność ruchów.',3:'Rok III: kontrola. Usuwaj efekty i pilnuj dystansu.',4:'Rok IV: siły. Energia, koncentracja i oddech liczą się bardziej niż jeden mocny czar.',5:'Rok V: adaptacja. Gdy rywal zapowie nowy plan, zmień swój.',6:'Rok VI: strategia. Szukaj planu dłuższego niż jedna tura.',7:'Rok VII: mistrzostwo. Przyda się wszystko, co umiesz.'};
@@ -34,8 +45,8 @@ function Inquiry({p,run}:Props){
 }
 /** Skrót w planie: co i gdzie czeka na gracza. */
 export function SceneList({p,go}:{p:Player;go:(l:Location)=>void}){
- const list=openScenes(p);if(!list.length&&!inquiryOpen(p))return null;
- return <><h3>Czekają na Ciebie</h3>{inquiryOpen(p)&&<Act why={null} title="Rozmowa z profesorem Lupinem" desc="Pilne · Wielka Sala" onClick={()=>go('hall')}/>}{list.map(id=>{const s=termScene(id)!;return <Act key={id} why={s.location==='crypt'&&!p.flags.includes('crypt-open')?'Krypta jest zamknięta.':null} title={s.title} desc={KIND_NAMES[s.kind]+' · '+LOCATIONS[s.location].name} onClick={()=>go(s.location)}/>})}</>;
+ const list=openScenes(p),due=penancePlace(p);if(!list.length&&!inquiryOpen(p)&&!due)return null;
+ return <><h3>Czekają na Ciebie</h3>{inquiryOpen(p)&&<Act why={null} title="Rozmowa z profesorem Lupinem" desc="Pilne · Wielka Sala" onClick={()=>go('hall')}/>}{due&&<Act why={null} title={penanceNow(p)!.title} desc={'Do odrobienia w terminie, inaczej '+PENALTY[2]+' · '+LOCATIONS[due].name} onClick={()=>go(due)}/>}{list.map(id=>{const s=termScene(id)!;return <Act key={id} why={s.location==='crypt'&&!p.flags.includes('crypt-open')?'Krypta jest zamknięta.':null} title={s.title} desc={KIND_NAMES[s.kind]+' · '+LOCATIONS[s.location].name} onClick={()=>go(s.location)}/>})}</>;
 }
 export function MentorList({p,run,go}:Props&{go:(l:Location)=>void}){
  return <><p>Każdy nauczyciel może pomóc po lekcjach. Mentor uczy dodatkowo tego, czego nie ma w programie. Liczą się obecność na lekcjach, charakter i wiedza, a nie dom. Możesz mieć najwyżej {MAX_MENTORS} mentorów (masz {pupilOf(p).length}).</p>

@@ -1,7 +1,7 @@
 /** Bot rozgrywający cały rok przez publiczne akcje. Używają go testy i `npm run sim:year`; do paczki gry nie trafia. */
 import {act,battle,createPlayer,maxHP,maxMana,move,spend,train,type Player} from './engine';
 import type {Attribute,House} from './data';
-import {DAY,WEEK,YEAR} from './calendar';
+import {DAY,WEEK,YEAR,calendar} from './calendar';
 import {SUBJECTS,SUBJECT_IDS,lessonsIn,type SubjectId} from './curriculum';
 import {yearOf,yearTime} from './year';
 import {degreeOf} from './degrees';
@@ -19,6 +19,8 @@ import {thinking} from './combatSim';
 import type {SpellId} from './data';
 import {choiceVisible,questBlocked,questScene,questsWith,type Quest,type QuestChoice} from './quests';
 import {startCombat} from './combat';
+import {EVENING_PERIOD,HOST_IDS,eveningFree} from './evenings';
+import {penancePlace,rulesOf} from './regulations';
 import {clubNow,clubPlace,clubsOf,meetingOpen,solution,type ClubId} from './clubs';
 import {FAN_WAYS,PLAYS,catchChance,gameNow,matchNow,oddsOf,positionIn,type Role} from './quidditch';
 import {inquiryOpen} from './darkArts';
@@ -26,7 +28,7 @@ import {inquiryOpen} from './darkArts';
  * Osobowość bota: czego szuka i co pomija. Dodana w audycie przed 1.6.0. Bez niej bot gra dokładnie tak jak wcześniej,
  * dlatego dawne tabele w `docs/baseline` pozostają porównywalne.
  */
-export type Persona={/** Zakończenia, do których bot dąży, o ile są osiągalne. */goals?:Readonly<Record<string,readonly string[]>>;/** Ocena wyboru w queście. */score?:(p:Player,c:QuestChoice)=>number;/** Które questy w ogóle zaczyna. */takes?:(q:Quest)=>boolean;/** Co pomija. */skip?:readonly ('lekcje'|'egzaminy'|'zaklęcia'|'turniej'|'mentorzy'|'spotkania'|'sceny'|'ćwiczenia')[];/** Od 1.8.0: rola w drużynie quidditcha albo kibicowanie. Brak oznacza postać, której sport nie obchodzi. */sport?:Role|'fan';/** Kluby, do których postać należy przez całą szkołę. */clubs?:readonly ClubId[];/** Turniej i mentorzy przed questami. */duelsFirst?:boolean;/** Własna droga przez rozdziały I i II. */story?:readonly (readonly [string,Player['location']])[];/** Kolejność prób w scenach semestru. */scene?:(id:string)=>readonly number[];/** Czyta zakazane księgi i kłamie w dochodzeniu. */dark?:boolean;style?:{attr:Attribute;specs:readonly SpecId[]}};
+export type Persona={/** Zakończenia, do których bot dąży, o ile są osiągalne. */goals?:Readonly<Record<string,readonly string[]>>;/** Ocena wyboru w queście. */score?:(p:Player,c:QuestChoice)=>number;/** Które questy w ogóle zaczyna. */takes?:(q:Quest)=>boolean;/** Co pomija. */skip?:readonly ('lekcje'|'egzaminy'|'zaklęcia'|'turniej'|'mentorzy'|'spotkania'|'sceny'|'ćwiczenia')[];/** Od 1.8.0: rola w drużynie quidditcha albo kibicowanie. Brak oznacza postać, której sport nie obchodzi. */evenings?:true;/** Łamie regulamin, gdy kusi. Bez tego bot wybiera drogę legalną. */rebel?:true;sport?:Role|'fan';/** Kluby, do których postać należy przez całą szkołę. */clubs?:readonly ClubId[];/** Turniej i mentorzy przed questami. */duelsFirst?:boolean;/** Własna droga przez rozdziały I i II. */story?:readonly (readonly [string,Player['location']])[];/** Kolejność prób w scenach semestru. */scene?:(id:string)=>readonly number[];/** Czyta zakazane księgi i kłamie w dochodzeniu. */dark?:boolean;style?:{attr:Attribute;specs:readonly SpecId[]}};
 /** Czy z tej sceny da się dojść do jednego z podanych zakończeń (bez sprawdzania warunków po drodze). */
 function leads(q:Quest,next:string|undefined,ends:readonly string[],seen=new Set<string>()):boolean{
  if(!next||seen.has(next))return false;if(next.startsWith('end:'))return ends.includes(next.slice(4));seen.add(next);
@@ -41,7 +43,7 @@ export type Year={p:Player;time:Record<Activity,number>;storyDay:number;/** Napo
 /** Spokojny gracz chodzi na lekcje i żyje historią, uczący się stawia na zaklęcia, ambitny próbuje wszystkiego, a odkrywca najpierw rozwiązuje cudze sprawy. */
 export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},check:(p:Player)=>void=()=>{},/** Absolwent poprzedniego roku: bot spędza wakacje i gra następny rok. */graduate?:Player):Year{
  const who=limits.persona,skip=(x:NonNullable<Persona['skip']>[number])=>!!who?.skip?.includes(x),style=who?.style??STYLES[house],time=Object.fromEntries(ACTIVITIES.map(a=>[a,0])) as Record<Activity,number>,gates={seen:0,open:0},cast:Year['cast']={};let idle=0,storyDay=0,fights=0,repeats=0;
- const kind=(a:string):Activity=>/^(quid|club):/.test(a)?'życie szkolne':/^school:(drill|study)/.test(a)?'ćwiczenia':/^school:wait|^rest/.test(a)?'odpoczynek i czekanie':/^school:(exam|degree)/.test(a)||['exam','final'].includes(schoolOf(p).active?.kind??'')?'egzaminy':schoolOf(p).active?.kind==='spell'?'zaklęcia':schoolOf(p).active?.kind==='repeat'?'ćwiczenia':schoolOf(p).active?.kind==='errand'?'spotkania i mentorzy':a.startsWith('school:')?'lekcje':a.startsWith('spell:')?'zaklęcia':a.startsWith('craft:')?'alchemia':a.startsWith('trip:')?'wyjazdy':a.startsWith('q:')?'questy':/^(sc|enc|mentor|tour|path):/.test(a)?'spotkania i mentorzy':'historia';
+ const kind=(a:string):Activity=>/^(quid|club|eve|rule):/.test(a)?'życie szkolne':/^school:(drill|study)/.test(a)?'ćwiczenia':/^school:wait|^rest/.test(a)?'odpoczynek i czekanie':/^school:(exam|degree)/.test(a)||['exam','final'].includes(schoolOf(p).active?.kind??'')?'egzaminy':schoolOf(p).active?.kind==='spell'?'zaklęcia':schoolOf(p).active?.kind==='repeat'?'ćwiczenia':schoolOf(p).active?.kind==='errand'?'spotkania i mentorzy':a.startsWith('school:')?'lekcje':a.startsWith('spell:')?'zaklęcia':a.startsWith('craft:')?'alchemia':a.startsWith('trip:')?'wyjazdy':a.startsWith('q:')?'questy':/^(sc|enc|mentor|tour|path):/.test(a)?'spotkania i mentorzy':'historia';
  const slip=(n:number)=>!!limits.slips&&n%limits.slips===0;
  let p:Player=graduate??createPlayer({name:'Kampania '+house,portrait:0,house,origin:'ordinary',wand:'ash',trait:style.attr});
  const go=(a:string,at?:Player['location'])=>{const q=at?move(p,at):p,n=act(q,a);if(n===q)return false;time[kind(a)]+=n.time-p.time;p=n;if(!storyDay&&p.stage===10)storyDay=Math.floor(p.time/DAY)+1;check(p);return true};
@@ -77,6 +79,8 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
   if(p.hp<maxHP(p)*.6||p.mana<maxMana(p)*.4){go('rest','dorm');continue}
   if(who?.sport&&sport(who.sport))continue;
   if(who?.clubs&&clubs(who.clubs))continue;
+  if(rulesOf(p).due&&go('rule:serve:'+p.time%2,penancePlace(p)!))continue;
+  if(who?.evenings&&calendar(p.time).period===EVENING_PERIOD&&eveningFree(p)&&HOST_IDS.map((_,i)=>HOST_IDS[(i+Math.floor(p.time/28))%HOST_IDS.length]).some(h=>go('eve:'+h,'dorm')))continue;
   if(who?.dark&&(inquiryOpen(p)?go('dark:lie','hall'):go('dark:read','library')))continue;
   const now=skip('lekcje')?null:lessonNow(p.time);if(now&&go('school:lesson:'+now,SUBJECTS[now].location))continue;
   if(!skip('egzaminy')&&(['practical','theory'] as const).some(e=>(schoolOf(p).exams[e].best??0)<70&&go('school:exam:'+e,'hall')))continue;
@@ -85,7 +89,7 @@ export function playYear(house:House,pace:Pace='ambitious',limits:Limits={},chec
   if(limits.travel&&(go('trip:permit:home','hall')||tripsNow(p).some(t=>go('trip:go:'+t.id+':'+t.who[p.time%t.who.length],'hall'))||teaGuests(p).some(w=>go('trip:tea:'+w,'village'))))continue;
   if(story.some(([s,l])=>go(s,l)))continue;
   if(who?.story&&p.stage===4){const q=startCombat(move(p,'crypt'),'shadow');if(q.combat){p=q;duel();continue}}
-  const order=(id:string)=>who?.scene?.(id)??[0,1,2];
+  const order=(id:string)=>{const base=[...who?.scene?.(id)??[0,1,2]],/* Na prezent wydaje tylko to, co zostaje po odłożeniu na wyjazdy. */risky=(k:number)=>{const c=termScene(id)!.choices[k],cost=-(c?.effect.coins??0);return +((!who?.rebel&&!!c?.risk)||(cost>0&&p.coins-cost<15))};return base.sort((a,b)=>risky(a)-risky(b))};
   const mission=()=>openScenes(p).some(id=>termScene(id)!.kind==='mission'&&order(id).some(k=>sceneBlocked(move(p,termScene(id)!.location),'sc:'+id+':'+k)===null&&go('sc:'+id+':'+k,termScene(id)!.location)));if(mission())continue;
   const encounter=(ids:readonly EncounterId[])=>ids.some(id=>{if(doneEncounter(p,id))return false;const at=ENCOUNTERS[id].location,q=move(p,at);const k=['0','1','fight','help'].find(x=>encounterBlocked(q,'enc:'+id+':'+x)===null&&(x!=='fight'||p.hp>maxHP(p)*.8));return k!==undefined&&go('enc:'+id+':'+k,at)});if(encounter(['echo','sentinel'])){duel();continue}
   const mentor=()=>MENTOR_IDS.some(id=>['own','task','ask','talk'].some(v=>mentorBlocked(move(p,mentorPlace(id)),'mentor:'+id+':'+v)===null&&go('mentor:'+id+':'+v,mentorPlace(id))));

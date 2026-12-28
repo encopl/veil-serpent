@@ -7,6 +7,7 @@ import type {PersonId} from './people';
 import {villageEarly,WEEKEND,PERMIT_WAYS,TEA_COST,beatNow,keepsakes,permitted,teaGuests,travelBlocked,travelOf,tripWhen,tripsAhead,tripsNow,type PermitWay} from './travel';
 import {WEEK,calendar} from './calendar';
 import {nameOf,type Acquaintance} from './social';
+import {tripMemory} from './tripMemory';
 import type {Player} from './engine';
 type Run=(a:string)=>void;
 /** Osoby z relacji i osoby z portretów mają różne klucze tylko w przypadku Lupina. */
@@ -14,10 +15,10 @@ const face=(who:Acquaintance)=>personArt((who==='warden'?'rook':who) as PersonId
 function Act({title,desc,why,onClick,img}:{title:string;desc:string;why:string|null;onClick:()=>void;img?:string}){return <button className={'choice'+(img?' with-face':'')} disabled={why!==null} onClick={onClick}>{img&&<img src={img} alt="" loading="lazy"/>}<span><b>{title}</b><small>{desc}</small>{why&&<small className="why">{why}</small>}</span><i>›</i></button>}
 /** Trwający wyjazd zajmuje cały ekran, jak lekcja albo walka. */
 export function TripScreen({p,run}:{p:Player;run:Run}){
- const now=beatNow(p);if(!now)return null;const {trip,who,index,beat}=now,report=p.school?.report;
+ const now=beatNow(p);if(!now)return null;const {trip,who,index,beat}=now,report=p.school?.report,memory=tripMemory(p,trip.id,index,who);
  return <><div className="eyebrow">WYJAZD · {trip.title.toUpperCase()}</div><ol className="stages three">{trip.beats.map((b,i)=><li key={b.title} className={i<index?'done':i===index?'now':''} aria-current={i===index?'step':undefined}>{i+1}</li>)}</ol>
   {report&&<div className="trip-report">{report.lines.map((l,i)=><p key={i} className={i?'fine left':''}>{l}</p>)}</div>}
-  <h2>{beat.title}</h2><p>{beat.text}</p><div className="aside"><img src={face(who)} alt={'Portret: '+nameOf(who)}/><p>{beat.asides[who]}</p></div>
+  <h2>{beat.title}</h2><p>{beat.text}</p><div className="aside"><img src={face(who)} alt={'Portret: '+nameOf(who)}/><p>{beat.asides[who]}{memory&&<><br/><i>{memory}</i></>}</p></div>
   {beat.choices.map((c,i)=><Act key={c.title} title={c.title} desc={(c.spell?SPELLS[c.spell].name+' · '+SPELLS[c.spell].cost+' EM · ':c.potion?POTIONS[c.potion].name+' · ':'')+c.desc} why={travelBlocked(p,'trip:pick:'+index+':'+i)} onClick={()=>run('trip:pick:'+index+':'+i)}/>)}</>;
 }
 function Permit({p,run}:{p:Player;run:Run}){
