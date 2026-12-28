@@ -62,7 +62,6 @@ Dźwięku nikt jeszcze nie słyszał. Sprawdzono, że się włącza, gra bez sie
 
 - Tonks, Bill, Moody i kilkoro mniejszych rywali nadal mają znak zamiast obrazu.
 - Dwa opisy wyborów mówią „Levitate” zamiast „Wingardium Leviosa”. Treść wydanych wyborów jest zamrożona, więc zostały.
-- Portrety Harry'ego i Rona mają bardzo podobne rysy.
 - Na iPhonie zapisy może usunąć tylko sam system albo skasowanie gry, dlatego kopia w pliku nadal jest ważna.
 
 ## Następne kroki
