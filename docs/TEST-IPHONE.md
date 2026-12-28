@@ -136,5 +136,15 @@
 | 130 | 1.7.0-beta: Szkoła → Mentorzy, przy zaufaniu 4+ konsultacja, a przy wyższym zadanie od nauczyciela | Konsultacja omawia ostatni błąd, zadanie ma dwa kroki i drugi nie ma złej odpowiedzi |
 | 131 | 1.7.0-beta: otwórz postać ze starszej wersji zapisaną w połowie lekcji lub egzaminu | Lekcja i egzamin kończą się po staremu, oceny się nie zmieniły |
 | 132 | 1.7.0-beta: włącz większą czcionkę oraz tryb samolotowy i powtórz punkty 123 i 128 | Tekst mieści się na ekranie, wszystko działa bez sieci |
+| 133 | 1.8.0-beta: rok II lub późniejszy, wrzesień, Dziedziniec → Nabór do drużyny | Cztery pozycje z opisem; miejsce szukającego ma widoczny warunek |
+| 134 | 1.8.0-beta: rozegraj cały mecz | Przy każdym zagraniu widać szansę i powody; mecz kończy się po 4–7 decyzjach |
+| 135 | 1.8.0-beta: zamknij grę w połowie meczu i wróć | Ten sam wynik, ten sam kwadrans |
+| 136 | 1.8.0-beta: w dniu meczu wybierz trybuny zamiast gry | Krótka scena kibica i wynik w tabeli (Szkoła → Puchar) |
+| 137 | 1.8.0-beta: Pokój wspólny → Tablica ogłoszeń: zapisz się do dwóch klubów | Trzeci klub jest zablokowany z wyjaśnieniem |
+| 138 | 1.8.0-beta: rozwiąż zagadkę klubu, a drugą pomiń | Wszystko da się nacisnąć palcem bez przeciągania; pominięcie nie zatrzymuje historii |
+| 139 | 1.8.0-beta: wieczorem w Pokoju wspólnym otwórz Wolny wieczór | Przed wyborem widać, co wieczór daje; drugi raz dopiero w następnym miesiącu |
+| 140 | 1.8.0-beta: wybierz pokusę, na przykład skrzynkę w roku III | Kara jest dokładnie taka, jak zapowiadał opis |
+| 141 | 1.8.0-beta: Dziennik → Relacje | Przy osobach jest „Co o Tobie sądzi” i pasuje do ostatnich wyników |
+| 142 | 1.8.0-beta: włącz większą czcionkę oraz tryb samolotowy i powtórz punkty 134 i 138 | Tekst mieści się na ekranie, wszystko działa bez sieci |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

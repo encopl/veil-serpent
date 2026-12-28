@@ -1,3 +1,11 @@
+# Raport QA 1.8.0-beta.1
+
+- TypeScript i build: PASS. Vitest: 1806 z 1806. Playwright/Chromium: PASS, dziewięć scenariuszy (393×852, offline).
+- 32 pełne siedmioletnie przebiegi bez błędu, 16 porównań z życiem szkolnym i bez niego, osiem przebiegów kontrolnych zgodnych z 1.7.0 co do liczby.
+- 224 zapisy z 1.7.0 są poprawne i grają dalej.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.8.0.md](RAPORT-1.8.0.md).
+
 # Raport QA 1.7.0-beta.1
 
 - TypeScript i build: PASS. Vitest: 1703 z 1703. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).

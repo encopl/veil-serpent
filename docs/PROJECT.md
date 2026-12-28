@@ -325,3 +325,16 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Egzamin roczny:** teoria 45 odpowiedzi, 45 wiedza, 10 koncentracja; praktyka 90 stacje, 10 koncentracja. Koncentracja zależy od energii i zdrowia.
 - **SUM-y i OWUTEM-y** (`src/degrees.ts`): osobna ocena z przedmiotu, bez punktów domu i doświadczenia. SUM poprawia się do końca października roku VI, OWUTEM zdaje się z najwyżej trzech przedmiotów. Ocena P lub W (od 70) otwiera zadanie nauczyciela bez wymaganego zaufania. Nie zmienia to warunków zakończeń i nie zatrzymuje żadnego roku.
 - **Dawne zapisy:** lekcja, egzamin i ćwiczenia zaczęte przed 1.7.0 kończą się po staremu. Nowe pola są opcjonalne.
+
+## 30. Życie w Hogwarcie (1.8.0)
+
+- **Wszystko jest dobrowolne.** Drużyna, kluby i wieczory nie są warunkiem żadnego rozdziału, egzaminu ani zakończenia. Nieobecność nic nie odbiera.
+- **Quidditch** (`src/quidditch.ts`): trzy mecze domu w sezonie, znicz 150 punktów, prowadzenie zwiększa szansę na znicza. Najwięcej daje dopasowanie zagrania do ustawienia rywala. W wiosennych meczach roku VII znicz nie wraca i liczą się bramki.
+- **Szukający:** najpierw zmiennik, od roku V próba, w Gryffindorze od roku VII, bo wcześniej gra Harry, a potem Ginny.
+- **Tabela meczów jest prawdziwa.** Starsze questy o meczach to sparingi i mecz pożegnalny.
+- **Kluby** (`src/clubs.ts`, `clubPuzzles.ts`, `clubTexts.ts`): 72 zagadki wygenerowane przez `scripts/club-puzzles.mjs`, każda sprawdzona solverem. Trzecie spotkanie roku to decyzja bez dobrej odpowiedzi.
+- **Wydarzenia, pokusy i wydatki** są scenami w `src/lifeTerm.ts` i `src/temptations.ts`. Identyfikatory i kolejność wyborów trafiają do zapisu, więc nowe dopisuje się na końcu.
+- **Regulamin** (`src/regulations.ts`): stopień kary to waga czynu plus wcześniejsze wpadki z tego roku. Żadnego losowania. Najwyżej jeden szlaban w miesiącu, nieodrobiony kosztuje dom 5 punktów. Czarna magia zachowuje własne zasady.
+- **Wolny wieczór** (`src/evenings.ts`): zaufanie najwyżej +1, a przy nienaprawionej krzywdzie zero. Zasada z 1.6.2 zostaje: sympatią nie da się jej przykryć.
+- **„Co o Tobie sądzi”** (`src/remarks.ts`) i wspomnienia z wypraw (`src/tripMemory.ts`) tylko czytają zapis. To nie jest drugi system relacji.
+- **Dawne zapisy:** pola `quidditch`, `clubs`, `evenings` i `rules` są opcjonalne. Kto wczyta postać z roku V, zaczyna od historii klubu z roku V.

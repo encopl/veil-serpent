@@ -1,12 +1,12 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 27 grudnia 2026, wersja `1.7.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
+Stan na 28 grudnia 2026, wersja `1.8.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
 
 - **Gra opublikowana (0.7.0, sam pierwszy rok):** https://encopl.github.io/veil-serpent/
 - **Repozytorium:** https://github.com/encopl/veil-serpent
 - Enco decyduje o fabule i kierunku. Enco pisze po polsku.
 
-**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.7.0 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
+**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.8.0 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
 
 **Podział pracy.** Ty proponujesz kierunek, redagujesz i piszesz treść. Claude rozwija kod, sprawdza treść w silniku i testuje. Od roku II fabułę i questy pisał Claude na podstawie tematów wybranych przez Enco.
 
@@ -33,6 +33,9 @@ Mobilna gra fabularna w przeglądarce, po polsku. Działa bez serwera, konta i i
 - **Lekcje (od 1.7.0):** każda z 210 ma własne zadanie w 2–4 decyzjach: kolejność, szukanie błędu, siła czaru, dobór, źródła, pojedynek ćwiczebny, zespół, rozpoznanie albo opieka krok po kroku. Można też zostać przy notatkach i dostać mniej. Zaliczenie zaklęcia to trzy próby i da się je oblać.
 - **Egzaminy (od 1.7.0):** arkusz z różnymi zadaniami i koncentracja zależna od wypoczynku. W roku V są SUM-y z sześciu przedmiotów, w roku VII OWUTEM-y z trzech wybranych. Oceny trafiają do kroniki i nie zmieniają zakończeń.
 - **Nauczyciele (od 1.7.0):** konsultacje i 18 zadań indywidualnych, po trzy od każdego. Nie uczą nowych zaklęć.
+- **Quidditch (od 1.8.0):** od roku II, cztery pozycje, trzy mecze w sezonie, mecz w 4–7 decyzjach. Kto nie gra, może kibicować. Tabela jest prawdziwa, więc questy nie rozstrzygają meczów ligowych.
+- **Kluby (od 1.8.0):** pojedynków, eliksirów, zielarstwa, szachów, badaczy magii i stworzeń. Każdy ma inną zagadkę i historię na sześć lat, razem 108 spotkań.
+- **Codzienność (od 1.8.0):** 24 wydarzenia roku, 36 wolnych wieczorów (połowa celowo bez nagrody), osiem pokus z widocznym ryzykiem kary i zdania „Co o Tobie sądzi”.
 - **Rozwój:** 6 specjalizacji, 30 talentów, mentorzy, Patronus zależny od charakteru.
 - **Walka:** turowa, z zapowiedzią ruchu przeciwnika. Każdy rywal ma jeden z ośmiu stylów, zauważa nawyki gracza i zapowiada zmianę planu. Mocne zaklęcia potrzebują koncentracji, a proste wykorzystują odsłonięcie. Po walce jest krótka analiza. Co roku jest nowa drabinka turnieju.
 - **Relacje:** każda ważna osoba ma osobne zaufanie, respekt i strach oraz pamięta zakończenia.
@@ -102,9 +105,9 @@ Na końcu powstaje **epilog i Kronika siedmiu lat**, od 1.6.1 napisane od nowa:
 
 1. **Turniej przebudowano w 1.6.0.** Przeciętna gra wygrywa teraz od 88% walk w roku I do 50% w roku VII. Postać, która zna mało zaklęć, nadal ma bardzo trudno.
 2. **Sojusznicy zależą od decyzji.** Od 1.6.2 aktywny gracz zbiera zwykle 6–10 z 12 (było 9–12), podwójna gra 2–3, ciemna droga 0.
-3. **Gracz idący samą fabułą ma dużo pustego czasu:** około 135 z 280 pór w latach IV–VII. Pozna też niewiele nowych zaklęć.
+3. **Gracz idący samą fabułą ma dużo pustego czasu:** ponad 100 z 280 pór w latach IV–VII, jeśli nie gra w drużynie i nie chodzi do klubów. Pozna też niewiele nowych zaklęć.
 
-**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.7.0 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
+**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.8.0 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
 
 ## 5. W czym możesz pomóc
 
@@ -113,8 +116,8 @@ Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Zapytaj Enco,
 1. **Recenzja redakcji 1.6.1.** Przeczytaj rozdział XIV i epilogi świeżym okiem. Podawaj listę: quest, scena, obecne zdanie, propozycja, powód.
 2. **Recenzja ośmiu nowych questów 1.6.2** (lista w sekcji 10, treść w `docs/questy-1.6.2.md`). Czy każda decyzja naprawdę boli i czy nikt nie mówi nieswoim głosem?
 3. **Recenzja szkoły 1.7.0.** Zadania z lekcji są w `src/tasks/`, zadania nauczycieli w `src/errands.ts`, arkusze SUM i OWUTEM w `src/degreeSheets.ts`. Które pytania są zbyt oczywiste, a które niesprawiedliwe?
-4. **Pomysły na 1.8.0 „Życie w Hogwarcie”:** kluby i Quidditch, które wypełnią wolny czas w latach IV–VII. Projekt zatwierdza Enco.
-5. **Treść na wolny czas w latach IV–VII** dla gracza, który omija naukę i eliksiry.
+4. **Recenzja 1.8.0.** Teksty meczów są w `src/quidditchTexts.ts`, klubów w `src/clubTexts.ts`, wydarzeń w `src/lifeTerm.ts`, pokus w `src/temptations.ts`, wieczorów w `src/eveningTexts.ts`. Czy żarty się nie powtarzają i czy każdy mówi swoim głosem?
+5. **Pomysły na 1.9.0 „Siedem różnych żyć”:** co ma się naprawdę różnić przy drugim przejściu gry. Projekt zatwierdza Enco.
 
 **Obowiązująca kolejność wersji (Enco, 27 grudnia 2026):** 1.6.1 redakcja fabuły, 1.6.2 wybory i konsekwencje, 1.7.0 żywa szkoła, 1.8.0 życie w Hogwarcie, 1.9.0 siedem różnych żyć, 2.0.0 wydanie ostateczne. Zastępuje numery z Fazy II. Po każdej wersji jest raport i przerwa na decyzję Enco.
 
