@@ -201,3 +201,168 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Quest „Rzecz, którą trzeba przywieźć” nie dotyczy nadawcy listów Dracona.** List w nim jest podpisany przez ojca. Tajemnica z drugiego roku pozostaje otwarta.
 - **Pierwszoroczna z wydarzeń trzeciego roku nazywa się Nell Marsh.** Tilly z drugiego roku ma teraz rok więcej i prowadzi Klub Zgubionych.
 - **Późne wyprawy są tanie albo darmowe**, żeby gracz bez alchemii nie tracił ich przez brak sykli.
+
+## 21. Decyzje 1.2.0, etapy A–D: czwarty rok szkolny
+
+- **Rekord `years` dostaje `third`** (świadectwo trzeciego roku), wymagane dokładnie od czwartego roku. Starsze zapisy nie wymagają migracji.
+- **Trzeci wyjazd wymaga ukończonego rozdziału VI.** Ostatni wieczór wakacji zależy od jego zakończenia. Flagi mają przedrostek `summer3-`.
+- **Czwarty rok nie ma jeszcze rozdziałów, questów ani wypraw** (`chapterStep` zwraca „Rok IV · Nowy semestr”). Imię osoby z trzynastej ławki czeka na decyzję Enca, więc wakacje i wydarzenia niczego nie podpowiadają. Pilnuje tego test.
+- **Wydarzenia są w `src/fourthTerm.ts`.** Nell Marsh pomaga pierwszorocznemu Jasperowi Finchowi i pamięta czerwcową rozmowę z trzeciego roku.
+- **Finał turnieju to walka z Lupinem.** Ma bystrość 3, więc przewiduje każde powtórzone zaklęcie. W turnieju postać Neville’a ma klucz `neville`, a Lupina `lupin`, żeby nie mylić przeciwników z kluczami relacji `mira` i `warden`.
+- **Zagrożenie w czwartym roku** rośnie z poziomem do 20.
+- **Oppugno działa w parze z Avis**, dlatego uczy go lekcja, na której jedna osoba przywołuje ptaki, a druga nimi kieruje.
+
+## 22. Decyzje 1.2.0, etapy E–G: matka Osmunda Wicka
+
+- **Enco wybrał 26 grudnia 2026, że głos oddała matka Osmunda Wicka.** Nazywa się Hilda Wick, była piekarką i jest kobietą z portretu nad regałem w czytelni. Punkt z sekcji 21 o braku rozdziałów jest przez to nieaktualny.
+- **Kanon:** Hilda wydrapała imię syna z rejestru, żeby nikt nie płacił mu bochenkiem za tamtą pracę. Przez dwie zimy przychodziła na trzynastą ławkę, zostawiała jego bochenek i oddawała Izbie głos. Na końcu wycięła z listów własne imię, żeby Głos nie mógł zwabić Osmunda ze stanowiska jej głosem i jej imieniem naraz.
+- **Portret nie pamięta, co było dalej**, bo namalowano go, zanim oddała głos.
+- **„Zostawiliście mnie w pół słowa”:** drzwi zamknięto, kiedy Hilda wołała „Osm…und”.
+- **Osmund zależy od rozdziału IV:** po `watch` i `open` chodzi po zamku, po `word` mówi zza okienka w murze, a po `seal` już go nie ma i jego słowa czyta Lupin. Każdy stan ma własny wariant scen.
+- **W zakończeniu `named` Głos nazywa siebie „Ktoś”.**
+- **Kto pisał do Dracona bez podpisu, pozostaje nierozstrzygnięte.** Quest „Miejsce przy stole” dotyczy jego ojca i tej sprawy nie dotyka.
+- **Wieku Osmunda nie podaje się w latach.** Wakacyjny tekst „trzysta lat siedział” zmieniono na „kilkaset lat”, bo nie zgadzał się z opowieścią Nicka.
+- **Zakończenia rozdziału VIII domykają opowieść o Głosie.** Piąty rok potrzebowałby nowego tematu.
+
+## 23. Decyzje 1.3.0: piąty rok szkolny i ciotka Malfoyów
+
+- **Enco wybrał 27 grudnia 2026, że do Dracona pisała zapomniana ciotka Malfoyów.** Punkt z sekcji 22 o nierozstrzygniętym nadawcy jest przez to nieaktualny.
+- **Kanon:** Letycja Malfoy jest siostrą Lucjusza. Mając szesnaście lat, posadziła przy świątecznym stole koleżankę, której rodzina nie chciała tam widzieć. Wypalono ją z gobelinu, a czar zabrał jej imię i pamięć o niej. Mieszka na wysepce na jeziorze, widocznej siedem minut przed świtem, co jedenaście dni.
+- **Skąd dawne ślady:** szara sowa lata z wysepki. Piąty list z drugiego roku to stary list Narcyzy, a na poduszkę Dracona zaniósł go Zgredek. Niedokończona pierwsza litera to L.
+- **Pogróżki z pierwszego roku** pisał Klemens Thrale, sekretarz Rady Nadzorczej. Podglądał listy ciotki i naśladował ją. Bał się, że pod wieżą znaleziono jego protokół.
+- **Lucjusz pamięta siostrę**, bo świadek musi pamiętać. Czar pęka, gdy z własnej woli wypowie jej imię.
+- **Imię Letycja pada dopiero w rozdziale X.** Test pilnuje, żeby wcześniejsze teksty go nie zdradzały.
+- **W zakończeniu `own` ciotka nazywa się Ada**, po tamtej koleżance. W `stitch` imię nie pada, a w `leash` znika z wysepką.
+- **Zakończenia rozdziału X domykają historię listów Dracona.** Szósty rok wymaga nowego tematu i słowa Enco.
+- **SUM-y to zwykłe egzaminy silnika** z nowymi pytaniami. Zasady ocen się nie zmieniły.
+
+## 24. Decyzje 1.4.0: szósty rok szkolny i uczeń bez listu
+
+- **Enco wybrał 27 grudnia 2026 temat „Uczeń, którego nikt nie przyjął”.** Tekst napisał Claude.
+- **Kanon:** Rhys Pike, wnuk sowiarza z Hogsmeade, nie ma magii. Siedzi przy stołach od pierwszego roku gracza, bo Hagrid powiedział mu kiedyś „posuń się, siadaj”. Każdy dom myślał, że jest z innego. Snape wiedział od pierwszej lekcji.
+- **Pióro i Księga:** Pióro zaczęło jego list, ale Księga Przyjęć się zatrzasnęła. Pióro próbowało sześć razy, a pięć zaczętych listów ukrył dziadek. Księga nie była okrutna, bała się o niego.
+- **Reguła Założycieli nr 4:** „Kto trzy razy zaproszony, ten przyjęty, choćby i Księga się gniewała”. Przeciw niej stoi paragraf 14 o zapomnieniu, którego z ramienia Ministerstwa pilnuje Percy.
+- **Rhys nie dostaje magii w żadnym zakończeniu.** `chair` daje mu miejsce z nazwiskiem, `gate` własną szkołę przy sowiarni, `letters` pracę przy listach, a w `blank` nikt go nie pamięta. Zakończenie `blank` otwiera się tylko po wcześniejszych decyzjach przeciw niemu.
+- **Nowy pierwszoroczny to Tobiasz Reed.** Owen, Finch i Orla były zajęte, stąd Rhys, Quigg i Morna.
+- **Quest `y6-skates` nie pojawia się po zakończeniu `leash` rozdziału X**, bo wtedy ciotka znikła z wysepką. W pozostałych zakończeniach questy szóstego roku nazywają ją ciotką, bo gracz nie zawsze zna jej imię.
+- **Rozdział XII domyka historię Rhysa.** Siódmy rok wymaga nowego tematu i słowa Enco.
+
+## 25. Decyzje 1.5.0: siódmy rok szkolny i finał
+
+- **Enco poprosił 27 grudnia 2026 o siódmy rok z finałem, który wynika ze wszystkich wyborów**, z możliwością zostania najpotężniejszym czarodziejem, pokonania Voldemorta albo przystąpienia do niego. Tekst napisał Claude.
+- **Kanon:** Tom Riddle pół wieku wcześniej siedział w Wielkiej Sali na trzecim miejscu od końca. Oferta Głosu z krypty, trzynasta ławka i zapomnienie z Księgi były kolejno jego notatkami. Zabrał ludziom to, czego bali się powiedzieć, i z tego jest zrobiona jego moc. W Księdze Przyjęć leży sto dziesiąty, nigdy niewysłany list, zaadresowany do niego.
+- **Dziedzictwo (`src/legacy.ts`) niczego nie zapisuje.** Sojusznicy (12), potęga (0–100) i cień (14 czynów) liczą się za każdym razem z zakończeń, relacji, cech i zaklęć. Dzięki temu działa także postać sprzed 1.5.0.
+- **Dawną krzywdę można naprawić.** Quest siódmego roku przywraca sojusznika mimo złego zakończenia sprzed lat i kasuje odpowiadający mu cień. Odwrotnie też: można odtrącić kogoś, kto by przyszedł.
+- **Warunek `legacy` w questach** pokazuje graczowi próg i jego obecny wynik.
+- **Rozdział XIII wybiera drogę:** Rada osłania pierwszą turę finałowej walki, łowy na lustra kruszą pancerz, a pakt odsłania zamiary Voldemorta.
+- **Voldemort ma trzy oblicza** i jest tylko w rozdziale XIV. Im więcej sojuszników, tym częściej ktoś wkracza do walki. Przegrana nie kończy gry: otwiera inne wyjścia.
+- **Dziewięć zakończeń:** `legend`, `dawn`, `mercy`, `mask`, `price`, `morning`, `serve`, `usurper`, `night`. „Zwykłe śniadanie”, „moje za jego”, służba i ucieczka są dostępne dla każdego. Pozostałe zależą od siedmiu lat.
+- **Po stronie Voldemorta nie ma scen okrucieństwa.** Ciemne finały pokazują ciszę, puste krzesła i to, co mówią inni.
+- **Kronika (`src/chronicle.ts`)** ma zdanie dla każdego zakończenia każdego rozdziału, osobne dla jasnego i ciemnego finału, oraz losy dwunastu sojuszników. Nienaprawiona krzywda zostaje w niej otwarta nawet po zwycięstwie.
+- **Test pilnuje, że imię Voldemorta nie pada przed siódmym rokiem.**
+- **To ostatni rok.** `LAST_YEAR` równa się 7, a gra mówi wprost, że zostaje już tylko kronika.
+
+## 26. Decyzje 1.6.0: walka taktyczna
+
+- **Enco zatwierdził cały projekt 27 grudnia 2026** (`docs/PLAN-1.6.0.md`), razem ze słabszym przyrostem cech, koncentracją dla mocnych zaklęć i stosowaniem nowych zasad do istniejących postaci.
+- **Zasady walki mają znacznik `rules: 2`.** Walka bez niego toczy się dokładnie jak w 1.5.0. Tak kończą się walki ze starych zapisów i tak zawsze toczą się walki ze Strażnikiem i z Voldemortem. Pilnuje tego `tests/fixtures/duels-1.5.0.json`, którego nie wolno generować od nowa.
+- **Style rywali są w `src/duelStyles.ts`, adaptacja w `src/duelAdapt.ts`, analiza w `src/duelReview.ts`.** Nowy rywal potrzebuje stylu, znaku rozpoznawczego i zapowiedzi.
+- **Rywal nigdy nie zna przyszłego ruchu.** Plan zawsze jest widoczny przed turą, w której działa, i nie zeruje ruchu. Kary za powtarzanie nie mnożą się.
+- **Trudność rośnie przez zachowanie, a nie przez zdrowie.** Zmiany balansu sprawdza `scripts/duel-audit.mjs` na postaciach z `scripts/personas.mjs`.
+- **Analiza niczego nie nagradza.**
+
+## 27. Decyzje 1.6.1: redakcja fabuły
+
+- **Enco wyznaczył nową kolejność wersji 27 grudnia 2026:** 1.6.1 redakcja, 1.6.2 wybory i konsekwencje, 1.7.0 żywa szkoła, 1.8.0 życie w Hogwarcie, 1.9.0 siedem różnych żyć, 2.0.0 wydanie ostateczne. Zastępuje ona numery z Fazy II. Każdy etap kończy się raportem i czeka na słowo Enco.
+- **1.6.1 zmienia tylko teksty i kronikę.** Identyfikatory, kolejność wyborów, warunki, efekty i przejścia są takie jak w 1.6.0. Questy roku I nie zostały ruszone, bo ich wybory są zamrożone od wydania.
+- **Każda osoba mówi inaczej:**
+
+| Osoba | Głos |
+|---|---|
+| Harry | krótko, z ironią, nie znosi uwagi |
+| Hermiona | szybko i dokładnie, wylicza, złości się na siebie |
+| Ron | potocznie, żartuje z siebie, czułość chowa w narzekaniu |
+| Draco | formalnie i z ironią, ucieka w procedury, gdy się boi |
+| Neville | z wahaniem, konkretnie, o rzeczach, które umie |
+| Luna | spokojnie i dosłownie, bez morału |
+| Lupin | łagodnie, z lekką autoironią, winę nazywa raz |
+| Snape | długie, chłodne zdania, nigdy nie przyznaje się do ciepła |
+| McGonagall | sucho, w trybie rozkazującym |
+| Dumbledore | uprzejmie, a potem mówi rzecz trudną |
+| Flitwick | szybko, z podnieceniem, liczy |
+| Voldemort | uprzejmie, zimno, dokładnie, nigdy śmiesznie |
+| Hilda | krótko i po domowemu |
+| Rhys | rzeczowo, wylicza fakty także o własnym strachu |
+
+- **Czego unikamy:** puenty po każdym wyniku, „jak ktoś, kto”, „pierwszy raz, odkąd”, „to jest…” na końcu akapitu, objaśniania uczuć. Częstość liczy `node scripts/prose.mjs`.
+- **Epilog jest w `src/epilogue.ts`, przemiany i nauka rok po roku w `src/chronicleYears.ts`.** Oba pliki tylko czytają postać. Charakter roku odtwarzają z wyborów zapisanych w questach, więc format zapisu się nie zmienił.
+- **Zwycięstwo nie naprawia wszystkiego.** Strach i utracone zaufanie wracają w epilogu także po jasnym finale, a krzywda nienaprawiona w siódmym roku zostaje otwarta w kronice.
+- **Ciotka Dracona nie ma w roku VII imienia w narracji,** bo zależy ono od zakończenia rozdziału X.
+
+## 28. Wybory i konsekwencje (1.6.2)
+
+- **Jeden system relacji.** `src/bonds.ts` tylko czyta zapis: zaufanie, szacunek i strach z `social.ts` oraz zakończenia questów. Nie ma własnych liczników i niczego nie zapisuje.
+- **Pięć stanów sojusznika:** zdecydowany, warunkowy, neutralny, nieufny, przeciwny. Zaufanie daje najwyżej 3 punkty, wspólne sprawy 3, sprawa roku VII 2. Krzywda odejmuje swoją wagę (1 zgrzyt, 2 zawód, 3 i więcej ciężka krzywda).
+- **Sympatią nie da się przykryć krzywdy.** Otwarta krzywda o wadze 3 lub większej zatrzymuje osobę na neutralności, o wadze 2 na stanie warunkowym. Farmienie zaufania nic nie zmienia.
+- **Kto przychodzi:** zdecydowany zawsze, warunkowy po wspólnej sprawie roku VII i bez otwartej krzywdy o wadze 2. Nie ma limitu liczby sojuszników.
+- **Naprawa ma trzy części:** prawda, co najmniej miesiąc szkolny przerwy (`wait` w scenie), a potem czyn, którego koszt widać przed wyborem. Dopiero czyn ustawia flagę `q-y7-…-mend`. Tańsza droga jest zawsze obok i nie naprawia.
+- **Nie wszystko da się naprawić.** Hermiona nie wybacza wymazania Rhysa. Pakt z rozdziału XIII bez wtajemniczenia Dumbledore’a zamyka drogę Harry’ego, Weasleyów i Lupina.
+- **Legenda** wymaga potęgi 80 i cienia najwyżej 3. Pozostałych progów finału nie zmieniono.
+- **Dawne zapisy:** finał rozstrzygnięty przed 1.6.2 (bez flagi `q-ch14-remembered`) zachowuje sojuszników i kronikę. Sojusz zdobyty wcześniej w roku VII (`-ally`) zostaje na zawsze. Walka z Voldemortem zaczęta w starej wersji kończy się z dawnym składem.
+- **Osiem nowych krótkich questów** (`content/quests/pakiet-35.json`): `y2-promise`, `y3-burn`, `y4-owl`, `y4-keys`, `y5-ticket`, `y6-letters`, `y6-oath`, `y7-return`. Każdy stawia dwie osoby albo dwie wartości przeciw sobie i nie ma odpowiedzi dobrej dla wszystkich.
+- **Zakaz wyjść** po wzięciu winy na siebie w `y6-oath` zamyka Hogsmeade i wyprawy do końca roku VI.
+
+## 29. Żywa szkoła (1.7.0)
+
+- **Lekcję się wykonuje.** Każda z 210 lekcji ma własne zadanie w `src/tasks/year1…7.ts`, jedną z dziewięciu mechanik. `src/lessonTasks.ts` jest czysty: z zadania i listy wyborów liczy stan, więc zapis przechowuje tylko numery wyborów.
+- **Poprawna odpowiedź stoi w danych pierwsza.** Kolejność na ekranie miesza `displayOrder` dla każdej postaci osobno. Poprawna nie może być zwykle najdłuższa i pilnuje tego test.
+- **Wynik zadania:** wzorowo, częściowo albo nieudane. Najlepszy wynik jest taki jak przed 1.7.0, więc nauka nie przyspieszyła. Znany czar rozwiązuje jeden krok, raz na lekcję.
+- **Zasady nauczycieli:** Flitwick pozwala powtórzyć krok, u Lupina pierwszy odwrót nie jest błędem, McGonagall każe zapowiedzieć cel, Snape nie podpowiada, Sprout daje dodatkową obserwację, Binns pokazuje wyniki na końcu.
+- **Partnerzy:** Neville i Draco oraz Hermiona, Harry, Ron i Luna, o ile postać już ich zna.
+- **Ćwiczenia zaklęć** (`src/spellTasks.ts`): jedna decyzja, 3 albo 1 punkt praktyki. Zaliczenie to trzy próby, dwie muszą się udać. Po niepowodzeniu wraca się następnego dnia. **Progi, liczba sesji i poziomy się nie zmieniły.**
+- **Powtórki:** dwie pierwsze w roku z przedmiotu są zadaniem, dalej jest cykl do czterech pór. Zatrzymuje się przed lekcją, nowym miesiącem i sesją.
+- **Nauczyciele** (`src/errands.ts`, `src/mentors.ts`): konsultacja raz w miesiącu i 18 zadań. Rozwijają tylko **znane** zaklęcia i nigdy nie uczą nowych.
+- **Egzamin roczny:** teoria 45 odpowiedzi, 45 wiedza, 10 koncentracja; praktyka 90 stacje, 10 koncentracja. Koncentracja zależy od energii i zdrowia.
+- **SUM-y i OWUTEM-y** (`src/degrees.ts`): osobna ocena z przedmiotu, bez punktów domu i doświadczenia. SUM poprawia się do końca października roku VI, OWUTEM zdaje się z najwyżej trzech przedmiotów. Ocena P lub W (od 70) otwiera zadanie nauczyciela bez wymaganego zaufania. Nie zmienia to warunków zakończeń i nie zatrzymuje żadnego roku.
+- **Dawne zapisy:** lekcja, egzamin i ćwiczenia zaczęte przed 1.7.0 kończą się po staremu. Nowe pola są opcjonalne.
+
+## 30. Życie w Hogwarcie (1.8.0)
+
+- **Wszystko jest dobrowolne.** Drużyna, kluby i wieczory nie są warunkiem żadnego rozdziału, egzaminu ani zakończenia. Nieobecność nic nie odbiera.
+- **Quidditch** (`src/quidditch.ts`): trzy mecze domu w sezonie, znicz 150 punktów, prowadzenie zwiększa szansę na znicza. Najwięcej daje dopasowanie zagrania do ustawienia rywala. W wiosennych meczach roku VII znicz nie wraca i liczą się bramki.
+- **Szukający:** najpierw zmiennik, od roku V próba, w Gryffindorze od roku VII, bo wcześniej gra Harry, a potem Ginny.
+- **Tabela meczów jest prawdziwa.** Starsze questy o meczach to sparingi i mecz pożegnalny.
+- **Kluby** (`src/clubs.ts`, `clubPuzzles.ts`, `clubTexts.ts`): 72 zagadki wygenerowane przez `scripts/club-puzzles.mjs`, każda sprawdzona solverem. Trzecie spotkanie roku to decyzja bez dobrej odpowiedzi.
+- **Wydarzenia, pokusy i wydatki** są scenami w `src/lifeTerm.ts` i `src/temptations.ts`. Identyfikatory i kolejność wyborów trafiają do zapisu, więc nowe dopisuje się na końcu.
+- **Regulamin** (`src/regulations.ts`): stopień kary to waga czynu plus wcześniejsze wpadki z tego roku. Żadnego losowania. Najwyżej jeden szlaban w miesiącu, nieodrobiony kosztuje dom 5 punktów. Czarna magia zachowuje własne zasady.
+- **Wolny wieczór** (`src/evenings.ts`): zaufanie najwyżej +1, a przy nienaprawionej krzywdzie zero. Zasada z 1.6.2 zostaje: sympatią nie da się jej przykryć.
+- **„Co o Tobie sądzi”** (`src/remarks.ts`) i wspomnienia z wypraw (`src/tripMemory.ts`) tylko czytają zapis. To nie jest drugi system relacji.
+- **Dawne zapisy:** pola `quidditch`, `clubs`, `evenings` i `rules` są opcjonalne. Kto wczyta postać z roku V, zaczyna od historii klubu z roku V.
+
+## 31. Siedem różnych żyć (1.9.0)
+
+- **Główna droga** (`src/way.ts`, `skills.ts`): jedna od roku III, do zmiany raz w roku, we wrześniu. Talent Mistrza jest tylko w niej, a poza nią drzewo kończy się na trzecim poziomie. Starsze postacie nie tracą żadnego talentu.
+- **48 umiejętności:** w latach IV–VII jedna z dwóch, za 2 punkty. Dotyczą całej gry, a nie tylko walki. Żadna para nie ma lepszej odpowiedzi i nikt nie poznaje przez nie zaklęć.
+- **Wybór drogi w queście** jest warunkiem fabularnym `way` i pozostaje ukryty dla innych. Dopisuje się go na końcu listy. Następna scena do niego wraca (`wayEcho.ts`).
+- **Questy dróg** (`pakiet-36`, rok V) wracają podczas ostatniej kolacji i jednym zdaniem w kronice (`wayFate.ts`).
+- **Domy** (`houseThorn.ts`, `houseVeyr.ts`, `houseAster.ts`, `houseSol.ts`, `pakiet-37`). Kanon: Księga wyzwań zapisuje to, czego ludzie najbardziej wstydzą się nie zrobić. Dług z Listy przysług to noc, w której Ismena Burke pilnowała drzwi. Kołatkę zrobiła matka, której nikt nie powiedział prawdy. Jasper Toddle bierze i wie, że zawsze mu wybaczą. **W żadnym domu nie ma odpowiedzi uznanej przez grę za słuszną.**
+- **Prefekt** (`y5-badge`, odpowiedzi dopisane na końcu): obowiązki do końca szkoły i brak wyborów „nie widzę”. Bez premii.
+- **Profil** (`src/character.ts`): część wykorzystanych okazji w porównaniu z kimś, kto wybiera na ślepo. Dwa ostatnie lata liczą się potrójnie. Tylko opisuje. Nie wolno od niego uzależniać wyborów, nagród ani zakończeń.
+- **Tytuły** (`src/titles.ts`) liczą się z zapisu i nie mają własnego pola. Nieodkryte widać tylko jako liczbę.
+- **Archiwum** (`src/archive.ts`): kopia z końca roku należy do postaci o tym samym imieniu, domu, portrecie, pochodzeniu i różdżce. Porównanie nie wymienia zakończeń, których żadna z postaci nie widziała. Nowa postać nigdy nic nie dziedziczy.
+- **Walka:** najwyższa cecha zastępuje brakującą w 80%, także przy energii. Walki zaczęte wcześniej kończą się na starych zasadach (brak pola `lead`). Po przegranej w turnieju słabości rywala są znane, a jego siła spada o 2 za próbę, najwyżej trzy razy.
+- **Od 1.9.1** w roku VII słabości rywala z turnieju widać przed pierwszą walką (`scouted`), a odporności nie. Każdy rywal z roku VII musi mieć słabość na uderzenie albo ogień, bo tym walczy Pojedynkowicz.
+
+## 32. Wydanie ostateczne (2.0.0)
+
+- **Zapisy** (`src/backup.ts`, `storage.ts`): jeden plik ma wszystkie postacie. Import nigdy niczego nie nadpisuje: identyczne postacie pomija, a zmienione dostają nowe `id`.
+- **Aktualizacja** (`src/update.ts`, `scripts/pwa.mjs`): nowa wersja pobiera się w tle i czeka na zgodę gracza. Otwarta gra działa do końca na starych plikach.
+- **Ustawienia** (`src/settings.ts`) należą do urządzenia, nie do postaci. Nie trafiają do zapisu ani do kopii.
+- **Tekst** ma najmniej 12 pikseli, a wielkości mnoży zmienna `--t`. Przycisk ma co najmniej 44×44.
+- **Portret bohatera** (`src/HeroFace.tsx`, `art.ts`): `heroArt(portret, rok)` szuka `src/assets/ages/portrait-N-young.webp` (lata I–II) i `portrait-N-middle.webp` (III–V). Gdy pliku nie ma, zostaje portret podstawowy. Rama i odznaki tylko czytają zapis.
+- **Rywale:** obraz `src/assets/foes/<rywal>.webp` zastępuje znak. Odbicie używa twarzy gracza.
+- **Obrazy miejsc** powstają w Blenderze i przechodzą przez jeden filtr malarski. Źródła są w plikach projektu (`art-src/2.0.0`), poza repozytorium. Przy portretach nie może być podobieństwa do aktora, napisu ani znaku wodnego.
+- **Dźwięk** (`src/soundWaves.ts`, `sound.ts`): fale liczone wzorami, bez plików i bez muzyki. Domyślnie wyłączony i wtedy silnik audio w ogóle nie powstaje. Efekt wynika z różnicy między zapisami, więc zasady gry nic o dźwięku nie wiedzą.
+- **Dumbledore w roku VI** ma 78 zdrowia zamiast 98, a jego słabości widać przed finałem. Pozostałe rundy roku VI są bez zmian.
+- **Teksty wydanych questów:** kontrakt zamraża także opis i wynik wyboru oraz treść zakończeń. Poprawiać wolno tylko tekst sceny i jej wariantów.
+- **Od 2.0.1:** talenty Mistrza Transmutacji i Uzdrowiciela działają także z czarami starszych lat (`CHANGE` w `src/combat.ts`, każdy czar z kategorii Leczenie). Strażnik i Voldemort zostają na dawnych zasadach. Pomiar: `scripts/lives-duels.mjs` z `FOE=dumbledore`.

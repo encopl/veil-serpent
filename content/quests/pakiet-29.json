@@ -1,0 +1,1031 @@
+{
+ "package": 29,
+ "quests": [
+  {
+   "id": "ch11",
+   "title": "Rozdział XI: O jedno krzesło za dużo",
+   "size": "chapter",
+   "giver": "wray",
+   "summary": "Na liście jest dwustu osiemdziesięciu uczniów. Przy stołach siedzi dwustu osiemdziesięciu jeden.",
+   "start": {
+    "year": 6,
+    "stageMin": 10,
+    "any": [
+     {
+      "quest": {
+       "id": "ch10",
+       "ending": "name"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch10",
+       "ending": "own"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch10",
+       "ending": "stitch"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch10",
+       "ending": "leash"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Dwieście osiemdziesiąt jeden",
+     "text": "Wrzesień. McGonagall idzie wzdłuż stołów z listą i liczy łyżki. „Dwieście osiemdziesiąt uczniów”, mówi do Ciebie bez wstępu. „Dwieście osiemdziesiąt jeden brudnych talerzy. Codziennie. Myślałam, że ktoś je dwa razy”. Przysuwa rachunki z kuchni. „Tak jest od Waszego pierwszego roku. Ktoś siada przy naszym stole, kogo nikt nie przyjął. Proszę dowiedzieć się kto. I proszę zrobić to cicho”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch10",
+         "ending": "leash"
+        }
+       },
+       "text": "Wrzesień. McGonagall długo zastanawia się, czy usiąść obok Ciebie. Siada. „Wahałam się, czy prosić o to właśnie tutaj”, mówi szczerze. „Ale znają Państwo wartość list”. Przysuwa rachunki z kuchni. Dwustu osiemdziesięciu uczniów, dwieście osiemdziesiąt jeden talerzy, codziennie, od Waszego pierwszego roku. „Ktoś tu siada, kogo nikt nie przyjął. Proszę dowiedzieć się kto. I proszę pamiętać, że to jest osoba”."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "ch10",
+         "ending": "own"
+        }
+       },
+       "text": "Wrzesień. „Na wysepce jest podobno trzynaste krzesło”, mówi McGonagall i siada obok. „U nas też jedno jest za dużo. Mamy dwustu osiemdziesięciu uczniów i dwieście osiemdziesiąt jeden brudnych talerzy. Codziennie, od Państwa pierwszego roku. Ktoś siada przy naszym stole, kogo nikt nie przyjął”. Przysuwa Ci rachunki z kuchni. „Proszę dowiedzieć się kto. I proszę zrobić to łagodnie”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Porównaj wszystkie listy z biblioteki",
+       "desc": "Papier nie wstydzi się pytać",
+       "result": "Listy domów, listy chorych, listy tych, którzy zgubili szalik. Pani Pince wozi je wózkiem i na trzecim kursie zaczyna gwizdać. Nazwisk jest zawsze dwieście osiemdziesiąt. Tylko lista zgubionych szalików ma jedno więcej, bez nazwiska: „granatowy, bez herbu”.",
+       "next": "s2-lists",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zostań na kolacji i patrz",
+       "desc": "Kto siada, ten w końcu wstanie",
+       "result": "Liczysz głowy od prawej i wychodzi Ci dwieście osiemdziesiąt. Liczysz od lewej i jest o jedną więcej. „Ktoś się przesiadł”, szepcze Hermiona znad pudding. „Między jednym liczeniem a drugim. Nikt na to nie zwrócił uwagi, bo to było takie zwyczajne”.",
+       "next": "s2-table",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytaj, co mu grozi",
+       "desc": "Zanim zaczniesz szukać",
+       "result": "McGonagall zdejmuje okulary. „Nie wiem”, odpowiada i widać, że nie znosi tych słów. „Przepis mówi jedno. Ja mówię, że najpierw chcę wiedzieć, czy ma ciepłą kołdrę”. Składa listę na pół. „To zostaje między nami”.",
+       "next": "s2-table",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-lists",
+     "location": "library",
+     "title": "Pół łokcia",
+     "text": "Zostały jeszcze zdjęcia. Na każdym wspólnym, od pierwszej klasy, ktoś stoi na samym brzegu. Raz widać rękaw, raz pół ucha, raz łokieć. Rama ucina resztę. „To nie przypadek”, mówi Hermiona i kładzie zdjęcia w rzędzie. „On się odsuwa. Za każdym razem o jeden krok. Ale nigdy nie wychodzi z kadru całkiem”. Rękaw z roku na rok jest coraz krótszy na coraz dłuższej ręce.",
+     "choices": [
+      {
+       "title": "Sprawdź, co jest napisane na odwrocie",
+       "desc": "Aparecium",
+       "result": "Na odwrocie pierwszego zdjęcia wychodzi blade pismo, równe jak z zeszytu: „Od lewej wszyscy. I ja”. Na drugim tak samo. Na piątym: „I ja, trochę”. Hermiona musi na chwilę popatrzeć w okno.",
+       "next": "s3",
+       "spell": "aparecium",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, kto pamięta ten łokieć",
+       "desc": "Zdjęcie było robione przy świadkach",
+       "result": "„To ten z Ravenclawu”, mówi Ron od razu. „Z Hufflepuffu”, poprawia Neville. Patrzą na siebie. „Pożyczył mi pióro”, mówi Ron. „Trzymał mi doniczkę”, mówi Neville. Żaden nie pamięta imienia i obu robi się głupio.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-table",
+     "location": "hall",
+     "title": "Ten od kogoś innego",
+     "text": "Pytasz przy każdym stole i wszędzie słyszysz to samo. „A, on? Od Was, prawda?” Krukoni myślą, że jest z Hufflepuffu. Puchoni, że ze Slytherinu. Ślizgoni, że to prefekt. „Miły”, mówią wszyscy. „Zawsze ma zapasowe pióro”. Nikt nie wie, jak ma na imię, i nikt tego do dziś nie zauważył. Robi się bardzo cicho, bo każdy przypomina sobie, że nie zapytał.",
+     "choices": [
+      {
+       "title": "„Czym się Wam przysłużył?”",
+       "desc": "Zbierz to, co pamiętają",
+       "result": "Goyle’owi wytłumaczył ułamki. Cho znalazł rękawicę. Malfoyowi oddał spinkę i nic nie powiedział. Kartka zapełnia się z obu stron. „To najlepszy uczeń, jakiego mamy”, stwierdza Hermiona powoli. „I nikt go nigdy nie widział z różdżką”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Kiedy ostatnio ktoś mu podziękował?”",
+       "desc": "Cisza jest odpowiedzią",
+       "result": "Długo nikt się nie odzywa. Potem Draco wstaje i odsuwa krzesło, puste, między swoim a Goyle’a. „Tu siadał we wtorki”, mówi. „Myślałem, że jest od kogoś ważnego i dlatego się nie przedstawia”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "classroom",
+     "title": "Obecny",
+     "monthFrom": 1,
+     "text": "Październik. Flitwick pokazuje Ci dziennik i czerwieni się po czubek brody. Pod listą, ołówkiem, stoi dopisek: „R., obecny”. Na każdej stronie. Od pierwszej klasy. „Odpowiadał, kiedy pytałem”, piszczy. „Mądrze odpowiadał! Oddawał prace. Raz powiedział, że zwichnął nadgarstek, i ćwiczył bez różdżki. To było”, przewraca kartki i siada na książkach, „to było w pierwszej klasie”.",
+     "choices": [
+      {
+       "title": "Poproś o jego prace",
+       "desc": "Pismo mówi, kim ktoś jest",
+       "result": "Sto dwanaście wypracowań, wszystkie na najwyższą ocenę, wszystkie podpisane „R.”. W ostatnim jest zdanie: „Zaklęcie to pytanie, na które świat odpowiada. Niektórym nie odpowiada, ale to nie powód, żeby nie pytać”. Flitwick wydmuchuje nos.",
+       "next": "s4",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "„Dlaczego pan nic nie powiedział?”",
+       "desc": "Pytanie jest uczciwe",
+       "result": "„Bo myślałem, że ktoś inny o tym wie!”, mówi Flitwick. Piszczy coraz ciszej. „W pierwszym roku. W drugim uznałem, że skoro nikt nie protestuje, to widocznie załatwione. A w trzecim wstydziłem się zapytać, bo to już trzeci”. Otwiera dziennik na pierwszej stronie i zaczyna poprawiać ołówek na atrament, dzień po dniu.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Policz, na których lekcjach go nie ma",
+       "desc": "Nieobecność też jest śladem",
+       "result": "Jest wszędzie. Nie było go raz: w dniu, w którym wszyscy zdawali praktykę. I jeszcze jedno: nigdy nie siedział w pierwszym rzędzie na eliksirach. Siedział w ostatnim. Obok szafki, z której Snape wydaje noże.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "dungeon",
+     "title": "Kto kroi najrówniej",
+     "monthFrom": 2,
+     "text": "Listopad. Snape nie podnosi głowy znad kociołka. „Zastanawiałem się, ile lat Państwu to zajmie”, mówi. „Wygrałem zakład. Profesor Sprout stawiała na trzeci rok”. Z szafki wyjmuje deskę do krojenia. Drewno jest wytarte w jednym miejscu, od jednej ręki. „W tej szkole jest jedna osoba, która kroi korzeń ciemiernika na dwadzieścia cztery równe części. Od pierwszej lekcji. Bez czaru. Bo nie ma czym czarować”.",
+     "choices": [
+      {
+       "title": "„Pan wiedział i nikomu nie powiedział”",
+       "desc": "To nie oskarżenie",
+       "result": "„Nikt nie zapytał”, odpowiada Snape. „A gdybym powiedział, ktoś musiałby coś z tym zrobić. Ludzie, którzy muszą coś zrobić, robią zwykle rzeczy okropne”. Wyciera deskę starannie, do sucha. „We wtorki zostawiam otwarte”.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-ch11-snape"
+        ],
+        "moral": {
+         "honesty": 1
+        },
+        "mentor": {
+         "crewe": 1
+        }
+       }
+      },
+      {
+       "title": "„Nie ma magii? To jak on tu wszedł?”",
+       "desc": "Zamek chowa się przed mugolami",
+       "result": "„Zamek chowa się przed tymi, którzy o nim nie wiedzą”, poprawia Snape. „On wiedział od urodzenia. Proszę zapytać w Hogsmeade, kto roznosi listy, które przyszły nie do tego domu”. I dodaje sucho: „Ma na imię Rhys. Zapytałem. Pierwszego dnia”.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Weź z szafki nóż i spróbuj pokroić tak samo",
+       "desc": "Zrozum go rękami",
+       "result": "Przy szóstym plastrze boli Cię palec, przy dwunastym wychodzi klin. Snape patrzy. „Dwa tysiące korzeni”, mówi. „Tyle pokroił, żeby nikt nie zauważył, że nie robi niczego innego”. Zabiera Ci nóż prawie delikatnie.",
+       "next": "s5",
+       "effects": {
+        "mentor": {
+         "crewe": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "court",
+     "title": "Granatowy szalik",
+     "monthFrom": 3,
+     "text": "Grudzień. Śnieg sypie tak, że nie widać wieży. Po dziedzińcu idzie chłopak z dwoma wiadrami karmy dla sów, w za krótkim rękawie i granatowym szaliku bez herbu. Widzi Cię. Widzi, że go widzisz. Wiadra stają w śniegu. „Aha”, mówi. Ma miły głos i szarą, zmęczoną twarz kogoś, kto od dawna wstrzymuje oddech. Z sowiarni dobiega łomot i wrzask. „To Baronowa”, tłumaczy odruchowo. „Zaplątała się. Nie zdążę wszystkich, zanim mnie Państwo wyprowadzą?”",
+     "choices": [
+      {
+       "title": "„Jak masz na imię?”",
+       "desc": "Od tego trzeba było zacząć",
+       "result": "Długo patrzy, czy to nie podstęp. „Rhys”, mówi. „Rhys Pike”. Potem powtarza całość jeszcze raz, trochę głośniej, jakby sprawdzał, czy coś się od tego zawali. Nic się nie zawala. Podajesz mu jedno wiadro i bierzesz drugie.",
+       "next": "s6",
+       "effects": {
+        "flags": [
+         "q-ch11-asked"
+        ],
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Biegnij do Baronowej, porozmawiacie potem",
+       "desc": "Sowa w sznurach, spanikowana i duża",
+       "result": "Sznury od paczek splotły się w coś, co wcale nie chce puścić. Kiedy ostatni pętel opada, Baronowa siada chłopakowi na głowie i patrzy na Ciebie z góry. „Lubi Panią. Pana. Przepraszam”, plącze się. „Nigdy nie mówiłem do nikogo dłużej niż minutę”.",
+       "fight": {
+        "enemy": "snare",
+        "win": "s6",
+        "lose": "s5-owls"
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zatrzymaj go, zanim ucieknie",
+       "desc": "Immobulus na padający śnieg, nie na niego",
+       "result": "Każdy płatek staje w powietrzu. Chłopak rozgląda się i dotyka jednego palcem. „Zawsze chciałem zobaczyć to z bliska”, szepcze i zapomina uciekać. „Rhys”, mówi po chwili, do śniegu. „Tak mam na imię. Gdyby to było potrzebne do papierów”.",
+       "next": "s6",
+       "spell": "immobulus",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5-owls",
+     "location": "court",
+     "title": "Pierze w śniegu",
+     "monthFrom": 3,
+     "text": "Siedzisz w śniegu, z piórem w ustach i supłem na obu łokciach. Baronowa siedzi na Tobie. Chłopak klęka i rozplątuje sznury palcami, bez pośpiechu, pętla po pętli. „Trzeba ją zapytać, za którą nogę”, wyjaśnia. „Ona lubi być zapytana”. Milknie. „Ja chyba też”, dodaje. Pomaga Ci wstać i otrzepuje Ci plecy, tak jak robi to pewnie co rano ze skrzydłami.",
+     "choices": [
+      {
+       "title": "„To pytam. Jak masz na imię?”",
+       "desc": "Lepiej późno",
+       "result": "„Rhys”, odpowiada natychmiast, jakby to słowo stało za zębami od lat. „Rhys Pike”. Baronowa mruży oczy z aprobatą. „Mogę je donieść do końca?”, pyta i pokazuje wiadra. „Potem pójdę, gdzie trzeba”. Niesiecie je we dwoje.",
+       "next": "s6",
+       "effects": {
+        "flags": [
+         "q-ch11-asked"
+        ],
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "„Naucz mnie tego supła”",
+       "desc": "Najpierw praca",
+       "result": "Pokazuje dwa razy, wolno. Umie to każdą ręką i z zamkniętymi oczami. Dopiero przy ostatniej sowie mówi: „Rhys. Bo Państwo nie zapytali, a będzie to potrzebne do papierów”. Mówi to bez pretensji i dlatego jest to takie trudne do słuchania.",
+       "next": "s6",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "location": "village",
+     "title": "Szanowny Panie Pike, mamy zaszcz",
+     "monthFrom": 4,
+     "text": "Styczeń. Nad sowiarnią w Hogsmeade jest izdebka, w której mieszka Rhys i jego dziadek, sowiarz. Dziadek stawia na stole herbatę i nie patrzy na nikogo. Rhys wyjmuje z puszki list. Zielony atrament, szkolna pieczęć. „Szanowny Panie Pike, mamy zaszcz”. Koniec. Za „z” jest długa kreska, jakby ktoś piszącemu zatrzasnął coś na ręce. „Pióro mnie chciało”, mówi Rhys. „Księga nie. Przyniosła to sowa i uciekła. Nikt nie napisał »tak«. Ale »nie« też nikt nie napisał. Więc poszedłem zapytać”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-ch11-asked"
+        ]
+       },
+       "text": "Styczeń. „Najpierw zapytali mnie o imię”, mówi Rhys dziadkowi od progu, zamiast powitania, i stary sowiarz musi oprzeć się o piec. W izdebce nad sowiarnią stoją dwa łóżka i jeden stół. Rhys wyjmuje z puszki list. „Szanowny Panie Pike, mamy zaszcz”. Dalej jest kreska, jakby coś zatrzasnęło się piszącemu na ręce. „Pióro mnie chciało, Księga nie”, mówi. „Nikt nie napisał »tak«. »Nie« też nikt. Więc poszedłem zapytać i była akurat kolacja”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„I nikt ci nie odpowiedział?”",
+       "desc": "Od pierwszej klasy",
+       "result": "„Hagrid powiedział: posuń się, siadaj”, mówi Rhys. „Pomyślałem, że to odpowiedź. Potem codziennie myślałem, że jutro ktoś się zorientuje. Zjadałem wszystko szybko”. Dziadek odwraca się do okna. „Co roku mówiłem mu, żeby przestał”, mruczy. „I co roku kupowałem zeszyty. Granatowe, bez godła, bo na te z godłem trzeba kwitu”.",
+       "next": "s7",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Odczytaj, co Pióro chciało dopisać",
+       "desc": "Aparecium na urwanym zdaniu",
+       "result": "Za kreską wychodzą litery, wciśnięte w papier bez atramentu, bo pióro pisało dalej, choć Księga była już zamknięta: „zaszczyt. Proszę przyjść mimo wszystko”. Rhys czyta to i nie mówi nic. Dziadek też nie. Herbata stygnie wszystkim.",
+       "next": "s7",
+       "spell": "aparecium",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "„Dlaczego nie powiedziałeś nikomu?”",
+       "desc": "Sześć zim to długo",
+       "result": "„Ćwiczyłem”, mówi Rhys. „»Dzień dobry, nie mam magii, czy mogę zostać?« Miało być na święta. Potem na koniec roku. Potem Longbottom poprosił, żebym potrzymał mu doniczkę, i pomyślałem, że jeszcze jeden dzień”. Wzrusza ramionami. „Dużo było tych jeszcze jednych dni”.",
+       "next": "s7",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "location": "hall",
+     "title": "Co powiedzieć McGonagall",
+     "monthFrom": 4,
+     "text": "W Wielkiej Sali jest już po kolacji. McGonagall czeka przy końcu stołu, z listą złożoną na pół. Rhys stoi za Tobą, z puszką pod pachą. Uczesał się. „Ministerstwo przysłało pytanie o liczbę talerzy”, mówi McGonagall. „Mam czas na odpowiedź do lutego. Jeżeli wpiszę dwieście osiemdziesiąt, skłamię. Jeżeli wpiszę dwieście osiemdziesiąt jeden, przyjadą”. Patrzy na Ciebie, a potem ponad Twoim ramieniem. „Dobry wieczór”, mówi do niego. Pierwszy raz.",
+     "choices": [
+      {
+       "title": "„Proszę wpisać dwieście osiemdziesiąt jeden”",
+       "desc": "Prawda, z nazwiskiem",
+       "result": "McGonagall odkręca kałamarz. „Pike”, dyktuje Rhys, i jego głos nie drży aż do „e”. Atrament schnie bardzo długo. Potem McGonagall wskazuje krzesło. „Proszę siadać, panie Pike. Zostało jeszcze trochę budyniu. Będziemy się martwić od poniedziałku”.",
+       "next": "end:counted",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Proszę jeszcze nic nie wpisywać”",
+       "desc": "Niech ma choć jedną spokojną zimę",
+       "result": "„Zepsuło mi się pióro”, stwierdza McGonagall i odkłada zupełnie zdrowe pióro. „Naprawa potrwa do lutego”. Cała szkoła dowiaduje się do rana i cała szkoła o niczym nie wie. Goyle uczy się na pamięć: „Jaki Rhys?”. Mówi to bardzo przekonująco, także kiedy nikt nie pyta.",
+       "next": "end:quiet",
+       "effects": {
+        "moral": {
+         "loyalty": 3
+        }
+       }
+      },
+      {
+       "title": "„Niczego nie udało mi się ustalić”",
+       "desc": "Tajemnica, za którą ktoś będzie wdzięczny",
+       "result": "McGonagall patrzy na puszkę pod pachą Rhysa, a potem długo na Ciebie. „Rozumiem”, mówi i widać, że rozumie. Na korytarzu Rhys dziękuje cztery razy. „Zawsze możesz się odwdzięczyć”, odpowiadasz. Uśmiech znika mu powoli. „Zielarstwo na czwartek?”, pyta po chwili. Nie musisz nawet kiwać głową.",
+       "next": "end:favour",
+       "effects": {
+        "moral": {
+         "power": 3
+        },
+        "trace": 2
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "counted",
+     "title": "Atramentem",
+     "text": "Na liście jest dwieście osiemdziesiąt jeden nazwisk i jedno z nich jeszcze pachnie świeżym atramentem. Rhys siada codziennie na innym miejscu, bo wszyscy odsuwają mu krzesła. W styczniu dostaje pierwszy w życiu szlaban, za hałas. Oprawił go w ramkę.",
+     "effects": {
+      "points": 3,
+      "mentor": {
+       "wray": 2
+      }
+     }
+    },
+    {
+     "id": "quiet",
+     "title": "Jaki Rhys?",
+     "text": "Przez całą zimę dwieście osiemdziesiąt osób pilnuje jednego sekretu, a sekret chodzi po zamku w granatowym szaliku i uczy pierwszaków wiązać supły. Pióro McGonagall jest w naprawie. Wszyscy je widzieli, leży na jej biurku.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    },
+    {
+     "id": "favour",
+     "title": "Zapasowe pióro",
+     "text": "Twoje notatki przepisują się właściwie same. Równym, znajomym pismem. Rhys przynosi je przed śniadaniem i znika, zanim zdążysz podnieść wzrok. Na zdjęciu z ferii znowu widać tylko rękaw.",
+     "effects": {
+      "moral": {
+       "power": 1
+      }
+     }
+    }
+   ],
+   "notes": "q-ch11-asked: gracz najpierw zapytał Rhysa o imię. q-ch11-snape: Snape przyznał, że wiedział od pierwszej lekcji. Rhys Pike, wnuk sowiarza z Hogsmeade, nie ma magii. Pióro zaczęło pisać do niego list, a Księga Przyjęć się zatrzasnęła. Od pierwszego roku siada przy stole i nikt go nie zapytał, z którego jest domu."
+  },
+  {
+   "id": "ch12",
+   "title": "Rozdział XII: Pióro i Księga",
+   "size": "chapter",
+   "giver": "wray",
+   "summary": "Ministerstwo przyjeżdża policzyć talerze. Przepis mówi, że kto nie został przyjęty, ten musi zapomnieć.",
+   "start": {
+    "year": 6,
+    "stageMin": 10,
+    "monthFrom": 5,
+    "any": [
+     {
+      "quest": {
+       "id": "ch11",
+       "ending": "counted"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch11",
+       "ending": "quiet"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch11",
+       "ending": "favour"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Kontrola talerzy",
+     "monthFrom": 5,
+     "text": "Luty. Percy Weasley otwiera teczkę Ministerstwa i układa pióra według długości. „Zgłoszono osobę nieprzyjętą”, czyta. Nie patrzy na Rona, nie patrzy na Ciebie. „Paragraf czternasty. Kto przebywał w zamku bez przyjęcia, zostaje odprowadzony do domu, a wspomnienie zamku usuwa się dla jego dobra. Termin: czerwiec”. Przy końcu stołu Rhys odkłada łyżkę bardzo cicho. „Wszystkie?”, pyta. „Wszystkie sześć lat?” Percy szuka tego w teczce. Tego w teczce nie ma.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch11",
+         "ending": "quiet"
+        }
+       },
+       "text": "Luty. Percy Weasley przyjechał policzyć talerze i liczy je sam, trzy razy. „Dwieście osiemdziesiąt jeden”, mówi. „Jaki Rhys?”, wyrywa się Goyle’owi, choć nikt nie wymienił imienia. Percy zamyka oczy. „Paragraf czternasty”, czyta głosem bez koloru. „Kto przebywał w zamku bez przyjęcia, zostaje odprowadzony do domu, a wspomnienie zamku usuwa się dla jego dobra. Termin: czerwiec”. Rhys wstaje, żeby nikt nie musiał go szukać. „Wszystkie sześć lat?”, pyta."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Dla czyjego dobra?”",
+       "desc": "Przeczytaj mu to jego głosem",
+       "result": "Percy otwiera usta, zamyka je i czyta paragraf jeszcze raz, szeptem. „Tu jest »dla jego«”, mówi. „Nie jest napisane, kto go zapytał”. Wyjmuje czerwone pióro, najkrótsze. Stawia na marginesie mały, bardzo przepisowy znak zapytania.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytaj, skąd się wziął ten paragraf",
+       "desc": "Każdy przepis ktoś kiedyś napisał",
+       "result": "„Z Regulaminu Założycieli”, odpowiada Percy z ulgą, bo to wie. „Punkty od pierwszego do trzynastego zaginęły. Został czternasty”. Milknie. „To jest dziwne”, dodaje. „Nigdy nie pomyślałem, że to dziwne”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Usiądź obok Rhysa",
+       "desc": "Reszta może poczekać",
+       "result": "Siadasz. Po chwili siada Neville. Potem Draco, Hermiona, Goyle, pół szóstego roku i Posy na oparciu. Ławka trzeszczy. Percy patrzy na to nad teczką i widać, że próbuje policzyć, ilu ludzi musiałoby o czymś zapomnieć.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-favour",
+     "location": "hall",
+     "title": "Cena notatek",
+     "monthFrom": 5,
+     "text": "Luty. „Podpisuje osoba, która wiedziała o wszystkim od stycznia”, czyta Percy Weasley z formularza. Paragraf czternasty: kto przebywał w zamku bez przyjęcia, wraca do domu, a wspomnienie zamku się usuwa. Percy podnosi wzrok i patrzy na Ciebie. Rhys stoi obok z Twoimi notatkami pod pachą. Skończył je nad ranem. „Nie szkodzi”, mówi. „Powiedziałem dziadkowi, że mam przyjaciela. Nie sprawdzałem tego słowa zbyt dokładnie”.",
+     "choices": [
+      {
+       "title": "Oddaj mu notatki i przeproś",
+       "desc": "Przy wszystkich, bez „ale”",
+       "result": "„To było złe”, mówisz tak, żeby słyszał cały stół. „Przepraszam. Nie pisz ich więcej, nawet jeśli poproszę”. Rhys zastanawia się. „Dobrze”, mówi. „Zostało mi jeszcze Zielarstwo. Zrobimy je razem?”",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        }
+       }
+      },
+      {
+       "title": "„Mogę podpisać. Zobaczymy, ile to jest warte”",
+       "desc": "Podpis też jest walutą",
+       "result": "Percy cofa formularz o centymetr. „To nie jest licytacja”, mówi i wygląda, jakby przypomniał sobie kogoś, kim sam kiedyś był. Rhys nie odzywa się. Kładzie Twoje notatki na stole, wyrównuje brzegi i odchodzi na swoje miejsce. Na sam koniec ławki.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch12-given"
+        ],
+        "moral": {
+         "power": 2
+        },
+        "trace": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Punkty od pierwszego do trzynastego",
+     "monthFrom": 6,
+     "text": "Marzec. Regulamin Założycieli jest rolką skóry i wisi w bibliotece nad drzwiami. Widać na nim tylko paragraf czternasty. Reszta jest pusta i gładka. „Wytarta?”, zastanawia się Hermiona. „Tak się mówi”, odpowiada pani Pince. „Moja poprzedniczka twierdziła, że wstydliwa”. Rhys stoi na drabinie i ogląda skórę z tak bliska, że prawie dotyka jej nosem. „Tu ktoś przyciskał”, mówi. „Mocno. Kto tak przyciska, temu zależy”.",
+     "choices": [
+      {
+       "title": "Każ rolce powiedzieć resztę",
+       "desc": "Aparecium",
+       "result": "Trzynaście linijek wychodzi na skórę jak rumieniec. Czwarta jest krótka: „Kto trzy razy zaproszony, ten przyjęty, choćby i Księga się gniewała”. Hermiona siada na podłodze. „Trzy razy”, powtarza. Rhys patrzy na swoją puszkę. „Mam jeden list”, mówi. „Jeden i kawałek”.",
+       "next": "s3",
+       "spell": "aparecium",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Odciśnijcie litery węglem",
+       "desc": "Sposób Rhysa, papier i cierpliwość",
+       "result": "Trwa to całą sobotę. Rhys trze węglem, Ty trzymasz papier, Hermiona czyta. „»Kto trzy razy zaproszony, ten przyjęty, choćby i Księga się gniewała«”. Nikt nie rzucił ani jednego zaklęcia. Pani Pince przynosi herbatę do biblioteki. Do BIBLIOTEKI.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Zapytaj Percy’ego, czy to sprawdzał",
+       "desc": "Dajcie mu szansę",
+       "result": "Percy przychodzi po godzinach, bez teczki. Czyta, porusza ustami i siada na najniższym szczeblu drabiny. „Podpisałem w tym roku dziewięć takich”, mówi. „Dziewięć. Nikt mnie nie zapytał o pierwsze trzynaście”. Bierze węgiel. „Gdzie mam trzeć?”",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "village",
+     "title": "Dziadek milczy głośno",
+     "monthFrom": 7,
+     "text": "Kwiecień. „Trzy razy?”, powtarza stary sowiarz i sypie karmę obok miski. „Był jeden list. Pokazałem jeden”. Baronowa patrzy na niego tak, że nawet Ty masz ochotę się do czegoś przyznać. Rhys odstawia wiadro. „Dziadku”, mówi. Na belce pod dachem jest dziura po sęku, a z dziury wystaje rożek zielonkawego papieru.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y5-hat",
+         "ending": "reading"
+        }
+       },
+       "text": "Kwiecień. „Trzy razy?”, powtarza stary sowiarz i sypie karmę obok miski. „Tiara w czytelni mówiła Wam pewnie, że starzy ludzie chowają różne rzeczy i że nie robią tego ze złości”, dodaje i wiadomo, że mówi o sobie. „Był jeden list. Pokazałem jeden”. Rhys odstawia wiadro. Na belce pod dachem jest dziura po sęku, a z dziury wystaje rożek zielonkawego papieru."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Czego się pan bał?”",
+       "desc": "On też czeka na pytanie",
+       "result": "„Mój syn poszedł do świata, w którym nie czarują”, mówi dziadek. „Obiecał, że napisze. A ten chciał iść do takiego, w którym czarują”. Wyjmuje listy z belki. Jest ich pięć, wszystkie nierozcięte. „Wracał co wieczór. A ja co wieczór i tak patrzyłem na drogę”. Rhys siada obok niego i też patrzy na drogę.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zejdź z drabiny i daj im porozmawiać",
+       "desc": "To nie Twoja rozmowa",
+       "result": "Czekasz na dole razem z Baronową. Przez deski słychać długo jeden głos, a potem długo drugi. Kiedy Rhys schodzi, ma w ręku pięć zielonych kopert i czerwony nos. „Bał się, że mnie zabierzecie”, mówi. „A ja się bałem, że mnie oddacie”.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Wejdź na belkę i wyjmij listy",
+       "desc": "Dość tajemnic",
+       "result": "Belka trzeszczy. Koperty są suche i ani jedna nie jest otwarta. „Nie czytałem”, mówi dziadek. „Wiedziałem, co tam jest. Dlatego nie czytałem”. Rhys bierze pięć listów i liczy razem z tym z puszki. Wychodzi mu więcej niż trzy.",
+       "next": "s4",
+       "need": {
+        "attr": {
+         "control": 6
+        }
+       },
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "classroom",
+     "title": "Pokój, w którym się pisze listy",
+     "monthFrom": 7,
+     "text": "W najmniejszej wieży stoi pulpit, na nim srebrne Pióro i Księga Przyjęć, gruba jak bochenek. McGonagall ma klucz, ale nie ma odwagi, i mówi to na głos. Na progu stoi zbroja, której nikt tu nie stawiał. „Księga jej kazała”, domyśla się Rhys. „Boi się”. Pióro podrywa się na jego widok, stuka stalówką w okładkę jak ktoś, kto puka do pokoju rodzeństwa, i czeka.",
+     "choices": [
+      {
+       "title": "Powstrzymaj zbroję, Rhys porozmawia z Księgą",
+       "desc": "Ktoś musi mu dać minutę",
+       "result": "Za Twoimi plecami Rhys mówi coś spokojnie, tak jak do Baronowej. Zbroja zamiera z uniesioną rękawicą. Obracasz się. Księga jest uchylona na szerokość palca, a Rhys trzyma pod nią dłoń, żeby nie zatrzasnęła się znowu komuś na ręce.",
+       "fight": {
+        "enemy": "armour",
+        "win": "s5",
+        "lose": "s4-floor"
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Osłoń pokój i nie wchodź",
+       "desc": "Protego Horribilis. Niech Księga poczuje się bezpiecznie",
+       "result": "Osłona zamyka się nad pulpitem i robi się tak cicho, że słychać papier. Zbroja opuszcza ręce, bo nie ma już przed czym bronić. Księga długo leży nieruchomo. Potem okładka podnosi się sama, jak powieka.",
+       "next": "s5",
+       "spell": "horribilis",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Połóż przed nią sześć listów",
+       "desc": "Dowody, bez podnoszenia głosu",
+       "result": "Układasz je po kolei, od puszki do belki. Zbroja nachyla się i też patrzy. Przy szóstym Księga otwiera się na oścież, a McGonagall wydaje dźwięk, którego nie słyszał u niej żaden uczeń.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-floor",
+     "location": "classroom",
+     "title": "Widok z podłogi",
+     "monthFrom": 7,
+     "text": "Leżysz na posadzce, a zbroja stoi nad Tobą i wydaje się zakłopotana. Rękawicą poprawia Ci kołnierz. „Ona nie chciała”, mówi Rhys i pomaga Ci usiąść. „Tylko pilnuje. Ja znam takich, co pilnują”. Podchodzi do pulpitu z pustymi rękami. „Dzień dobry”, mówi do Księgi. „Nie mam magii. Czy mogę zostać?” Miał to powiedzieć na święta, w pierwszej klasie.",
+     "choices": [
+      {
+       "title": "Nic nie mów i patrz",
+       "desc": "To jest jego pytanie",
+       "result": "Mija minuta, najdłuższa w tym roku. McGonagall trzyma Cię za ramię i chyba o tym nie wie. Okładka drga raz, drugi. Potem Księga otwiera się bardzo powoli, tak jak otwiera się drzwi komuś, komu trzaśnięto nimi przed nosem.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Stań obok niego",
+       "desc": "Pytanie zadane we dwoje",
+       "result": "„On tu mieszka”, dodajesz. „Od pierwszego dnia. Pytamy tylko dla porządku”. Pióro kiwa stalówką gorliwie. Zbroja też kiwa, choć nikt jej o zdanie nie prosił. Księga wzdycha kurzem i się otwiera.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "classroom",
+     "title": "Szósty raz",
+     "monthFrom": 7,
+     "text": "Na każdej wrześniowej stronie, pod nazwiskami, jest to samo: „Pike, R.” i zaraz potem czarna kreska przez całą szerokość. Raz, dwa, trzy. Sześć razy. „Ono próbowało co roku”, szepcze McGonagall. „A ona co roku zamykała”. Rhys wodzi palcem po kreskach. Na ostatniej atrament jest rozmazany. „To nie ze złości”, mówi. „Zobaczcie. Płakała”. Na marginesie, bardzo drobno, stoi: „Tam mu będzie trudno. Kto go tam obroni?”",
+     "choices": [
+      {
+       "title": "„My”",
+       "desc": "Odpowiedź jest krótka",
+       "result": "Zapisujesz to pod pytaniem, jednym słowem. Pióro czeka grzecznie, aż skończysz, i stawia kropkę. Księga nie zamyka się. McGonagall musi wyjść na korytarz i słychać, jak mówi do ściany: „Oczywiście, że my. Oczywiście”.",
+       "next": "s6",
+       "effects": {
+        "flags": [
+         "q-ch12-six"
+        ],
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Trzeba było zapytać jego”",
+       "desc": "Troska też bywa zatrzaskiwaniem",
+       "result": "Kartki szeleszczą, jakby ktoś chował twarz w dłoniach. „Nie szkodzi”, mówi Rhys do Księgi. „I tak przyszedłem”. Pióro dopisuje na marginesie jedno słowo, zielone, trochę koślawe: „Przepraszam”. Nie wiadomo, które z nich dyktowało.",
+       "next": "s6",
+       "effects": {
+        "flags": [
+         "q-ch12-six"
+        ],
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapisz daty wszystkich sześciu wpisów",
+       "desc": "Do rozprawy będą potrzebne",
+       "result": "Sześć wrześniów, sześć kresek, każda o dziewiątej wieczorem. „O dziewiątej była kolacja”, przypomina sobie Rhys. „Siedziałem wtedy na dole i jadłem budyń. A tu na górze się o mnie kłócili”. Zamyśla się. „To właściwie bardzo miłe”.",
+       "next": "s6",
+       "effects": {
+        "flags": [
+         "q-ch12-six"
+        ],
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "location": "hall",
+     "title": "Rozprawa przy stole",
+     "monthFrom": 8,
+     "text": "Maj. Trzej panowie z Ministerstwa siedzą za stołem nauczycielskim i nikt nie zaproponował im herbaty. Percy stoi, choć ma krzesło. „Punkt czwarty Regulaminu”, czyta. „Trzy razy zaproszony, ten przyjęty. Zaproszono sześć razy”. „Osoba bez magii”, odpowiada najstarszy, „nie zda żadnego egzaminu praktycznego. Czego mielibyśmy ją uczyć?” W sali robi się szum. Rhys podnosi rękę. Jak zawsze czeka, aż ktoś go zapyta.",
+     "choices": [
+      {
+       "title": "„Zapytajcie, czego on nauczył nas”",
+       "desc": "Dwieście osiemdziesiąt świadków",
+       "result": "Goyle wstaje pierwszy. „Ułamków”, mówi. Neville: „Że doniczkę trzyma się od dołu”. Cho, Ron, Hana. Draco: „Że można oddać spinkę i nic nie powiedzieć”. Po czterdziestej osobie najstarszy pan zaczyna notować. Po setnej odkłada pióro i już tylko słucha.",
+       "next": "s7",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Poproś Snape’a o opinię z eliksirów",
+       "desc": "Ocena czarno na białym",
+       "result": "„Wybitny”, mówi Snape od ściany. „Teoria i krojenie. Mieszać może ktokolwiek”. Czeka, aż skończą zapisywać. „Dla porządku: w tym roku wystawiłem dwie takie oceny. Drugiej osobie również drżały ręce”. Pół sali patrzy na Neville’a. Neville patrzy na sufit.",
+       "next": "s7",
+       "effects": {
+        "mentor": {
+         "crewe": 1
+        },
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Mam tu gotowy formularz, z podpisem”",
+       "desc": "Skończmy to szybko",
+       "result": "Szum ustaje. Percy nie bierze od Ciebie kartki, więc kładziesz ją na stole. „To przyspiesza sprawę”, mówi najstarszy pan z ulgą. Rhys opuszcza rękę. Nikt mu nie zdążył udzielić głosu. „Chciałem tylko powiedzieć”, odzywa się mimo to, „że umiem też naprawiać rynny”. Neville wstaje i przesiada się na drugi koniec stołu.",
+       "next": "s7",
+       "need": {
+        "flagsAll": [
+         "q-ch12-given"
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-ch12-sold"
+        ],
+        "moral": {
+         "power": 3
+        },
+        "trace": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "location": "court",
+     "title": "Co wybierze Rhys",
+     "monthFrom": 9,
+     "text": "Czerwiec. Panowie z Ministerstwa kazali wpisać do protokołu: „Zgodnie z życzeniem zainteresowanego”. „Czyli z jakim?”, pyta Rhys. Siedzicie na murku, granatowy szalik leży między Wami. „Całe życie chciałem, żeby ktoś powiedział »tak«”, mówi. „Teraz mówią. I nie wiem, co dalej. Mógłbym zostać i dostać krzesło. Mógłbym pójść przez główną bramę, w dzień. Mógłbym pisać do tych, do których nikt nie dopisał listu. Co byś zrobił na moim”, poprawia się, „co Ty o tym myślisz?”",
+     "choices": [
+      {
+       "title": "„Zostań. Ostatni rok zróbmy razem”",
+       "desc": "Krzesło z nazwiskiem",
+       "result": "„Bez różdżki?”, upewnia się Rhys. „Z nożem”, odpowiadasz. Śmieje się tak głośno, że z sowiarni odpowiada mu Baronowa. Potem idzie do Wielkiej Sali, sam, przez środek, i pierwszy raz nie rozgląda się, z którego stołu jest dzisiaj.",
+       "next": "end:chair",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Wyjdź główną bramą. W południe”",
+       "desc": "Świat za murami też ma szkoły",
+       "result": "„Bałem się tej bramy”, przyznaje Rhys. „Zawsze wchodziłem bokiem, przez kuchnię”. Wkłada szalik, choć jest gorąco. „Dziadek ma wolną izbę na dole. Zmieściłoby się w niej ze sześć ławek”. Patrzy na Ciebie z ukosa. „Dla takich, którym coś się zatrzasnęło”.",
+       "next": "end:gate",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Księga potrzebuje kogoś, kto dopisze zdania”",
+       "desc": "Ktoś czeka na urwany list",
+       "result": "Rhys milczy tak długo, że jaskółki zdążą wrócić trzy razy. „W tej Księdze jest sto dziewięć kresek”, mówi. „Policzyłem, kiedy nikt nie patrzył. Stu dziewięciu ludzi dostało pół zdania albo nic”. Zdejmuje z szalika nitkę. „Mam ładne pismo”, dodaje nieśmiało.",
+       "next": "end:letters",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Podpis został. Paragraf czternasty działa”",
+       "desc": "Tak będzie prościej",
+       "result": "„Aha”, mówi Rhys. Zdejmuje szalik, składa go i kładzie na murku. „Oddasz Neville’owi? Pożyczał mi go zimą”. Panowie czekają przy bramie. Robi kilka kroków i wraca. „Jak mnie spotkasz”, mówi, „to się przedstaw. Lubię, jak ktoś się przedstawia”. Potem idzie do nich sam, środkiem dziedzińca, i odwraca się jeszcze przy bramie.",
+       "next": "end:blank",
+       "need": {
+        "flagsAll": [
+         "q-ch12-sold"
+        ]
+       },
+       "effects": {
+        "moral": {
+         "power": 3
+        },
+        "trace": 3
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "chair",
+     "title": "Krzesło z nazwiskiem",
+     "text": "Na oparciu ktoś wyciął scyzorykiem: „R. Pike”. Nie wiadomo kto, podejrzanych jest dwustu osiemdziesięciu. Na zdjęciu z czerwca stoi w samym środku, a fotograf musi się cofnąć trzy razy, bo wszyscy chcą stać obok niego.",
+     "effects": {
+      "points": 4,
+      "mentor": {
+       "wray": 2
+      }
+     }
+    },
+    {
+     "id": "gate",
+     "title": "Sześć ławek",
+     "text": "W południe brama otwiera się na oścież i cała szkoła stoi szpalerem aż do drogi. Latem nad sowiarnią zawisa szyld: „Szkoła Pike’a. Pytania mile widziane”. Pierwszy zapisuje się chłopiec, któremu Pióro napisało tylko „Sz”.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    },
+    {
+     "id": "letters",
+     "title": "Sto dziewięć zdań",
+     "text": "Rhys dostał pokój obok Księgi i własny kałamarz. Co wieczór kończy jedno urwane zdanie. Nie zawsze pisze „tak”. Zawsze pisze dlaczego i zawsze dodaje, o której jest kolacja. Księga śpi przy nim otwarta.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    },
+    {
+     "id": "blank",
+     "title": "Uprzejmy nieznajomy",
+     "text": "W Hogsmeade miły chłopak nosi wiadra z karmą i kłania się Tobie tak samo jak wszystkim. „My się znamy?”, zapytał raz i poczekał na odpowiedź. Granatowy szalik leży u Neville’a w kufrze. Przy stole jest teraz dwieście osiemdziesiąt talerzy. We wtorki Draco odsuwa mimo to jedno krzesło i przesuwa je z powrotem.",
+     "effects": {
+      "moral": {
+       "power": 2
+      },
+      "trace": 3
+     }
+    }
+   ],
+   "entries": [
+    {
+     "when": {
+      "quest": {
+       "id": "ch11",
+       "ending": "favour"
+      }
+     },
+     "step": "s1-favour"
+    }
+   ],
+   "notes": "q-ch12-six: w Księdze widać, że Pióro próbowało co roku. q-ch12-given: gracz zgodził się podpisać formularz zapomnienia, warunek jednego zakończenia. Pogodna wersja prawa: „kto trzy razy zaproszony, ten przyjęty”. Księga nie jest zła, tylko ostrożna. Rozdział zamyka historię Rhysa."
+  }
+ ]
+}

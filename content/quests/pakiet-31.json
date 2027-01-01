@@ -1,0 +1,1367 @@
+{
+ "package": 31,
+ "quests": [
+  {
+   "id": "y6-tobias",
+   "title": "Droga na piechotę",
+   "size": "medium",
+   "giver": "hagrid",
+   "summary": "Tobiasz Reed postanowił wrócić do domu. Pieszo. Ma mapę z serwetki i trzy kanapki.",
+   "start": {
+    "year": 6,
+    "stageMin": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Trzy kanapki",
+     "text": "Wrzesień. Hagrid łapie Cię na dziedzińcu i mówi szeptem, od którego kołyszą się latarnie. „Pierwszak mi się pakuje. Ten z uszami. Pytał, czy droga za chatą prowadzi na południe. Powiedziałem, że prowadzi. No bo prowadzi!” Załamuje ręce. „Ma trzy kanapki i mapę na serwetce. Do domu ma sto czterdzieści mil. Nie chcę go łapać. Kiedyś mnie ktoś złapał i do dziś pamiętam ten kołnierz”.",
+     "choices": [
+      {
+       "title": "„To go nie łapmy. Chodźmy z nim”",
+       "desc": "Droga jest wspólna",
+       "result": "Hagrid zastanawia się tak intensywnie, że Kieł siada. „No tak”, mówi wreszcie. „Nikt nie mówił, że nie wolno mu towarzyszyć”. Idzie po kapelusz, latarnię i kosz, w którym jest o wiele więcej niż trzy kanapki.",
+       "next": "s2-road",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj Tobiasza o mapę",
+       "desc": "Może ma błąd na serwetce",
+       "result": "Mapa jest zrobiona starannie. Zamek, kreska, dom. „Kreska jest za krótka”, zauważasz. „Bo na serwetce nie było miejsca”, wyjaśnia Tobiasz. Składa ją. „Wiem, że to daleko. Tylko że jak idę, to jest mi mniej źle, niż jak leżę”.",
+       "next": "s2-map",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-road",
+     "location": "village",
+     "title": "Pierwsza mila",
+     "text": "Idziecie we troje, a właściwie we czworo, bo Kieł też. Tobiasz przodem, z kijem. Przez pierwszą milę nikt nic nie mówi. Potem Tobiasz zaczyna opowiadać: o siostrze, która chrapie, o schodku, który trzeba omijać, o zapachu w przedpokoju. Zapada zmierzch. W Hogsmeade palą się okna i w każdym ktoś siedzi przy kolacji. Tobiasz zwalnia. Kanapki skończyły się przy młynie.",
+     "choices": [
+      {
+       "title": "Opowiedz mu, za czym tęskniło się Tobie",
+       "desc": "W pierwszej klasie i dziś",
+       "result": "Mówisz o domu, o czajniku, o ciszy po kolacji. „I przeszło?”, pyta Tobiasz. „Nie”, odpowiadasz. „Zrobiło się po prostu więcej rzeczy dookoła”. Kiwa głową, jakby to był uczciwy interes. Idzie dalej, ale już obok Ciebie.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapukajcie do sowiarza po list",
+       "desc": "Papier chodzi szybciej niż nogi",
+       "result": "Tobiasz dyktuje, bo ręce ma zimne. „»Zosiu, idę do domu, ale chyba się spóźnię«”. Sowiarz bierze najszybszą sowę. „Odpowiedź będzie, zanim dojdziecie do mostu”, obiecuje. Od pieca patrzy na Was jakiś chłopak w granatowym szaliku.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-map",
+     "location": "hall",
+     "title": "Serwetka sklejona z serwetek",
+     "text": "Do wieczora mapa ma czternaście serwetek. Jest na niej wszystko: młyn, most, stacja, na której stoi tylko jedna ławka, i miejsce, w którym kończą się kanapki. Tobiasz mierzy to palcami. „Dziewięć dni”, wychodzi mu. „A na święta jadę pociągiem i to jest siedem godzin”. Długo patrzy na środek mapy, na sam zamek. „Tu jest pusto”, zauważa. „Nic nie narysowaliśmy”.",
+     "choices": [
+      {
+       "title": "Rysujcie zamek po jego śladach",
+       "desc": "Gdzie już był, to jest jego",
+       "result": "Schody, na których się zgubił. Kąt, w którym płakał, z dopiskiem „ciepło, rura”. Stół, okno, Posy. Zamek zajmuje w końcu sześć serwetek i jest większy niż reszta kraju. „Aha”, mówi Tobiasz. „To ja tu już trochę byłem”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zawołaj Posy",
+       "desc": "Ona ma lepszą mapę",
+       "result": "Mapa Posy jest z zeszłego roku i cała w krzyżykach. „To miejsca, gdzie mi było źle”, tłumaczy fachowo. „Jest ich trzydzieści jeden. A te kółka to miejsca, gdzie mi przeszło”. Kółek jest trzydzieści dwa. „Jedno na zapas”, dodaje.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Zaznacz na mapie to, co go tu straszy",
+       "desc": "Nazwany strach zajmuje jedną serwetkę",
+       "result": "„Tu szepcze ściana”, mówi Tobiasz. „Tu ktoś kiedyś płakał i to zostało”. Znasz to miejsce i wiesz, co w nim siedzi: stara, zmęczona klątwa, która robi tylko „uuu”. Rysujecie jej kapelusz. Tobiasz podpisuje: „Nieszkodliwa. Samotna”.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "village",
+     "title": "Most",
+     "text": "Most za Hogsmeade jest ostatnim miejscem, z którego widać wieże. Tobiasz stoi na środku, na szwie między deskami. Z jednej strony droga na południe, z drugiej zamek, w którym właśnie zapala się światło po świetle. Hagrid ogląda bardzo uważnie poręcz. Kieł kładzie się w poprzek, dokładnie na środku, tak żeby nikomu nie ułatwić.",
+     "choices": [
+      {
+       "title": "„Dokąd teraz?”",
+       "desc": "Zapytaj i przyjmij odpowiedź",
+       "result": "Tobiasz stoi minutę. „Na kolację”, mówi. „Jutro też można iść do domu”. Zawraca. Po dziesięciu krokach dodaje: „Pojutrze też”. Hagrid wyciera nos w rękaw i twierdzi, że to od rzeki.",
+       "next": "end:back",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Usiądźcie i popatrzcie w obie strony",
+       "desc": "Nie trzeba wybierać na stojąco",
+       "result": "Nogi zwisają Wam nad wodą, a Hagrida nogi w wodzie. Tobiasz odwraca głowę raz w lewo, raz w prawo, coraz wolniej. „Stąd widać oba”, odkrywa. „To znaczy domu nie widać. Ale wiem, w którą stronę”.",
+       "next": "end:bridge",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Wracajcie po bilet na sobotę",
+       "desc": "Siedem godzin tam, siedem z powrotem",
+       "result": "„To można zapytać?”, dziwi się Tobiasz. Można. McGonagall czyta prośbę, patrzy na błoto na butach całej trójki i podpisuje. „Jedna niedziela w miesiącu”, mówi. „Proszę przywieźć mi stamtąd rozkład. Lubię rozkłady”.",
+       "next": "end:visit",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "back",
+     "title": "Pojutrze też",
+     "text": "Tobiasz chodzi do mostu w każdą niedzielę, z kanapką. Zatrzymuje się na środku, macha na południe i wraca na kolację. W październiku zapomina o tym po raz pierwszy. Przypomina sobie w środę i jest bardzo zdziwiony.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "visit",
+     "title": "Rozkład jazdy",
+     "text": "Tobiasz jedzie do domu w październiku i w listopadzie. W grudniu, przy furtce, mówi do siostry: „W niedzielę wracam do domu” i ma na myśli zamek. Zosia śmieje się tak, że musi usiąść na tym schodku, który trzeba omijać.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    },
+    {
+     "id": "bridge",
+     "title": "Deska z napisem",
+     "text": "Na środku mostu Hagrid przybił deskę: „Punkt widokowy. Dwa domy”. Pierwszaki odkryły ją do końca miesiąca. Bywa tam tłoczno zwłaszcza w niedzielne wieczory, a Kieł pilnuje porządku, leżąc.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ],
+   "notes": "Dom Tobiasza jest o sto czterdzieści mil. Jego siostra Zosia podpisuje listy „Z.”."
+  },
+  {
+   "id": "y6-brew",
+   "title": "Eliksir bez nazwy",
+   "size": "medium",
+   "giver": "crewe",
+   "summary": "Snape prosi o pomoc. Mówi to tak, że trzeba kilku minut, żeby to zauważyć.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 5
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dungeon",
+     "title": "Kociołek w głębi",
+     "text": "Luty. „Potrzebuję drugiej pary rąk”, mówi Snape do półki. „Sprawnych. Mógłbym też użyć imadła”. W głębi stoi kociołek, z którego unosi się para o zapachu, jakiego nikt by nie oczekiwał w lochach: świeżej pościeli. „Warzę to od jedenastu lat. Działa w połowie. Pani Pomfrey ma pacjentkę, która nie odróżnia dni. To powinno jej pomóc. Na razie pomaga jej tylko w poniedziałki”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y4-praise",
+         "ending": "both"
+        }
+       },
+       "text": "Luty. „Dwa lata temu usłyszeli Państwo ode mnie, że coś jest »niewystarczające«”, mówi Snape do półki. „Podtrzymuję. Chodziło o mój przepis”. W głębi stoi kociołek, a para nad nim pachnie świeżą pościelą. „Warzę to od jedenastu lat. Pani Pomfrey ma pacjentkę, która nie odróżnia dni. Pomaga jej tylko w poniedziałki. Potrzebuję drugiej pary rąk. Albo imadła. Państwo byli bliżej”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Kim jest ta pacjentka?”",
+       "desc": "Dla kogo się warzy",
+       "result": "Snape miesza dwa razy w lewo i nie odpowiada. „Uczyła mnie”, mówi wreszcie. „Eliksirów. W tej sali. Była niesprawiedliwa, zgryźliwa i miała rację”. Odkłada łyżkę. „Odwiedzam ją w środy. Myśli, że jestem nowym uczniem i że nic ze mnie nie będzie”.",
+       "next": "s2-ward",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "„Dlaczego akurat poniedziałki?”",
+       "desc": "Błąd zawsze ma kalendarz",
+       "result": "„Zadałem sobie to pytanie”, przyznaje Snape, „dopiero w dziewiątym roku”. Wyjmuje zeszyty. Jest ich trzydzieści, pisane drobnym maczkiem, i na każdej stronie coś jest przekreślone. Na żadnej nie jest napisane „nie umiem”, choć na kilku widać, że było blisko.",
+       "next": "s2-notes",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-ward",
+     "location": "dungeon",
+     "title": "Środa",
+     "text": "Pani Vane siedzi w fotelu przy skrzydle szpitalnym, wyprostowana, z laską na kolanach. „Spóźniony”, mówi do Snape’a. „Przepraszam, pani profesor”, odpowiada Snape. Wargi masz zaciśnięte, żeby nic nie powiedzieć. „Jaki dziś dzień?”, pyta ona nagle i widać, jak bardzo tego nie lubi. „Środa”. „Kłamiesz. W środę pachnie chlebem”. Snape patrzy na Ciebie. W zamku chleb piecze się we wtorki. Od jedenastu lat.",
+     "choices": [
+      {
+       "title": "„Kiedyś piekli w środę?”",
+       "desc": "Pamięta zapachem, nie kalendarzem",
+       "result": "„W środy”, potwierdza stara nauczycielka. „W poniedziałki prali”. Snape siada na brzegu łóżka obok, bardzo powoli. Pościel. Jego eliksir pachnie pościelą. „Dlatego poniedziałki”, mówi. „Jedenaście lat”, dodaje, i nie wiadomo, czy chce się śmiać.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Zapytaj ją o najgorszego ucznia",
+       "desc": "Uczniów pamięta się inaczej niż dni",
+       "result": "„Taki chudy”, mówi. „Czarne włosy. Nie chciał się pomylić, więc nie próbował. Powiedziałam mu: pomyl się wreszcie porządnie, chłopcze”. Snape patrzy w okno, za którym nic nie ma, bo to lochy. „W poniedziałek to było”, dodaje ona. „Pachniało praniem”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Weź ją pod rękę i idźcie na chleb",
+       "desc": "Środa czy nie, w kuchni pachnie",
+       "result": "Idziecie wolno, jej laska wybija takt. W kuchni pani Vane zamyka oczy. „No proszę”, mówi. „Środa”. Skrzat podaje jej piętkę. Je w skupieniu, a potem patrzy na Snape’a całkiem przytomnie. „Marnie wyglądasz, Severusie”, mówi. Snape bardzo długo ogląda piekarnik.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-notes",
+     "location": "dungeon",
+     "title": "Trzydzieści zeszytów",
+     "text": "Czytacie do północy, on od końca, Ty od początku. Każda próba jest inna, a jedno się nie zmienia: warzył zawsze w niedzielę wieczorem, bo w poniedziałek rano miał pierwszą lekcję. „To, co zrobiono w niedzielę, wie, że jutro poniedziałek”, mówisz powoli. Snape zdejmuje pióro z papieru. Na zeszycie zostaje kleks, pierwszy od jedenastu lat. „Eliksir pamięta, kiedy go zrobiono”, mówi. „Uczę tego w pierwszej klasie. Jedenaście lat i nie zauważyłem”.",
+     "choices": [
+      {
+       "title": "„Pomylić się porządnie to też umiejętność”",
+       "desc": "Bez złośliwości",
+       "result": "Snape milczy. „Ktoś mi to już kiedyś powiedział”, stwierdza. „W tej sali. Była o wiele mniej uprzejma”. Zamyka zeszyt numer trzydzieści i otwiera czysty. Na okładce pisze „1”. Podaje Ci drugie pióro, bez słowa.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Rozpisz siedem kociołków na siedem dni",
+       "desc": "Tydzień w siedmiu fiolkach",
+       "result": "Rozkład mieści się na jednej stronie. Snape poprawia w nim jedną godzinę i jeden przecinek. „Będzie Państwo potrzebne o czwartej rano w czwartek”, uprzedza. „Przyniosę kawę”, mówi po chwili i sam wygląda na zaskoczonego.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dungeon",
+     "title": "Czwarta rano",
+     "monthFrom": 6,
+     "text": "Marzec. Siedem kociołków w rzędzie, w każdym inny dzień. Wtorek pachnie chlebem, sobota pastą do podłóg, niedziela wełną. Brakuje czwartku. „Czwartek nie miał zapachu”, mówi Snape. Jest czwarta rano i oboje macie sadzę na nosie. „Nie pamiętam żadnego”. Nad ósmym, pustym kociołkiem unosi się para i czeka. Trzeba coś do niego dodać, zanim wzejdzie słońce.",
+     "choices": [
+      {
+       "title": "Dodaj to, czym pachnie teraz",
+       "desc": "Kawa, sadza i Wy dwoje",
+       "result": "„To nie jest składnik”, protestuje Snape i sam wlewa resztkę z kubka. Para robi się złota. Pachnie czwartą rano, kiedy ktoś nie śpi, bo komuś innemu ma być lepiej. „Dopuszczalne”, mówi Snape bardzo cicho.",
+       "next": "end:coffee",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytajcie ją, czym pachniał czwartek",
+       "desc": "Niech przepis dokończy nauczycielka",
+       "result": "O szóstej stoicie w skrzydle szpitalnym w sadzy i w kitlach. „Czwartek?”, powtarza pani Vane i mierzy Was laską. „W czwartek poprawiałam klasówki. Atramentem pachniał i jabłkiem”. Zwraca się do Snape’a. „Notuj, chłopcze”. I Snape notuje.",
+       "next": "end:teacher",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Użyj zaklęcia, które przywraca przytomność",
+       "desc": "Rennervate do kociołka",
+       "result": "Wywar mruga. To jedyne słowo, które pasuje. Cała ósma warząchew budzi się i pachnie wszystkim naraz, jak dom, w którym wstano. Snape odsuwa rękaw od ognia. „Nikt tego dotąd nie zrobił”, mówi. „Proszę zapisać. Swoim nazwiskiem”.",
+       "next": "end:names",
+       "spell": "rennervate",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "coffee",
+     "title": "Osiem fiolek",
+     "text": "W środę pani Vane otwiera oczy, wącha powietrze i mówi: „Środa”. Potem patrzy na Snape’a długo i uważnie. „Zestarzałeś się, Severusie”, stwierdza. „Pokaż ręce. Kto z tobą warzył?”",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "crewe": 2
+      }
+     }
+    },
+    {
+     "id": "names",
+     "title": "Dwa nazwiska",
+     "text": "W nowym wydaniu podręcznika jest krótki przypis, a w nim dwa nazwiska, Twoje pierwsze. „Porządek alfabetyczny”, tłumaczy Snape, choć alfabet mówi co innego. Pani Vane pyta teraz o dzień tylko po to, żeby go sprawdzić.",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "crewe": 2
+      }
+     }
+    },
+    {
+     "id": "teacher",
+     "title": "Jabłko i atrament",
+     "text": "Czwartkowa fiolka działa najdłużej ze wszystkich. Pani Vane poprawiła na etykiecie dwa błędy i wystawiła Snape’owi ocenę: „Zadowalający. Wreszcie”. Karteczka wisi w lochach na honorowym miejscu, za szafką, żeby nikt nie widział. Widzieli wszyscy.",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "crewe": 3
+      }
+     }
+    }
+   ],
+   "notes": "Opinia Snape’a z czwartego roku (y4-praise) wraca w wariancie."
+  },
+  {
+   "id": "y6-foal",
+   "title": "Złoto na białe",
+   "size": "medium",
+   "giver": "hagrid",
+   "summary": "Źrebię jednorożca zaczyna siwieć, czyli dorastać. Stado odchodzi, a ono nie chce.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 7
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "forest",
+     "title": "Srebrna łata",
+     "text": "Kwiecień. Źrebię ma na boku srebrną łatę wielkości dłoni. „Rośnie”, mówi Hagrid i nie brzmi to jak dobra wiadomość. „Za dwa tygodnie będzie całe srebrne, a stado idzie na północ. Ono też powinno. A ono chodzi za mną. Do chaty! Wczoraj zjadło mi firankę”. Źrebię opiera mu nos na ramieniu. Hagrid stoi bardzo prosto i bardzo się stara go nie głaskać.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y4-umbrella",
+         "ending": "whole"
+        }
+       },
+       "text": "Kwiecień. Hagrid wskazuje drogę całą różdżką, oficjalnie, choć z przyzwyczajenia trzyma ją jak parasol. Światło pada na źrebię. Ma na boku srebrną łatę. „Rośnie”, mówi Hagrid i nie brzmi to jak dobra wiadomość. „Za dwa tygodnie będzie całe srebrne, a stado idzie na północ. Ono powinno z nimi. A ono chodzi za mną do chaty. Wczoraj zjadło mi firankę”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Kto kogo nie chce puścić?”",
+       "desc": "Pytanie do Hagrida",
+       "result": "Hagrid otwiera usta, żeby się obrazić, i zamyka je. „No”, mówi. Dłubie w korze. „Bo ja, widzisz, miałem już raz takiego małego. I jeszcze raz. I smoka. Wszyscy sobie poszli i mają się dobrze. Piszą nawet. No, smok nie pisze”.",
+       "next": "s2-hut",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Sprawdź ślady stada",
+       "desc": "Może czekają bliżej, niż on myśli",
+       "result": "Ślady są świeże i kręcą się w kółko. Stado wcale jeszcze nie poszło. Chodzi co noc na skraj polany, staje i patrzy. Najstarsza klacz podeszła wczoraj na dwadzieścia kroków od chaty. W ziemi widać, jak długo tam stała.",
+       "next": "s2-herd",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zbadaj źrebię i powiedz Hagridowi prawdę",
+       "desc": "Czy ono naprawdę musi już iść?",
+       "result": "Oglądasz kopyta, zęby i łatę. „Zdrowe”, mówisz. „I zostanie zdrowe tydzień, może dwa. Potem zacznie mu brakować biegania, a tego nie da się podać na łyżeczce”. Hagrid kiwa głową dużo razy. Źrebię korzysta z chwili i zjada Ci rękaw.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s2-herd",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-hut",
+     "location": "forest",
+     "title": "Firanka",
+     "text": "W chacie jest posłanie z siana, miska z imieniem i nadgryziona firanka, wyprana. „Dałem mu imię”, przyznaje się Hagrid. „Wiem, że nie wolno. Jak się da imię, to się potem słyszy ciszę”. Nie mówi jakie. Źrebię stoi w drzwiach, przednie nogi ma w środku, tylne na zewnątrz, i wygląda na to, że w tej pozycji jest mu całkiem wygodnie. Kieł ustąpił mu pół dywanika.",
+     "choices": [
+      {
+       "title": "„Powiedz mi to imię”",
+       "desc": "Niech usłyszy je ktoś jeszcze",
+       "result": "„Bułeczka”, mówi Hagrid do podłogi. Źrebię podnosi uszy. Nikt się nie śmieje. „Dobre imię”, stwierdzasz i mówisz to szczerze. „Będę je znać. Jak będzie za cicho, to powiemy je na głos we dwoje”. Hagrid musi wyjść nazbierać drewna. Drewna jest pełna skrzynia.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Przenieście posłanie za próg",
+       "desc": "Dziś o krok, jutro o dwa",
+       "result": "Pierwszej nocy siano leży pod oknem. Drugiej przy płocie. Trzeciej za płotem i Hagrid też tam śpi, żeby nie było przykro. Rano ma szron w brodzie i srebrny włos na rękawie. „Cztery metry”, melduje. „To jak pół Szkocji”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-herd",
+     "location": "forest",
+     "title": "Dwadzieścia kroków",
+     "text": "Klacz wychodzi z mgły o świcie. Jest cała biała i tak spokojna, że ptaki śpiewają ciszej. Patrzy na źrebię, na Hagrida, na Ciebie. Źrebię chowa się za Hagridem, co jest łatwe, bo za Hagridem schowałby się dyliżans. „Mama”, szepcze Hagrid. „Czeka na niego, a on czeka na mnie. A ja”, przerywa i drapie się w brodę, „to na co ja czekam?”",
+     "choices": [
+      {
+       "title": "Zdejmij Hagridowi płaszcz i połóż na trawie",
+       "desc": "Zapach może pójść kawałek z nim",
+       "result": "Klacz podchodzi i wącha płaszcz: chleb, dym, krem do butów, smok. Wącha długo. Potem kładzie na nim pysk, jakby coś pokwitowała. Źrebię wygląda zza Hagrida. Ma na czole źdźbło i bardzo zdziwione oczy.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Zostańcie we dwoje bez ruchu do wschodu",
+       "desc": "Niech policzy kroki samo",
+       "result": "Nigdy jeszcze nie widziano Hagrida tak nieruchomego. Mech mógłby na nim wyrosnąć. Źrebię robi dziewięć kroków w stronę matki, ogląda się, wraca sześć. Hagrid liczy pod nosem. „To i tak trzy do przodu”, mówi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "forest",
+     "title": "Ostatni złoty włos",
+     "monthFrom": 7,
+     "text": "Dwa tygodnie później źrebię jest srebrne, tylko na grzywie zostało jedno złote pasmo. Stado stoi na skraju polany i już się nie ogląda. Pada zimny deszcz, ten rodzaj deszczu, w którym najtrudniej wyjść z domu. Źrebię patrzy na chatę, z której sączy się światło, i drży. Hagrid trzyma się framugi. Framuga trzeszczy.",
+     "choices": [
+      {
+       "title": "Odprowadźcie je, do końca polany",
+       "desc": "Tyle, ile się da razem",
+       "result": "Idziecie we troje, po kostki w wodzie. Na skraju Hagrid zatrzymuje się i mówi: „No”. Źrebię też mówi coś, krótko. Potem robi krok, którego Hagrid nie robi, i następny. Złote pasmo widać między drzewami jeszcze bardzo długo.",
+       "next": "end:edge",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zgaś światło w chacie",
+       "desc": "Niech dom nie woła",
+       "result": "Robi się ciemno i słychać tylko deszcz. „Nie widzi teraz, że ja tu stoję”, szepcze Hagrid. „Nie”, przyznajesz. Kopyta stoją w miejscu, a potem idą, najpierw powoli. Dopiero kiedy cichną, Hagrid zapala świeczkę. Do rana nie gaśnie żadne z Was.",
+       "next": "end:dark",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "sacrifice": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Postaw osłonę nad drogą stada",
+       "desc": "Protego Horribilis. Pierwsza noc w drodze",
+       "result": "Nad ścieżką otwiera się suchy, cichy korytarz. Klacz przechodzi pierwsza, a źrebię zostaje jeszcze w progu i patrzy na Hagrida. „Idź”, mówi Hagrid. „Tam jest sucho”. Uśmiecha się od ucha do ucha i płacze jednocześnie. U niego jest na to dość miejsca.",
+       "next": "end:road",
+       "spell": "horribilis",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "edge",
+     "title": "Bułeczka",
+     "text": "W maju na progu chaty leży złoty włos, związany w supeł, którego żaden człowiek nie umiałby zrobić. Hagrid nosi go w puzderku po miętówkach. Kiedy jest za cicho, przychodzi do Ciebie i mówicie to imię na głos.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "road",
+     "title": "Sucha noc",
+     "text": "Osłona trzymała do rana i ani jedna klacz nie zmokła. W maju ktoś zostawia na skraju polany ślad małego kopyta, dokładnie tam, gdzie kończył się suchy korytarz. Hagrid zalewa go gipsem. Trzyma w nim cukier.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "dark",
+     "title": "Świeczka w oknie",
+     "text": "Co rok o tej porze Hagrid będzie teraz gasić lampę i zapalać ją dopiero po północy. Posłanie z siana zostało. Mieszka na nim Kieł, który nigdy nie przyzna, że przysnęło mu się obok jednorożca.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "sacrifice": 1
+      }
+     }
+    }
+   ],
+   "notes": "Źrebię to samo, które przyszło na świat w wydarzeniu y6-foal. Jedna z wersji pamięta różdżkę Hagrida z czwartego roku."
+  },
+  {
+   "id": "y6-shop",
+   "title": "Zwrot towaru",
+   "size": "medium",
+   "giver": "fred",
+   "summary": "Bliźniacy dostali pierwszą reklamację w życiu. Jest napisana bardzo grzecznie i dlatego jest straszna.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "village",
+     "title": "Szanowni Panowie",
+     "text": "Grudzień. Fred i George siedzą za ladą i patrzą na kartkę, jakby tykała. „»Szanowni Panowie. Kupiłam u Panów Płaczki Uśmieszki dla taty, żeby się śmiał. Śmiał się godzinę. Potem płakał. Proszę o zwrot dwóch sykli albo o radę. Hazel, lat osiem«”, czyta George. „Płaczki działają prawidłowo”, dodaje Fred słabo. „Tak było na etykiecie”. Żaden z nich nie żartuje już od rana.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y5-saturday",
+         "ending": "label"
+        }
+       },
+       "text": "Grudzień. Na ścianie sklepu wiszą DUŻE LITERY, takie, na jakich stanęło w zeszłym roku. Pod nimi siedzą Fred i George i patrzą na kartkę. „»Szanowni Panowie. Przeczytałam całą etykietę. Kupiłam Płaczki Uśmieszki dla taty, żeby się śmiał. Śmiał się godzinę. Potem płakał. Na etykiecie nie było, co wtedy zrobić. Hazel, lat osiem«”, czyta George. „Ma rację”, mówi Fred. „Nie było”."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "week"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "slip"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "told"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "share"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "night"
+          }
+         }
+        ]
+       },
+       "text": "Grudzień. Na ladzie leży list napisany kredką. „»Kupiłam dla taty Płaczki Uśmieszki. Śmiał się godzinę, potem płakał. Proszę o zwrot dwóch sykli albo o radę. Hazel, lat osiem«”, czyta George i zaraz czyta drugi raz. „Lat osiem”, powtarza Fred. „Barnaby miał jedenaście i też mówiliśmy, że to tylko kichanie”. Sam wyciąga spod lady formularz zgłoszenia, pusty, i kładzie go obok kasy. „Tym razem wypełnię to ja. Tylko pomóżcie mi z pierwszą rubryką”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Zanieśmy jej dwa sykle osobiście”",
+       "desc": "Adres jest na kopercie",
+       "result": "Fred bierze dwa sykle z kasy, potem dwa z własnej kieszeni, potem odkłada wszystko i bierze czapkę. „A co się mówi?”, pyta w drodze. „W takich sytuacjach?” George nie wie. Mówią na zmianę „dzień dobry” i sprawdzają, które brzmi najmniej śmiesznie.",
+       "next": "s2-visit",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Sprawdźcie, dlaczego po godzinie się płacze",
+       "desc": "Może jednak coś jest w składzie",
+       "result": "George wykłada na stół skład. Mięta, śmiechorost, cukier. „Nie ma tu nic od płaczu”, mówi. „Nazwaliśmy je Płaczki dla rymu”. Patrzycie na siebie. „To znaczy, że płakał sam z siebie”, mówi Fred powoli. „My tylko otworzyliśmy drzwi”.",
+       "next": "s2-lab",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-visit",
+     "location": "village",
+     "title": "Drugie piętro, dzwonek nie działa",
+     "text": "Hazel ma osiem lat, fartuch do ziemi i otwiera drzwi z rozwagą. „Tata śpi”, mówi. „Od kiedy nie ma mamy, śpi dużo”. W kuchni stoi zupa z proszku, ugotowana na trzy talerze. „Chciałam, żeby się śmiał, bo dawniej się śmiał”, wyjaśnia Fredowi rzeczowo. „Czy to się naprawia?” Fred, który ma odpowiedź na wszystko, kuca i nie ma odpowiedzi.",
+     "choices": [
+      {
+       "title": "„Nie naprawia się. Ale można posiedzieć”",
+       "desc": "Prawda dla ośmiolatki",
+       "result": "Hazel przyjmuje to do wiadomości i dostawia dwa talerze. George smakuje zupę i pyta, czy mogą dorzucić marchewkę. O szóstej w drzwiach kuchni staje tata w swetrze na lewą stronę. Patrzy na obcych ludzi i na córkę, która się śmieje. Bez żadnych cukierków.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Usiądź z tatą, kiedy się obudzi",
+       "desc": "Śmiech otworzył coś, co było zamknięte",
+       "result": "„Pierwszy raz płakałem”, mówi cicho, żeby nie słyszała. „Od pogrzebu. Po tych cukierkach. Myślałem, że mi się coś zepsuło”. Kręci guzikiem. „A spało mi się potem tak dobrze, że się przestraszyłem”. Nie chce zwrotu. Pyta, czy są jeszcze.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-lab",
+     "location": "village",
+     "title": "Próba na sobie",
+     "text": "Metoda naukowa bliźniaków jest prosta: zjeść. Zjadacie we troje. Śmiejecie się godzinę, ze stołka, z miotły, ze słowa „miotła”. A potem w sklepie robi się cicho. „Percy miał rację z tym oknem wtedy”, mówi nagle Fred i oczy ma mokre. „Trzy lata mu tego nie powiedziałem”. George dmucha nos. Ty też masz coś takiego. Każdy ma.",
+     "choices": [
+      {
+       "title": "Powiedz swoje na głos",
+       "desc": "Skoro już wszyscy",
+       "result": "Mówisz. Wystarczają dwa zdania, a zbierały się w Tobie od dawna. Nikt nie żartuje, choć obok leży miotła. „To nie wada”, stwierdza George i zapisuje coś na pudełku. „Ludzie śmieją się i robi się w nich miejsce. A w wolne miejsce coś wchodzi”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zmierzcie, po ilu minutach mija",
+       "desc": "Etykieta musi mieć liczby",
+       "result": "„Śmiech: sześćdziesiąt. Cisza: cztery. Płacz: od dwóch do dwudziestu, zależnie od osoby. Potem głód”, dyktujesz. Fred zapisuje i nie dodaje nic od siebie. „Nigdy nie myślałem, że produkt może wiedzieć o kliencie więcej niż klient”, mówi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Zmień pudełko, a nie to, co w środku",
+       "desc": "Niech samo się zamknie, kiedy dość",
+       "result": "Fred ociera nos i patrzy, jak pudełko uczy się oddychać. Po jednym cukierku domyka się miękko. „A jak ktoś chce drugi?” „Poczeka, aż ktoś przy nim usiądzie”. Pudełko rozgląda się, liczy Was troje i otwiera z powrotem.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "village",
+     "title": "Nowa etykieta",
+     "text": "Wieczorem na ladzie leży puste pudełko i ołówek. „Możemy to wycofać”, mówi George. „Możemy zmienić nazwę. Możemy udawać, że nic się nie stało, to potrafimy najlepiej”. Fred obraca w palcach dwa sykle. „Tylko że to jest chyba najporządniejsza rzecz, jaką kiedykolwiek zrobiliśmy”, mówi. „I zrobiliśmy ją niechcący”. Oboje patrzą na Ciebie.",
+     "choices": [
+      {
+       "title": "„Dopiszcie: nie jeść w samotności”",
+       "desc": "Jedno zdanie zamiast rady",
+       "result": "Zdanie trafia na wieczko, większe niż nazwa. George dorzuca do każdego pudełka drugą porcję, za darmo, „dla kogoś obok”. „Zbankrutujemy”, mówi z podziwem. Fred oprawia dwa sykle w ramkę. Pierwsze, jakich nie zarobili.",
+       "next": "end:together",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Niech etykietę napisze Hazel”",
+       "desc": "Ona wie, czego tam brakowało",
+       "result": "Hazel pracuje nad tym całą sobotę, z językiem na wierzchu. „»1. Śmiać się. 2. Płakać. 3. Zupa«”, czyta George i musi na chwilę wyjść na zaplecze. Punkt trzeci jest podkreślony. Do pudełek zaczynają dokładać saszetkę.",
+       "next": "end:hazel",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Zmieńcie nazwę. Przecież to nie są płaczki”",
+       "desc": "Rym był wygodny, ale nieprawdziwy",
+       "result": "Lista ma czterdzieści pozycji i ani jednej śmiesznej. „»Miejsce«”, czyta George trzydziestą dziewiątą. „Bo robi się miejsce”. Fred próbuje coś dorzucić, jakiś żart, i odkłada ołówek. „Nie”, mówi zdumiony. „Tak jest dobrze”.",
+       "next": "end:name",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "together",
+     "title": "Dla kogoś obok",
+     "text": "Płaczki Uśmieszki sprzedają się po dwa i nikt się nie skarży. W święta bliźniacy zaprosili Percy’ego na zaplecze i zamknęli drzwi na godzinę i dwadzieścia cztery minuty. Wyszedł głodny. Wszyscy trzej wyszli głodni.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "fred": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "name",
+     "title": "„Miejsce”",
+     "text": "Pudełko jest białe, bez wybuchów, i stoi na najniższej półce, żeby sięgały dzieci. Kupują je głównie dorośli, szybko i bez patrzenia w oczy. Bliźniacy pakują je wtedy w zwykły papier i nie mówią nic. Też umieją.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "fred": {
+        "respect": 1,
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "hazel",
+     "title": "Punkt trzeci: zupa",
+     "text": "Hazel ma w sklepie własny fartuch, krótszy, i tytuł: „Dział Zwrotów”. Przychodzi w soboty z tatą, który nosi już sweter na prawą stronę. Do dziś nikt niczego nie zwrócił. Ludzie przychodzą po poradę i zostają na zupę.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "fred": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ],
+   "notes": "Etykiety z piątego roku (y5-saturday) wracają w wariancie."
+  },
+  {
+   "id": "y6-radio",
+   "title": "Sobota bez Cho",
+   "size": "short",
+   "giver": "cho",
+   "summary": "Cho straciła głos godzinę przed audycją. Ktoś musi przeczytać jej kartkę, tylko że kartka jest pusta.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 6
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Szept na godzinę przed",
+     "text": "Marzec, sobota. Cho macha rękami w kominku. Głosu nie ma wcale, zostało z niego skrzypnięcie. Na tabliczce pisze: „ZA GODZINĘ. TY.”. Potem: „PROSZĘ”. Przez kominek ląduje na dywanie mikrofon w szaliku i kartka z planem audycji. Odwracasz kartkę. Jest pusta. Cho pisze: „ZAWSZE JEST PUSTA. CIII”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y5-radio",
+         "ending": "talk"
+        }
+       },
+       "text": "Marzec, sobota. Cho macha rękami w kominku. Głosu nie ma wcale, zostało z niego skrzypnięcie. Na tabliczce pisze: „PAMIĘTASZ OWSIANKĘ? TERAZ TY”. Przez kominek ląduje na dywanie mikrofon w szaliku i kartka z planem audycji. Odwracasz kartkę. Jest pusta. Cho pisze: „ZAWSZE JEST PUSTA. DLATEGO DZWONIŁAM DO CIEBIE”. Do audycji została godzina."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zbierz po zamku, co kto dziś widział",
+       "desc": "Godzina wystarczy na dwadzieścia osób",
+       "result": "Neville widział dżdżownicę, która zawróciła. Filch widział czystą podłogę „przez jedenaście sekund”. Goyle widział chmurę w kształcie Goyle’a. Zapisujesz wszystko drobno. Kartka nie jest już pusta i Cho w kominku unosi oba kciuki.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Usiądź z pustą kartką i posłuchaj ciszy",
+       "desc": "Sprawdź, co Cho w niej słyszy",
+       "result": "Najpierw nic. Potem zegar, krople, ktoś na górze, kto uczy się grać jedną piosenkę i zawsze myli się w tym samym miejscu. Cho patrzy na Ciebie zza płomieni i kiwa głową. Na tabliczce pisze: „TERAZ WIESZ”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Światełko",
+     "text": "Zapala się czerwone światełko i nagle cały kraj oddycha w szaliku tuż przy Twoich ustach. Jacyś ludzie zmywają naczynia. Jacyś wiozą mleko. Ktoś leży i nie może zasnąć, bo Cho mówiła, że ten ktoś pisze do niej co tydzień. Pierwsze słowo grzęźnie. Za oknem czyjaś zaczarowana chmura siada na antenie i w głośniku zaczyna padać.",
+     "choices": [
+      {
+       "title": "Odgoń chmurę i zacznij od pogody",
+       "desc": "Meteolojinx Recanto na antenie",
+       "result": "„U nas właśnie przestało padać”, mówisz i słychać, że to prawda. Tysiąc osób wygląda przez okno i sprawdza u siebie. Potem idzie już samo: dżdżownica, podłoga, chmura w kształcie Goyle’a. Goyle słucha i płonie ze szczęścia.",
+       "next": "end:weather",
+       "spell": "meteo",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "„Dobry wieczór. Cho straciła głos”",
+       "desc": "Powiedz po prostu, co jest",
+       "result": "„A ja się boję”, dodajesz. W kominku Cho zakrywa twarz, a potem zza palców widać, że się śmieje. Zaczynają przychodzić sowy. Pierwsza kartka: „My też się boimy, mów dalej”. Druga: „Miód z cytryną”. Do końca audycji masz ich czterdzieści.",
+       "next": "end:truth",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Oddaj mikrofon temu, kto gra na górze",
+       "desc": "Jedna piosenka z jednym błędem",
+       "result": "To Hana, gra na harmonijce i nikomu o tym nie mówiła. Myli się tam, gdzie zawsze. W głośniku słychać, jak ktoś daleko, na innym końcu kraju, dogrywa właściwy dźwięk na szklance. Hana prawie upuszcza harmonijkę.",
+       "next": "end:truth",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "weather",
+     "title": "U nas przestało",
+     "text": "Cho wraca za tydzień, ochrypła i zachwycona. „Dostałam sto listów z pytaniem o dżdżownicę”, skrzypi. Dżdżownica ma teraz stałą rubrykę. Czytasz ją raz w miesiącu, a Goyle robi za korespondenta od chmur.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "cho": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "truth",
+     "title": "Miód z cytryną",
+     "text": "Do kominka w Londynie przychodzi czternaście słoików miodu. Cho nie zdoła zjeść ich do lata. Na pierwszej pustej kartce po powrocie pisze jedno zdanie i nosi je potem w kieszeni: „Można powiedzieć, że się boi, i nikt nie wyłącza”.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "cho": {
+        "trust": 3
+       }
+      }
+     }
+    }
+   ],
+   "notes": "Krótka sprawa. Jeden wariant pamięta radio z piątego roku (y5-radio)."
+  },
+  {
+   "id": "y6-final",
+   "title": "Ostatni mecz Ginny",
+   "size": "long",
+   "giver": "ginny",
+   "summary": "Mecz pożegnalny jest za miesiąc. Ginny ma drużynę, plan i kontuzjowanego szukającego. Harry zapomniał, że to on.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 7
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Nadgarstek",
+     "text": "Kwiecień. „Nic mi nie jest”, mówi Harry i podaje Ginny miotłę lewą ręką. Harry jest praworęczny. Ginny patrzy na miotłę, na rękę i na niego. „Kto chce to powiedzieć pierwszy?”, pyta. „Złamany?”, zgaduje Ron. „Pęknięty”, przyznaje się Harry. „Od wtorku. Mecz pożegnalny jest za miesiąc. Zagram. Nikt nie musi wiedzieć”. Za jego plecami stoi pani Hooch i od pewnego czasu wie.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y5-trial",
+         "ending": "rest"
+        }
+       },
+       "text": "Kwiecień. „Nic mi nie jest”, mówi Harry i podaje Ginny miotłę lewą ręką. Harry jest praworęczny. „W zeszłym roku też mówiłam, że nic mi nie jest”, przypomina Ginny. „Pokazali mi wtedy, że można odpocząć i że świat się nie wali. Liczba czterdzieści dziewięć. Pamiętasz?” Spogląda na Ciebie. „Złamany?”, zgaduje Ron. „Pęknięty”, mruczy Harry. Za jego plecami stoi pani Hooch."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Nie zagrasz. I to nie jest koniec świata”",
+       "desc": "Prawda bez owijania",
+       "result": "Harry otwiera usta, patrzy na Ginny i szuka u niej ratunku. „Nie”, mówi Ginny. „Też bym chciała kłamać. Ale ja jestem kapitanem”. Pani Hooch gwiżdże raz, krótko, z uznaniem. Harry siada na trawie i długo wyrywa po jednym źdźble.",
+       "next": "s2-bench",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Najpierw niech obejrzy to pani Pomfrey",
+       "desc": "Decyzje na podstawie kości",
+       "result": "„Trzy tygodnie”, mówi pani Pomfrey. „Mecz jest za cztery”, liczy Harry z nadzieją. „Trzy tygodnie bez ruchu, potem trzy tygodnie ćwiczeń”, kończy ona. Harry patrzy na gips jak na szlaban. Goyle podpisuje się na nim pierwszy, bardzo ładnie.",
+       "next": "s2-bench",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "„Kto teraz łapie znicz?”",
+       "desc": "Ktoś musi o to zapytać",
+       "result": "Wszyscy patrzą na siebie. Potem w niebo. Potem na płot, na którym siedzi osoba pilnująca kurtek, mała, w czapce naciągniętej na oczy. Od dziesięciu minut śledzi coś wzrokiem. To coś ma dwa skrzydełka i uciekło z pudełka godzinę temu. Nikt inny tego nie zauważył.",
+       "next": "s2-search",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-bench",
+     "location": "court",
+     "title": "Trener na ławce",
+     "text": "Harry prowadzi treningi z ławki i jest w tym okropny. „W LEWO! Nie w to lewo!” Po tygodniu Ginny odbiera mu gwizdek. „Widzisz tylko to, co ty byś zrobił”, mówi. „A one nie są tobą”. Harry milczy cały dzień. Wieczorem siada obok Ciebie na pustej trybunie. „Bo jak nie latam”, zaczyna, „to nie bardzo wiem, po co tu jestem”.",
+     "choices": [
+      {
+       "title": "„Do siedzenia obok. To też jest pozycja”",
+       "desc": "Cedrik zna ją świetnie",
+       "result": "„Cedrik!”, przypomina sobie Harry. Następnego dnia widać ich razem w trzecim rzędzie. Cedrik mówi mało, Harry jeszcze mniej, i nagle na boisku robi się lepiej. „Pytam je teraz, co widziały”, wyjaśnia Harry. „One widzą zupełnie inne rzeczy!”",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Daj mu znaleźć zastępcę",
+       "desc": "Nikt nie zna tej roboty lepiej",
+       "result": "Harry wypuszcza znicz i nie patrzy na znicz, tylko na ludzi. „Tam”, mówi po godzinie. Na płocie siedzi mała osoba w za dużej czapce, która od rana pilnuje kurtek i ani razu nie zgubiła złotego punktu z oczu.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Wyzwij Harry’ego na pojedynek na słowa",
+       "desc": "Trzy zdania o szukającym, bez „ja”",
+       "result": "„Ona zamyka oczy przed zakrętem”, próbuje Harry. „Ona… czeka na znicz, a nie goni”. Trzeciego zdania szuka najdłużej. „Ona jest lepsza niż ja w jej wieku”. Milknie, zaskoczony. „To było zdanie o niej”, mówisz. „Punkt dla Ciebie”.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-search",
+     "location": "court",
+     "title": "Osoba od kurtek",
+     "text": "„Ja tylko pilnuję kurtek”, mówi Posy Tuft i cofa się o dwa płoty. „Latam dopiero od roku. Umiem zdjąć kufer”. Ginny przykuca, żeby mieć oczy na tej samej wysokości. „Gdzie jest teraz?”, pyta. Posy nie patrzy, tylko pokazuje palcem za siebie, do tyłu, w górę. Znicz jest dokładnie tam. „On lubi rynnę”, tłumaczy, jakby to było oczywiste.",
+     "choices": [
+      {
+       "title": "„Możesz powiedzieć »nie«”",
+       "desc": "Zanim ktoś ją namówi",
+       "result": "Posy ogląda czubki butów. „A mogę powiedzieć: »Boję się, ale tak«?”, pyta. „To jest nawet lepsze niż »tak«”, odpowiada Ginny z całą powagą kapitana. „Połowa drużyny mówi mi to przed każdym meczem. Druga połowa kłamie”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zróbcie z tego zabawę z kurtkami",
+       "desc": "Bez słowa „ostatni”",
+       "result": "Zabawa nazywa się „Gdzie jest mucha”. Posy wygrywa z każdym, z Harrym też, nawet kiedy Harry się stara. Zwłaszcza kiedy się stara. Po trzecim dniu pyta podejrzliwie: „To nie jest chyba zabawa, prawda?”. Nikt nie ma sumienia skłamać.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "court",
+     "title": "Noc przed meczem",
+     "monthFrom": 8,
+     "text": "Maj. O północy na schodach siedzi cała siódemka, bo nikt nie śpi. Posy trzyma miotłę po Harrym, za dużą o dwa numery. „A jak nie złapię?”, pyta. Zapada cisza. Wszyscy szukają mądrego zdania, a mądre zdania o północy chowają się bardzo dobrze. Ginny patrzy na Ciebie. Kapitanowi też czasem brakuje słów.",
+     "choices": [
+      {
+       "title": "„To będzie poniedziałek. Też z budyniem”",
+       "desc": "Świat stoi i po przegranej",
+       "result": "„Z jakim budyniem?”, pyta Posy rzeczowo. „W poniedziałki jest waniliowy”. Myśli nad tym. „To nie najgorzej”. Po kwadransie śpi z głową na ramieniu Rona, a Ron boi się ruszyć do rana. Śni mu się budyń.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Niech każde powie, co kiedyś upuściło",
+       "desc": "Lista jest długa",
+       "result": "Ron: kafel, obręcz, własne buty. Hana: puchar, na stopę dyrektora. Harry: „Znicz. Miałem go w ręce i kichnąłem”. Posy śmieje się tak, że budzi się portret. „Kichnął!”, powtarza jeszcze z łóżka, zza ściany.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "court",
+     "title": "Mecz pożegnalny",
+     "monthFrom": 8,
+     "text": "Trybuny ryczą. Jest sto trzydzieści do stu trzydziestu, a nad boiskiem rośnie coś, co wcale nie jest burzą. Ktoś z drugiej trybuny wypuścił czarną chmurę z puszki. Zniczu nie widać, Posy też już prawie nie. Pani Hooch ma gwizdek w ustach i liczy sekundy. W środku tego wszystkiego mała postać na za dużej miotle zaczyna schodzić zbyt stromo.",
+     "choices": [
+      {
+       "title": "Rozpędź chmurę, zanim przerwą mecz",
+       "desc": "Meteolojinx Recanto",
+       "result": "Czerń zwija się jak wyprana skarpeta i nagle wszystko widać: boisko, znicz i Posy, która wcale nie spada. Leci w dół specjalnie, bo coś złotego poleciało tam pierwsze. Pani Hooch wypluwa gwizdek. Dosłownie.",
+       "next": "s5",
+       "spell": "meteo",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Stań pod nią i bądź w gotowości",
+       "desc": "Arresto Momentum na końcu języka",
+       "result": "Pięć metrów, cztery. Masz już słowo w ustach. Posy zadziera miotłę tak nisko, że trawa kładzie się na boki, i wtedy widać, za czym leciała. Słowo zostaje w ustach, nieużyte. Smakuje jak największa ulga na świecie.",
+       "next": "s5",
+       "spell": "arresto",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Krzycz: „Posy! Rynna!”",
+       "desc": "Jedyne, co przebije się przez hałas",
+       "result": "Trybuna podchwytuje, nie wiedząc, o co chodzi. „RYN-NA! RYN-NA!” Posy słyszy, zawraca w miejscu i leci pod dach szatni, bo znicz przecież lubi rynnę. Znika w niej do pasa. Widać nogi. Nogi machają.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "court",
+     "title": "Coś w dłoni",
+     "text": "Cisza trwa trzy oddechy. Posy stoi na trawie z zaciśniętą pięścią i nie otwiera jej. „Coś mam”, mówi. „Ale boję się sprawdzić. Bo jak to liść?” Ginny klęka obok niej w błocie, cała drużyna klęka, Harry w gipsie też. Druga drużyna podchodzi popatrzeć. Zza zaciśniętych palców coś bardzo cicho brzęczy.",
+     "choices": [
+      {
+       "title": "„Nieważne, co to jest. Wszyscy widzieli lot”",
+       "desc": "I to jest prawda",
+       "result": "„Aha”, mówi Posy i otwiera dłoń, już całkiem spokojnie. Hałas podnosi z trybun trzy kapelusze i jedną ciotkę. Ona patrzy na złoty punkt i na Ciebie. „To nie był liść”, stwierdza i podaje go Harry’emu, żeby zobaczył z bliska.",
+       "next": "end:flight",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Niech otworzy ją Harry",
+       "desc": "Złapany po raz pierwszy we dwoje",
+       "result": "Harry kładzie gips na trawie, a zdrową ręką prostuje jej palec po palcu. „Mój pierwszy mało nie połknąłem”, mówi jej na ucho. Kiedy ukazuje się skrzydełko, to on krzyczy pierwszy. Najgłośniej ze wszystkich.",
+       "next": "end:both",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Poczekaj, aż sama będzie gotowa",
+       "desc": "Cały stadion może poczekać",
+       "result": "Czterysta osób milczy. Słychać wiatr w chorągwiach. Mija minuta. Ktoś kicha i ktoś inny szepcze: „Harry?”. Posy parska, a palce otwierają jej się same, ze śmiechu. Znicz siada jej na czapce.",
+       "next": "end:hat",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "flight",
+     "title": "Wszyscy widzieli lot",
+     "text": "Pamiątkowa piłka stoi w gablocie, a obok niej za duża miotła i czapka z dwoma śladami po skrzydełkach. Ginny trzyma w kieszeni kartkę od Harpii: „Za rok. I kto to był na końcu?”. Odpisała: „Za sześć lat. Proszę czekać”.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ginny": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "hat",
+     "title": "Minuta ciszy z kichnięciem",
+     "text": "O tej minucie mówi się w zamku częściej niż o wyniku. Pani Hooch wpisała ją do regulaminu jako „przerwę na odwagę” i nie wyjaśniła nikomu, kiedy przysługuje. Posy twierdzi, że zawsze. Znicz mieszka w jej czapce.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ginny": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "both",
+     "title": "Cztery ręce",
+     "text": "Gips zdjęto tydzień po meczu. Harry przeciął go wzdłuż i powiesił w szatni, bo są na nim wszystkie podpisy i jeden ślad znicza. W czwartki uczy pierwszaków, jak się siedzi obok. Mówi, że to najtrudniejsza pozycja na boisku.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "harry": {
+        "trust": 2
+       },
+       "ginny": {
+        "trust": 1
+       }
+      }
+     }
+    }
+   ],
+   "notes": "Wariant pamięta sprawdzian z piątego roku (y5-trial). Opieka: pani Hooch i pani Pomfrey mają ostatnie słowo o nadgarstku."
+  }
+ ]
+}

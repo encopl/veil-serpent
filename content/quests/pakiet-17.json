@@ -879,7 +879,7 @@
       {
        "title": "Złóż kartkę z powrotem, tak jak leżała",
        "desc": "Niech myśli, że nikt nie znalazł",
-       "result": "Przez dwie noce śpicie na zmianę, a kartka leży i czeka. Trzeciej nocy zagięcie jest po drugiej stronie. „Sprawdza”, szepcze Draco. Pierwszy raz widzisz, że jest nie tyle przestraszony, co wściekły.",
+       "result": "Przez dwie noce śpicie na zmianę, a kartka leży i czeka. Trzeciej nocy zagięcie jest po drugiej stronie. „Sprawdza”, szepcze Draco. Nie jest już przestraszony. Jest wściekły.",
        "next": "s4-ask",
        "effects": {
         "moral": {
@@ -1015,7 +1015,7 @@
       {
        "title": "Pomóż mu odpisać jedno zdanie",
        "desc": "„Podpisz się”",
-       "result": "Trzy sylaby na czystej kartce. Szara sowa bierze ją i pierwszy raz się waha. Jedenaście dni później nie przylatuje. Dwudziestego drugiego dnia na parapecie leży kartka bez jednego słowa. Tylko ktoś zaczął pisać pierwszą literę i przestał.",
+       "result": "Trzy sylaby na czystej kartce. Szara sowa bierze ją i waha się na parapecie. Jedenaście dni później nie przylatuje. Dwudziestego drugiego dnia na parapecie leży kartka bez jednego słowa. Tylko ktoś zaczął pisać pierwszą literę i przestał.",
        "next": "end:reply",
        "effects": {
         "moral": {
@@ -1257,7 +1257,7 @@
      "id": "s2-numbers",
      "location": "court",
      "title": "Pół meczu",
-     "text": "Wood ma tabelę, wzór i rozdarte serce. „Mogę wpuścić ją na pół meczu”, mówi. „Z Krukonami. Kosztem Katie, która ma egzamin poprawkowy i kichnęła dziś dwa razy”. Katie stoi obok i słyszy każde słowo. Ginny patrzy na Katie. Radość znika jej z twarzy w tempie jej własnych rzutów.",
+     "text": "Wood ma tabelę, wzór i rozdarte serce. „Mogę wpuścić ją na pół sparingu”, mówi. „Z Krukonami. Kosztem Katie, która ma egzamin poprawkowy i kichnęła dziś dwa razy”. Katie stoi obok i słyszy każde słowo. Ginny patrzy na Katie. Radość znika jej z twarzy w tempie jej własnych rzutów.",
      "choices": [
       {
        "title": "Zapytaj Katie, co o tym myśli",
@@ -1298,7 +1298,7 @@
      "id": "s3",
      "location": "court",
      "title": "Gwizdek",
-     "text": "Dzień meczu, mgła i wiatr z boku. Ginny stoi przy linii w za dużej szacie z numerem, który ktoś przefarbował nocą. „Jeśli mi się nie uda, wszyscy powiedzą, że za wcześnie. Jeśli się uda, powiedzą, że to przez Ciebie albo przez braci”. Ściska miotłę. „Powiedz coś mądrego. Szybko”.",
+     "text": "Dzień sparingu, mgła i wiatr z boku. Ginny stoi przy linii w za dużej szacie z numerem, który ktoś przefarbował nocą. „Jeśli mi się nie uda, wszyscy powiedzą, że za wcześnie. Jeśli się uda, powiedzą, że to przez Ciebie albo przez braci”. Ściska miotłę. „Powiedz coś mądrego. Szybko”.",
      "choices": [
       {
        "title": "„Skręcaj w obie strony”",
@@ -1543,7 +1543,7 @@
       {
        "title": "Znajdźcie mu cichy strych",
        "desc": "Nie każdy chce występować",
-       "result": "Na strychu nad Salą Zaklęć stoi szafa z lustrem od wewnątrz. Bogin ogląda swoje odbicie i pierwszy raz widzi, jak naprawdę wygląda. Nikt więcej tego nie zobaczy, ale z miny Lupina wnosisz, że to coś ładnego.",
+       "result": "Na strychu nad Salą Zaklęć stoi szafa z lustrem od wewnątrz. Bogin ogląda swoje odbicie i długo się nie rusza. Nie zmienia się w nic. Nikt więcej tego nie zobaczy, ale z miny Lupina wnosisz, że to coś ładnego.",
        "next": "end:attic",
        "effects": {
         "moral": {

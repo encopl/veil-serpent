@@ -6,7 +6,11 @@ import {yearOf} from './year';
 /** Dwa rozdziały na rok: jesienny i ten, który zaczyna się w lutym. */
 const YEARS={
  2:{chapters:[['ch3','Rozdział III · Cztery oddechy'],['ch4','Rozdział IV · Obchód']],after:'Rok II · Po Obchodzie'},
- 3:{chapters:[['ch5','Rozdział V · Izba Pożegnań'],['ch6','Rozdział VI · Pierwszy głos']],after:'Rok III · Po Izbie Pożegnań'}
+ 3:{chapters:[['ch5','Rozdział V · Izba Pożegnań'],['ch6','Rozdział VI · Pierwszy głos']],after:'Rok III · Po Izbie Pożegnań'},
+ 4:{chapters:[['ch7','Rozdział VII · Dziura po imieniu'],['ch8','Rozdział VIII · Zaraz wracam']],after:'Rok IV · Po ostatnim słowie'},
+ 5:{chapters:[['ch9','Rozdział IX · Wypalone miejsce'],['ch10','Rozdział X · Światło na wyspie']],after:'Rok V · Pełny gobelin'},
+ 6:{chapters:[['ch11','Rozdział XI · O jedno krzesło za dużo'],['ch12','Rozdział XII · Pióro i Księga']],after:'Rok VI · Policzone talerze'},
+ 7:{chapters:[['ch13','Rozdział XIII · Kto gasi świece'],['ch14','Rozdział XIV · Noc siedmiu lat']],after:'Rok VII · Kronika zamknięta'}
 } as const;
 const MEANWHILE=', a do tego czasu lekcje, zaklęcia i cudze sprawy';
 export type ChapterStep={title:string;/** Najbliższy krok albo null, gdy historia roku jest domknięta. */next:string|null};
