@@ -1,6 +1,6 @@
 import {SPELLS,type SpellId} from './data';
 import {CONTROL,STATUS,applyStatus,cure,tick,validateStatuses,type Status,type Statuses} from './combatEffects';
-import {ENEMIES,INTENTS,OLD_HITS,SPELL_TAG,type EnemyId,type Intent} from './enemies';
+import {ENEMIES,INTENTS,OLD_HITS,OLD_TAGS,SPELL_TAG,type EnemyId,type Intent} from './enemies';
 import {chooseIntent,forbidden} from './enemyAI';
 import {hash} from './hash';
 import {rivalOf} from './duelStyles';
@@ -26,7 +26,7 @@ export type Combat={hp:number;max:number;turn:number;intent:Intent;guard:boolean
  history?:SpellId[];past?:Intent[];lastMove?:BattleAction;encounter?:string;
  /** Od 1.6.0. Na dawnych zasadach, bez `rules`, toczą się walki rozpoczęte wcześniej oraz walki ze Strażnikiem i z Voldemortem. */
  rules?:2;tally?:Tally;/** Sześć ostatnich ruchów gracza, od najnowszego. */trail?:BattleAction[];/** Ostatni ruch przeciwnika trafił. */landed?:boolean;
- /** Plan po zauważonym nawyku, przerwa przed następnym i liczba planów w tej walce. */plan?:Plan;wait?:number;learned?:number;/** Oddech przeciwnika. */breath?:number;/** Od 1.6.2, tylko z Voldemortem: kto przyszedł. */allies?:AllyId[];/** Od 1.9.0: najwyższa cecha wspiera pozostałe. Walki rozpoczęte wcześniej kończą się bez tego, także z dawną energią. */lead?:true;/** Od 1.9.0: rywal z turnieju, z którym już raz przegrano. */known?:true};
+ /** Plan po zauważonym nawyku, przerwa przed następnym i liczba planów w tej walce. */plan?:Plan;wait?:number;learned?:number;/** Oddech przeciwnika. */breath?:number;/** Od 1.6.2, tylko z Voldemortem: kto przyszedł. */allies?:AllyId[];/** Od 1.9.0: najwyższa cecha wspiera pozostałe. Walki rozpoczęte wcześniej kończą się bez tego, także z dawną energią. */lead?:true;/** Od 1.9.0: rywal z turnieju, z którym już raz przegrano. *//** Od 1.9.1: słabości widać z podpatrzonego treningu, odporności nie. */scouted?:true;known?:true};
 export const MOVES=['focus','dodge','step','tonic','menace','flee'] as const;
 export type BattleAction=SpellId|typeof MOVES[number];
 export const MAX_FOCUS=3,DODGE_COST=3;
@@ -125,6 +125,8 @@ export function adapted(c:Combat,a:SpellId){const w=ENEMIES[c.kind].wits,h=c.his
 /** Uzupełnia walkę zapisaną w 0.3.0 o nowe pola. */
 function upgrade(c:Combat){c.once??=[];c.foe??={};c.me??={};c.focus??=0;c.shell??=0;c.history??=[];c.past??=[];c.seed??=0;if(c.burn){c.foe.burn??=c.burn;}delete c.burn;return c}
 const PIERCE:readonly SpellId[]=['dispel','levitate','reducto'],BREAK:readonly SpellId[]=['dispel','reducto','expulso'];
+/** Czary, które zmieniają albo poruszają przedmioty. Wzmacnia je talent „Ożywione przedmioty”. */
+export const CHANGE:readonly SpellId[]=['levitate','diffindo','reducto','depulso','avis','oppugno','piertotum','descendo','evanesco','defodio'];
 
 export function battle(p:Player,a:BattleAction):Player{
  if(moveBlocked(p,a)!==null)return p;
@@ -135,7 +137,7 @@ export function battle(p:Player,a:BattleAction):Player{
  const intentBefore=c.intent;
  if(a==='flee')return flee(p,q);if(q.mana<5)mark(c,'dry');
  if(a==='focus'){
-  q.mana=clamp(q.mana+9,0,maxMana(q));turn.shield+=has('steady-guard')?6:2;if(has('lifegift'))q.hp=clamp(q.hp+5,0,maxHP(q));
+  q.mana=clamp(q.mana+9,0,maxMana(q));turn.shield+=has('steady-guard')?6:2;if(has('lifegift'))q.hp=clamp(q.hp+(c.rules===2?8:5),0,maxHP(q));
   if(!me.unfocus)c.focus=Math.min(MAX_FOCUS,c.focus!+1);cure(me,['disarm','confuse','unfocus']);say('Skupienie odzyskuje energię.');
  }else if(a==='dodge'){q.mana-=DODGE_COST;turn.dodge=true}
  else if(a==='step'){c.far=!c.far;turn.shield+=3;say(c.far?'Odskakujesz na dystans.':'Skracasz dystans.')}
@@ -190,12 +192,12 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  const cost=spellCost(q,a),missing=Math.max(0,cost-q.mana);q.mana=Math.max(0,q.mana-cost);if(missing){q.hp-=missing*2;say('Płacisz krwią: '+missing*2+' PŻ.')}
  if(has('synthesis')&&!once.includes('synthesis'))once.push('synthesis');
  const m=Math.floor((q.spells[a]||0)/25),guard=c.intent==='guard',shell=c.shell??0,phase=c.kind==='sentinel'?sentinelPhase(c):-1,lord=c.kind==='voldemort'?sentinelPhase(c):-1,wait=expected(c,a),foreseen=adapted(c,a);if(q.spells[a]!==undefined)q.spells[a]=clamp(q.spells[a]+6,0,100);
- const neo=c.rules===2,syn=()=>mark(c,'synergy');let damage=0;const effects:[Status,number][]=[];
+ const neo=c.rules===2,syn=()=>mark(c,'synergy'),purify=()=>{turn.shield+=4;delete me.burn;cure(me,[...CONTROL,'slow'])};let damage=0;const effects:[Status,number][]=[];
  switch(a){
  case 'spark':damage=6+at.power+m;if(c.focus===MAX_FOCUS)effects.push(['stun',1]);break;
  case 'ward':{const n=8+at.control+m;turn.shield+=c.lastMove==='ward'?Math.floor(n*.6):n;break}
  case 'bind':damage=3+m;effects.push(['disarm',2]);break;
- case 'mend':q.hp=clamp(q.hp+mendPower(q),0,maxHP(q));if(has('cleanse')){turn.shield+=4;delete me.burn;cure(me,[...CONTROL,'slow'])}break;
+ case 'mend':q.hp=clamp(q.hp+mendPower(q),0,maxHP(q));if(!neo&&has('cleanse'))purify();break;
  case 'silence':damage=2+m;effects.push(['silence',2]);break;
  case 'dispel':if(neo&&c.plan){c.plan.left=Math.max(1,c.plan.left-1);syn();say('Finite Incantatem psuje przygotowany plan.')}damage=guard||shell?7+at.control+m:2+m;cure(me,['root','silence','confuse','unfocus','slow']);break;
  case 'flame':damage=3+at.power+m;if(!guard&&!shell)effects.push(['burn',3]);break;
@@ -244,12 +246,13 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
  case 'baubillious':damage=16+at.power+m;if(foe.wet){damage+=8;syn()}break;
  case 'vulnera':q.hp=clamp(q.hp+mendPower(q)+8+m,0,maxHP(q));delete me.burn;delete me.slow;break;
  }
+ if(neo&&SPELLS[a].category==='Leczenie'){if(has('cleanse'))purify();if(has('lifegift')&&!me.unfocus)c.focus=Math.min(MAX_FOCUS,c.focus!+1)}
  if(damage>0){
   const tag=SPELL_TAG[a],full=c.focus===MAX_FOCUS;
-  if(has('rhythm')&&c.last&&c.last!==a)damage+=3;if(c.empowered){damage*=2;c.empowered=false}if(full){damage*=1.5;c.focus=0;mark(c,'full');say('Pełna koncentracja!')}
+  if(has('rhythm')&&c.last&&c.last!==a)damage+=neo?4:3;if(neo&&has('breaker'))damage+=2;if(neo&&has('animate')&&CHANGE.includes(a))damage+=4;if(c.empowered){damage*=2;c.empowered=false}if(full){damage*=1.5;c.focus=0;mark(c,'full');say('Pełna koncentracja!')}
   else if(need){if(thin){damage*=THIN;mark(c,'thin');say('Bez koncentracji czar wychodzi słabiej.')}c.focus=Math.max(0,c.focus!-need)}
   if(phase===2){const hot=sentinelAspect(c)==='Żar';damage*=(hot?tag==='water'||tag==='ice':tag==='fire')?has('insight')?2.6:2:.5;if(hot&&tag==='water')damage+=4}
-  else if(a!=='riddikulus'&&tag){if(e.weak.includes(tag)){damage*=has('insight')?1.9:1.5;mark(c,'weak')}if(e.resist.includes(tag)){damage*=c.kind==='boggart'?.3:.5;mark(c,'resist')}}
+  else if(a!=='riddikulus'&&tag){const old=neo?undefined:OLD_TAGS[c.kind];if((old?.weak??e.weak).includes(tag)){damage*=has('insight')?1.9:1.5;mark(c,'weak')}if((old?.resist??e.resist).includes(tag)){damage*=c.kind==='boggart'?.3:.5;mark(c,'resist')}}
   if(lord===1&&c.history!.includes(a)){damage*=.34;say('Zna już to zaklęcie na pamięć.')}if(lord===2)damage*=1.25;
   if(foe.wet&&tag==='fire')damage*=.5;if(me.disarm)damage*=.5;if(c.far&&a!=='impede'&&a!=='expulso'&&a!=='depulso')damage*=.8;
   if(guard&&!turn.broken&&!full&&!PIERCE.includes(a)){damage*=has('breaker')?.75:.5;mark(c,'guarded')}
@@ -268,6 +271,11 @@ function cast(q:Player,c:Combat,a:SpellId,turn:Turn,afflict:(s:Status,n:number)=
   c.last=a;c.history=[a,...c.history!].slice(0,3);
  }else say(SPELLS[a].name+'.');
 }
+/** Impuls zatrzymany w całości: koncentracja dla gracza i odsłonięty przeciwnik. */
+function stopped(c:Combat,say:(t:string)=>void){
+ if(c.rules===2&&!c.me!.unfocus)c.focus=Math.min(MAX_FOCUS,c.focus!+1);
+ if(tires(c)&&!c.foe!.open){c.foe!.open=2;say(ENEMIES[c.kind].name+': odsłonięcie po zatrzymanym impulsie.')}
+}
 const attacks=(i:Intent)=>i==='strike'||i==='charge';
 function enemyTurn(q:Player,c:Combat,a:BattleAction,turn:Turn,fresh:Status[],say:(t:string)=>void){
  const e=ENEMIES[c.kind],foe=c.foe!,me=c.me!,has=(t:Parameters<typeof hasTalent>[1])=>hasTalent(q,t);
@@ -279,9 +287,9 @@ function enemyTurn(q:Player,c:Combat,a:BattleAction,turn:Turn,fresh:Status[],say
  if(c.intent==='rest'){say(e.name+' łapie oddech.');return}
  if(c.intent==='counter'){if(!turn.reflect)say('Kontrzaklęcie trafia w próżnię.');return}
  if(c.intent==='close')c.far=false;
- if(turn.barrier){say('Bariera zatrzymuje cały atak.');return}
+ if(turn.barrier){say('Bariera zatrzymuje cały atak.');if(c.rules===2&&c.intent==='charge')stopped(c,say);return}
  if(turn.dodge){const clean=c.intent!=='charge'||!!foe.slow;hit=clean?0:Math.floor(hit/2);if(clean&&!me.unfocus)c.focus=Math.min(MAX_FOCUS,c.focus!+1);if(clean&&attack>0)mark(c,'dodge');say(clean?'Unikasz ataku.':'Unikasz najgorszego.')}
- hit=Math.max(0,hit-turn.shield);if(!turn.dodge&&attack>=6){if(!hit){mark(c,'block');if(c.intent==='charge'&&c.rules===2&&!me.unfocus)c.focus=Math.min(MAX_FOCUS,c.focus!+1);if(c.intent==='charge'&&tires(c)&&!foe.open){foe.open=2;say(e.name+': odsłonięcie po zatrzymanym impulsie.')}}else if(c.intent==='charge'&&turn.shield*2<attack)mark(c,'raw')}
+ hit=Math.max(0,hit-turn.shield);if(!turn.dodge&&attack>=6){if(!hit){mark(c,'block');if(c.intent==='charge')stopped(c,say)}else if(c.intent==='charge'&&turn.shield*2<attack)mark(c,'raw')}
  if(c.intent!=='guard')c.hits=(c.hits??0)+1;
  q.hp=clamp(q.hp-hit,0,maxHP(q));markWound(c,c.intent,hit);if(hit&&c.rules===2)c.landed=true;if(hit>=10&&c.focus)c.focus--;
  say(attack===0&&e.melee&&c.far?e.name+' nie dosięga.':'Przeciwnik zadaje '+hit+' obrażeń.');
@@ -319,7 +327,7 @@ export function validateCombat(x:unknown):x is Combat{
  if(!x||typeof x!=='object')return false;const c=x as Combat;
  return Object.hasOwn(ENEMIES,c.kind)&&(INTENTS as readonly string[]).includes(c.intent)&&[c.hp,c.max,c.turn].every(v=>int(v,0,1e6))&&Array.isArray(c.log)&&c.log.every(l=>typeof l==='string')
   &&opt(c.burn,0,3)&&opt(c.carry,0,1000)&&opt(c.dread,0,3)&&opt(c.hits,0,1e6)&&opt(c.focus,0,MAX_FOCUS)&&opt(c.shell,0,1000)&&opt(c.power,0,20)&&opt(c.seed,0,4294967295)&&opt(c.mends,0,1000)
-  &&bool(c.known)&&bool(c.empowered)&&bool(c.far)&&bool(c.hidden)&&validateStatuses(c.foe)&&validateStatuses(c.me)&&list(c.once,20,()=>true)&&list(c.history,3,isSpell)&&list(c.past,3,v=>(INTENTS as readonly string[]).includes(v))
+  &&bool(c.known)&&bool(c.scouted)&&bool(c.empowered)&&bool(c.far)&&bool(c.hidden)&&validateStatuses(c.foe)&&validateStatuses(c.me)&&list(c.once,20,()=>true)&&list(c.history,3,isSpell)&&list(c.past,3,v=>(INTENTS as readonly string[]).includes(v))
   &&(c.last===undefined||isSpell(c.last))&&(c.lastMove===undefined||isSpell(c.lastMove)||(MOVES as readonly string[]).includes(c.lastMove))&&(c.encounter===undefined||typeof c.encounter==='string')
   &&(c.rules===undefined||c.rules===2)&&(c.lead===undefined||c.lead===true)&&(c.tally===undefined||validateTally(c.tally))&&bool(c.landed)&&(c.plan===undefined||validatePlan(c.plan))&&opt(c.wait,0,9)&&opt(c.learned,0,1000)&&opt(c.breath,0,MAX_BREATH)&&list(c.allies,12,v=>(ALLY_IDS as readonly string[]).includes(v))&&list(c.trail,6,v=>isSpell(v)||(MOVES as readonly string[]).includes(v));
 }

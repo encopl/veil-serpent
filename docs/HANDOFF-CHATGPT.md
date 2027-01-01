@@ -1,12 +1,12 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 28 grudnia 2026, wersja `1.9.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
+Stan na 1 stycznia 2027, wersja `2.0.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
 
 - **Gra opublikowana (0.7.0, sam pierwszy rok):** https://encopl.github.io/veil-serpent/
 - **Repozytorium:** https://github.com/encopl/veil-serpent
 - Enco decyduje o fabule i kierunku. Enco pisze po polsku.
 
-**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.9.0 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
+**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, a wersje od 0.8.0 do 2.0.1 czekają w otwartych Pull Requestach na zgodę Enco. Najnowszy kod jest na gałęzi `feature/2.0.1-balance`. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
 
 **Podział pracy.** Ty proponujesz kierunek, redagujesz i piszesz treść. Claude rozwija kod, sprawdza treść w silniku i testuje. Od roku II fabułę i questy pisał Claude na podstawie tematów wybranych przez Enco.
 
@@ -38,6 +38,9 @@ Mobilna gra fabularna w przeglądarce, po polsku. Działa bez serwera, konta i i
 - **Codzienność (od 1.8.0):** 24 wydarzenia roku, 36 wolnych wieczorów (połowa celowo bez nagrody), osiem pokus z widocznym ryzykiem kary i zdania „Co o Tobie sądzi”.
 - **Główna droga (od 1.9.0):** od roku III jedna z sześciu specjalizacji. Ma własny quest w roku V, cztery sceny, osiem wyborów w innych questach i osiem umiejętności, z których bierze się cztery.
 - **Dom (od 1.9.0):** własna historia na sześć lat, dwanaście wydarzeń i dwa questy. W roku V można przyjąć albo odesłać odznakę prefekta.
+- **Wygoda (od 2.0.0):** zwarta księga zaklęć z wyszukiwaniem, dziennik w trzech zakładkach, trzy wielkości tekstu, dźwięk do włączenia, jedna kopia wszystkich postaci i aktualizacja, która czeka na zgodę.
+- **Obrazy (od 2.0.0):** cztery pokoje wspólne, malowane miejsca, twarze rywali i rama portretu z odznakami. Opisy brakujących portretów są w `docs/PORTRETY-2.0.0.md`. Każdy portret ma własne rysy, bez podobieństwa do aktora.
+- **Drogi (od 2.0.1):** talenty Mistrza Transmutacji wzmacniają 10 czarów zmieniających rzeczy, a talenty Uzdrowiciela każdy czar leczący, nie tylko Episkey.
 - **Profil, tytuły i archiwum (od 1.9.0):** gra nazywa charakter na podstawie decyzji, przyznaje 24 tytuły bez premii, a ukończone postacie można porównać rok po roku. Nic z tego nie wpływa na rozgrywkę.
 - **Rozwój:** 6 specjalizacji, 30 talentów, mentorzy, Patronus zależny od charakteru.
 - **Walka:** turowa, z zapowiedzią ruchu przeciwnika. Każdy rywal ma jeden z ośmiu stylów, zauważa nawyki gracza i zapowiada zmianę planu. Mocne zaklęcia potrzebują koncentracji, a proste wykorzystują odsłonięcie. Po walce jest krótka analiza. Co roku jest nowa drabinka turnieju.
@@ -101,7 +104,7 @@ Na końcu powstaje **epilog i Kronika siedmiu lat**, od 1.6.1 napisane od nowa:
 
 ## 4. Co jest sprawdzone, a co nie
 
-- **Przechodzą** testy automatyczne (1934), w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
+- **Przechodzą** testy automatyczne (1936), w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
 - **Nie sprawdzono** nowych wersji na prawdziwym iPhonie ani w silniku Safari (WebKit). Enco potwierdził ogólne działanie wersji opublikowanych do 0.7.0.
 - **Redakcja 1.6.1** objęła prawie całe rozdziały XIII–XIV, dziewięć zakończeń, wszystkie sprawy roku VII, kluczowe sceny rozdziałów III–XII i pojedyncze zwroty w questach lat II–VI. Wszystkie poprawki z powodami są w `docs/REDAKCJA-1.6.1.md`. Questów roku I nie ruszono. Nikt poza Claude nie czytał jeszcze nowych tekstów.
 

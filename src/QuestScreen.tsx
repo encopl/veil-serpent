@@ -10,6 +10,7 @@ import {POTIONS} from './craft';
 import {personArt} from './art';
 import {PEOPLE} from './people';
 import {choiceVisible,questBlocked,questRecord,questScene,questsWith,sceneLater,sceneText,strengths,wayEcho,type Quest} from './quests';
+import {ROMAN,type SchoolYear} from './year';
 import {CATEGORIES,OFFERS,categoryOf,countBy,hints,inOrder,journal,questsHere,trackedQuest,type Category,type JournalStatus} from './questJournal';
 import type {Player} from './engine';
 const Giver=({q}:{q:Quest})=><img src={personArt(q.giver)} alt={'Portret: '+PEOPLE[q.giver]} loading="lazy"/>;
@@ -41,14 +42,15 @@ const EMPTY:Record<JournalStatus,string>={active:'Żadna sprawa nie jest teraz w
 export function QuestJournal({p,go,track}:{p:Player;go:(l:Location)=>void;track:(id:string)=>void}){
  const [status,setStatus]=useState<JournalStatus>((['active','available','finished'] as const).find(s=>countBy(p,s))??'active'),[category,setCategory]=useState<Category|'all'>('all');
  if(!STATUS.some(([s])=>countBy(p,s)))return null;
- const list=journal(p,{status,category}),tracked=trackedQuest(p)?.id,present=(Object.keys(CATEGORIES) as Category[]).filter(c=>countBy(p,status,c)>0);
- return <><h2>Questy</h2><div className="segments three" role="tablist" aria-label="Stan questów">{STATUS.map(([s,label])=><button key={s} role="tab" aria-selected={status===s} className={status===s?'active':''} onClick={()=>{setStatus(s);setCategory('all')}}>{label} ({countBy(p,s)})</button>)}</div>
+ const list=journal(p,{status,category}),years=[...new Set(list.map(q=>(q.start.year??1) as SchoolYear))].sort((a,b)=>b-a),tracked=trackedQuest(p)?.id,present=(Object.keys(CATEGORIES) as Category[]).filter(c=>countBy(p,status,c)>0);
+ return <><div className="segments three" role="tablist" aria-label="Stan questów">{STATUS.map(([s,label])=><button key={s} role="tab" aria-selected={status===s} className={status===s?'active':''} onClick={()=>{setStatus(s);setCategory('all')}}>{label} ({countBy(p,s)})</button>)}</div>
   {present.length>1&&<div className="filters" aria-label="Kategorie questów">{(['all',...present] as const).map(c=><button key={c} className={category===c?'active':''} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c==='all'?'Wszystkie':CATEGORIES[c]}</button>)}</div>}
   {!list.length&&<p className="muted">{EMPTY[status]}</p>}
-  {list.map(q=>{const r=questRecord(p,q.id),s=questScene(p,q);
+  {status==='finished'?years.map(y=><details className="training year-group" key={y} open={y===years[0]}><summary>Rok {ROMAN[y]} <small>{list.filter(q=>(q.start.year??1)===y).length}</small></summary>{list.filter(q=>(q.start.year??1)===y).map(entry)}</details>):list.map(entry)}</>;
+ function entry(q:Quest){const r=questRecord(p,q.id),s=questScene(p,q);
    if(!s){const e=q.endings.find(x=>x.id===r!.ending);return <details className="quest-entry done" key={q.id}><summary><Giver q={q}/><span><b>{q.title}</b><small>{e?.title} · dzień {r!.day}</small></span></summary><p>{e?.text}</p><small>{PEOPLE[q.giver]} · {CATEGORIES[categoryOf(q)]}</small></details>}
    const need=hints(p,q),here=s.location===p.location;
    return <article className="quest-entry" key={q.id}><div className="quest-top"><Giver q={q}/><span><b>{q.title}</b><small>{PEOPLE[q.giver]} · {CATEGORIES[categoryOf(q)]}{r?' · od dnia '+r.started:''}</small></span></div><p>{q.summary}</p>
     <small>{r?'Teraz: '+s.title+' ('+LOCATIONS[s.location].name+')':'Czeka: '+LOCATIONS[s.location].name}</small>{sceneLater(p,s)?<small className="why">{sceneLater(p,s)}</small>:need.length>0&&<small className="why">Dodatkowa droga wymaga: {need.join('; ')}</small>}
-    <div className="quest-tools"><button aria-pressed={q.id===tracked} className={q.id===tracked?'active':''} onClick={()=>track(q.id)}>{q.id===tracked?'★ Śledzisz':'☆ Śledź'}</button>{here?<span>Jesteś na miejscu</span>:shut(p,s.location)?<span>{placeShut(p,s.location)}</span>:<button onClick={()=>go(s.location)}>Idź: {LOCATIONS[s.location].name}</button>}</div></article>})}</>;
+    <div className="quest-tools"><button aria-pressed={q.id===tracked} className={q.id===tracked?'active':''} onClick={()=>track(q.id)}>{q.id===tracked?'★ Śledzisz':'☆ Śledź'}</button>{here?<span>Jesteś na miejscu</span>:shut(p,s.location)?<span>{placeShut(p,s.location)}</span>:<button onClick={()=>go(s.location)}>Idź: {LOCATIONS[s.location].name}</button>}</div></article>}
 }

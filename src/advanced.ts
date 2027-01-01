@@ -14,7 +14,7 @@ export const ADVANCED:Record<SubjectId,readonly [Lesson,Lesson]>={
  transfiguration:[
   {title:'Z żywego w martwe',intro:'Na każdej ławce siedzi żuk. Profesor McGonagall prosi, żeby nikt nie nadawał im imion.',
    question:{text:'Dlaczego przemiana żuka w guzik jest trudniejsza niż zapałki w igłę?',answers:['Guzik ma więcej dziurek','Żuk ma własną wolę ruchu','Żuki są odporne na magię'],correct:1,explain:'Istota żywa opiera się zmianie. Trzeba utrzymać skupienie dłużej niż ona swój ruch.'},task:'Zamień żuka w guzik, a potem przywróć mu życie i godność.',partner:'mira'},
-  {title:'Przestrzeń w ruchu',intro:'Kamienne płyty posadzki leżą luzem. „Zbudujcie schronienie” — mówi McGonagall i odwraca klepsydrę.',
+  {title:'Przestrzeń w ruchu',intro:'Kamienne płyty posadzki leżą luzem. „Zbudujcie schronienie”, mówi McGonagall i odwraca klepsydrę.',
    question:{text:'Masz chwilę, by osłonić się przed kamieniem. Co przemienisz?',answers:['Powietrze przed sobą','Lecący kamień w coś lżejszego i miękkiego','To, co leży najbliżej i ma podobną masę'],correct:2,explain:'Najszybsza przemiana to najmniejsza przemiana. Materiał podobny do celu wymaga najmniej siły.'},task:'Podnieś i złącz trzy płyty w osłonę.',partner:'dorian'}],
  herbology:[
   {title:'Wierzba bijąca',intro:'Profesor Sprout prowadzi klasę w deszcz i zatrzymuje ją piętnaście kroków od drzewa. Drzewo wyraźnie o tym wie.',
@@ -24,7 +24,7 @@ export const ADVANCED:Record<SubjectId,readonly [Lesson,Lesson]>={
  potions:[
   {title:'Eliksir Słodkiego Snu',intro:'Snape stawia przed klasą fiolkę z fioletowym płynem i mówi szeptem. Nie wiadomo, czy z troski, czy dla efektu.',
    question:{text:'Co się stanie, jeśli dodasz do niego za dużo lawendy?',answers:['Zmieni kolor na złoty i szybko straci moc','Sen będzie głębszy, niż planowano','Przestanie działać'],correct:1,explain:'W eliksirach nasennych dawka jest wszystkim. Nadmiar zamienia odpoczynek w zagrożenie.'},task:'Odmierz lawendę z dokładnością do jednego kwiatu.',partner:'mira',tonic:true},
-  {title:'Własna receptura',intro:'„Każda receptura była kiedyś czyimś błędem” — mówi Snape i po raz pierwszy w tym roku się uśmiecha.',
+  {title:'Własna receptura',intro:'„Każda receptura była kiedyś czyimś błędem”, mówi Snape i po raz pierwszy w tym roku się uśmiecha.',
    question:{text:'Zmieniasz znaną recepturę. Ile zmian wprowadzisz naraz?',answers:['Jedną','Wszystkie, które przyjdą do głowy','Żadnej, tylko większy ogień'],correct:0,explain:'Przy jednej zmianie wiesz, co zadziałało. Przy trzech wiesz tylko, że kociołek wybuchł.'},task:'Popraw napój regeneracyjny jedną świadomą zmianą.',partner:'dorian',tonic:true}],
  history:[
   {title:'Bunty goblinów',intro:'Na stole czekają dwie relacje z 1612 roku, a Binns unosi się tuż nad nimi. Jedna jest dziełem czarodzieja, druga goblina.',
