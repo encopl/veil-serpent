@@ -57,6 +57,23 @@
         },
         "points": 1
        }
+      },
+      {
+       "title": "Usiądź między Cedrikiem a boiskiem",
+       "desc": "Niech krzyczy do Ciebie, nie do nich",
+       "result": "„ŁOKIEĆ!”, mówi Cedrik prosto w Twoje ucho. Kiwasz głową, jakby to był Twój łokieć. Po kwadransie znasz na pamięć wszystkie błędy drużyny, drużyna nie zna żadnego i gra coraz lepiej. „Przepraszam”, mówi Cedrik. „Dzwoni Ci?” Trochę dzwoni.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "loyalty": 1
+        }
+       }
       }
      ]
     },
@@ -64,7 +81,7 @@
      "id": "s2",
      "location": "court",
      "title": "Hana patrzy w górę",
-     "text": "Zwrot nie wychodzi piąty raz. Hana zawisa nad boiskiem i patrzy na trybunę. Pierwszy raz od września. Nie woła, nie macha, tylko patrzy, a w jej spojrzeniu jest jedno krótkie pytanie. Cedrik wstaje tak szybko, że notes spada między deski. Potem siada z powrotem. „Jeśli jej powiem”, szepcze, „to będzie mój zwrot. A ma być jej”.",
+     "text": "Zwrot nie wychodzi piąty raz. Hana zawisa nad boiskiem i patrzy na trybunę. Nie woła, nie macha, tylko patrzy, a w jej spojrzeniu jest jedno krótkie pytanie. Cedrik wstaje tak szybko, że notes spada między deski. Potem siada z powrotem. „Jeśli jej powiem”, szepcze, „to będzie mój zwrot. A ma być jej”.",
      "choices": [
       {
        "title": "„Zadaj jej pytanie zamiast odpowiedzi”",
@@ -186,6 +203,27 @@
        "title": "Zapytaj, dla kogo mówi",
        "desc": "Ktoś siedzi przy odbiorniku",
        "result": "Cho myśli o realizatorze, o mamie, o jakiejś latarni. „Dostałam kartkę”, przypomina sobie. „Od pani, która prasuje w soboty. Napisała, że wtedy jest jakby ktoś w domu”. Kartkę z tytułem odwraca na drugą stronę.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "cho": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Posłuchaj najpierw, jak Cho oddycha",
+       "desc": "Trema siedzi pod żebrami, nie w kartce",
+       "result": "„Płytko”, stwierdzasz. Uczysz ją oddychać jak przed zakrętem: do pasa, do czterech. Przy szóstym wdechu Cho przestaje zaciskać kartkę. „Tak samo oddycha deszcz”, zauważa po chwili. Pani Pince mimowolnie robi wdech do czterech.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
        "next": "s2",
        "effects": {
         "moral": {
@@ -344,6 +382,23 @@
        "effects": {
         "points": 2
        }
+      },
+      {
+       "title": "Zaproponuj Snape’owi układ",
+       "desc": "Cena jawna, termin jawny, bez drobnego druku",
+       "result": "„Waleriana wraca za godzinę, piana znika zaraz, a oni przez miesiąc podpisują każdą paczkę”. Snape przymyka oczy. „A czego chce osoba, która to negocjuje?” „Żeby nikt nie krzyczał”. Piana opada z westchnieniem. „Układ stoi”, mówi Snape niemal łagodnie.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "honesty": 1
+        }
+       }
       }
      ]
     },
@@ -351,7 +406,7 @@
      "id": "s2-note",
      "location": "dungeon",
      "title": "Odpowiedź osobista",
-     "text": "Snape stoi w drzwiach gabinetu z Twoim listem w ręku. Skrzynia za nim jest zamknięta. „Pieni się od kłamstwa”, odczytuje. „Sto sztuk”. Za jego plecami siedzi trzech czwartoroczniaków, którzy od godziny tłumaczą, że kociołek stopił się sam. Snape odwraca się do nich bardzo powoli. Potem patrzy na skrzynię. Potem na Freda. Pierwszy raz w historii patrzy na Freda z zainteresowaniem.",
+     "text": "Snape stoi w drzwiach gabinetu z Twoim listem w ręku. Skrzynia za nim jest zamknięta. „Pieni się od kłamstwa”, odczytuje. „Sto sztuk”. Za jego plecami siedzi trzech czwartoroczniaków, którzy od godziny tłumaczą, że kociołek stopił się sam. Snape odwraca się do nich bardzo powoli. Potem patrzy na skrzynię. Potem na Freda. Patrzy na niego z zainteresowaniem i Fred robi krok w tył.",
      "choices": [
       {
        "title": "„To byłoby nie w porządku”",
@@ -555,6 +610,23 @@
          "honesty": 1
         }
        }
+      },
+      {
+       "title": "Zrób jej z nitki małe pióro",
+       "desc": "Niech sama zapisze swoją piosenkę",
+       "result": "Nitka sztywnieje, rozczapierza się i zostaje piórkiem wielkości rzęsy. Tiara łapie je rondem. „Nigdy nic nie napisałam”, przyznaje. „Wszystko pamiętałam, bo nie miałam jak zapomnieć”. Przez godzinę słychać tylko drapanie. Na koniec Tiara prosi o drugą kartkę.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
       }
      ]
     },
@@ -694,7 +766,7 @@
       {
        "title": "„Może pan zdać teraz, razem z nami”",
        "desc": "Regulamin nie wspomina o duchach",
-       "result": "Hermiona sprawdza trzy razy: rzeczywiście nie wspomina. Binns poprawia krawat, który nie poprawiał się od osiemnastego wieku. „Musiałbym się uczyć”, mówi z przerażeniem. Klasa patrzy na niego i pierwszy raz widzi kogoś znajomego.",
+       "result": "Hermiona sprawdza trzy razy: rzeczywiście nie wspomina. Binns poprawia krawat, który nie poprawiał się od osiemnastego wieku. „Musiałbym się uczyć”, mówi z przerażeniem. Klasa patrzy na niego i kilka osób kiwa głowami, bo znają to uczucie.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -706,7 +778,7 @@
       {
        "title": "„Nikt nie musi wiedzieć”",
        "desc": "Dwieście lat i nikt nie zauważył",
-       "result": "„Ja wiem”, odpowiada Binns z godnością. „Historia to jedyny przedmiot, w którym to wystarczy”. Milczy. „Ale dziękuję”, dodaje i pierwszy raz trafia w Twoje nazwisko. Prawie. Myli tylko dwie litery.",
+       "result": "„Ja wiem”, odpowiada Binns z godnością. „Historia to jedyny przedmiot, w którym to wystarczy”. Milczy. „Ale dziękuję”, dodaje i trafia w Twoje nazwisko. Prawie. Myli tylko dwie litery.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -715,6 +787,23 @@
         "mentor": {
          "quill": 1
         }
+       }
+      },
+      {
+       "title": "Zapytaj, kto miał go wtedy egzaminować",
+       "desc": "Świadectwo ma dwie strony",
+       "result": "Na odwrocie widnieje nazwisko egzaminatora i uwaga: „Czekałem do wieczora”. Binns czyta ją długo, trzymając kartkę coraz niżej, aż przechodzi mu przez stół. „Czekał”, powtarza. „Nigdzie tego nie ma w podręczniku”. Cała klasa zaczyna notować.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
        }
       }
      ]
@@ -819,7 +908,7 @@
       {
        "title": "Zabierz ją na dwór bez celu",
        "desc": "Skręcacie tam, gdzie ładniej",
-       "result": "„Dokąd idziemy?”, pyta Hermiona. „Nie wiem”. „A kiedy wrócimy?” „Nie wiem”. Hermiona blednie, a potem bardzo ostrożnie wsuwa ręce do kieszeni. W lewej znajduje kasztan z zeszłego roku. „O”, mówi. To jest pierwsze niezaplanowane słowo dnia.",
+       "result": "„Dokąd idziemy?”, pyta Hermiona. „Nie wiem”. „A kiedy wrócimy?” „Nie wiem”. Hermiona blednie, a potem bardzo ostrożnie wsuwa ręce do kieszeni. W lewej znajduje kasztan z zeszłego roku. „O”, mówi. Tego nie miała w planie.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -876,6 +965,23 @@
        "effects": {
         "moral": {
          "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Ogłoś zawody w nicnierobieniu",
+       "desc": "Kto pierwszy drgnie, ten przegrywa",
+       "result": "„Na trzy”, mówisz. Ron zastyga z otwartymi ustami i wygląda na człowieka u szczytu kariery. Hermiona wytrzymuje sześć minut. „Nie poruszyłam się, to był mięsień!”, protestuje, a potem śmieje się tak, że przegrywają wszyscy, razem z wróblem.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
         },
         "points": 1
        }
