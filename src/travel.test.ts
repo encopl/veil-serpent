@@ -41,7 +41,7 @@ describe('herbata',()=>{
 describe('wyjazdy: treść',()=>{
  it.each(all.map(t=>[t.id,t] as const))('%s: teksty mieszczą się w limitach, a każdy odcinek ma drogę bez wymagań',(_,t)=>{
   const len=(s:string,a:number,b:number)=>{const n=[...s].length;expect(n,s.slice(0,60)).toBeGreaterThanOrEqual(a);expect(n,s.slice(0,60)).toBeLessThanOrEqual(b)};
-  for(const b of t.beats){len(b.title,1,40);len(b.text,150,600);expect(Object.keys(b.asides).sort()).toEqual([...t.who].sort());for(const a of Object.values(b.asides))len(a,20,220);expect(b.choices).toHaveLength(3);expect(new Set(b.choices.map(c=>c.mood)).size).toBe(3);expect(b.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.coins)).toBe(true);for(const c of b.choices){len(c.title,1,45);len(c.desc,1,60);len(c.result,100,350)}}
+  for(const b of t.beats){len(b.title,1,40);len(b.text,150,600);expect(Object.keys(b.asides).sort()).toEqual([...t.who].sort());for(const a of Object.values(b.asides))len(a,20,220);expect([3,4]).toContain(b.choices.length);expect(new Set(b.choices.map(c=>c.mood)).size).toBe(3);expect(b.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.coins)).toBe(true);for(const c of b.choices){len(c.title,1,45);len(c.desc,1,60);len(c.result,100,350)}}
   for(const e of Object.values(t.endings)){len(e.title,1,40);len(e.text,100,350);len(e.keepsake,1,40);len(e.about,1,80)}});
  it('żaden tekst nie zdradza płci gracza',()=>{const s=JSON.stringify([TRIPS,TEA]);expect(s.match(/(?<![\p{L}])(zrobiłeś|zrobiłaś|byłeś|byłaś|jesteś (gotowy|gotowa|sam|sama)|powinieneś|powinnaś)(?![\p{L}])/iu)).toBeNull()});
 });

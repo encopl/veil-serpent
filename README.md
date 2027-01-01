@@ -1,4 +1,4 @@
-# Veil of the Serpent · v1.5.0-beta.1
+# Veil of the Serpent · v1.8.0-beta.1
 
 Grywalne dwanaście oryginalnych rozdziałów nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -22,12 +22,12 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
 - 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
-- 159 questów z rozgałęzieniami i 477 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
+- 167 questów z rozgałęzieniami i 509 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
 - Osobne zaufanie, respekt i strach każdej osoby oraz dziennik ze śledzeniem, kategoriami i filtrami.
 - 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
 - Miejsca poza zamkiem: Hogsmeade w weekendy, skraj Zakazanego Lasu i brzeg jeziora. Dziewięć wyjazdów w dwóch latach, z wybranym towarzyszem i 27 możliwymi pamiątkami.
 - Alchemia z obserwacją kociołka: 9 składników, 7 receptur, 12 jednorazowych zamówień, 6 rzeczy do noszenia i eliksiry używane w walce oraz w questach.
-- Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami; 12 przeciwników i boss o trzech obliczach. Każde spotkanie fabularne ma wyjścia bez walki.
+- Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami. 33 przeciwników z ośmioma stylami walki, którzy uczą się nawyków gracza, i dwóch bossów o trzech obliczach. Po walce krótka analiza. Każde spotkanie fabularne ma wyjścia bez walki.
 - Cały rok szkolny: 6 przedmiotów, 30 lekcji, egzaminy z poprawkami, Puchar Domów, 16 wydarzeń, 6 zajęć specjalizacyjnych, 4 wyzwania, turniej pojedynków i misja „Druga pieczęć”.
 - 6 nauczycieli, którzy mogą zostać mentorami, oraz zakazana magia z osobno liczoną wiedzą, śladem i podejrzeniami.
 - 4 rozdziały z rozgałęzieniami, reputacja, szlaban i konsekwencje.

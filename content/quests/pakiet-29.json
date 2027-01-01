@@ -188,7 +188,7 @@
       {
        "title": "„Dlaczego pan nic nie powiedział?”",
        "desc": "Pytanie jest uczciwe",
-       "result": "„Bo myślałem, że ktoś inny o tym wie”, mówi Flitwick bardzo cicho. „Tak jest najłatwiej. Wszyscy myślimy, że ktoś inny”. Bierze pióro i przy dzisiejszej dacie, zamiast ołówkiem, stawia kropkę atramentem.",
+       "result": "„Bo myślałem, że ktoś inny o tym wie!”, mówi Flitwick. Piszczy coraz ciszej. „W pierwszym roku. W drugim uznałem, że skoro nikt nie protestuje, to widocznie załatwione. A w trzecim wstydziłem się zapytać, bo to już trzeci”. Otwiera dziennik na pierwszej stronie i zaczyna poprawiać ołówek na atrament, dzień po dniu.",
        "next": "s4",
        "effects": {
         "moral": {
@@ -368,7 +368,7 @@
       {
        "title": "„I nikt ci nie odpowiedział?”",
        "desc": "Od pierwszej klasy",
-       "result": "„Ktoś powiedział: posuń się, siadaj”, mówi Rhys. „To był Hagrid. Pomyślałem, że to odpowiedź”. Dziadek odwraca się do okna. „Co roku mówiłem mu, żeby przestał”, mruczy. „I co roku kupowałem zeszyty”.",
+       "result": "„Hagrid powiedział: posuń się, siadaj”, mówi Rhys. „Pomyślałem, że to odpowiedź. Potem codziennie myślałem, że jutro ktoś się zorientuje. Zjadałem wszystko szybko”. Dziadek odwraca się do okna. „Co roku mówiłem mu, żeby przestał”, mruczy. „I co roku kupowałem zeszyty. Granatowe, bez godła, bo na te z godłem trzeba kwitu”.",
        "next": "s7",
        "effects": {
         "moral": {
@@ -436,7 +436,7 @@
       {
        "title": "„Niczego nie udało mi się ustalić”",
        "desc": "Tajemnica, za którą ktoś będzie wdzięczny",
-       "result": "McGonagall patrzy na puszkę pod pachą Rhysa i nie mówi, co o tym myśli. Na korytarzu Rhys dziękuje Ci cztery razy. „Zawsze możesz się odwdzięczyć”, odpowiadasz. Widzisz, jak rozumie. Zapasowe pióro podaje Ci od razu. Dobre, prawie nowe.",
+       "result": "McGonagall patrzy na puszkę pod pachą Rhysa, a potem długo na Ciebie. „Rozumiem”, mówi i widać, że rozumie. Na korytarzu Rhys dziękuje cztery razy. „Zawsze możesz się odwdzięczyć”, odpowiadasz. Uśmiech znika mu powoli. „Zielarstwo na czwartek?”, pyta po chwili. Nie musisz nawet kiwać głową.",
        "next": "end:favour",
        "effects": {
         "moral": {
@@ -674,7 +674,7 @@
       {
        "title": "„Czego się pan bał?”",
        "desc": "On też czeka na pytanie",
-       "result": "„Że pójdzie i nie wróci”, mówi dziadek. „Mój syn poszedł do świata, w którym nie czarują, i nie wrócił. A ten poszedł do takiego, w którym czarują”. Wyjmuje listy z belki. Jest ich pięć. „Wracał. Co wieczór. A ja i tak chowałem”.",
+       "result": "„Mój syn poszedł do świata, w którym nie czarują”, mówi dziadek. „Obiecał, że napisze. A ten chciał iść do takiego, w którym czarują”. Wyjmuje listy z belki. Jest ich pięć, wszystkie nierozcięte. „Wracał co wieczór. A ja co wieczór i tak patrzyłem na drogę”. Rhys siada obok niego i też patrzy na drogę.",
        "next": "s4",
        "effects": {
         "moral": {
@@ -886,7 +886,7 @@
       {
        "title": "„Mam tu gotowy formularz, z podpisem”",
        "desc": "Skończmy to szybko",
-       "result": "Szum ustaje, jakby ktoś zamknął okno. Percy nie bierze od Ciebie kartki, więc kładziesz ją na stole. „To przyspiesza sprawę”, mówi najstarszy pan z ulgą. Rhys powoli opuszcza rękę. „Aha”, mówi, dokładnie tak jak wtedy w śniegu.",
+       "result": "Szum ustaje. Percy nie bierze od Ciebie kartki, więc kładziesz ją na stole. „To przyspiesza sprawę”, mówi najstarszy pan z ulgą. Rhys opuszcza rękę. Nikt mu nie zdążył udzielić głosu. „Chciałem tylko powiedzieć”, odzywa się mimo to, „że umiem też naprawiać rynny”. Neville wstaje i przesiada się na drugi koniec stołu.",
        "next": "s7",
        "need": {
         "flagsAll": [
@@ -951,7 +951,7 @@
       {
        "title": "„Podpis został. Paragraf czternasty działa”",
        "desc": "Tak będzie prościej",
-       "result": "„Myślałem, że nikt go nie cofnął przez zapomnienie”, mówi Rhys. Uśmiecha się krzywo. „Zabawne słowo”. Panowie czekają przy bramie. Idzie do nich sam. Szalik zostaje na murku.",
+       "result": "„Aha”, mówi Rhys. Zdejmuje szalik, składa go i kładzie na murku. „Oddasz Neville’owi? Pożyczał mi go zimą”. Panowie czekają przy bramie. Robi kilka kroków i wraca. „Jak mnie spotkasz”, mówi, „to się przedstaw. Lubię, jak ktoś się przedstawia”. Potem idzie do nich sam, środkiem dziedzińca, i odwraca się jeszcze przy bramie.",
        "next": "end:blank",
        "need": {
         "flagsAll": [
@@ -1005,7 +1005,7 @@
     {
      "id": "blank",
      "title": "Uprzejmy nieznajomy",
-     "text": "W Hogsmeade miły chłopak nosi wiadra z karmą. Kłania się Tobie tak samo jak wszystkim. „My się znamy?”, zapytał raz i poczekał na odpowiedź, bo jest z tych, którzy czekają. Ma w puszce kawałek listu i nie wie, od kogo. Przy stole jest teraz dwieście osiemdziesiąt talerzy. Zgadza się co do jednego.",
+     "text": "W Hogsmeade miły chłopak nosi wiadra z karmą i kłania się Tobie tak samo jak wszystkim. „My się znamy?”, zapytał raz i poczekał na odpowiedź. Granatowy szalik leży u Neville’a w kufrze. Przy stole jest teraz dwieście osiemdziesiąt talerzy. We wtorki Draco odsuwa mimo to jedno krzesło i przesuwa je z powrotem.",
      "effects": {
       "moral": {
        "power": 2

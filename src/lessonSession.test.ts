@@ -1,3 +1,4 @@
+import {finishTask} from './testTools';
 import {afterEach,beforeEach,expect,test} from 'vitest';
 import {readdirSync,readFileSync} from 'node:fs';
 import {act,createPlayer,move,validateSave,type Player} from './engine';
@@ -12,7 +13,7 @@ const ready=(s:SubjectId,lesson:number,week:number,skill=9):Player=>{
  const p=createPlayer({name:'Lekcja',portrait:0,house:'aster',origin:'ordinary',wand:'ash',trait:'mind'});p.stage=10;p.mana=60;p.flags.push('chapter2');for(const a in p.attrs)p.attrs[a as keyof Player['attrs']]=skill;
  const [d,t]=TIMETABLE[s][0];p.time=week*WEEK+d*4+t;const school=ensureSchool(p);school.subjects={...school.subjects,[s]:{...school.subjects[s],lessons:lesson,knowledge:60,practice:40}};return move(p,SUBJECTS[s].location);
 };
-const lesson=(p:Player,s:SubjectId,approach='practice')=>{let q=act(p,'school:lesson:'+s);expect(q).not.toBe(p);const a=q.school!.active as {lesson:number};q=act(q,'school:answer:'+SUBJECTS[s].lessons[a.lesson].question.correct);return act(q,'school:approach:'+approach)};
+const lesson=(p:Player,s:SubjectId,approach='practice',slip=false)=>{let q=act(p,'school:lesson:'+s);expect(q).not.toBe(p);const a=q.school!.active as {lesson:number};q=act(q,'school:answer:'+SUBJECTS[s].lessons[a.lesson].question.correct);return finishTask(act(q,'school:approach:'+approach),slip)};
 test('dla gracza eksperyment jest wyłączony i żaden plik gry go nie włącza',()=>{
  experiments.lessonSession=false;const q=lesson(ready('charms',0,0),'charms');expect(studyOf(q,'levitate').sessions).toBe(0);
  for(const f of readdirSync('src').filter(f=>/\.tsx?$/.test(f)&&!f.includes('.test.')&&f!=='spellcraft.ts'))expect(readFileSync('src/'+f,'utf8'),f).not.toContain('experiments');
@@ -29,7 +30,7 @@ test('kolejna sesja dopiero następnego dnia, a odświeżenie niczego nie dolicz
  q=JSON.parse(JSON.stringify(q));expect(validateSave(q)).toBe(true);expect(act(q,'school:approach:practice')).toBe(q);expect(creditLesson(q,'levitate')).toBeNull();expect(studyOf(q,'levitate').sessions).toBe(1);
 });
 test('bez wzorowego ćwiczenia, przed miesiącem, bez teorii i przy trwającej nauce sesji nie ma',()=>{
- expect(studyOf(lesson(ready('charms',0,0,1),'charms'),'levitate').sessions).toBe(0);
+ expect(studyOf(lesson(ready('charms',0,0,1),'charms','practice',true),'levitate').sessions).toBe(0);
  for(const other of ['solo','help'])expect(studyOf(lesson(ready('charms',0,0),'charms',other),'levitate').sessions,other).toBe(0);
  expect(studyOf(lesson(ready('herbology',1,1),'herbology'),'flame').sessions).toBe(0);expect(studyOf(lesson(ready('herbology',1,3),'herbology'),'flame').sessions).toBe(1);
  const weak=ready('charms',4,5);weak.school!.subjects.charms.knowledge=0;expect(studyOf(lesson(weak,'charms'),'silence').sessions).toBe(0);expect(studyOf(lesson(ready('charms',4,5),'charms'),'silence').sessions).toBe(1);

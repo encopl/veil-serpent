@@ -153,7 +153,7 @@ export const ORDERS=[
  {id:'y5-draco-tonic',who:'dorian',title:'Dla kogoś, kto nie prosi',year:5,monthFrom:7,potion:'tonic',n:2,pay:24,
   text:'„To nie dla mnie”, zaczyna Draco, i tym razem to prawda. „Goyle uczy się po nocach i zasypia w zupie. Dosłownie, w środę. Nie powiem mu, że to ode mnie. Ty też nie powiesz”.',
   paid:{result:'Fiolki pojawiają się na szafce Goyle’a z karteczką „od kuchni”. Goyle dziękuje skrzatom, uściskiem dłoni, każdemu po kolei. Draco patrzy z drugiego końca sali i kruszy grzankę na bardzo drobne kawałki.',rel:[['dorian','respect',2]]},
-  gift:{label:'Namów go, żeby sam mu je dał',result:'„Masz”, mówi Draco i stawia fiolki na stole trochę za głośno. „Bo zasypiasz w zupie”. Goyle patrzy na nie długo. „Zauważyłeś”, mówi. Przez resztę kolacji siedzą obok siebie i nie mówią nic, bardzo zadowoleni.',rel:[['dorian','trust',3]],moral:[['compassion',1]]}},
+  gift:{label:'Namów go, żeby sam mu je dał',result:'„Masz”, mówi Draco i stawia fiolki na stole trochę za głośno. „Bo zasypiasz w zupie”. Goyle patrzy na nie długo. „Widzisz wszystko”, mówi. Przez resztę kolacji siedzą obok siebie i nie mówią nic, bardzo zadowoleni.',rel:[['dorian','trust',3]],moral:[['compassion',1]]}},
  // Szósty rok.
  {id:'y6-ron-boils',who:'ron',title:'Królestwo za gładki nos',year:6,monthFrom:0,potion:'boils',n:1,pay:26,
   text:'Ron ma na nosie coś, co świeci. „Fred mówi, że to efekt uboczny próbki. George mówi, że to efekt główny. Mam dziś prowadzić kółko szachowe dla pierwszaków i wszyscy patrzą na nos, a nie na gońca”.',

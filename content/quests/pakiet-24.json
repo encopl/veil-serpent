@@ -56,6 +56,23 @@
          }
         }
        }
+      },
+      {
+       "title": "Porównaj daty na listach",
+       "desc": "Jedna odpowiedź przyszła przed pytaniem",
+       "result": "Ułożone po kolei, listy przestają się zgadzać: jeden napisano dwa dni przed wrzuceniem pytania. „Och”, mówi Luna uprzejmie. „To on pytał pierwszy, a ja odpowiadałam. Trzeba go przeprosić, że brałam go za rybę”. Klamerkom to wyraźnie nie przeszkadza.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
       }
      ]
     },
@@ -210,6 +227,23 @@
        "effects": {
         "points": 2
        }
+      },
+      {
+       "title": "Znajdź innych, którym nie wychodziło",
+       "desc": "W archiwum kursu jest cała szuflada",
+       "result": "W szufladzie leży czterysta pięć teczek. Jedenaście osób pisało „bez skutku” dłużej niż rok, a jedna przysłała potem przepis na ciasto i podziękowanie. Flitwick dołącza do listu tylko liczbę: „Jest Was dwunastu”. Odpowiedź przychodzi z odciskiem kociej łapy.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
       }
      ]
     },
@@ -241,6 +275,22 @@
         },
         "points": 1
        }
+      },
+      {
+       "title": "Powiedz mu, że też czegoś nie umiesz",
+       "desc": "Tego, o czym nie mówi się w tej drodze",
+       "result": "„Patronusa”, mówisz. „Albo umiem, tylko muszę się bardzo napracować, żeby znaleźć wspomnienie”. Filch przestaje szukać uśmieszku. Pani Norris schodzi z półki i siada dokładnie między Wami. „Kota pan ma”, próbujesz. „Kota mam”, zgadza się Filch i to jest pierwsze ćwiczenie.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
       }
      ]
     },
@@ -264,7 +314,7 @@
       {
        "title": "Podaj mu zapałkę do świecy",
        "desc": "Światło to światło",
-       "result": "Zapałka trzaska. Świeca rozgarnia cień po kątach i Filch pierwszy raz tego wieczoru opuszcza ramiona. „Pięćdziesiąt lat zapalam w tym zamku wszystkie pochodnie”, mówi powoli. „Codziennie. Co do jednej. Kto tu właściwie świeci?”",
+       "result": "Zapałka trzaska. Świeca rozgarnia cień po kątach i Filch opuszcza ramiona. „Pięćdziesiąt lat zapalam w tym zamku wszystkie pochodnie”, mówi powoli. „Codziennie. Co do jednej. Kto tu właściwie świeci?”",
        "next": "end:match",
        "effects": {
         "moral": {
@@ -434,6 +484,23 @@
           "trust": 1
          }
         }
+       }
+      },
+      {
+       "title": "Zamień gruz w korzenie dla ściany",
+       "desc": "Niech mur wyrośnie wokół róży",
+       "result": "Kamień po kamieniu puszcza odnogi i wczepia się w ziemię, omijając pędy o szerokość palca. Neville chodzi za Tobą i mówi, gdzie skręca róża. Blok z napisem prosi, żeby go nie zmieniać, więc zostaje. Mur ma teraz napis, korzenie i zdanie na każdy temat.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
        }
       }
      ]
@@ -735,6 +802,22 @@
        "effects": {
         "points": 2
        }
+      },
+      {
+       "title": "Zgłoś się na ostatniego",
+       "desc": "Ktoś musi iść z tyłu. Ćwiczcie z Tobą",
+       "result": "Trzydzieścioro dzieci wychodzi przez zadymione drzwi, a Ty liczysz plecy. Przy trzecim podejściu Jasper zatrzymuje się w progu. „A kto liczy Ciebie?”, pyta. Nie masz odpowiedzi. Od czwartego podejścia ostatnie miejsce jest podwójne.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        }
+       }
       }
      ]
     },
@@ -764,6 +847,22 @@
        "effects": {
         "moral": {
          "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Zrób z kreski linię do ukłonu",
+       "desc": "Kto chce walczyć, najpierw się przedstawia",
+       "result": "Po obu stronach kredy stają pary. „Imię, dom i jedna rzecz, której się boisz”, ogłaszasz. Ukłon trwa dłużej niż sama walka. Po godzinie wszyscy wiedzą, kto boi się pająków, a kto matki. Harry uśmiecha się do kreski. „To mogła być każda”, mówi.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 2
         }
        }
       }

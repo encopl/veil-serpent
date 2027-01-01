@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
-import {act,createPlayer,maxMana,move,validateSave,type Player} from './engine';
+import {castSpell} from './testTools';
+import {act,createPlayer,maxHP,maxMana,move,validateSave,type Player} from './engine';
 import {adapted,battle,beginCombat,incoming,moveBlocked,sentinelPhase,startCombat,momentum,type BattleAction,type Combat} from './combat';
 import {CONTROL,STATUS_IDS,applyStatus,tick,type Statuses} from './combatEffects';
 import {ENEMIES,ENEMY_IDS,INTENTS,type EnemyId} from './enemies';
@@ -20,7 +21,7 @@ describe('0.4 zaklęcia',()=>{
  it.each(all.filter(k=>SPELLS[k].combat))('%s zmienia stan walki',k=>{const p=ready(k==='riddikulus'?'boggart':'shadow',{...big,intent:'strike'});if(k==='mend')p.hp=10;const q=battle(p,k),f=battle(p,'focus');expect(q).not.toBe(p);expect(q.spells[k]).toBe(46);
   const mark=(x:Player)=>[x.hp,x.combat!.hp,JSON.stringify(x.combat!.foe),x.combat!.far].join();expect(mark(q)).not.toBe(mark(f))});
  it('nie odblokowuje silnych czarów początkującemu',()=>{let p=act(createPlayer({name:'A',portrait:0,house:'sol',origin:'ordinary',wand:'ash',trait:'mind'}),'welcome');for(const k of all){if(k==='light')continue;p=move(p,studyPlace(k));expect(studyBlocked(p,k)).toMatch(/Wymaga|(drugiego|trzeciego|czwartego|piątego|szóstego|siódmego) roku|nie jest dostępne/);expect(act(p,'spell:'+k)).toBe(p)}});
- it('nauka czaru jest jednorazowa, a każde ćwiczenia kosztują porę dnia',()=>{const p=makeBuild('none',4);p.location='classroom';const s=p.school=emptySchool();s.subjects.charms={knowledge:60,practice:60,lessons:3,studies:0,drills:0};s.subjects.charms.knowledge=60;p.spells.levitate=40;p.time=5*WEEK;let q=p;for(let i=0;i<RULES.accio.sessions;i++){const n=act({...q,mana:20},'spell:accio');expect(n.time).toBe(q.time+1);expect(n.spells.accio).toBeUndefined();if(i<RULES.accio.sessions-1)expect(act(n,'spell:accio')).toBe(n);q=i<RULES.accio.sessions-1?{...n,time:n.time+DAY}:n}q=act(q,'spell:accio');expect(q.spells.accio).toBe(0);expect(act(q,'spell:accio')).toBe(q)});
+ it('nauka czaru jest jednorazowa, a każde ćwiczenia kosztują porę dnia',()=>{const p=makeBuild('none',4);p.location='classroom';const s=p.school=emptySchool();s.subjects.charms={knowledge:60,practice:60,lessons:3,studies:0,drills:0};s.subjects.charms.knowledge=60;p.spells.levitate=40;p.time=5*WEEK;let q=p;for(let i=0;i<RULES.accio.sessions;i++){const n=castSpell({...q,mana:20},'accio');expect(n.time).toBe(q.time+1);expect(n.spells.accio).toBeUndefined();if(i<RULES.accio.sessions-1)expect(act(n,'spell:accio')).toBe(n);q=i<RULES.accio.sessions-1?{...n,time:n.time+DAY}:n}q=castSpell(q,'accio');expect(q.spells.accio).toBe(0);expect(act(q,'spell:accio')).toBe(q)});
  it('interakcje: woda i mróz, mróz i Reducto, ogień i woda',()=>{
   const wet=after(ready('cato',big),'aguamenti');expect(wet.combat!.foe!.wet).toBeGreaterThan(0);const ice=after(wet,'glacius');expect(ice.combat!.foe!.root).toBeGreaterThan(0);expect(after(ready('cato',big),'glacius').combat!.foe!.root).toBeUndefined();
   const hit=(p:Player,k:BattleAction)=>p.combat!.hp-battle({...p,mana:40},k).combat!.hp;ice.combat!.intent='strike';const plain=structuredClone(ice);plain.combat!.foe={};expect(hit(ice,'reducto')).toBe(hit(plain,'reducto')+5);
@@ -87,7 +88,10 @@ describe('0.4 spotkania',()=>{
 describe('0.4 symulacje balansu',()=>{
  /** Rywale turnieju siódmego roku są dla kogoś, kto ma za sobą sześć lat nauki. Sprawdza ich year7.test.ts. */
  const SEVENTH:readonly EnemyId[]=['tonks','bill','moody','mirror'];
- it('każda specjalizacja radzi sobie z każdym zwykłym przeciwnikiem',()=>{for(const b of Object.keys(BUILDS) as (keyof typeof BUILDS)[])for(const e of ENEMY_IDS.filter(x=>ENEMIES[x].tier<3&&!SEVENTH.includes(x))){const r=series(b,e,thinking,8);expect(r.stalled,b+' '+e).toBe(0);expect(r.win,b+' '+e).toBeGreaterThanOrEqual(.6)}},30_000);
+ /** Z tymi rywalami walczy się dopiero od czwartego roku, więc postać dostaje punkty cech z dwunastu dalszych poziomów, rozdane po równo, i sześć zaklęć z dwóch pierwszych lat. */
+ const LATE:readonly EnemyId[]=['ron','luna','neville','lupin','percy','malfoy','mcgonagall','flitwick','hagrid','sprout','snape','dumbledore'];
+ const grown=(b:keyof typeof BUILDS,e:EnemyId)=>{let win=0,stalled=0;for(let i=0;i<8;i++){const p=makeBuild(b,i);p.level=17;for(const k of Object.keys(p.attrs) as (keyof typeof p.attrs)[])p.attrs[k]+=4;for(const k of ['reducto','diffindo','glacius','aguamenti','depulso','impede'] as const)p.spells[k]=60;p.hp=maxHP(p);p.mana=maxMana(p);const r=fight(p,e,thinking);win+=+r.win/8;stalled+=+r.stalled}return {win,stalled}};
+ it('każda specjalizacja radzi sobie z każdym zwykłym przeciwnikiem',()=>{const bad:string[]=[];for(const b of Object.keys(BUILDS) as (keyof typeof BUILDS)[])for(const e of ENEMY_IDS.filter(x=>ENEMIES[x].tier<3&&!SEVENTH.includes(x))){const r=LATE.includes(e)?grown(b,e):series(b,e,thinking,8);expect(r.stalled,b+' '+e).toBe(0);bad.push(...(r.win<.6?[b+' '+e+' '+r.win]:[]))}expect(bad).toEqual([])},30_000);
  it('powtarzanie jednego czaru nie pokonuje wszystkich',()=>{for(const k of ['spark','flame','reducto','levitate','veil','silence','petrify'] as SpellId[]){const b=k==='levitate'?'transmuter':k==='veil'?'dark':'duelist',list=ENEMY_IDS.filter(e=>k!=='veil'||ENEMIES[e].tier>1);const beaten=list.filter(e=>series(b,e,spam(k),6).win>.5);expect(beaten.length,k).toBeLessThan(list.length-1)}});
  it('nowicjusz z każdego domu może wygrać pierwszy pojedynek',()=>{for(const h of Object.keys(HOUSES) as House[]){let p=move(createPlayer({name:'N',portrait:0,house:h,origin:'ordinary',wand:'ash',trait:'power'}),'court');p=startCombat(p,'duel');while(p.combat)p=battle(p,thinking(p));expect(p.location).toBe('court')}});
 });

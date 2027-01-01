@@ -18,7 +18,7 @@
      "id": "s1",
      "location": "dungeon",
      "title": "Papier z herbem, który nie istnieje",
-     "text": "Draco siedzi na schodach do lochu i trzyma list, nie rozwijając go. „Przyjedzie w niedzielę. Na herbatę. Pyta, ile mamy krzeseł”. Śmieje się krótko i nieładnie. „Ojciec chodzi po domu i przestawia porcelanę. Matka szyje. Ona szyje, kiedy się boi”. Podaje Ci list. „Mam odpisać ja. Napisał: »Niech odpowie syn«. Rozumiesz? On mnie zauważył”.",
+     "text": "Draco siedzi na schodach do lochu i trzyma list dwoma palcami. „Przyjedzie w niedzielę na herbatę”, mówi. „Pyta, ile mamy krzeseł. Brzmi uprzejmie, prawda? Kiedy pytał tak ostatnio, jednego gościa nikt już potem nie widział”. Podaje Ci kartkę. „Ojciec przestawia porcelanę. Matka szyje, a ona szyje tylko wtedy, kiedy się boi. I jeszcze to: »Niech odpowie syn«. Nie ojciec. Ja”. Odchrząkuje. „Czuję się wyróżniony”.",
      "variants": [
       {
        "when": {
@@ -27,14 +27,14 @@
          "ending": "leash"
         }
        },
-       "text": "Draco siedzi na schodach do lochu. Na kolanach trzyma dwa papiery. „Ten jest od niego”, mówi i unosi pierwszy. „Przyjedzie w niedzielę, na herbatę, i pyta, komu teraz służymy. A ten”, unosi drugi, „jest Twój”. To kopia dokumentu z zeszłego roku. „Nie wiem, co mu odpowiedzieć. Technicznie rzecz biorąc, służymy Tobie”. Patrzy Ci w oczy. Pierwszy raz od czerwca."
+       "text": "Draco siedzi na schodach do lochu. Na kolanach ma dwa papiery. „Ten jest od niego”, mówi i unosi pierwszy. „W niedzielę przyjedzie na herbatę i pyta, komu moja rodzina teraz służy”. Unosi drugi, kopię dokumentu, który trzymasz od roku. „Dobre pytanie. Formalnie Tobie. Mam to napisać? Ucieszy się, on lubi ludzi, którzy biorą sobie Malfoyów na smycz”. Patrzy Ci w oczy pierwszy raz od czerwca."
       }
      ],
      "choices": [
       {
        "title": "„Co chcesz mu napisać?”",
        "desc": "Nie: co powinieneś",
-       "result": "„Żeby się wypchał”, odpowiada natychmiast i zakrywa usta dłonią. Echo niesie to po całym lochu: „wypchał, wypchał, wypchał”. Zza drzwi Sali Eliksirów dobiega dźwięk, który u kogoś innego byłby parsknięciem.",
+       "result": "„Żeby się wypchał”, odpowiada Draco natychmiast i zasłania usta. Echo powtarza to jeszcze dwa piętra niżej. Czekacie. Nic się nie wali. „No dobrze”, mówi i jest blady, ale siedzi prościej. „To była wersja robocza. Teraz trzeba znaleźć taką, po której mój ojciec dożyje poniedziałku”.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -46,8 +46,8 @@
       {
        "title": "Podrzyj papier, na którym go trzymasz",
        "desc": "Jeśli jakiś jest",
-       "result": "Drzesz na pół, potem na cztery, potem na strzępy, których nie da się już skleić. Draco patrzy, jak spadają na schody. Długo nic nie mówi. „Dlaczego teraz?”, pyta w końcu. „Bo to było nie w porządku”, odpowiadasz. „Wtedy też”.",
-       "next": "s2",
+       "result": "Drzesz papier na pół, potem na ćwiartki i dalej, aż nie da się go skleić. Draco patrzy na strzępy na stopniach. „Dlaczego dopiero teraz?”, pyta. Mówisz, że wtedy też to było złe. „Tak”, przyznaje. „Było”. Zbiera strzępki do kieszeni, wszystkie. „Pokażę matce. Inaczej nie uwierzy”.",
+       "next": "s-later",
        "need": {
         "quest": {
          "id": "ch10",
@@ -66,14 +66,99 @@
       },
       {
        "title": "Przeczytaj list i znajdź w nim strach",
-       "desc": "On też się czegoś boi",
-       "result": "Trzy razy pyta o krzesła. Raz o to, kto będzie siedział obok kogo. „On nigdy nie był na herbacie”, rozumiesz. „Nie wie, jak się to robi”. Draco otwiera usta. „To jest”, mówi powoli, „najbardziej przerażająca i najsmutniejsza rzecz, jaką słyszałem”.",
+       "desc": "Każdy list coś zdradza",
+       "result": "O krzesła pyta trzy razy, a raz o to, kto usiądzie obok kogo. „On nie wie, jak się to robi”, mówisz. „Boi się, że popełni błąd przy stole”. Draco czyta list jeszcze raz. „Mój ojciec też się tego boi”, odzywa się w końcu. „Całe życie. Ludzie ginęli, bo dwóch dorosłych mężczyzn bało się wyjść na prostaków?”",
        "next": "s2",
        "effects": {
         "moral": {
          "ambition": 1
         },
         "points": 1
+       }
+      },
+      {
+       "title": "„To przeze mnie. Teraz odpowiadam”",
+       "desc": "Jedna sprawa między Wami, do końca",
+       "result": "Draco składa list na pół. „Akurat dzisiaj”, mówi. Słucha jednak, i to do ostatniego zdania. „Ojciec przeprosił mnie raz, przez skrzata”, odzywa się. „Nie wiem, co się robi z takimi osobistymi”. Chowa list. „Napiszę Mu, że w tym miesiącu nie przyjmujemy. Potem zobaczymy, czy jeszcze tu będziesz”.",
+       "next": "s-later",
+       "need": {
+        "hurt": "draco",
+        "any": [
+         {
+          "quest": {
+           "id": "ch10",
+           "ending": "name"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch10",
+           "ending": "own"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch10",
+           "ending": "stitch"
+          }
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-later",
+     "location": "dungeon",
+     "title": "Herbata przełożona o miesiąc",
+     "monthFrom": 3,
+     "wait": 7,
+     "text": "Voldemort odpisał jednym zdaniem: poczeka do następnej niedzieli po pełni. Draco nosi ten list w kieszeni od czterech tygodni. „Był u nas ktoś od Niego”, mówi. „Pytał, czy to prawda, że mam w zamku przyjaciół. Matka powiedziała, że nie wie”. Siada na trzecim stopniu od góry. „Chciałbym móc na to pytanie odpowiedzieć. Przy świadkach. Tylko że każdy, kto stanie wtedy obok mnie, trafi na tę samą listę co my”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-y7-draco-free"
+        ]
+       },
+       "text": "Voldemort odpisał jednym zdaniem: poczeka do następnej niedzieli po pełni. „Matka skleiła Twój papier”, mówi Draco. „Zajęło jej to trzy noce. Chciała sprawdzić, czy to na pewno ten. Potem spaliła go jeszcze raz, sama”. Siada na trzecim stopniu od góry. „Pytają mnie, czy mam w zamku przyjaciół. Chciałbym móc odpowiedzieć przy świadkach. Tylko że każdy, kto stanie wtedy obok mnie, trafi na tę samą listę co my”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Podpisz się pod jego odpowiedzią",
+       "desc": "Koszt: Twoje imię na Jego liście, 4 punkty",
+       "result": "Piszesz pod nazwiskiem Malfoya swoje, tak samo dużymi literami. Draco patrzy na oba. „Ładnie to wygląda”, mówi. „To znaczy: okropnie. Zginiemy”. Zdmuchuje atrament i rusza po schodach, dwa stopnie na raz. „Chodź. Trzeba jeszcze napisać, co właściwie odpowiadamy”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-draco-came",
+         "q-y7-draco-mend"
+        ],
+        "moral": {
+         "loyalty": 2,
+         "sacrifice": 2
+        },
+        "points": -4
+       }
+      },
+      {
+       "title": "„Pomogę Ci to napisać. Bez podpisu”",
+       "desc": "Bez kosztu. Ostrożnie",
+       "result": "„Bez podpisu”, powtarza Draco. Coś w tych słowach go śmieszy. „Dostałem kiedyś pięć takich listów. Też były bardzo uprzejme”. Wstaje i otrzepuje kolana. „Chodź. Pomoc bez podpisu to nadal pomoc. Jestem Malfoyem, umiem to docenić”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-draco-came"
+        ],
+        "moral": {
+         "ambition": 1
+        }
        }
       }
      ]
@@ -82,16 +167,16 @@
      "id": "s2",
      "location": "dorm",
      "title": "Siedem wersji",
-     "text": "Do północy powstaje siedem odpowiedzi. Uprzejma. Bardzo uprzejma. Jedna w całości po łacinie. Jedna, którą Fred uznał za zbyt odważną, i to dało wszystkim do myślenia. Draco trzyma pióro nad ósmą kartką. „Malfoyowie nigdy nie odmówili”, mówi. „Nikomu ważnemu. Zawsze znajdowaliśmy sformułowanie”. Kapie mu atrament.",
+     "text": "Do północy jest siedem wersji. Uprzejma, bardzo uprzejma i jedna po łacinie. Draco siedzi nad ósmą kartką i nie pisze. „W naszym domu wisi trzydzieści portretów”, mówi. „Przejrzałem wszystkie listy, jakie ci ludzie zostawili. Szukałem, czy ktoś kiedyś odmówił komuś ważnemu. Znalazłem »z żalem zawiadamiam«, »w innych okolicznościach«, »rozważymy«”. Z pióra kapie atrament. „Ani jednego »nie«. Nawet nie wiem, jakie zostawić marginesy”.",
      "choices": [
       {
        "title": "„Napisz: nie”",
        "desc": "Jedno słowo też jest zdaniem",
-       "result": "Pisze. Trzy litery zajmują mu kwadrans. Potem podpisuje, całym imieniem i całym nazwiskiem, bez skrótów i bez zawijasów. „Dziwne”, mówi. „Myślałem, że będzie dłuższe”. Ręka mu się trzęsie dopiero potem.",
+       "result": "Trzy litery zajmują mu kwadrans. Podpisuje się imieniem i nazwiskiem, bez zawijasów. „Krótkie”, mówi. „Myślałem, że będzie wyglądało inaczej”. Przywiązuje list do nogi sowy, zanim ktokolwiek zdąży go zatrzymać. Dopiero kiedy sowa znika za wieżą, siada na podłodze i nie może opanować drżenia rąk.",
        "next": "s3",
        "effects": {
         "flags": [
-         "q-y7-draco-ally"
+         "q-y7-draco-came"
         ],
         "moral": {
          "honesty": 2
@@ -102,11 +187,11 @@
       {
        "title": "„Napisz: zapraszamy. I przygotujmy się”",
        "desc": "Pułapka z herbatą",
-       "result": "Draco podnosi głowę i w oczach ma coś, czego nie było tam od dawna: zabawę. „Trzynaście krzeseł”, mówi. „Wszystkie z własnym zdaniem. Ciotka pomoże z krzesłami”. Do rana ma plan na cztery strony.",
+       "result": "Draco podnosi głowę. „Zaprosić go”, powtarza. „Żeby wszedł tam, gdzie wszystko jest nasze: drzwi, schody, krzesła”. Sięga po czystą kartkę i zaczyna rysować salon. „Ciotka robi coś z krzesłami. Nie pytaj co. Raz nie chciały puścić ojca przez godzinę”. Do rana plan ma cztery strony i trasę ucieczki dla matki.",
        "next": "s3-tea",
        "effects": {
         "flags": [
-         "q-y7-draco-ally"
+         "q-y7-draco-came"
         ],
         "moral": {
          "ambition": 2
@@ -116,12 +201,32 @@
       {
        "title": "„Napisz, że rozważycie”",
        "desc": "Ostrożnie. Po malfoyowsku",
-       "result": "„Rozważymy”, powtarza Draco i pisze to piękną, bezosobową kursywą. Wygląda dokładnie jak listy jego ojca. Obaj to zauważacie. To znaczy: on i portret nad kominkiem. „Doskonale”, mówi portret. Draco krzywi się.",
+       "result": "„Rozważymy”, mówi Draco i pisze to równą, bezosobową kursywą. Potem długo ogląda kartkę. „To jest pismo mojego ojca”, stwierdza. „Nie podobne. To samo”. Zakleja kopertę. „Przynajmniej nikt nie zginie w ten weekend”, dodaje i nie wygląda na uspokojonego.",
        "next": "s3",
        "effects": {
         "moral": {
          "law": 1,
          "power": 1
+        }
+       }
+      },
+      {
+       "title": "Przeczytaj zapowiedź jak umowę",
+       "desc": "On też zostawia drobny druk",
+       "result": "Trzymasz list nad świecą, aż wychodzi drugi atrament: „Gość wchodzi na zaproszenie domu”. Nie pana domu. Domu. Draco czyta to i powoli się prostuje. „Dom to też Neville, który raz tu nocował”, mówi. „I skrzaty. I ciotka”. Zaczynacie rysować salon od drzwi.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3-tea",
+       "effects": {
+        "flags": [
+         "q-y7-draco-came"
+        ],
+        "moral": {
+         "ambition": 1,
+         "honesty": 1
         }
        }
       }
@@ -131,12 +236,12 @@
      "id": "s3",
      "location": "village",
      "title": "Niedziela",
-     "text": "W niedzielę o piątej stoicie pod oknem dworu Malfoyów, w krzakach róż, które mają kolce i opinię. W salonie palą się świece. Lucjusz stoi, Narcyza siedzi i szyje. O piątej dzwoni dzwonek. Nikt nie wstaje. Dzwonek dzwoni drugi raz. „Teraz się okaże”, szepcze Draco, „co znaczy moje nazwisko”.",
+     "text": "W niedzielę o piątej kucacie w różach pod oknem dworu Malfoyów. W salonie palą się świece. Lucjusz stoi przy kominku, Narcyza szyje i co chwilę kłuje się w palec. O piątej odzywa się dzwonek. Nikt nie idzie do drzwi. Dzwonek odzywa się drugi raz, tak samo krótko. „Jeżeli ojciec otworzy, to koniec”, szepcze Draco. „Będziemy mieć go w domu już zawsze”. Lucjusz robi krok w stronę holu.",
      "choices": [
       {
        "title": "Wejdź z nim frontowymi drzwiami",
        "desc": "Nie z krzaków",
-       "result": "Wchodzicie, podrapani i z liśćmi we włosach. Draco siada u szczytu stołu. „Nie ma nas w domu”, mówi głośno do drzwi. Po tamtej stronie jest cisza, długa i zdumiona. Potem oddalające się kroki. Bose. Lucjusz opada na krzesło.",
+       "result": "Wpadacie do holu podrapani, z liśćmi we włosach. Draco staje między ojcem a drzwiami. „Nie ma nas w domu”, mówi głośno. Po drugiej stronie nikt się nie odzywa. Klamka porusza się o centymetr, a potem wraca na miejsce. Słychać kroki, bose, coraz dalej. Lucjusz siada na schodach w smokingu i zasłania twarz.",
        "next": "end:door",
        "effects": {
         "moral": {
@@ -148,7 +253,7 @@
       {
        "title": "Podpowiedz: „Zgaś światło”",
        "desc": "Najstarsza metoda na gości",
-       "result": "Draco rzuca czar przez okno i cały dwór robi się czarny. Rodzina Malfoyów siedzi po ciemku na podłodze pod stołem, w jedwabiach, i trzyma się za ręce. Dzwonek dzwoni jeszcze raz. Ktoś chichocze. To Lucjusz.",
+       "result": "Draco gasi świece jednym czarem przez okno. W ciemności Narcyza łapie męża za rękaw i ściąga go na podłogę, za stół. Dzwonek odzywa się trzeci raz. Siedzą tam we troje, w jedwabiach, nie oddychając, i Narcyza trzyma dłoń na ustach Lucjusza. Po kwadransie na podjeździe nie ma już nikogo.",
        "next": "end:dark",
        "effects": {
         "moral": {
@@ -160,7 +265,7 @@
       {
        "title": "Zostań w krzakach i osłaniaj odwrót",
        "desc": "Ktoś musi patrzeć na drogę",
-       "result": "Widzisz go: wysoki, bosy, stoi przed drzwiami z pudełkiem ciastek. Nikt mu nie otwiera. Po długiej chwili stawia pudełko na schodach, równiutko, i odchodzi. Tego widoku nie zapomnisz. I nigdy nie wiesz, co z nim zrobić.",
+       "result": "Stoi przed drzwiami bosy, z pudełkiem ciastek pod pachą. Nikt nie otwiera. Czeka dłużej, niż czekałby ktoś, komu wszystko jedno. Potem stawia pudełko na progu, równo z krawędzią, i odchodzi. Róże, obok których przechodzi, rano są czarne aż do korzeni.",
        "next": "end:roses",
        "effects": {
         "moral": {
@@ -174,12 +279,12 @@
      "id": "s3-tea",
      "location": "village",
      "title": "Trzynaście krzeseł",
-     "text": "W niedzielę o piątej dwór Malfoyów pachnie cytryną. Trzynaście krzeseł stoi wokół stołu i każde ma swoje zdanie. Ciotka przywiozła je łódką. Dzwonek. Wchodzi, bosy, i rozgląda się z uprzejmym zainteresowaniem. „Proszę spocząć”, mówi Draco. Pierwsze krzesło odsuwa się od niego. Drugie też. Trzecie fuka. Voldemort stoi pośrodku salonu i nie ma gdzie usiąść. Zapada cisza, jakiej ten dom nie znał.",
+     "text": "W niedzielę o piątej trzynaście krzeseł stoi wokół stołu w salonie Malfoyów. Voldemort wchodzi bosy i rozgląda się z uprzejmym zainteresowaniem. „Młody Malfoy”, mówi. „Podobno umiesz już odpowiadać”. „Proszę spocząć”, odpowiada Draco. Głos mu nie drży, drży tylko łyżeczka. Pierwsze krzesło odsuwa się od gościa. Potem drugie. Voldemort patrzy na nie i w całym domu robi się tak zimno, że pęka szyba w kredensie. Narcyza kładzie dłoń na ramieniu syna.",
      "choices": [
       {
        "title": "„Widocznie zajęte”, powiedz uprzejmie",
        "desc": "I podaj Draconowi cukier",
-       "result": "Lucjusz wydaje dźwięk, jakby się zakrztusił. Voldemort patrzy na cukiernicę, na Ciebie, na trzynaście krzeseł. „W czerwcu”, mówi, „przyniosę własne”. Wychodzi. Dopiero kiedy zamykają się drzwi, Narcyza zaczyna się śmiać i nie umie przestać.",
+       "result": "„Widocznie zajęte”, mówisz i podajesz Draconowi cukier. Lucjusz przestaje oddychać. Voldemort przygląda się po kolei Wam wszystkim, jak ktoś, kto zapamiętuje układ pokoju. „W czerwcu przyniosę własne”, mówi. Wychodzi, nie zamykając drzwi. Narcyza zaczyna się śmiać i potrzebuje godziny, żeby przestać.",
        "next": "end:door",
        "effects": {
         "moral": {
@@ -191,7 +296,7 @@
       {
        "title": "Zaproponuj mu to najmniejsze, przy oknie",
        "desc": "Jednak ktoś powinien",
-       "result": "Najmniejsze krzesło drży, ale zostaje. Voldemort patrzy na nie dłużej niż na wszystko inne. Przez chwilę wydaje się, że usiądzie. „Nie”, mówi, sam do siebie. Zostawia na nim pudełko ciastek i znika. Nikt nie wie, co powiedzieć.",
+       "result": "Najmniejsze krzesło drży, ale zostaje na miejscu. Voldemort patrzy na nie dłużej, niż wypada. Ma w ręku pudełko ciastek z londyńskiej cukierni i chyba dopiero teraz sobie o nim przypomina. „Nie”, mówi, nie wiadomo do kogo. Zostawia pudełko na siedzeniu i znika. Nikt przy stole nie sięga po cukier.",
        "next": "end:roses",
        "effects": {
         "moral": {
@@ -206,7 +311,7 @@
     {
      "id": "door",
      "title": "Nie ma nas w domu",
-     "text": "Od niedzieli w zegarze Malfoyów, który od pokoleń grał hymn rodowy, coś się przestawiło. Teraz o piątej wygrywa bardzo krótką melodię. Trzy nuty. Draco twierdzi, że to brzmi jak „nie ma nas”.",
+     "text": "Draco przyjeżdża w poniedziałek na pierwszą lekcję i siada na swoim miejscu. „Żyją”, mówi, zanim zdążysz zapytać. Ojciec przestał przestawiać porcelanę. Matka skończyła szyć. Uszyła chorągiewkę na dach, białą, bez herbu. „Żeby było widać, że ktoś jest w domu”, tłumaczy Draco. „Dla właściwych gości”.",
      "effects": {
       "points": 1,
       "rel": {
@@ -219,7 +324,7 @@
     {
      "id": "dark",
      "title": "Pod stołem",
-     "text": "Narcyza mówi potem, że nie siedziała pod stołem od czwartego roku życia i że to był błąd. Zostawili tam poduszki. Na wszelki wypadek. Albo na poniedziałki.",
+     "text": "Narcyza napisała potem do syna, że nie siedziała pod stołem od czwartego roku życia i że trzymali się wtedy za ręce pierwszy raz od lat. Zostawili tam poduszki. Draco czyta Ci ten list dwa razy. „Ojciec przytrzymał jej głowę”, mówi. „Żeby się nie uderzyła o kant. Odruchowo”.",
      "effects": {
       "points": 1,
       "rel": {
@@ -232,7 +337,7 @@
     {
      "id": "roses",
      "title": "Pudełko ciastek",
-     "text": "Ciastka były zwyczajne, maślane, z cukierni w Londynie. Lucjusz spalił je w kominku. Draco zachował wstążkę. „Żeby pamiętać”, mówi, „że ktoś go kiedyś nauczył, że się przynosi”.",
+     "text": "Ciastka były maślane, z niedrogiej cukierni. Lucjusz spalił je w kominku razem z pudełkiem. Draco zachował wstążkę. „Ktoś go kiedyś nauczył, że do ludzi przychodzi się z czymś”, mówi. „I to niczego nie zmienia. Zastanawiam się tylko, w którym miejscu przestał słuchać”.",
      "effects": {
       "points": 1,
       "rel": {
@@ -243,7 +348,7 @@
      }
     }
    ],
-   "notes": "q-y7-draco-ally: sojusznik w finale (src/legacy.ts). q-y7-draco-free: dokument na Malfoyów podarty."
+   "notes": "q-y7-draco-came: sojusznik w finale (src/legacy.ts). q-y7-draco-free: dokument na Malfoyów podarty. q-y7-draco-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-lupin",
@@ -262,16 +367,16 @@
      "id": "s1",
      "location": "library",
      "title": "Na wypadek, gdyby",
-     "text": "Lupin układa na biurku rzeczy w równy rząd: klucz, okulary, tabliczkę czekolady. „Idę dziś do lasu porozmawiać z ludźmi, którym nikt nigdy nie dał ławki”, mówi. „Oni słuchają Voldemorta, bo jako pierwszy powiedział im »dzień dobry«. Chciałbym powiedzieć drugi”. Przesuwa czekoladę w Twoją stronę. „Gdybym nie wrócił, proszę zjeść i nie szukać”.",
+     "text": "Lupin wykłada na biurko klucz, okulary i tabliczkę czekolady. „W lesie obozuje szesnaście osób takich jak ja”, mówi. „Voldemort obiecał im domy. Ja im niczego nie obiecywałem i do dziś nie wiem, czemu nie przyszło mi to do głowy wcześniej”. Przesuwa czekoladę na Twoją stronę blatu. „Jutro pełnia. Dziś jeszcze da się rozmawiać, choć nikt nie będzie w dobrym humorze. Gdybym nie wrócił do rana, proszę zawiadomić Minerwę. I nie szukać”.",
      "choices": [
       {
        "title": "„Idę z panem”",
        "desc": "Czekoladę zjemy tam",
-       "result": "„Nie wolno mi się zgodzić”, mówi Lupin. Czekasz. „Nie wolno mi też kłamać, że nie mam ochoty”, dodaje i podaje Ci swój drugi szalik. Jest w łaty, jak wszystko, co należy do niego. I grzeje jak piec.",
+       "result": "„Nie mogę się na to zgodzić”, mówi Lupin. Stoi przy drzwiach jeszcze chwilę z ręką na klamce. „I nie powiem, że wolałbym iść bez nikogo, bo to nieprawda”. Zdejmuje z wieszaka drugi szalik, połatany w czterech miejscach, i podaje Ci go. „Trzymaj się po nawietrznej. Mówię serio”.",
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-lupin-ally"
+         "q-y7-lupin-came"
         ],
         "moral": {
          "loyalty": 2
@@ -282,11 +387,11 @@
       {
        "title": "„Zanim pan pójdzie, muszę coś powiedzieć”",
        "desc": "Prawda, na którą czeka",
-       "result": "Mówisz o krypcie, o tym, co Głos Ci obiecał i co było dalej. Wszystko, nawet to, co mu się nie spodoba. Lupin słucha, a w kominku dogasa. „Czekałem na to siedem lat”, mówi. „Warto było. Weź szalik. Idziemy”.",
+       "result": "Mówisz o krypcie, o tym, co Głos obiecywał, i o tym, co potem naprawdę się stało. Także to, co wychodzi najgorzej. Lupin słucha z czapką w rękach. „Domyślałem się części”, mówi. „Nie pytałem, bo bałem się, że skłamiesz, a wtedy trudniej wrócić do rozmowy”. Podaje Ci szalik. „Chodź. Po drodze opowiem Ci, co ja ukrywałem”.",
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-lupin-ally"
+         "q-y7-lupin-came"
         ],
         "moral": {
          "honesty": 3
@@ -304,6 +409,61 @@
          "law": 1
         }
        }
+      },
+      {
+       "title": "„Najpierw prawda. Spóźniona o parę lat”",
+       "desc": "Wszystko, na co czekał z herbatą",
+       "result": "Lupin siada. Mówisz o schodach, o drzwiach i o wszystkim, co miało zostać tajemnicą. Czekolada topi się na biurku. „Wiedziałem o połowie”, przyznaje. „Druga połowa jest gorsza i cieszę się, że ją znam”. Wstaje ciężko. „Dziś pójdę sam. Potrzebuję tej drogi. Proszę zapytać mnie znowu za miesiąc”.",
+       "next": "s-later",
+       "need": {
+        "hurt": "lupin"
+       },
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-later",
+     "location": "forest",
+     "title": "Druga pełnia",
+     "monthFrom": 4,
+     "wait": 7,
+     "text": "Lupin wrócił z pierwszej wyprawy z niczym, tylko z odmrożonym uchem. Teraz idziecie razem i za sosnami widać już ogień. Przystaje. „Zapytają, kto Cię przysłał”, mówi. „I dlaczego mieliby wierzyć komuś z zamku. Ja im na to nie odpowiem. Nie byłoby to uczciwe wobec żadnej strony”. Kobieta z siwym warkoczem wstaje od ogniska. Szesnaście osób patrzy na Ciebie i nikt się nie uśmiecha.",
+     "choices": [
+      {
+       "title": "Opowiedz obcym, komu nie mówi się prawdy",
+       "desc": "Koszt: ich szacunek na start, 4 punkty",
+       "result": "Mówisz im to samo, co jemu miesiąc wcześniej. Ktoś gwiżdże. Kobieta z warkoczem mruży oczy. „Pierwszy raz ktoś z zamku zaczyna od tego, co zepsuł”, mówi i przesuwa się na kłodzie. Lupin siada obok Ciebie i podaje Ci połowę swojego koca.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-y7-lupin-came",
+         "q-y7-lupin-mend"
+        ],
+        "moral": {
+         "honesty": 3,
+         "sacrifice": 1
+        },
+        "points": -4
+       }
+      },
+      {
+       "title": "„Przychodzę z profesorem Lupinem”",
+       "desc": "Bez kosztu. Też prawda",
+       "result": "„To widzimy”, mówi kobieta i wraca do ognia. Miejsca na kłodzie nie ma, więc stoisz. Lupin mówi za Was dwoje i robi to dobrze. Raz, kiedy szuka słowa, zerka w Twoją stronę i sam sobie to słowo znajduje.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-y7-lupin-came"
+        ],
+        "moral": {
+         "law": 1
+        }
+       }
       }
      ]
     },
@@ -311,12 +471,12 @@
      "id": "s2",
      "location": "forest",
      "title": "Ognisko bez ławki",
-     "text": "Na polanie siedzi szesnaście osób wokół ognia. Wszystkie wstają. „To nauczyciel”, mówi ktoś pogardliwie. „I dziecko”, dodaje ktoś inny. Kobieta z siwym warkoczem unosi rękę i robi się cicho. „On obiecał nam domy”, mówi. „Prawdziwe, z drzwiami. Co obiecuje Hogwart?” Lupin otwiera usta. Widać, że przygotował przemowę. Widać też, że nagle wydaje mu się głupia.",
+     "text": "Na polanie przy ogniu siedzi szesnaście osób. Wstają, kiedy wychodzicie spomiędzy drzew. „Nauczyciel”, mówi ktoś i spluwa. „I przyprowadził dziecko, żebyśmy byli grzeczni”. Kobieta z siwym warkoczem ucisza ich ręką. „Trzy razy prosiłam w Hogsmeade o pracę”, mówi do Lupina. „Raz wezwali aurorów. On obiecał nam domy z drzwiami. Co pan ma?” Lupin wyjmuje z kieszeni kartkę z przemową, patrzy na nią i chowa z powrotem.",
      "choices": [
       {
        "title": "Wyjmij czekoladę i podziel na osiemnaście",
        "desc": "Nikt nie obiecuje, wszyscy jedzą",
-       "result": "Kostki wychodzą krzywe. Kobieta z warkoczem ogląda swoją z dwóch stron, zanim ją zje. „Dobra”, przyznaje. Szesnaście osób siada. Dla Was dwojga trochę się przesuwają. Lupin patrzy na to miejsce na kłodzie i długo nie może usiąść.",
+       "result": "Kostki wychodzą krzywe. Pierwszy bierze najmłodszy chłopak i chowa połowę do kieszeni, bo tak się nauczył. Kobieta z warkoczem ogląda swoją długo. „Tu nie ma nic w środku?”, pyta. Lupin zjada kawałek, żeby zobaczyła. Siadają po kolei. Dla Was dwojga robią na kłodzie miejsce, niewiele, ale tyle wystarcza.",
        "next": "s3",
        "effects": {
         "moral": {
@@ -328,7 +488,7 @@
       {
        "title": "Postaw dach. Tu i teraz",
        "desc": "Erecto, duży i porządny",
-       "result": "Namiot rozkłada się od sosny do sosny, z prawdziwymi drzwiami. Młody chłopak otwiera je i zamyka. I otwiera. I zamyka. „On mówił: »kiedyś«”, mruczy kobieta z warkoczem. Patrzy, jak chłopak robi to jeszcze raz. „A to jest: »dziś«”.",
+       "result": "Namiot rozkłada się od sosny do sosny. Ma prawdziwe drzwi. Chłopak otwiera je, zamyka od środka i przez chwilę nikt go nie widzi. „Zamyka się!”, woła. Kobieta z warkoczem nie odrywa wzroku od klamki. „On mówił, że dostaniemy je po wszystkim”, odzywa się. „Zawsze po wszystkim”.",
        "next": "s3",
        "spell": "erecto",
        "effects": {
@@ -341,11 +501,27 @@
       {
        "title": "„Nic nie obiecuje. Dlatego nie kłamie”",
        "desc": "Szczerze aż do nieuprzejmości",
-       "result": "Ktoś warczy. Kobieta z warkoczem śmieje się, krótko, jakby jej się wymknęło. „Dawno nikt nas nie zniechęcał”, mówi. „Tamten tylko zachęca. Aż zęby bolą”. Dorzuca do ognia. „Siadajcie. Mówcie, czego nie macie”.",
+       "result": "Ktoś warczy. Kobieta z warkoczem unosi brew. „No proszę”, mówi. „Tamten przysyłał nam ulotki”. Dorzuca do ognia i wskazuje kłodę. „Siadajcie. Skoro nic nie macie, to nie musimy się spieszyć z dziękowaniem”. Lupin siada na samym brzegu i zaczyna od tego, że powinien był przyjść dziesięć lat temu.",
        "next": "s3",
        "effects": {
         "moral": {
          "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, kto tu jest ranny",
+       "desc": "Zanim ktokolwiek powie coś o wojnie",
+       "result": "Nikt się nie odzywa. Potem najmłodszy chłopak podwija nogawkę. Klękasz w błocie, a za nim ustawia się druga osoba i trzecia. Kobieta z warkoczem patrzy na Twoje ręce. „Tamten też miał uzdrowicieli”, mówi. „Kazał im najpierw zapytać, po czyjej jesteśmy stronie”.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
         }
        }
       }
@@ -355,7 +531,7 @@
      "id": "s2-trees",
      "location": "forest",
      "title": "Zza sosny",
-     "text": "Zza sosny widać polanę, ogień i szesnaście osób, które wstają na widok Lupina. Nikt nie podaje mu ręki. Kobieta z siwym warkoczem pyta o coś ostro, a on odpowiada cicho i coraz krócej. Robi się wokół niego ciasno. Ma plecy przygarbione jak ktoś, kto z góry wie, jak to się skończy. Nagle ogląda się, prosto na Twoją sosnę. Nie woła. Tylko patrzy.",
+     "text": "Zza sosny widać polanę, ogień i szesnaście osób, które wstają na widok Lupina. Nikt nie podaje mu ręki. Kobieta z siwym warkoczem pyta o coś ostro, a on odpowiada cicho i coraz krócej. Robi się wokół niego ciasno. Garbi się coraz bardziej, jakby już słyszał odpowiedź. Nagle ogląda się, prosto na Twoją sosnę. Nie woła. Tylko patrzy.",
      "choices": [
       {
        "title": "Wyjdź na światło",
@@ -364,7 +540,7 @@
        "next": "s3",
        "effects": {
         "flags": [
-         "q-y7-lupin-ally"
+         "q-y7-lupin-came"
         ],
         "moral": {
          "loyalty": 2
@@ -380,7 +556,7 @@
        "spell": "patronum",
        "effects": {
         "flags": [
-         "q-y7-lupin-ally"
+         "q-y7-lupin-came"
         ],
         "moral": {
          "compassion": 1
@@ -394,12 +570,12 @@
      "id": "s3",
      "location": "forest",
      "title": "Przed świtem",
-     "text": "Księżyc zachodzi. Lupin mówi teraz normalnie, bez przygotowania: o szkole, o eliksirze, który Snape warzy co miesiąc i nigdy nie wypomina, o tym, jak się budzi i szuka butów. Szesnaście osób słucha. „I co mamy zrobić w czerwcu?”, pyta kobieta z warkoczem. „Stanąć po waszej stronie? Oni nigdy nie stanęli po naszej”.",
+     "text": "Księżyc zachodzi. Lupin mówi od godziny i przestał już dobierać słowa. O tym, jak budzi się po pełni i liczy palce. O eliksirze, który Snape warzy co miesiąc. O szkole, z której dwa razy pisali rodzice, żeby go zwolnić. Kobieta z warkoczem dokłada ostatnie polano. „Dobrze”, mówi. „Wierzę panu. I co z tego? W czerwcu ktoś będzie strzelał. Kiedy strzelali do nas, nikt z zamku nie przyszedł”.",
      "choices": [
       {
        "title": "„Nie stawajcie po żadnej. Zostańcie w domu”",
        "desc": "Namiot ma drzwi",
-       "result": "Długo nikt się nie odzywa. „Tego też nam nikt nie zaproponował”, mówi ona wreszcie. „Żeby nas nie używać”. Podaje Lupinowi rękę. O świcie idziecie przez rosę, a Lupin płacze i zupełnie mu to nie przeszkadza.",
+       "result": "Patrzą po sobie. „Tego nam nikt nie zaproponował”, mówi kobieta z warkoczem. „Każdy chciał, żebyśmy kogoś dla niego pogryźli”. Podaje Lupinowi rękę i nie puszcza od razu. Wracacie o świcie przez mokry las. „Bałem się, że poprosisz ich o pomoc”, mówi Lupin. „Ja prawie to zrobiłem”.",
        "next": "end:home",
        "effects": {
         "moral": {
@@ -411,7 +587,7 @@
       {
        "title": "„Stańcie obok niego. On stał sam”",
        "desc": "Dla Lupina, nie dla szkoły",
-       "result": "Szesnaście par oczu przenosi się na nauczyciela w połatanym płaszczu. „Jak długo?”, pyta chłopak od drzwi. „Od piątego roku życia”, odpowiada Lupin. Kobieta z warkoczem wzdycha i zarzuca mu na ramiona swój koc. To jest odpowiedź.",
+       "result": "Szesnaście par oczu przenosi się na człowieka w połatanym płaszczu. „Ile pan miał lat?”, pyta chłopak od drzwi. „Niecałe pięć”, odpowiada Lupin. Nikt nic nie mówi. Kobieta z warkoczem wstaje, zdejmuje swój koc i zarzuca mu go na plecy, trochę za mocno, jak ktoś, kto dawno tego nie robił.",
        "next": "end:pack",
        "effects": {
         "moral": {
@@ -423,7 +599,7 @@
       {
        "title": "„Przyjdźcie zobaczyć. Potem zdecydujcie”",
        "desc": "Kolacja w piątek",
-       "result": "W piątek w drzwiach Wielkiej Sali staje szesnaście osób w wymiętych ubraniach. Zapada cisza. Wtedy Tobiasz Reed pyta na cały głos, czy ktoś zechce jego pietruszkę. Chłopak od drzwi uwielbia pietruszkę.",
+       "result": "W piątek w drzwiach Wielkiej Sali staje szesnaście osób w wymiętych ubraniach. Rozmowy milkną. Dwoje uczniów odsuwa się razem z ławką. Wtedy Tobiasz Reed z pierwszego roku pyta na cały głos, czy ktoś zje za niego pietruszkę. Chłopak od drzwi zje. Od tego zaczyna się reszta wieczoru.",
        "next": "end:dinner",
        "effects": {
         "moral": {
@@ -477,7 +653,7 @@
      }
     }
    ],
-   "notes": "q-y7-lupin-ally: sojusznik w finale (src/legacy.ts)."
+   "notes": "q-y7-lupin-came: sojusznik w finale (src/legacy.ts). q-y7-lupin-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-voice",
@@ -496,7 +672,7 @@
      "id": "s1",
      "location": "crypt",
      "title": "Cztery oddechy",
-     "text": "Pukanie wraca. Raz, co cztery oddechy, tak samo jak przed laty. „Myślałem, że mamy to za sobą”, mówi Dumbledore i świeci w głąb krypty. „To nie skarga”, dodaje po chwili. „To ktoś, kto się zgłasza”. Kamień pod dłonią jest ciepły. Zamek czegoś od Ciebie chce. A może chce Ci coś dać.",
+     "text": "Pukanie wraca. Raz, co cztery oddechy, tak samo jak przed laty. „Miałem nadzieję, że tego już nie usłyszę”, mówi Dumbledore i świeci w głąb krypty. Słucha przez chwilę. „Osmund pilnował kiedyś, żeby coś stąd nie wyszło. Teraz ostrzega nas, że coś chce wejść”. Kamień pod dłonią jest ciepły i lekko drży. „Zapytaj go, proszę. Tobie odpowie szybciej niż mnie”.",
      "variants": [
       {
        "when": {
@@ -515,15 +691,15 @@
          }
         ]
        },
-       "text": "W krypcie jest tak cicho, że słychać własną krew. „Tu zawsze ktoś był”, mówi Dumbledore i świeci na puste ściany. „Pukał, szeptał, wzdychał. A od tamtej wiosny nic. Zamek oniemiał”. Nie patrzy na Twoją kieszeń, chociaż oboje wiecie, co w niej jest. „W czerwcu bardzo by nam się przydało, żeby umiał krzyknąć”."
+       "text": "W krypcie słychać tylko Wasze kroki. „Tu zawsze ktoś był”, mówi Dumbledore i świeci na puste ściany. „Pukał, szeptał, wzdychał. Od tamtej wiosny nie ma nic. W czerwcu, jeżeli ktoś otworzy bramę od środka, zamek nie będzie mógł nas obudzić”. Odwraca się do Ciebie. „Wiem, co masz przy sobie. Czekam od dawna, aż mi o tym powiesz. Dłużej czekać nie mogę”."
       }
      ],
      "choices": [
       {
        "title": "Oddaj to, co zostało zabrane",
        "desc": "Głos nie jest niczyją własnością",
-       "result": "Otwierasz dłoń. Nic nie widać, tylko powietrze drży jak nad piecem chlebowym. Potem w całym zamku, na wszystkich piętrach naraz, ktoś bierze oddech. Obrazy budzą się i pytają, która godzina. Dumbledore ociera oczy rękawem w gwiazdy.",
-       "next": "s2",
+       "result": "Otwierasz dłoń. Powietrze nad nią drży jak nad piecem chlebowym, a potem na wszystkich piętrach naraz ktoś bierze oddech. Obrazy budzą się i pytają, która godzina. Kobieta z chlebem mówi Twoje imię, bez złości i bez uśmiechu. „To jeszcze nie jest wybaczenie”, mówi Dumbledore. „Ale teraz może Ci go odmówić. Wczoraj nie mogła”.",
+       "next": "s-later",
        "need": {
         "any": [
          {
@@ -542,7 +718,7 @@
        },
        "effects": {
         "flags": [
-         "q-y7-voice-ally"
+         "q-y7-voice-came"
         ],
         "moral": {
          "sacrifice": 3,
@@ -554,11 +730,11 @@
       {
        "title": "Odpukaj i zapytaj, czego potrzebuje",
        "desc": "Cztery oddechy, raz",
-       "result": "„Zdania”, odpowiada kamień, tak nisko, że czujesz to w kolanach. „Do powiedzenia. Na głos. Wszyscy razem”. Dumbledore uśmiecha się w brodę. „Przez siedem lat prosił Cię o słuchanie”, mówi. „Teraz prosi o tekst”.",
+       "result": "„Zdania”, odpowiada kamień tak nisko, że czujesz to w kolanach. „Do powiedzenia. Wszyscy razem”. Dumbledore powtarza to pod nosem i nagle rozumie. „Voldemort będzie mówił do każdego z osobna. Zawsze tak robi. Każdemu obieca, że jest sam i że nikt się nie dowie”. Gasi różdżkę. „Zamek chce, żebyśmy ustalili odpowiedź wcześniej”.",
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-voice-ally"
+         "q-y7-voice-came"
         ],
         "moral": {
          "compassion": 2
@@ -569,7 +745,7 @@
       {
        "title": "„Niech śpi. Dość już zrobił”",
        "desc": "Nie wszystkich trzeba budzić",
-       "result": "Dumbledore nie nalega. Schodzicie po schodach i pukanie idzie za Wami jeszcze przez trzy piętra. Potem milknie, uprzejmie, jak ktoś, kto zrozumiał aluzję. W nocy kilka osób budzi się bez powodu i nasłuchuje.",
+       "result": "Dumbledore nie nalega. Schodzicie na dół, a pukanie idzie za Wami jeszcze trzy piętra i cichnie. „Możliwe, że masz rację”, mówi dyrektor przy schodach. „Sam zbyt długo prosiłem o pomoc tych, którzy byli zmęczeni”. W nocy kilka osób budzi się bez powodu. Leżą i czekają na następne puknięcie, którego nie ma.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -583,15 +759,53 @@
      ]
     },
     {
+     "id": "s-later",
+     "location": "hall",
+     "title": "Próba, na którą nikt nie prosił",
+     "monthFrom": 5,
+     "wait": 7,
+     "text": "Od miesiąca zamek znowu oddycha. W niedzielę Wielka Sala jest pełna, bo Dumbledore chce, żeby każdy znał jedno zdanie na pamięć i umiał je powiedzieć po ciemku. Nad kominkiem wisi portret kobiety z chlebem. Hilda patrzy na Ciebie i milczy, a teraz jest to już jej własne milczenie. „Zapytała mnie rano, czy przyjdziesz”, mówi półgłosem Dumbledore. „Nie wiem, czy miała nadzieję, że tak, czy że nie. Zdanie wybierzesz Ty. Albo ona”.",
+     "choices": [
+      {
+       "title": "Poproś Hildę, żeby to ona wybrała",
+       "desc": "Koszt: wobec całej sali, 5 punktów",
+       "result": "Mówisz przy czterystu osobach, komu zabrano głos i kto go zabrał. Potem siadasz. W ciszy słychać, jak Hilda odkłada chleb. „Kto wejdzie, niech wyjdzie”, mówi. „Tak mówiłam synowi, kiedy trzaskał drzwiami”. Sala powtarza. Spod podłogi odpowiada pukanie, raz.",
+       "next": "end:old",
+       "effects": {
+        "flags": [
+         "q-y7-voice-came",
+         "q-y7-voice-mend"
+        ],
+        "moral": {
+         "honesty": 2,
+         "sacrifice": 2
+        },
+        "points": -5
+       }
+      },
+      {
+       "title": "Wybierz zdanie i poprowadź próbę",
+       "desc": "Bez kosztu. Czas nagli",
+       "result": "„Wiemy, jak masz na imię”, mówisz i sala powtarza, najpierw krzywo, potem równo. Dumbledore jest zadowolony. Hilda słucha do końca, po czym odwraca się w ramie do okna. Spod podłogi nie odpowiada nikt. Może po prostu nikt nie zapytał.",
+       "next": "end:name",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
      "id": "s2",
      "location": "hall",
      "title": "Próba chóru",
-     "text": "W niedzielę Wielka Sala jest pełna. Dumbledore stoi na stole z batutą zrobioną z wykałaczki. „Zamek powie to, co mu damy”, wyjaśnia. „Jedno zdanie. Musi być krótkie, prawdziwe i takie, żeby wszyscy umieli je na pamięć po ciemku”. Czterysta twarzy odwraca się w Twoją stronę. Ktoś kaszle.",
+     "text": "W niedzielę Wielka Sala jest pełna. Dumbledore nie wchodzi na podwyższenie, staje między stołami. „Zamek powtórzy to, co mu damy”, mówi. „Jedno zdanie. Macie je pamiętać po ciemku, ze strachu i wtedy, gdy ktoś bardzo uprzejmie poprosi, żebyście zamilkli”. Czterysta twarzy odwraca się w Twoją stronę. Przy stole Hufflepuffu pierwszoroczny już porusza wargami, na próbę.",
      "choices": [
       {
        "title": "„Kto wejdzie, niech wyjdzie”",
        "desc": "Stare zdanie tego zamku",
-       "result": "Pierwsza próba brzmi jak wywrotka z garnkami. Trzecia wprawia szyby w drżenie. Przy siódmej dołącza się sam zamek, basem, i wszyscy milkną z wrażenia. Zamek kończy zdanie bez nich. Potem, zawstydzony, przeprasza skrzypnięciem.",
+       "result": "Za pierwszym razem każdy mówi we własnym tempie i nie da się zrozumieć ani słowa. Za trzecim drżą szyby. Za siódmym dołącza się zamek, basem, i czterysta osób milknie z wrażenia. Zdanie kończy sam. Hanna Abbott płacze i nie umie powiedzieć dlaczego. Dumbledore prosi, żeby powtórzyć jeszcze raz, od początku, z otwartymi oczami.",
        "next": "end:old",
        "effects": {
         "moral": {
@@ -602,7 +816,7 @@
       {
        "title": "„Wiemy, jak masz na imię”",
        "desc": "Prosto do niego",
-       "result": "Mówicie to cicho. Czterysta osób naraz, cicho, robi większe wrażenie niż krzyk. Daleko za jeziorem mgła cofa się o kilka kroków, jakby ktoś zapalił w niej lampę. „Ojej”, mówi Dumbledore i opuszcza wykałaczkę.",
+       "result": "Mówicie to cicho, wszyscy naraz. Wtedy świece przygasają, a okna od strony jeziora pokrywają się szronem. Usłyszał. Nikt się nie rusza. Potem Ginny powtarza zdanie, głośniej, i po niej cała sala. Szron pęka i spływa po szybach. „Teraz wie, że my wiemy”, mówi Dumbledore. „Od dziś będzie uważniejszy. My także”.",
        "next": "end:name",
        "effects": {
         "moral": {
@@ -617,7 +831,7 @@
     {
      "id": "old",
      "title": "Basem",
-     "text": "Od tej niedzieli zamek nuci przy sprzątaniu. Filch udaje, że go to złości. Prawdę powiedziawszy, zamiata teraz do rytmu, a w korytarzu na trzecim piętrze widziano, jak zatańczył z miotłą.",
+     "text": "Zamek nuci teraz przy sprzątaniu, zawsze te same cztery takty. Filch skarży się na hałas i zamiata do rytmu. Młodsi mówią sobie zdanie na dobranoc zamiast liczenia. Kilkoro przestało sypiać w butach.",
      "effects": {
       "points": 1,
       "rel": {
@@ -630,7 +844,7 @@
     {
      "id": "name",
      "title": "Cicho, wszyscy naraz",
-     "text": "Wilf Ambrose liczy świece. „Sto dwie”, zapisuje. Następnego dnia też sto dwie. Trzeciego dnia przestaje przychodzić ze strachu i zaczyna przychodzić z przyzwyczajenia.",
+     "text": "Wilf Ambrose co wieczór liczy świece na korytarzu. „Sto dwie”, zapisuje. Następnego dnia znowu sto dwie. Od września zawsze którejś brakowało. Po tygodniu odkłada zeszyt i pierwszy raz tej jesieni idzie spać przed północą.",
      "effects": {
       "points": 1,
       "rel": {
@@ -641,7 +855,7 @@
      }
     }
    ],
-   "notes": "q-y7-voice-ally: sojusznik w finale (src/legacy.ts). q-y7-voice-lost: odtrącony sojusznik, nie stanie w finale."
+   "notes": "q-y7-voice-came: sojusznik w finale (src/legacy.ts). q-y7-voice-lost: odtrącony sojusznik, nie stanie w finale. q-y7-voice-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-aunt",
@@ -660,7 +874,7 @@
      "id": "s1",
      "location": "lake",
      "title": "Szóste wiosło",
-     "text": "„Jedenasty dzień”, mówi Draco i spycha łódkę. Do świtu zostało siedem minut. Wysepka wychodzi z mgły i lampa się pali, ale w oknie nikt nie macha. Ciotka stoi na progu w trzech swetrach i patrzy na wodę. „On tu był”, mówi, zanim zdążycie przybić. „Powiedział, że wie, jak to jest być wymazanym. I że razem wymażemy resztę”. Trzyma się framugi. „Najgorsze, że mówił ładnie”.",
+     "text": "„Jedenasty dzień”, mówi Draco i spycha łódkę. Do świtu zostało siedem minut. Lampa na wysepce się pali, ale w oknie nikt nie macha. Ciotka stoi na progu w trzech swetrach i patrzy na wodę. „Był tu”, mówi, zanim zdążycie przybić. „Powiedział, że wie, jak to jest, kiedy rodzina wypala Ci imię. I że wystarczy, żebym zgasiła lampę w odpowiednią noc”. Trzyma się framugi. „Mówił tak rozsądnie, Draco. Prawie wstałam po zapałki”.",
      "variants": [
       {
        "when": {
@@ -669,15 +883,15 @@
          "ending": "leash"
         }
        },
-       "text": "„Jedenasty dzień”, mówi Draco i spycha łódkę. Nie prosił, żeby mu towarzyszyć. Nie zabronił też. Do świtu zostało siedem minut, a na środku jeziora nie ma nic. Mgła i woda. „Przypływam tu od roku”, mówi, wiosłując w miejscu. „Pytam, czy pani je. Nikt nie odpowiada”. Podaje Ci drugie wiosło. Trochę za mocno. „Może to nie mnie trzeba słuchać. Może trzeba przeprosin”."
+       "text": "„Jedenasty dzień”, mówi Draco i spycha łódkę. Nie prosił o towarzystwo. Nie zabronił też. Na środku jeziora nie ma nic, tylko mgła i woda. „Przypływam tu od roku”, mówi. „Pytam, czy ciotka je. Nikt nie odpowiada”. Podaje Ci drugie wiosło, trochę za mocno. „Schowała się, odkąd wie, że trzymasz na nas papier. Uznałem, że powinna to usłyszeć od Ciebie. Cokolwiek masz do powiedzenia”."
       }
      ],
      "choices": [
       {
        "title": "„Przepraszam. Proszę wrócić”",
        "desc": "Na głos, do pustej wody",
-       "result": "Głos niesie się po jeziorze i nie wraca. Minuta. Trzy. Przy szóstej Draco spuszcza głowę. W siódmej, ostatniej, coś zapala się nad wodą, małe i żółte. „Tak”, mówi ktoś z mgły ochryple. „Jem. A Wy?”.",
-       "next": "s2",
+       "result": "Głos niesie się po jeziorze i nie wraca. Mija minuta, potem trzy. Przy szóstej Draco odkłada wiosło i patrzy w dno łódki. W siódmej, ostatniej, nad wodą zapala się coś małego i żółtego. „Jem”, mówi ktoś z mgły ochrypłym głosem. „A Wy? Draco, jesteś za lekko ubrany”. Draco odwraca się do Ciebie plecami i długo poprawia szalik.",
+       "next": "s-later",
        "need": {
         "quest": {
          "id": "ch10",
@@ -686,7 +900,7 @@
        },
        "effects": {
         "flags": [
-         "q-y7-aunt-ally"
+         "q-y7-aunt-came"
         ],
         "moral": {
          "honesty": 3,
@@ -698,11 +912,11 @@
       {
        "title": "„I co mu pani odpowiedziała?”",
        "desc": "Usiądź na progu",
-       "result": "„Zapytałam, czy chce zupy”, mówi ona. „Nikt go chyba o to nie pytał, bo zapomniał, co miał mówić dalej”. Uśmiecha się krzywo. „A potem powiedziałam, że mam już gości. W czwartek. W łyżwach”. Draco siada obok Ciebie z ulgą i całym ciężarem.",
+       "result": "„Zapytałam, czy jego matka też robiła na drutach”, mówi ona. „Zamilkł. Tego chyba nie miał przygotowanego. A potem powiedziałam, że w czwartek mam gości i że lampa zostaje”. Ręce wciąż jej się trzęsą. Draco siada obok niej na progu i bez słowa bierze od niej kłębek, żeby miała czym je zająć.",
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-aunt-ally"
+         "q-y7-aunt-came"
         ],
         "moral": {
          "compassion": 2
@@ -713,8 +927,46 @@
       {
        "title": "„Lepiej się w to nie mieszać”",
        "desc": "Odpłyńcie, póki czas",
-       "result": "Draco patrzy na Ciebie, potem na wodę. „Lepiej”, powtarza. „W naszej rodzinie zawsze ktoś mówi »lepiej«”. Wiosłujecie z powrotem w milczeniu. Przy brzegu okazuje się, że zostawił na wysepce rękawiczkę. Nie wiadomo, czy przypadkiem.",
+       "result": "Draco patrzy na Ciebie, potem na wodę. „Lepiej się nie mieszać”, powtarza. „Dziadek powiedział dokładnie to samo, kiedy ją wypalano. Ojciec też”. Wiosłujecie w milczeniu. W połowie drogi lampa za Wami gaśnie, trzy minuty przed czasem. Draco widzi to i nie zawraca, bo sam nie zdążyłby przed świtem.",
        "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-later",
+     "location": "lake",
+     "title": "Lampa, która mruga",
+     "monthFrom": 2,
+     "wait": 7,
+     "text": "Lampa na wysepce świeci od miesiąca, tylko przygasa, kiedy podpływa łódka z więcej niż jedną osobą. Ciotka stoi na progu w trzech swetrach. „Draco mówi, że papier trzeba by odwołać tam, gdzie go zgłoszono”, zaczyna i patrzy na wodę. „W Radzie. Osobiście i do protokołu. On mówi, że to dużo. Ja mówię, że to po prostu daleko”. Na stole leży szalik, zielony i bardzo długi, z drutami wbitymi w połowie rzędu.",
+     "choices": [
+      {
+       "title": "Popłyń do Rady i odwołaj to na głos",
+       "desc": "Koszt: nazwisko w protokole, 5 punktów",
+       "result": "Rada słucha trzy minuty, a pisze trzy godziny. Wracasz po ciemku. Na środku jeziora lampa pali się równo i oświetla wodę aż do pomostu. „Jadł ktoś coś dzisiaj?”, woła ciotka z progu. W przedpokoju stoi walizka. „Przymierzam się”, mówi, kiedy na nią patrzysz.",
+       "next": "end:boat",
+       "effects": {
+        "flags": [
+         "q-y7-aunt-came",
+         "q-y7-aunt-mend"
+        ],
+        "moral": {
+         "honesty": 2,
+         "sacrifice": 2
+        },
+        "points": -5
+       }
+      },
+      {
+       "title": "„Papieru już nie ma. To wystarczy”",
+       "desc": "Bez kosztu. Prawie prawda",
+       "result": "„Pewnie tak”, mówi ciotka. Robi na drutach do świtu i opowiada o konfiturach. Kiedy odpływacie, macha Draconowi. Potem po krótkim namyśle macha też Tobie. Lampa przygasa, zanim łódka dopłynie do brzegu. „Oszczędza naftę”, wyjaśnia Draco i patrzy gdzie indziej.",
+       "next": "end:long",
        "effects": {
         "moral": {
          "law": 1
@@ -727,12 +979,12 @@
      "id": "s2",
      "location": "lake",
      "title": "Szalik na czerwiec",
-     "text": "Za kwadrans będzie jasno. Na stole w domku leży coś zielonego i bardzo długiego: szalik, robiony chyba od zawsze. „Sto dziewięć łokci”, mówi ciotka. „Miał być dla jednej osoby, a wyszło, jak wyszło. Pomyślałam, że gdyby w czerwcu było zimno, wielu by się zmieściło”. Owija Wam nim ręce, żeby zmierzyć. „Skrócić czy dalej robić?”",
+     "text": "Za kwadrans będzie jasno. Na stole leży szalik, zielony i bardzo długi. „Sto dziewięć łokci”, mówi ciotka. „Kiedy mnie wypalono, zaczęłam go robić dla brata. Miał być gotowy, kiedy po mnie przyjdzie. Długo nie przychodził, więc robiłam dalej”. Dotyka brzegu. „A teraz myślę, że w czerwcu będzie Wam zimno. Od tamtego zawsze ciągnie zimnem”. Podnosi druty. „Skrócić czy robić dalej?”",
      "choices": [
       {
        "title": "„Dalej robić”",
        "desc": "Nigdy nie wiadomo, ilu przyjdzie",
-       "result": "Druty ruszają natychmiast. Draco trzyma kłębek i pilnuje, żeby się nie splątał, z powagą podsekretarza. Przy brzegu ogląda się. Lampa mruga dwa razy. „To znaczy »pa«”, tłumaczy. „Uzgodniliśmy”.",
+       "result": "Druty ruszają od razu. Draco trzyma kłębek i pilnuje nici. „Ojciec pytał o panią”, mówi nagle, nie podnosząc głowy. „W listopadzie. Udawał, że pyta o stan łódki”. Druty stają na jedno oczko, potem idą dalej, trochę szybciej. Gdy odpływacie, lampa mruga dwa razy. To ich umówiony znak na „do zobaczenia”.",
        "next": "end:long",
        "effects": {
         "moral": {
@@ -744,7 +996,7 @@
       {
        "title": "„Proszę przypłynąć razem z nim”",
        "desc": "Szalik i osoba w środku",
-       "result": "„Do ludzi?”, pyta i dotyka włosów. Potem prostuje plecy, wszystkie trzy swetry naraz. „Jedenaście dni po jedenastym czerwca”, mówi po cichu. „Akurat wypada”. Draco zapisuje to na mankiecie i podkreśla dwa razy.",
+       "result": "„Do ludzi?”, pyta i dotyka włosów. Odkąd ją wypalono, nie widziało jej naraz więcej niż kilka osób. „A jeśli ktoś zapyta, czyja jestem?”. „To odpowiem ja”, mówi Draco. „Moja”. Ciotka liczy dni na palcach i wychodzi jej, że lampa zapali się akurat w noc czerwcową. „W takim razie nie mam wymówki”.",
        "next": "end:boat",
        "effects": {
         "moral": {
@@ -760,7 +1012,7 @@
     {
      "id": "long",
      "title": "Sto dziewięć łokci i dalej",
-     "text": "W grudniu szalik nie mieści się już w domku i wychodzi przez okno, po schodkach, na pomost. Kałamarnica trzyma jeden koniec. Mówią, że jest jej z nim do twarzy.",
+     "text": "W grudniu szalik nie mieści się już w domku i wychodzi przez okno na pomost. W jednym miejscu ścieg jest krzywy i ma inny odcień zieleni. Ktoś dorobił ten kawałek niewprawną ręką. Zgredek poznał włóczkę z domu Malfoyów. Draco udaje, że nic o tym nie wie.",
      "effects": {
       "points": 1,
       "rel": {
@@ -773,7 +1025,7 @@
     {
      "id": "boat",
      "title": "Akurat wypada",
-     "text": "Na wysepce stoi spakowana walizka: trzy swetry, lampa i słoik konfitur dla kogoś, kto pewnie nigdy nie jadł konfitur. „Gdyby jednak siadł do stołu”, mówi ciotka. „Zawsze warto mieć”.",
+     "text": "Przy drzwiach stoi spakowana walizka: trzy swetry, lampa i słoik konfitur. Ciotka codziennie ją przestawia i codziennie wraca do niej wzrokiem. Nie rozpakowała jej ani razu. Draco mówi, że w ich rodzinie to rzadkość.",
      "effects": {
       "points": 1,
       "rel": {
@@ -784,7 +1036,7 @@
      }
     }
    ],
-   "notes": "q-y7-aunt-ally: sojusznik w finale (src/legacy.ts)."
+   "notes": "q-y7-aunt-came: sojusznik w finale (src/legacy.ts). q-y7-aunt-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-rhys",
@@ -803,7 +1055,7 @@
      "id": "s1",
      "location": "village",
      "title": "Lista rzeczy, które umiem",
-     "text": "Rhys odstawia wiadra i wyciąga kartkę. „Umiem: czterdzieści supłów, wszystkie skróty w zamku, imiona dwustu sów i to, kto czego nie je”. Składa ją z powrotem. „Hermiona mówi, że to się przyda. A dziadek, że mam zostać w domu, bo jestem tylko ja”. Drapie sowę po głowie. „Obie rzeczy są prawdziwe. Jak się wybiera między dwiema prawdziwymi?”",
+     "text": "Rhys odstawia wiadra i rozkłada na murku kartkę. „Umiem: czterdzieści supłów, wszystkie skróty w zamku, imiona dwustu sów”, czyta. „Nie umiem: żadnego zaklęcia. Jak ktoś we mnie rzuci czymś zielonym, to koniec”. Składa kartkę. „Hermiona mówi, że się przydam. Dziadek mówi, że ma tylko mnie. Sprawdzałem i oboje mają rację”. Drapie sowę po głowie. „Jak się wybiera, kiedy oboje mają rację?”",
      "variants": [
       {
        "when": {
@@ -812,15 +1064,15 @@
          "ending": "blank"
         }
        },
-       "text": "Miły chłopak z sowiarni odstawia wiadra i kłania się tak, jak kłania się klientom. „Dzień dobry. Coś podać?” Wyciąga z kieszeni kartkę, żeby zanotować zamówienie, i zastyga. Na odwrocie jest lista, jego własnym pismem: „Umiem: wszystkie skróty w zamku”. „Dziwne”, mówi. „Nigdy tam nie byłem”. Obraca kartkę kilka razy. „My się znamy?”, pyta. Jak co tydzień. Bez pretensji."
+       "text": "Miły chłopak z sowiarni kłania się tak, jak kłania się klientom. „Dzień dobry. Coś podać?” Wyciąga kartkę, żeby zapisać zamówienie, i zastyga. Na odwrocie jest lista, jego własnym pismem: „Umiem: wszystkie skróty w zamku”. Obraca ją kilka razy. „Nigdy tam nie byłem”, mówi. „To musi być żart”. Nie wygląda na rozbawionego. „Mam takich kartek całą puszkę. My się znamy? Przepraszam, że znowu pytam”."
       }
      ],
      "choices": [
       {
        "title": "„Tak. Znamy się. Opowiem Ci wszystko”",
        "desc": "Także to, kto to zrobił",
-       "result": "Mówisz do zmroku. O krześle, o wtorkach u Snape’a, o rozprawie i o tym, kto podpisał. Nie pomijasz siebie. Chłopak słucha i coraz mocniej trzyma puszkę. „To był Twój podpis”, mówi w końcu. „Tak”. Długo nic. „Ale przychodzisz”, dodaje. „Co tydzień”.",
-       "next": "s2",
+       "result": "Mówisz do zmroku. O krześle, o wtorkach u Snape’a, o rozprawie i o podpisie. O tym, czyj to był podpis. Chłopak trzyma puszkę na kolanach i nie przerywa. „To dlatego przychodzisz co tydzień”, mówi w końcu. „Myślałem, że lubisz sowy”. Długo milczy. „Nie wiem jeszcze, czy się gniewam. Opowiedz mi o krześle jeszcze raz”.",
+       "next": "s-later",
        "need": {
         "quest": {
          "id": "ch12",
@@ -829,7 +1081,7 @@
        },
        "effects": {
         "flags": [
-         "q-y7-rhys-ally"
+         "q-y7-rhys-came"
         ],
         "moral": {
          "honesty": 3,
@@ -840,11 +1092,11 @@
       {
        "title": "„A co chcesz robić, gdyby nikt się nie bał?”",
        "desc": "Trzecia prawda",
-       "result": "„Nosić”, odpowiada od razu. „Wiadomości, wodę, ludzi. Ktoś musi nosić”. Dziadek, który udaje, że czyści klatkę, przestaje udawać. „Twój ojciec też nosił”, mówi do sowy. „Dobrze nosił”. I podaje chłopakowi swoje stare, dobre buty.",
+       "result": "„Nosić”, odpowiada od razu. „Wodę, wiadomości, ludzi. Zawsze ktoś to musi robić i nikt nie patrzy, kto”. Dziadek, który udaje, że czyści klatkę, odkłada szczotkę. Wychodzi i wraca ze starymi butami. „Twojego ojca”, mówi. „Podeszwy są dobre. Masz w nich biegać, rozumiesz? Biegać, nie stać”.",
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-rhys-ally"
+         "q-y7-rhys-came"
         ],
         "moral": {
          "compassion": 2
@@ -855,7 +1107,7 @@
       {
        "title": "„Zostań w domu. To nie Twoja walka”",
        "desc": "Z troski. Chyba",
-       "result": "„Tak samo pisał Percy”, mówi Rhys bez złości. „Dla mojego dobra”. Podnosi wiadra. „Ja to rozumiem. Tylko że jak coś jest dla mojego dobra, to wolałbym, żeby mnie ktoś o to pytał”. Idzie. Sowa ogląda się na Ciebie z wyrzutem.",
+       "result": "„Percy też tak pisał”, mówi Rhys bez złości. „»Dla dobra zainteresowanego«”. Podnosi wiadra. „Rozumiem, że się boisz. Dziadek też się boi i mówi mi to wprost. Wtedy przynajmniej mogę mu odpowiedzieć”. Odchodzi do sowiarni i zamyka za sobą drzwi. Zwykle zostawia je otwarte.",
        "next": "s2-owls",
        "effects": {
         "moral": {
@@ -867,15 +1119,53 @@
      ]
     },
     {
+     "id": "s-later",
+     "location": "village",
+     "title": "Krzesło, o którym opowiadasz",
+     "monthFrom": 2,
+     "wait": 7,
+     "text": "Rhys przez cztery tygodnie pytał co wtorek o jedną rzecz. Kto mu podał sól. Jak miała na imię ropucha. Czy lubił siedzieć przy oknie. Dziś nie pyta. „Zdecydowałem, że się gniewam”, mówi spokojnie i odstawia wiadro. „Sprawdziłem i to jest gniew. Nie wiem jeszcze, czy to wszystko”. Dziadek przestaje zamiatać. „Hermiona mówi, że Ministerstwo ma mój wpis. Trzeba poprosić, żeby go przywrócili. Musi to zrobić ten, kto kazał go usunąć”.",
+     "choices": [
+      {
+       "title": "Złóż wniosek i podpisz się pod winą",
+       "desc": "Koszt: Twoje nazwisko w aktach, 6 punktów",
+       "result": "Pan Pettibone czyta dwa razy i kicha trzy. Pieczątka spada na papier. Rhys ogląda kopię pod światło, od nagłówka do Twojego podpisu. „Nadal się gniewam”, mówi. „Ale teraz mam gdzie wracać, żeby się gniewać”. Bierze buty ojca spod ławki. „Chodź. Księga czeka”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-y7-rhys-came",
+         "q-y7-rhys-mend"
+        ],
+        "moral": {
+         "honesty": 2,
+         "sacrifice": 3
+        },
+        "points": -6
+       }
+      },
+      {
+       "title": "„Poproszę Hermionę, żeby to załatwiła”",
+       "desc": "Bez kosztu. Ona umie takie rzeczy",
+       "result": "„Ona już pytała”, mówi Rhys. „Powiedzieli, że nie może”. Podnosi wiadro. „Chodźmy do Księgi, bo ona się boi. Pomogę, bo chcę. Nie dlatego, że mi się coś przypomniało”. Idzie przodem i przez całą drogę ani razu nie sprawdza, czy ktoś za nim idzie.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
      "id": "s2",
      "location": "library",
      "title": "Czego boi się Księga",
-     "text": "Księga Przyjęć leży zatrzaśnięta. Od września nie otwiera się przed nikim, nawet przed McGonagall. „Boi się o nich”, mówi Rhys i siada przy niej na podłodze, tak jak siada się przy psie. „O wszystkich, których wpisała. A najbardziej o jednego, którego wpisała pół wieku temu i nie dopilnowała”. Okładka drży. „Myślę, że ona wie, jak on ma naprawdę na imię. I że to jedyne, czego on nie umie znieść”.",
+     "text": "Księga Przyjęć leży zatrzaśnięta. Od września nie otworzyła się przed nikim, nawet przed McGonagall. Rhys siada przy niej na podłodze. „Ona się o nich martwi”, mówi. „O wszystkich, których wpisała. A jednego nie dopilnowała i teraz on chce ich zabić”. Kładzie dłoń na okładce i czuć, jak drży. „Ma w środku jego nazwisko. To prawdziwe, z pierwszego dnia. Myślę, że gdyby je przeczytać głośno, przy wszystkich, to przez chwilę musiałby być nim”.",
      "choices": [
       {
        "title": "Poproś Księgę, żeby pozwoliła Rhysowi czytać",
        "desc": "On ma głos, którego się nie da zakląć",
-       "result": "„Mnie nie rozbroją”, rozumie nagle Rhys. „Nie mam czego upuścić”. Księga myśli długo, aż stygnie herbata. Potem otwiera się na jego kolanach, sama, na właściwej stronie. Litery są drobne i bardzo staranne. „Riddle, Tom”.",
+       "result": "„Mnie nie rozbroją”, mówi Rhys. „Nie mam czego upuścić”. Czekacie, aż wystygnie herbata. Klamra odskakuje i Księga otwiera mu się na kolanach na właściwej stronie. Pismo jest drobne, staranne. „Riddle, Tom”. Obok ktoś dopisał: „bez kufra”. Rhys czyta to dwa razy, po cichu.",
        "next": "s3",
        "effects": {
         "moral": {
@@ -887,11 +1177,28 @@
       {
        "title": "Osłoń Księgę i dopiero potem pytaj",
        "desc": "Protego Totalum",
-       "result": "Pod kopułą robi się przytulnie. Okładka przestaje drżeć i słychać westchnienie, papierowe i długie. „Nikt jej nigdy nie bronił”, mówi Rhys. „Wszyscy tylko pytali, kto jest w środku”. Klamra odskakuje.",
+       "result": "Pod kopułą robi się cicho. Okładka przestaje drżeć. „Nikt jej chyba nigdy nie osłaniał”, mówi Rhys. „Wszyscy przychodzą tylko sprawdzić, kto jest w środku”. Klamra odskakuje sama. Na otwartej stronie jest jedno nazwisko, „Riddle, Tom”, a obok dopisek: „bez kufra”.",
        "next": "s3",
        "spell": "totalum",
        "effects": {
         "points": 2
+       }
+      },
+      {
+       "title": "Zrób z krzesła pulpit dla Rhysa",
+       "desc": "Księga bała się podłogi, a nie jego",
+       "result": "Krzesło prostuje nogi, unosi oparcie i pochyla je jak ktoś, kto słucha. Rhys kładzie na nim Księgę obiema rękami. „Teraz jest wyżej niż on”, mówi. „To dobrze. Zawsze patrzył na nią z góry”. Klamra odskakuje sama, zanim zdąży o to poprosić.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
        }
       }
      ]
@@ -900,16 +1207,16 @@
      "id": "s2-owls",
      "location": "village",
      "title": "To, co niesie sowa",
-     "text": "Trzy dni później w sowiarni nie ma wiader. Nie ma też Rhysa. Na haku wisi kartka: „Poszedłem zapytać Księgę. R.” Dziadek siedzi na schodach w swoich starych, dobrych butach i nie może się zdecydować, czy iść za nim. „Jego ojciec też tak zrobił”, mówi do sowy. „Kartka i pusty hak. A ja wtedy zostałem”. Podnosi na Ciebie oczy. „Pójdziesz?”",
+     "text": "Trzy dni później w sowiarni nie ma wiader. Nie ma też Rhysa. Na haku wisi kartka: „Poszedłem zapytać Księgę. Wrócę. R.” Dziadek siedzi na schodach z jednym butem na nodze. „Jego ojciec też zostawił kartkę”, mówi. „Też napisał, że wróci. A ja się obraziłem i nie poszedłem za nim”. Próbuje zawiązać sznurówkę i nie może trafić. „Pójdziesz ze mną? Nie znam drogi. Nigdy go o nią nie zapytałem”.",
      "choices": [
       {
        "title": "Idźcie razem, Ty i dziadek",
        "desc": "W dobrych butach",
-       "result": "Znajdujecie go w bibliotece, na podłodze, z Księgą na kolanach. Jest otwarta. „Dała mi przeczytać”, szepcze. „»Riddle, Tom«. Tylko to”. Dziadek siada obok niego, stękając. „To przeczytaj jeszcze raz”, mówi. „Głośniej. Niedosłyszę”.",
+       "result": "Znajdujecie go w bibliotece, na podłodze, z otwartą Księgą na kolanach. Zrywa się, kiedy widzi dziadka, i zaczyna tłumaczyć. „Siedź”, mówi stary i siada obok, stękając. „Nie przyszedłem Cię zabrać”. Milczą. „To co ona mówi?”, pyta w końcu dziadek. „»Riddle, Tom«”, czyta Rhys. „Głośniej. W czerwcu będzie hałas”.",
        "next": "s3",
        "effects": {
         "flags": [
-         "q-y7-rhys-ally"
+         "q-y7-rhys-came"
         ],
         "moral": {
          "loyalty": 2,
@@ -921,7 +1228,7 @@
       {
        "title": "Zostaw mu czas i przyjdź wieczorem",
        "desc": "On wie, dokąd idzie",
-       "result": "Wieczorem w bibliotece pali się lampa. Rhys siedzi przy Księdze i czyta jej bajkę o niedźwiedziu, a ona ma otwartą okładkę i słucha. „Powiedziała mi jedno nazwisko”, mówi, nie odrywając wzroku od strony. „Umówiliśmy się, że przeczytam je w czerwcu”.",
+       "result": "Wieczorem w bibliotece pali się lampa. Rhys siedzi przy Księdze i czyta jej bajkę o niedźwiedziu, którą sam dostał od dziadka. „Myślałem, że będziesz mnie znowu namawiać”, mówi, nie podnosząc głowy. Kiedy zaprzeczasz, przesuwa się i robi Ci miejsce. „Powiedziała mi jedno nazwisko. Umówiliśmy się, że przeczytam je w czerwcu”.",
        "next": "s3",
        "effects": {
         "moral": {
@@ -936,12 +1243,12 @@
      "id": "s3",
      "location": "hall",
      "title": "Próba",
-     "text": "Wieczorem Rhys staje na środku pustej Wielkiej Sali z Księgą w ramionach. Jest cięższa od dwóch wiader. „W czerwcu trzeba będzie przebiec stąd dotąd”, mówi i mierzy krokami. „Dwadzieścia dwa. I przeczytać dwa słowa. Głośno”. Patrzy na Ciebie, blady, ale nie odkłada Księgi. „Dwa słowa umiem. Boję się dwudziestu dwóch kroków”.",
+     "text": "Wieczorem Rhys staje na środku pustej Wielkiej Sali z Księgą w ramionach. „Stąd dotąd”, mówi i mierzy krokami. „Dwadzieścia dwa. Potem dwa słowa, głośno. Słowa umiem”. Odkłada Księgę na ławkę, bo ręce mu drżą. „Policzyłem też, ile razy zdążą rzucić zaklęcie, zanim dobiegnę. Harry pomógł mi mierzyć czas. Sześć”. Patrzy na posadzkę. „Wolałbym nie wiedzieć, ale skoro wiem, to mówię”.",
      "choices": [
       {
        "title": "„Pobiegnę obok”",
        "desc": "Krok w krok",
-       "result": "Biegacie do północy. Za dziesiątym razem przestaje liczyć. Za dwunastym w drzwiach stoi Goyle i pyta, czy może postać w środku i być przeszkodą. „Mogę też kogoś przytrzymać”, proponuje. „Umiem trzymać”.",
+       "result": "Biegacie do północy. Za pierwszym razem gubi krok, za piątym Księgę. Za dwunastym w drzwiach stoi Goyle i pyta, czy może być przeszkodą. „Jak ktoś będzie rzucał”, dodaje po namyśle, „to mogę też stać po drugiej stronie. Szeroki jestem”. Rhys liczy jeszcze raz. „Cztery”, mówi. „Z nim i z Tobą robi się cztery”.",
        "next": "end:beside",
        "effects": {
         "moral": {
@@ -953,7 +1260,7 @@
       {
        "title": "„Pokażę Ci, gdzie nikt nie patrzy”",
        "desc": "On zna to najlepiej",
-       "result": "„Przy ścianie, w cieniu trzeciej kolumny”, odpowiada Rhys, zanim zdążysz pokazać. Uśmiecha się pod nosem. „Siedem lat praktyki. Myślałem, że to był wstyd. A to był trening”.",
+       "result": "„Przy ścianie, w cieniu trzeciej kolumny”, odpowiada Rhys, zanim zdążysz pokazać. „Przez siedem lat chodziłem tędy z wiadrami i nikt mnie ani razu nie zapytał, dokąd idę”. Zastanawia się nad tym, co właśnie powiedział. „Złościło mnie to. Teraz bardzo bym chciał, żeby nie przestali”. Przechodzi trasę bez jednego dźwięku.",
        "next": "end:edge",
        "effects": {
         "moral": {
@@ -966,7 +1273,7 @@
       {
        "title": "„Możesz zawrócić przy każdym kroku”",
        "desc": "Dwadzieścia dwa razy",
-       "result": "Na każdym kroku kładziecie na posadzce guzik. „Tu mogę zawrócić. Tu też. I tu”. Przy dwudziestym drugim ogląda się na równy rządek. „Aha”, mówi. „To już nie jest daleko”. Guziki zostają tam na stałe.",
+       "result": "Na każdym kroku kładziecie na posadzce guzik. „Tu mogę zawrócić”, mówi Rhys za każdym razem, na głos. Przy dziewiątym się zatrzymuje, stoi dłuższą chwilę i naprawdę zawraca. Nikt nic nie mówi. Pije wodę, wraca na początek i idzie jeszcze raz. Tym razem dochodzi do końca. „Musiałem sprawdzić, czy to prawda”, wyjaśnia.",
        "next": "end:turn",
        "effects": {
         "moral": {
@@ -982,7 +1289,7 @@
     {
      "id": "beside",
      "title": "Krok w krok",
-     "text": "Rhys ma teraz na butach cztery sznurówki, każdą w kolorze innego domu. „Żeby nikt się nie obraził”, tłumaczy. „I żeby nie zgubić buta. To głównie to drugie”.",
+     "text": "Rhys ma teraz przy butach cztery sznurówki, każdą w kolorze innego domu. Dziadek przyszedł na jedną próbę, stanął pod ścianą i patrzył od początku do końca. Potem powiedział: „Podeszwy trzymają”. Rhys powtarza to każdemu, kto chce słuchać.",
      "effects": {
       "points": 1
      }
@@ -990,7 +1297,7 @@
     {
      "id": "edge",
      "title": "Siedem lat praktyki",
-     "text": "Przyniósł z domu wszystkie zdjęcia, na których widać tylko jego rękaw, i powiesił je w rzędzie. „Trasa”, mówi dumnie. Moody ogląda ją długo i chce wiedzieć, gdzie ten chłopak był, kiedy szukano aurorów.",
+     "text": "Rhys przyniósł z domu zdjęcia, na których widać tylko jego rękaw, i ułożył je na stole Moody’ego. „Tu stałem. I tu. Nikt mnie nie zauważył”. Moody ogląda je długo swoim zdrowym okiem. Potem przesuwa mu mapę i pyta, którędy sam by wszedł.",
      "effects": {
       "points": 1
      }
@@ -998,13 +1305,13 @@
     {
      "id": "turn",
      "title": "Dwadzieścia dwa guziki",
-     "text": "Pierwszaki skaczą po guzikach w drodze na śniadanie i wymyśliły do tego wyliczankę. Kończy się słowami „a kto chce, ten wraca”. Nikt nigdy nie wraca. Wiedzą, że mogą.",
+     "text": "Guziki zostały na posadzce. Pierwszoroczni skaczą po nich w drodze na śniadanie i zatrzymują się czasem w połowie, dla zabawy. Rhys widzi to codziennie. Przy dziewiątym ktoś narysował kredą krzesełko, żeby można było chwilę posiedzieć.",
      "effects": {
       "points": 1
      }
     }
    ],
-   "notes": "q-y7-rhys-ally: sojusznik w finale (src/legacy.ts)."
+   "notes": "q-y7-rhys-came: sojusznik w finale (src/legacy.ts). q-y7-rhys-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-guardian",
@@ -1023,7 +1330,7 @@
      "id": "s1",
      "location": "crypt",
      "title": "Kto pyta, ten odpowiada",
-     "text": "Schody kończą się w okrągłej sali. Strażnik Drugiej Pieczęci stoi pośrodku, spękany i szary, i nie otwiera oczu. „Jest smutny”, szepcze Flitwick. „Od lutego. Kamień robi się wtedy porowaty”. Ledwo to mówi, z sufitu sypie się pył. „Kto pyta”, odzywa się Strażnik powoli, „ten odpowiada. Po co przychodzicie? Po to co wszyscy? Po siłę?”",
+     "text": "Schody kończą się w okrągłej sali. Strażnik Drugiej Pieczęci stoi pośrodku, spękany, z zamkniętymi oczami. „Czterdzieści jeden nowych pęknięć od lutego, liczyłem wczoraj”, szepcze Flitwick. „Kamień tak nie pęka ze starości! Coś ciągnie go od środka”. Z sufitu sypie się pył. „Kto pyta, ten odpowiada”, odzywa się Strażnik. „Po co przychodzicie? Zawsze przychodzono tylko po siłę”.",
      "variants": [
       {
        "when": {
@@ -1031,15 +1338,15 @@
          "knot-kept"
         ]
        },
-       "text": "Schody kończą się w okrągłej sali. Strażnik Drugiej Pieczęci otwiera oczy, zanim zejdziecie. „Znam te kroki”, mówi. „Zabrały mi klucz”. Flitwick chowa się za Twoim łokciem. Kamień trzeszczy. „Pilnowałem go kilkaset lat. Nie dlatego, że był cenny. Dlatego, że mi go powierzono. To nie jest to samo. Czy przychodzisz mi wytłumaczyć, że to jest to samo?”"
+       "text": "Strażnik Drugiej Pieczęci otwiera oczy, zanim zejdziecie. „Znam te kroki”, mówi. „Zabrały mi klucz”. Flitwick staje obok Ciebie, z różdżką opuszczoną, ale w dłoni. „Pilnowałem go kilkaset lat. Nie otwierał niczego cennego. Ale powierzono go mnie”, mówi Strażnik. „Od tamtej pory stoję przy pustym cokole, bo nie wiem, co innego się robi. Przychodzisz mi to wyjaśnić?”"
       }
      ],
      "choices": [
       {
        "title": "Oddaj mu klucz z czarnego kamienia",
        "desc": "Powierzono go jemu",
-       "result": "Klucz jest ciepły, jak zawsze. Trudniej otworzyć palce, niż powinno być. Strażnik bierze go dwiema dłońmi, bardzo delikatnie, jak pisklę. „Ciężki był?”, pyta. „Tak”, odpowiadasz. „No właśnie”, mówi Strażnik. „Dlatego dano go kamieniowi”.",
-       "next": "s2",
+       "result": "Klucz jest ciepły, jak zawsze. Palce otwierają się dopiero za drugim razem. Strażnik bierze go oburącz i sprawdza każdy ząbek. „Ciężko było go nosić?”, pyta. „Tak”. „Dlatego dano go kamieniowi”, mówi. Nie dodaje, że wybacza. Odkłada klucz na cokół i pierwszy raz od lat staje przodem do schodów, a nie do ściany.",
+       "next": "s-later",
        "need": {
         "flagsAny": [
          "knot-kept"
@@ -1047,7 +1354,7 @@
        },
        "effects": {
         "flags": [
-         "q-y7-guardian-ally"
+         "q-y7-guardian-came"
         ],
         "moral": {
          "honesty": 2,
@@ -1059,11 +1366,11 @@
       {
        "title": "„Przyszliśmy zapytać, czy Ci zimno”",
        "desc": "Pytanie, którego nie zna",
-       "result": "Kilkaset lat pytań i takiego jeszcze nie było. Strażnik zastanawia się tak długo, że Flitwick zdąży zjeść kanapkę. „Tak”, mówi wreszcie ze zdumieniem. „Od podłogi”. Przynosicie mu dywan. Fioletowy, bo inny się nie znalazł.",
+       "result": "Strażnik myśli tak długo, że Flitwick zaczyna szeptem liczyć sekundy. „Tak”, mówi w końcu. „Od podłogi. Nie wiedziałem, że to się nazywa zimno. Myślałem, że tak jest”. Przynosicie z góry dywan, fioletowy, bo innego nie było. Strażnik wchodzi na niego najpierw jedną stopą i czeka, czy mu wolno.",
        "next": "s2",
        "effects": {
         "flags": [
-         "q-y7-guardian-ally"
+         "q-y7-guardian-came"
         ],
         "moral": {
          "compassion": 2
@@ -1074,7 +1381,7 @@
       {
        "title": "„Tak. Po siłę. Będzie potrzebna”",
        "desc": "Uczciwie",
-       "result": "„Pierwszy, kto się przyznał”, mówi Strażnik i jest w tym cień szacunku. „Nie dam. Ale powiem, gdzie jej nie szukać”. Wymienia siedem miejsc. W trzech z nich ostatnio Cię widziano.",
+       "result": "„Większość kłamie”, mówi Strażnik. „Siły nie dam. Ktoś przed Tobą też mówił, że będzie potrzebna, i też miał rację”. Wymienia siedem miejsc w zamku, w których nie należy jej szukać. W trzech z nich ostatnio Cię widziano. Flitwick notuje całą siódemkę i nie zadaje pytania, które widać mu na twarzy.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -1086,15 +1393,53 @@
      ]
     },
     {
+     "id": "s-later",
+     "location": "crypt",
+     "title": "Służba przy pustym cokole",
+     "monthFrom": 7,
+     "wait": 7,
+     "text": "Klucz leży na cokole. Strażnik stoi obok, przodem do schodów, i nie rusza się od miesiąca. „Uczę się od nowa, jak to jest go mieć”, mówi. „Czterdzieści jeden pęknięć. Dziś czterdzieści dwa”. Flitwick świeci mu na plecy. Między łopatkami widać wykutą linijkę, pismem równym i młodym: „Służ najsilniejszemu”. „To rozkaz Toma Riddle’a”, szepcze profesor. „W czerwcu go usłyszy i stanie przeciwko nam”. Strażnik patrzy na Ciebie. „Brać umiesz”, mówi. „Umiesz pilnować?”",
+     "choices": [
+      {
+       "title": "Trzymaj z nim nocne warty",
+       "desc": "Koszt: siedem nocy, 4 punkty domu",
+       "result": "Siedem nocy siedzisz przy cokole i pilnujesz klucza, którego nikt nie chce ukraść. O czwartej nad ranem robi się naprawdę zimno. Siódmej nocy Strażnik nachyla się i sam ściera z kamienia pierwszą literę rozkazu. „Resztę Wy”, mówi. „Nie dosięgam”.",
+       "next": "end:free",
+       "effects": {
+        "flags": [
+         "q-y7-guardian-came",
+         "q-y7-guardian-mend"
+        ],
+        "moral": {
+         "sacrifice": 2,
+         "loyalty": 1
+        },
+        "points": -4
+       }
+      },
+      {
+       "title": "Zostaw mu klucz i dopisek dłutem",
+       "desc": "Bez kosztu. Sprawa oddana",
+       "result": "Dopisujecie pod rozkazem: „lecz najpierw zapytaj, komu on służy”. Strażnik czyta palcami. „Dobry dopisek”, uznaje. „Zapytam. Ciebie również”. Kładzie dłoń na kluczu i nie zdejmuje jej, dopóki nie wyjdziecie na schody.",
+       "next": "end:ask",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
      "id": "s2",
      "location": "crypt",
      "title": "Rozkaz albo prośba",
-     "text": "„W czerwcu przyjdzie ten, który kiedyś mi rozkazał”, mówi Strażnik. „Rozkaz jest w kamieniu. Muszę go posłuchać, chyba że ktoś go zdejmie”. Odwraca się. Na plecach, między łopatkami, ma wykutą jedną linijkę. Pismo jest piękne, równe i młode. „Służ najsilniejszemu”. Flitwick zdejmuje okulary. „To szesnastoletni charakter pisma”, mówi cicho.",
+     "text": "„W czerwcu przyjdzie ten, który mi kiedyś rozkazał”, mówi Strażnik. „Rozkaz jest w kamieniu. Kiedy go usłyszę, stanę przeciwko Wam. Nie będę chciał”. Odwraca się. Między łopatkami ma wykutą linijkę, pismem pięknym, równym i młodym: „Służ najsilniejszemu”. Od liter rozchodzą się wszystkie pęknięcia. „To pismo ucznia”, mówi Flitwick. „Znam je z archiwum, ze starych wypracowań. Od pierwszej klasy same najwyższe oceny”.",
      "choices": [
       {
        "title": "Wymaż rozkaz",
        "desc": "Deletrius, litera po literze",
-       "result": "Znikają po kolei, od końca. Kiedy znika „służ”, Strażnik prostuje się i słychać, jak strzela mu w krzyżu po pięćdziesięciu latach. „I co teraz mam robić?”, pyta. „Co chcesz”, odpowiadasz. Siada na fioletowym dywanie i myśli.",
+       "result": "Litery znikają po kolei, od końca. Przy ostatniej Strażnik chwieje się i Flitwick, który sięga mu do kolana, próbuje go podeprzeć. Potem w sali robi się cicho. „Nie słyszę go”, mówi Strażnik. „Pierwszy raz od pięćdziesięciu lat”. Długo stoi bez ruchu. „Co teraz mam robić?”. „Nie wiem”, odpowiadasz. „Co chcesz?”",
        "next": "end:free",
        "spell": "deletrius",
        "effects": {
@@ -1104,7 +1449,7 @@
       {
        "title": "Dopisz pod spodem: „…zapytaj, komu”",
        "desc": "Dłutem i z szacunkiem",
-       "result": "Dłuto ześlizguje się dwa razy, za trzecim trafia. „Służ najsilniejszemu” i niżej, krzywo: „…a najpierw zapytaj go, komu on służy”. Strażnik czyta palcami. „To zmienia postać rzeczy”, stwierdza. „I odpowiedź”.",
+       "result": "Dłuto ześlizguje się dwa razy, za trzecim trafia. „Służ najsilniejszemu”, a niżej, krzywo: „lecz najpierw zapytaj, komu on służy”. Strażnik czyta palcami, dwukrotnie. „On nie służy nikomu”, mówi. „Zatem nie będę musiał”. Flitwick wyjmuje okulary i zakłada je z powrotem. „Kontrzaklęcie z jednego przecinka! Przez pół wieku nikt tego nie dostrzegł”.",
        "next": "end:ask",
        "effects": {
         "moral": {
@@ -1117,12 +1462,28 @@
       {
        "title": "Zostaw. Najsilniejszy będzie ktoś od nas",
        "desc": "Ryzykowny rachunek",
-       "result": "„Kto?”, pyta Strażnik i patrzy. Nie odwracasz wzroku. „Aha”, mówi. „Zobaczymy”. Flitwick w drodze na górę milczy przez cztery piętra. Na piątym mówi: „Mam nadzieję, że wiesz, co robisz”. I nie brzmi to jak pytanie.",
+       "result": "„Kto?”, pyta Strażnik. Nie odwracasz wzroku. Patrzy na Ciebie tak samo długo, jak kiedyś musiał patrzeć na tamtego ucznia. „Zobaczymy”, mówi. Flitwick milczy przez cztery piętra. Na piątym zatrzymuje się. „Tamten uczeń też nie kłamał, gdy to mówił”, stwierdza. „Naprawdę był najsilniejszy. Proszę o tym pomyśleć. Wtedy nie pomyślał nikt”.",
        "next": "end:claim",
        "effects": {
         "moral": {
          "power": 2,
          "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Stań przed nim i niech rozkaz trafi w Ciebie",
+       "desc": "Kamień posłucha dopiero Twojego „nie”",
+       "result": "Mówisz mu, żeby w czerwcu patrzył najpierw na Ciebie. „Rozkaz przejdzie”, ostrzega. „Najpierw przez kogoś, kto może odmówić”, odpowiadasz. Strażnik klęka, aż jego twarz jest na wysokości Twojej. „Tak robili ci, którzy mnie zbudowali”, mówi. „Przed tamtym”.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "end:ask",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
         }
        }
       }
@@ -1133,7 +1494,7 @@
     {
      "id": "free",
      "title": "Co chcesz",
-     "text": "Strażnik zwiedza zamek. Dwieście lat pilnował piwnicy i nie wiedział, że są okna. Stoi teraz przy jednym całymi dniami. Pierwszaki wieszają na nim szaliki. Nie zdejmuje ich, bo nikt mu nie kazał.",
+     "text": "Strażnik odkrył, że w zamku są okna. Wybrał jedno, na zachód, i co wieczór ogląda, jak gaśnie jezioro. Pierwszoroczni wieszają na nim szaliki. Kiedy ktoś pyta, czy będzie ich bronił w czerwcu, odpowiada: „Zastanawiam się. Pozwolono mi”.",
      "effects": {
       "points": 1
      }
@@ -1141,7 +1502,7 @@
     {
      "id": "ask",
      "title": "Dopisek dłutem",
-     "text": "Flitwick każe wszystkim na egzaminie napisać to zdanie z pamięci, całe, z dopiskiem. „Połowa magii obronnej”, mówi, „to są dopiski”. Strażnik jest cytowany w trzech wypracowaniach. Udaje, że go to nie cieszy.",
+     "text": "Flitwick każe wszystkim na egzaminie zapisać to zdanie z pamięci, razem z dopiskiem. Obok wiesza stare wypracowanie tym samym pięknym pismem, z najwyższą oceną. „Żebyśmy pamiętali”, mówi, „że nie wszystko należy oceniać za styl”.",
      "effects": {
       "points": 1
      }
@@ -1149,10 +1510,10 @@
     {
      "id": "claim",
      "title": "Zobaczymy",
-     "text": "Od tej nocy, gdziekolwiek idziesz, słyszysz pod podłogą ciężkie, spokojne kroki. Jakby ktoś szedł za Tobą piętro niżej i notował. Nie wiadomo, czy to straż, czy egzamin."
+     "text": "Od tej nocy słyszysz pod podłogą ciężkie, równe kroki. Zatrzymują się, kiedy Ty się zatrzymujesz. Strażnik nie powiedział, czy Cię pilnuje, czy sprawdza. Flitwick zapytany o to odpowiada, że różnicy może nie być."
     }
    ],
-   "notes": "q-y7-guardian-ally: sojusznik w finale (src/legacy.ts)."
+   "notes": "q-y7-guardian-came: sojusznik w finale (src/legacy.ts). q-y7-guardian-mend: dawna krzywda naprawiona czynem (src/bonds.ts)."
   },
   {
    "id": "y7-dark",
@@ -1171,12 +1532,12 @@
      "id": "s1",
      "location": "library",
      "title": "Z dedykacją",
-     "text": "Snape kładzie na stole książkę szczypcami, jak rozżarzony węgiel. Okładka jest pusta. „Dziś rano stała na półce, na której wczoraj było puste miejsce”, mówi. „Otworzyłem ją na dedykacji. Dalej nie czytałem. Mam swoje lata i swoje powody”. Na pierwszej stronie jest Twoje imię, pięknym, równym pismem, i jedno zdanie: „Tego Ci nie powiedzą”. „Mogę ją spalić”, dodaje Snape. „Pytam”.",
+     "text": "Snape kładzie na stole książkę, trzymając ją szczypcami. Okładka jest pusta. „Wczoraj na tej półce było wolne miejsce”, mówi. „Dziś stało na nim to. Przeczytałem dedykację i zamknąłem”. Na pierwszej stronie jest Twoje imię, pięknym, równym pismem, a pod nim: „Tego Ci nie powiedzą”. „Mogę ją spalić od razu”, dodaje. „Pytam, bo kiedy miałem szesnaście lat, nikt mnie nie zapytał. Zabrano mi podobną, więc znalazłem sobie drugą”.",
      "choices": [
       {
        "title": "„Najpierw chcę wiedzieć, co tam jest”",
        "desc": "Wiedza to jeszcze nie czyn",
-       "result": "Snape odkłada szczypce. „Tak”, mówi. „Też tak powiedziałem”. Siada naprzeciwko i zapala drugą lampę. Nie wychodzi. Widać, że postanowił nie wychodzić, choćby to miało potrwać do świtu.",
+       "result": "Snape odkłada szczypce. „Tak”, mówi. „Tego się spodziewałem”. Mógłby zabronić i widać, że to rozważa. Zamiast tego przysuwa sobie krzesło i zapala drugą lampę. „Będę siedział tutaj. Jeżeli w pewnej chwili uznasz, że Ci przeszkadzam, proszę zamknąć książkę natychmiast. To będzie znak”.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -1187,7 +1548,7 @@
       {
        "title": "„Przeczytajmy ją razem, na głos”",
        "desc": "Sekrety tego nie lubią",
-       "result": "Przy pierwszym zdaniu litery czerwienieją. Przy trzecim próbują uciec z kartki. „Nie znosi świadków”, zauważa Snape z zainteresowaniem. „Zapamiętam to na zebrania”. Czyta dalej, tonem, jakim czyta się skład kremu do butów.",
+       "result": "Przy pierwszym zdaniu litery bledną. Przy trzecim część z nich próbuje przesunąć się na następną stronę. „Nie lubi świadków”, zauważa Snape. Przejmuje książkę i czyta dalej sam, głosem, jakim odczytuje się listę nieobecnych. Zdania, które miały brzmieć jak objawienie, brzmią jak instrukcja obsługi.",
        "next": "s2-aloud",
        "effects": {
         "moral": {
@@ -1202,12 +1563,12 @@
      "id": "s2",
      "location": "library",
      "title": "Co jest w środku",
-     "text": "W środku jest prawda, i to jest najgorsze. Jest tam zaklęcie, po którym nikt nigdy nie powie Ci „nie”. Wzór jest prosty. Składniki masz wszystkie: jedno wspomnienie o kimś, kto Ci ufa. Dalej, drobnym drukiem: „Wspomnienie zostanie zużyte. Nie zauważysz, czego brakuje”. Snape zakrywa dłonią dolny róg strony, jakby tam było coś, co zna na pamięć.",
+     "text": "To nie są kłamstwa i dlatego trudno przestać czytać. W trzecim rozdziale jest zaklęcie, po którym nikt nigdy nie powie Ci „nie”. Wzór zajmuje pół strony. Składnik jest jeden: wspomnienie o kimś, kto Ci ufa. Niżej, drobnym drukiem: „Wspomnienie ulega zużyciu. Nie zauważysz, czego brakuje”. Snape zakrywa dłonią dolny róg strony. „Tego fragmentu nie musisz czytać”, mówi. „Mogę Ci powiedzieć, jak to się kończy”.",
      "choices": [
       {
        "title": "Przeczytaj do końca",
        "desc": "Drobny druk także",
-       "result": "Ostatnia strona jest lustrem. Widać w nim Ciebie, bardzo wyraźnie, i nikogo dookoła. „Teraz już umiesz”, mówi książka zadowolona. Rozglądasz się. Snape siedzi tam, gdzie siedział. Ale przez sekundę Cię nie widać w jego oczach.",
+       "result": "Czytasz do ostatniej strony. Jest gładka i odbija Twoją twarz, bardzo wyraźnie, a za nią pusty pokój. Podnosisz głowę. Snape siedzi tam, gdzie siedział. „Pomyśl teraz o kimś, kto Ci ufa”, mówi. „Podaj imię”. Otwierasz usta, żeby odpowiedzieć, i przez długą chwilę nie przychodzi Ci do głowy nikt.",
        "next": "s3",
        "effects": {
         "flags": [
@@ -1222,7 +1583,7 @@
       {
        "title": "Przepisz sam początek, na przestrogę",
        "desc": "Do Działu Ksiąg Zakazanych",
-       "result": "Trzy zdania, trzy razy sprawdzone, bez wzoru. Snape dopisuje na marginesie: „Skutki: patrz ja”. Skreśla. Pisze: „Skutki: poważne”. Potem jednak skreśla i to i przywraca pierwszą wersję. Podpisuje.",
+       "result": "Zapisujesz trzy zdania, bez wzoru. Na marginesie zostaje rubryka „Skutki”. Snape bierze pióro i przez chwilę trzyma je nad papierem. „Trwałe”, pisze w końcu i podpisuje się pełnym nazwiskiem, czego nie robi nigdy. „Jeżeli ktoś kiedyś to przeczyta i będzie miał pytania”, mówi, „ma wiedzieć, do kogo z nimi przyjść”.",
        "next": "s3",
        "effects": {
         "moral": {
@@ -1234,12 +1595,29 @@
       {
        "title": "Zamknij książkę w połowie zdania",
        "desc": "Autor nie znosi, gdy się go nie dokańcza",
-       "result": "Okładka szarpie Ci się w rękach jak ryba. „Nie chcesz wiedzieć?”, pyta papier. „Chcę”, odpowiadasz. „I nie przeczytam”. To jest dużo trudniejsze niż „nie chcę” i Snape, który się zna, powoli kiwa głową.",
+       "result": "Okładka szarpie Ci się w rękach. „Nie chcesz wiedzieć?”, wypisuje się na niej atramentem. „Chcę”, odpowiadasz. „I nie przeczytam”. Pismo rozjeżdża się, jakby ktoś szarpnął piszącego za rękaw. Snape przygląda Ci się bez wyrazu. „Mnie zajęło to jedenaście lat”, mówi. „Proszę nie uważać tego za pochwałę. To informacja”.",
        "next": "s3",
        "effects": {
         "moral": {
          "loyalty": 1,
          "sacrifice": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Sprawdź przypisy, zamiast czytać wzór",
+       "desc": "Każda książka skądś przepisuje",
+       "result": "Pierwszy przypis prowadzi do dzieła, które nie istnieje. Drugi do tej samej książki, strona czterdzieści. Trzeci do Twojego nazwiska. „Cytuje sam siebie”, mówisz. Snape prycha, co u niego znaczy śmiech. „Zawsze tak robił. Prace też oddawał bez bibliografii”.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
         },
         "points": 1
        }
@@ -1250,12 +1628,12 @@
      "id": "s2-aloud",
      "location": "library",
      "title": "Książka, która się jąka",
-     "text": "Czytacie na zmianę, po akapicie. Książka jest coraz bardziej zażenowana. Zdania o potędze brzmią w lampce bibliotecznej jak ogłoszenie o sprzedaży roweru. Wzór na zaklęcie, po którym nikt nie powie „nie”, zaczyna się od słów „weź wspomnienie o kimś, kto Ci ufa”. Snape przestaje czytać. „Nie”, mówi. Długa cisza. „Widzi książka?”, dodaje po namyśle. „Działa bez zaklęcia”.",
+     "text": "Czytacie na zmianę, po akapicie. Wieczorem, przy jednej lampie, te zdania brzmiałyby jak zwierzenie. Czytane na głos okazują się krótkie i ciągle o tym samym: że inni są słabsi. W trzecim rozdziale jest zaklęcie, po którym nikt nie powie Ci „nie”. Wzór zaczyna się od słów „weź wspomnienie o kimś, kto Ci ufa”. Snape przerywa w pół linijki. „Dalej nie czytamy”, mówi. „Ja wiem, że ono działa”.",
      "choices": [
       {
        "title": "Zapytaj, jakie wspomnienie on oddał",
        "desc": "Można nie odpowiadać",
-       "result": "„Nie wiem”, odpowiada Snape. „Na tym to polega”. Poprawia lampę. „Czasem czuję zapach lilii i nie mam pojęcia skąd”. Zamyka książkę, delikatnie, choć na to nie zasłużyła. Dzwon bije pierwszą. Zostajecie jeszcze trochę.",
+       "result": "„Nie wiem”, odpowiada Snape. „Na tym polega to zaklęcie”. Poprawia lampę, choć stoi równo. „Czasem w maju czuję zapach lilii i muszę wyjść z sali. Nie mam pojęcia dlaczego. Pamiętam tylko, że oddałem to dobrowolnie i że wydawało mi się niewiele warte”. Zamyka książkę. Dzwon bije pierwszą, a żadne z Was nie wstaje.",
        "next": "s3",
        "effects": {
         "moral": {
@@ -1269,7 +1647,7 @@
       {
        "title": "Dopisz na marginesie swoje „nie”",
        "desc": "Podpisz się",
-       "result": "Atrament wsiąka z sykiem. Pod Twoim „nie” Snape stawia swoje, drobne i zielone, a potem datę. Po chwili papier wokół obu słów robi się biały jak śnieg. Zaraza nie lubi, kiedy się ją podpisuje.",
+       "result": "Atrament wsiąka z sykiem. Pod Twoim „nie” Snape stawia swoje, drobne i zielone, a potem datę. Papier wokół obu słów bieleje i biel powoli rozchodzi się po stronie, linijka po linijce. „Data jest istotna”, mówi. „Za rok będzie się chciało przeczytać to jeszcze raz. Wtedy proszę spojrzeć, że już raz się udało”.",
        "next": "s3",
        "effects": {
         "moral": {
@@ -1285,12 +1663,12 @@
      "id": "s3",
      "location": "dungeon",
      "title": "Co zrobić z popiołem",
-     "text": "Trzecia siedem. W lochu pali się ogień pod pustym kociołkiem. Książka leży na desce, wytartej w jednym miejscu od krojenia. „Miałem taką samą”, mówi Snape. „Trzydzieści lat temu. Z inną dedykacją”. Podaje Ci szczypce, rękojeścią do przodu. „Swoją oddałem komuś, bo myślałem, że trzeba ją komuś oddać. Dopiero potem przyszło mi do głowy, że można inaczej”.",
+     "text": "Dochodzi czwarta. W lochu pali się ogień pod pustym kociołkiem. Książka leży na desce do krojenia. „Miałem taką samą”, mówi Snape. „Z inną dedykacją. Zaniosłem ją komuś, kto umiał z niej skorzystać, i byłem z tego dumny. Umarli od tego ludzie”. Mówi to tak, jak podaje się wynik doświadczenia. Potem obraca szczypce rękojeścią do przodu i podaje je Tobie. „Decyzja należy do właściciela”.",
      "choices": [
       {
        "title": "Wrzuć ją do ognia",
        "desc": "I popatrz, jak się pali",
-       "result": "Pali się na zielono i śpiewa. Na końcu zostaje z niej tylko dedykacja, jeden pasek papieru z Twoim imieniem. Snape podnosi go i oddaje Ci bez słowa. Imię jest w porządku. To reszta była kłamstwem.",
+       "result": "Pali się na zielono i do końca próbuje się otworzyć na trzecim rozdziale. Z popiołu zostaje pasek papieru z Twoim imieniem. Snape wyjmuje go szczypcami, sprawdza z obu stron i dopiero wtedy oddaje. „Imię jest w porządku”, mówi. „Reszta kłamała. Można je zatrzymać”. Odwraca się do kociołka i nie dodaje nic więcej.",
        "next": "end:ash",
        "effects": {
         "moral": {
@@ -1302,7 +1680,7 @@
       {
        "title": "Wymaż ją do czysta i zapisz na nowo",
        "desc": "Papier niczemu nie winien",
-       "result": "Litery odchodzą stronami. Zostaje dwieście pustych kartek i bardzo dobra oprawa. „Marnotrawstwo byłoby spalić”, przyznaje Snape. Na pierwszej stronie piszesz: „Co nam jednak powiedzieli”. Od rana dopisuje się cały zamek.",
+       "result": "Litery odchodzą stronami. Zostaje dwieście pustych kartek i bardzo dobra oprawa. Snape przerzuca je, szukając śladów, i nie znajduje. „Zbyt wiele osób dowiedziało się tego, co tam było, bo nikt im nie powiedział niczego innego”, mówi. Na pierwszej stronie piszesz: „Co nam jednak powiedziano”. Zostawiasz książkę w czytelni, z piórem.",
        "next": "end:blank",
        "spell": "evanesco",
        "effects": {
@@ -1315,7 +1693,7 @@
       {
        "title": "Zatrzymaj ją",
        "desc": "Na wszelki wypadek",
-       "result": "Snape nie zabrania. Otwiera Ci drzwi i patrzy, jak wkładasz książkę pod szatę. „Na wszelki wypadek”, powtarza. „To były moje słowa. Dokładnie te”. Gasi ogień. Na schodach książka jest ciepła i lekko mruczy.",
+       "result": "Snape nie zabrania. Patrzy, jak wkładasz książkę pod szatę. „Na wszelki wypadek”, powtarza. „To były moje słowa. Dokładnie te”. Gasi ogień i przytrzymuje Ci drzwi. „Moje biuro jest otwarte także w nocy. Nie będę pytał, z czym się przychodzi. Mnie zapytano i dlatego zawróciłem w progu”. Książka przez całe schody jest ciepła.",
        "next": "end:keep",
        "effects": {
         "moral": {
@@ -1330,7 +1708,7 @@
     {
      "id": "ash",
      "title": "Pasek papieru",
-     "text": "Pasek z imieniem służy za zakładkę w zwykłym podręczniku. Snape widzi go tam raz, w marcu, i do końca lekcji nie odejmuje nikomu ani jednego punktu. Klasa podejrzewa chorobę.",
+     "text": "Pasek z imieniem służy Ci za zakładkę w zwykłym podręczniku. Snape widzi go w marcu, przechodząc między ławkami. Zatrzymuje się na sekundę, po czym odejmuje pięć punktów Twojemu sąsiadowi za rozlany atrament. To chyba najcieplejsza rzecz, jaką umie zrobić.",
      "effects": {
       "points": 1
      }
@@ -1338,7 +1716,7 @@
     {
      "id": "blank",
      "title": "Co nam jednak powiedzieli",
-     "text": "Pierwszy wpis jest Goyle’a: „że koc trzeba wytrzepać”. Drugi Snape’a, podpisany „Anonim”, zielonym atramentem: „że da się wstać”. Książka ma już osiemdziesiąt stron i przestała mruczeć. Czasem tylko wzdycha.",
+     "text": "Pierwszy wpis jest Goyle’a: „że jak się boisz, to też możesz trzymać komuś drzwi”. Drugi, zielonym atramentem i bez podpisu: „że da się zawrócić także późno”. Po miesiącu książka ma osiemdziesiąt zapisanych stron i trzeba dokładać kartki.",
      "effects": {
       "points": 1
      }
@@ -1346,7 +1724,7 @@
     {
      "id": "keep",
      "title": "Na wszelki wypadek",
-     "text": "Leży na dnie kufra, owinięta w szalik. Czasem rano jest na wierzchu. Sny masz teraz bardzo wyraźne i nikt Ci się w nich nie sprzeciwia. O trzeciej siedem ktoś w szybie uchyla przed Tobą kapelusza, którego nie nosi.",
+     "text": "Książka leży na dnie kufra, owinięta w szalik. Czasem rano znajdujesz ją na wierzchu. We wtorek Neville opowiada przy śniadaniu, jak w pierwszej klasie dostał od Ciebie pomoc na schodach. Wszyscy się śmieją. Nie pamiętasz tych schodów.",
      "effects": {
       "trace": 2
      }
