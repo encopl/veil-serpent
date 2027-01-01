@@ -1,3 +1,42 @@
+# Raport QA 1.9.1-beta.1
+
+- TypeScript i build: PASS. Vitest: 1936 z 1936. Playwright/Chromium: PASS, dziewięć scenariuszy (393×852, offline).
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.9.1.md](RAPORT-1.9.1.md).
+
+# Raport QA 1.9.0-beta.1
+
+- TypeScript i build: PASS. Vitest: 1930 z 1934 w pełnym przebiegu, cztery błędy poprawione i sprawdzone osobno. Playwright/Chromium: PASS, dziewięć scenariuszy (393×852, offline).
+- 32 pełne siedmioletnie przebiegi bez błędu, wszystkie dziewięć finałów osiągnięte w każdym domu.
+- 1449 wcześniejszych zapisów jest poprawnych, gra dalej i nie traci talentów.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.9.0.md](RAPORT-1.9.0.md).
+
+# Raport QA 1.8.0-beta.1
+
+- TypeScript i build: PASS. Vitest: 1806 z 1806. Playwright/Chromium: PASS, dziewięć scenariuszy (393×852, offline).
+- 32 pełne siedmioletnie przebiegi bez błędu, 16 porównań z życiem szkolnym i bez niego, osiem przebiegów kontrolnych zgodnych z 1.7.0 co do liczby.
+- 224 zapisy z 1.7.0 są poprawne i grają dalej.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.8.0.md](RAPORT-1.8.0.md).
+
+# Raport QA 1.7.0-beta.1
+
+- TypeScript i build: PASS. Vitest: 1703 z 1703. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).
+- 17 ekranów szkoły w Chromium 430×932, także przy tekście powiększonym o połowę: nic nie wychodzi poza ekran, zero błędów JavaScript.
+- 32 pełne siedmioletnie przebiegi bez błędu, te same finały co w 1.6.2. Osiem dodatkowych z pomyłkami.
+- 32 gry ukończone w 1.6.2 zachowują sojuszników, cień i kronikę, a 224 zapisy z lutego są poprawne.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.7.0.md](RAPORT-1.7.0.md).
+
+# Raport QA 1.6.2-beta.1
+
+- TypeScript i build: PASS. Vitest: 1363 z 1363 w 36 plikach. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).
+- 32 pełne siedmioletnie przebiegi bez błędu, te same finały co w 1.6.1. Wszystkie dziewięć finałów osiągnięto w pełnych grach.
+- 32 gry ukończone w 1.6.1 zachowują sojuszników, cień i kronikę.
+- Nie uruchomiono WebKit i nie sprawdzono wersji na fizycznym iPhonie.
+- Szczegóły: [RAPORT-1.6.2.md](RAPORT-1.6.2.md).
+
 # Raport QA 1.6.1-beta.1
 
 - TypeScript i build: PASS. Vitest: 1330 z 1330 w 35 plikach. Playwright/Chromium: PASS, osiem scenariuszy (393×852, offline).

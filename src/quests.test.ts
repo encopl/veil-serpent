@@ -5,7 +5,7 @@ import {WEEK} from './calendar';
 import {mentorOf} from './mentors';
 import {schoolOf} from './education';
 import {thinking} from './combatSim';
-import {HIDDEN,QUESTS,QUEST_XP,choiceVisible,meets,questFightDone,whyNot,questBlocked,questOf,questRecord,questScene,questStatus,questsWith,sceneText,stepOf,type Condition,type Quest} from './quests';
+import {HIDDEN,QUESTS,QUEST_XP,choiceVisible,meets,questFightDone,whyNot,questBlocked,questOf,questRecord,questScene,questStatus,questsWith,sceneLater,sceneText,stepOf,type Condition,type Quest} from './quests';
 import old1 from '../tests/fixtures/save-0.1.0-chapter1.json';
 import old2 from '../tests/fixtures/save-0.2.0-chapter2.json';
 import quest5 from '../tests/fixtures/save-0.5.0-mid-quest.json';
@@ -36,6 +36,8 @@ describe('questy: rozgrywka',()=>{
     const r=questRecord(p,q.id),key=(r?.step??r?.ending??'')+'|'+p.flags.filter(f=>f.startsWith('q-'+q.id)&&read.includes('"'+f+'"')).sort().join();if(memo.has(key))return;memo.add(key);expect(validateSave(JSON.parse(JSON.stringify(p)))).toBe(true);
     if(r?.step===null){endings.add(r.ending!);for(const s of q.steps)s.choices.forEach((_c,n)=>expect(act(move(p,s.location),'q:'+q.id+':'+s.id+':'+n).quests).toEqual(p.quests));return}
     const s=questScene(p,q)!;texts.add(s.id+'|'+sceneText(p,s));
+    // Przerwa między scenami: najpierw blokuje, potem mija.
+    if(s.wait){expect(sceneLater(p,s)).toMatch(/za \d+ (dzień|dni)/);p=structuredClone(p);p.quests![q.id].day-=s.wait;expect(sceneLater(p,s)).toBeNull()}
     s.choices.forEach((c,n)=>{const before=rested(reach(p,s.location)),a='q:'+q.id+':'+s.id+':'+n;if(questBlocked(before,a)){expect(act(before,a)).toBe(before);return}const next=act(before,a);expect(next).not.toBe(before);taken.add(s.id+':'+n);
      if(c.fight){
       expect(next.combat?.encounter).toBe(a);let won=structuredClone(next);won.combat!.hp=1;won.hp=300;for(let i=0;won.combat&&i<60;i++)won=battle(won,thinking(won));
