@@ -172,5 +172,10 @@
 | 166 | 2.0.0-beta: wyłącz dźwięk i zagraj w trybie samolotowym | Pełna cisza, wszystko działa |
 | 167 | 2.0.0-beta: rok VI, finał turnieju | Słabości Dumbledore’a widać przed pierwszą walką |
 | 168 | 2.0.1-beta: talent „Kamienna bariera”, rzuć Reparo w turze z potężnym impulsem | Nie tracisz zdrowia, rośnie koncentracja, a rywal się odsłania |
+| 169 | 2.1.0-beta: Dziedziniec → „Sparing quidditcha w 2D”, każda pozycja po jednym meczu | Drążek pojawia się pod kciukiem, obraz jest płynny, ekran się nie przewija i nie powiększa |
+| 170 | 2.1.0-beta: trzymaj „Zryw”, steruj drugim kciukiem i dotykaj „Rzut” | Trzy dotknięcia naraz działają |
+| 171 | 2.1.0-beta: dzień meczu → „Zagraj mecz w 2D”, po bramce zamknij grę i wróć | Mecz wraca z tym samym wynikiem i czeka na „Graj dalej” |
+| 172 | 2.1.0-beta: w trakcie meczu zablokuj telefon | Mecz się zatrzymuje |
+| 173 | 2.1.0-beta: przerwa → „Dokończ mecz decyzjami” | Zwykły tryb przejmuje wynik |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

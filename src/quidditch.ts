@@ -11,11 +11,12 @@ import {busy,clamp,flag,moral,note,step,xp,type Player} from './engine';
 import {hash} from './hash';
 import {CAPTAINS,FAN,MISSED,PLANS,PLAYS,POSITIONS,STYLES,TEAMS,TRYOUT,type FanWay,type Member,type Position} from './quidditchTexts';
 import {changeRelation,nameOf,relationOf,type Acquaintance} from './social';
+import type {NamedSeat,Setup} from './pitch';
 import {ROMAN,yearOf,yearTime,type SchoolYear} from './year';
 /** `reserve`: zmiennik szukającego, który gra jeden mecz w sezonie. */
 export type Role=Position|'reserve';
 export type Score={us:number;them:number;/** Czy znicza złapał nasz szukający. Brak: mecz bez znicza. */snitch?:boolean};
-export type MatchNow={game:number;us:number;them:number;/** Inicjatywa: przewaga naszego szukającego. */ini:number;st:number;/** Poprzednie zagranie, −1 na początku. */last:number;turn:number;/** Szukający widzi znicza i decyduje. */sight?:boolean;waited?:boolean;/** Zdanie po ostatniej akcji. */line:string;hits:number};
+export type MatchNow={game:number;us:number;them:number;/** Inicjatywa: przewaga naszego szukającego. */ini:number;st:number;/** Poprzednie zagranie, −1 na początku. */last:number;turn:number;/** Szukający widzi znicza i decyduje. */sight?:boolean;waited?:boolean;/** Zdanie po ostatniej akcji. */line:string;hits:number;/** Od 2.1.0: mecz rozgrywany w 2D i jego czas w sekundach. Wynik zapisuje się po bramkach. */pitch?:{t:number}};
 export type Season={year:SchoolYear;role:Role|null;/** Zgranie 0–10. */team:number;/** Miesiące treningów. */trained:number[];/** Mecz, do którego rozpoznano rywala. */scouted?:number;/** Rozegrane przez gracza mecze domu: numer meczu i wynik. */played:Record<string,Score>;/** Obejrzane mecze. */watched:number[];fan:FanWay[];settled?:boolean};
 export type PastSeason={year:SchoolYear;role:Role;played:number;won:number;champion:boolean};
 export type QuidditchRecord={v:1;season:Season;past:PastSeason[];match:MatchNow|null};
@@ -101,8 +102,9 @@ export const nextOwn=(p:Player)=>has(p)?fixtures(p).find(f=>plays(p,f.game)&&pha
 export function quidBlocked(p:Player,action:string):string|null{
  const [,verb,a,b]=action.split(':'),m=matchNow(p),s=seasonOf(p);
  if(!has(p))return 'Pierwszoroczni nie grają w drużynie.';
- if(verb==='play'){if(!m||m.sight||String(m.turn)!==a||!/^[0-3]$/.test(b??''))return 'Teraz nie ma na to miejsca.';return null}
+ if(verb==='play'){if(!m||m.pitch||m.sight||String(m.turn)!==a||!/^[0-3]$/.test(b??''))return 'Teraz nie ma na to miejsca.';return null}
  if(verb==='dive'||verb==='hold')return !m?.sight?'Znicza nie widać.':verb==='hold'&&m.waited?'Druga taka chwila się nie trafi.':null;
+ if(verb==='pitch')return !m?.pitch?'Ten mecz nie toczy się na boisku 2D.':a==='decide'||pitchNumbers(p,m,action)?null:'Nieprawidłowy wynik.';
  if(busy(p))return 'Najpierw dokończ to, co trwa.';
  if(verb==='wait')return nextGame(p)&&!gameNow(p)?null:'Nie ma na co czekać.';
  if(p.location!=='court')return 'Boisko: Dziedziniec.';
@@ -120,7 +122,7 @@ export function quidBlocked(p:Player,action:string):string|null{
   return a==='scout'&&s.scouted===next.game?'Notatki o tych rywalach już masz.':a==='drill'&&s.team>=TEAM_MAX?'Lepiej się już nie zgracie.':null;
  }
  const now=gameNow(p);
- if(verb==='match')return now&&plays(p,now.game)?null:'Teraz nie ma Twojego meczu.';
+ if(verb==='match')return a!==undefined&&a!=='2d'?'Nie ma takiego meczu.':now&&plays(p,now.game)?null:'Teraz nie ma Twojego meczu.';
  if(verb==='fan'){if(!Object.hasOwn(FAN,a??''))return 'Nie ma takiego miejsca.';if(!now)return 'Na boisku nikogo nie ma.';return s.fan.includes(a as FanWay)?'To już było w tym roku.':null}
  return 'Nieznana czynność.';
 }
@@ -140,6 +142,32 @@ export function oddsOf(p:Player,m:MatchNow,n:number):Odds{
  if(skill)reasons.push('cechy +'+skill);if(team)reasons.push('zgranie +'+team);
  const at=(k:number)=>clamp(base+fit(k),10,92),chance=at(plan);
  return told||play.fit<0?{chance,low:chance,high:chance,reasons}:{chance,low:clamp(base-20,10,92),high:clamp(base+20,10,92),reasons};
+}
+/** Punkty z boiska 2D. Liczy się tylko wynik możliwy w quidditchu: same dziesiątki, nigdy mniej niż wcześniej, a znicz zawsze kończy mecz. */
+function pitchNumbers(p:Player,m:MatchNow,action:string){
+ const [,,kind,...raw]=action.split(':');if(!raw.length||raw.length!==(kind==='mark'?3:5)||!raw.every((x,i)=>/^\d{1,4}$/.test(x)||(kind==='end'&&i===2&&x==='x')))return null;
+ const score=(us:number,them:number,snitch?:boolean)=>us%10===0&&them%10===0&&us<=2000&&them<=2000&&us-(snitch===true?SNITCH:0)>=m.us&&them-(snitch===false?SNITCH:0)>=m.them;
+ if(kind==='mark'){const [t,us,them]=raw.map(Number);return t>=m.pitch!.t&&t<=3600&&score(us,them)?{t,us,them,snitch:undefined,a:0,b:0}:null}
+ if(kind!=='end'||(raw[2]==='x')!==snitchless(p,m.game)||!/^[01x]$/.test(raw[2]))return null;
+ const snitch=raw[2]==='x'?undefined:raw[2]==='1',us=+raw[0],them=+raw[1];return score(us,them,snitch)?{t:0,us,them,snitch,a:+raw[3],b:+raw[4]}:null;
+}
+const times=(n:number,one:string,few:string,many:string)=>n+' '+(n===1?one:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?few:many);
+/** Co gracz zrobił w tym meczu, zależnie od pozycji. */
+const PITCH_LINE:Record<Position,(a:number,b:number)=>string>={
+ chaser:(a,b)=>'Na Twoim koncie: '+times(a,'bramka','bramki','bramek')+' i '+times(b,'asysta','asysty','asyst')+'.',
+ keeper:(a,b)=>'Na Twoim koncie: '+times(a,'obrona','obrony','obron')+', a '+times(b,'rzut wpadł','rzuty wpadły','rzutów wpadło')+' w obręcz.',
+ beater:(a,b)=>'Na Twoim koncie: '+times(a,'celny tłuczek','celne tłuczki','celnych tłuczków')+' i '+times(b,'osłonięta osoba','osłonięte osoby','osłoniętych osób')+'.',
+ seeker:(a)=>a?'Na Twoim koncie: '+times(a,'udany zwód Wrońskiego','udane zwody Wrońskiego','udanych zwodów Wrońskiego')+'.':'Ten znicz długo nie dawał się zauważyć.'};
+const SEATS:readonly Position[]=['chaser','chaser','chaser','keeper','beater','beater','seeker'];
+/** Siedem miejsc drużyny w kolejności pozycji. `mine` oddaje jedno z nich graczowi. */
+export function seatsOf(house:House,year:SchoolYear,mine?:Position,me='Ty'):NamedSeat[]{
+ const team=[...teamOf(house,year,mine)];let given=false;
+ return SEATS.map(pos=>{if(pos===mine&&!given){given=true;return {name:me,pos,me:true}}const i=team.findIndex(m=>m.pos===pos);return {name:team.splice(i,1)[0].name,pos}});
+}
+/** Mecz z zapisu przełożony na boisko 2D. Cechy i zgranie pomagają trochę, resztę robi gracz. */
+export function pitchSetup(p:Player,m:MatchNow,slow=false):Setup{
+ const pos=positionIn(p,m.game),them=fixtureOf(p,m.game).away,year=yearOf(p);
+ return {seed:Math.floor(roll(p,m.game+'|boisko')*2**31),pos,us:p.house,them,names:[seatsOf(p.house,year,pos,p.name),seatsOf(them,year)],skill:clamp((skillOf(p,pos)-3)/5,0,1),team:teamwork(p)/TEAM_MAX,level:clamp((year-2)/5*.7+(rivalEdge(p,m.game)+.02)*7.5,0,1),scouted:seasonOf(p).scouted===m.game,snitch:!snitchless(p,m.game),slow,from:{t:m.pitch?.t??0,us:m.us,them:m.them}};
 }
 const rivalEdge=(p:Player,game:number)=>[-.02,0,.02][Math.floor(roll(p,game+'|forma')*3)];
 /** Szansa naszego szukającego. Prowadząca drużyna może wysłać mu pomoc, dlatego bramki też łapią znicza. */
@@ -202,7 +230,9 @@ export function quidditchAct(q:Player,action:string):boolean{
   if(a==='drill'){const before=s.team;s.team=Math.min(TEAM_MAX,s.team+(hasPerk(q,'team')?3:2));const mate=pick(q,'trening|'+s.trained.length,teamOf(q.house,yearOf(q),s.role==='reserve'?undefined:s.role!));report('Trening',mate.name+' leci obok Ciebie przez całą godzinę. '+mate.who,'Zgranie +'+(s.team-before)+'.')}
   else{s.scouted=next.game;const h=fixtureOf(q,next.game).away;report('Notatki o rywalach','Godzina na pustej trybunie, lornetka i termos. '+HOUSES[h].name+': '+STYLES[h].name.toLowerCase()+'. '+STYLES[h].desc,'W najbliższym meczu prawie zawsze rozpoznasz ich ustawienie.')}
   step(q);return true}
- case 'match':{const f=gameNow(q)!;r.match={game:f.game,us:0,them:0,ini:0,st:STAMINA,last:-1,turn:0,line:'Pani Hooch wypuszcza piłki. '+HOUSES[f.away].name+': '+STYLES[f.away].name.toLowerCase()+'. '+STYLES[f.away].desc,hits:0};if(q.school)q.school.report=null;return true}
+ case 'match':{const f=gameNow(q)!;r.match={game:f.game,us:0,them:0,ini:0,st:STAMINA,last:-1,turn:0,line:'Pani Hooch wypuszcza piłki. '+HOUSES[f.away].name+': '+STYLES[f.away].name.toLowerCase()+'. '+STYLES[f.away].desc,hits:0,...(a==='2d'?{pitch:{t:0}}:{})};if(q.school)q.school.report=null;return true}
+ case 'pitch':{const m=r.match!;if(a==='decide'){m.turn=Math.min(5,Math.floor(m.pitch!.t/25));m.line='Dalej prowadzisz mecz decyzjami. Na tablicy '+m.us+' do '+m.them+'.';delete m.pitch;return true}
+  const x=pitchNumbers(q,m,action)!;m.us=x.us;m.them=x.them;if(a==='mark'){m.pitch={t:x.t};return true}m.line=PITCH_LINE[positionIn(q,m.game)](x.a,x.b);finish(q,m,x.snitch);return true}
  case 'play':answer(q,r.match!,Number(b));return true;
  case 'dive':{const m=r.match!;grab(q,m,roll(q,m.game+'|nurkowanie|'+!!m.waited)*100<catchChance(q,m));return true}
  case 'hold':{const m=r.match!;if(roll(q,m.game+'|czekanie')*100<WAIT_RISK){m.line='Czekasz jedno mgnienie za długo. Ich szukający nie czeka.';grab(q,m,false)}else{m.waited=true;m.line='Czekasz. Ich szukający mija znicza o łokieć i leci dalej. Złoty punkt zwalnia tuż pod Tobą.'}return true}
@@ -237,5 +267,5 @@ export function validateQuidditch(x:unknown,year:number):x is QuidditchRecord{
  if(!obj(s.played)||!Object.entries(s.played).every(([k,v])=>['0','2','4'].includes(k)&&score(v))||!Array.isArray(s.watched)||!s.watched.every(n=>int(n,0,5))||!unique(s.watched)||!Array.isArray(s.fan)||!s.fan.every(f=>(FAN_WAYS as unknown[]).includes(f))||!(s.settled===undefined||typeof s.settled==='boolean'))return false;
  if(x.past.length>6||!x.past.every(y=>obj(y)&&int(y.year,2,year)&&role(y.role)&&int(y.played,0,3)&&int(y.won,0,y.played as number)&&typeof y.champion==='boolean'))return false;
  if(m===null)return true;
- return obj(m)&&s.year===year&&s.role!==null&&[0,2,4].includes(m.game as number)&&(s.role!=='reserve'||m.game===RESERVE_GAME)&&s.played[String(m.game)]===undefined&&int(m.us,0,2000)&&int(m.them,0,2000)&&typeof m.ini==='number'&&Math.abs(m.ini)<=4&&int(m.st,0,STAMINA+1)&&int(m.last,-1,3)&&int(m.turn,0,m.sight?TURNS:TURNS-1)&&(m.sight===undefined||(m.sight===true&&(s.role==='seeker'||s.role==='reserve')))&&(m.waited===undefined||(m.waited===true&&m.sight===true))&&typeof m.line==='string'&&int(m.hits,0,TURNS);
+ return obj(m)&&s.year===year&&s.role!==null&&[0,2,4].includes(m.game as number)&&(s.role!=='reserve'||m.game===RESERVE_GAME)&&s.played[String(m.game)]===undefined&&int(m.us,0,2000)&&int(m.them,0,2000)&&typeof m.ini==='number'&&Math.abs(m.ini)<=4&&int(m.st,0,STAMINA+1)&&int(m.last,-1,3)&&int(m.turn,0,m.sight?TURNS:TURNS-1)&&(m.sight===undefined||(m.sight===true&&(s.role==='seeker'||s.role==='reserve')))&&(m.waited===undefined||(m.waited===true&&m.sight===true))&&typeof m.line==='string'&&int(m.hits,0,TURNS)&&(m.pitch===undefined||(obj(m.pitch)&&int(m.pitch.t,0,3600)&&m.sight===undefined&&m.turn===0));
 }
