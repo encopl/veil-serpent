@@ -1,7 +1,7 @@
 // Dźwięk: domyślnie cisza i żadnego silnika audio, po włączeniu efekty i tło bez sieci, po wyłączeniu wszystko zamknięte.
 import {chromium,webkit} from 'playwright';
 import assert from 'node:assert/strict';
-const engine=process.env.BROWSER==='webkit'?'webkit':'chromium',url=process.env.TEST_URL||'http://127.0.0.1:4173/';
+const engine=process.env.BROWSER==='webkit'?'webkit':'chromium',url=process.env.BASE_URL||'http://127.0.0.1:4173/';
 const browser=await (engine==='webkit'?webkit.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']}));
 try{
  const context=await browser.newContext({viewport:{width:430,height:932},isMobile:true,hasTouch:true}),page=await context.newPage(),errors=[],asked=[];page.setDefaultTimeout(8000);page.on('pageerror',e=>errors.push(String(e)));page.on('request',r=>asked.push(r.url()));
