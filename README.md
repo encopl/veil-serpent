@@ -1,4 +1,4 @@
-# Veil of the Serpent · v2.1.0-beta.1
+# Veil of the Serpent · v2.2.0-beta.1
 
 Grywalne dwanaście oryginalnych rozdziałów nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -27,6 +27,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
 - Miejsca poza zamkiem: Hogsmeade w weekendy, skraj Zakazanego Lasu i brzeg jeziora. Dziewięć wyjazdów w dwóch latach, z wybranym towarzyszem i 27 możliwymi pamiątkami.
 - Alchemia z obserwacją kociołka: 9 składników, 7 receptur, 12 jednorazowych zamówień, 6 rzeczy do noszenia i eliksiry używane w walce oraz w questach.
+- Pojedynki na arenie: postacie naprzeciw siebie, cztery zaklęcia pod ręką, osiem rodzajów magii i tura opowiedziana krok po kroku.
 - Quidditch od roku II: mecz domu można zagrać w 2D na jednej z czterech pozycji albo poprowadzić decyzjami. Do tego sparingi bez stawki.
 - Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami. 33 przeciwników z ośmioma stylami walki, którzy uczą się nawyków gracza, i dwóch bossów o trzech obliczach. Po walce krótka analiza. Każde spotkanie fabularne ma wyjścia bez walki.
 - Cały rok szkolny: 6 przedmiotów, 30 lekcji, egzaminy z poprawkami, Puchar Domów, 16 wydarzeń, 6 zajęć specjalizacyjnych, 4 wyzwania, turniej pojedynków i misja „Druga pieczęć”.

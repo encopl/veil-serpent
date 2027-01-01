@@ -179,3 +179,8 @@
 | 173 | 2.1.0-beta: przerwa → „Dokończ mecz decyzjami” | Zwykły tryb przejmuje wynik |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
+| 174 | 2.2.0-beta: dowolny pojedynek na Dziedzińcu | Arena wypełnia ekran, nic nie chowa się pod wycięciem ani pod paskiem na dole |
+| 175 | 2.2.0-beta: rzuć po jednym zaklęciu każdego rodzaju | Animacje są płynne, a dotknięcie okna tekstu przyspiesza turę |
+| 176 | 2.2.0-beta: Księga zaklęć → zmień gwiazdki, zamknij grę w trakcie pojedynku i wróć | Wracają te same paski i ta sama czwórka |
+| 177 | 2.2.0-beta: Ustawienia → „Tylko cztery zaklęcia” | Poza czwórką nic nie da się rzucić, a po pierwszym ruchu nie da się jej zmienić |
+| 178 | 2.2.0-beta: Ustawienia → wyłącz „Arena” | Wraca widok z listą ruchów |

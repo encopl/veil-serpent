@@ -376,3 +376,12 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Wynik z boiska jest sprawdzany** w `quidBlocked`: same dziesiątki, nie mniej niż w zapisie, znicz tylko razem z końcem meczu.
 - **Cechy i zgranie pomagają najwyżej trochę.** O meczu decyduje gracz. „Spokojniejsza gra” nie zmienia nagród.
 - **Sparing** nie zostawia śladu w zapisie i jest jedynym miejscem, gdzie szukającym można być od roku II.
+
+## 34. Arena pojedynków (2.2.0)
+
+- **Arena to ekran, a nie zasady.** Wszystkie walki liczy dalej `combat.ts`. `arena.ts` opowiada turę na podstawie zapisu jej przebiegu i niczego nie zmienia.
+- **Zamiar rywala pozostaje jawny**, chociaż w Pokémonach go nie ma. Na nim stoi wyrównanie turniejów.
+- **Skuteczność trzeba odkryć.** Widać ją po próbie w tej walce (`combat.tried`), po wygranym treningu, z talentu i tam, gdzie gra już wcześniej ją pokazywała.
+- **Czwórka (`kit`) domyślnie jest tylko wygodą.** Ograniczenie do czterech zaklęć to ustawienie urządzenia, wyłączone na starcie, i nie dotyczy Strażnika ani Voldemorta.
+- **Bez własności Pokémonów:** żadnych ich grafik, nazw ani dźwięków.
+- **Widok z listą ruchów zostaje** w ustawieniach. Nowa informacja o walce musi trafić na oba ekrany.
