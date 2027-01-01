@@ -9,7 +9,7 @@ Wersja `2.0.0-beta.1`, 28 grudnia 2026, gałąź `feature/2.0.0-e-final` (na nie
 - **Wygoda:** księga zaklęć ma 5 ekranów zamiast 18, dziennik trzy zakładki zamiast 21 ekranów, a menu przycisk „Graj dalej”. Tekst ma trzy wielkości i najmniej 12 pikseli.
 - **Miejsca:** każdy dom ma własny pokój wspólny. Hogsmeade, jezioro, Las i Pokątna powstały od nowa, a sześć innych miejsc dostało ten sam malarski wygląd.
 - **Postacie:** rama portretu w kolorach domu z odznakami prefekta, drogi i drużyny. Ośmioro rywali ma obraz zamiast znaku, a odbicie ma twarz gracza.
-- **Portrety od Enco:** wstawione są Harry, Ron, Neville, Luna, Snape, McGonagall, Lupin, Hagrid, Ginny, Fred, Percy, Cho, Cedrik, Flitwick, Sprout, Binns i pani Pomfrey. Brakuje Prawie Bezgłowego Nicka, Zgredka i ośmiu młodszych wersji bohatera. Gra przyjmuje je pojedynczo, a do tego czasu zostają obecne obrazy.
+- **Portrety od Enco:** wszystkie 19 osób ma malowany portret. Brakuje tylko ośmiu młodszych wersji bohatera. Gra przyjmuje je pojedynczo, a do tego czasu zostają obecne obrazy.
 - **Dźwięk:** 14 krótkich efektów i tło trzech miejsc, bez plików i bez muzyki. Domyślnie wyłączony.
 - **Dumbledore w roku VI:** jego słabości widać przed finałem, a zdrowie spadło z 98 na 78.
 - **Teksty:** automat przejrzał całą treść gry pod kątem literówek, powtórzeń, cudzysłowów i form „-łeś/-łaś”. Poprawiono kilkanaście miejsc. **Nie był to pełny odczyt wszystkich 181 questów zdanie po zdaniu.**
