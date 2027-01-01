@@ -22,12 +22,14 @@ export function makeBuild(id:SpecId|'none',seed:number):Player{
  p.level=5;for(const k of Object.keys(p.attrs) as Attribute[])p.attrs[k]=b.attrs[k]??3;
  p.spells={light:0};for(const k of [...BASE,...b.spells])p.spells[k]=40;p.spells.riddikulus=20;p.path={talents:[...b.talents]};p.time=seed;p.hp=maxHP(p);p.mana=maxMana(p);return p;
 }
+/** Przegrana odsyła do komnaty, a w finale zostawia na miejscu, więc rozpoznaje się ją po wpisie w dzienniku. */
+const lost=(before:Player,q:Player)=>q.journal.slice(0,Math.max(0,q.journal.indexOf(before.journal[0]))).some(x=>/^(Porażka\.|Kolana uginają)/.test(x));
 /** Rozsądny gracz: porównuje skutek każdego ruchu w bieżącej turze. Nie zna następnych zamiarów. */
 export function thinking(p:Player):BattleAction{
  const c=p.combat!,moves=[...usableSpells(p),...MOVES.filter(m=>m!=='flee')].filter(m=>moveBlocked(p,m)===null);let best:BattleAction='focus',top=-Infinity;
  for(const m of moves){
   const q=battle(p,m),d=q.combat;let score:number;
-  if(!d)score=q.location==='dorm'?-1000:1000;
+  if(!d)score=lost(p,q)?-1000:1000;
   else{const danger=q.hp<maxHP(q)*.4?2:1;const push=1.2+c.turn*.06;score=((c.hp-d.hp)+((c.shell??0)-(d.shell??0)))*push+(q.hp-p.hp)*danger+(q.mana-p.mana)*(q.mana<8?.55:.25)+((d.focus??0)-(c.focus??0))*1.5
    +(Object.keys(d.foe??{}).filter(s=>s!=='steady'&&s!=='wet').length)*2+(d.foe?.wet&&p.spells.glacius!==undefined?3:0)-Object.keys(d.me??{}).filter(s=>s!=='steady').length*2+(d.dread?5:0)+(ENEMIES[d.kind].melee&&d.far?2:0)}
   if(score>top){top=score;best=m}
@@ -37,8 +39,8 @@ export function thinking(p:Player):BattleAction{
 export const spam=(k:SpellId)=>(p:Player):BattleAction=>moveBlocked(p,k)===null?k:'focus';
 export type Result={win:boolean;turns:number;hp:number;stalled:boolean};
 export function fight(p:Player,enemy:EnemyId,policy:(p:Player)=>BattleAction,limit=80):Result{
- let q=structuredClone(p),turns=0;beginCombat(q,enemy);while(q.combat&&turns<limit){const n=battle(q,policy(q));if(n===q)throw Error('Zablokowany ruch');q=n;turns++}
- return {win:!q.combat&&q.location!=='dorm',turns,hp:q.hp/maxHP(q),stalled:!!q.combat};
+ let q=structuredClone(p),turns=0,beaten=false;beginCombat(q,enemy);while(q.combat&&turns<limit){const n=battle(q,policy(q));if(n===q)throw Error('Zablokowany ruch');if(!n.combat)beaten=lost(q,n);q=n;turns++}
+ return {win:!q.combat&&!beaten,turns,hp:q.hp/maxHP(q),stalled:!!q.combat};
 }
 export function series(id:SpecId|'none',enemy:EnemyId,policy:(p:Player)=>BattleAction,n:number){
  let wins=0,turns=0,hp=0,stalled=0;for(let i=0;i<n;i++){const r=fight(makeBuild(id,i),enemy,policy);wins+=+r.win;turns+=r.turns;hp+=r.win?r.hp:0;stalled+=+r.stalled}

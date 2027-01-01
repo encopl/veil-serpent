@@ -416,6 +416,529 @@
         "ward": 60,
         "riddikulus": 40
       }
+    },
+    "sonorus": {
+      "yearMin": 3,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 11,
+      "mastery": {
+        "silence": 40
+      }
+    },
+    "avis": {
+      "yearMin": 3,
+      "monthFrom": 1,
+      "subject": "transfiguration",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 12,
+      "mastery": {
+        "levitate": 50
+      }
+    },
+    "incarcerous": {
+      "yearMin": 3,
+      "monthFrom": 1,
+      "subject": "defence",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 12,
+      "mastery": {
+        "bind": 50
+      }
+    },
+    "duro": {
+      "yearMin": 3,
+      "monthFrom": 3,
+      "subject": "transfiguration",
+      "lessons": 3,
+      "knowledge": 30,
+      "practice": 20,
+      "sessions": 3,
+      "levelMin": 13,
+      "mastery": {
+        "repair": 50
+      }
+    },
+    "muffliato": {
+      "yearMin": 3,
+      "monthFrom": 3,
+      "subject": "charms",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 25,
+      "sessions": 3,
+      "levelMin": 13,
+      "mastery": {
+        "silence": 50
+      }
+    },
+    "inimicum": {
+      "yearMin": 3,
+      "monthFrom": 4,
+      "subject": "defence",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 25,
+      "sessions": 3,
+      "levelMin": 14,
+      "mastery": {
+        "revelio": 25
+      }
+    },
+    "vulnera": {
+      "yearMin": 3,
+      "monthFrom": 5,
+      "subject": "potions",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 35,
+      "sessions": 5,
+      "levelMin": 15,
+      "mastery": {
+        "mend": 60
+      }
+    },
+    "totalum": {
+      "yearMin": 3,
+      "monthFrom": 7,
+      "subject": "defence",
+      "lessons": 5,
+      "knowledge": 55,
+      "practice": 45,
+      "sessions": 5,
+      "levelMin": 15,
+      "mastery": {
+        "ward": 70,
+        "impervius": 40
+      }
+    },
+    "ascendio": {
+      "yearMin": 4,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 16,
+      "mastery": {
+        "levitate": 60
+      }
+    },
+    "bombarda": {
+      "yearMin": 4,
+      "monthFrom": 1,
+      "subject": "defence",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 17,
+      "mastery": {
+        "reducto": 50
+      }
+    },
+    "anapneo": {
+      "yearMin": 4,
+      "monthFrom": 1,
+      "subject": "potions",
+      "lessons": 2,
+      "knowledge": 20,
+      "practice": 12,
+      "sessions": 3,
+      "levelMin": 16,
+      "mastery": {
+        "mend": 60
+      }
+    },
+    "prior": {
+      "yearMin": 4,
+      "monthFrom": 2,
+      "subject": "charms",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 17,
+      "mastery": {
+        "revelio": 30
+      }
+    },
+    "orchideus": {
+      "yearMin": 4,
+      "monthFrom": 2,
+      "subject": "transfiguration",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 16,
+      "mastery": {
+        "avis": 30
+      }
+    },
+    "oppugno": {
+      "yearMin": 4,
+      "monthFrom": 5,
+      "subject": "charms",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 30,
+      "sessions": 3,
+      "levelMin": 17,
+      "mastery": {
+        "avis": 50
+      }
+    },
+    "maxima": {
+      "yearMin": 4,
+      "monthFrom": 5,
+      "subject": "defence",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 35,
+      "sessions": 5,
+      "levelMin": 18,
+      "mastery": {
+        "totalum": 40,
+        "ward": 80
+      }
+    },
+    "piertotum": {
+      "yearMin": 4,
+      "monthFrom": 7,
+      "subject": "transfiguration",
+      "lessons": 5,
+      "knowledge": 55,
+      "practice": 45,
+      "sessions": 5,
+      "levelMin": 18,
+      "mastery": {
+        "locomotor": 60,
+        "duro": 50
+      }
+    },
+    "descendo": {
+      "yearMin": 5,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 18,
+      "mastery": {
+        "levitate": 70
+      }
+    },
+    "herbivicus": {
+      "yearMin": 5,
+      "monthFrom": 0,
+      "subject": "herbology",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 18,
+      "mastery": {
+        "orchideus": 30
+      }
+    },
+    "evanesco": {
+      "yearMin": 5,
+      "monthFrom": 1,
+      "subject": "transfiguration",
+      "lessons": 1,
+      "knowledge": 10,
+      "practice": 8,
+      "sessions": 3,
+      "levelMin": 18,
+      "mastery": {
+        "diffindo": 50
+      }
+    },
+    "ferula": {
+      "yearMin": 5,
+      "monthFrom": 1,
+      "subject": "potions",
+      "lessons": 1,
+      "knowledge": 10,
+      "practice": 8,
+      "sessions": 3,
+      "levelMin": 18,
+      "mastery": {
+        "anapneo": 30
+      }
+    },
+    "salvio": {
+      "yearMin": 5,
+      "monthFrom": 2,
+      "subject": "defence",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 19,
+      "mastery": {
+        "inimicum": 40
+      }
+    },
+    "protean": {
+      "yearMin": 5,
+      "monthFrom": 5,
+      "subject": "charms",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 30,
+      "sessions": 5,
+      "levelMin": 19,
+      "mastery": {
+        "prior": 30
+      }
+    },
+    "confringo": {
+      "yearMin": 5,
+      "monthFrom": 5,
+      "subject": "defence",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 35,
+      "sessions": 4,
+      "levelMin": 19,
+      "mastery": {
+        "bombarda": 50
+      }
+    },
+    "geminio": {
+      "yearMin": 5,
+      "monthFrom": 6,
+      "subject": "transfiguration",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 30,
+      "sessions": 4,
+      "levelMin": 19,
+      "mastery": {
+        "duro": 50
+      }
+    },
+    "aparecium": {
+      "yearMin": 6,
+      "monthFrom": 0,
+      "subject": "charms",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 20,
+      "mastery": {
+        "revelio": 40
+      }
+    },
+    "erecto": {
+      "yearMin": 6,
+      "monthFrom": 0,
+      "subject": "transfiguration",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 20,
+      "mastery": {
+        "duro": 50
+      }
+    },
+    "meteo": {
+      "yearMin": 6,
+      "monthFrom": 1,
+      "subject": "herbology",
+      "lessons": 1,
+      "knowledge": 10,
+      "practice": 8,
+      "sessions": 3,
+      "levelMin": 20,
+      "mastery": {
+        "herbivicus": 20
+      }
+    },
+    "rennervate": {
+      "yearMin": 6,
+      "monthFrom": 1,
+      "subject": "potions",
+      "lessons": 1,
+      "knowledge": 10,
+      "practice": 8,
+      "sessions": 3,
+      "levelMin": 20,
+      "mastery": {
+        "ferula": 20
+      }
+    },
+    "immobulus": {
+      "yearMin": 6,
+      "monthFrom": 2,
+      "subject": "defence",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 21,
+      "mastery": {
+        "impede": 60
+      }
+    },
+    "arresto": {
+      "yearMin": 6,
+      "monthFrom": 5,
+      "subject": "charms",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 30,
+      "sessions": 4,
+      "levelMin": 21,
+      "mastery": {
+        "descendo": 40
+      }
+    },
+    "horribilis": {
+      "yearMin": 6,
+      "monthFrom": 5,
+      "subject": "defence",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 35,
+      "sessions": 5,
+      "levelMin": 21,
+      "mastery": {
+        "maxima": 50
+      }
+    },
+    "defodio": {
+      "yearMin": 6,
+      "monthFrom": 6,
+      "subject": "transfiguration",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 30,
+      "sessions": 4,
+      "levelMin": 21,
+      "mastery": {
+        "evanesco": 40
+      }
+    },
+    "tergeo": {
+      "yearMin": 7,
+      "monthFrom": 0,
+      "subject": "potions",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 22,
+      "mastery": {
+        "evanesco": 20
+      }
+    },
+    "ventus": {
+      "yearMin": 7,
+      "monthFrom": 0,
+      "subject": "herbology",
+      "lessons": 1,
+      "knowledge": 8,
+      "practice": 5,
+      "sessions": 2,
+      "levelMin": 22,
+      "mastery": {
+        "meteo": 20
+      }
+    },
+    "everte": {
+      "yearMin": 7,
+      "monthFrom": 1,
+      "subject": "defence",
+      "lessons": 1,
+      "knowledge": 10,
+      "practice": 8,
+      "sessions": 3,
+      "levelMin": 22,
+      "mastery": {
+        "immobulus": 20
+      }
+    },
+    "solem": {
+      "yearMin": 7,
+      "monthFrom": 1,
+      "subject": "charms",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 23,
+      "mastery": {
+        "light": 60
+      }
+    },
+    "deletrius": {
+      "yearMin": 7,
+      "monthFrom": 2,
+      "subject": "transfiguration",
+      "lessons": 2,
+      "knowledge": 25,
+      "practice": 15,
+      "sessions": 3,
+      "levelMin": 23,
+      "mastery": {
+        "defodio": 20
+      }
+    },
+    "occlumens": {
+      "yearMin": 7,
+      "monthFrom": 2,
+      "subject": "defence",
+      "lessons": 3,
+      "knowledge": 35,
+      "practice": 20,
+      "sessions": 4,
+      "levelMin": 23,
+      "mastery": {
+        "horribilis": 20
+      }
+    },
+    "baubillious": {
+      "yearMin": 7,
+      "monthFrom": 5,
+      "subject": "charms",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 35,
+      "sessions": 5,
+      "levelMin": 23,
+      "mastery": {
+        "solem": 20
+      }
+    },
+    "fidelius": {
+      "yearMin": 7,
+      "monthFrom": 5,
+      "subject": "transfiguration",
+      "lessons": 4,
+      "knowledge": 45,
+      "practice": 30,
+      "sessions": 5,
+      "levelMin": 23,
+      "mastery": {
+        "protean": 20
+      }
     }
   }
 }

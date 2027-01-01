@@ -6,12 +6,12 @@ import {questBlocked} from './quests';
 import {TEA,TRIPS,type Trip,type TripId} from './trips';
 import {keepsakes,mood,placeShut,teaGuests,travelBlocked,travelOf,tripsAhead,tripsNow} from './travel';
 import saves8 from '../tests/fixtures/saves-0.8.0.json';
-import {grown,second} from '../tests/questPlayer';
+import {grown,second,third,fourth,fifth,sixth,seventh} from '../tests/questPlayer';
 const all=TRIPS as readonly (Trip&{id:TripId})[];
 /** Uczeń po rozmowie z Lupinem. Miesiąc liczony od września, dzień od poniedziałku. */
 const at=(month:number,day=0,period=0):Player=>{const p=createPlayer({name:'Rowan Ashford',portrait:0,house:'aster',origin:'ordinary',wand:'ash',trait:'mind'});p.stage=1;p.coins=60;p.time=month*WEEK+day*DAY+period;return p};
 /** Ten sam dzień w roku, do którego należy wyjazd. */
-const on=(t:Trip,month:number,day=0)=>t.year?second(at(0),month*WEEK+day*DAY):at(month,day);
+const on=(t:Trip,month:number,day=0)=>t.year?({2:second,3:third,4:fourth,5:fifth,6:sixth,7:seventh}[t.year])(at(0),month*WEEK+day*DAY):at(month,day);
 const free=(p:Player)=>{p.flags.push('permit-home');return p};
 const go=(t:Trip,who=t.who[0])=>act(on(t,t.month,5),'trip:go:'+t.id+':'+who);
 describe('miejsca poza zamkiem',()=>{
@@ -41,7 +41,7 @@ describe('herbata',()=>{
 describe('wyjazdy: treść',()=>{
  it.each(all.map(t=>[t.id,t] as const))('%s: teksty mieszczą się w limitach, a każdy odcinek ma drogę bez wymagań',(_,t)=>{
   const len=(s:string,a:number,b:number)=>{const n=[...s].length;expect(n,s.slice(0,60)).toBeGreaterThanOrEqual(a);expect(n,s.slice(0,60)).toBeLessThanOrEqual(b)};
-  for(const b of t.beats){len(b.title,1,40);len(b.text,150,600);expect(Object.keys(b.asides).sort()).toEqual([...t.who].sort());for(const a of Object.values(b.asides))len(a,20,220);expect(b.choices).toHaveLength(3);expect(new Set(b.choices.map(c=>c.mood)).size).toBe(3);expect(b.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.coins)).toBe(true);for(const c of b.choices){len(c.title,1,45);len(c.desc,1,60);len(c.result,100,350)}}
+  for(const b of t.beats){len(b.title,1,40);len(b.text,150,600);expect(Object.keys(b.asides).sort()).toEqual([...t.who].sort());for(const a of Object.values(b.asides))len(a,20,220);expect([3,4]).toContain(b.choices.length);expect(new Set(b.choices.map(c=>c.mood)).size).toBe(3);expect(b.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.coins)).toBe(true);for(const c of b.choices){len(c.title,1,45);len(c.desc,1,60);len(c.result,100,350)}}
   for(const e of Object.values(t.endings)){len(e.title,1,40);len(e.text,100,350);len(e.keepsake,1,40);len(e.about,1,80)}});
  it('żaden tekst nie zdradza płci gracza',()=>{const s=JSON.stringify([TRIPS,TEA]);expect(s.match(/(?<![\p{L}])(zrobiłeś|zrobiłaś|byłeś|byłaś|jesteś (gotowy|gotowa|sam|sama)|powinieneś|powinnaś)(?![\p{L}])/iu)).toBeNull()});
 });

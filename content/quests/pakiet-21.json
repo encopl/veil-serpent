@@ -1,0 +1,1417 @@
+{
+ "package": 21,
+ "quests": [
+  {
+   "id": "y3-lost",
+   "title": "Klub Zgubionych, rocznik drugi",
+   "size": "short",
+   "giver": "percy",
+   "summary": "Tilly z drugiego roku prowadzi Klub Zgubionych i ma kłopot: wszyscy członkowie znają już drogę.",
+   "start": {
+    "year": 3,
+    "stageMin": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Klub bez zgubionych",
+     "text": "Tilly ma w tym roku rok więcej, tę samą teczkę i dużo poważniejszą minę. „Klub Zgubionych się kończy”, oznajmia. „Wszyscy się odnaleźli”. Percy stoi za nią z odznaką tak wypolerowaną, że widać w niej sufit. Dwa stoły dalej siedzi pierwszoroczna Nell Marsh i studiuje plan zamku do góry nogami.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y2-small",
+         "ending": "lost"
+        }
+       },
+       "text": "„Założyliśmy ten klub razem”, przypomina Tilly i wyjmuje teczkę ze statutem. „Paragraf pierwszy: członkiem jest każdy, kto nie wie, gdzie jest. A wszyscy już wiedzą”. Percy przyznaje półgłosem, że to jedyny klub, za którego papierami będzie tęsknił. Dwa stoły dalej pierwszoroczna Nell Marsh studiuje plan zamku do góry nogami."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Przedstaw sobie Tilly i Nell",
+       "desc": "Jedna wie, jak to jest. Druga właśnie to sprawdza",
+       "result": "„Trzymasz odwrotnie”, mówi Tilly. „Wiem”, odpowiada Nell. „Tak lepiej widać schody”. Tilly ogląda plan, przekrzywia głowę i siada obok. Percy zapisuje w notesie: „ciągłość zapewniona”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj Tilly, co dawał jej ten klub",
+       "desc": "Może nie chodziło o drogę",
+       "result": "Tilly zastanawia się i mnie róg statutu. „Że jak się zgubię, to ktoś zauważy”, mówi wreszcie. Percy przestaje polerować odznakę. Okazuje się, że statut trzeba napisać od nowa i zacząć od tego zdania.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "court",
+     "title": "Pierwsza zbiórka",
+     "text": "Na pierwszą zbiórkę przychodzi jedenaście osób z pierwszego roku i jedna sowa. Tilly stoi na ławce i zapomina wszystkiego, co chciała powiedzieć. Widać to po uszach, które robią się czerwone. Nell szarpie Cię za rękaw. „Ona się zgubiła”, szepcze z uznaniem. „Na stojąco. To chyba najtrudniejszy sposób”.",
+     "choices": [
+      {
+       "title": "Podpowiedz Tilly pierwsze zdanie",
+       "desc": "Tylko pierwsze",
+       "result": "„Jeśli się zgubisz, ktoś zauważy”, powtarza Tilly. Dalej idzie już samo. Jedenaście osób kiwa głowami, a sowa siada jej na ramieniu, co w statucie zostaje później uznane za poparcie.",
+       "next": "end:statute",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Opowiedz, jak zdarzyło Ci się zgubić",
+       "desc": "Trzeci rok też nie wszystko wie",
+       "result": "Opowiadasz o schowku, który miał być skrótem. Ktoś z tyłu dorzuca łazienkę, która miała być klasą. Potem mówią wszyscy naraz i Tilly musi ustalać kolejność. Robi to świetnie. Czerwone uszy zostają, ale nikomu nie przeszkadzają.",
+       "next": "end:game",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Wyślij ptaki po całym dziedzińcu",
+       "desc": "Avis: kto złapie, ten prowadzi",
+       "result": "Ptaki rozlatują się po krużgankach i cały klub pędzi za nimi w dwunastu kierunkach. Po kwadransie wszyscy są zgubieni, zdyszani i szczęśliwi, a Tilly zbiera ich po kolei, licząc na głos.",
+       "next": "end:game",
+       "spell": "avis",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "statute",
+     "title": "Nowy paragraf pierwszy",
+     "text": "Nowy statut ma jedno zdanie i dwanaście podpisów, w tym odcisk sowiej łapy. Percy oprawia go w ramkę na własny koszt. Nell zostaje zastępczynią do spraw map trzymanych odwrotnie.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "game",
+     "title": "Zgubieni do kolacji",
+     "text": "Klub ustala, że w każdy czwartek gubi się wspólnie, a kto pierwszy znajdzie coś, czego nie ma na planie, wybiera deser. Do świąt odnajdują jedną klatkę schodową, dwa rękawy i rzeźbę, która od lat szukała towarzystwa.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "ambition": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y3-roof",
+   "title": "Dach nad mandragorami",
+   "size": "medium",
+   "giver": "brant",
+   "summary": "Pęka dach najstarszej szklarni. Sprout może ocalić albo szkło, albo to, co przez nie rośnie.",
+   "start": {
+    "year": 3,
+    "stageMin": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "greenhouse",
+     "title": "Rysa nad grządką",
+     "text": "Rysa biegnie przez cały szklany dach i kończy się dokładnie nad mandragorami. Wyszedł przez nią pęd bluszczu, grubszy od Twojego nadgarstka. „Rośnie tu od osiemdziesięciu lat”, mówi Sprout. „To on trzyma ten dach. I on go rozsadza”. Filch czeka przy drzwiach z piłą i zamówieniem na nowe szkło.",
+     "choices": [
+      {
+       "title": "Utwardź pęknięcie, zyskacie kilka dni",
+       "desc": "Duro: kamień poczeka, szkło nie",
+       "result": "Biały osad obiega rysę i trzask ustaje. „Do niedzieli wytrzyma”, ocenia Sprout i klepie szybę jak konia. Filch opiera piłę o ścianę z miną kogoś, komu odebrano przyjemność.",
+       "next": "s2-time",
+       "spell": "duro",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Obejrzyj bluszcz od korzenia",
+       "desc": "Może ma ważny powód",
+       "result": "Korzeń leży pod trzema warstwami starych doniczek. Ktoś posadził go w kubku z uszkiem i wydrapał na nim: „nie wyrywać, on się stara”. Sprout czyta to na głos i długo trzyma kubek przy fartuchu.",
+       "next": "s2-root",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Przenieście najpierw mandragory",
+       "desc": "Najpilniejsze rośnie w doniczkach",
+       "result": "Czterdzieści doniczek, nauszniki i ani jednego potknięcia. Przy trzydziestej dziewiątej mandragora otwiera oko i ziewa. Nikt nie oddycha. Przy czterdziestej Filch, bez pytania, przytrzymuje Wam drzwi.",
+       "next": "s2-time",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zmień szybę w coś, co ustąpi",
+       "desc": "Dach, który umie się przeciągnąć",
+       "result": "Jedna tafla robi się miękka jak skrzydło ważki. Bluszcz próbuje ją palcem, znajduje luz i przestaje napierać. „Na ile?”, pyta Filch. „Do niedzieli”, mówisz uczciwie. Szkło pamięta, że było szkłem. Sprout głaszcze je przez rękawicę i ono lekko mruczy.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s2-time",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-time",
+     "location": "greenhouse",
+     "title": "Do niedzieli",
+     "text": "Macie kilka dni i trzy pomysły, z których każdy komuś się nie podoba. Sprout rysuje patykiem w ziemi dach bez środkowej szyby. „Bluszcz mógłby tędy wyjść”, mówi, „ale zimą napada śniegu”. Neville przynosi cegłę, koc i notes i stawia je w rzędzie, jakby każda z tych rzeczy była odpowiedzią.",
+     "choices": [
+      {
+       "title": "Zaplanujcie okno, które bluszcz otwiera sam",
+       "desc": "Kiedy mu ciasno, pcha",
+       "result": "Zawias w jedną stronę, ciężarek w drugą. Bluszcz sprawdza mechanizm końcem pędu, bardzo ostrożnie, jak ktoś, kto pierwszy raz dostaje własny klucz. Neville notuje: „uchyla, gdy słońce”.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "knowledge": {
+           "herbology": 55
+          }
+         },
+         {
+          "lessons": {
+           "herbology": 2
+          }
+         },
+         {
+          "attr": {
+           "mind": 5
+          }
+         }
+        ]
+       },
+       "effects": {
+        "points": 2,
+        "mentor": {
+         "brant": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj w wiosce o stare szkło",
+       "desc": "Grubsze i krzywe, ale mocne",
+       "result": "Zakład zdejmuje z półki szyby, których nikt nie chciał, bo zniekształcają widok. „Roślinie nie zależy na widoku”, zauważa szklarz. Mandragory pod taką szybą wyglądają na uśmiechnięte. Sprout uważa, że to im się należało.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-root",
+     "location": "greenhouse",
+     "title": "Kubek z uszkiem",
+     "text": "W starym rejestrze szklarni przy numerze kubka widnieje imię: Eliza, drugi rok. Uczyła się tu tylko jedną zimę. Bluszcz był jej pracą domową i dostała za niego zero, bo „nie wykazywał oznak życia”. Sprout zdejmuje okulary. „Trzeba by poprawić tę ocenę”, mówi. „Tylko jak to się robi po osiemdziesięciu latach?”",
+     "choices": [
+      {
+       "title": "Wystawcie ocenę teraz, na piśmie",
+       "desc": "Rejestr ma jeszcze wolną rubrykę",
+       "result": "Sprout pisze powoli: „Wybitny. Nadal rośnie”. Kiedy stawia kropkę, bluszcz wypuszcza jeden liść, mały i bardzo zielony. Może to zwykły przypadek. Nikt przy stole tak nie uważa.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "mentor": {
+         "brant": 1
+        }
+       }
+      },
+      {
+       "title": "Poszukajcie Elizy albo jej rodziny",
+       "desc": "Ktoś mógłby się ucieszyć",
+       "result": "Sowa wraca po dwóch dniach. List pisze wnuczka: babcia miała w ogrodzie bluszcz i zawsze powtarzała, że to ten drugi, gorszy. „Pierwszy”, twierdziła, „na pewno trzyma już cały zamek”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "greenhouse",
+     "title": "Piła i zawias",
+     "text": "W niedzielę przychodzi wichura. Dach jęczy, a bluszcz napina się jak lina. Filch stoi z piłą, Sprout z zawiasem w fartuchu, a Neville trzyma drabinę obiema rękami i jedną nogą. „Teraz”, woła Sprout przez wiatr. „Cokolwiek robimy, robimy to teraz”. Nad Wami pęka pierwsza szyba.",
+     "choices": [
+      {
+       "title": "Rozbierzcie środek dachu",
+       "desc": "Bluszcz zostanie podporą",
+       "result": "Szkło schodzi szyba po szybie, z rąk do rąk. Kiedy znika ostatnia, bluszcz prostuje się o cały metr. Wichura wpada do środka, rozgląda się i wychodzi. Dach trzyma.",
+       "next": "end:open",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Przytnij pęd i posadź go pod murem",
+       "desc": "Trochę boli, za to na długo",
+       "result": "Filch podaje piłę bez słowa. Sprout tnie sama, jednym ruchem, i od razu owija ranę wilgotnym mchem. Pęd ląduje w ziemi, zanim zdąży się obrazić. Rano ma już trzy nowe liście.",
+       "next": "end:cutting",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Wzmocnij szkło wokół rośliny",
+       "desc": "Dla każdego dość miejsca",
+       "result": "Szkło zastyga, twardnieje jak kamień i omija bluszcz szerokim łukiem, jakby ktoś poprosił je o odrobinę taktu. Zostaje okrągły otwór, akurat na jeden gruby pęd. Neville schodzi z drabiny i dopiero teraz zauważa, że się bał.",
+       "next": "end:both",
+       "spell": "duro",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "open",
+     "title": "Szklarnia bez środka",
+     "text": "Zimą pośrodku szklarni pada śnieg, dokładnie na jeden krąg ziemi, a dookoła jest ciepło i pachnie miętą. Sprout prowadzi tam lekcje o cierpliwości. Bluszcz trzyma dach i, jak się zdaje, dyscyplinę.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "cutting",
+     "title": "Ten drugi",
+     "text": "Pod południowym murem rośnie teraz bluszcz z tabliczką „przeszczepiony, proszę nie współczuć”. Filch podlewa go we wtorki. Zapytany dlaczego, odpowiada, że to nadzór.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "law": 1
+      }
+     }
+    },
+    {
+     "id": "both",
+     "title": "Miejsce na jeden pęd",
+     "text": "Otwór w dachu dostaje mosiężną ramkę i numer w spisie okien. Neville sprawdza ją co tydzień. Mówi, że bluszcz nie opiera się już o szkło, tylko trzyma je za rękę.",
+     "effects": {
+      "points": 3,
+      "mentor": {
+       "brant": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y3-shop",
+   "title": "Sklep bez szyldu",
+   "size": "medium",
+   "giver": "fred",
+   "summary": "Bliźniacy testują sklep z żartami w schowku na trzecim piętrze. Mają jednego klienta i jedną skargę, od tej samej osoby.",
+   "start": {
+    "year": 3,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Pierwszy klient",
+     "text": "Schowek na trzecim piętrze ma teraz ladę ze starej tablicy, dzwonek i dwóch sprzedawców. Fred wita Cię ukłonem. „Mamy zadowolonego klienta”, mówi. „I niezadowolonego”, dodaje George. „To Lee. Kupił cukierki na katar i dostał kataru”. Na ladzie leży skarga, elegancko napisana i lekko zasmarkana.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-fred-debt",
+           "ending": "cover"
+          }
+         },
+         {
+          "quest": {
+           "id": "y2-corridor",
+           "ending": "ink"
+          }
+         }
+        ]
+       },
+       "text": "„Wspólnik!”, woła Fred zza lady ze starej tablicy. Schowek na trzecim piętrze ma teraz dzwonek i kasę z pudełka po butach. „Pamiętamy, kto nam pomagał, kiedy nie było warto”. George podsuwa Ci skargę, lekko zasmarkaną. „Lee kupił cukierki na katar i dostał kataru. Reklamować to czy reklamować?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapytaj, czego Lee się spodziewał",
+       "desc": "Napis można czytać dwojako",
+       "result": "Lee odpowiada przez chusteczkę, że „na katar” to dla niego obietnica. Bliźniacy patrzą po sobie. „Myśmy uważali, że to ostrzeżenie”, mówi George. Przez chwilę słychać, jak w dwóch głowach naraz rodzi się regulamin.",
+       "next": "s2-label",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Spróbuj cukierka przed następnym klientem",
+       "desc": "Ktoś powinien",
+       "result": "Kichasz dziewiętnaście razy, a za dwudziestym z nosa wylatuje różowa bańka z napisem „dziękujemy”. „Bańki nie planowaliśmy!”, krzyczy Fred zachwycony i zapisuje wszystko, także to, że masz teraz bardzo czerwony nos.",
+       "next": "s2-test",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "rel": {
+         "fred": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Wycisz schowek, zanim usłyszy go Percy",
+       "desc": "Muffliato i dopiero wtedy interesy",
+       "result": "Percy przechodzi korytarzem, przystaje, marszczy czoło i dłubie w uchu. Odchodzi. Bliźniacy wpatrują się w Twoją różdżkę jak w księgę założycielską. „Zatrudniamy”, mówią równocześnie.",
+       "next": "s2-test",
+       "spell": "muffliato",
+       "effects": {
+        "points": 1,
+        "rel": {
+         "fred": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-label",
+     "location": "classroom",
+     "title": "Słowo na opakowaniu",
+     "text": "Bliźniacy ustawiają na ladzie wszystkie produkty i czytają etykiety po kolei. „Krzesło niespodzianka”. „Ciastka na odwagę”. „Mydło, które mówi prawdę”. Przy ostatnim George milknie. „Ktoś mógłby się po nim popłakać”, mówi. Fred otwiera usta, żeby zażartować, i zamyka je z powrotem.",
+     "choices": [
+      {
+       "title": "Na każdym pudełku opis tego, co naprawdę robi",
+       "desc": "I kto może żałować",
+       "result": "Etykieta mydła brzmi teraz: „Mówi prawdę. Nie zawsze Twoją. Nie dawać w prezencie bez pytania”. Sprzedają się trzy, wszystkie osobom, które długo myślały przed wyborem.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Mydło zdejmijcie z półki",
+       "desc": "Nie każdy pomysł musi być na sprzedaż",
+       "result": "Fred niesie mydło do kufra i zamyka wieko delikatnie. „Pierwszy towar wycofany”, mówi. „Poważna firma”. Brzmi to jak żart, ale George ściska mu ramię trochę dłużej, niż wymagałby tego żart.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Przerób mydło, zamiast je opisywać",
+       "desc": "Niech mówi prawdę tylko wtedy, gdy ktoś zapyta",
+       "result": "Pracujesz nad nim do kolacji. Teraz mydło milczy, dopóki się go nie zapyta, a wtedy najpierw upewnia się: „Na pewno?” George pyta. Mydło odpowiada mu szeptem. George kiwa głową i zawija je w papier jak coś kruchego. „To jest lepszy żart”, mówi. „Ten z czekaniem”.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-test",
+     "location": "classroom",
+     "title": "Dział prób",
+     "text": "Tworzycie dział prób: krzesło, wiadro, notes i Ty. Do wieczora wiadomo, że ciastka na odwagę działają przez cztery minuty, a potem człowiek przypomina sobie, co powiedział. „Komu?”, pyta George. Fred czerwieni się jak nigdy. „Nieważne komu”, odpowiada. „Ważne, że to trzeba napisać na pudełku”.",
+     "choices": [
+      {
+       "title": "Zapisz wyniki, także wstydliwe",
+       "desc": "Notes ma wytrzymać trzydzieści lat",
+       "result": "Na osobnej stronie, za zgodą badanego, stoi: „minuta trzecia, wyznanie, nieszkodliwe, uszy czerwone do kolacji”. Fred podpisuje się pod wynikiem inicjałem i prosi, żeby notes zawsze leżał grzbietem do ściany.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Zaproponuj, żeby skrócić działanie do minuty",
+       "desc": "Wystarczy na jedno zdanie",
+       "result": "Minuta odwagi okazuje się dokładnie tyle warta, ile potrzeba, żeby zapukać do czyichś drzwi i nie uciec. Bliźniacy podnoszą cenę o knuta, a potem opuszczają ją o dwa.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Klientka",
+     "text": "Przed zamknięciem przychodzi mała kolejka: jedna osoba. Profesor McGonagall ogląda ladę, dzwonek i pudełko po butach. „Słyszałam o działalności handlowej”, mówi. „Regulamin zabrania jej w klasach, na korytarzach i na dziedzińcu”. Robi przerwę. „O schowkach milczy. Zawsze mnie to dziwiło. Co mają Państwo na długie posiedzenia rady?”",
+     "choices": [
+      {
+       "title": "Opowiedz jej o wszystkim, także o katarze",
+       "desc": "Szczerość to też reklama",
+       "result": "McGonagall czyta notes od deski do deski i ani razu się nie uśmiecha. „Rzetelne”, orzeka. Dla niej to największe ze słów. Kupuje jedno ciastko na odwagę i nie zdradza, na jaką okazję.",
+       "next": "end:licence",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Sprzedaj jej krzesło niespodziankę",
+       "desc": "Rada pedagogiczna zapamięta to na długo",
+       "result": "Bliźniacy wstrzymują oddech. McGonagall siada na próbę. Krzesło bardzo uprzejmie mówi „przepraszam” i przesuwa się o krok w lewo. „Biorę”, oświadcza profesor. „Pan dyrektor siada zawsze w tym samym miejscu”.",
+       "next": "end:chair",
+       "effects": {
+        "moral": {
+         "power": 1
+        },
+        "rel": {
+         "fred": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj zamknięcie sklepu do wakacji",
+       "desc": "Lepiej otworzyć raz a dobrze",
+       "result": "George zdejmuje dzwonek i zawija go w skarpetę. „W takim razie do zobaczenia”, mówi do schowka. Fred wygląda na przygnębionego przez cztery sekundy. W piątej rysuje już szyld.",
+       "next": "end:later",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "licence",
+     "title": "Rzetelne",
+     "text": "Na drzwiach schowka wisi karteczka: „Działalność znana gronu. M. McG.”. Bliźniacy twierdzą, że to najlepszy żart, jaki im się przytrafił, bo nikt poza Wami nie wierzy, że podpis jest prawdziwy.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "fred": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "chair",
+     "title": "Posiedzenie w ruchu",
+     "text": "Rada przeciąga się o godzinę, bo dyrektor trzy razy siada, trzy razy zostaje przeproszony i za czwartym prosi o takie krzesło do gabinetu. Fred i George mają pierwszego stałego klienta.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "fred": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "later",
+     "title": "Szyld w skarpecie",
+     "text": "W kufrze pod łóżkiem leży dzwonek, notes i rysunek szyldu, na którym zostawiono miejsce na trzecie nazwisko. „Na wszelki wypadek”, mówi Fred. George dodaje, że ołówkiem, ale mocno przyciśniętym.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "fred": {
+        "trust": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y3-sentence",
+   "title": "Kara, która nie wygasła",
+   "size": "long",
+   "giver": "hermione",
+   "summary": "Jedna klasa na drugim piętrze nie otwiera się od trzystu lat. Hermiona znalazła powód i jest oburzona.",
+   "start": {
+    "year": 3,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Wpis 1694",
+     "text": "Hermiona kładzie przed Tobą księgę kar, otwartą na roku 1694. „Thomas Pell, drugi rok”, czyta. „Zostanie po lekcjach w sali dziewiątej, dopóki nie powie prawdy”. Przesuwa palec w prawo. Rubryka „zakończono” jest pusta. „Sala dziewiąta nie otwiera się od trzystu lat”, dodaje cicho. „Zamek wciąż czeka, aż on ją powie”.",
+     "choices": [
+      {
+       "title": "Sprawdźcie, co stało się z Thomasem",
+       "desc": "Czy ktoś go stamtąd wypuścił?",
+       "result": "Hermiona, blada, sprawdza to pierwsze. Thomas Pell skończył szkołę, miał sklep z mapami i umarł w wieku osiemdziesięciu lat. Oddychacie oboje. „Wypuścili go oknem”, czyta Hermiona. „A o karze po prostu zapomnieli”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, o jaką prawdę chodziło",
+       "desc": "Bez pytania nie ma odpowiedzi",
+       "result": "W aktach jest zarzut: chłopiec miał zepsuć zegar na wieży i skłamać, że nie wie, jak to się stało. „Skąd wiedzieli, że kłamie?”, pyta Hermiona. Przewraca kartkę. „Bo nie wymyślili, co innego mogłoby być prawdą”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Sprawdź, kto miał prawo skończyć tę karę",
+       "desc": "Zamek słucha regulaminu, nie ludzi",
+       "result": "Paragraf jest na dole, pismem wielkości maku: karę może zakończyć „nauczyciel albo ten, komu na tym zależy”. Hermiona czyta to trzy razy. „To przecież każdy”, mówi. „Każdy, kto tu przyszedł przed nami, mógł. I nikt nie doczytał do dołu”.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Drzwi numer dziewięć",
+     "text": "Drzwi są wąskie, a przed nimi stoi zbroja z halabardą i bardzo starym rozkazem. „Kara trwa”, mówi blaszanym głosem. „Uczeń nie powiedział prawdy”. „Ucznia nie ma tu od trzystu lat!”, wybucha Hermiona. Zbroja zastanawia się nad tym ze zgrzytem. „To tłumaczy”, odpowiada, „dlaczego jest tak cicho”.",
+     "choices": [
+      {
+       "title": "Zapytaj zbroję, co wie o tamtym dniu",
+       "desc": "Stoi tu najdłużej ze wszystkich",
+       "result": "„Płakał”, mówi zbroja. „Powtarzał: »nie wiem«. W rozkazie nie było, co robić, gdy ktoś powtarza »nie wiem«”. Opiera halabardę o mur i rozprostowuje rękawicę.",
+       "next": "s3-clock",
+       "effects": {
+        "flags": [
+         "q-y3-sentence-voice"
+        ],
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Unieruchom zbroję i wejdźcie",
+       "desc": "Incarcerous: na pięć minut",
+       "result": "Liny oplatają blachę, starannie i bez jednego wgniecenia. „Protestuję”, mówi zbroja, „z ulgą”. Hermiona patrzy na Ciebie z naganą, na zegarek, a potem na zamek w drzwiach. I już ma w ręku wytrych.",
+       "next": "s3-room",
+       "spell": "incarcerous",
+       "effects": {
+        "moral": {
+         "power": 1
+        }
+       }
+      },
+      {
+       "title": "Stań ze zbroją do pojedynku o klucz",
+       "desc": "Tak załatwiano to w 1694",
+       "result": "„Nareszcie coś z regulaminu”, mówi zbroja i salutuje. Hermiona zakrywa oczy jedną ręką, a drugą notuje przebieg na potrzeby odwołania.",
+       "fight": {
+        "enemy": "armour",
+        "win": "s3-room",
+        "lose": "s3-clock"
+       },
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-room",
+     "location": "classroom",
+     "title": "Sala dziewiąta",
+     "monthFrom": 2,
+     "text": "W środku stoi jedna ławka, zwrócona do ściany. Nikt tu nie sprzątał, więc wszystko widać: ślady butów w kółko, wytarty parapet, a na blacie, małymi literami, sto razy to samo zdanie: „nie wiem, dlaczego stanął”. Setne jest inne. „Wiem, dlaczego stanął. Zimno mu było”. Hermiona siada na podłodze.",
+     "choices": [
+      {
+       "title": "Sprawdźcie to na zegarze",
+       "desc": "Może miał rację",
+       "result": "W mechanizmie na wieży, pod smarem, widać pękniętą sprężynę i datę mrozu wydrapaną gwoździem. Metal pęka na zimnie. Thomas powiedział im prawdę, tylko dziecinnym zdaniem, i nikt go nie zrozumiał.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Przepiszcie zdania z ławki, wszystkie sto",
+       "desc": "Dowód powinien być kompletny",
+       "result": "Zajmuje to dwa wieczory. Około sześćdziesiątego zdania litery robią się równe, jakby ktoś przestał się bać. Hermiona przepisuje je tak, jak stoją, z błędami, i pilnuje, żeby nikt ich nie poprawił.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "hermione": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-clock",
+     "location": "court",
+     "title": "Zegar, który zmarzł",
+     "monthFrom": 2,
+     "text": "Na wieży pokazują Wam stary mechanizm, odstawiony do kąta. Sprężyna pękła równo, bez śladu narzędzia. Obok ktoś wydrapał gwoździem: „mróz, jakiego nie było”. Hermiona dotyka metalu i cofa palce. „Zmarzł”, mówi. „Po prostu zmarzł. A oni zamknęli dziecko, bo nie umiało im tego wytłumaczyć”.",
+     "choices": [
+      {
+       "title": "Zabierzcie sprężynę jako dowód",
+       "desc": "W rejestrze lubią rzeczy, które można położyć",
+       "result": "Sprężyna jest lżejsza, niż wygląda. Hermiona zawija ją we własny szalik i całą drogę na dół niesie oburącz, jakby nadal mogła zmarznąć.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapiszcie, kto podpisał tę karę",
+       "desc": "Odpowiedzialność ma nazwisko",
+       "result": "Podpis należy do zastępcy dyrektora, który uczył potem jeszcze trzydzieści lat i został bohaterem portretu na czwartym piętrze. „Jest tam nadal”, mówi Hermiona. Po jej głosie słychać, że dziś go odwiedzicie.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "library",
+     "title": "Odwołanie",
+     "monthFrom": 3,
+     "text": "Regulamin przewiduje, że karę może zdjąć ten, kto ją nałożył. Portret z czwartego piętra przeniesiono więc na jeden wieczór do czytelni i ustawiono na krześle. Ma wielką brodę i małe oczy. „Chłopiec kłamał”, stwierdza. „Uczeń zawsze wie”. Hermiona oddycha przez nos. Patrzy na Ciebie, bo sama mogłaby powiedzieć zbyt dużo.",
+     "choices": [
+      {
+       "title": "Pokaż mu dowody i poczekaj",
+       "desc": "Bez jednego słowa komentarza",
+       "result": "Portret patrzy długo. Farba na jego policzkach zmienia odcień. „Trzydzieści lat opowiadałem to na lekcjach”, mówi w końcu. „Jako przykład”. Nikt mu nie pomaga skończyć tego zdania.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "„Kiedy pan ostatnio czegoś nie wiedział?”",
+       "desc": "Uprzejmie",
+       "result": "Mała cisza robi się duża. „Teraz”, odpowiada portret i wygląda przy tym o wiele młodziej. „Nie wiem teraz, co powinienem zrobić”. Hermiona podsuwa mu formularz. Oczywiście ma formularz.",
+       "next": "s5",
+       "effects": {
+        "rel": {
+         "hermione": {
+          "respect": 2
+         }
+        },
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś, żeby powiedział to przez Sonorus",
+       "desc": "Skoro uczył na głos, niech na głos odwoła",
+       "result": "„Thomas Pell mówił prawdę”, niesie się przez wszystkie piętra. Na korytarzach ludzie podnoszą głowy znad kanapek. Gdzieś na drugim piętrze, zupełnie bez niczyjej pomocy, szczęka zamek.",
+       "next": "s5",
+       "spell": "sonorus",
+       "effects": {
+        "moral": {
+         "power": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "classroom",
+     "title": "Zakończono",
+     "monthFrom": 4,
+     "text": "Sala dziewiąta stoi otworem. Wpada do niej światło, którego nie widziała od trzech stuleci, i odkrywa, że ściany są jasnozielone. W księdze kar czeka pusta rubryka „zakończono”. Hermiona podaje Ci pióro. „Ale co my z tym pokojem zrobimy?”, pyta. „Nie można go tak po prostu używać”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-y3-sentence-voice"
+        ]
+       },
+       "text": "Zbroja otwiera drzwi sama i odsuwa się z ukłonem. Do sali dziewiątej wpada światło, którego nie widziała od trzech stuleci, i odkrywa, że ściany są jasnozielone. „Czy mogę wejść?”, pyta zbroja. „Zawsze chciałem zobaczyć, czego pilnuję”. W księdze kar czeka pusta rubryka. Hermiona podaje Ci pióro i pyta, co teraz z tym pokojem."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Pokój dla tych, którzy mówią „nie wiem”",
+       "desc": "Bez ocen i bez ponaglania",
+       "result": "Na drzwiach zawisa kartka: „Tu wolno nie wiedzieć”. Do końca tygodnia ktoś dostawia drugą ławkę, potem trzecią, a czwartą przodem do okna.",
+       "next": "end:unknown",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zostawcie ławkę i sto zdań za szkłem",
+       "desc": "Żeby nikt nie zapomniał, jak to było",
+       "result": "Ławka dostaje najkrótszą tabliczkę w zamku: „Miał rację”. Nauczyciele przychodzą po jednym, zwykle wieczorem. Żaden nie zostaje krócej niż dziesięć minut.",
+       "next": "end:museum",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Przejrzyjcie resztę księgi kar",
+       "desc": "Ile rubryk jest jeszcze pustych?",
+       "result": "Pustych rubryk jest czterdzieści jeden. Hermiona podwija rękawy. „Czterdzieści jeden osób”, poprawia. Kończycie w maju, a zamek ma nagle trzy dodatkowe klasy, schody na strych i bardzo wdzięczną szafę.",
+       "next": "end:register",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "sacrifice": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "unknown",
+     "title": "Sala „nie wiem”",
+     "text": "Najczęściej zajęta sala w szkole nie ma tablicy. Snape zagląda do niej raz, odczytuje kartkę na drzwiach i mówi: „Wreszcie uczciwa nazwa”. Hermiona do dziś spiera się z Ronem, czy to była pochwała.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "hermione": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "museum",
+     "title": "Miał rację",
+     "text": "Pod szkłem leży sto zdań i jedna sprężyna. Każdy nowy nauczyciel musi przeczytać wszystkie, zanim dostanie klucz do gabinetu. Zasadę wprowadziła McGonagall, a pomysł podpisała Waszymi inicjałami.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "hermione": {
+        "respect": 2
+       }
+      },
+      "moral": {
+       "law": 1
+      }
+     }
+    },
+    {
+     "id": "register",
+     "title": "Czterdzieści jeden",
+     "text": "W rubryce „zakończono” czterdzieści jeden razy stoi Wasz podpis. Przy Thomasie Pellu Hermiona dopisała ołówkiem, wbrew wszystkim swoim zasadom o pisaniu w księgach: „Przepraszamy, że tak długo”.",
+     "effects": {
+      "points": 4,
+      "rel": {
+       "hermione": {
+        "trust": 1,
+        "respect": 1
+       }
+      }
+     }
+    }
+   ],
+   "notes": "q-y3-sentence-voice: gracz rozmawiał ze zbroją po dobroci; czyta to ostatnia scena."
+  },
+  {
+   "id": "y3-friendly",
+   "title": "Mecz towarzyski",
+   "size": "medium",
+   "giver": "cedric",
+   "summary": "Cedrik zranił kogoś w ćwiczebnym pojedynku. Rana jest mała, za to cisza po niej bardzo duża.",
+   "start": {
+    "year": 3,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Cisza po uderzeniu",
+     "text": "Cedrik siedzi na schodach i ogląda swoją różdżkę, jakby ktoś mu ją podmienił. „Mieliśmy ćwiczyć”, mówi. „Osłona Wayne’a pękła, a ja nie zdążyłem przerwać ruchu”. Wayne, z ręką na temblaku, przechodzi po drugiej stronie dziedzińca i bardzo starannie nie patrzy w Waszą stronę. Gapie patrzą w obie.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v6-fair-win",
+           "ending": "correct"
+          }
+         },
+         {
+          "quest": {
+           "id": "justice",
+           "ending": "owned"
+          }
+         }
+        ]
+       },
+       "text": "„Powinno się od razu powiedzieć prawdę”, zaczyna Cedrik zamiast powitania. „Tego nauczyłem się przy Tobie”. Ogląda swoją różdżkę, jakby ktoś mu ją podmienił. „Osłona Wayne’a pękła, a ja nie zdążyłem przerwać ruchu”. Po drugiej stronie dziedzińca Wayne, z ręką na temblaku, bardzo starannie nie patrzy w Waszą stronę."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Pójdź najpierw do Wayne’a",
+       "desc": "On ma temblak",
+       "result": "Wayne udaje, że ogląda mur. Potem pyta, czy Cedrik się śmiał. Mówisz, że nie. Wayne kiwa głową dziewięć razy, jakby przestawiał w środku jakieś meble, i robi Ci miejsce na ławce.",
+       "next": "s2-wayne",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś Cedrika o pokazanie tamtego ruchu",
+       "desc": "Powoli, bez zaklęcia",
+       "result": "Za trzecim powtórzeniem zatrzymuje rękę w połowie. „Tu”, mówi głucho. „Tu już widziałem, że osłona pęka. I pomyślałem: jeszcze zdążę wygrać”. Siada z powrotem na schodach, tylko niżej.",
+       "next": "s2-cedric",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "cedric": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Stań do tego samego pojedynku za Wayne’a",
+       "desc": "Te same ukłony, ten sam zwrot",
+       "result": "Cedrik blednie, ale się kłania. Przy tym samym zwrocie robi się cicho i Twoja osłona zaczyna drżeć dokładnie w tym samym miejscu. Cedrik puszcza różdżkę. Zwyczajnie, na bruk. „Dało się”, mówi. „Przez cały czas się dało”.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s2-cedric",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-wayne",
+     "location": "dorm",
+     "title": "Temblak",
+     "text": "Wayne nie jest zły o ranę. „Pani Pomfrey mówi, że w piątek zapomnę, która to ręka”, wyjaśnia. Chodzi o coś innego. Od wczoraj wszyscy pytają go, jak się czuje Cedrik. „Bo on tak to przeżywa”, mówi Wayne i nagle podnosi głos. „A ja co? Ja byłem tarczą!”",
+     "choices": [
+      {
+       "title": "Zapytaj, jak się czuje. Jego",
+       "desc": "Skoro nikt tego nie zrobił",
+       "result": "Wayne otwiera usta i okazuje się, że nie ma gotowej odpowiedzi. „Głupio”, mówi po namyśle. „I trochę jestem dumny, że nie krzyczałem”. Rozmawiacie, dopóki nie stygnie cała herbata w dzbanku.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zmień mu opatrunek tak, żeby nie bolało",
+       "desc": "Vulnera: powoli, z jego zgodą",
+       "result": "Skóra zamyka się cienką linią, jakby ktoś dopisywał koniec zdania. „Ładne”, przyznaje Wayne i porusza palcami. „Możesz to pokazać Cedrikowi? Żeby umiał. Tak na przyszłość”.",
+       "next": "s3",
+       "spell": "vulnera",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-cedric",
+     "location": "classroom",
+     "title": "Pół sekundy",
+     "text": "Cedrik ćwiczy przerywanie ruchu do północy. Pół sekundy, ćwierć, prawie nic. „Kiedyś myślałem, że uczciwość to przepisy”, mówi, zdyszany. „Wayne powiedział »stop«. Tylko cicho. Usłyszałem to dopiero dzisiaj, kiedy układałem sobie wszystko od nowa”. Na ławce leży niedokończony list, zaczynający się od „Ja wcale”.",
+     "choices": [
+      {
+       "title": "Skreśl z nim słowo „wcale”",
+       "desc": "Przeprosiny bez „ale” są krótsze",
+       "result": "Zostaje: „Ja”. Potem Cedrik długo siedzi i dopisuje resztę: „usłyszałem, że mówisz »stop«, i nie przestałem. To moja wina”. Ma jedno zdanie i mokre dłonie.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Ustalcie znak, którego nie da się przeoczyć",
+       "desc": "Dla wszystkich pojedynków w klubie",
+       "result": "Otwarta dłoń nad głową. Kto ją zobaczy, opuszcza różdżkę, choćby w połowie słowa. Cedrik wypróbowuje to sto razy i przy sto pierwszym nie musi już o tym myśleć.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "court",
+     "title": "Przy wszystkich",
+     "text": "W sobotę klub pojedynków zbiera się na dziedzińcu. Wayne przychodzi bez temblaka. Zapada cisza, w której każdy ma do powiedzenia coś mądrego i nikt nie chce być pierwszy. Cedrik wstaje. Wayne też wstaje. Stoją naprzeciwko siebie i obaj patrzą na Ciebie, jakby to od Ciebie miał paść sygnał.",
+     "choices": [
+      {
+       "title": "Daj głos Wayne’owi, zanim odezwie się Cedrik",
+       "desc": "Ten, kto był tarczą",
+       "result": "„Mówiłem »stop«”, zaczyna Wayne. „Następnym razem powiem głośniej. A Wy słuchajcie, nawet jak powiem cicho”. Cedrik mówi tylko: „Tak”. Wszystkie inne mądre rzeczy okazują się zbędne.",
+       "next": "end:shield",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "cedric": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Poproś ich, żeby pokazali znak wszystkim",
+       "desc": "Otwarta dłoń nad głową",
+       "result": "Podnoszą ręce równocześnie. Potem ktoś z Gryffindoru, ktoś ze Slytherinu i jeszcze dwadzieścia osób. Przez chwilę wygląda to, jakby cała szkoła chciała odpowiedzieć na to samo pytanie.",
+       "next": "end:sign",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj, żeby najpierw porozmawiali sami",
+       "desc": "Nie wszystko musi mieć widownię",
+       "result": "Klub odwraca się tyłem, bardzo niezgrabnie i z dobrymi chęciami. Na ławce pod murem dwie osoby rozmawiają przez kwadrans. Potem słychać śmiech, najpierw jeden, a po nim drugi.",
+       "next": "end:bench",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "cedric": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "shield",
+     "title": "Ten, kto był tarczą",
+     "text": "Klub ma od tej pory zwyczaj: po każdym starciu pierwsza mówi osoba, która się broniła. Wayne prowadzi zapisy. Cedrik przychodzi wcześniej i ustawia dla niego krzesło.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "sign",
+     "title": "Otwarta dłoń",
+     "text": "Znak przyjmuje się tak dobrze, że Flitwick używa go, kiedy ktoś za głośno śpiewa, a Ron przy stole, gdy kończą się ziemniaki. Wayne jest z niego dumny w sposób zupełnie niekontrolowany.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "law": 1
+      }
+     }
+    },
+    {
+     "id": "bench",
+     "title": "Kwadrans tyłem",
+     "text": "Nikt się nigdy nie dowie, co sobie powiedzieli. Wiadomo tylko, że w poniedziałek ćwiczą razem i że Cedrik przerywa ruch dwa razy, chociaż Wayne tylko podrapał się po głowie.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "cedric": {
+        "trust": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y3-paper",
+   "title": "Gazeta dla jednej osoby",
+   "size": "short",
+   "giver": "luna",
+   "summary": "Luna wydaje gazetę w nakładzie jednego egzemplarza. Codziennie dostaje go ktoś inny.",
+   "start": {
+    "year": 3,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Wydanie poranne",
+     "text": "Luna siedzi pod stołem czytelni, bo „tam jest redakcja”, i pisze lewą ręką, żeby prawa odpoczęła. „To gazeta w jednym egzemplarzu”, wyjaśnia. „Codziennie dla kogoś, o kim od dawna nie było żadnych wiadomości. Jutro pani Norris”. Podaje Ci czystą kartkę. „Brakuje mi działu »Pogoda w ludziach«”.",
+     "choices": [
+      {
+       "title": "Napisz prognozę dla kogoś, kto dziś milczy",
+       "desc": "„Przelotne chmury, po południu herbata”",
+       "result": "Kartka trafia pod talerz chłopca, który od tygodnia je sam. Czyta ją dwa razy. Po południu ktoś, zupełnie przypadkiem, przysiada się do niego z dzbankiem. Prognoza się sprawdza.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "luna": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zrób rubrykę „Czego nie wiemy”",
+       "desc": "W innych gazetach jej brakuje",
+       "result": "Wychodzi dłuższa niż reszta wydania. Luna czyta ją z podziwem. „To jest najlepsza strona”, orzeka. „Trzeba tylko zostawić u dołu miejsce, bo do wieczora na pewno przybędzie”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "luna": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "court",
+     "title": "Ostatni adresat",
+     "text": "Został jeden egzemplarz bez adresu. Luna trzyma go od tygodnia. „To dla kogoś, kto nie przychodzi na śniadania od września”, mówi i nie podaje nazwiska. „Nie wiem, czy chciałby być w gazecie. Wiem tylko, że w środku napisałam »brakuje Cię« i że to prawda. Czy prawdę można wsunąć komuś pod drzwi?”",
+     "choices": [
+      {
+       "title": "„Można. Tylko bez podpisu”",
+       "desc": "Niech nie musi odpowiadać",
+       "result": "Wsuwa kartkę i odchodzicie na palcach. Zza drzwi nie słychać nic. Następnego dnia przy końcu stołu Krukonów ktoś siada, nalewa sobie soku i patrzy tylko w szklankę. Luna patrzy na sufit, bardzo dyskretnie.",
+       "next": "end:door",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Niech roznosi ją ptak, a nie człowiek",
+       "desc": "Avis: poczta, której nie trzeba dziękować",
+       "result": "Mały żółty ptak siada na parapecie z gazetą w dziobie i cierpliwie czeka. Okno otwiera się dopiero po godzinie, na szerokość dłoni. To dokładnie tyle, ile potrzebuje ptak.",
+       "next": "end:birds",
+       "spell": "avis",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "„Zapytaj najpierw, a potem wydrukuj”",
+       "desc": "Nawet dobra wiadomość może być za głośna",
+       "result": "Luna puka i pyta przez drzwi. Długo nic. A potem: „Może być. Ale bez rysunku”. Luna wymazuje rysunek, dmucha na okruszki gumki i wsuwa gazetę do środka. „Redakcja dziękuje”, mówi z powagą.",
+       "next": "end:door",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "door",
+     "title": "Brakuje Cię",
+     "text": "W grudniu gazeta ma już dwoje redaktorów. Drugi nie podpisuje się i oddaje teksty przez szparę pod drzwiami, ale na śniadania przychodzi trzy razy w tygodniu. W prognozie na styczeń: przejaśnienia.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "luna": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "birds",
+     "title": "Poczta skrzydlata",
+     "text": "Od tej pory żółty ptak przysiada czasem na stołach, przy których jest za cicho. Nikt nie wie, kto go wysyła. Luna twierdzi, że ona też nie, i liczy ziarenka w kieszeni.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y3-quiet",
+   "title": "Cichy kwadrans",
+   "size": "short",
+   "giver": "pomfrey",
+   "summary": "Pani Pomfrey ma w skrzydle pacjenta, którego wyleczyła. Teraz nie potrafi go stamtąd wypisać.",
+   "start": {
+    "year": 3,
+    "stageMin": 1,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Pacjent zdrowy",
+     "text": "„Jest zdrowy”, mówi pani Pomfrey takim tonem, jakby to była diagnoza. „Od czterech dni. Kości całe, gorączki brak. A on codziennie znajduje coś nowego: ucho, kolano, łokieć. Drugi łokieć”. Zniża głos. „Nie jestem ślepa, wiem, co to znaczy. Tylko na to akurat nie mam flakonika. Może porozmawia z kimś młodszym”.",
+     "choices": [
+      {
+       "title": "Przynieś dwie herbaty i nic nie mów o kolanie",
+       "desc": "Zacznij od czegoś zwykłego",
+       "result": "Chłopiec ma na imię Edgar i trzeci dzień czyta tę samą stronę. Przyjmuje kubek. Po chwili mówi, że w skrzydle szpitalnym nikt nie trzaska drzwiami. Mówi to tak, jak się mówi o wakacjach.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Obejrzyj jego bliznę po upadku",
+       "desc": "Vulnera: niech zobaczy, że już się goi",
+       "result": "Blizna blednie na jego oczach do cienkiej kreski. Edgar wygląda na rozczarowanego, a potem zawstydzonego tym rozczarowaniem. „To znaczy, że muszę wracać?”, pyta. I tak wreszcie pada właściwe pytanie.",
+       "next": "s2",
+       "spell": "vulnera",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Zapytaj, które miejsce boli najciszej",
+       "desc": "Tego pytania nie ma w karcie pacjenta",
+       "result": "Edgar zaczyna od łokcia, z przyzwyczajenia. Potem odkłada książkę. „Uszy”, mówi. „Ale od środka”. W dormitorium śpi z pięcioma osobami, z których cztery śpiewają. Pani Pomfrey za parawanem bardzo cicho skreśla w karcie dwa łokcie.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "dorm",
+     "title": "Za głośny pokój",
+     "text": "W dormitorium Edgara jest pięć łóżek, cztery osoby i bardzo dużo hałasu. Nikt nie jest zły. Po prostu wszyscy żyją naraz. „Oni są w porządku”, zapewnia Edgar. „To ja się nie mieszczę”. Współlokatorzy patrzą po sobie i jeden z nich powoli odkłada tamburyn. Widać, że nikt im o tym nie powiedział.",
+     "choices": [
+      {
+       "title": "Ustalcie cichy kwadrans każdego wieczoru",
+       "desc": "Wszyscy, razem z tamburynem",
+       "result": "Pierwszy kwadrans jest niezręczny, drugi trochę śmieszny. Przy trzecim ktoś zasypia w butach. „Przyznam, że mnie też tego brakowało”, mówi właściciel tamburynu, bardzo cicho i zupełnie nieproszony.",
+       "next": "end:quarter",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Osłoń jego łóżko kotarą ciszy",
+       "desc": "Muffliato: własny pokój wielkości materaca",
+       "result": "Edgar wsuwa głowę za kotarę i wysuwa. Hałas, cisza, hałas, cisza. Bawi się tym jak lampką. „Czyli mogę wyjść, kiedy chcę?”, upewnia się. Dopiero kiedy słyszy, że tak, rozpakowuje torbę.",
+       "next": "end:curtain",
+       "spell": "muffliato",
+       "effects": {
+        "points": 1
+       }
+      },
+      {
+       "title": "Poproś, żeby sam im to powiedział",
+       "desc": "Jednym zdaniem. Stoisz obok",
+       "result": "„Lubię Was, tylko głośno mi”, mówi Edgar do własnych skarpet. Zapada najcichsza cisza, jaką ten pokój słyszał. „To czemu nie mówiłeś?”, pyta ktoś. „Bo było głośno”, odpowiada Edgar i śmieją się wszyscy, Edgar też.",
+       "next": "end:quarter",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "quarter",
+     "title": "Od dziewiątej do kwadrans po",
+     "text": "Cichy kwadrans przyjmuje się na całym piętrze. Pani Pomfrey dopisuje go do listy leków, między syropem a bandażem, i zaleca także dyrektorowi. Edgara wypisuje w piątek, z oboma łokciami zdrowymi.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "curtain",
+     "title": "Pokój wielkości materaca",
+     "text": "Na kotarze Edgar przypina karteczkę: „Jestem. Można zapukać w ramę”. Pukają. Czasem wychodzi, czasem mówi „za chwilę”. Pani Pomfrey zachowuje jego kubek na półce, na wypadek herbaty bez powodu.",
+     "effects": {
+      "points": 2
+     }
+    }
+   ]
+  }
+ ]
+}
