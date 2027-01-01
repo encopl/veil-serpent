@@ -19,7 +19,7 @@ const conditions=(q:Quest)=>[...(q.entries??[]).map(e=>e.when),...q.steps.flatMa
 const all=NEW.flatMap(q=>q.steps.flatMap(s=>s.choices.map(c=>({q:q.id,c}))));
 const inside=(c:Condition|undefined,test:(c:Condition)=>boolean):boolean=>!!c&&(test(c)||(c.any??[]).some(x=>inside(x,test)));
 describe('0.6 questy: zakres zlecenia',()=>{
- it('szesnaście questów, po cztery w pakiecie, każdy z trzema zakończeniami',()=>{expect(NEW).toHaveLength(16);expect(QUESTS).toHaveLength(56);for(const q of NEW)expect(q.endings).toHaveLength(3)});
+ it('szesnaście questów, po cztery w pakiecie, każdy z trzema zakończeniami',()=>{expect(NEW).toHaveLength(16);expect(QUESTS.filter(q=>!q.start.year)).toHaveLength(62);for(const q of NEW)expect(q.endings).toHaveLength(3)});
  it('co najmniej 20 wyborów z zaklęciem, 12 z atrybutem i 6 walk w różnych questach',()=>{expect(all.filter(x=>x.c.spell).length).toBeGreaterThanOrEqual(20);expect(all.filter(x=>inside(x.c.need,c=>!!c.attr)).length).toBeGreaterThanOrEqual(12);expect(new Set(all.filter(x=>x.c.fight).map(x=>x.q)).size).toBeGreaterThanOrEqual(6)});
  it('co najmniej 10 questów reaguje na zakończenie wcześniejszego',()=>{expect(NEW.filter(q=>conditions(q).some(c=>refs(c).length>0)).length).toBeGreaterThanOrEqual(10)});
  it('żaden wybór nie wymaga zaklęcia przed miesiącem, w którym można je poznać, jako jedynej drogi',()=>{for(const q of NEW)for(const s of q.steps)expect(s.choices.filter(c=>!c.spell&&!c.need&&!c.fight).length).toBeGreaterThanOrEqual(1)});

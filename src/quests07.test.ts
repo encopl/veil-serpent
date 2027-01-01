@@ -2,14 +2,14 @@ import {describe,expect,it} from 'vitest';
 import {createPlayer,type Player} from './engine';
 import {WEEK,YEAR} from './calendar';
 import {QUESTS,meets,questOf,questScene,sceneText,type Condition,type Quest,type QuestChoice} from './quests';
-import {RULES,SCHOOL_YEAR,SPELL_IDS} from './spellcraft';
+import {RULES,SPELL_IDS} from './spellcraft';
 import {EXTENDED} from './questCheck';
 import {playYear} from './campaignSim';
 import type {House,SpellId} from './data';
 import {contexts,grown,satisfy} from '../tests/questPlayer';
 import type {Contract} from './questContract';
 import contract6 from '../tests/fixtures/contract-0.6.0.json';
-const FROZEN=(contract6 as unknown as Contract).quests,OLD=QUESTS.filter(q=>!q.id.startsWith('v6-'));
+const FROZEN=(contract6 as unknown as Contract).quests,OLD=QUESTS.filter(q=>!/^(v\d+-|y[2-7]-|ch\d+$)/.test(q.id));
 /** Wybory dopisane w 0.7.0: nowe sceny oraz końcówki list w scenach z 0.5.0. */
 const added=(q:Quest):QuestChoice[]=>{const old=FROZEN.find(x=>x.id===q.id)!;return q.steps.flatMap(s=>s.choices.slice(old.steps.find(x=>x.id===s.id)?.choices.length??0))};
 const inside=(c:Condition|undefined,test:(c:Condition)=>boolean):boolean=>!!c&&(test(c)||(c.any??[]).some(x=>inside(x,test)));
@@ -39,7 +39,8 @@ describe('0.7 powiązania z zakończeniami z 0.6.0',()=>{
 });
 describe('0.7 każde zaklęcie pierwszego roku ma zastosowanie w queście',()=>{
  const uses=(k:SpellId)=>QUESTS.filter(q=>q.steps.some(s=>s.choices.some(c=>c.spell===k))).length;
- it('wszystkie 22, a czary drugiego roku pozostają poza questami',()=>{for(const k of SPELL_IDS)if(RULES[k].yearMin<=SCHOOL_YEAR)expect(uses(k),k).toBeGreaterThan(0);else expect(uses(k),k).toBe(0)});
+ it('wszystkie 22, a czary późniejszych lat nie pojawiają się wcześniej',()=>{for(const k of SPELL_IDS)if(RULES[k].yearMin===1)expect(uses(k),k).toBeGreaterThan(0);else expect(QUESTS.filter(q=>(q.start.year??1)<RULES[k].yearMin&&q.steps.some(s=>s.choices.some(c=>c.spell===k))).length,k).toBe(0)});
+ /** `any`: scena z tym czarem leży na jednej z kilku dróg questa, więc wystarczy, że trafi na nią uczeń dowolnego domu. */
  /** Cały rok przez publiczne akcje. Bot uczy się naprawdę i czeka z questami, w których czar się przyda. */
- it.each<[SpellId,House,SpellId[]]>([['spark','aster',[]],['tickle','aster',[]],['accio','aster',[]],['impede','aster',['ward']],['riddikulus','aster',[]],['petrify','aster',['riddikulus']],['confundo','veyr',[]],['glacius','aster',[]],['flagrate','aster',['light']],['reducto','aster',[]]])('%s da się poznać i użyć przed końcem roku',(k,house,also)=>{const y=playYear(house,'learning',{wait:[k,...also]});expect(y.cast[k]).toBeGreaterThanOrEqual(RULES[k].monthFrom*WEEK);expect(y.cast[k]).toBeLessThan(YEAR)},30000);
+ it.each<[SpellId,House|'any',SpellId[]]>([['spark','aster',[]],['tickle','aster',[]],['accio','aster',[]],['impede','aster',['ward']],['riddikulus','aster',[]],['petrify','aster',['riddikulus']],['confundo','any',[]],['glacius','aster',[]],['flagrate','aster',['light']],['reducto','aster',[]]])('%s da się poznać i użyć przed końcem roku',(k,house,also)=>{let y=playYear(house==='any'?'veyr':house,'learning',{wait:[k,...also]});if(house==='any')for(const h of ['aster','thorn','sol'] as const)if(y.cast[k]===undefined)y=playYear(h,'learning',{wait:[k,...also]});expect(y.cast[k]).toBeGreaterThanOrEqual(RULES[k].monthFrom*WEEK);expect(y.cast[k]).toBeLessThan(YEAR)},30000);
 });

@@ -1,0 +1,81 @@
+/** 48 umiejętności dróg od 1.9.0: w latach IV–VII po jednej z dwóch. Działają poza walką, nie uczą zaklęć i nie zmieniają progów nauki. Identyfikatory trafiają do zapisów. */
+import type {SpecId} from './specializations';
+/** Co umiejętność naprawdę robi. Każdy rodzaj ma jedno miejsce w silniku albo na ekranie. */
+export const PERKS={
+ prime:'Znasz słabości i odporności rywala z turnieju już przed pierwszą walką.',
+ guard:'Kara za złamanie regulaminu jest o stopień niższa.',
+ team:'Trening quidditcha daje o 1 zgranie więcej.',
+ thrift:'Zaklęcia w questach i na wyprawach kosztują połowę energii.',
+ rest:'Czekanie i nauka własna przywracają 12 PŻ i 12 EM.',
+ clubtrust:'Każde spotkanie klubu daje o 1 zaufania więcej.',
+ focus:'Koncentracja na egzaminie nigdy nie spada poniżej 8.',
+ see:'Przy wyborach w questach widzisz, kto je zapamięta.',
+ penance:'Kary nie odbierają domowi punktów, a zapomniany szlaban też nie.',
+ evening:'Możesz spędzić dwa wolne wieczory w miesiącu.',
+ trip:'Wyjazdy kosztują połowę.',
+ tea:'Herbata w Hogsmeade nic nie kosztuje i zbliża o 1 bardziej.',
+ gather:'Zbierasz o 1 składnik więcej.',
+ brew:'Jeden błąd przy kociołku nie kosztuje drugiej porcji.',
+ pay:'Każde płatne zamówienie przynosi o 4 sykle więcej.',
+ retry:'W klubach masz dwie próby więcej.',
+ errand:'Zadanie indywidualne od nauczyciela zajmuje jedną porę zamiast dwóch.',
+ market:'Składniki i rzeczy w sklepie kosztują o jedną czwartą mniej.',
+ weigh:'Przy wyborach w questach widzisz, co powiedzą o Twoim charakterze.',
+ trace:'Ślad na różdżce i podejrzenia słabną dwa razy szybciej.'
+} as const;
+export type Perk=keyof typeof PERKS;
+export type SkillYear=4|5|6|7;
+export type Skill={spec:SpecId;year:SkillYear;name:string;text:string;perk:Perk};
+const s=(spec:SpecId,year:SkillYear,perk:Perk,name:string,text:string):Skill=>({spec,year,name,text,perk});
+export const SKILLS={
+ 'du4-read':s('duelist',4,'prime','Lektura rywala','Wystarczy Ci ukłon, żeby wiedzieć, czego ktoś się boi.'),
+ 'du4-bow':s('duelist',4,'guard','Ukłon zamiast awantury','Nawet Filch przyznaje, że zaczynasz grzecznie.'),
+ 'du5-reflex':s('duelist',5,'team','Refleks na miotle','Tłuczek to też czyjeś zaklęcie, tylko okrągłe.'),
+ 'du5-wrist':s('duelist',5,'thrift','Oszczędny gest','Połowa ruchu, ten sam skutek.'),
+ 'du6-breath':s('duelist',6,'rest','Krótki oddech','Odpoczywasz między dwoma zdaniami.'),
+ 'du6-partner':s('duelist',6,'clubtrust','Dobry przeciwnik','Ludzie wolą z Tobą przegrać niż z innymi wygrać.'),
+ 'du7-cold':s('duelist',7,'focus','Zimna krew','Komisja egzaminacyjna też tylko patrzy.'),
+ 'du7-stance':s('duelist',7,'see','Czytanie postawy','Widzisz, kto drgnął, zanim padło słowo.'),
+ 'de4-blame':s('defender',4,'penance','Biorę to na siebie','Klepsydra domu nie płaci za Twoje pomysły.'),
+ 'de4-door':s('defender',4,'evening','Otwarte drzwi','Do Ciebie zawsze można przysiąść.'),
+ 'de5-watch':s('defender',5,'thrift','Straż na szlaku','Osłaniasz innych i nie wiadomo, kiedy odpoczywasz.'),
+ 'de5-name':s('defender',5,'guard','Dobre imię','Nauczyciele najpierw pytają, a potem zapisują.'),
+ 'de6-shift':s('defender',6,'rest','Warta na zmianę','Umiesz odpocząć na stojąco.'),
+ 'de6-side':s('defender',6,'see','Kto stoi z boku','Najpierw patrzysz na tych, którzy milczą.'),
+ 'de7-calm':s('defender',7,'focus','Spokój na progu','Za drzwiami może być cokolwiek. Bywało gorzej.'),
+ 'de7-corner':s('defender',7,'tea','Stolik w rogu','Madame Rosmerta trzyma go dla Ciebie i dla tego, kogo przyprowadzisz.'),
+ 'he4-pocket':s('healer',4,'gather','Zielnik w kieszeni','Zawsze wracasz z łąki z czymś jeszcze.'),
+ 'he4-pain':s('healer',4,'see','Widzisz, co boli','Ludzie mówią „nic mi nie jest” na sześć sposobów. Znasz wszystkie.'),
+ 'he5-hand':s('healer',5,'brew','Pewna ręka','Snape nazwał to „nieszkodliwą niedbałością”. Z podziwem.'),
+ 'he5-night':s('healer',5,'evening','Nocny dyżur','Najważniejsze rozmowy zaczynają się po kolacji.'),
+ 'he6-sleep':s('healer',6,'rest','Higiena snu','Pani Pomfrey uczy tego ostatnim pacjentom: samych uzdrowicieli.'),
+ 'he6-tea':s('healer',6,'tea','Herbata na smutki','Trzy łyżeczki ciszy, bez cukru.'),
+ 'he7-chest':s('healer',7,'pay','Zaufana apteczka','Klienci dopłacają za to, że nie pytasz.'),
+ 'he7-strength':s('healer',7,'thrift','Ekonomia sił','Wiesz, ile zostawić na jutro.'),
+ 'tr4-trunk':s('transmuter',4,'trip','Kufer bez dna','Mieści się w nim połowa kosztów podróży.'),
+ 'tr4-again':s('transmuter',4,'retry','Drugie podejście','Kształt, który nie wyszedł, też czegoś uczy.'),
+ 'tr5-grip':s('transmuter',5,'thrift','Właściwy chwyt','Materia lubi, kiedy się ją pyta.'),
+ 'tr5-repairs':s('transmuter',5,'pay','Naprawy po godzinach','Do każdej fiolki dorzucasz naprawioną klamrę.'),
+ 'tr6-shop':s('transmuter',6,'errand','Własny warsztat','McGonagall daje Ci klucz i udaje, że go zgubiła.'),
+ 'tr6-scraps':s('transmuter',6,'market','Coś z niczego','Kupujesz tylko to, czego nie umiesz zrobić z resztek.'),
+ 'tr7-house':s('transmuter',7,'gather','Składany dom','Namiot, suszarnia i spiżarnia w jednej skrzynce.'),
+ 'tr7-mended':s('transmuter',7,'penance','Naprawione','Zanim ktoś zdąży odjąć punkty, szkody już nie ma.'),
+ 'sc4-margin':s('scholar',4,'retry','Notatki na marginesie','Zła odpowiedź zawęża pytanie.'),
+ 'sc4-self':s('scholar',4,'weigh','Przypis do siebie','Prowadzisz też notatki o własnych powodach.'),
+ 'sc5-short':s('scholar',5,'errand','Skrócona bibliografia','Wiesz, których rozdziałów nikt nie musi czytać.'),
+ 'sc5-case':s('scholar',5,'prime','Studium przypadku','O każdym rywalu ktoś już coś napisał.'),
+ 'sc6-page':s('scholar',6,'focus','Pamięć do stron','Pamiętasz, w którym rogu była plama.'),
+ 'sc6-rumour':s('scholar',6,'see','Źródło plotki','Każda plotka ma pierwsze wydanie.'),
+ 'sc7-seminar':s('scholar',7,'clubtrust','Seminarium','Po spotkaniu nikt nie wychodzi od razu.'),
+ 'sc7-talk':s('scholar',7,'evening','Długie rozmowy','Najlepsze przypisy powstają przy kominku.'),
+ 'da4-clean':s('dark',4,'trace','Czyste ręce','Wiesz dokładnie, co zostaje na różdżce i jak długo.'),
+ 'da4-price':s('dark',4,'weigh','Cena na głos','Zanim się zgodzisz, mówisz sobie, ile to kosztuje.'),
+ 'da5-hush':s('dark',5,'guard','Ludzie milkną','Skargi na Ciebie bywają krótkie.'),
+ 'da5-drawer':s('dark',5,'market','Dolna szuflada','Sprzedawcy znają Cię i wolą, żeby szło szybko.'),
+ 'da6-scent':s('dark',6,'prime','Zapach klątwy','Poznajesz po rękawach, kto czym rzuca.'),
+ 'da6-thread':s('dark',6,'thrift','Cudza nitka','Pociągasz za to, co ktoś już zaczął.'),
+ 'da7-afraid':s('dark',7,'see','Kto się boi','Strach ma zawsze konkretny adres.'),
+ 'da7-quiet':s('dark',7,'pay','Dyskretna usługa','Za brak pytań płaci się osobno.')
+} as const satisfies Record<string,Skill>;
+export type SkillId=keyof typeof SKILLS;
+export const SKILL_IDS=Object.keys(SKILLS) as SkillId[];

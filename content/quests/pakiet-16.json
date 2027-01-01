@@ -1,0 +1,1419 @@
+{
+ "package": 16,
+ "quests": [
+  {
+   "id": "ch3",
+   "title": "Rozdział III: Cztery oddechy",
+   "size": "chapter",
+   "giver": "rook",
+   "summary": "Pukanie zza drugiej pieczęci słyszy już cała szkoła. Przyspiesza, a zamek zaczyna zapominać drobne rzeczy.",
+   "start": {
+    "year": 2,
+    "stageMin": 10,
+    "flagsAll": [
+     "knot-done"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Klucz, który wraca",
+     "text": "Na uczcie powitalnej ktoś puka. Raz, spod posadzki, i cztery oddechy później znowu. Rozmowy gasną stół po stole. „Rury”, mówi głośno Percy. Rury tak nie robią. Lupin podchodzi, kiedy wszyscy patrzą w podłogę, i kładzie przed Tobą zawiniątko, które dobrze znasz. „Potrzebuję kogoś, kto umie go nie użyć”.",
+     "choices": [
+      {
+       "title": "Weź klucz i zapytaj, co się zmieniło",
+       "desc": "Lupin nie oddałby go bez powodu",
+       "result": "„Przez całe lato było cicho”, mówi Lupin. „A od wczoraj ktoś się tam spieszy. Cztery oddechy, potem trzy i pół. Liczyłem do rana”. Zawija klucz w Twoją serwetkę, jakby to była kanapka na drogę.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś, żeby klucz został u niego",
+       "desc": "Drzwi i klucz nie powinny mieszkać razem",
+       "result": "Lupin chowa zawiniątko z powrotem i widać, że odetchnął. „Dobrze. W takim razie proszę tylko o uszy”. Przez resztę kolacji siedzicie obok siebie i liczycie. Pod koniec deseru wychodzi Wam ta sama liczba.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "warden": {
+          "respect": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Odpukaj w stół, zanim zdążysz pomyśleć",
+       "desc": "Skoro ktoś puka",
+       "result": "Stukasz knykciem w blat. Pukanie milknie. Cała Wielka Sala słyszy, jak bardzo milknie. Potem wraca, równe i spokojne, co cztery oddechy, a Lupin patrzy na Twoją rękę tak, jakby widział ją pierwszy raz.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-shared",
+     "location": "hall",
+     "title": "Dwie trzecie klucza",
+     "text": "Na uczcie powitalnej ktoś puka spod posadzki, raz na cztery oddechy. Rozmowy gasną stół po stole. Neville wyjmuje z kieszeni swoją część klucza, owiniętą w liść. Twoja jest ciepła. Oboje patrzycie na stół Slytherinu. Draco kroi pieczeń bardzo drobno. „Zgubiłem”, mówi po kolacji, zanim ktokolwiek zapyta.",
+     "choices": [
+      {
+       "title": "Powiedz, że mu wierzysz",
+       "desc": "Nawet jeśli to nieprawda",
+       "result": "Draco otwiera usta, żeby się pokłócić, i nie ma z kim. „Dobrze”, mówi. „To dobrze”. Odchodzi kilka kroków i sprawdza kieszeń. Robi to tak szybko, że ktoś, kto by go nie znał, niczego by nie zauważył.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "dorian": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, kogo się boi",
+       "desc": "Zguby nie broni się tak szybko",
+       "result": "„Nikogo”, mówi Draco i patrzy na sowy pod sufitem. Potem ciszej: „Ktoś w lecie zapytał o nią w liście. Bez podpisu. Więc ją zgubiłem, rozumiesz? Jest zgubiona”. Rozumiesz. Neville też kiwa głową.",
+       "next": "s2",
+       "need": {
+        "any": [
+         {
+          "rel": {
+           "dorian": {
+            "trust": 3
+           }
+          }
+         },
+         {
+          "attr": {
+           "perception": 5
+          }
+         }
+        ]
+       },
+       "effects": {
+        "rel": {
+         "dorian": {
+          "respect": 2
+         }
+        },
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Umówcie się na próbę bez klucza",
+       "desc": "Trzy części niech się nie spotykają",
+       "result": "Neville wraca do cieplarni ze swoją doniczką, Ty wracasz ze swoją skarpetą. „To jak w bajce”, mówi, „tylko że w bajce ktoś zawsze składa je z powrotem”. Obiecujecie sobie, że nie będziecie jak w bajce.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-kept",
+     "location": "hall",
+     "title": "To, co stuka w kieszeni",
+     "text": "Na uczcie powitalnej ktoś puka spod posadzki, raz na cztery oddechy. Rozmowy gasną stół po stole. Klucz w Twojej kieszeni odpowiada. Cicho, w tym samym rytmie, jakby się umówili. Lupin siada naprzeciwko i kładzie dłonie na stole. „Zapytam raz”, mówi. „I uwierzę w to, co usłyszę”.",
+     "choices": [
+      {
+       "title": "Pokaż mu klucz",
+       "desc": "Pod stołem, na otwartej dłoni",
+       "result": "Lupin nie wyciąga ręki. Patrzy długo, a potem przykrywa Twoją dłoń Twoją własną serwetką. „Dziękuję. Wolę wiedzieć, u kogo jest, niż mieć go u siebie”. Klucz stuka jeszcze raz i cichnie, pierwszy raz od czerwca.",
+       "next": "s2",
+       "effects": {
+        "rel": {
+         "warden": {
+          "trust": 3
+         }
+        },
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Powiedz, że to nie jego sprawa",
+       "desc": "Klucz jest Twój. Ciężar też",
+       "result": "„W porządku”, mówi Lupin po chwili, w której słychać dwa stuknięcia. „Nie pytałem, żeby zabrać”. Wstaje i zostawia na stole czekoladę. Głos odzywa się tej nocy pierwszy raz od roku. Mówi: „Dobrze”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "power": 2
+        },
+        "rel": {
+         "warden": {
+          "trust": -2
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, czemu klucz jest coraz cięższy",
+       "desc": "Połowa prawdy to też prawda",
+       "result": "„Klucze ważą tyle, ile drzwi”, mówi Lupin. „A te drzwi ktoś ostatnio trzyma z całej siły”. Nie pyta, skąd wiesz o ciężarze. Zapisuje coś na serwetce i pierwszy raz widzisz, że robi błąd w pisowni.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "warden": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Piąta świeca",
+     "monthFrom": 1,
+     "text": "Drzwi do składziku Filcha są otwarte. Filch leży w skrzydle szpitalnym: poślizgnął się przy piątym kamieniu i przeleżał w Lesie do rana. Pani Norris siedzi na jego krześle i pilnuje pudła ze świecami. Na ścianie wisi dwudziesty siódmy kalendarz. Wczoraj nie ma krzyżyka. Tej nocy pukanie było dwa razy szybsze.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "v7-lamplighter",
+           "ending": "watch"
+          }
+         },
+         {
+          "quest": {
+           "id": "v7-lamplighter",
+           "ending": "named"
+          }
+         },
+         {
+          "quest": {
+           "id": "v7-lamplighter",
+           "ending": "silent"
+          }
+         }
+        ]
+       },
+       "text": "Znasz ten składzik: kalendarze, wiadro, dwa krzesła. Filch leży w skrzydle szpitalnym, bo kolano poddało się przy piątym kamieniu. „Wy wiecie, jak się poprawia mech”, powiedział do Ciebie i odwrócił się do ściany, żeby nie było widać miny. Na dwudziestym siódmym kalendarzu brakuje wczorajszego krzyżyka. W nocy pukanie było dwa razy szybsze."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Weź pudło i idź dziś zamiast niego",
+       "desc": "Dwanaście kamieni, jedna noc",
+       "result": "Pani Norris idzie przodem i na zakrętach sprawdza, czy nadążasz. Przy dziewiątym kamieniu coś idzie za Wami, krok w krok, i staje, kiedy stajesz. Nie oglądasz się. Wracasz o świcie z woskiem na rękawach i stawiasz krzyżyk za Filcha. Pod posadzką ktoś puka powoli, wreszcie bez pośpiechu.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch3-alone"
+        ],
+        "moral": {
+         "sacrifice": 2
+        }
+       }
+      },
+      {
+       "title": "Zbierz ludzi z czterech domów",
+       "desc": "Dwanaście kamieni to trzy na głowę",
+       "result": "Przychodzi więcej osób, niż jest świec. Cedrik rysuje grafik, Luna przydziela każdemu kamieniowi osobę, „do której pasuje”, a Ginny ogłasza, że burze są jej. Przy trzecim „dobranoc, siódmy” nikt się już nie śmieje.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch3-circle"
+        ],
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 3,
+        "rel": {
+         "mira": {
+          "trust": 1
+         },
+         "cedric": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zgłoś sprawę dyrektorowi",
+       "desc": "Szkoła powinna wiedzieć, na czym stoi",
+       "result": "Dumbledore słucha na stojąco. „Trzydzieści lat mijam jeden z tych kamieni w drodze na pocztę”, mówi. „Zawsze myślałem, że to ławka”. Od tej nocy ze świecami chodzą nauczyciele, a Ty pokazujesz im drogę. McGonagall ma własną latarnię.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch3-told"
+        ],
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "dumbledore": {
+          "trust": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "lake",
+     "title": "Dwanaście kamieni",
+     "monthFrom": 2,
+     "text": "Wichura znad jeziora gasi cztery świece naraz i nie da się ich zapalić przed świtem wszystkich. Skutki widać już na śniadaniu. Schody na trzecie piętro zapomniały, dokąd prowadzą. Obraz przy Pokoju Życzeń nie zna własnego hasła. A Luna Lovegood trzyma w ręku kartkówkę i mówi spokojnie: „Tu powinno być moje imię, ale nauczyciele go nie widzą”.",
+     "choices": [
+      {
+       "title": "Zacznij od kamienia, który trzyma imiona",
+       "desc": "Schody poczekają",
+       "result": "Kamień dziesiąty, pod wierzbą. Osłaniasz knot własnym płaszczem i czekasz, aż wosk złapie. Na trawie obok siedzi Luna. „Jest”, mówi w pewnej chwili. „Pan Flitwick właśnie o mnie pomyślał. To łaskocze”.",
+       "next": "s4",
+       "effects": {
+        "flags": [
+         "q-ch3-names"
+        ],
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "luna": {
+          "trust": 3
+         }
+        }
+       }
+      },
+      {
+       "title": "Zacznij od kamienia, który trzyma drogi",
+       "desc": "Na schodach ktoś może zrobić sobie krzywdę",
+       "result": "Trzeci i czwarty zapalasz prawie jednocześnie. W zamku słychać długi, zawstydzony zgrzyt i schody wracają na miejsce razem z dziewięcioma osobami i jednym duchem. Luna odczekuje swoją kolej. Trwa to do piątku.",
+       "next": "s4",
+       "effects": {
+        "flags": [
+         "q-ch3-ways"
+        ],
+        "moral": {
+         "law": 1
+        },
+        "points": 3
+       }
+      },
+      {
+       "title": "Utrzymaj wszystkie cztery naraz",
+       "desc": "Impervius: niech deszcz ominie knoty",
+       "result": "Woda spływa po powietrzu jak po szybie. Cztery płomyki stoją prosto, każdy pod własnym niewidzialnym dachem, i nagle słyszysz całą dwunastkę: jeden niski dźwięk, jak pomruk kogoś, komu wreszcie poprawiono poduszkę.",
+       "next": "s4",
+       "spell": "impervius",
+       "effects": {
+        "flags": [
+         "q-ch3-light",
+         "q-ch3-names",
+         "q-ch3-ways"
+        ],
+        "points": 5,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "dorm",
+     "title": "Trzy oddechy",
+     "monthFrom": 3,
+     "text": "Noc przed feriami. Ktoś puka do drzwi pokoju wspólnego. „To ja”, mówi głos osoby, za którą tęsknisz najbardziej, i mówi to dokładnie tak, jak powinien. „Zimno tu. Otworzysz?” Ręka sama idzie do klamki. Pukanie powtarza się po trzech oddechach. Nie po czterech.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "knot-kept"
+        ]
+       },
+       "text": "Noc przed feriami. Klucz w kieszeni milczy, choć milczeć nie umie. Ktoś puka do drzwi pokoju wspólnego. „To ja”, mówi głos osoby, za którą tęsknisz najbardziej. „Przynieś go. Na chwilę. Zimno tu”. Ręka sama idzie do klamki. Pukanie powtarza się po trzech oddechach. Nie po czterech."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Policz oddechy",
+       "desc": "Obrona uczy słuchać, zanim się zrobi",
+       "result": "Raz, dwa, trzy. „Ten, kto puka na dole, nigdy się nie myli”, mówisz do drzwi. Zapada cisza. Kiedy ukochany głos odzywa się znowu, nie ma w nim żadnego ciepła. „Dziękuję”, mówi. „Następnym razem policzę do czterech”. Kroki oddalają się w stronę, w której nie ma korytarza. Do rana nikt w sypialni nie gasi świecy.",
+       "next": "s5",
+       "need": {
+        "any": [
+         {
+          "knowledge": {
+           "defence": 70
+          }
+         },
+         {
+          "attr": {
+           "perception": 5
+          }
+         },
+         {
+          "attr": {
+           "mind": 5
+          }
+         }
+        ]
+       },
+       "effects": {
+        "points": 2,
+        "rel": {
+         "warden": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj o coś, co wie tylko ta osoba",
+       "desc": "Tęsknota to nie dowód",
+       "result": "Pytasz o drobiazg: o piosenkę, o plamę na obrusie, o przezwisko kota. Głos zastanawia się o jedno mrugnięcie za długo. „Pamiętam wszystko, co Ty pamiętasz”, mówi wreszcie. „O tym akurat myślisz za cicho”. Nie otwierasz.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Otwórz",
+       "desc": "To naprawdę brzmi jak ta osoba",
+       "result": "Za drzwiami nie ma nikogo. Jest tylko chłód i Twoje własne westchnienie, które ktoś wciąga razem z powietrzem. „Dziękuję”, mówi ukochany głos, już zza Twoich pleców. Na posadzce widać mokre ślady. Prowadzą z korytarza do środka i kończą się dokładnie tam, gdzie stoisz.",
+       "next": "s4-door",
+       "effects": {
+        "flags": [
+         "q-ch3-fooled"
+        ],
+        "trace": 1
+       }
+      },
+      {
+       "title": "Obudź kogoś i posłuchajcie razem",
+       "desc": "We dwoje trudniej tęsknić za tym samym",
+       "result": "Budzisz pierwszą osobę z brzegu. Przeciera oczy i blednie. „To moja siostra”, mówi. Ty słyszysz kogoś zupełnie innego. Patrzycie na siebie i oboje, bardzo powoli, odsuwacie się od klamki.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-door",
+     "location": "crypt",
+     "title": "Ślady do środka",
+     "monthFrom": 3,
+     "text": "Mokre ślady znikają o świcie, ale coś zostało. Kiedy myślisz o domu, w głowie odpowiada Ci czyjś obcy, uprzejmy pomruk. Lupin sadza Cię na schodach krypty z kubkiem kakao. „Mnie też kiedyś nabrał”, mówi. „Głosem kogoś, kogo pochowałem jedenaście lat wcześniej. Wiedziałem, że to niemożliwe, i mimo to otworzyłem”. Zza pieczęci dobiega pukanie, równe i cierpliwe.",
+     "choices": [
+      {
+       "title": "Opowiedz, kogo słyszysz",
+       "desc": "Wypowiedziane na głos słabnie",
+       "result": "Lupin nie przerywa. Przy końcu pomruk w Twojej głowie jest już tylko pomrukiem, a potem wspomnieniem po pomruku. „On żywi się tym, czego nie mówimy”, stwierdza Lupin. „Reszta mu nie smakuje”.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, kto to był u niego",
+       "desc": "Uczciwa wymiana",
+       "result": "„Przyjaciel”, mówi Lupin. „A w każdym razie jeden z czterech”. Miesza kakao, które dawno wystygło. Potem opowiada Ci o nim śmieszną rzecz, nie smutną, i pierwszy raz tej nocy na schodach robi się cieplej.",
+       "next": "s5",
+       "effects": {
+        "rel": {
+         "warden": {
+          "trust": 3
+         }
+        },
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zatrzymaj pomruk dla siebie",
+       "desc": "Może się przyda",
+       "result": "Mówisz, że już wszystko dobrze. Lupin czeka jeszcze chwilę. „Gdyby jednak”, mówi, „to jestem piętro wyżej. O każdej porze”. Kiwasz głową. Pomruk zwija się za Twoim uchem, zadowolony, i odtąd wie, że umiesz kłamać komuś, kto Ci wierzy. Kakao przestaje mieć smak.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "power": 2
+        },
+        "trace": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "crypt",
+     "title": "Odpukanie",
+     "monthFrom": 4,
+     "text": "Styczeń. Krypta jest sucha i zimna, a pukanie zza drugiej pieczęci tak równe, że po nim ustawia się oddech. Cztery. I znowu. Od dwóch lat wszyscy pytają, kto puka i czego chce. Nikt nie zrobił najprostszej rzeczy, jaką robi się, kiedy ktoś puka. Stoisz przed kamieniem z podniesioną ręką.",
+     "choices": [
+      {
+       "title": "Odpukaj i zawołaj na dół tych, którym ufasz",
+       "desc": "Niech nie będzie sam na sam z tajemnicą",
+       "result": "Stukasz raz. Po drugiej stronie robi się tak cicho, że słychać wosk. A potem ktoś się śmieje. To nie jest straszny śmiech. Tak śmieje się ktoś, kto przez bardzo długi czas trzymał ciężkie drzwi i właśnie usłyszał: „Mam je”.",
+       "next": "end:friends",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Odpukaj i opowiedz o tym Lupinowi",
+       "desc": "On słuchał najdłużej",
+       "result": "Stukasz raz. Cisza. Potem ktoś się śmieje, zachrypnięty i zdumiony, i ten śmiech szybko przechodzi w coś innego. Lupin siada na stopniu. „Dwa lata zapisywałem, jak często puka”, mówi. „Mierzyłem odstępy. Ani razu nie przyszło mi do głowy, żeby odpowiedzieć”. Kładzie dłoń na kamieniu i nie zabiera jej do rana.",
+       "next": "end:teacher",
+       "effects": {
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Odpukaj i nie mów nikomu",
+       "desc": "To było między Wami",
+       "result": "Stukasz raz. Zza kamienia dobiega śmiech ulgi, a zaraz po nim ciche „przepraszam”. Siedzicie po dwóch stronach drzwi aż do rana. Kiedy wychodzisz, na schodach stoi Lupin z rejestrem pod pachą. Pyta, czy było coś słychać. „Nic”, odpowiadasz. Zapisuje to słowo i dziękuje.",
+       "next": "end:secret",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "power": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, jak długo tak puka",
+       "desc": "Homenum Revelio: czy tam jest człowiek?",
+       "result": "Czar wraca niepewny, jakby sam nie wiedział. Trochę człowiek. Trochę ściana. „Który mamy rok?”, pyta ktoś cicho. Odpowiadasz. Śmiech, który po tym słychać, trwa długo i pod koniec trudno powiedzieć, czy to jeszcze śmiech.",
+       "next": "end:friends",
+       "spell": "revelio",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "friends",
+     "title": "Ktoś odpukał",
+     "text": "Do rana w krypcie siedzi siedem osób i jeden kot. Na zmianę odpukują co cztery oddechy, a po drugiej stronie ktoś zaczyna mylić rytm, bo za bardzo się cieszy. Zamek przypomina sobie wszystko, co zgubił. Nawet dwie rzeczy, których nikt nie szukał.",
+     "effects": {
+      "moral": {
+       "loyalty": 1
+      },
+      "points": 3
+     }
+    },
+    {
+     "id": "teacher",
+     "title": "Zapis w rejestrze",
+     "text": "W rejestrze Lupina, pod rzędem wpisów „cicho”, stoi jedno zdanie: „To nie więzień. To stróż”. Profesor podkreśla je dwa razy i zamawia do krypty dwa krzesła. Drugie stawia od strony drzwi, na wszelki wypadek.",
+     "effects": {
+      "rel": {
+       "warden": {
+        "respect": 2
+       }
+      },
+      "points": 3
+     }
+    },
+    {
+     "id": "secret",
+     "title": "Dwie strony drzwi",
+     "text": "Odtąd schodzisz do krypty, kiedy nikt nie patrzy. Pukacie do siebie na dobranoc. Głos milczy, ale to milczenie kogoś, kto słucha i notuje. W zamku nic już nie ginie. Nikt nie pyta, komu to zawdzięcza.",
+     "effects": {
+      "moral": {
+       "power": 1
+      }
+     }
+    }
+   ],
+   "entries": [
+    {
+     "when": {
+      "flagsAll": [
+       "knot-shared"
+      ]
+     },
+     "step": "s1-shared"
+    },
+    {
+     "when": {
+      "flagsAll": [
+       "knot-kept"
+      ]
+     },
+     "step": "s1-kept"
+    }
+   ],
+   "notes": "q-ch3-alone, q-ch3-circle, q-ch3-told: kto prowadzi Obchód. q-ch3-names, q-ch3-ways, q-ch3-light: co uratowano najpierw; czytają to rozdział IV i questy. q-ch3-fooled: gracz otworzył fałszywemu głosowi. Rozdział nie wyjaśnia, kim jest Głos."
+  },
+  {
+   "id": "ch4",
+   "title": "Rozdział IV: Obchód",
+   "size": "chapter",
+   "giver": "rook",
+   "summary": "Ktoś, kto puka, wreszcie może porozmawiać. Pilnuje drzwi od środka, a po drugiej ich stronie słucha także Głos.",
+   "start": {
+    "year": 2,
+    "stageMin": 10,
+    "monthFrom": 5,
+    "any": [
+     {
+      "quest": {
+       "id": "ch3",
+       "ending": "friends"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch3",
+       "ending": "teacher"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch3",
+       "ending": "secret"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "crypt",
+     "title": "Rozmowa przez drzwi",
+     "monthFrom": 5,
+     "text": "„Najpierw ja”, mówi ktoś zza pieczęci, chropawo, jakby słowa zardzewiały. „Czy północna wieża wciąż przecieka?” Przecieka. „Bogu dzięki. Bałem się, że wszystko się zmieniło”. Nazywa siebie Trzynastym. Kiedyś było trzynaście kamieni i trzynastu stróżów. „Możesz pytać”, mówi. „Tylko nie za dużo. Trzy pytania. Odzwyczaiłem się od odpowiedzi”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch3",
+         "ending": "secret"
+        }
+       },
+       "text": "„Dziś przychodzisz na długo”, mówi ktoś zza pieczęci. „Poznaję po butach”. Po tylu nocach pukania to pierwsza prawdziwa rozmowa. „Czy północna wieża wciąż przecieka?” Przecieka. „Bogu dzięki”. Nazywa siebie Trzynastym. Kiedyś było trzynaście kamieni i trzynastu stróżów. „Zapytaj mnie o coś. Trzy razy. Na więcej nie mam wprawy”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Kto Cię tu zamknął?”",
+       "desc": "Pierwsze pytanie",
+       "result": "„Zamknął?” Słychać, że jest szczerze zdziwiony. „Ja. Od środka. Ktoś musiał trzymać drzwi, a z tamtej strony byli sami ludzie z rodzinami. Powiedzieli, że wrócą, kiedy znajdą lepszy sposób”. Milczy przez cztery oddechy. „Pewnie wciąż szukają”.",
+       "next": "s1b",
+       "effects": {
+        "flags": [
+         "q-ch4-name"
+        ]
+       }
+      },
+      {
+       "title": "„Dlaczego martwisz się o wieżę?”",
+       "desc": "Pierwsze pytanie",
+       "result": "„Bo miałem ją naprawić w sobotę”, mówi. „A zszedłem tu w piątek”. Zanim zdążysz odpowiedzieć, dodaje: „To była głupia rynna. Myślę o niej częściej niż o czymkolwiek. Czy to nie śmieszne?” Nie jest śmieszne. Śmiejecie się oboje.",
+       "next": "s1b",
+       "effects": {
+        "flags": [
+         "q-ch4-tower"
+        ],
+        "moral": {
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1b",
+     "location": "crypt",
+     "title": "Drugie pytanie",
+     "monthFrom": 5,
+     "text": "Po tamtej stronie coś szura, jakby ktoś przysunął się bliżej i oparł o drzwi plecami. Robisz to samo. Kamień jest zimny, ale nie tak zimny jak w zeszłym roku. „Zostały dwa”, mówi Trzynasty. „Nie spiesz się. Ja się nie spieszę od bardzo dawna”.",
+     "choices": [
+      {
+       "title": "„Kim jest Głos?”",
+       "desc": "Drugie pytanie",
+       "result": "„Nie wiem”, mówi od razu. „Był tu przede mną. Umie mówić jak każdy, za kim tęsknisz. Pierwsze sto lat rozmawiałem z matką. O pogodzie, o szczurach”. Milczy przez cztery oddechy. „Potem zauważyłem, że ani razu mnie nie skarciła. Moja matka karciła mnie codziennie. Więc przestałem odpowiadać. Prosiła jeszcze długo”.",
+       "next": "s1c",
+       "effects": {
+        "flags": [
+         "q-ch4-voice"
+        ]
+       }
+      },
+      {
+       "title": "„Czy to boli?”",
+       "desc": "Drugie pytanie",
+       "result": "Długo nic nie mówi. „Nikt nie pytał”, stwierdza w końcu. „Nie boli. Jest jak ręka, którą się przeleżało. Wiem, że ją mam. Czasem nie pamiętam, po co mi palce. Wtedy pukam, liczę i wraca. Dzisiaj pamiętam wszystkie”.",
+       "next": "s1c",
+       "effects": {
+        "flags": [
+         "q-ch4-pain"
+        ],
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1c",
+     "location": "crypt",
+     "title": "Trzecie pytanie",
+     "monthFrom": 5,
+     "text": "Świeca, którą masz ze sobą, skróciła się o połowę. Trzynasty mówi coraz płynniej, jakby każde słowo smarowało następne. Zapytał już o cenę chleba, o żaby w fosie i o to, czy uczniowie nadal noszą szpiczaste kapelusze. „Ostatnie”, przypomina. „Potem będzie moja kolej milczeć”.",
+     "choices": [
+      {
+       "title": "„Czego chcesz?”",
+       "desc": "Ostatnie pytanie",
+       "result": "„Usiąść”, mówi po chwili. „Nie wyjść. Usiąść. Od kiedy tu zszedłem, stoję”. Próbujesz sobie to wyobrazić i nie umiesz. „Gdybym usiadł, puściłyby zawiasy”, dodaje rzeczowo. „Sprawdziłem raz, w pierwszym roku. Jedna osoba na górze zapomniała wtedy, jak się nazywa jej dziecko. Drugi raz nie sprawdzałem”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch4-wish"
+        ],
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "„Czy te drzwi da się otworzyć?”",
+       "desc": "Ostatnie pytanie",
+       "result": "„Da się”, mówi. „W tym cały kłopot. Klucz otwiera, ale nie pyta, kto wychodzi. Są nas tu dwaj, a drzwi są jedne. Trzeba by stać w progu i wiedzieć na pewno, kogo się przepuszcza”. Po namyśle dodaje: „Ja bym siebie nie poznał”.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch4-way"
+        ],
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Rejestr stróżów",
+     "monthFrom": 6,
+     "text": "Hermiona znalazła go w dziale rachunków, między węglem a świecami. „Oczywiście, że tam”, mówi z goryczą. „Nikt nie uznał, że to historia”. Trzynaście nazwisk, przy każdym zapłata: osiem miedziaków i bochenek. Dwunastu stróżów przekazało służbę dalej. Przy trzynastym wpis się urywa, a nazwisko wydrapano. Został sam początek: „Osmund W”. Kobieta z portretu nad regałem przestaje udawać, że czyta. „Wick”, mówi. „Osmund Wick. To ja je wydrapałam”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "flagsAll": [
+           "sentinel-name"
+          ]
+         },
+         {
+          "quest": {
+           "id": "portrait",
+           "ending": "note"
+          }
+         },
+         {
+          "quest": {
+           "id": "portrait",
+           "ending": "peace"
+          }
+         },
+         {
+          "quest": {
+           "id": "portrait",
+           "ending": "archive"
+          }
+         }
+        ]
+       },
+       "text": "„Trzynaście nazwisk w dziale rachunków”, mówi Hermiona. „Między węglem a świecami”. Dwunastu stróżów przekazało służbę dalej, trzynaste nazwisko wydrapano. Został początek: „Osmund W”. Kobieta z portretu, z którą rozmawiało się o strażnikach i ich matkach, odkłada malowaną książkę. „Wick”, mówi do Ciebie. „Mówiłam przecież, że każdy z nich miał matkę. To ja wydrapałam. Żeby nikt nie zapłacił mu bochenka za coś takiego”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Powiedz jej, że syn wciąż tam jest",
+       "desc": "Ma prawo wiedzieć pierwsza",
+       "result": "Kobieta z portretu nie płacze. Prostuje malowany kołnierz, raz, drugi, trzeci. „Czy jadł?”, pyta. Hermiona wychodzi po coś do sąsiedniego działu i wraca po dziesięciu minutach z czerwonym nosem i bez żadnej książki.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch4-mother"
+        ],
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zanieś najpierw jemu jego nazwisko",
+       "desc": "Sam zdecyduje, co dalej",
+       "result": "Mówisz je do drzwi, sylaba po sylabie. „Wick”, powtarza Trzynasty. „Osmund Wick. Tak. To ja. Zapomniałem, że to było moje, myślałem, że to nazwa miejsca”. Powtarza je tej nocy tyle razy, że słychać je na schodach.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch4-son"
+        ],
+        "moral": {
+         "loyalty": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Przywróć wydrapany wpis w rejestrze",
+       "desc": "Reparo na karcie, z podpisem świadka",
+       "result": "Włókna papieru podnoszą się i splatają. Pod datą brakuje jednej rzeczy, więc Hermiona dopisuje ją sama: „służba trwa”. Kobieta z portretu czyta to zdanie długo. „Trwa”, mówi. „To znaczy, że jest komu zanieść szalik”.",
+       "next": "s3",
+       "spell": "repair",
+       "effects": {
+        "flags": [
+         "q-ch4-son",
+         "q-ch4-mother"
+        ],
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "hermione": {
+          "respect": 2
+         }
+        },
+        "points": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Obietnica Głosu",
+     "monthFrom": 6,
+     "text": "Głos przychodzi, kiedy zasypiasz, i tym razem nikogo nie udaje. „On stoi tam od kilkuset lat”, mówi. „Wiesz o tym od tygodnia i śpisz w łóżku. Nie robię Ci wyrzutów, tylko zauważam. Klucz za człowieka. Otworzysz, on wyjdzie, a ja się nie wtrącę. Nie musisz mi ufać. Wystarczy, że w odpowiedniej chwili nie zamkniesz drzwi za szybko”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch3-fooled"
+          ]
+         },
+         {
+          "flagsAll": [
+           "knot-kept"
+          ]
+         }
+        ]
+       },
+       "text": "Głos zna już drogę i nie puka. „Możemy rozmawiać bez udawania”, mówi. „On stoi tam od kilkuset lat, a Ty śpisz w łóżku. Klucz za człowieka. Otworzysz, on wyjdzie, ja się nie wtrącę. Pamiętam, że trudno Ci coś oddać, kiedy masz to już w ręku. Tym razem niczego nie oddajesz. Wystarczy, że w odpowiedniej chwili nie zamkniesz drzwi za szybko”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Nie”",
+       "desc": "Całe zdanie",
+       "result": "„Nie”, mówisz. Głos czeka na dalszy ciąg, a dalszego ciągu nie ma. „Zwykle ludzie mi tłumaczą”, zauważa po długiej chwili. „Wtedy wiem, od czego zacząć następnym razem”. Odwracasz się na drugi bok. Przez godzinę leżysz z otwartymi oczami i słuchasz, czy ktoś oddycha przy oknie.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Zgódź się",
+       "desc": "On zasłużył, żeby wyjść. Za wszelką cenę",
+       "result": "„Dobrze”, mówi Głos. Żadnego triumfu, tylko ulga, i to ona najbardziej niepokoi. Na wewnętrznej stronie dłoni czujesz ząbki klucza, chociaż klucza tam nie ma. Przez resztę nocy układasz sobie, jak to potem wyjaśnisz Lupinowi. Żadna wersja nie brzmi dobrze, więc postanawiasz nie wyjaśniać.",
+       "next": "s4",
+       "effects": {
+        "flags": [
+         "q-ch4-deal"
+        ],
+        "moral": {
+         "power": 2
+        },
+        "trace": 3
+       }
+      },
+      {
+       "title": "Zapytaj, po co mu Twoja zgoda",
+       "desc": "Kto może wejść, ten nie prosi",
+       "result": "Cisza trwa trochę za długo. „Uprzejmość”, mówi Głos. „Nieprawda”, odpowiadasz. „Nie umiesz przejść, dopóki ktoś Cię nie wpuści”. Coś w ciemności składa się na nowo, ostrożniej. Teraz wiesz o nim jedną rzecz więcej, niż chciałby.",
+       "next": "s4",
+       "need": {
+        "any": [
+         {
+          "attr": {
+           "mind": 5
+          }
+         },
+         {
+          "attr": {
+           "perception": 6
+          }
+         },
+         {
+          "affinity": {
+           "scholar": 30
+          }
+         },
+         {
+          "knowledge": {
+           "history": 55
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-ch4-trick"
+        ],
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "hall",
+     "title": "Zejście: kto idzie",
+     "monthFrom": 7,
+     "text": "Pieczęć pęka od góry, cienką kreską. Osmund trzyma ją plecami i coraz częściej myli rytm. Trzeba zejść za drzwi, do progu, i rozstrzygnąć to na miejscu. Lupin rozkłada na stole plan krypty, a Dumbledore patrzy na niego bez słowa. „Nie zejdę z Wami”, mówi w końcu dyrektor. „Znam kogoś, czyim głosem by do mnie przemówił”.",
+     "choices": [
+      {
+       "title": "Idź z tymi, którzy chodzili z Tobą na Obchód",
+       "desc": "Znają rytm na pamięć",
+       "result": "Neville bierze świece, Luna szalik z malowanej wełny, którego nikt nie umie wytłumaczyć, a Cedrik linę. Każde z nich ma powiedzieć na głos, za kim tęskni. „Żeby nie było niespodzianek”, tłumaczy Luna. Robi się od tego dziwnie lekko.",
+       "next": "s4b",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch3-circle"
+          ]
+         },
+         {
+          "rel": {
+           "mira": {
+            "trust": 4
+           }
+          }
+         },
+         {
+          "rel": {
+           "luna": {
+            "trust": 3
+           }
+          }
+         },
+         {
+          "rel": {
+           "cedric": {
+            "trust": 3
+           }
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-ch4-team"
+        ],
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Zejdźcie we dwoje z Lupinem",
+       "desc": "On wie, jak brzmi pomyłka",
+       "result": "Lupin zakłada najstarszy płaszcz i dzieli czekoladę na pół, zanim jeszcze ruszycie. „Zasada jest jedna”, mówi. „Jeśli powiem coś mądrego i pięknego, to nie ja”. Na schodach sprawdza Cię pytaniem o rynnę. Odpowiadasz dobrze.",
+       "next": "s4b",
+       "effects": {
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        },
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Zejdź w pojedynkę, z listą od Hermiony",
+       "desc": "Mniej osób, mniej głosów",
+       "result": "Lista ma czternaście punktów. Ostatni brzmi: „Wrócić”. Jest podkreślony tak mocno, że pióro przebiło papier. Lupin zostaje na trzecim stopniu od końca i mówi, że będzie odpukiwał, dopóki nie usłyszy kroków. Kroków, nie głosu.",
+       "next": "s4b",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        },
+        "rel": {
+         "hermione": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4b",
+     "location": "crypt",
+     "title": "Zejście: korytarz, który pamięta",
+     "monthFrom": 7,
+     "text": "Za pieczęcią jest korytarz, a w nim rzeczy, które zamek kiedyś zapomniał: drzwi bez ścian, czyjaś lewa rękawiczka, tysiące imion wypisanych kredą. Drogę zagradza zwalony strop. Zza niego słychać Osmunda, który liczy na głos. Spod kamieni wieje chłodem i ktoś szepcze Wasze imiona, każde innym głosem.",
+     "choices": [
+      {
+       "title": "Przesuń największy kamień",
+       "desc": "Locomotor: niech idzie sam",
+       "result": "Blok wzdycha, unosi się o dłoń i posłusznie rusza przed siebie jak stary pies. Przejście trzyma. „Kto tam?”, woła Osmund i po raz pierwszy słychać, że się boi. Mówisz, kto. Liczenie wraca, cztery i cztery.",
+       "next": "s4c",
+       "spell": "locomotor",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Oświetl imiona i czytaj je na głos",
+       "desc": "Szept nie lubi, kiedy ktoś jest głośniejszy",
+       "result": "Czytasz po kolei, a szept cichnie z każdym imieniem, bo nie ma już nic do dodania. Przy trzysetnym kamienie osuwają się same, jakby ktoś wreszcie poprosił je właściwie. Na końcu ściany wypisane jest: „O. Wick. Zaraz wracam”.",
+       "next": "s4c",
+       "spell": "light",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Przekop się powoli, kamień po kamieniu",
+       "desc": "Osmund liczy, Ty nosisz",
+       "result": "Zajmuje to pół nocy. Osmund przestaje liczyć oddechy i zaczyna liczyć kamienie. „Czterdziesty drugi”, mówi zza ściany. „Ten jest z rynny, poznaję”. Przy sześćdziesiątym widać światło, a w świetle czyjąś wyciągniętą dłoń.",
+       "next": "s4c",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Rozsadź zator jednym uderzeniem",
+       "desc": "Expulso: nie ma drugiej próby",
+       "result": "„Odsuń się od ściany!”, wołasz. „Od której?”, odpowiada przytomnie Osmund. Huk idzie w górę przez cały zamek. Kiedy opada kurz, w stropie jest równy łuk, jakby zawsze tam był. „McGonagall wystawi za to rachunek”, mówi ktoś i wszyscy się śmieją.",
+       "next": "s4c",
+       "spell": "expulso",
+       "effects": {
+        "moral": {
+         "power": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4c",
+     "location": "crypt",
+     "title": "Zejście: ktoś w progu",
+     "monthFrom": 7,
+     "text": "Osmund Wick stoi plecami do ostatnich drzwi. Jest trochę człowiekiem, a trochę murem, i ma bardzo zmęczone, bardzo młode oczy. Między nim a Wami staje jeszcze ktoś. Ma Twoją twarz, Twoją różdżkę i podnosi ją o pół oddechu szybciej. „Teraz”, mówi Twoim głosem, „powiedz mu, które z nas jest prawdziwe”.",
+     "choices": [
+      {
+       "title": "Stań do pojedynku ze swoim odbiciem",
+       "desc": "Umie wszystko to samo. Prawie",
+       "result": "Podnosicie różdżki jednocześnie. „Ukłon”, mówi Osmund odruchowo i robi się na moment tak zwyczajnie, że odbicie traci rytm.",
+       "fight": {
+        "enemy": "echo",
+        "win": "s5",
+        "lose": "s5-dawn"
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Przywołaj Patronusa",
+       "desc": "Tego jednego nie umie podrobić",
+       "result": "Srebro wypełnia korytarz aż po strop. Odbicie zasłania oczy Twoim ruchem i pierwszy raz robi coś, czego Ty nie robisz: cofa się. Osmund śmieje się przez łzy. „Oni tego nie umieli”, mówi. „Za moich czasów nikt tego nie umiał”.",
+       "next": "s5",
+       "spell": "patronum",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 3
+       }
+      },
+      {
+       "title": "Opuść różdżkę i zapytaj o rynnę",
+       "desc": "Głos zna tęsknoty, a nie rynny",
+       "result": "„Jaką rynnę?”, pyta odbicie. Osmund unosi głowę. „Północna wieża”, mówisz do niego. „W sobotę”. „W sobotę”, powtarza Osmund Wick i patrzy już tylko na Ciebie. Odbicie blednie jak źle wywabiona plama. Nie znika. Cofa się w ciemność i słucha.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Powiedz odbiciu, że umowa trwa",
+       "desc": "Przecież się na to zgadzasz",
+       "result": "Odbicie kłania się i robi krok w bok. Osmund patrzy na Was oboje, najpierw na jedną twarz, potem na drugą. „Myślałem, że poznam różnicę”, mówi cicho. Nie odsuwa się od drzwi. Zapiera się o nie mocniej, plecami i obiema dłońmi, tak jak zapierał się przed wszystkim, co przychodziło stamtąd.",
+       "next": "s5",
+       "need": {
+        "flagsAll": [
+         "q-ch4-deal"
+        ]
+       },
+       "effects": {
+        "moral": {
+         "power": 1
+        },
+        "trace": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5-dawn",
+     "location": "crypt",
+     "title": "Trzynasty kamień, o świcie",
+     "monthFrom": 8,
+     "text": "Budzisz się na posadzce, z głową na zwiniętym szaliku. Odbicia nie ma. „Rozpraszało się”, mówi Osmund. „Za bardzo chciało wygrać”. Trzyma drzwi jedną ręką, a drugą podaje Ci różdżkę. Pod jego stopami leży trzynasty kamień, ostatni z kręgu, z pustą wnęką na świecę. Rysa w pieczęci dochodzi już do podłogi. „Teraz”, mówi stróż. „Teraz ktoś musi zdecydować i bardzo proszę, żeby to nie był on”.",
+     "choices": [
+      {
+       "title": "Zbudź Obchód z czterech domów",
+       "desc": "Służba może mieć wielu ludzi",
+       "result": "Świeca w trzynastym kamieniu zapala się dopiero wtedy, gdy trzyma ją więcej niż jedna dłoń. Osmund odsuwa się od drzwi o krok. Potem o drugi. Drzwi stoją. „Trzymają się”, mówi zdumiony. „One się trzymają beze mnie”.",
+       "next": "end:watch",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch3-circle"
+          ]
+         },
+         {
+          "rel": {
+           "mira": {
+            "trust": 5
+           },
+           "dorian": {
+            "trust": 3
+           }
+          }
+         },
+         {
+          "rel": {
+           "luna": {
+            "trust": 4
+           },
+           "cedric": {
+            "trust": 3
+           }
+          }
+         },
+         {
+          "rel": {
+           "hermione": {
+            "trust": 4
+           },
+           "warden": {
+            "trust": 6
+           }
+          }
+         },
+         {
+          "moral": {
+           "loyalty": 10
+          }
+         }
+        ]
+       }
+      },
+      {
+       "title": "Daj mu okno, krzesło i codzienne odpukanie",
+       "desc": "Zostanie, bo chce, a nie bo musi",
+       "result": "„Mogę?”, pyta Osmund, patrząc na krzesło. Siada na samym brzegu, gotów wstać. Czekacie. Drzwi trzymają. Opiera się powoli, zamyka oczy i przez długą chwilę nikt nie śmie się odezwać. Rysa w pieczęci zasklepia się do połowy. „Reszta zależy od Was”, mówi, nie otwierając oczu. „Jak przestaniecie przychodzić, będę musiał wstać”.",
+       "next": "end:word"
+      },
+      {
+       "title": "Zamknij drzwi na dobre i pozwól mu odejść",
+       "desc": "Służba skończona",
+       "result": "Osmund sam pokazuje Ci, gdzie położyć dłoń. „Mocniej. O tak”. Kamień przestaje być zimny, a potem przestaje być drzwiami. „Rynna”, mówi jeszcze Osmund zza ściany, „ta od północy, to trzeba ją”. I nic więcej. Lupin czeka na dalszy ciąg z piórem w ręku. Dopiero po kwadransie je odkłada.",
+       "next": "end:seal"
+      },
+      {
+       "title": "Otwórz drzwi na oścież",
+       "desc": "Umowa to umowa",
+       "result": "Klucz obraca się lekko. Osmund wychodzi pierwszy, oślepiony, i zatrzymuje się w progu. „Zamknij”, mówi nagle. „Szybko, zamknij za mną!”. Nie zamykasz. Świece gasną jedna po drugiej, trzynaście. „Dziękuję”, mówi ktoś Twoim głosem z korytarza na górze, już dość daleko. Osmund siada na schodach i zakrywa twarz.",
+       "next": "end:open",
+       "need": {
+        "flagsAll": [
+         "q-ch4-deal"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "crypt",
+     "title": "Trzynasty kamień",
+     "monthFrom": 8,
+     "text": "Pod stopami Osmunda leży trzynasty kamień, ostatni z kręgu, z pustą wnęką na świecę. Rysa w pieczęci dochodzi do podłogi. Klucz jest na miejscu, przyniosła go tu Twoja decyzja sprzed roku. „Uczyli mnie, że są tylko dwa wyjścia”, mówi stróż. „Trzymać albo puścić. Ale mieliście sporo czasu, żeby wymyślić coś lepszego. Prawda?”",
+     "choices": [
+      {
+       "title": "Zbudź Obchód z czterech domów",
+       "desc": "Służba może mieć wielu ludzi",
+       "result": "Świeca w trzynastym kamieniu zapala się dopiero wtedy, gdy trzyma ją więcej niż jedna dłoń. Osmund odsuwa się od drzwi o krok. Potem o drugi. Drzwi stoją. „Trzymają się”, mówi zdumiony. „One się trzymają beze mnie”.",
+       "next": "end:watch",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch3-circle"
+          ]
+         },
+         {
+          "rel": {
+           "mira": {
+            "trust": 5
+           },
+           "dorian": {
+            "trust": 3
+           }
+          }
+         },
+         {
+          "rel": {
+           "luna": {
+            "trust": 4
+           },
+           "cedric": {
+            "trust": 3
+           }
+          }
+         },
+         {
+          "rel": {
+           "hermione": {
+            "trust": 4
+           },
+           "warden": {
+            "trust": 6
+           }
+          }
+         },
+         {
+          "moral": {
+           "loyalty": 10
+          }
+         }
+        ]
+       }
+      },
+      {
+       "title": "Daj mu okno, krzesło i codzienne odpukanie",
+       "desc": "Zostanie, bo chce, a nie bo musi",
+       "result": "„Mogę?”, pyta Osmund, patrząc na krzesło. Siada na samym brzegu, gotów wstać. Czekacie. Drzwi trzymają. Opiera się powoli, zamyka oczy i przez długą chwilę nikt nie śmie się odezwać. Rysa w pieczęci zasklepia się do połowy. „Reszta zależy od Was”, mówi, nie otwierając oczu. „Jak przestaniecie przychodzić, będę musiał wstać”.",
+       "next": "end:word"
+      },
+      {
+       "title": "Zamknij drzwi na dobre i pozwól mu odejść",
+       "desc": "Służba skończona",
+       "result": "Osmund sam pokazuje Ci, gdzie położyć dłoń. „Mocniej. O tak”. Kamień przestaje być zimny, a potem przestaje być drzwiami. „Rynna”, mówi jeszcze Osmund zza ściany, „ta od północy, to trzeba ją”. I nic więcej. Lupin czeka na dalszy ciąg z piórem w ręku. Dopiero po kwadransie je odkłada.",
+       "next": "end:seal"
+      },
+      {
+       "title": "Otwórz drzwi na oścież",
+       "desc": "Umowa to umowa",
+       "result": "Klucz obraca się lekko. Osmund wychodzi pierwszy, oślepiony, i zatrzymuje się w progu. „Zamknij”, mówi nagle. „Szybko, zamknij za mną!”. Nie zamykasz. Świece gasną jedna po drugiej, trzynaście. „Dziękuję”, mówi ktoś Twoim głosem z korytarza na górze, już dość daleko. Osmund siada na schodach i zakrywa twarz.",
+       "next": "end:open",
+       "need": {
+        "flagsAll": [
+         "q-ch4-deal"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "watch",
+     "title": "Zmiana warty",
+     "text": "Obchód to teraz dyżur całej szkoły: trzynaście kamieni, cztery domy, jeden grafik. Osmund Wick wychodzi w sobotę. Najpierw naprawia rynnę. Potem siada pod portretem w czytelni i pozwala się skarcić, że tak późno. Drzwi pilnuje dziś ktoś inny, a jutro ktoś jeszcze inny.",
+     "effects": {
+      "moral": {
+       "loyalty": 2
+      },
+      "points": 4,
+      "rel": {
+       "warden": {
+        "trust": 2
+       },
+       "dumbledore": {
+        "respect": 2
+       },
+       "mira": {
+        "trust": 1
+       }
+      },
+      "flags": [
+       "q-ch4-empty"
+      ]
+     }
+    },
+    {
+     "id": "word",
+     "title": "Dotrzymane słowo",
+     "text": "Osmund zostaje, ale ma okno, krzesło, szalik i pocztę. Codziennie o zmierzchu ktoś schodzi i odpukuje. Drzwi nadal są słabym miejscem zamku i nikt nie udaje, że jest inaczej. „Wiem, po co tu siedzę”, mówi stróż. „To ogromna różnica”.",
+     "effects": {
+      "moral": {
+       "compassion": 2
+      },
+      "points": 3,
+      "rel": {
+       "warden": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "seal",
+     "title": "Nowa pieczęć",
+     "text": "Ściana jest gładka. Osmund Wick odchodzi o świcie, w pół zdania o rynnie, spokojnie jak ktoś, komu wreszcie pozwolono usiąść. O Głos nikt go już nie zapyta. W rejestrze Hermiona dopisuje: „służba zakończona” i stawia przy tym bochenek chleba.",
+     "effects": {
+      "moral": {
+       "law": 2
+      },
+      "points": 3,
+      "rel": {
+       "warden": {
+        "respect": 2
+       }
+      },
+      "flags": [
+       "q-ch4-empty"
+      ]
+     }
+    },
+    {
+     "id": "open",
+     "title": "Otwarte drzwi",
+     "text": "Osmund siedzi na dziedzińcu i dotyka trawy. Jest wolny. „Prosił, żeby zamknąć”, mówi Lupin do Ciebie. „Słyszałem to na schodach”. Z korytarza dobiega śmiech i ktoś opowiada dowcip Twoim głosem. Stoisz tutaj. Lupin słyszy to także i nie pyta już, co zrobimy.",
+     "effects": {
+      "moral": {
+       "power": 3
+      },
+      "trace": 6,
+      "rel": {
+       "warden": {
+        "trust": -3
+       },
+       "mira": {
+        "trust": -2
+       },
+       "dumbledore": {
+        "trust": -3
+       },
+       "hermione": {
+        "trust": -2
+       }
+      },
+      "flags": [
+       "q-ch4-empty"
+      ]
+     }
+    }
+   ],
+   "notes": "q-ch4-name, q-ch4-voice, q-ch4-wish, q-ch4-way, q-ch4-tower, q-ch4-pain: o co zapytał gracz. q-ch4-mother, q-ch4-son: komu powiedział o rejestrze. q-ch4-deal, q-ch4-trick: odpowiedź dana Głosowi. q-ch4-team: kto schodzi. Głos pozostaje niewyjaśniony i Stróż mówi o tym wprost."
+  }
+ ]
+}

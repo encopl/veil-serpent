@@ -1,9 +1,12 @@
+import {third} from '../tests/questPlayer';
 import {describe,expect,it} from 'vitest';
 import {act,battle,createPlayer,maxHP,maxMana,move,startCombat,train,validateSave,type Player} from './engine';
 import {WEEK} from './calendar';
 import {ensureSchool} from './education';
 import {GEAR,GEAR_IDS,INGREDIENTS,INGREDIENT_IDS,PHASES,POTION_IDS,POTIONS,RECIPES,craftBlocked,craftOf,gatherable,openOrders,phaseOf,potionCount,rightMove,stockOf,type IngredientId,type PotionId} from './craft';
 import {ORDERS} from './orders';
+/** Zamówienia pierwszego roku. Drugi rok sprawdza year.test.ts. */
+const FIRST=(ORDERS as readonly (typeof ORDERS[number]&{year?:2})[]).filter(o=>!o.year);
 import {QUESTS,questBlocked,questScene} from './quests';
 import {LOCATIONS,type Location} from './data';
 import saves6 from '../tests/fixtures/saves-0.6.0.json';
@@ -28,10 +31,10 @@ describe('warzenie',()=>{
 describe('ekonomia',()=>{
  it('zbiór: raz dziennie w miejscu, każdy składnik da się zebrać albo kupić',()=>{const p=move(fresh(),'greenhouse'),q=act(p,'craft:gather:dittany');expect(stockOf(q,'dittany')).toBe(11);expect(act(q,'craft:gather:mallow')).toBe(q);expect(act(p,'craft:gather:quills')).toBe(p);const next=structuredClone(q);next.time+=4;expect(act(next,'craft:gather:mallow')).not.toBe(next);
   for(const l of Object.keys(LOCATIONS) as Location[])for(const k of gatherable(l))expect(INGREDIENTS[k].price).toBeGreaterThan(0)});
- it('zamówienie płaci raz, a podwójne dotknięcie niczego nie dodaje',()=>{for(const o of ORDERS)for(const way of ['paid','gift']){const p=move(fresh(),'hall');if(o.potion==='tonic')p.items.tonic=o.n;else p.craft!.potions[o.potion]=o.n;const q=act(p,'craft:order:'+o.id+':'+way);expect(q.coins-p.coins,o.id).toBe(way==='paid'?o.pay:0);expect(potionCount(q,o.potion)).toBe(0);expect(q.time).toBe(p.time);expect(act(q,'craft:order:'+o.id+':'+way)).toBe(q);expect(act(q,'craft:order:'+o.id+':gift')).toBe(q);reload(q)}});
- it('nie ma pętli zysku: poza jednorazowymi zamówieniami nic nie dodaje sykli',()=>{const total=ORDERS.reduce((n,o)=>n+o.pay,0);let p=fresh();for(const k of INGREDIENT_IDS){const q=act(move(p,'hall'),'craft:buy:'+k);expect(q.coins).toBe(p.coins-INGREDIENTS[k].price);p=q}for(const k of POTION_IDS)expect(brew(p,k).coins).toBe(p.coins);expect(total).toBeLessThanOrEqual(240)});
+ it('zamówienie płaci raz, a podwójne dotknięcie niczego nie dodaje',()=>{for(const o of FIRST)for(const way of ['paid','gift']){const p=move(fresh(),'hall');if(o.potion==='tonic')p.items.tonic=o.n;else p.craft!.potions[o.potion]=o.n;const q=act(p,'craft:order:'+o.id+':'+way);expect(q.coins-p.coins,o.id).toBe(way==='paid'?o.pay:0);expect(potionCount(q,o.potion)).toBe(0);expect(q.time).toBe(p.time);expect(act(q,'craft:order:'+o.id+':'+way)).toBe(q);expect(act(q,'craft:order:'+o.id+':gift')).toBe(q);reload(q)}});
+ it('nie ma pętli zysku: poza jednorazowymi zamówieniami nic nie dodaje sykli',()=>{const total=FIRST.reduce((n,o)=>n+o.pay,0);let p=fresh();for(const k of INGREDIENT_IDS){const q=act(move(p,'hall'),'craft:buy:'+k);expect(q.coins).toBe(p.coins-INGREDIENTS[k].price);p=q}for(const k of POTION_IDS)expect(brew(p,k).coins).toBe(p.coins);expect(total).toBeLessThanOrEqual(240)});
  it('zamówienie z kupionych składników zawsze się opłaca choć trochę',()=>{for(const o of ORDERS){const cost=Object.entries(RECIPES[o.potion].need).reduce((n,[k,x])=>n+x*INGREDIENTS[k as IngredientId].price,0);expect(o.pay,o.id).toBeGreaterThan(cost*Math.ceil(o.n/2))}});
- it('zamówienie pojawia się dopiero, gdy recepturę można znać, i czeka bez terminu',()=>{for(const o of ORDERS)expect(o.monthFrom,o.id).toBeGreaterThanOrEqual(RECIPES[o.potion].monthFrom);const late=fresh();late.time=280;expect(openOrders(late)).toHaveLength(ORDERS.length);expect(openOrders(fresh(0)).map(o=>o.id)).toEqual(['ron-tonic'])});
+ it('zamówienie pojawia się dopiero, gdy recepturę można znać, i czeka bez terminu',()=>{for(const o of FIRST)expect(o.monthFrom,o.id).toBeGreaterThanOrEqual(RECIPES[o.potion].monthFrom);const late=fresh();late.time=280;expect(openOrders(late)).toHaveLength(FIRST.length);expect(openOrders(fresh(0)).map(o=>o.id)).toEqual(['ron-tonic'])});
  it('każdy eliksir ma zastosowanie w zamówieniu i w queście',()=>{for(const k of POTION_IDS){expect(ORDERS.some(o=>o.potion===k),k).toBe(true);expect(QUESTS.some(q=>q.steps.some(s=>s.choices.some(c=>c.potion===k))),k).toBe(true)}});
 });
 describe('wyposażenie i eliksiry',()=>{
@@ -41,7 +44,7 @@ describe('wyposażenie i eliksiry',()=>{
   q=act(q,'craft:use:calm');expect(act(q,'craft:use:vigor')).toBe(q);reload(q);const plain=startCombat(move(fresh(),'court'),'duel'),calm=startCombat(move({...q,time:plain.time,hp:maxHP(q)},'court'),'duel');expect(calm.combat!.focus).toBe(plain.combat!.focus!+1);expect(calm.craft!.ready).toBeUndefined();
   const v=startCombat(move(act(p,'craft:use:vigor'),'court'),'duel');expect(v.combat!.carry).toBe(10);const hit=(c:number)=>{const x=structuredClone(v);x.hp=maxHP(x);x.combat!.intent='strike';x.combat!.carry=c;return maxHP(x)-battle(x,'focus').hp};expect(hit(10)).toBeLessThan(hit(0));expect(validateSave(v)).toBe(true)});
  it('fałszoskop pokazuje pierwszy ruch',()=>{const p=move(fresh(),'court');for(const a in p.attrs)p.attrs[a as keyof Player['attrs']]=1;expect(startCombat(p,'duel').combat!.hidden).toBe(true);p.craft!.gear=['sneak'];p.craft!.worn={charm:'sneak'};expect(startCombat(p,'duel').combat!.hidden).toBe(false)});
- it('wybór w queście zużywa jedną porcję, a bez niej podaje powód',()=>{for(const q of QUESTS)for(const s of q.steps)s.choices.forEach((c,i)=>{if(!c.potion)return;const p=move(fresh(),s.location);p.quests={[q.id]:{step:s.id,choices:[],started:1,day:1}};p.items.tonic=0;const a='q:'+q.id+':'+s.id+':'+i;expect(questScene(p,q)).toBe(s);expect(questBlocked(p,a)).toBe('Nie masz: '+POTIONS[c.potion].name+'.');if(c.potion==='tonic')p.items.tonic=1;else p.craft!.potions[c.potion]=1;const n=act(p,a);expect(potionCount(n,c.potion)).toBe(0);expect(act(n,a)).toBe(n);reload(n)})});
+ it('wybór w queście zużywa jedną porcję, a bez niej podaje powód',()=>{for(const q of QUESTS)for(const s of q.steps)s.choices.forEach((c,i)=>{if(!c.potion)return;const p=move(s.monthFrom===undefined?fresh():third(fresh(),9*WEEK),s.location);p.quests={[q.id]:{step:s.id,choices:[],started:1,day:1}};p.items.tonic=0;const a='q:'+q.id+':'+s.id+':'+i;expect(questScene(p,q)).toBe(s);expect(questBlocked(p,a)).toBe('Nie masz: '+POTIONS[c.potion].name+'.');if(c.potion==='tonic')p.items.tonic=1;else p.craft!.potions[c.potion]=1;const n=act(p,a);expect(potionCount(n,c.potion)).toBe(0);expect(act(n,a)).toBe(n);reload(n)})});
 });
 describe('zapisy z 0.7.0',()=>{
  it('quest, śledzenie, relacje i walka wracają bez zmian, a alchemia zaczyna się od zera',()=>{for(const p of Object.values(saves7.players) as unknown as Player[]){const copy=structuredClone(p);expect(validateSave(p)).toBe(true);expect(p.craft).toBeUndefined();expect(maxHP(p)).toBe(36+p.attrs.resolve*3);craftOf(p);expect(p).toEqual(copy)}

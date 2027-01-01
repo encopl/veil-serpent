@@ -1,0 +1,1455 @@
+{
+ "package": 37,
+ "quests": [
+  {
+   "id": "y4-house-thorn",
+   "title": "Kto wpisał Wren",
+   "size": "medium",
+   "giver": "wray",
+   "summary": "Wren Holloway złamała nogę, wykonując wyzwanie z Księgi. Przysięga, że nigdy go nie wpisała.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "house": [
+     "thorn"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Noga i charakter pisma",
+     "text": "Wren leży w skrzydle szpitalnym z nogą w gipsie, na którym ktoś już narysował lwa. „Skoczyłam ze schodów, kiedy się ruszały”, mówi. „Bo było w Księdze. Moim pismem”. Zaciska palce na kocu. „Ale ja tego nie napisałam. Nie zdradzę, że mi tak głupio, prawda? Pomyślałam, że może zapomniałam. Że może wypada mi pamiętać”.",
+     "choices": [
+      {
+       "title": "Obejrzyj wpis w Księdze",
+       "desc": "Skoro pismo jest jej, a ręka nie",
+       "result": "Litera „W” ma ogonek, który Wren robi tylko wtedy, gdy zasypia nad lekcjami. Atrament jest wciąż ciepły, chociaż ma trzy dni. Kartkujesz dalej. Ciepłych wpisów jest więcej, niż powinno być. Niektóre mają trzydzieści lat.",
+       "next": "s2-book",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj Cormaca, co wie",
+       "desc": "Kiedyś powiedział: „Czasem nikt”",
+       "result": "Cormac Blythe zawiązuje but, który jest zawiązany. „Każdy ma taki wpis”, mówi w końcu. „Taki, którego nie pamięta. Myślisz, że sto cztery razy wpadłem na coś sam?” Ogląda się. „Chodź na schody. Tu ona słyszy”.",
+       "next": "s2-cormac",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zostań z Wren do kolacji",
+       "desc": "Noga boli bardziej w samotności",
+       "result": "Gracie w durnia. Wren oszukuje i jest w tym okropna. Przed ósmą mówi: „Wiesz, co jest głupie? Jak skakałam, to pomyślałam: nareszcie”. Potem długo układa karty. „Jakby ktoś wreszcie powiedział głośno, że jestem tchórzem”.",
+       "next": "s2-cormac",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-book",
+     "location": "dorm",
+     "title": "Noc przy pulpicie",
+     "text": "Siedzisz za fotelem od północy. O drugiej Księga otwiera się sama i kartki szeleszczą jak ktoś, kto szuka okularów. Na górze ktoś mruczy przez sen. Na papierze pojawia się zdanie, literka po literce, pismem śpiącego. Księga nie wymyśla. Zapisuje, czego ludzie najbardziej wstydzą się nie zrobić.",
+     "choices": [
+      {
+       "title": "Napisz pod spodem: „Po co Ci to?”",
+       "desc": "Skoro umie pisać, umie odpowiedzieć",
+       "result": "Atrament waha się. „BY WIEDZIELI, ŻE MOGĄ”, pisze Księga wielkimi, staroświeckimi literami. A niżej, dużo mniejszymi: „NIE UMIEM INACZEJ”. Czytasz to trzy razy. Zamykasz ją delikatniej, niż była w planie.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Wyrwij świeży wpis",
+       "desc": "Ktoś by rano skoczył",
+       "result": "Kartka nie chce się oderwać, a potem odrywa się z westchnieniem. Na niej: „Powiem Lavender, że to przeze mnie”. Nic groźnego. A może najgroźniejsze ze wszystkich. Chowasz ją i do rana nie wiesz, czy to była kradzież.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "power": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-cormac",
+     "location": "court",
+     "title": "Co Cormac wie od pięciu lat",
+     "text": "Cormac siada na zimnym murku. „W pierwszej klasie bałem się wszystkiego. Kota też. I któregoś ranka w Księdze stało: »Pogłaszczę kota«. Moim pismem. No to pogłaskałem”. Pokazuje bliznę. „Ona słucha, jak śpimy. Zorientowałem się w drugiej klasie i nikomu nie powiedziałem. Bo bez niej nadal bałbym się kota. A teraz przez to Wren ma nogę”.",
+     "choices": [
+      {
+       "title": "„Trzeba było powiedzieć”",
+       "desc": "To mu się należy usłyszeć",
+       "result": "„Wiem”, mówi Cormac i chyba czekał na to pięć lat. „Myślałem, że jeśli się dowiedzą, to przestanie działać. Jak miecz, co trzeba wierzyć”. Zeskakuje z murka. „Powiem im. Tylko stań gdzieś, gdzie Cię widać”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "„To Ty głaskałeś kota, nie ona”",
+       "desc": "Księga tylko zapisała",
+       "result": "Cormac otwiera usta i je zamyka. „Nie pomyślałem o tym”, mówi po długiej chwili. Kot, ten sam, stary i gruby, wychodzi zza muru i siada mu na bucie. Cormac patrzy na niego tak, jakby zobaczył własne świadectwo.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Dom się zbiera",
+     "text": "Pokój wspólny jest pełny. Wren przyniesiono razem z gipsem. Wiadomo już, że Księga podsłuchuje sny. Połowa chce ją spalić. Druga połowa pamięta, co dzięki niej zrobiła, i ma łzy w oczach. „Mnie nauczyła pływać”, mówi ktoś. „Mnie złamała nogę”, mówi Wren. Księga leży otwarta i pisze jedno słowo: „PRZEPRASZAM”.",
+     "choices": [
+      {
+       "title": "Niech zostanie, ale wszyscy mają wiedzieć",
+       "desc": "Kto zna sztuczkę, ten może odmówić",
+       "result": "Na pierwszej stronie piszecie: „Zapisuje, czego się wstydzisz. Nie musisz tego robić”. Wren podpisuje się pierwsza. Następnego ranka w Księdze jest nowy wpis i po raz pierwszy ktoś przy nim śmieje się na głos i pisze: „Nie, dziękuję”.",
+       "next": "end:open",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zamknijcie ją na klucz",
+       "desc": "Klucz na gwoździu, zdejmowany przy świadku",
+       "result": "Zatrzask klika. Wielu oddycha z ulgą, kilku ze smutkiem. Klucz wisi na gwoździu obok kominka i każdy może po niego sięgnąć, byle nie w pojedynkę. Cormac dotyka okładki. „Dobranoc”, mówi jej, bardzo cicho.",
+       "next": "end:closed",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      },
+      {
+       "title": "Poproś Księgę, żeby pisała też resztę",
+       "desc": "Czego się nie wstydzą",
+       "result": "„Umiesz zapisać, z czego ktoś jest dumny?”, pytasz. Długo nic. Potem pod nazwiskiem Wren pojawia się: „ZOSTAŁA Z NAMI”. Wren czyta to na głos i przestaje być tak bardzo blada. Gips z lwem stuka o podłogę.",
+       "next": "end:both",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "open",
+     "title": "Nie, dziękuję",
+     "text": "Do końca roku w Księdze przybywa odmów, bardzo uprzejmych. Kilka osób robi za to rzeczy naprawdę trudne, bo wiedzą, że nikt im nie każe. Wren uczy się skakać ze schodów prawidłowo. Podobno jest na to technika.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "closed",
+     "title": "Klucz na gwoździu",
+     "text": "Przez miesiąc nikt po niego nie sięga. Potem ktoś prosi sąsiada: „Potrzymasz mi świadka?”. Okazuje się, że najtrudniejsze jest właśnie to. McGonagall, zapytana o Księgę, mówi, że sama miała w niej kiedyś jeden wpis.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "both",
+     "title": "Dwa rodzaje atramentu",
+     "text": "Księga pisze teraz na czarno i na złoto. Złotych wpisów nikt nie rozumie od razu. „DAŁ MU DOKOŃCZYĆ ZDANIE”, stoi pod nazwiskiem Cormaca. Myśli o tym cały dzień i do nikogo się nie odzywa, tylko się uśmiecha.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-house-veyr",
+   "title": "Nazwisko pod kleksem",
+   "size": "medium",
+   "giver": "crewe",
+   "summary": "Przychodzi list od Ismeny Burke, dawnej uczennicy domu. O długu w nim nie ma ani słowa. O kłopotach też prawie nie.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "house": [
+     "veyr"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "List bez prośby",
+     "text": "„Pewnie mnie nie pamiętasz”, pisze Ismena Burke. „Ministerstwo pyta, gdzie byłam w nocy z pierwszego na drugi września, cztery lata temu. Tej nocy ktoś włamał się do archiwum. Byłam w lochach. Nikt mnie nie widział. Piszę tylko dlatego, że ktoś może zapytać i Ciebie. Nic nie musisz”. Cassian czyta Ci przez ramię i podnosi rulon z kleksem. „Pierwszy września”, mówi. „To data Twojego długu”.",
+     "choices": [
+      {
+       "title": "Przypomnij sobie tamtą noc",
+       "desc": "Pierwszą w tym zamku",
+       "result": "Ciemno, zielono, woda za szybą. Ktoś starszy śmiał się na korytarzu i mówił coś o wiadrze i pierwszorocznych. Potem kroki i kobiecy głos: „Nie dzisiaj”. I cisza do rana, a pod drzwiami cały czas cień dwóch butów. Butów, nie twarzy.",
+       "next": "s2-shoes",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj Cassiana o zeskrobane nazwisko",
+       "desc": "On zna każdy sposób na atrament",
+       "result": "Cassian podkłada lampę i trzyma rulon tak blisko, że osmala sobie grzywkę. „I. B.”, odczytuje. „Zapisała to, a potem zeskrobała własnym paznokciem. Zobacz, jaki ślad”. Jest wzruszony i próbuje to ukryć pod słowem „interesujące”.",
+       "next": "s2-list",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-shoes",
+     "location": "village",
+     "title": "Ismena Burke",
+     "text": "Czeka w herbaciarni, przy ścianie, skąd widać oba wyjścia. Ma dwadzieścia dwa lata i sprane mankiety. Praca w archiwum przepadła. „Chcieli lać Wam wodę do łóżek”, mówi, zapytana. „Taka tradycja. Mnie też lali. Usiadłam pod drzwiami, bo miałam wtedy dobrą książkę”. Obraca filiżankę. „Nie widziało się mnie. Wiem o tym”.",
+     "choices": [
+      {
+       "title": "„Dlaczego to zeskrobałaś?”",
+       "desc": "Dług był przecież duży",
+       "result": "„Bo ktoś by Ci kiedyś powiedział, że masz u mnie dług”, mówi. „I już nigdy nie byłoby wiadomo, czy ludzie są dla Ciebie mili”. Dopija herbatę. „Najgorsze w tym domu nie są długi. Najgorsze jest liczenie”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "„Powiedz, co mam zeznać”",
+       "desc": "Zapłacisz, jeśli zapyta",
+       "result": "Ismena blednie. „Nie po to przyjechałam”. Wstaje, siada, znowu wstaje. „Jeśli powiesz, że widziało się moją twarz, wracam do pracy. Jeśli powiesz prawdę, mają dwa buty. Nie powiem Ci, co masz zrobić. To byłaby już przysługa”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-list",
+     "location": "library",
+     "title": "Dowód, którego nie wolno pokazać",
+     "text": "Zeskrobane inicjały i data. To jest dowód: Ismena tamtej nocy była w lochach i coś zapisała. „Tylko że”, mówi Cassian i odkłada lupę, „to jest Lista. Czterysta lat. Połowa nazwisk siedzi dziś w Ministerstwie. Jeśli ją pokażemy, wszyscy się dowiedzą, kto komu i za co”. Przełyka ślinę. „Mój ojciec też tam jest. Trzy razy”.",
+     "choices": [
+      {
+       "title": "„To jest jej noc. Nie ich”",
+       "desc": "Zapytaj, co jest dla niego ważniejsze",
+       "result": "Cassian zdejmuje okulary, czego nigdy nie robi przy ludziach. „Całe życie pilnuję tego papieru”, mówi. „Ona go oszukała jeden raz, żeby komuś pomóc, i to jest najlepszy wpis, jaki w nim widziałem”. Zakłada okulary z powrotem. „Decyduj Ty”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Skopiujcie jeden wiersz",
+       "desc": "Tylko data i inicjały",
+       "result": "Kopia wychodzi pięknie i nie jest nic warta. Ministerstwo uznaje tylko oryginały, z całą stroną, w całym rulonie. „Prawo jest skonstruowane przeciwko oszczędnym”, stwierdza Cassian gorzko. Ale kopię chowa do kieszeni na piersi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "village",
+     "title": "Pokój nad gospodą",
+     "text": "Ministerstwo przysłało na przesłuchanie urzędnika. Ma katar i czternaście takich spraw przed obiadem. Ismena siedzi pod ścianą i patrzy w okno, żeby na Ciebie nie patrzeć. „Czy osoba składająca zeznanie widziała obecną tu pannę Burke w nocy z pierwszego na drugi września?”, czyta z kartki. Pióro samopiszące unosi się nad pergaminem. Były dwa buty, cień i czyjś głos.",
+     "choices": [
+      {
+       "title": "„Tak. To była jej twarz”",
+       "desc": "To kłamstwo i to jest prawda",
+       "result": "Pióro zawisa na chwilę, jakby znało się na ludziach, i pisze „tak”. Urzędnik stempluje. Ismena nie dziękuje. Na schodach mówi: „Teraz ja mam u Ciebie dług. Zobacz, jak to działa”. Potem śmieje się, trochę przez łzy, i kupuje Wam obojgu lody. W styczniu.",
+       "next": "end:swore",
+       "effects": {
+        "moral": {
+         "loyalty": 2,
+         "honesty": -1
+        }
+       }
+      },
+      {
+       "title": "Opowiedz o butach, cieniu i głosie",
+       "desc": "Wszystko i nic ponad to",
+       "result": "Mówisz pięć minut. Urzędnik przestaje kichać. „Dwa buty”, powtarza. „I »nie dzisiaj«. A jaki to był głos?” Ismena, pod ścianą, mówi odruchowo do kogoś na korytarzu, kto szarpie za klamkę: „Nie dzisiaj!”. W pokoju robi się bardzo cicho.",
+       "next": "end:shoes",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Połóż na stole Listę",
+       "desc": "Całą. Cztery stulecia",
+       "result": "Cassian sam ją przyniósł i sam rozwija. Urzędnik czyta, przewija, czyta. Znajduje własną babkę. „Tu jest napisane, że oddała komuś płaszcz”, mówi zmienionym głosem. „Nigdy o tym nie wspomniała”. Zamyka teczkę Ismeny. Rulonu nie zatrzymuje.",
+       "next": "end:list",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "swore",
+     "title": "Dług w drugą stronę",
+     "text": "Ismena wraca do archiwum. Raz w roku przysyła Ci pocztówkę bez treści, tylko z podpisem. Cassian pyta, jak to zaksięgować. „Tak, żeby się nigdy nie zgadzało”, odpowiadasz. Ku Twojemu zdumieniu zapisuje dokładnie to.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "shoes",
+     "title": "„Nie dzisiaj”",
+     "text": "Zeznanie o dwóch butach przechodzi do historii Ministerstwa jako jedyne, przy którym protokolant się popłakał. Ismena odzyskuje pracę. W lochach starsi mówią teraz „nie dzisiaj” i siadają pod drzwiami co roku pierwszego września.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "list",
+     "title": "Cztery stulecia na stole",
+     "text": "Przez miesiąc do lochów przychodzą sowy od ludzi, którzy znaleźli w Liście swoich dziadków. Nikt nie żąda zapłaty. Jedni dziękują, inni milczą. Ojciec Cassiana pisze: „Nie wiedziałem, że to zapisane”. I niżej: „Dobrze, że ktoś to przeczytał”.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-house-aster",
+   "title": "Kto nie napisał swojej pracy",
+   "size": "medium",
+   "giver": "quill",
+   "summary": "Kołatka od pięciu dni zadaje jedno pytanie. Odpowiedź zna tylko lubiany prefekt i od pięciu dni nie śpi.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "house": [
+     "aster"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Piąty dzień tego samego pytania",
+     "text": "„Kto nie napisał swojej pracy?”, pyta orzeł. Wieża jest zmęczona i wchodzi grupami, z ogólnym „nie wiemy”. Prefekt Adrian Penhallow, który uczył transmutacji połowę domu za darmo, wchodzi zawsze ostatni i nigdy nie odpowiada. W czerwcu ma objąć staż w Departamencie, za najlepszą pracę dekady. Dziś, mijając orła, potknął się na równej podłodze.",
+     "choices": [
+      {
+       "title": "Przeczytaj nagrodzoną pracę",
+       "desc": "Wisi w gablocie, w ramce",
+       "result": "Jest świetna. Na stronie czwartej jest żart o ślimakach. Adrian nigdy nie żartuje, bo nie umie i sam to przyznaje. W przypisie ktoś dziękuje „bratu za świeczki”. Adrian nie ma brata.",
+       "next": "s2-text",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Usiądź przy Adrianie",
+       "desc": "Bez pytania",
+       "result": "Poprawia czyjeś wypracowanie i od dwudziestu minut czyta to samo zdanie. „Wiesz, że gdy ona o to pyta, to ja znam odpowiedź?”, mówi w końcu, nie podnosząc głowy. „Wiem”. „Dzięki, że tego nie mówisz”. Odkłada pióro. „Chcesz zobaczyć, kto to napisał?”",
+       "next": "s2-adrian",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-text",
+     "location": "library",
+     "title": "Felicity Marsh",
+     "text": "W rejestrach znajdujesz to w godzinę. Felicity Marsh, dwa lata wyżej, najlepsza z transmutacji. Odeszła przed egzaminami, bo zachorował jej brat. Pracy nie oddała nikomu. Oddała ją Adrianowi, żeby „przechował”. Orla patrzy na daty. „On przechował”, mówi. „W ramce”. Do Felicity można napisać. Sprzedaje świece w Hogsmeade.",
+     "choices": [
+      {
+       "title": "Napisz do Felicity",
+       "desc": "Ona powinna wiedzieć pierwsza",
+       "result": "Odpowiedź pachnie woskiem. „Wiem o tym od roku”, pisze. „Przyszedł i powiedział mi. Płakał. Powiedziałam, że mi wszystko jedno. To nie była prawda, ale on tak chciał w nią uwierzyć”. Na dole narysowany jest ślimak.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Idź z tym do Adriana",
+       "desc": "Niech sam się wytłumaczy",
+       "result": "Nie próbuje. „Najpierw chciałem oddać ją w jej imieniu”, mówi. „Profesor powiedział: »wspaniała, panie Penhallow«. I ja się nie odezwałem. Jedną sekundę. Potem było już za późno o sekundę, a potem o rok”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-adrian",
+     "location": "village",
+     "title": "Sklep ze świecami",
+     "text": "Adrian prowadzi Cię do małego sklepu i zostaje na zewnątrz, na mrozie. W środku Felicity Marsh zanurza knoty. Ma parafinę we włosach. „On tam stoi co drugą sobotę”, mówi, patrząc w okno. „I nigdy nie wchodzi. Kupuje świeczki przez pierwszorocznych. Mają już chyba tonę”. Odwraca się do Ciebie. „Co z nim zrobicie?”",
+     "choices": [
+      {
+       "title": "„A co chcesz, żebyśmy zrobili?”",
+       "desc": "To była jej praca",
+       "result": "„Chcę zdać egzaminy”, mówi od razu, jakby czekała z tym dwa lata za ladą. „Nie chcę jego wstydu. Mam pełno świeczek, nie mam gdzie go postawić”. Wyciera ręce. „Ale gdyby ktoś wiedział, że to moje, byłoby miło. Chociaż jedna osoba”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Otwórz drzwi i zawołaj Adriana",
+       "desc": "Niech raz wejdzie",
+       "result": "Dzwoneczek nad drzwiami dzwoni. Stoją naprzeciwko siebie i oboje patrzą na ślimaka z wosku na ladzie. „Dwa sykle”, mówi Felicity. Adrian szuka po kieszeniach. „Nie za świeczkę”, dodaje. „Za czekanie”. Płaci.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Szósty dzień",
+     "text": "Jutro przyjeżdża Departament z umową. Na schodach stoi cała wieża, Adrian na samym dole. „Kto nie napisał swojej pracy?”, pyta kołatka, jak co wieczór, i patrzy ponad głowami. Pierwszoroczni, których uczył, trzymają go za szatę, bo sądzą, że jest chory. Orla szepcze: „Prawda należy do wszystkich”. I po chwili, mniej pewnie: „Chyba?”.",
+     "choices": [
+      {
+       "title": "Zarzuć na kołatkę szalik",
+       "desc": "Adrian załatwi to z Felicity sam",
+       "result": "Orzeł mówi „mfkhm” i milknie. Rano Adrian oddaje umowę i nazwisko na ramce, w cztery oczy z Flitwickiem. Dom dowiaduje się tylko, że zrezygnował. Ma dziwnie lekki krok. Pierwszoroczni przynoszą mu herbatę na tę chorobę.",
+       "next": "end:silent",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Niech Adrian odpowie, przy wszystkich",
+       "desc": "To jest jedyne wyjście z tego pytania",
+       "result": "„Ja”, mówi Adrian. Drzwi się otwierają, ale nikt nie wchodzi. Mówi wszystko, od pierwszej sekundy. Ktoś płacze, ktoś wychodzi. Najmniejszy pierwszoroczny pyta: „Ale transmutacji uczyłeś nas naprawdę?”. „Naprawdę”. „To dobrze”.",
+       "next": "end:aloud",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Naucz kołatkę pytać o zgodę",
+       "desc": "Pytanie też można zadać lepiej",
+       "result": "Zajmuje Wam to całą noc. O świcie orzeł próbuje: „Panie Penhallow, czy mogę o coś zapytać?”. „Nie dzisiaj”, mówi Adrian. „Rozumiem”, odpowiada kołatka i otwiera. Adrian siada na schodach. W południe wraca i mówi: „Teraz możesz”.",
+       "next": "end:asked",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "law": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "silent",
+     "title": "Pod szalikiem",
+     "text": "Felicity Marsh zdaje egzaminy w czerwcu, w sali obok, z nazwiskiem na ramce. Adrian dostaje posadę dużo skromniejszą i mówi, że nareszcie się wysypia. Orla nie może Ci wybaczyć tego szalika przez miesiąc. Potem pożycza go na zimę.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "aloud",
+     "title": "Odpowiedź na głos",
+     "text": "Staż przepada, a na ramce jest nazwisko Felicity Marsh i mały ślimak. Część domu nie rozmawia z Adrianem do lata. Pozostali dalej chodzą do niego na transmutację. Na pierwszej lekcji jest cisza, a potem ktoś pyta o zadanie trzecie.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "asked",
+     "title": "Czy mogę o coś zapytać",
+     "text": "Adrian opowiada wszystko w południe, sam, siedząc na schodach. Potem idzie do sklepu ze świecami i tym razem wchodzi. Kołatka pyta odtąd inaczej. Zaskakująco wielu ludzi odpowiada jej „tak”.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-house-sol",
+   "title": "Półki przed Gwiazdką",
+   "size": "medium",
+   "giver": "brant",
+   "summary": "Tydzień przed ucztą ktoś opróżnił spiżarnię. Wszyscy wiedzą, kto to zrobił. Nikt nie chce powiedzieć tego pierwszy.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "house": [
+     "sol"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Puste półki",
+     "text": "Zostały trzy jabłka i jeden bochenek, bardzo równo ustawione na środku, jakby ktoś przeprosił. Reszta zniknęła: szynki, ciasta, dżem Hannah na prezenty dla całego domu. Susan stoi z brulionem. „Wszyscy mi dziś mówią, że pewnie szczury”, odzywa się. „Bardzo chcą, żeby to były szczury”. Na haczyku nie ma płaszcza Jaspera Toddle’a.",
+     "choices": [
+      {
+       "title": "Powiedz to: „Jasper”",
+       "desc": "Ktoś musi",
+       "result": "Imię pada na podłogę i leży. Susan oddycha z ulgą i zaraz się tego wstydzi. „Czwarty raz”, mówi. „Liczyłam. Nie chciałam liczyć”. Razem bierzecie latarnię. Na śniegu są ślady sanek.",
+       "next": "s2-track",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Najpierw zorganizuj jedzenie",
+       "desc": "Dom ma być syty, potem się pomyśli",
+       "result": "Do południa jest u Was pół Gryffindoru z puddingiem, a skrzaty przynoszą „przypadkiem” za dużo pieczeni. Hannah smaży dżem od nowa i ani razu nie mówi „znowu”. Kiedy wieczorem Jasper wraca, stół jest nakryty. Dla niego też.",
+       "next": "s2-table",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-track",
+     "location": "village",
+     "title": "Za piekarnią",
+     "text": "Sanki stoją za piekarnią, puste. Jasper liczy na schodku monety i ich nie dolicza. Podnosi wzrok i nawet nie próbuje się uśmiechnąć. „Sprzedałem”, mówi. „Wszystko. Brat napisał, że wszyscy w klasie mają narty. Narty! Wiecie, ile kosztują?” Wyciąga dłoń z pieniędzmi. „Brakuje mi czterech sykli. Zabrałem Gwiazdkę całemu domowi i jeszcze mi brakuje”.",
+     "choices": [
+      {
+       "title": "Daj mu cztery sykle",
+       "desc": "I powiedz, że masz pytanie",
+       "result": "Patrzy na nie, jakby parzyły. „Kupisz te narty?”, pytasz. Zamyka dłoń, otwiera. „On nawet nie prosił”, mówi powoli. „Napisał tylko, że inni mają. To ja usłyszałem prośbę”. Monety wracają do Ciebie, wszystkie cztery, i cała reszta za nimi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Odkupcie razem, co się da",
+       "desc": "Zanim piekarz to sprzeda dalej",
+       "result": "Piekarz oddaje szynki po tej samej cenie i dorzuca swoje zdanie za darmo. Dżem poszedł. Pół ciasta też. Ciągniecie sanki pod górę, we troje. Jasper z przodu, sam, chociaż są ciężkie, i nikt mu nie mówi, żeby się zamienić.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-table",
+     "location": "hall",
+     "title": "Nakryte dla niego",
+     "text": "Jasper staje w drzwiach. Widzi stół, świece, talerz ze swoim imieniem na karteczce. Wszyscy przestają jeść i wszyscy natychmiast zaczynają znowu, bo tak jest uprzejmiej. „Nie róbcie tego”, mówi zachrypniętym głosem. „Krzyczcie na mnie”. Hannah podsuwa mu dżem. Jasper patrzy na słoik i robi się zupełnie biały.",
+     "choices": [
+      {
+       "title": "Usiądź obok i jedz",
+       "desc": "On też musi jeść",
+       "result": "Siedzicie. Po dziesięciu minutach zaczyna mówić, do talerza: za ile, komu, na co. Na narty dla brata. I trochę na nic, na to, żeby chociaż raz mieć pełną kieszeń. Cały stół słyszy. Cały stół podaje sobie sól.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zrób, o co prosi",
+       "desc": "Powiedz mu, co zrobił, na głos",
+       "result": "Mówisz głośno i dokładnie. O dżemie, który Hannah smażyła trzy wieczory. O pierwszorocznych, którzy pierwszy raz nie jadą do domu. Jasper stoi wyprostowany i kiwa głową po każdym zdaniu. „Dziękuję”, mówi na końcu. Nie jest to ironia.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Czwarty raz",
+     "text": "Późno. Jasper siedzi na odwróconym wiadrze pośrodku spiżarni, a dom stoi w drzwiach. „Powiem Wam uczciwie”, mówi. „Jak mi wybaczycie, to się rozpłaczę i będzie mi naprawdę głupio, i za rok zrobię to znowu. Nie wiem dlaczego. Zawsze mi wybaczacie i zawsze jest mi lżej. Chyba za lekko”. Susan patrzy na Ciebie. Nie ma już skreślonych pomysłów.",
+     "choices": [
+      {
+       "title": "Niech poprowadzi brulion",
+       "desc": "Kto liczy cudze, ten widzi swoje",
+       "result": "„Mnie?”, mówi Jasper. „Do tego?” Susan oddaje mu pióro i widać, że nie jest to dla niej łatwe. Pierwszy wpis robi sam: wszystko, co wziął od drugiej klasy. Wychodzi sześć stron. Dopiero przy piątej zaczyna płakać.",
+       "next": "end:work",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Wybaczcie jeszcze raz. Bez warunków",
+       "desc": "I dajcie mu klucz do niczego",
+       "result": "Hannah znajduje stary klucz bez zamka i wiesza mu na szyi. „Żebyś pamiętał, że nic przed Tobą nie zamykamy”, mówi. Jasper zaciska go w pięści. „To jest straszna kara”, szepcze. „Wiemy”, odpowiada Hannah pogodnie.",
+       "next": "end:trust",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Postaw granicę",
+       "desc": "Bierze tylko przy kimś. Aż sam powie, że już może",
+       "result": "„Nie dlatego, że Cię nie lubimy”, mówisz. „Wiem”, odpowiada. „Dlatego, że mnie znacie”. Prostuje się, jakby ktoś zdjął z niego worek. Pierwszego wieczora prosi o towarzystwo do jabłka. Idą z nim cztery osoby. To trochę za dużo, ale miło.",
+       "next": "end:limit",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "law": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "work",
+     "title": "Najrówniejsze kolumny",
+     "text": "Jasper prowadzi brulion jak nikt przed nim. Zna na pamięć, kto lubi skórki, a kto wstydzi się dokładek. W styczniu przychodzi do Susan z miną skazańca i melduje brak jednej gruszki. Zjadł ją. Zapisał. Oboje oblewają to herbatą.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "trust",
+     "title": "Klucz do niczego",
+     "text": "Brat dostaje na Gwiazdkę słoik dżemu i pisze: „LEPSZE NIŻ NARTY”. Jasper chodzi z kluczem na szyi i co jakiś czas zaciska na nim palce przed półką. Czasem odchodzi. Czasem nie. Dom wie, że tak będzie, i zdecydował mimo to.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "limit",
+     "title": "Towarzystwo do jabłka",
+     "text": "Do wiosny Jasper nie bierze niczego w pojedynkę. Robi się z tego zwyczaj, ludzie chodzą do spiżarni parami i gadają przy półkach godzinami. W kwietniu mówi: „Chyba już mogę”. I po chwili: „Ale chodźcie ze mną, bo nudno”.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y6-house-thorn",
+   "title": "Nikt nie ucieknie",
+   "size": "medium",
+   "giver": "wray",
+   "summary": "Pod przysięgą w Księdze jest trzydzieści jeden podpisów. Trzydziesty drugi, Colin, spakował kufer i nie chce się tłumaczyć.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "house": [
+     "thorn"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Kufer na środku pokoju",
+     "text": "„Nikt nie ucieknie”, stoi w Księdze i pod tym trzydzieści jeden nazwisk. Miejsce na trzydzieste drugie jest puste. Colin Creevey siedzi na zapakowanym kufrze z aparatem na szyi. „Tata przyjeżdża w sobotę”, mówi. „Jest mleczarzem. Nie rozumie, co to za wojna, ale przeczytał, że szukają takich jak ja”. Ktoś syczy z fotela jedno słowo: „tchórz”. Colin robi się czerwony i nie zaprzecza.",
+     "choices": [
+      {
+       "title": "Zapytaj tego z fotela, czego się boi",
+       "desc": "On siedzi, więc niech odpowiada",
+       "result": "Geoffrey Hooper wstaje, wielki i zły. „Niczego!” „To po co przysięga?” Otwiera usta. W ciszy słychać, że w kominku coś strzela. „Że zostanę sam”, mówi Geoffrey dużo ciszej. „Jak oni wszyscy pójdą”. Siada z powrotem. Fotel nagle wydaje się na niego za duży.",
+       "next": "s2-room",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Wyjdź z Colinem na korytarz",
+       "desc": "Bez publiczności",
+       "result": "Korytarz jest zimny. Colin otwiera aparat i pokazuje Ci klisze, wszystkie z zamku. „Dennis ma czternaście lat”, mówi. „Mój brat. On chce zostać. Jak ja zostanę, to on zostanie. Jak wyjadę, tata go zabierze siłą”. Zamyka aparat. „Nie mogłem tego powiedzieć przy nich. Dennis tam siedział”.",
+       "next": "s2-hall",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-room",
+     "location": "dorm",
+     "title": "Trzydzieści jeden powodów",
+     "text": "Prosisz, żeby każdy powiedział, dlaczego podpisał. Nie „za co”, tylko dlaczego. Idzie to powoli. „Bo Ron podpisał”. „Bo pióro podali mnie”. „Bo nie mam dokąd jechać”. „Bo naprawdę chcę”. Tych ostatnich jest siedmioro. Colin słucha, a jego brat Dennis patrzy w dywan. Podpisał się jako czwarty i pióro przebiło papier.",
+     "choices": [
+      {
+       "title": "Zostaw na liście tylko siedmioro",
+       "desc": "Reszta podpisze się jeszcze raz, jeśli zechce",
+       "result": "Dwadzieścia cztery kreski. Geoffrey sam skreśla swoje nazwisko, a potem, po godzinie, wpisuje się ponownie, mniejszym pismem. „Teraz to ja”, mówi. Dennis nie wraca do listy. Patrzy na brata i pierwszy raz od tygodnia siada obok niego.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj Dennisa, dlaczego podpisał",
+       "desc": "Przebił papier na wylot",
+       "result": "„Bo Colin zawsze wszystko robi pierwszy”, mówi Dennis do dywanu. „I raz chciałem ja”. Colin zdejmuje z szyi aparat i zakłada mu go na głowę, przekręcony. Zdjęcie, które Dennis wtedy robi, jest nieostre i widać na nim tylko światło.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-hall",
+     "location": "court",
+     "title": "Mleczarz przy bramie",
+     "text": "Pan Creevey przyjechał wcześniej. Stoi przy bramie, której nie widzi, i mówi do ruin: „Halo? Ja po chłopców”. Ma w rękach dwie czapki. „Ktoś tutejszy, nareszcie”, mówi, kiedy wychodzisz. „Proszę mi powiedzieć uczciwie, jak człowiekowi. Czy oni tu są bezpieczni?”",
+     "choices": [
+      {
+       "title": "„Nie. I nigdzie nie są”",
+       "desc": "Jak człowiekowi",
+       "result": "Pan Creevey długo miętosi czapki. „U mnie w mieście jest tak samo cicho”, mówi. „Myślałem, że to dobrze”. Siada na murku. „To powiedz mi, gdzie mają więcej kolegów”. Pokazujesz na ruiny. On ich nadal nie widzi, ale kiwa głową.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "„Zrobimy wszystko, żeby byli”",
+       "desc": "To prawda, chociaż to nie odpowiedź",
+       "result": "„To samo mówię krowom przed zimą”, odpowiada poważnie. „I naprawdę robię wszystko”. Podaje Ci obie czapki. „Niech wezmą. Czy wrócą, czy zostaną. W uszy zawsze zimno”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "sacrifice": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Sobota",
+     "text": "Kufer stoi przy drzwiach. Przyszli wszyscy, także ci, którzy syczeli. Pan Creevey czeka przy bramie z ciężarówką. Colin trzyma pióro nad pustym miejscem i nie wie, co z nim zrobić. „Jak podpiszę, to skłamię”, mówi. „Jak nie, to będę tym, który uciekł. Zawsze. Nawet jak wrócę”. Trzydzieści jeden osób czeka, co powiesz.",
+     "choices": [
+      {
+       "title": "Wstań obok niego i powiedz: „Wolno”",
+       "desc": "Własnym nazwiskiem, na głos",
+       "result": "„Wolno mu jechać i jest z nas”, mówisz. Cisza trwa cały oddech. Potem Geoffrey Hooper podnosi drugi koniec kufra. „Ciężki”, stęka. „Co Ty tam masz, zamek?” „Zdjęcia”, mówi Colin. W Księdze, w pustym miejscu, pojawia się samo: „C. CREEVEY. Z NAS”.",
+       "next": "end:name",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Skreśl w przysiędze słowo „nikt”",
+       "desc": "I napiszcie ją jeszcze raz, razem",
+       "result": "Trwa to do południa, a ciężarówka trąbi. Nowe zdanie brzmi: „Kto zostanie, nie zostanie sam. Kto wyjedzie, ma dokąd wrócić”. Podpisują się wszyscy, trzydzieści dwie osoby. Colin ostatni. „To mogę”, mówi.",
+       "next": "end:pact",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      },
+      {
+       "title": "Poproś go, żeby został",
+       "desc": "Powiedz mu, że jest potrzebny",
+       "result": "Mówisz prawdę: że bez niego będzie gorzej. Colin słucha i jego twarz robi się bardzo dorosła. „To Dennis pojedzie”, mówi. „Ja zostanę”. Wychodzi do bramy powiedzieć to tacie. Oglądasz przez okno, jak mleczarz ściska go tak długo, że gaśnie silnik.",
+       "next": "end:stay",
+       "effects": {
+        "moral": {
+         "power": 1,
+         "sacrifice": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "name",
+     "title": "Trzydziesty drugi",
+     "text": "Colin przysyła zdjęcia z mleczarni. Na każdym jest krowa i na każdej krowie wisi mały czerwono-złoty szalik. W lutym przychodzi list: „Uczę Dennisa tarczy. Tata udaje, że nie widzi. Napiszcie, jak będzie trzeba”.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "pact",
+     "title": "Kto wyjedzie, ma dokąd wrócić",
+     "text": "Przysięga wisi w Księdze i przepisują ją inne domy, każdy po swojemu. Ślizgoni dopisują „z odsetkami”. W ciągu zimy wyjeżdża sześć osób i nikt ich nie pyta dlaczego. Trzy wracają przed wiosną.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "stay",
+     "title": "Zostałem",
+     "text": "Colin robi zdjęcia wszystkim po kolei, bo „ktoś powinien mieć”. Na odwrocie każdego pisze imię. Od czasu do czasu patrzy na bramę i na Ciebie, bez żalu. Czapkę od taty nosi nawet na lekcjach.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y6-house-veyr",
+   "title": "Smycz w dobrej sprawie",
+   "size": "medium",
+   "giver": "crewe",
+   "summary": "Rodzice żądają od uczniów raportów. Pip Selwyn zatrzymał je wszystkie. Zrobił to długami i działa to doskonale.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "house": [
+     "veyr"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Czterdzieści listów, których nie było",
+     "text": "Od października rodzice piszą do lochów to samo: „Donieś, kto w szkole mówi przeciwko nam”. Nikt nie doniósł. Ani jedna osoba. Dopiero teraz widzisz dlaczego. Pip Selwyn ma piętnaście lat, Listę na kolanach i spokojny głos. „Masz u mnie trzy przysługi”, mówi komuś z siódmej klasy. „Zapłacisz tym, że nie napiszesz”. Siódmoklasista kiwa głową i jest blady ze strachu.",
+     "choices": [
+      {
+       "title": "Zapytaj Pipa, ilu ich tak trzyma",
+       "desc": "I czy wie, jak to wygląda",
+       "result": "„Czterdzieścioro troje”, mówi od razu. „I dzięki temu nikt nie zniknął. Policzyłem: jedenaście osób byłoby na listach”. Patrzy na Ciebie uczciwie. „Wiem, jak to wygląda. Wygląda jak dobrze wykonana praca”. Dłonie ma pod stołem i chyba mu się trzęsą.",
+       "next": "s2-pip",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Porozmawiaj z siódmoklasistą",
+       "desc": "On się boi. Kogo?",
+       "result": "Nazywa się Warrington i jest od Ciebie wyższy o głowę. „I tak bym nie napisał”, mówi. „Nie jestem taki. Ale on nawet nie zapytał. Wyciągnął długi, jakby wiedział, że jestem”. Pociera kark. „Teraz sam już nie wiem, czy bym nie napisał”.",
+       "next": "s2-warr",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-pip",
+     "location": "library",
+     "title": "Jedenaście nazwisk",
+     "text": "Pip pokazuje Ci drugą listę, schowaną w książce o hodowli porów. Jedenaście osób, które by wydano. Mugolaki, brat Livii, Marcus z Ravenclaw, Ty. „Gdybym każdego prosił po dobroci, jeden by odmówił”, mówi. „Wystarczy jeden. To nie jest zabawa w dobrych ludzi. Naprawdę wolisz ich zapytać?” Zegar w bibliotece tyka jak ktoś, kto kiwa głową.",
+     "choices": [
+      {
+       "title": "„Skąd wiesz, że jeden by odmówił?”",
+       "desc": "Kiedyś nikt mu nie dał kanapki za nic",
+       "result": "Pip długo nie odpowiada. „Bo ja bym odmówił”, mówi wreszcie. „W pierwszej klasie. Gdyby mnie ktoś poprosił po dobroci, nie wiedziałbym, co to jest”. Zamyka książkę o porach. „Ale to było pięć lat temu”, dodaje ze zdziwieniem.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "„Masz rację. Ale co dalej?”",
+       "desc": "Długi się kiedyś kończą",
+       "result": "Pip rozkłada kalendarz. Większość długów wygasa w marcu. „Myślałem, żeby zrobić nowe”, przyznaje. „Tylko że wtedy musiałbym, no wiesz. Najpierw ich wpędzić”. Mówi to rzeczowo i dopiero po chwili słyszy, co powiedział.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-warr",
+     "location": "court",
+     "title": "Papierosy z czekolady",
+     "text": "Za cieplarnią stoi dziesięcioro z tych czterdziestu trojga. Są wściekli i ulżyło im, jedno i drugie naraz. „Mam dla ojca idealną odpowiedź”, mówi Warrington. „»Nie mogę, mam dług«. On to rozumie. Gdybym napisał »nie chcę«, przyjechałby tu”. Ktoś dodaje: „Smycz, ale ciepła”. Ktoś inny: „Mów za siebie”.",
+     "choices": [
+      {
+       "title": "Zapytaj, kto wolałby odmówić sam",
+       "desc": "Kto jest gotów, ten podnosi rękę",
+       "result": "Podnosi się sześć rąk, potem siódma, do połowy. „A reszta?” „Reszta by wolała, żeby nas ktoś trzymał”, mówi Warrington szczerze. „Jeszcze trochę”. Nikt się nie śmieje. Zjadacie po czekoladowym papierosie i smakuje on głównie zimnem.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj im wspólną odpowiedź",
+       "desc": "Jedno zdanie do wszystkich ojców",
+       "result": "Układacie je pół godziny. „Slytherin nie donosi na zamek, w którym śpi”. Warrington powtarza to kilka razy, sprawdza, jak leży w ustach. „Mój ojciec się wścieknie”, mówi. „A dziadek chyba by to oprawił”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Lista na stole",
+     "text": "Pip położył Listę na środku. Czterdzieścioro troje siedzi naokoło, a on stoi, bo nikt nie zwolnił mu dziś fotela. „Dobrze”, mówi. „Możecie na mnie krzyczeć, ale nikt nie zniknął”. To prawda i wszyscy o tym wiedzą. Warrington patrzy na ogień, Cassian na Listę, a Pip na Ciebie. „Uczyłem się od Ciebie”, mówi. „To Ty mi powiedz, co teraz”.",
+     "choices": [
+      {
+       "title": "Spal strony z ich długami",
+       "desc": "Niech odmawiają, bo chcą",
+       "result": "Papier zajmuje się od rogu. Cassian wydaje dźwięk jak mały ptak. Nikt nie wstaje. Kiedy zostaje popiół, Warrington mówi: „To teraz mogę napisać do ojca”. Pip sztywnieje. „Że nie”, kończy Warrington. „Własnymi słowami”.",
+       "next": "end:burned",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Przejmij Listę i podpisz każdą stronę",
+       "desc": "Jeśli ktoś ma trzymać smycz, to pod nazwiskiem",
+       "result": "Czterdzieści trzy podpisy. Pip oddycha głęboko, jak ktoś, komu zdjęto plecak. „Czyli teraz będą się bali Ciebie”, mówi cicho. „Tak”. Nikt nie zniknie i nikt Cię nie zapyta, jak się z tym śpi. Lista jest cięższa, niż wygląda.",
+       "next": "end:held",
+       "effects": {
+        "moral": {
+         "power": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj każdego po kolei",
+       "desc": "Czterdzieści trzy razy. Bez Listy w ręku",
+       "result": "Trwa to do trzeciej w nocy. Czterdzieścioro dwoje mówi „nie napiszę”. Jedna osoba mówi: „Nie wiem”. Zapada cisza. Pip bierze krzesło i siada przy niej. „To ja z Tobą poczekam”, mówi. „Za nic”.",
+       "next": "end:asked",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "burned",
+     "title": "Własnymi słowami",
+     "text": "Do Bożego Narodzenia z lochów wychodzi czterdzieści odmów i żadna nie wspomina o długu. Trzy osoby muszą zostać na święta w zamku. Pip organizuje im choinkę. Cassian zaczyna nową Listę, cieńszą, z rubryką „za darmo” na pierwszym miejscu.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "held",
+     "title": "Pod nazwiskiem",
+     "text": "Nikt nie donosi do końca roku. Kiedy wchodzisz do pokoju wspólnego, robi się odrobinę ciszej. Pip śpi dobrze pierwszy raz od jesieni. Raz pyta, czy oddasz mu Listę, kiedy zrobi się ciężko. Mówisz, że nie. Uśmiecha się z ulgą, której się wstydzi.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "asked",
+     "title": "Czterdzieste trzecie „nie wiem”",
+     "text": "Osoba, która nie wiedziała, wie w środę. „Nie napiszę”, mówi. „Ale dobrze, że mogłam nie wiedzieć”. Warrington wysyła ojcu jedno zdanie i dostaje w odpowiedzi jedno słowo. Nie pokazuje go nikomu, ale chodzi odtąd wyprostowany.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y6-house-aster",
+   "title": "Czyj ojciec nosił maskę",
+   "size": "medium",
+   "giver": "quill",
+   "summary": "Po napadzie w Hogsmeade kołatka zadaje pytanie, na które odpowiedź zna jeden trzecioklasista. Ma na imię Linus.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "house": [
+     "aster"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Pytanie po napadzie",
+     "text": "W nocy trzech ludzi w maskach spaliło w Hogsmeade sklep z piórami. Nikt nie zginął, a właściciel stracił głos od dymu. Rano kołatka mówi: „Czyj ojciec stał w środku?”. Czterdzieści osób na schodach odwraca się naraz, szukając twarzy. Linus Avery, trzecia klasa, nie odwraca się wcale. Patrzy prosto na orła, a w ręce gniecie list z domu.",
+     "choices": [
+      {
+       "title": "Stań tak, żeby go zasłonić",
+       "desc": "I głośno narzekaj na zagadki",
+       "result": "Mówisz długo i nudno o jakości współczesnych kołatek. Ludzie wzdychają i odwracają wzrok. Linus za Twoimi plecami chowa list do buta. „Dzięki”, mówi Twoim plecom. „Ale to nic nie da. Ona zapyta jutro”.",
+       "next": "s2-linus",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj kołatkę, skąd wie",
+       "desc": "Ktoś musiał o tym myśleć na schodach",
+       "result": "„Mówił to przez sen”, odpowiada. „Trzy razy. Raz »tato«, raz »maska« i raz »nie powiem«”. Schody milczą. Orla blednie, bo właśnie policzyła, kto śpi najbliżej drzwi. Patrzy na Ciebie i kręci głową: nie tutaj.",
+       "next": "s2-orla",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-linus",
+     "location": "lake",
+     "title": "List w bucie",
+     "text": "Linus siedzi na odwróconej łodzi. „Napisał, żebym był dumny”, mówi. List jest krótki. „Przeczytałem i poczułem się dumny. Przez sekundę. To mój tata. Uczył mnie jeździć na rowerze, wiesz? Mugolskim, w tajemnicy”. Trze oczy rękawem. „Sprzedawca piór dawał mi zawsze złamane za darmo. Co ja mam zrobić z tą sekundą?”",
+     "choices": [
+      {
+       "title": "„Nic. Ona też jest prawdziwa”",
+       "desc": "Można kochać kogoś, kto zrobił coś złego",
+       "result": "Linus patrzy na wodę. „Hm”, mówi. Po chwili: „A jak go nie przestanę?” „To nie przestaniesz. A z piórami i tak trzeba coś zrobić”. Kiwa głową. „Z piórami tak”, zgadza się, jakby wreszcie ktoś dał mu zadanie z rozwiązaniem.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "„Ktoś musi się o tym dowiedzieć”",
+       "desc": "Sklep spłonął. Mogą spalić następny",
+       "result": "„Wiem”, szepcze Linus. „Jak powiem, to go zabiorą. Jak nie powiem, to ja też tam stałem”. Ma trzynaście lat. Wyjmuje list z buta i kładzie Ci na dłoni. „Nie czytaj na głos”, prosi. „Proszę”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-orla",
+     "location": "library",
+     "title": "Co Orla chce zrobić",
+     "text": "„Jeżeli to Avery, to wiemy, kto podpalił”, mówi Orla. Chodzi od regału do regału. „Mamy obowiązek. Sześć lat prowadzimy ten zeszyt i pierwszy raz jest w nim coś, co może kogoś uratować”. Zatrzymuje się. „On ma trzynaście lat i śpi z misiem. Widziałam. Nie zapisałam tego misia”. Po raz pierwszy nie wie, co jest faktem, a co tylko prawdą.",
+     "choices": [
+      {
+       "title": "„Prawda o ojcu. Nie o Linusie”",
+       "desc": "Można powiedzieć jedno bez drugiego",
+       "result": "Orla siada i pisze doniesienie: maski, wzrost, blizna na dłoni, nazwisko. Ani słowa o źródle. „Zapytają skąd”, mówi. „To powiemy, że od osoby, której nie zdradzimy”. „To nie jest naukowe”. „Nie jest”. Składa kartkę na cztery i podaje Ci ją bez podpisu.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "„Zapytajmy jego. Zanim zapyta ktoś inny”",
+       "desc": "To jego ojciec i jego sen",
+       "result": "Linus otwiera na pierwsze pukanie. Czekał. „Słyszałem, że krzyczę”, mówi. „Myślałem, żeby spać na dworze”. Orla nagle zdejmuje swój szalik i owija nim chłopca aż po nos. Oboje są tym równie zaskoczeni.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Drugi ranek",
+     "text": "Kołatka już się budzi. Schody zapełniają się powoli. Terry Boot przyniósł pustą tablicę i kredę, bo „ludzie mają prawo wiedzieć”. Na dole czeka auror z Hogsmeade, zmęczony, w osmalonym płaszczu. Linus stoi pośrodku, w za długim szaliku. „Czyj ojciec stał w środku?”, zaczyna orzeł, i przez chwilę nikt na świecie nie oddycha. Linus szuka Cię wzrokiem.",
+     "choices": [
+      {
+       "title": "Porozmawiaj z aurorem sam na sam",
+       "desc": "Nazwisko ojca, bez nazwiska syna",
+       "result": "Mówisz trzy zdania. Auror pyta o źródło i patrzy na Twoją twarz. „Rozumiem”, mówi po chwili. „Ja też mam syna”. Na górze orzeł kończy pytanie, a wieża odpowiada chórem: „Nie nasz sekret!”. Drzwi się otwierają. Linus wchodzi pierwszy.",
+       "next": "end:kept",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Stań przy Linusie, niech powie sam",
+       "desc": "Jeśli chce. Tylko jeśli chce",
+       "result": "„Mój”, mówi Linus. Głos mu się łamie i nie przestaje mówić. O rowerze, o liście, o sekundzie. Terry odkłada kredę. Ktoś schodzi dwa stopnie niżej, dalej od niego. Ktoś inny wchodzi dwa stopnie wyżej, bliżej. Schody robią się inne.",
+       "next": "end:told",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Wyprowadź go z zamku, zanim padnie pytanie",
+       "desc": "Do kogoś, gdzie nikt nie pyta",
+       "result": "Letni domek ciotki Orli, dwie godziny świstoklikiem. Linus bierze misia, nie książki. „A tata?”, pyta w progu. „O tatę zapytają kogo innego”. Kołatka pyta do południa i nikt nie odpowiada, bo naprawdę nikt już nie wie.",
+       "next": "end:left",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "kept",
+     "title": "Nie nasz sekret",
+     "text": "Averych zatrzymano w piątek. W wieży wiedzą trzy osoby i kołatka, która od tego dnia nie wspomina o niczym, co usłyszała przez sen. Linus w soboty naprawia złamane pióra dla sklepikarza. Nie mówi dlaczego. Sklepikarz domyśla się i dolicza mu herbatę.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "told",
+     "title": "Dwa stopnie wyżej",
+     "text": "Linus ma teraz przy stole więcej miejsca z lewej strony, a mniej z prawej. „To chyba uczciwe”, mówi. Po nowym roku z lewej też siada ktoś, komu ojciec nie wrócił z pracy. Nie rozmawiają. Dzielą się masłem.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "left",
+     "title": "Miejsce przy oknie",
+     "text": "Linus pisze raz w miesiącu, bez adresu. Dobrze mu, nudzi się, ma rower. Orla nie pokazuje listów nikomu i nie zapisuje w zeszycie, że przyszły. Mówisz jej, że to postęp. Kopie Cię pod stołem.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y6-house-sol",
+   "title": "Fundusz zimowy",
+   "size": "medium",
+   "giver": "brant",
+   "summary": "Zniknęło sześćdziesiąt galeonów na zimę dla tych, którzy nie mają dokąd wrócić. Jasper Toddle zostawił kartkę.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "house": [
+     "sol"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Kartka w pustej puszce",
+     "text": "W puszce po herbacie było sześćdziesiąt galeonów: na opał, na buty dla dzieci spod schodów, na lekarstwa dla Owena. Teraz jest w niej kartka. „To ja. Tym razem nie dla brata. J.” Nie ma nawet prośby. Susan składa ją i rozkłada. „Piąty”, mówi. Na dworze jest minus dziesięć. Owen, który ma dziewięć lat, pyta, czy kogoś zgubiliśmy.",
+     "choices": [
+      {
+       "title": "Idź go szukać",
+       "desc": "Jest minus dziesięć",
+       "result": "Nie zabrał rękawic. Leżą na jego łóżku, złożone, jak zawsze. Bierzesz je. Susan mówi: „Nie wiem, czy chcę, żeby się znalazł”. I po chwili wciska Ci do kieszeni jeszcze szalik. „To nic nie znaczy”, dodaje surowo.",
+       "next": "s2-find",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Najpierw buty i lekarstwa",
+       "desc": "Jasper jest dorosły. Owen nie",
+       "result": "Zbierasz po czterech domach. Draco daje bez słowa i dokładnie tyle, ile kosztują buty, więc musiał pytać o cenę. Do wieczora jest trzydzieści osiem galeonów i lekarstwo. Owen dostaje buty o numer za duże. „Na później”, mówi z szacunkiem.",
+       "next": "s2-fund",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-find",
+     "location": "village",
+     "title": "Poczekalnia na stacji",
+     "text": "Siedzi na stacji, pod rozkładem, sam. Kupił bilet do końca linii i dwa pociągi już odjechały. Na ławce leży sakiewka, pełna, z jednym galeonem mniej. „Chciałem raz pojechać gdzieś, gdzie nikt mi jeszcze nie wybaczył”, mówi Jasper. Oddech mu paruje. „Tam byłbym po prostu ktoś. Nie ten biedny Jasper”. Patrzy na rękawice. „I nawet tego nie umiałem zrobić do końca”.",
+     "choices": [
+      {
+       "title": "Daj mu rękawice i usiądź",
+       "desc": "Następny pociąg jest o ósmej",
+       "result": "Siedzicie do ósmej. Pociąg przyjeżdża, otwiera drzwi, czeka przyzwoitą minutę i odjeżdża bez Was. „Widzisz?”, mówi Jasper. „Nie wsiadłem”. „Widzę”. „To się liczy?” Nie masz pojęcia. Mówisz mu to i wygląda, jakby właśnie to chciał usłyszeć.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "„Owen nie miałby lekarstwa”",
+       "desc": "On ma wiedzieć, czyje to było",
+       "result": "Jasper zamyka oczy. „Nie wiedziałem, że na lekarstwo”. „W puszce była lista”. „Widziałem listę”, mówi po chwili. „Nie przeczytałem, żeby nie wiedzieć”. To zdanie zostaje na peronie i nikt go nie podnosi. Bierze sakiewkę i wstaje.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-fund",
+     "location": "hall",
+     "title": "Co powiedział Owen",
+     "text": "Jasper wraca sam, o świcie, siny z zimna. Kładzie sakiewkę na stole, brakuje w niej jednego galeona za bilet. Nikt nie wstaje z miejsca. Owen podchodzi w nowych butach i ogląda go z bliska. „To Ty zgubiłeś pieniądze?”, pyta. „Ja je wziąłem”. Owen myśli. „Ja biorę cukiernicę”, mówi. „Ale odkładam”.",
+     "choices": [
+      {
+       "title": "Pozwól im rozmawiać",
+       "desc": "Są ekspertami",
+       "result": "Siadają w kącie. Słychać tylko kawałki: „ale skąd wiesz, że rano jeszcze będzie?” i „no właśnie nie wiem”. Po godzinie Jasper ma mokre oczy i łyżeczkę w kieszeni. Wyjmuje ją i odkłada. Owen kiwa głową jak mistrz nad czeladnikiem.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj Jaspera, dlaczego wrócił",
+       "desc": "Mógł nie wracać",
+       "result": "„Bo na kartce nie napisałem przepraszam”, mówi. „Dojechałem do trzeciej stacji i sobie przypomniałem”. Susan prycha i to jest prawie śmiech, a potem wychodzi, bo to nie jest śmiech. Drzwi zamyka bardzo ostrożnie.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Piąty raz",
+     "text": "Wieczór. Brulion leży otwarty na stronie Jaspera. Za oknem śnieg, pod schodami śpi pięcioro dzieci, w puszce znowu jest pięćdziesiąt dziewięć galeonów. „Nie proszę”, mówi Jasper. „Chcę, żeby to było jasne. Ostatnio prosiłem”. Susan, Hannah, Kevin i czterdzieści innych osób patrzy raz na niego, raz na Ciebie. Wybaczyć mu jest łatwo. Właśnie dlatego nikt się nie odzywa.",
+     "choices": [
+      {
+       "title": "„Siadaj. Kolacja”",
+       "desc": "Piąty raz też jest razem",
+       "result": "Ktoś przesuwa się na ławce. Jasper siada na samym brzegu, gotów wstać. „To głupie”, mówi Susan, nalewając mu zupy. „Bardzo”, zgadzasz się. „Pewnie zrobi to znowu”. „Pewnie tak”. Jasper słucha tego z łyżką w ręce i płacze do talerza. Nikt nie odwraca wzroku.",
+       "next": "end:again",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "„Odpracujesz. Nie u nas”",
+       "desc": "Piekarz szuka kogoś na noce",
+       "result": "Jasper podnosi głowę. „Czyli wyjść, ale nie zniknąć”. „W soboty masz tu być na kolacji”. Myśli. „To najlepsze, co mi ktoś zaproponował”, mówi w końcu i widać, że sam jest zdziwiony. Hannah pakuje mu fartuch. Skądś go miała, już dawno.",
+       "next": "end:repaid",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      },
+      {
+       "title": "„Kochamy Cię. Nie możesz tu mieszkać”",
+       "desc": "Pod schodami śpi pięcioro dzieci",
+       "result": "Jasper kiwa głową. Dużo razy. „Wiecie, że nikt mi nigdy nie powiedział nie?”, mówi. „Zastanawiałem się, jak to jest”. Pakuje się sam. Przy drzwiach Susan wkłada mu do kieszeni bochenek. Tym razem to on wpisuje go do brulionu.",
+       "next": "end:closed",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "again",
+     "title": "Piąty raz też",
+     "text": "Jasper co tydzień kładzie na stole wszystko, co zarobił, i prosi, żeby policzyć przy nim. Nie z nieufności, wyjaśnia, tylko dla towarzystwa. Owen liczy najgłośniej. W marcu zgadza się co do knuta i dom wznosi toast mlekiem.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "repaid",
+     "title": "Mąka we włosach",
+     "text": "Piekarz mówi, że lepszego pomocnika nie miał i że co noc przelicza przy nim kasę, bo chłopak sam o to prosi. W soboty Jasper przychodzi ze skrzynką bułek. Siada na końcu stołu, coraz bliżej środka.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "closed",
+     "title": "Puste miejsce",
+     "text": "Nikt nie zajmuje jego krzesła, chociaż nikt tego nie ustalił. Przychodzą pocztówki bez prośby o cokolwiek. Susan płacze raz, w lutym, przy zmywaniu. „To było słuszne”, mówi. „I co z tego?” Dolewasz jej ciepłej wody.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 /** Efekty statusowe działają tak samo dla gracza i przeciwnika. */
-export const STATUS_IDS=['stun','root','disarm','silence','confuse','unfocus','slow','burn','wet','steady'] as const;
+export const STATUS_IDS=['stun','root','disarm','silence','confuse','unfocus','slow','burn','wet','steady','open'] as const;
 export type Status=typeof STATUS_IDS[number];
 export type Statuses=Partial<Record<Status,number>>;
 /**
@@ -20,7 +20,8 @@ export const STATUS:Record<Status,{name:string;icon:string;foe:string;me:string;
  slow:{name:'Spowolnienie',icon:'⌛',foe:'Atakuje o jedną czwartą słabiej, a uniki zawsze się udają.',me:'Bez uników.',cure:'Mija samo; Finite Incantatem.'},
  burn:{name:'Podpalenie',icon:'♨',foe:'3 obrażenia na turę.',me:'3 obrażenia na turę.',cure:'Aguamenti; Episkey z talentem Oczyszczenie.'},
  wet:{name:'Przemoczenie',icon:'☂',foe:'Ogień działa o połowę słabiej, a Glacius unieruchamia.',me:'Ogień działa o połowę słabiej.',cure:'Mija samo.'},
- steady:{name:'Opanowanie',icon:'◉',foe:'Odporny na efekty kontroli.',me:'Odporność na efekty kontroli.',cure:'Mija samo.'}
+ steady:{name:'Opanowanie',icon:'◉',foe:'Odporny na efekty kontroli.',me:'Odporność na efekty kontroli.',cure:'Mija samo.'},
+ open:{name:'Odsłonięcie',icon:'◇',foe:'Teraz działają mocniej wszystkie ataki, a proste zaklęcia najbardziej.',me:'Ataki działają mocniej.',cure:'Mija po 1 turze.'}
 };
 export function applyStatus(map:Statuses,s:Status,turns:number,immune:readonly Status[]=[]):boolean{
  if(immune.includes(s)||map[s])return false;
