@@ -2,6 +2,7 @@
  * Zakazana magia rozróżnia sześć rzeczy: wiedzę, poznanie zaklęcia, ćwiczenie, użycie, wykrycie i konsekwencje.
  * Ślad to magiczny osad po użyciu. Podejrzenie to to, co naprawdę dotarło do ludzi. Świat reaguje wyłącznie na podejrzenie.
  */
+import {hasPerk} from './way';
 import {SPELLS} from './data';
 import {DAY} from './calendar';
 import {ensureSchool,progress} from './education';
@@ -15,7 +16,7 @@ const today=(p:Player)=>Math.floor(p.time/DAY);
 /** Stan na dziś. Ślad i podejrzenie słabną o 1 co dwa dni gry. */
 export function darkOf(p:Player):DarkRecord{
  const d=p.dark;if(!d)return {knowledge:0,uses:0,trace:0,suspicion:0,day:today(p),inquiry:'none'};
- const n=Math.max(0,Math.floor((today(p)-d.day)/2));return {...d,trace:Math.max(0,d.trace-n),suspicion:Math.max(0,d.suspicion-n),day:d.day+n*2};
+ const every=hasPerk(p,'trace')?1:2,n=Math.max(0,Math.floor((today(p)-d.day)/every));return {...d,trace:Math.max(0,d.trace-n),suspicion:Math.max(0,d.suspicion-n),day:d.day+n*every};
 }
 const open=(q:Player)=>q.dark=darkOf(q);
 export function addTrace(q:Player,trace:number,suspicion:number){const d=open(q);d.trace=Math.min(30,d.trace+(hasTalent(q,'covered-tracks')?Math.ceil(trace/2):trace));d.suspicion=Math.min(30,d.suspicion+suspicion)}

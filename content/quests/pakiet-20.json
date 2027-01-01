@@ -376,7 +376,7 @@
       {
        "title": "„Powiem Ci, jeśli coś za to dostanę”",
        "desc": "On zna każdy sekret w tym zamku",
-       "result": "„Handel”, mówi Głos z wyraźną ulgą. „To znam”. Oddaje Ci jeden cudzy sekret, mały i zupełnie niewinny. Mimo to przez cały następny dzień nie możesz spojrzeć w oczy osobie, do której należał. Dług jest po Twojej stronie. On to zapamięta.",
+       "result": "„Handel”, mówi Głos z wyraźną ulgą. „To znam”. Oddaje Ci jeden cudzy sekret: Neville co noc sprawdza, czy drzwi są zamknięte, trzy razy, i wstydzi się tego. Nie masz pojęcia, po co Ci to. Rano Neville pyta, czy dobrze się spało, a Ty nie umiesz na niego spojrzeć. „Zostaje dług”, przypomina Głos. „Kiedyś poproszę”.",
        "next": "s5",
        "effects": {
         "flags": [
@@ -470,7 +470,7 @@
       {
        "title": "Oprzyj czoło o kamień. Tylko na chwilę",
        "desc": "Nikt nie musi o tym wiedzieć",
-       "result": "Wgłębienie pasuje. To jest w nim najgorsze. Z tamtej strony ktoś też opiera się o kamień i przez moment dzieli Was grubość jednej dłoni. „Jedno zdanie”, przypomina. Masz je na końcu języka. Zostaje tam do lutego.",
+       "result": "Wgłębienie pasuje do Twojego czoła. Z tamtej strony ktoś też opiera się o kamień i przez moment dzieli Was grubość jednej dłoni. „Jedno zdanie”, przypomina szept. Zaczynasz mówić i zatrzymujesz się w pół słowa, bo za regałem skrzypi podłoga. Lupin mija czytelnię z lampą. Zasłaniasz kamień książkami, zanim zajrzy.",
        "next": "end:threshold",
        "effects": {
         "moral": {
@@ -718,7 +718,7 @@
       {
        "title": "„Nie. To będzie to, co Ty o nich wiesz”",
        "desc": "Prawda, nawet jeśli boli",
-       "result": "Harry kiwa głową, raz, jak ktoś, kto wiedział i potrzebował świadka. „Czyli niewiele”, mówi po chwili. Potem prosi, żeby poszukać z nim ludzi, którzy wiedzą więcej. Lupin opowiada do północy. Nikt nie musi do tego wchodzić do żadnego pokoju.",
+       "result": "Harry kiwa głową. „Czyli niewiele”, mówi. Łyżeczka przestaje się obracać. „Mam z nimi jedno zdjęcie. Machają. Nie wiem nawet, które z nich mówiło głośniej”. Zabierasz go do Lupina. Lupin słucha pytania, wstaje, zamyka drzwi gabinetu i opowiada do północy. Głośniej mówił ojciec. Matka częściej miała rację.",
        "next": "s4",
        "effects": {
         "moral": {
@@ -753,7 +753,7 @@
       {
        "title": "Poproś, żeby poczekał, aż będzie bezpiecznie",
        "desc": "Najpierw trzeba zrozumieć Izbę",
-       "result": "„Ile?”, pyta Harry. „Do czerwca”. Zastanawia się nad tym bardzo uczciwie. „Czekam trzynaście lat”, mówi. „Do czerwca jakoś dam radę”. Odkłada łyżeczkę równo z krawędzią stołu i wychodzi, a Ty wiesz już dokładnie, dla kogo się spieszysz.",
+       "result": "„Ile?”, pyta Harry. „Do czerwca”. Patrzy na Ciebie dłużej, niż jest to wygodne. „Czekam od trzynastu lat”, mówi. „Ale dobrze. Tylko jeżeli w czerwcu ją zamkniecie, to powiedz mi o tym wcześniej. Nie potem”. Obiecujesz. Wychodzi, a łyżeczka zostaje na stole, wygięta.",
        "next": "s4",
        "effects": {
         "moral": {
@@ -815,7 +815,7 @@
       {
        "title": "„Skoro bierzesz głosy, możesz służyć mnie”",
        "desc": "Taka siła nie powinna się marnować",
-       "result": "Głos zamiera, a potem robi się bardzo uprzejmy, dokładnie tak jak dawniej. „Oczywiście”, mówi. Coś, co przed chwilą prawie w nim zakwitło, zwija się z powrotem w ciemność. Słychać to. Decydujesz się tego nie słyszeć.",
+       "result": "„Służyć”, powtarza Głos powoli. Przed chwilą pytał, kim jest, i czekał, aż pomożesz mu odpowiedzieć. Teraz prostuje się i robi się bardzo uprzejmy, dokładnie taki jak dawniej. „Oczywiście. Czego sobie życzysz?” Osoba na trzynastej ławce odwraca głowę, jakby usłyszała znajome kroki. Obraz gaśnie, zanim widać twarz.",
        "next": "s5",
        "need": {
         "any": [
@@ -963,7 +963,7 @@
       {
        "title": "Powiedz mu, że może przestać odpowiadać",
        "desc": "Nikt mu tego nigdy nie powiedział",
-       "result": "„Możesz przestać”, mówisz. To jest całe zdanie. Izba oddycha, raz, i ze ścian odpływają słowa, od sufitu w dół, do domu. Zostaje kilka najstarszych, tych krótkich. Głos zostaje także, ale już o nic nie prosi.",
+       "result": "„Możesz przestać”, mówisz. Głos nie rozumie. „Na dziś?”, pyta. „Na zawsze. Nikt nie będzie zły”. Ściany stoją jeszcze przez chwilę zapisane po sufit. Potem słowa zaczynają schodzić, od najwyższych, tych urwanych. Zostaje kilka najstarszych. Głos milczy i słychać, jak bardzo jest do tego nieprzyzwyczajony.",
        "next": "end:rest"
       },
       {
@@ -980,7 +980,7 @@
       {
        "title": "Weź pokój w posiadanie",
        "desc": "Umowa daje Ci pierwsze zdanie i ostatnie",
-       "result": "Siadasz na trzynastej ławce. Pasuje. Głos kłania się wszystkimi głosami naraz, a jeden z nich, najcichszy, mówi: „Znowu”. Drzwi zamykają się bez pożegnania. Od dziś słyszysz wszystko, czego ludzie w tym zamku nie kończą.",
+       "result": "Siadasz na trzynastej ławce. Lupin mówi Twoje imię, raz, ostrzegawczo, i to jest ostatnie zdanie, jakie słyszysz przed zamknięciem drzwi. Głos kłania się wszystkimi głosami naraz. „Znowu”, szepcze najcichszy z nich. Od tej nocy wiesz wszystko, czego ludzie w tym zamku nie kończą. Zaczyna się od tego, co Lupin chciał dodać.",
        "next": "end:master",
        "need": {
         "flagsAll": [
@@ -1061,7 +1061,7 @@
       {
        "title": "Powiedz mu, że może przestać odpowiadać",
        "desc": "Nikt mu tego nigdy nie powiedział",
-       "result": "„Możesz przestać”, mówisz. To jest całe zdanie. Izba oddycha, raz, i ze ścian odpływają słowa, od sufitu w dół, do domu. Zostaje kilka najstarszych, tych krótkich. Głos zostaje także, ale już o nic nie prosi.",
+       "result": "„Możesz przestać”, mówisz. Głos nie rozumie. „Na dziś?”, pyta. „Na zawsze. Nikt nie będzie zły”. Ściany stoją jeszcze przez chwilę zapisane po sufit. Potem słowa zaczynają schodzić, od najwyższych, tych urwanych. Zostaje kilka najstarszych. Głos milczy i słychać, jak bardzo jest do tego nieprzyzwyczajony.",
        "next": "end:rest"
       },
       {
@@ -1078,7 +1078,7 @@
       {
        "title": "Weź pokój w posiadanie",
        "desc": "Umowa daje Ci pierwsze zdanie i ostatnie",
-       "result": "Siadasz na trzynastej ławce. Pasuje. Głos kłania się wszystkimi głosami naraz, a jeden z nich, najcichszy, mówi: „Znowu”. Drzwi zamykają się bez pożegnania. Od dziś słyszysz wszystko, czego ludzie w tym zamku nie kończą.",
+       "result": "Siadasz na trzynastej ławce. Lupin mówi Twoje imię, raz, ostrzegawczo, i to jest ostatnie zdanie, jakie słyszysz przed zamknięciem drzwi. Głos kłania się wszystkimi głosami naraz. „Znowu”, szepcze najcichszy z nich. Od tej nocy wiesz wszystko, czego ludzie w tym zamku nie kończą. Zaczyna się od tego, co Lupin chciał dodać.",
        "next": "end:master",
        "need": {
         "flagsAll": [

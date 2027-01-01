@@ -340,7 +340,7 @@
       {
        "title": "Powiedz jej wszystko po kolei",
        "desc": "Pyta, więc ma prawo wiedzieć",
-       "result": "Mówisz o ławce, o bochenkach i o głosie. Hilda słucha na stojąco, choć ma malowane krzesło. „Czyli siedziałam po jednej stronie muru, a on stał po drugiej”, podsumowuje. „I oboje rozmawialiśmy z tym samym nieszczęśnikiem”. Po raz pierwszy, odkąd ją znasz, siada.",
+       "result": "Mówisz o ławce, o bochenkach i o głosie. Hilda słucha na stojąco. „Czyli siedziałam po jednej stronie muru”, mówi, „a on stał po drugiej. I oboje gadaliśmy do ściany”. Szuka ręką krzesła, które ma namalowane za sobą, i dopiero za trzecim razem trafia. „A on myślał, że to ja. I w końcu przestał odpowiadać. Bo go nie skrzyczałam”.",
        "next": "s5",
        "effects": {
         "moral": {
@@ -362,7 +362,7 @@
       {
        "title": "Poproś, żeby sama przeczytała kartki",
        "desc": "Bez Twoich słów pomiędzy",
-       "result": "Przysuwasz je do ramy, jedną po drugiej. Przy trzeciej Hilda kiwa głową, przy dziesiątej zaczyna poruszać ustami, przy ostatniej, pustej, mówi na głos to, czego nie ma na papierze: „Weź cały. Tylko mów”. Pamiętać tego nie może. Po prostu zna siebie.",
+       "result": "Przysuwasz je do ramy, jedną po drugiej. Przy trzeciej Hilda kiwa głową, jakby poprawiała cudzą ortografię. Przy dziesiątej przestaje. Przy ostatniej, pustej, mówi na głos to, czego nie ma na papierze: „Weź cały. Tylko mów”. Nie może tego pamiętać, namalowano ją wcześniej. „Wiem, co bym powiedziała”, wyjaśnia. „To ja”.",
        "next": "s5",
        "effects": {
         "moral": {
@@ -407,7 +407,7 @@
       {
        "title": "Zostaw to imię tylko dla siebie",
        "desc": "Kto je zna, ten może Głosowi rozkazać",
-       "result": "„Oczywiście”, odpowiadasz na jakieś zupełnie inne pytanie. Hilda mruży oczy. Wychowała syna i wie, jak wygląda ktoś, kto właśnie coś chowa do kieszeni. „Uważaj”, mówi tylko. „Ja też myślałam, że trzymam to dla czyjegoś dobra”.",
+       "result": "„Schowam je”, mówisz. „Dla bezpieczeństwa”. Hilda długo milczy. „Ja też schowałam dla bezpieczeństwa”, odpowiada. „Syn stał za ścianą sto lat i nikt nie umiał mu powiedzieć, kto do niego mówi”. Składasz karteczkę na cztery. Hilda nie prosi, żeby ją oddać. „Tylko nie mów, że to dla mnie”, dodaje.",
        "next": "end:locked",
        "effects": {
         "moral": {
@@ -647,7 +647,7 @@
       {
        "title": "Pozwól mówić Hildzie",
        "desc": "Ona jedna zna tę ławkę",
-       "result": "„Chłopcze”, mówi Hilda z ramy. „Siedziałam tu dwie zimy i chleb mi czerstwiał. Wiesz, co z tego miałam? Zimne nogi”. Jasper pociąga nosem. „A Pani się nie nudziło?” „Okropnie”, przyznaje Hilda. To go przekonuje bardziej niż cokolwiek innego.",
+       "result": "„Chłopcze”, mówi Hilda z ramy. „Siedziałam tu dwie zimy”. Jasper pociąga nosem. „I odpowiedział pani?”. „Odpowiadał. Codziennie. A mój syn stał za tą ścianą, żywy, i ja o tym nie wiedziałam, bo patrzyłam tutaj”. Jasper zastanawia się. „Mój brat też jest żywy”, mówi w końcu. „No”, mówi Hilda. „To wstawaj”.",
        "next": "s3",
        "effects": {
         "moral": {
@@ -754,7 +754,7 @@
       {
        "title": "„Hildo Wick, rozkazuję przez Twoje imię”",
        "desc": "Do Głosu, nie do portretu",
-       "result": "Głos zamiera wyprostowany, jak ktoś, kogo zawołano po stopniu. „Słucham”, odpowiada jej głosem. Portret odwraca się do Ciebie bardzo wolno. „Tego się bałam przez dwie zimy”, mówi. „Myślałam tylko, że zrobi to pokój”.",
+       "result": "Głos milknie w pół słowa. Potem odpowiada jej głosem, niskim i zachrypniętym: „Słucham”. Hilda w ramie dotyka własnego gardła. „Tego się bałam przez dwie zimy”, mówi do Ciebie. „Dlatego wycięłam podpis. Myślałam tylko, że zrobi to pokój. Nie dziecko, któremu sama powiedziałam, jak mam na imię”.",
        "next": "s4",
        "need": {
         "any": [
@@ -827,7 +827,7 @@
       {
        "title": "„Hildo Wick, rozkazuję przez Twoje imię”",
        "desc": "Do Głosu, nie do portretu",
-       "result": "Głos zamiera wyprostowany, jak ktoś, kogo zawołano po stopniu. „Słucham”, odpowiada jej głosem. Portret odwraca się do Ciebie bardzo wolno. „Tego się bałam przez dwie zimy”, mówi. „Myślałam tylko, że zrobi to pokój”.",
+       "result": "Głos milknie w pół słowa. Potem odpowiada jej głosem, niskim i zachrypniętym: „Słucham”. Hilda w ramie dotyka własnego gardła. „Tego się bałam przez dwie zimy”, mówi do Ciebie. „Dlatego wycięłam podpis. Myślałam tylko, że zrobi to pokój. Nie dziecko, któremu sama powiedziałam, jak mam na imię”.",
        "next": "s4",
        "need": {
         "any": [
@@ -901,7 +901,7 @@
       {
        "title": "„Pani Hildo, on czeka, aż go Pani skarci”",
        "desc": "Sto lat brakowało mu tylko tego",
-       "result": "Hilda bierze oddech, na który czekał cały mur. „ZARAZ?!”, mówi. „Zupa wystygła! Czapki nie wziął! Bez słowa, bez kartki, na jednej kromce!” Głos powtarza to echem po całym zamku, każdą sylabę. W czytelni spada książka. A w ścianach coś, co było napięte od wieków, puszcza.",
+       "result": "Hilda bierze oddech. „Zaraz?”, mówi. „ZARAZ?! Zupa wystygła! Bez czapki poszedł, bez słowa, na jednej kromce! Ja stałam w drzwiach do nocy!” Krzyczy, a Osmund kiwa głową, coraz szybciej, i płacze z ulgi. Głos powtarza to po całym zamku, żeby niczego nie stracić. W końcu brakuje jej tchu i milknie. „No chodź tu”, mówi. „Pokaż się”.",
        "next": "s5",
        "effects": {
         "flags": [
@@ -1012,7 +1012,7 @@
       {
        "title": "Pozwólcie im odejść razem",
        "desc": "Izba spełniła wreszcie swoje polecenie",
-       "result": "„Kto wejdzie, niech wyjdzie”, czyta Hilda napis nad drzwiami. „To chyba i o nas”. Podaje ścianie rękę przez ramę, zwyczajnie, jak się podaje dziecku na schodach. Świecą sobie przez chwilę. Potem jest już tylko trzynaście pustych ławek i zapach chleba.",
+       "result": "„Kto wejdzie, niech wyjdzie”, czyta Hilda napis nad drzwiami. „To i o nas”. Prosi, żeby zanieść Osmundowi chleb i sprawdzić, czy zjadł. Potem podaje ścianie rękę przez ramę, zwyczajnie, jak dziecku na schodach. Głos mówi „do widzenia” jej głosem, po raz ostatni. Rama jest pusta. Na malowanym krześle kołysze się jeszcze czepek.",
        "next": "end:together",
        "effects": {
         "moral": {
@@ -1023,7 +1023,7 @@
       {
        "title": "„Zostaniesz jej głosem i będziesz mój”",
        "desc": "Masz jego imię i jego strach",
-       "result": "„Tak”, mówi Głos. Mówi to głosem Hildy. Ona sama porusza ustami w ramie i nie słychać nic, zupełnie nic. Lupin robi krok w Twoją stronę i zatrzymuje się. Nad drzwiami gaśnie napis, litera po literze.",
+       "result": "„Tak”, mówi Głos. Mówi to głosem Hildy. Ona sama porusza ustami w ramie i nie słychać nic. Uderza dłonią w płótno, raz, drugi, i też nic. Lupin robi krok w Twoją stronę i zatrzymuje się. „Uczyłem Cię, jak się przed tym bronić”, mówi. Nad drzwiami gaśnie napis, litera po literze. Hilda patrzy na Ciebie, dopóki jest światło.",
        "next": "end:owned",
        "need": {
         "flagsAll": [
