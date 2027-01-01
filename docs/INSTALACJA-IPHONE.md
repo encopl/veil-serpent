@@ -8,7 +8,7 @@ Nie trzeba jej usuwać. Po publikacji otwórz ją z internetem, poczekaj minutę
 
 **Usunięcie ikony kasuje postacie.** Jeśli mimo to chcesz zainstalować grę od nowa:
 
-1. W starej grze (0.7.0) wejdź w każdą postać osobno, otwórz zakładkę Dziennik i wybierz „Eksportuj kopię zapasową”. Zapisz plik w aplikacji Pliki. Każda postać to osobny plik.
+1. W starej grze (0.7.0) wejdź w każdą postać osobno, otwórz zakładkę Postać i pod Ekwipunkiem wybierz „Eksportuj kopię zapasową”. Zapisz plik w aplikacji Pliki. Każda postać to osobny plik.
 2. Sprawdź w Plikach, że jest tyle plików, ile postaci.
 3. Usuń starą ikonę.
 4. Otwórz https://encopl.github.io/veil-serpent/ w Safari i wybierz Udostępnij, a potem „Do ekranu początkowego”.
