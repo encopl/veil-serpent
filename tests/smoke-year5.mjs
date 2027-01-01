@@ -12,7 +12,7 @@ await page.locator('input[type=file]').setInputFiles(new URL('./fixtures/save-1.
 await button(/Zakończ rok i jedź do domu/).click();await page.getByText('kopię postaci z końca czwartego roku',{exact:false}).scrollIntoViewIfNeeded();await shot('leave');await button(/Wsiądź do pociągu/).click();
 await page.getByText('WAKACJE · 1/3').waitFor();await shot('summer-1');await page.locator('.choice').first().click();
 // Zamknięcie gry w środku wakacji: ta sama scena i kopia z końca czwartego roku na liście.
-await page.getByText('WAKACJE · 2/3').waitFor();await page.getByText('Zapisano lokalnie').waitFor();await page.reload();await page.locator('.save').nth(1).waitFor();assert.equal(await page.getByText('kopia z końca roku').count(),1);await page.locator('.save > button',{hasNotText:'kopia'}).first().click();
+await page.getByText('WAKACJE · 2/3').waitFor();await page.getByText('Zapisano lokalnie').waitFor();await page.reload();await page.getByText('Kopie z końca roku (1)').click();await page.locator('.save').nth(1).waitFor();assert.equal(await page.getByText('kopia z końca roku').count(),1);await page.locator('.save > button',{hasNotText:'kopia'}).first().click();
 await page.getByText('WAKACJE · 2/3').waitFor();await page.locator('.aside img').waitFor();await shot('summer-2');await page.locator('.choice').nth(1).click();await page.getByText('WAKACJE · 3/3').waitFor();await shot('summer-3');await page.locator('.choice').nth(2).click();
 await page.getByText('Zaczynasz piąty rok',{exact:false}).waitFor();await page.getByText('Rozdział IX · Wypalone miejsce').waitFor();await shot('return');await button('Rozumiem').click();
 // Pierwsze wydarzenie roku.
@@ -23,5 +23,5 @@ await page.getByRole('button',{name:'Otwórz plan szkolny'}).click();await page.
 await page.getByRole('tab',{name:'Egzaminy'}).click();for(const y of ['pierwszego','drugiego','trzeciego','czwartego'])await page.getByText('Świadectwo '+y+' roku').click();await page.getByText('Świadectwo czwartego roku').scrollIntoViewIfNeeded();await shot('certificates');
 await tab('Magia');await page.getByRole('tab',{name:'Wszystkie'}).click();const row=page.locator('.spell',{hasText:'Salvio Hexia'}).first();await row.locator('.spell-toggle').click();await row.getByText('Piąty rok.',{exact:false}).first().scrollIntoViewIfNeeded();await shot('salvio');
 // Kopia z końca czwartego roku pozostaje osobną, grywalną postacią.
-await page.reload();await page.locator('.save > button',{hasText:'kopia'}).click();await page.getByText('Kufry stoją już w holu').waitFor();assert.deepEqual(errors,[]);
+await page.reload();await page.getByText('Kopie z końca roku (1)').click();await page.locator('.save > button',{hasText:'kopia'}).click();await page.getByText('Kufry stoją już w holu').waitFor();assert.deepEqual(errors,[]);
 console.log('PASS '+engine+': end of the fourth year, saved copy, interrupted fourth summer, fifth year, first event, chapter IX, school tabs, four certificates, spellbook, offline, no JS errors or horizontal overflow.');await browser.close();

@@ -24,7 +24,7 @@ export const SPECIALIZATIONS:Record<SpecId,Specialization>={
   source:{spells:['repair','levitate','unlock','accio','diffindo','glacius','engorgio','reducio','locomotor','avis','duro','piertotum','ascendio','descendo','evanesco','geminio','erecto','arresto','immobulus','ventus','fidelius'],study:{transfiguration:'practice',charms:'practice'},attr:'control',flags:{'utility-lesson':8,'seal-lifted':8,'register-restored':8},morals:{}}},
  scholar:{name:'Badacz magii',icon:'▤',color:'#a9a0e0',desc:'Zna odpowiedź, zanim inni zadadzą pytanie. Dostrzega to, co ukryte.',hint:'Wiedza z Historii Magii i Zaklęć, Lumos i Silencio, badanie ksiąg i run, Intelekt.',
   source:{spells:['light','silence','confundo','flagrate','revelio','sonorus','muffliato','prior','protean','aparecium','deletrius'],study:{history:'knowledge',charms:'knowledge',transfiguration:'knowledge'},attr:'mind',flags:{'library-study':8,'extra-clue':10,'investigate-open':6,'seminar-theory':8},morals:{honesty:.5}}},
- dark:{name:'Czarnoksiężnik',icon:'◈',color:'#c088c9',desc:'Sięga po to, czego inni się boją. Potęga zostawia ślady i dłużników.',hint:'Układ z Głosem, zakazana magia, ambicja, żądza władzy i strach innych. Można ją rozwijać w każdym domu.',
+ dark:{name:'Czarnoksiężnik',icon:'◈',color:'#c088c9',desc:'Sięga po to, czego inni się boją. Potęga zostawia ślady i dłużników.',hint:'Księgi o klątwach, układ z Głosem, zakazana magia, ambicja, żądza władzy i strach innych. Można ją rozwijać w każdym domu.',
   source:{spells:['veil'],study:{},attr:'power',flags:{'dark-used':12,'house-temptation':6,'council-secret':6,'investigate-secret':8,'chapter2-secret':10,'dark-scholar':6},morals:{ambition:1.5,power:2,cruelty:2}}}
 };
 const positive=(n:number)=>Math.max(0,n);
@@ -34,10 +34,12 @@ export function affinity(p:Player,id:SpecId){
  const spells=Math.min(40,s.spells.reduce((n,k)=>n+(p.spells[k]??0)*.2,0));
  const study=Object.entries(s.study) as [SubjectId,'knowledge'|'practice'][];
  const learning=study.length?30*study.reduce((n,[k,f])=>n+progress(p,k)[f],0)/study.length/100:0;
+ // Od 1.9.0: o klątwach można też po prostu czytać. Dzięki temu ta droga nie wymaga okrucieństwa.
+ const books=id==='dark'?Math.min(30,Math.floor((p.dark?.knowledge??0)*.6)):0;
  const attr=Math.min(15,positive(p.attrs[s.attr]-3)*3);
  const deeds=Object.entries(s.flags).reduce((n,[f,v])=>n+(p.flags.includes(f)?v:0),0);
  const character=Object.entries(s.morals).reduce((n,[k,w])=>n+positive(p.morals[k as Moral])*w!,0);
- return Math.min(100,Math.round(spells+learning+attr+Math.min(45,deeds+character)));
+ return Math.min(100,Math.round(spells+learning+books+attr+Math.min(45,deeds+character)));
 }
 export const TIERS=[{name:'Nowicjusz',need:10},{name:'Adept',need:25},{name:'Znawca',need:40},{name:'Mistrz',need:60}] as const;
 export const rankOf=(value:number)=>TIERS.filter(t=>value>=t.need).at(-1)?.name??'Początek drogi';
@@ -76,16 +78,16 @@ export const MILESTONES:readonly Milestone[]=[
  {id:'exam-practical-4',label:'Egzamin praktyczny czwartego roku',points:1,year:4,done:p=>(examInYear(p,'practical',4)??0)>=PASS},
  {id:'tournament-4',label:'Zwycięstwo w turnieju czwartego roku',points:1,year:4,done:has('tour-won-4')},
  {id:'level-22',label:'Poziom 22',points:1,year:5,done:p=>yearOf(p)>4&&p.level>=22},
- {id:'exam-theory-5',label:'SUM z teorii',points:1,year:5,done:p=>(examInYear(p,'theory',5)??0)>=PASS},
- {id:'exam-practical-5',label:'SUM z praktyki',points:1,year:5,done:p=>(examInYear(p,'practical',5)??0)>=PASS},
+ {id:'exam-theory-5',label:'Egzamin teoretyczny piątego roku',points:1,year:5,done:p=>(examInYear(p,'theory',5)??0)>=PASS},
+ {id:'exam-practical-5',label:'Egzamin praktyczny piątego roku',points:1,year:5,done:p=>(examInYear(p,'practical',5)??0)>=PASS},
  {id:'tournament-5',label:'Zwycięstwo w turnieju piątego roku',points:1,year:5,done:has('tour-won-5')},
  {id:'level-24',label:'Poziom 24',points:1,year:6,done:p=>yearOf(p)>5&&p.level>=24},
  {id:'exam-theory-6',label:'Egzamin z teorii szóstego roku',points:1,year:6,done:p=>(examInYear(p,'theory',6)??0)>=PASS},
  {id:'exam-practical-6',label:'Egzamin praktyczny szóstego roku',points:1,year:6,done:p=>(examInYear(p,'practical',6)??0)>=PASS},
  {id:'tournament-6',label:'Zwycięstwo w turnieju szóstego roku',points:1,year:6,done:has('tour-won-6')},
  {id:'level-26',label:'Poziom 26',points:1,year:7,done:p=>yearOf(p)>6&&p.level>=26},
- {id:'exam-theory-7',label:'Owutemy: teoria',points:1,year:7,done:p=>(examInYear(p,'theory',7)??0)>=PASS},
- {id:'exam-practical-7',label:'Owutemy: praktyka',points:1,year:7,done:p=>(examInYear(p,'practical',7)??0)>=PASS},
+ {id:'exam-theory-7',label:'Egzamin teoretyczny siódmego roku',points:1,year:7,done:p=>(examInYear(p,'theory',7)??0)>=PASS},
+ {id:'exam-practical-7',label:'Egzamin praktyczny siódmego roku',points:1,year:7,done:p=>(examInYear(p,'practical',7)??0)>=PASS},
  {id:'tournament-7',label:'Zwycięstwo w turnieju siódmego roku',points:1,year:7,done:has('tour-won-7')}
 ];
 export const earnedPoints=(p:Player)=>MILESTONES.reduce((n,m)=>n+(m.done(p)?m.points:0),0);

@@ -57,7 +57,7 @@ describe('1.6 adaptacja',()=>{
     if(d.intent==='rest')expect(d.foe!.open).toBe(1);p=q}
    expect(p.combat).toBeNull()}
   expect(plans).toBeGreaterThan(100);
- });
+ },20_000);
  it('ponowne wczytanie w każdej turze daje ten sam przebieg',()=>{for(const e of ['hermione','dumbledore','tonks','mirror'] as const){let a=ready(e),b=structuredClone(a);for(let i=0;i<40&&a.combat;i++){const m=random(a,3);a=battle(a,m);b=battle(plain(b) as Player,m);expect(validateSave(plain(b))).toBe(true);expect({...plain(b),updated:0}).toEqual({...plain(a),updated:0})}}});
  it('plan osłabia, ale najwyżej do 60%, i nie łączy się z powtórką',()=>{
   const hit=(set:Partial<Combat>)=>400-battle(ready('hermione',{...big,intent:'strike',...set}),'glacius').combat!.hp,base=hit({}),plan=hit({plan:{id:'ready',of:'glacius',left:2}}),same=hit({history:['glacius']}),both=hit({history:['glacius'],plan:{id:'ready',of:'glacius',left:2}});

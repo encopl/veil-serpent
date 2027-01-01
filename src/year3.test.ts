@@ -21,6 +21,7 @@ import {THIRD_SCENES} from './thirdTerm';
 import {roundsOf} from './tournament';
 import {tripsAhead,tripsNow} from './travel';
 import {certificates,validateYears,yearOf,yearTime} from './year';
+import {finishTask} from './testTools';
 const FATES=Object.keys(QUIET_TWO) as RoundFate[];
 const learned=(knowledge:number,practice:number)=>Object.fromEntries(SUBJECT_IDS.map(s=>[s,{knowledge,practice:s==='history'?0:practice,lessons:5}])) as never;
 /** Postać po drugim roku, z ukończonym rozdziałem IV. */
@@ -63,7 +64,7 @@ describe('1.1 program trzeciego roku',()=>{
  it('dobra odpowiedź nie ma stałego miejsca, także na egzaminie',()=>{for(const i of [0,1,2]){expect(all.filter(l=>l.question.correct===i).length).toBeGreaterThan(7);for(const set of theorySets(3))expect(set.filter(q=>q.correct===i)).toHaveLength(2)}});
  it('każdy z ośmiu czarów ma lekcję w swoim przedmiocie, najpóźniej wtedy, gdy jest wymagana',()=>{const mine=SPELL_IDS.filter(k=>RULES[k].yearMin===3);expect(mine).toHaveLength(8);for(const k of mine){const i=lessonsIn(3,RULES[k].subject).findIndex(l=>l.spell===k);expect(i,k).toBeGreaterThanOrEqual(0);expect(i+1,k).toBeLessThanOrEqual(RULES[k].lessons);if(RULES[k].lessons>3)expect(RULES[k].monthFrom,k).toBeGreaterThanOrEqual(5);for(const m of Object.keys(RULES[k].mastery) as SpellId[])expect(RULES[m].yearMin,k).toBeLessThan(3);expect(studyPath(k)).toMatch(/^Trzeci rok\. /);expect(studyBlocked(graduate(),k)).toMatch(/trzeciego roku nauki. Najpierw zakończ drugi rok/)}});
  it('egzaminy mają ten sam kształt, a każdą stację da się zdać bez nowych czarów',()=>{for(const f of [theorySets,practicalSets])expect(f(3).map(x=>x.length)).toEqual(f(1).map(x=>x.length));for(const set of practicalSets(3))for(const s of set)expect(s.options.some(o=>o.base>=9&&(!o.spell||RULES[o.spell].yearMin<3)),s.title).toBe(true)});
- it('lekcja i próg ćwiczeń działają',()=>{const p=move(third(),SUBJECTS.charms.location),a=act(act(p,'school:lesson:charms'),'school:answer:0');const q=act(a,'school:approach:trick');expect(q.mana).toBe(a.mana-SPELLS.depulso.cost);expect(current(q,'charms').lessons).toBe(1);expect(schoolStatus(q).housePoints).toBe(3);expect(practiceNeed(4,3)).toBeGreaterThan(practiceNeed(4,2));expect(validateSave(q)).toBe(true);expect(blocked(p,'school:lesson:charms')).toBeNull()});
+ it('lekcja i próg ćwiczeń działają',()=>{const p=move(third(),SUBJECTS.charms.location),a=act(act(p,'school:lesson:charms'),'school:answer:0');const w=act(a,'school:approach:practice'),c=act(w,'school:cast');expect(c.mana).toBe(w.mana-SPELLS.depulso.cost);const q=finishTask(c);expect(current(q,'charms').lessons).toBe(1);expect(schoolStatus(q).housePoints).toBe(3);expect(practiceNeed(4,3)).toBeGreaterThan(practiceNeed(4,2));expect(validateSave(q)).toBe(true);expect(blocked(p,'school:lesson:charms')).toBeNull()});
 });
 describe('1.1 zaklęcia, zamówienia i wydarzenia',()=>{
  it.each(SPELL_IDS.filter(k=>RULES[k].yearMin===3))('%s działa i nie psuje walki',k=>{const q=move(third(5*WEEK),'court');q.spells[k]=50;for(const kind of ['harry','echo','acromantula','sentinel'] as const){const p=act(q,'tour:fight');p.combat!.kind=kind;p.hp=20;const n=battle(p,k);if(SPELLS[k].combat){expect(n).not.toBe(p);expect(validateSave(n)).toBe(true);expect(n.mana).toBeLessThan(p.mana)}else expect(n).toBe(p)}});

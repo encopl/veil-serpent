@@ -34,5 +34,7 @@ export function ChronicleScreen({p}:{p:Player}){
   <section><h3>Co się z nimi stało</h3><ul className="fates">{c.people.map(x=><li key={x.name} className={x.by?'by':''}><b>{x.name}</b><span>{x.text}</span></li>)}</ul></section>
   <section><h3>Siedem lat</h3><p className="chronicle-lens">{c.lens}</p></section>
   {years.map(y=><details className="chronicle-year" key={y} open={y===7}><summary>Rok {ROMAN[y as SchoolYear]}</summary><section>{c.pages.filter(x=>x.year===y).map(x=><p key={x.title}><b>{x.title}.</b> {x.text}</p>)}{c.notes[y]&&<p className="chronicle-note">{c.notes[y]}</p>}</section></details>)}
+  {c.profile.length>0&&<section><h3>Dyplom</h3>{c.profile.map(t=><p key={t}>{t}</p>)}</section>}
+  {c.traces.length>0&&<details className="chronicle-year"><summary>Co po Tobie zostało w zamku</summary><section>{c.traces.map(t=><p key={t}>{t}</p>)}</section></details>}
   <p className="chronicle-last">{c.last}</p></article>;
 }

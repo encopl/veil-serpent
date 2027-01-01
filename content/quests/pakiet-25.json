@@ -207,6 +207,23 @@
         },
         "points": 1
        }
+      },
+      {
+       "title": "Przesuń stół o jedno miejsce",
+       "desc": "Żeby Lucjusz siedział między ludźmi",
+       "result": "Stół wydłuża się w połowie zdania, cicho jak kot. Tam, gdzie Lucjusz miał obok siebie pustkę, siedzi nagle Hannah z kompotem. „Dzień dobry”, mówi. Lucjusz odsuwa łokieć. Draco widzi, że ojciec umie się posunąć, jeśli nie zauważy, że to robi.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "loyalty": 1
+        }
+       }
       }
      ]
     },
@@ -465,6 +482,23 @@
          "fred": {
           "trust": 2
          }
+        }
+       }
+      },
+      {
+       "title": "Sprawdź, dlaczego wszystkich boli",
+       "desc": "Zanim lek, najpierw przyczyna",
+       "result": "Pytasz kolejkę po kolei. Za mało snu, za ciasny kołnierz, za długi list od ojca, znowu za mało snu. „To nie jest ból głowy”, mówisz bliźniakom. „To jest październik”. George patrzy na pastylki z nagłym szacunkiem. „Wymyśliliśmy lek na październik”.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s2-queue",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "ambition": 1
         }
        }
       }
@@ -795,6 +829,22 @@
          "ambition": 1
         }
        }
+      },
+      {
+       "title": "Zostań na noc i pilnuj parasola",
+       "desc": "Hagrid nie spał od trzech nocy",
+       "result": "Hagrid zasypia, zanim skończy odmawiać. O trzeciej parasol rozbłyska mocniej i na progu coś szura, bardzo małe i bardzo bose. Nie wołasz i nie wstajesz. Rano pokazujesz Hagridowi ślad. „Nie wystraszyło się?”, pyta z nadzieją. Nie wystraszyło.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "s2-who",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
       }
      ]
     },
@@ -1009,6 +1059,23 @@
          "honesty": 2
         }
        }
+      },
+      {
+       "title": "Sprawdź kartkę na klątwę wdzięczności",
+       "desc": "Rzadka i nieprzyjemna. Dla porządku",
+       "result": "Kartka nie parzy, nie szepcze i nie domaga się niczego w zamian. „Więc nic nie chce”, stwierdza Snape i wygląda to na najgorszy z możliwych wyników. „Nie”, mówisz. „To po prostu prezent”. Klosz zaparowuje mu od oddechu.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "compassion": 1
+        }
+       }
       }
      ]
     },
@@ -1135,6 +1202,23 @@
          }
         }
        }
+      },
+      {
+       "title": "Zagraj z Haną jeden na jednego",
+       "desc": "Bez świadków poza Cedrikiem",
+       "result": "Hana ogrywa Cię trzy razy i za każdym razem przeprasza. „Skręcasz, zanim się zdecydujesz”, tłumaczy łagodnie. Potem słyszy samą siebie. Cedrik sięga do kieszeni, w której coś go kłuje, i pierwszy raz od tygodnia wygląda na rozbawionego.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s2-hana",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
       }
      ]
     },
@@ -1207,7 +1291,7 @@
      "id": "s3",
      "location": "court",
      "title": "Ostatni gwizdek kwietnia",
-     "text": "Mecz z Ravenclawem. W połowie Cedrik ląduje i trzyma się za kolano. Do końca kwadrans, remis, cała drużyna wisi w powietrzu i patrzy w dół. Cedrik wyjmuje odznakę z kieszeni. Hana cofa się o krok. „Pomyliłeś mnie z kimś”, powtarza bez tchu. „Trzy lata patrzyłaś”, mówi Cedrik. „Nikogo tu nie znam lepiej”.",
+     "text": "Sparing z Ravenclawem. W połowie Cedrik ląduje i trzyma się za kolano. Do końca kwadrans, remis, cała drużyna wisi w powietrzu i patrzy w dół. Cedrik wyjmuje odznakę z kieszeni. Hana cofa się o krok. „Pomyliłeś mnie z kimś”, powtarza bez tchu. „Trzy lata patrzyłaś”, mówi Cedrik. „Nikogo tu nie znam lepiej”.",
      "choices": [
       {
        "title": "Podaj jej gwizdek, nie odznakę",

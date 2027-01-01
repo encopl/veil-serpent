@@ -5,6 +5,7 @@
 import {SUBJECTS,SUBJECT_IDS,type ExamId,type SubjectId} from './curriculum';
 import type {Moral} from './data';
 import {PASS,schoolOf} from './education';
+import {sumNote} from './degrees';
 import type {Player} from './engine';
 import type {Finale} from './finales';
 import {QUESTS,questRecord} from './quests';
@@ -56,7 +57,7 @@ export function schoolNote(m:Mark,previous?:SubjectId):string{
 /** Jedno krótkie podsumowanie na każdy przeżyty rok. */
 export function yearNotes(p:Player):Record<number,string>{
  const out:Record<number,string>={};let before:Family|null=null,best:SubjectId|undefined;const said=new Set<string>();
- for(const m of marks(p)){const now=leanOf(p,m.year),parts=now?[LEAN[m.year][now]]:[];const shift=before&&now&&before!==now?SHIFT[before][now]:undefined;if(shift&&!said.has(shift)){said.add(shift);parts.push(shift)}before=now??before;const school=schoolNote(m,best);best=bestOf(m);if(school)parts.push(school);if(parts.length)out[m.year]=parts.join(' ')}
+ for(const m of marks(p)){const now=leanOf(p,m.year),parts=now?[LEAN[m.year][now]]:[];const shift=before&&now&&before!==now?SHIFT[before][now]:undefined;if(shift&&!said.has(shift)){said.add(shift);parts.push(shift)}before=now??before;const school=schoolNote(m,best);best=bestOf(m);if(school)parts.push(school);const sums=m.year===5&&sumNote(p);if(sums)parts.push(sums);if(parts.length)out[m.year]=parts.join(' ')}
  return out;
 }
 /** Otwarcie kroniki: te same lata, dziewięć różnych spojrzeń wstecz. */

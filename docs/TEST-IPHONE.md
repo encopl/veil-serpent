@@ -126,5 +126,51 @@
 | 120 | 1.6.2-beta: po naprawie krzywdy wróć do panelu | Przy zdaniu widać „To już naprawione” |
 | 121 | 1.6.2-beta: otwórz postać, która skończyła grę w starszej wersji | Kronika i liczba sojuszników są takie jak dawniej |
 | 122 | 1.6.2-beta: zamknij grę w trakcie oczekiwania na dalszy ciąg, włącz tryb samolotowy i otwórz ją ponownie | Czekanie trwa dalej, nic nie zginęło |
+| 123 | 1.7.0-beta: rok I, wejdź na lekcję i wybierz „Zrób to samodzielnie” | Zadanie w 2–4 krokach, a na końcu omówienie każdej decyzji |
+| 124 | 1.7.0-beta: zamknij grę w połowie zadania i wróć | To samo zadanie i ten sam krok |
+| 125 | 1.7.0-beta: otwórz lekcje z kilku przedmiotów | Zadania różnią się mechaniką; nic nie wymaga szybkiego klikania ani przeciągania |
+| 126 | 1.7.0-beta: w Magii zacznij ćwiczenia zaklęcia, a potem zaliczenie | Ćwiczenia to jedna decyzja, zaliczenie to trzy próby; po nieudanym można wrócić następnego dnia |
+| 127 | 1.7.0-beta: trzeci raz w roku powtórz ten sam przedmiot | Jest cykl do czterech pór jednym dotknięciem, zatrzymuje się przed lekcją |
+| 128 | 1.7.0-beta: Szkoła → Egzaminy z niską energią, potem po odpoczynku | Koncentracja jest pokazana przed wejściem i rośnie po odpoczynku |
+| 129 | 1.7.0-beta: rok V, od kwietnia: SUM z wybranego przedmiotu; rok VII: OWUTEM | Pytanie i stacja, osobna ocena; w roku VII można wybrać najwyżej trzy przedmioty |
+| 130 | 1.7.0-beta: Szkoła → Mentorzy, przy zaufaniu 4+ konsultacja, a przy wyższym zadanie od nauczyciela | Konsultacja omawia ostatni błąd, zadanie ma dwa kroki i drugi nie ma złej odpowiedzi |
+| 131 | 1.7.0-beta: otwórz postać ze starszej wersji zapisaną w połowie lekcji lub egzaminu | Lekcja i egzamin kończą się po staremu, oceny się nie zmieniły |
+| 132 | 1.7.0-beta: włącz większą czcionkę oraz tryb samolotowy i powtórz punkty 123 i 128 | Tekst mieści się na ekranie, wszystko działa bez sieci |
+| 133 | 1.8.0-beta: rok II lub późniejszy, wrzesień, Dziedziniec → Nabór do drużyny | Cztery pozycje z opisem; miejsce szukającego ma widoczny warunek |
+| 134 | 1.8.0-beta: rozegraj cały mecz | Przy każdym zagraniu widać szansę i powody; mecz kończy się po 4–7 decyzjach |
+| 135 | 1.8.0-beta: zamknij grę w połowie meczu i wróć | Ten sam wynik, ten sam kwadrans |
+| 136 | 1.8.0-beta: w dniu meczu wybierz trybuny zamiast gry | Krótka scena kibica i wynik w tabeli (Szkoła → Puchar) |
+| 137 | 1.8.0-beta: Pokój wspólny → Tablica ogłoszeń: zapisz się do dwóch klubów | Trzeci klub jest zablokowany z wyjaśnieniem |
+| 138 | 1.8.0-beta: rozwiąż zagadkę klubu, a drugą pomiń | Wszystko da się nacisnąć palcem bez przeciągania; pominięcie nie zatrzymuje historii |
+| 139 | 1.8.0-beta: wieczorem w Pokoju wspólnym otwórz Wolny wieczór | Przed wyborem widać, co wieczór daje; drugi raz dopiero w następnym miesiącu |
+| 140 | 1.8.0-beta: wybierz pokusę, na przykład skrzynkę w roku III | Kara jest dokładnie taka, jak zapowiadał opis |
+| 141 | 1.8.0-beta: Dziennik → Relacje | Przy osobach jest „Co o Tobie sądzi” i pasuje do ostatnich wyników |
+| 142 | 1.8.0-beta: włącz większą czcionkę oraz tryb samolotowy i powtórz punkty 134 i 138 | Tekst mieści się na ekranie, wszystko działa bez sieci |
+| 143 | 1.9.0-beta: rok III, wrzesień, Pokój wspólny: wybierz główną drogę | Przed wyborem widać ślad dotychczasowej nauki; bez wyboru gra toczy się dalej |
+| 144 | 1.9.0-beta: Postać → Ścieżki: kup jedną z dwóch umiejętności | Druga z tej pary się zamyka, a talenty zostają |
+| 145 | 1.9.0-beta: otwórz quest, w którym jest wybór z dopiskiem „droga” | Widzi go tylko postać na tej drodze, a następna scena do niego wraca |
+| 146 | 1.9.0-beta: rok II lub późniejszy, Pokój wspólny: historia domu | Każdy dom ma inną; dwie postacie z różnych domów nie widzą tych samych scen |
+| 147 | 1.9.0-beta: rok V, od stycznia, Wielka Sala: „Odznaka w owsiance” | Pięć odpowiedzi, w tym przyjęcie i odmowa; prefekt nie może już przymykać oka |
+| 148 | 1.9.0-beta: Postać → Karta: „Kim się stajesz” | Nazwa, opis i trzy Twoje decyzje; na początku gry prośba o cierpliwość |
+| 149 | 1.9.0-beta: Postać → Karta: Tytuły | Zdobyte mają nazwę, reszta to tylko liczba |
+| 150 | 1.9.0-beta: menu główne z ukończoną historią | Osobna półka, kopie z końca roku zwinięte pod postacią; nic nie zniknęło |
+| 151 | 1.9.0-beta: otwórz ukończoną historię i porównaj ją z drugą | Lata rozwijają się, tekst mieści się w szerokości, nie ma nazw niewidzianych zakończeń |
+| 152 | 1.9.0-beta: włącz „Pokazuj wybory innych postaci” | Przy tej samej decyzji innej postaci pojawia się dopisek; po wyłączeniu znika |
+| 153 | 1.9.0-beta: przegraj pojedynek w turnieju i wróć następnego dnia | Słabości rywala są już znane |
+| 154 | 1.9.0-beta: większa czcionka i tryb samolotowy, powtórz punkty 148 i 151 | Tekst mieści się na ekranie, wszystko działa bez sieci |
+| 155 | 2.0.0-beta: Ustawienia → Zapisz kopię, potem wczytaj ten sam plik | Jeden plik ma wszystkie postacie; po wczytaniu gra mówi, że już tu były, i niczego nie dubluje |
+| 156 | 2.0.0-beta: po wydaniu nowej wersji: graj dalej bez dotykania komunikatu, potem naciśnij aktualizację | Gra działa cały czas, a po zgodzie otwiera się nowa wersja z tymi samymi postaciami |
+| 157 | 2.0.0-beta: Magia: wpisz kawałek nazwy zaklęcia i dotknij wiersza | Lista zwęża się od razu, szczegóły otwierają się pod wierszem |
+| 158 | 2.0.0-beta: Dziennik: Questy, Ludzie, Zapiski | Każda część mieści się w kilku ekranach, ukończone są zwinięte według lat |
+| 159 | 2.0.0-beta: Ustawienia → Wielkość tekstu: największy | Nic nie ucieka poza ekran, a przyciski dalej łatwo trafić palcem |
+| 160 | 2.0.0-beta: menu główne: „Graj dalej” | Od razu otwiera ostatnio graną postać |
+| 161 | 2.0.0-beta: Pokój wspólny w postaciach z różnych domów | Każdy dom ma inny obraz |
+| 162 | 2.0.0-beta: Postać → Karta u prefekta, zawodnika i kogoś z główną drogą | Na portrecie są małe odznaki, a pod imieniem ich nazwy |
+| 163 | 2.0.0-beta: walka z odbiciem albo z Voldemortem | Zamiast znaku jest obraz, a odbicie ma Twoją twarz |
+| 164 | 2.0.0-beta: Ustawienia → Dźwięk: włącz, rzuć zaklęcie, wejdź do Pokoju wspólnego | Krótkie efekty i cicho trzaskający ogień; włączona wcześniej muzyka z innej aplikacji gra dalej |
+| 165 | 2.0.0-beta: przy włączonym dźwięku przełącz iPhone’a na wyciszenie, zablokuj ekran i wróć | Wyciszony telefon milczy, a po powrocie tło wraca |
+| 166 | 2.0.0-beta: wyłącz dźwięk i zagraj w trybie samolotowym | Pełna cisza, wszystko działa |
+| 167 | 2.0.0-beta: rok VI, finał turnieju | Słabości Dumbledore’a widać przed pierwszą walką |
+| 168 | 2.0.1-beta: talent „Kamienna bariera”, rzuć Reparo w turze z potężnym impulsem | Nie tracisz zdrowia, rośnie koncentracja, a rywal się odsłania |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.

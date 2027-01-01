@@ -105,6 +105,22 @@
          "honesty": 2
         }
        }
+      },
+      {
+       "title": "Zapytaj, czym być się boi",
+       "desc": "Czasem łatwiej zacząć od drugiej strony",
+       "result": "„Kimś, kto umie tylko jedną rzecz”, mówi Harry od razu. „I ta rzecz to on”. Woda chlapie, trzecioroczny znów wpada. Harry stoi już po kolana w jeziorze i poprawia mu łokieć. „No, to jedno mamy z głowy”, mówisz z pomostu. „Umiesz co najmniej dwie”.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
       }
      ]
     },
@@ -336,6 +352,23 @@
          "honesty": 2
         },
         "points": 1
+       }
+      },
+      {
+       "title": "Policz, ile gwiazdnic w ogóle wzeszło",
+       "desc": "Zielnik prowadzi rejestr. Nudny i cenny",
+       "result": "Przez dwieście lat wzeszło dziewięć. Przy każdej jest nazwisko i dopisek, ile lat ta osoba czekała. Najkrócej: jedenaście. Neville zasiał w styczniu. Patrzy na dwanaście doniczek zupełnie inaczej. „To ja się wcale nie spóźniam”, mówi. „Ja jestem przed czasem”.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
        }
       }
      ]
@@ -569,6 +602,23 @@
          "crewe": 1
         }
        }
+      },
+      {
+       "title": "Poproś go, żeby zawiązał tę chustę wolniej",
+       "desc": "Cała sala musi to zobaczyć jeszcze raz",
+       "result": "„Wolniej”, prosisz. Snape unosi brew i zawiązuje jeszcze raz, nazywając każdy ruch: pętla, luz, palec, węzeł. Trzydziestu nauczycieli powtarza bezgłośnie. Po raz pierwszy ktoś uczy się od niego czegoś łagodnego i żadna ze stron tego nie wypomina.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
       }
      ]
     },
@@ -792,6 +842,23 @@
          "sacrifice": 1
         }
        }
+      },
+      {
+       "title": "Rzuć skautce wyzwanie: niech patrzy na obie",
+       "desc": "Dwa popisy naraz, jeden zegarek",
+       "result": "„Proszę Pani, ile sekund potrzeba, żeby złapać dziecko w locie?”, wołasz przez całe trybuny. Skautka odruchowo zerka na zegarek. Ginny słyszy, śmieje się w pełnym pędzie i już wie, który z dwóch lotów jest dziś trudniejszy.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3-catch",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "loyalty": 1
+        }
+       }
       }
      ]
     },
@@ -1002,6 +1069,23 @@
        "effects": {
         "moral": {
          "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Dorób tarczę z drugiej strony",
+       "desc": "Na miejsca, które nie mają nazwy",
+       "result": "Odwrót zegara gładnieje i robi się tarczą bez ani jednego napisu. Wskazówka Rona drga, przechodzi na drugą stronę i staje spokojnie. „Co ona pokazuje?”, pyta szeptem Harry. „Że tu jestem”, mówi Ron i przestaje szukać w kufrze śrubokręta.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "compassion": 1
         }
        }
       }

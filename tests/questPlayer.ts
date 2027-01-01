@@ -66,7 +66,7 @@ export function satisfy(p:Player,c:Condition,branch=0):void{
  if(c.suspicionMin!==undefined)p.dark={...darkOf(p),suspicion:c.suspicionMin};for(const [m,v] of Object.entries(c.mentorTrust??{}))(p.mentors??={})[m as MentorId]={...mentorOf(p,m as MentorId),trust:v};
  if(c.hurt){const of=BONDS[c.hurt].hurts.map(h=>h.weight>1&&!h.forever?h.of:'').find((k):k is string=>typeof k==='string'&&k.includes('/'))!,[id,ending]=of.split('/');(p.quests??={})[id]={step:null,choices:[],ending,started:1,day:1}}
  if(c.legacy)inherit(p,c.legacy);
- if(c.talent)p.path={talents:[c.talent]};if(c.any)satisfy(p,c.any[branch]??c.any[0]);
+ if(c.talent)p.path={...p.path,talents:[c.talent]};if(c.way)p.path={talents:[],...p.path,way:c.way[0],since:3};if(c.any)satisfy(p,c.any[branch]??c.any[0]);
 }
 /** Stany gry, które razem powinny pokazać każdą opcję i każdy wariant questa. */
 export function contexts(q:Quest,base:Player):Player[]{
