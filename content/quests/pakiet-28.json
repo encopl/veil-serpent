@@ -1,0 +1,1360 @@
+{
+ "package": 28,
+ "quests": [
+  {
+   "id": "y5-career",
+   "title": "Kim chcesz być?",
+   "size": "medium",
+   "giver": "harry",
+   "summary": "Każdy z piątego roku musi odbyć rozmowę o przyszłości. Harry przez całą noc układał odpowiedź i nie ma żadnej.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 4
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Kolejka pod drzwiami",
+     "text": "Pod gabinetem McGonagall stoi kolejka, a w kolejce Harry, blady i z pustą kartką. „Ron chce, Hermiona ma listę, Neville wie”, wylicza. „Ja od jedenastego roku życia wiem tylko, przed czym uciekałem. Nikt mnie nie pytał, do czego idę”. Drzwi otwierają się i wychodzi Goyle z uśmiechem i ulotką o piekarstwie. „Następny”, woła McGonagall. Harry nie rusza się z miejsca.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y4-practice",
+           "ending": "trust"
+          }
+         },
+         {
+          "quest": {
+           "id": "y4-practice",
+           "ending": "shield"
+          }
+         },
+         {
+          "quest": {
+           "id": "y4-practice",
+           "ending": "hand"
+          }
+         }
+        ]
+       },
+       "text": "Harry stoi w kolejce pod gabinetem McGonagall dokładnie pół kroku za blisko Ciebie, tak jak na zeszłorocznych ćwiczeniach w parach. Kartkę ma pustą. „Pojedynek bym wygrał”, mówi. „A tu jest pytanie: »Kim chcesz być?«. Od jedenastego roku życia wiem tylko, przed czym uciekałem”. Z gabinetu wychodzi Goyle z ulotką o piekarstwie i z miną kogoś, komu się udało. „Następny”, woła McGonagall."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zamień się z nim miejscami",
+       "desc": "Zyska kwadrans",
+       "result": "McGonagall pyta Cię o plany i wychodzi z tego całkiem przyzwoita rozmowa, z dwoma ciasteczkami. Kiedy wracasz na korytarz, Harry siedzi pod ścianą. Kartka nadal jest pusta, ale za to złożona w samolot.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "rel": {
+         "harry": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Powiedz, czego nie chcesz”",
+       "desc": "Od końca też można zacząć",
+       "result": "„Nie chcę być na żadnym pomniku”, mówi Harry natychmiast. „Nie chcę, żeby ludzie milkli, kiedy wchodzę. Nie chcę mieszkać pod schodami”. Zapisujesz. Lista robi się długa i zaskakująco konkretna. Harry patrzy na nią coraz uważniej.",
+       "next": "s2-list",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "lake",
+     "title": "Samolot z pustej kartki",
+     "text": "Samolot leci nad wodą, zatacza łuk i wraca Harry’emu do ręki. „Kiedy nikt nie patrzy, umiem całkiem dużo rzeczy”, mówi. Siedzicie na pomoście. Trzecioroczny obok próbuje rzucić Expelliarmus na patyk i za każdym razem to on wpada do wody. Harry patrzy na niego kątem oka. Raz. Drugi. Przy trzecim już zdejmuje buty, zupełnie tego nie zauważając.",
+     "choices": [
+      {
+       "title": "Nic nie mów i patrz, co zrobi",
+       "desc": "Odpowiedź właśnie zdejmuje buty",
+       "result": "„Łokieć niżej. Nie, nie tak, zobacz”. Harry stoi w wodzie po kolana i jest bardzo zadowolony. Za czwartym razem patyk leci w trzciny. Trzecioroczny krzyczy z radości. Harry krzyczy głośniej. Potem odwraca się, widzi Twoją minę i czerwienieje.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytaj, kiedy ostatnio było mu lekko",
+       "desc": "Dokładną datę poproszę",
+       "result": "Harry liczy na palcach. „Wczoraj, jak tłumaczyłem Deanowi blok. W czwartek, jak Ginny mnie ograła. Dziś rano, przy samolocie”. Patrzy na palce. „To dużo”, mówi zaskoczony. „Kiedy zrobiło się tego tak dużo?”",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, czym być się boi",
+       "desc": "Czasem łatwiej zacząć od drugiej strony",
+       "result": "„Kimś, kto umie tylko jedną rzecz”, mówi Harry od razu. „I ta rzecz to on”. Woda chlapie, trzecioroczny znów wpada. Harry stoi już po kolana w jeziorze i poprawia mu łokieć. „No, to jedno mamy z głowy”, mówisz z pomostu. „Umiesz co najmniej dwie”.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-list",
+     "location": "library",
+     "title": "Lista „nie”",
+     "text": "Lista „nie” ma dwadzieścia trzy punkty. Harry kładzie ją na stole i odwraca do góry nogami, bo tak podobno robi Luna. „Nie pomnik, czyli coś małego”, czyta powoli. „Nie cisza, kiedy wchodzę, czyli hałas. Nie pod schodami, czyli okno”. Podnosi głowę. „Mały, hałaśliwy pokój z oknem”, mówi. „To jest zawód?” Przy sąsiednim stole dwoje pierwszaków kłóci się o tarczę i robi to bardzo głośno.",
+     "choices": [
+      {
+       "title": "„Jest. Nazywa się klasa”",
+       "desc": "Popatrz na sąsiedni stół",
+       "result": "Harry patrzy na pierwszaków, na okno za nimi i znowu na Ciebie. „Lupin mówi, że najgorsze są poniedziałki”, odpowiada powoli. Potem wstaje, bo jedno z dzieci trzyma różdżkę odwrotnie. Wraca po czterdziestu minutach. „Przepraszam”, mówi. „O czym rozmawialiśmy?”",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Dopisz: „Nie musisz wiedzieć dzisiaj”",
+       "desc": "Punkt dwudziesty czwarty",
+       "result": "Harry czyta to i ramiona opadają mu o kilka centymetrów. „Wszyscy mówią, że jeszcze mam czas”, mówi. „Ale mówią to tak, jakby patrzyli na zegarek”. Dopisek podkreśla dwa razy. Kartkę bierze ze sobą na rozmowę.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "classroom",
+     "title": "Dwa ciasteczka",
+     "text": "McGonagall ma przed sobą teczkę Harry’ego, bardzo grubą. Odsuwa ją na bok, nieotwartą. „Czytałam to wielokrotnie”, mówi. „Jest tam wszystko, co Pana spotkało. Nie ma nic o tym, co Pan lubi”. Podsuwa talerz. Harry bierze ciasteczko i patrzy przez ramię na Ciebie, bo poprosił, żeby ktoś z nim wszedł. „Więc?”, pyta McGonagall zupełnie nie tym głosem co na lekcjach. „Kim chciałby Pan być?”",
+     "choices": [
+      {
+       "title": "Kiwnij głową. Niech sam to powie",
+       "desc": "Wie już od jakiegoś czasu",
+       "result": "„Chciałbym uczyć”, mówi Harry szybko. „Obrony. Małych. Może. Kiedyś”. McGonagall pisze jedno słowo i podkreśla je dwa razy. Potem odwraca się do okna na trochę dłużej, niż trzeba, żeby sprawdzić pogodę.",
+       "next": "end:teach",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "harry": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Czy można odpowiedzieć: szczęśliwy?”",
+       "desc": "W formularzu nie ma takiej rubryki",
+       "result": "McGonagall patrzy na formularz, skreśla „zawód” i wpisuje nad nim ręcznie: „plan”. „Można”, mówi. „To jest najtrudniejszy z zawodów i nie przewidziano do niego SUM-ów. Proszę się nim zająć natychmiast”. Podsuwa mu cały talerz.",
+       "next": "end:happy",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Oddaj pustą kartkę. Wróci za rok”",
+       "desc": "Pusta też jest odpowiedzią",
+       "result": "„Pusta”, stwierdza McGonagall. „Doskonale. To pierwsza teczka, na której ktoś zostawił miejsce”. Wpina kartkę na sam wierzch, przed całą resztę. „Zapraszam za rok. Albo za dziesięć. Ciasteczka będą te same”.",
+       "next": "end:blank",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "teach",
+     "title": "Łokieć niżej",
+     "text": "W czwartki nad jeziorem zbiera się coraz więcej trzeciorocznych z patykami. Harry twierdzi, że to przypadek. Lupin przysłał mu w prezencie kredę, używaną. Na pudełku napisał: „Poniedziałki da się przeżyć”.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "harry": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "happy",
+     "title": "Rubryka „plan”",
+     "text": "Harry podchodzi do tego poważnie. W poniedziałki lata, we wtorki śpi, w środy chodzi do Hagrida bez powodu. „Jak idzie plan?”, pyta go McGonagall na korytarzu. „Dziś całkiem”, odpowiada. McGonagall zapisuje.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "harry": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "blank",
+     "title": "Miejsce na wierzchu",
+     "text": "Teczka leży w szafie jak dawniej, najgrubsza w całej szkole. Tylko na samym wierzchu jest teraz coś czystego i jasnego. Harry mówi, że dziwnie dobrze mu się z tym śpi. Jakby ktoś otworzył okno.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "harry": {
+        "respect": 3
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-branch",
+   "title": "List z zielnika",
+   "size": "medium",
+   "giver": "mira",
+   "summary": "Neville dostał propozycję praktyki w wielkim zielniku w Irlandii. Ukrył ją pod doniczką.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 5
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "greenhouse",
+     "title": "Pod trzecią doniczką",
+     "text": "Szukasz konewki, a znajdujesz kopertę, wilgotną, ukrytą pod trzecią doniczką. „Szanowny Panie Longbottom”, widać przez rozmokły papier. Neville zabiera ją za szybko. „To pomyłka”, mówi. „Zielnik w Irlandii. Piszą, że czytali moje notatki o róży i czy nie zechciałbym u nich przepracować lata”. Patrzy na buty. „Na pewno chodziło im o kogoś innego Longbottoma. Może o babcię”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y4-doors",
+           "ending": "night"
+          }
+         },
+         {
+          "quest": {
+           "id": "y4-doors",
+           "ending": "coats"
+          }
+         },
+         {
+          "quest": {
+           "id": "y4-doors",
+           "ending": "bouquet"
+          }
+         }
+        ]
+       },
+       "text": "W ósmej szklarni, za drzwiami, które od zeszłego roku naprawdę się domykają, Neville rozmawia z różą. „Nie, nie pojadę”, mówi jej. „Kto by cię podlewał?”. Potem widzi Ciebie i próbuje schować kopertę pod trzecią doniczkę. Koperta jest wilgotna i nie mieści się. „Zielnik w Irlandii”, przyznaje się. „Zapraszają mnie na lato. Na pewno chodziło im o kogoś innego”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Przeczytaj mu list na głos",
+       "desc": "Niech usłyszy, do kogo jest",
+       "result": "„»Pańskie zdanie o tym, że roślina nie jest uparta, tylko przestraszona, wisi u nas nad drzwiami«”, czytasz. Neville przestaje oddychać. „To moje”, mówi. „To ja powiedziałem”. „Do kogo więc piszą?”, pytasz. Neville patrzy na różę. Róża patrzy na Neville’a.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, czego naprawdę się boi",
+       "desc": "Irlandia nie gryzie. Przeważnie",
+       "result": "„Że pojadę i będę zwyczajny”, odpowiada. „Tu wszyscy wiedzą, że się starałem. Tam zobaczą od razu to, co jest”. Zdrapuje ziemię z paznokcia. „I że tu przez całe lato nikt nie zauważy, że mnie nie ma. Albo że zauważą. Nie wiem, co gorsze”.",
+       "next": "s2-why",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "greenhouse",
+     "title": "Próbka",
+     "text": "Zielnik prosi o jedną rzecz: próbkę pracy, coś, co Neville wyhodował od nasiona. Na stole stoi dwanaście doniczek i we wszystkich widać tylko ziemię. „Zasiałem w styczniu”, mówi. „Gwiazdnica wschodzi raz na siedem lat albo wcale. Zawsze wybieram najtrudniejsze, bo wtedy nikt się nie dziwi, jak nie wyjdzie”. Milknie, bo właśnie usłyszał, co powiedział.",
+     "choices": [
+      {
+       "title": "Obudź nasiona razem z nim",
+       "desc": "Herbivicus, jedna różdżka obok drugiej",
+       "result": "Zielone światło wsiąka w ziemię i przez chwilę nic. Potem w jednej jedynej doniczce pokazuje się czubek, mały jak przecinek. Pozostałe jedenaście śpi dalej. „Jedna”, szepcze Neville. „Jedna mi wystarczy na całe życie”.",
+       "next": "s3",
+       "spell": "herbivicus",
+       "effects": {
+        "points": 2,
+        "rel": {
+         "mira": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Wyślij pustą doniczkę i napisz prawdę”",
+       "desc": "Najtrudniejsze też jest próbką",
+       "result": "Neville pisze: „Jeszcze nie wzeszła. Czekam”. Wychodzi z tego najkrótsze podanie w dziejach zielarstwa. Odpowiedź przychodzi następnego dnia: „My na swoją czekamy dziewiętnaście lat. Proszę koniecznie przyjechać”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Policz, ile gwiazdnic w ogóle wzeszło",
+       "desc": "Zielnik prowadzi rejestr. Nudny i cenny",
+       "result": "Przez dwieście lat wzeszło dziewięć. Przy każdej jest nazwisko i dopisek, ile lat ta osoba czekała. Najkrócej: jedenaście. Neville zasiał w styczniu. Patrzy na dwanaście doniczek zupełnie inaczej. „To ja się wcale nie spóźniam”, mówi. „Ja jestem przed czasem”.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-why",
+     "location": "dorm",
+     "title": "Lista tych, którzy zauważą",
+     "text": "Neville siedzi na łóżku i prostuje wilgotną kopertę na kolanie. „Babcia by zauważyła”, zaczyna liczyć na palcach. „Pani Sprout. Trevor, jeśli akurat jest”. Zatrzymuje się na trzech palcach i patrzy na resztę dłoni. Zza kotary wystaje sześć par stóp, bo wieść się rozniosła, a wszyscy w tym dormitorium bardzo źle się chowają. Ron kicha.",
+     "choices": [
+      {
+       "title": "„Możecie już wyjść”",
+       "desc": "Niech usłyszy to od nich",
+       "result": "„Zauważę, bo nie będzie komu obudzić mnie na śniadanie”, mówi Seamus. „Bo nie będzie kto szukał Trevora”, dodaje Dean. „Bo cię nie będzie”, mówi Ron po prostu. Neville’owi brakuje palców i musi zacząć od nowa.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Obiecaj podlewać różę",
+       "desc": "Konkrety pomagają",
+       "result": "„Codziennie?”, pyta Neville. „Codziennie”. „I nie za dużo?” „Nauczysz mnie”. Neville wyciąga z szafki zeszyt: „Róża. Instrukcja. 41 stron”. Data na okładce jest sprzed miesiąca. Czyli już wtedy myślał o wyjeździe i oboje nic na ten temat nie mówicie.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "rel": {
+         "mira": {
+          "trust": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "greenhouse",
+     "title": "Pieczątka",
+     "text": "Formularz ma jedną rubrykę, której Neville nie umie wypełnić: „Dlaczego Pan?”. Siedzi nad nią drugi wieczór. Profesor Sprout przycina bluszcz w najdalszym kącie i bardzo głośno nic nie mówi. Pióro kapie. Pod rubryką jest już siedem skreślonych zdań. Każde zaczyna się od „Przepraszam”. Sowa siedzi na parapecie i wygląda na gotową do drogi.",
+     "choices": [
+      {
+       "title": "„Napisz, że lubisz, kiedy coś rośnie”",
+       "desc": "Bez „przepraszam” na początku",
+       "result": "Neville pisze to jednym ciągiem i stawia kropkę tak mocno, że robi dziurę. Potem odwraca się. „To wszystko?”, pyta. Profesor Sprout wydmuchuje nos w liść bluszczu. „To wszystko”, potwierdza.",
+       "next": "end:goes",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Możesz też odmówić. Ale nie ze strachu”",
+       "desc": "Oba wyjścia są dobre",
+       "result": "Neville zamyka oczy i sprawdza. Trwa to minutę. „Chcę jechać za rok”, mówi. „Nie, bo się boję. Bo gwiazdnica wschodzi w lipcu i chcę przy tym być”. Pisze to do nich dokładnie tymi słowami.",
+       "next": "end:later",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś o dwa miejsca",
+       "desc": "Na przykład dla babci",
+       "result": "„Babcia nigdy nie była nad morzem dla przyjemności”, mówi Neville powoli. „Zawsze w jakiejś sprawie”. Dopisuje postscriptum. Augusta Longbottom odpowiada sową tego samego wieczoru: „To absurd. Jaki kapelusz się tam nosi?”.",
+       "next": "end:gran",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "goes",
+     "title": "Dlaczego on",
+     "text": "Na lato jest już kupiony bilet, a Trevor ma własną, mniejszą walizkę. Nad drzwiami szklarni ktoś zawiesił zdanie: „Roślina nie jest uparta, tylko przestraszona. N. Longbottom”. Neville przechodzi pod nim z pochyloną głową. Czasem zerka.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "mira": {
+        "trust": 2
+       }
+      },
+      "mentor": {
+       "brant": 1
+      }
+     }
+    },
+    {
+     "id": "later",
+     "title": "Lipiec ze śpiącą rośliną",
+     "text": "Zielnik odpisał, że miejsce poczeka i że ich dyrektor też kiedyś odmówił z powodu paproci. Neville nosi ten list w książce. „Umiem powiedzieć »nie«, bo chcę czegoś innego”, mówi. „To jest zupełnie inne »nie«”.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "mira": {
+        "respect": 3
+       }
+      }
+     }
+    },
+    {
+     "id": "gran",
+     "title": "Jaki kapelusz",
+     "text": "Pojadą razem na dwa tygodnie, z jednym kufrem i trzema kapeluszami. Neville będzie w zielniku, a babcia na ławce nad morzem, „bez żadnej sprawy”. Napisała to w liście sama. I podkreśliła, z charakterystyczną siłą, dwa razy.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "mira": {
+        "trust": 3
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-aid",
+   "title": "Kurs opatrywania",
+   "size": "medium",
+   "giver": "pomfrey",
+   "summary": "Pani Pomfrey uczy pierwszej pomocy. Na zajęciach dla nauczycieli brakuje kogoś do bandażowania.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Kurs dla dorosłych",
+     "text": "Na środku Wielkiej Sali leżą materace, a na materacach nauczyciele. Pani Pomfrey chodzi między nimi z rękami na biodrach. „Dwadzieścia lat opatruję Waszych uczniów”, mówi. „Dziś zobaczymy, kto z Państwa umie zawiązać bandaż”. Flitwick umie. McGonagall umie lepiej. Snape stoi pod ścianą i nie leży. „Potrzebuję kogoś do pomocy”, zwraca się do Ciebie pani Pomfrey. „I kogoś, kto namówi tamtego”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "wound",
+           "ending": "self"
+          }
+         },
+         {
+          "quest": {
+           "id": "wound",
+           "ending": "board"
+          }
+         },
+         {
+          "quest": {
+           "id": "wound",
+           "ending": "team"
+          }
+         }
+        ]
+       },
+       "text": "„Pamiętam Cię od rany Neville’a”, mówi pani Pomfrey na powitanie. „Wtedy ktoś najpierw zapytał, a potem pomógł. Tego mi tu brakuje”. Na materacach leżą nauczyciele i czekają na bandażowanie. Flitwick macha. McGonagall leży na baczność. Tylko Snape stoi pod ścianą z założonymi rękami. „Tamten twierdzi, że nic go nigdy nie bolało”, szepcze pani Pomfrey."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zgłoś się na przykład do bandażowania",
+       "desc": "Snape musi komuś zawiązać",
+       "result": "Kładziesz się na materacu numer siedem. Snape zostaje jedyną osobą bez pary i pani Pomfrey patrzy na niego tak, że nawet ściana by się odsunęła. „Trójkątna chusta, lewa ręka”, mówi ona. „Doskonale”, odpowiada on takim tonem, jakim się mówi „żałuję”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Pokaż opatrunek na pani Hooch",
+       "desc": "Ferula, równo i bez gadania",
+       "result": "Bandaże układają się same, szyna staje, węzeł płaski. „Dziesięć na dziesięć”, mówi pani Pomfrey. Pani Hooch próbuje zgiąć nogę i nie może. „Hej”, mówi. Dopiero teraz widzisz, że ona naprawdę utyka i że próbowała to ukryć.",
+       "next": "s2-hooch",
+       "spell": "ferula",
+       "effects": {
+        "points": 2,
+        "mentor": {
+         "crewe": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Materac numer siedem",
+     "text": "Snape klęczy i zawiązuje chustę. Robi to szybko, idealnie i tak delikatnie, że prawie nie czuć dotyku. Zapada cisza, bo wszyscy to zauważyli, włącznie z nim. „Gdzie się Pan tego nauczył?”, pyta McGonagall. „Z książki”, odpowiada Snape. Dłonie mu nieruchomieją. Na jego lewym nadgarstku, spod mankietu, wystaje stara, biała blizna. Ktoś opatrywał ją kiedyś jedną ręką.",
+     "choices": [
+      {
+       "title": "Podziękuj zwyczajnie i nic nie mów",
+       "desc": "Ty widzisz bliznę. Sala nie",
+       "result": "Poprawiasz mu mankiet, niby przypadkiem, kiedy wstajesz. Snape patrzy na Twoją rękę, a potem na sufit. „Węzeł trzeba sprawdzać co dwie godziny”, mówi oschle. „Od środka. Nikt tego nie robi”. Pani Pomfrey zapisuje.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "„Kto Panu wtedy pomagał?”",
+       "desc": "Bardzo cicho, tylko do niego",
+       "result": "„Nikt”, odpowiada równie cicho. „Dlatego umiem”. Zaciska węzeł, sprawdza dwoma palcami, czy nie za mocno, i luzuje go o włos. Potem wstaje i mówi na całą salę: „Następny”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "mentor": {
+         "crewe": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś go, żeby zawiązał tę chustę wolniej",
+       "desc": "Cała sala musi to zobaczyć jeszcze raz",
+       "result": "„Wolniej”, prosisz. Snape unosi brew i zawiązuje jeszcze raz, nazywając każdy ruch: pętla, luz, palec, węzeł. Trzydziestu nauczycieli powtarza bezgłośnie. Po raz pierwszy ktoś uczy się od niego czegoś łagodnego i żadna ze stron tego nie wypomina.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-hooch",
+     "location": "hall",
+     "title": "Trener też ma kolano",
+     "text": "Pani Hooch siedzi na materacu i patrzy na swoje kolano jak na zdrajcę. „Trzy lata”, przyznaje. „Od meczu z Puddlemere. Mówiłam, że przejdzie”. Pani Pomfrey bierze głęboki oddech. „Trzy lata uczysz dzieci, że po upadku się schodzi z miotły”, mówi powoli. „Trzy lata”. Dookoła robi się bardzo cicho. Kilkoro innych nauczycieli zaczyna oglądać własne łokcie, plecy i nadgarstki.",
+     "choices": [
+      {
+       "title": "„Kto jeszcze mówił, że przejdzie?”",
+       "desc": "Ręka w górę, bez nazwisk",
+       "result": "Podnosi się jedna ręka. Druga. Dwanaście. Flitwick podnosi obie. Snape nie podnosi nic, ale nie chowa też lewego nadgarstka do rękawa. Pani Pomfrey siada na brzegu materaca. „No tak”, mówi cicho. „To mamy kurs”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Pomóż pani Hooch dojść do skrzydła",
+       "desc": "Reszta może poczekać",
+       "result": "Idziecie wolno. „Nie chciałam, żeby widzieli, że się boję”, mówi na schodach. „Latania?” „Nielatania”. Na górze pani Pomfrey ma już gotowe okłady i herbatę. Czekały na tacy. Od trzech lat, sądząc po herbacie.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Dyplomy z bibuły",
+     "text": "Kurs dobiega końca. Na stole leżą dyplomy z bibuły, które pani Pomfrey wycięła w nocy, i jeden czysty arkusz. „Muszę wymyślić, co dalej”, mówi do Ciebie półgłosem. „Uczniów opatruję, bo sami przychodzą. A ci tutaj przychodzą dopiero, kiedy ich przyniosą. Co by Państwa skłoniło, żeby przyjść wcześniej?” Nauczyciele patrzą na sufit, na buty i na siebie nawzajem.",
+     "choices": [
+      {
+       "title": "„Dyżur tylko dla nauczycieli, bez pytań”",
+       "desc": "Tylne wejście, wieczorem",
+       "result": "„Czwartki, po dziewiątej”, decyduje pani Pomfrey. „Światło przygaszone. Nie widzę nikogo, nikogo nie znam”. W pierwszy czwartek czeka godzinę. Potem ktoś puka i mówi przez szparę: „To dla znajomego”. Ma głos Snape’a.",
+       "next": "end:evening",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Niech opatrują się w parach”",
+       "desc": "Ktoś zapyta, zanim zaboli",
+       "result": "Losują z kapelusza. Hooch trafia na McGonagall, Flitwick na Filcha, a Snape na Sprout. „Boli Pana coś?”, pyta Sprout od progu codziennie, bardzo głośno. „Nie”, odpowiada Snape. W trzecim tygodniu mówi: „Nie bardziej niż wczoraj”.",
+       "next": "end:pairs",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "„A kto opatruje panią?”",
+       "desc": "Od dwudziestu lat nikt nie zapytał",
+       "result": "Pani Pomfrey śmieje się, a potem przestaje. Patrzy na swoje dłonie, popękane od środków do odkażania. „Usiądź, Poppy”, mówi McGonagall i sama przynosi maść. Nakłada ją fachowo. Nikt w sali nie odzywa się ani słowem i jest to bardzo dobra cisza.",
+       "next": "end:nurse",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "evening",
+     "title": "Dla znajomego",
+     "text": "W czwartki przed tylnym wejściem stoją dwa krzesła, bo zrobiła się kolejka. Wszyscy przychodzą w sprawie znajomych. Zdrowie znajomych, jak informuje pani Pomfrey, poprawiło się w tym roku o jedną trzecią.",
+     "effects": {
+      "points": 3,
+      "mentor": {
+       "crewe": 1
+      }
+     }
+    },
+    {
+     "id": "pairs",
+     "title": "Nie bardziej niż wczoraj",
+     "text": "Pary utrzymały się do końca roku. Flitwick i Filch grają w warcaby przy okładach. A Snape w marcu zapytał Sprout, czy jej czasem coś nie boli. Podobno upuściła doniczkę i podobno to była ulubiona doniczka.",
+     "effects": {
+      "points": 3,
+      "mentor": {
+       "brant": 1
+      }
+     }
+    },
+    {
+     "id": "nurse",
+     "title": "Poppy",
+     "text": "W skrzydle szpitalnym przybyło jedno łóżko z tabliczką: „Personel. Tak, Ty też”. Pani Pomfrey leżała na nim raz, w lutym, przez cały dzień, z katarem. McGonagall czytała jej na głos regulamin. Zasnęła przy trzecim paragrafie.",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "wray": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-trial",
+   "title": "Trzy minuty dla skautki",
+   "size": "medium",
+   "giver": "ginny",
+   "summary": "Ginny wie, co chce robić w życiu. Na trybunach siedzi kobieta z notesem, która może w tym pomóc.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 6
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Kobieta w szarym płaszczu",
+     "text": "Ginny zawiązuje buty po raz piąty. „Nie patrz tam”, syczy. „W trzecim rzędzie. Szary płaszcz, notes. To skautka Harpii. Przyjechała na trzy minuty, podobno zawsze daje trzy minuty”. Boisko jest mokre, wiatr z boku, a z miotły Ginny sterczy witka. „Chciałam Ci powiedzieć, co chcę robić w życiu”, mówi szybko. „No to właśnie to. Dokładnie to. Jest mi niedobrze”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y3-captain",
+           "ending": "pass"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-captain",
+           "ending": "own"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-captain",
+           "ending": "quiet"
+          }
+         }
+        ]
+       },
+       "text": "Tę samą opaskę kapitańską, o którą kiedyś poszło tyle rozmów, Ginny zdejmuje teraz i podaje Tobie. „Potrzymaj”, mówi. „Dziś nie jestem kapitanem. Dziś jestem kimś, komu jest niedobrze”. W trzecim rzędzie siedzi kobieta w szarym płaszczu, z notesem. „Skautka Harpii. Zawsze daje trzy minuty. Chciałam Ci powiedzieć, co chcę robić w życiu. No to właśnie to”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Popraw jej witkę i nic nie mów",
+       "desc": "Drobiazg dla rąk",
+       "result": "Witka wchodzi na miejsce. Ginny patrzy na Twoje palce i jej oddech zwalnia do ich tempa. „Hermiona by mi przeczytała statystyki”, mówi. „Ron by zemdlał”. Sprawdza miotłę. „Dzięki, że nie robisz nic wielkiego”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "ginny": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Co byś dziś robiła, gdyby jej tu nie było?”",
+       "desc": "Trzy minuty to tylko trzy minuty",
+       "result": "„Uczyłabym małych zwodu przez ramię”, odpowiada Ginny bez namysłu. Pod trybuną stoi rząd drugorocznych na za dużych miotłach i macha do niej. „Obiecałam im na dziś”, przypomina sobie. „O nie. Obiecałam im na dziś”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "court",
+     "title": "Druga minuta",
+     "text": "Ginny leci tak, że trybuny milkną. Wtedy jedna z miotełek drugorocznych wymyka się spod kontroli i unosi w górę, coraz wyżej, razem z chłopcem w okularach, który nie krzyczy, bo ze strachu zapomniał jak. Skautka patrzy na Ginny i na zegarek. Ginny widzi zegarek. Widzi chłopca. Jest dokładnie w połowie najlepszego zwodu w swoim życiu.",
+     "choices": [
+      {
+       "title": "Sprowadź chłopca na ziemię",
+       "desc": "Descendo, żeby Ginny mogła lecieć",
+       "result": "Miotełka opada łagodnie, z chłopcem uczepionym trzonka, i siada Ci pod nogami. „Jeszcze raz!”, mówi chłopiec, kiedy odzyskuje głos. Wysoko nad Wami Ginny kończy zwód. Nie odwróciła się. Usłyszała Twoje „mam go” i uwierzyła.",
+       "next": "s3-fly",
+       "spell": "descendo",
+       "effects": {
+        "points": 2,
+        "rel": {
+         "ginny": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Krzyknij do niej: „Lewa!”",
+       "desc": "Ona jest najbliżej",
+       "result": "Ginny łamie zwód w połowie, spada jak kamień i zgarnia chłopca za kołnierz. Lądują razem w błocie. „Oddychaj”, mówi do niego. „O tak. Patrz na mnie”. Skautka zatrzymuje zegarek. Minęły dwie minuty i jedenaście sekund.",
+       "next": "s3-catch",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Rzuć skautce wyzwanie: niech patrzy na obie",
+       "desc": "Dwa popisy naraz, jeden zegarek",
+       "result": "„Proszę Pani, ile sekund potrzeba, żeby złapać dziecko w locie?”, wołasz przez całe trybuny. Skautka odruchowo zerka na zegarek. Ginny słyszy, śmieje się w pełnym pędzie i już wie, który z dwóch lotów jest dziś trudniejszy.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3-catch",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-fly",
+     "location": "court",
+     "title": "Trzy minuty",
+     "text": "Trzecia minuta kończy się tak cicho, że słychać, jak skautka zamyka notes. Schodzi z trybuny, omija kałuże i staje przed Ginny. „Technika bardzo dobra”, mówi. „Mam takich w tym roku jedenaście”. Potem wskazuje na Ciebie i na chłopca w okularach. „A to? W powietrzu nie obejrzała się pani ani razu. Skąd pani wiedziała, że ktoś go złapie?” Ginny otwiera usta. Naprawdę się nad tym zastanawia.",
+     "choices": [
+      {
+       "title": "„Trenujemy to. Bez niczego się nie da”",
+       "desc": "Zaufanie też się ćwiczy",
+       "result": "„Od pięciu lat”, dodaje Ginny. „Krzyczymy »mam« i już się nie patrzymy”. Skautka otwiera notes z powrotem. Pisze długo. „Tego”, mówi, nie podnosząc głowy, „nie ma w tym roku żadna z tamtych jedenastu”.",
+       "next": "end:team",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zostaw odpowiedź jej, a sobie chłopca",
+       "desc": "Ktoś go musi odprowadzić",
+       "result": "Odchodzicie we dwoje w stronę szatni. „Czy ona zostanie sławna?”, pyta chłopiec. Za Wami Ginny mówi coś głośno, wymachując rękami, a skautka się śmieje. „Raczej tak”, odpowiadasz. „Ale w czwartki i tak będzie Cię uczyć”.",
+       "next": "end:own",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "ginny": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-catch",
+     "location": "court",
+     "title": "Dwie minuty i jedenaście sekund",
+     "text": "Ginny stoi w błocie, z włosami w błocie, i trzyma chłopca w okularach za rękę. Skautka schodzi z trybuny, omijając kałuże. „Nie skończyła pani programu”, stwierdza. „Zostało czterdzieści dziewięć sekund”. „Wiem”, mówi Ginny. Głos jej się trzęsie, ale podbródek ma w górze. „Zrobiłabym to jeszcze raz”. Chłopiec pociąga nosem. „Ja też”, mówi i wszyscy patrzą na niego ze zdziwieniem.",
+     "choices": [
+      {
+       "title": "„Zostało jej czterdzieści dziewięć sekund”",
+       "desc": "Zegarek stał, więc czas został",
+       "result": "Skautka patrzy na zegarek i zawiesza kciuk nad przyciskiem. „Uczciwie”, przyznaje. Ginny wsiada na miotłę cała w błocie i leci czterdzieści dziewięć sekund tak, jak lata się po czymś, co było od tego latania ważniejsze.",
+       "next": "end:rest",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Wytrzyj jej twarz rękawem",
+       "desc": "Reszta sama się powie",
+       "result": "„Dzięki”, mruczy Ginny. Skautka stoi i patrzy, jak trzydziestu drugorocznych ustawia się w kolejce, żeby też dostać rękawem. „Obiecałam im zwód przez ramię”, tłumaczy Ginny. „Może pani zostać i popatrzeć, jeśli pani chce”.",
+       "next": "end:own",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "ginny": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "team",
+     "title": "Mam!",
+     "text": "List przychodzi w kwietniu: „Zapraszamy na letni obóz. Proszę zabrać tego kogoś, kto krzyczy »mam«, przynajmniej na jeden trening”. Ginny czyta go na stole, na krześle i raz na żyrandolu. Zejść pomogła jej Hana.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ginny": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "own",
+     "title": "Czwartki i tak",
+     "text": "Skautka została na cały trening maluchów i wyjechała z błotem na szarym płaszczu. W notesie, jak doniósł chłopiec w okularach, stało tylko jedno zdanie: „Wrócić za dwa lata, zanim zrobi to ktoś inny”.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ginny": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "rest",
+     "title": "Czterdzieści dziewięć",
+     "text": "Ginny ma na miotle wyrytą liczbę czterdzieści dziewięć i nikomu nie tłumaczy dlaczego. Harpie zaprosiły ją na obóz. Chłopiec w okularach zapisał się do drużyny. Na pierwszym treningu krzyczał bez przerwy. Tak na wszelki wypadek.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ginny": {
+        "respect": 1,
+        "trust": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-clock",
+   "title": "Zegar z siedmioma wskazówkami",
+   "size": "medium",
+   "giver": "ron",
+   "summary": "Mama przysłała Ronowi rodzinny zegar do naprawy. Jego wskazówka stoi na „w drodze”.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "W drodze",
+     "text": "Na łóżku Rona leży wielki zegar w kocu. Zamiast godzin ma napisy: „dom”, „szkoła”, „praca”, „w podróży”. Wskazówki mają imiona. „Mama pisze, że się zaciął”, mówi Ron. „Bill: praca. Percy: praca, praca, praca. Ginny: boisko, sama dopisała. A ja...”. Jego wskazówka drży dokładnie między dwoma napisami, na niczym. „Tam nic nie jest napisane”, mówi Ron. „To chyba nie on się zaciął”.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y4-chess",
+           "ending": "rook"
+          }
+         },
+         {
+          "quest": {
+           "id": "y4-chess",
+           "ending": "bow"
+          }
+         }
+        ]
+       },
+       "text": "Ron odsuwa szachownicę dziadka, żeby zrobić miejsce na coś większego: rodzinny zegar w kocu. Zamiast godzin ma napisy: „dom”, „szkoła”, „praca”, „w podróży”. Zamiast cyfr imiona. „Zaciął się”, mówi Ron. „To znaczy wszyscy chodzą. Tylko ja stoję”. Jego wskazówka drży między dwoma napisami, na pustym miejscu. „W szachach przynajmniej widać, że to jest pat”, dodaje."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Rozkręćcie zegar",
+       "desc": "Może to tylko sprężyna",
+       "result": "W środku jest czysto, wszystko naoliwione, a przy osi zwinięty mały kłębek wełny w siedmiu kolorach. Rudy pasek jest najdłuższy. „To nie sprężyna”, mówi Ron rozczarowany. „Sprężyna jest dobra. Sprawdziłem trzy razy”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Gdzie byś chciał, żeby pokazywała?”",
+       "desc": "Zegar może nie wiedzieć",
+       "result": "Ron myśli. „Nie wiem”, mówi. „W tym właśnie rzecz. Bill się nadaje na Billa. Charlie na Charliego. Nawet Percy nadaje się na Percy’ego. A ja jestem taki...”. Wskazówka drga. „O, widzisz?”, mówi Ron. „Dokładnie taki”.",
+       "next": "s2-where",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "dorm",
+     "title": "Instrukcja obsługi",
+     "text": "Na odwrocie tarczy jest przyklejona kartka z lat, kiedy Ron miał rok. Pismo mamy: „Wskazówka Ronalda chodzi za innymi. Nie poprawiać, sama znajdzie”. Pod spodem dopisek: „Dziś przez godzinę stała na »kuchnia«, choć nie ma takiego napisu. Był ze mną. Nie poprawiać”. Dat jest kilkanaście. „Ona to zapisywała”, mówi Ron i czyta wszystkie, coraz wolniej. „Co miesiąc. Tylko moją”.",
+     "choices": [
+      {
+       "title": "„Czyli nigdy nie stała na »niczym«”",
+       "desc": "Tam po prostu nie ma napisu",
+       "result": "Ron odwraca zegar i przykłada palec do pustego miejsca. „Kuchnia”, mówi. „Szpital, jak Ginny miała ospę. Dach z bliźniakami”. Pokazuje po kolei punkt za punktem. Między napisami jest całe mnóstwo miejsc. „Ja byłem wszędzie tam, gdzie ktoś był”, ustala powoli.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Napiszcie do mamy, co się teraz dzieje",
+       "desc": "Skoro notowała, to niech ma dalej",
+       "result": "„Mamo”, pisze Ron. „Zegar działa. Dziś stoję na »czwarta nad ranem, Harry miał zły sen«”. Zatrzymuje się. „Mogę tak napisać?”, pyta. „A stoisz?” Ron patrzy na ciemną kotarę obok. „No stoję”, mówi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Dorób tarczę z drugiej strony",
+       "desc": "Na miejsca, które nie mają nazwy",
+       "result": "Odwrót zegara gładnieje i robi się tarczą bez ani jednego napisu. Wskazówka Rona drga, przechodzi na drugą stronę i staje spokojnie. „Co ona pokazuje?”, pyta szeptem Harry. „Że tu jestem”, mówi Ron i przestaje szukać w kufrze śrubokręta.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-where",
+     "location": "hall",
+     "title": "Siedem krzeseł",
+     "text": "Ron ustawia w pustej Wielkiej Sali siedem krzeseł i podpisuje je kredą. Siada na każdym po kolei. „Bill”, mówi i prostuje plecy. „Percy”, i łączy kolana. Na krześle bliźniaków buja się i spada. Zostaje ostatnie, z napisem „Ron”. Obchodzi je dookoła. „Głupio”, mówi. „Nie wiem, jak się na nim siedzi”. Z kuchni wygląda Zgredek z tacą i pyta, czy ktoś przyjdzie, czy ma nakrywać.",
+     "choices": [
+      {
+       "title": "Dostaw obok jeszcze dwa krzesła",
+       "desc": "Na tym siedzi się zawsze z kimś",
+       "result": "Podpisujesz je: „Harry”, „Hermiona”. Ron siada na swoim od razu, bez zastanowienia, bokiem, z łokciem na oparciu sąsiada. „O”, mówi. „Tak to się siedzi”. Zgredek stawia na wszelki wypadek siedemnaście talerzy.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Usiądź na jego krześle i go naśladuj",
+       "desc": "Zobaczy, co widzą inni",
+       "result": "Siadasz krzywo, dzielisz niewidzialną grzankę na trzy i największy kawałek podajesz w bok, nie patrząc. „Ja tak robię?”, pyta Ron. „Codziennie”. Ron milczy długo. „Myślałem, że nikt nie widzi, że największy”, mówi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Jeden pusty napis",
+     "text": "Zegar trzeba odesłać rano. Ron siedzi nad nim z cienkim pędzelkiem i słoiczkiem złotej farby od bliźniaków. Na tarczy jest akurat tyle miejsca, żeby zmieścić jedno słowo. Wskazówka drży i czeka. „Mogę tu napisać, co chcę”, mówi Ron. „To straszne”. Z sąsiedniego łóżka Harry mówi przez sen: „Szach”. Ron odruchowo okrywa go kocem i wraca do pędzelka. Nawet nie zauważył, że wstał.",
+     "choices": [
+      {
+       "title": "„Napisz: obok”",
+       "desc": "To jest miejsce, gdzie zawsze jest",
+       "result": "Ron maluje cztery litery, z językiem na brodzie. „O” wychodzi grube. Kiedy odkłada pędzelek, wskazówka robi jeden pewny ruch i staje, bez drżenia. „Obok”, czyta Ron. „To nie jest żaden zawód”. „Nie”, przyznajesz. „To trudniejsze”.",
+       "next": "end:beside",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "ron": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Zostaw puste. Dobrze tak chodzi”",
+       "desc": "Nie każdy musi mieć napis",
+       "result": "Ron zakręca farbę. „Czyli mogę być wszędzie”, mówi próbnie. Wskazówka obraca się raz dookoła, wesoło, jakby przeciągała się po długim siedzeniu, i wraca na puste. Teraz wygląda, jakby stała tam specjalnie.",
+       "next": "end:free",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "„Niech Molly wybierze słowo”",
+       "desc": "Notowała przecież najdłużej",
+       "result": "Ron pakuje zegar razem z farbą i karteczką: „Mamo, ty napisz”. Odpowiedź przychodzi pojutrze, trochę wilgotna. „Napisałam. Nie powiem co. Przyjedź i zobacz”. Ron liczy dni do ferii na palcach i na palcach Harry’ego.",
+       "next": "end:mum",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "beside",
+     "title": "Obok",
+     "text": "Pani Weasley pisze, że w kuchni wszyscy pytają teraz, jak dostać taki napis. Percy podobno przyszedł z podaniem. Wskazówka Rona ani razu nie zadrżała. Tylko czasem, kiedy ktoś w rodzinie ma zły dzień, lekko świeci.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ron": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "free",
+     "title": "Puste miejsce",
+     "text": "Zegar wrócił na ścianę bez jednej poprawki. Rodzina nauczyła się czytać między napisami: trochę w lewo to „boisko”, trochę w prawo „u Hagrida”. Ron mówi, że to nie pat. To pole, z którego widać całą szachownicę.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ron": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "mum",
+     "title": "Przyjedź i zobacz",
+     "text": "Po feriach Ron nie chce zdradzić, co tam było napisane. Ma tylko czerwone uszy i nowy sweter, z największą literą w historii. „Dobre słowo”, mówi wreszcie, kiedy gasicie światło. „Bardzo długie. Mama dokleiła kawałek tarczy”.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "ron": {
+        "trust": 3
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-found",
+   "title": "Rzeczy, które się znajdują",
+   "size": "short",
+   "giver": "luna",
+   "summary": "Luna prowadzi listę rzeczy, które w tym roku same się znalazły. Przybywa ich codziennie.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 7
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "lake",
+     "title": "Lista znalezionych",
+     "text": "Na brzegu, w rzędzie, leżą: srebrna łyżka, but, klucz, drewniany konik i trzy guziki. „Jezioro oddaje”, mówi Luna i zapisuje. „Zaczęło wiosną. Myślę, że ktoś na środku otworzył okno i zrobił się przeciąg”. Ma mokre rękawy i bardzo długą listę. Ostatnia pozycja brzmi: „Coś małego, jeszcze nie wiem co”. Woda przysuwa się do jej stóp, zostawia grzebień i odchodzi na palcach.",
+     "variants": [
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "ch10",
+           "ending": "name"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch10",
+           "ending": "own"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch10",
+           "ending": "stitch"
+          }
+         }
+        ]
+       },
+       "text": "Odkąd na środku jeziora widać wysepkę, i to także po śniadaniu, woda oddaje rzeczy. Na brzegu leżą w rzędzie: srebrna łyżka, but, klucz, drewniany konik. „Wszystkie były wypalone razem z nią”, wyjaśnia Luna i dopisuje grzebień. „Kiedy ktoś wraca, to jego drobiazgi też”. Z wysepki macha do Was ktoś w trzech swetrach. Luna macha z powrotem, mokrym rękawem."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Pomóż jej wysuszyć wszystko na słońcu",
+       "desc": "Rzeczy też marzną",
+       "result": "Układacie je na kocu od najmniejszej do największej. Konik ma nadgryzione ucho. „Ktoś go bardzo kochał”, stwierdza Luna. „Albo ząbkował”. Łyżka, kiedy schnie, cicho dzwoni. Wygląda na to, że z ulgi.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "luna": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Szukaj, do kogo należą",
+       "desc": "Klucz do czegoś pasuje",
+       "result": "Klucz pasuje do hangaru, but do szkieletu w klasie Lupina, a guziki do płaszcza Hagrida, który szukał ich od trzydziestu lat. „Widzisz?”, mówi Luna. „One nie były zgubione. Tylko się spóźniały”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "lake",
+     "title": "Coś małego",
+     "text": "Pod wieczór woda przynosi ostatnią rzecz. Jest naprawdę mała: zaśniedziały dzwoneczek, taki, jaki przyszywa się dziecku do czapki, żeby było je słychać. Luna trzyma go na otwartej dłoni. Nie dzwoni. „W środku jest muł”, mówi. „Albo ktoś mu kiedyś kazał być cicho”. Patrzy na Ciebie swoimi wielkimi, spokojnymi oczami. „To jest pozycja sto. Na setną trzeba uważać”.",
+     "choices": [
+      {
+       "title": "Wyczyśćcie go i zadzwońcie",
+       "desc": "Tyle lat był cicho",
+       "result": "Trwa to do zmierzchu, źdźbłem trawy i cierpliwością. Pierwszy dźwięk jest tak czysty, że żaby milkną. Z drugiej strony jeziora odpowiada mu drugi, taki sam. Luna nie jest zdziwiona. „Dzwoneczki szyje się parami”, mówi.",
+       "next": "end:ring",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Oddajcie go wodzie",
+       "desc": "Może jeszcze nie skończył podróży",
+       "result": "Luna kładzie dzwoneczek na papierowej łódce, jednej z tych Hermiony. Łódka odpływa na środek, gdzie nikt jej nie dogoni. „Niektóre rzeczy lubią być w drodze”, mówi Luna. Dopisuje: „100. Znalezione. Puszczone”.",
+       "next": "end:back",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "luna": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "ring",
+     "title": "Pozycja sto",
+     "text": "Luna nosi dzwoneczek przyszyty do czapki i wszyscy wiedzą, kiedy nadchodzi. Goyle mówi, że to najmilszy dźwięk w zamku. Drugi dzwoneczek odzywa się czasem w bezwietrzne wieczory. Nikt nie sprawdza skąd. Wystarczy, że odpowiada.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "luna": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "back",
+     "title": "Znalezione, puszczone",
+     "text": "Na wystawie rzeczy znalezionych, w korytarzu na parterze, setne miejsce jest puste i ma tabliczkę: „W podróży”. Zatrzymuje się przy nim najwięcej osób. Luna uważa, że to bardzo uczciwy eksponat.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "luna": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

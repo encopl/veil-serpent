@@ -1,0 +1,1103 @@
+{
+ "package": 36,
+ "quests": [
+  {
+   "id": "y5-way-duelist",
+   "title": "Czterdzieści lat bez porażki",
+   "size": "medium",
+   "giver": "marrin",
+   "summary": "Do zamku przyjeżdża mistrz, który nie przegrał od czterdziestu lat. Prosi o jeden, ostatni pojedynek.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 5,
+    "way": [
+     "duelist"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Mistrz z białą laską",
+     "text": "Flitwick poprawia kołnierz, co robi tylko przed czymś ważnym. Obok stoi wysoki staruszek z białą laską. „Ambrose Quill-Hart”, przedstawia go Flitwick. „Ograł mnie raz. Ja jego nigdy”. Staruszek kłania się o jakieś pół metra obok Ciebie. „Czterdzieści lat bez porażki”, mówi do pustego miejsca. „Chcę jeszcze jednej walki. Podobno mam ją z kim stoczyć”.",
+     "choices": [
+      {
+       "title": "Przyjmij i zapytaj, ile widzi",
+       "desc": "Uczciwie, zanim padnie data",
+       "result": "„Światło i ciemność”, odpowiada bez wahania. „I to, co mi ludzie mówią. Najczęściej mówią, że świetnie wyglądam”. Uśmiecha się w Twoją stronę, tym razem celnie. „Pierwsza osoba, która zapytała. Od razu Cię lubię. To nie pomoże Ci w sobotę”.",
+       "next": "s2-ask",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Przyjmij i nic nie mów",
+       "desc": "Flitwick kręci głową, bardzo lekko",
+       "result": "Ustalacie sobotę, południe, dziedziniec. Staruszek wychodzi, licząc pod nosem kroki. Flitwick zamyka drzwi i opiera się o nie plecami. „Widział jeszcze latem”, mówi cicho. „Teraz nie widzi. Nikt mu nie powiedział, że wiemy. Ja też nie”.",
+       "next": "s2-know",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-ask",
+     "location": "library",
+     "title": "Kroniki pojedynków",
+     "text": "Mistrz siedzi w czytelni i prosi, żeby czytać mu na głos jego własne walki. Każda kończy się tak samo: „Zwyciężył A. Q.-H.” Przy ostatnich dziesięciu przestaje się uśmiechać. „Ten potknął się o własny płaszcz”, mówi. „Tamten kichnął. Na mistrzostwach. Ludzie nie kichają na mistrzostwach”. Odwraca do Ciebie twarz. „Od ilu lat mi to robią?”",
+     "choices": [
+      {
+       "title": "„Od ośmiu”",
+       "desc": "Tyle wynika z kroniki",
+       "result": "Liczy na palcach i kończy na ósmym. „Osiem lat”, mówi. „To trzydzieści dwie osoby, którym byłem winien prawdziwą walkę”. Zamyka księgę ręką, delikatnie, jak drzwi pokoju, w którym ktoś śpi. „W sobotę proszę mi niczego nie podarować. Chyba że będzie to dobry prezent”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "„A chce Pan to wiedzieć?”",
+       "desc": "Pytanie też jest odpowiedzią",
+       "result": "Długo milczy. „Kiedyś dałbym za takie pytanie punkt karny”, mówi. „Za unik”. Potem kiwa głową. „To był piękny unik. Nie wiem, czy chcę. Zapytaj mnie w sobotę, w trzeciej turze. Wtedy zawsze wiem, czego chcę”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-know",
+     "location": "court",
+     "title": "Próba bez świadków",
+     "text": "W czwartek spotykasz go na pustym dziedzińcu. Ćwiczy sam. Zaklęcia ma czyste jak dzwonek i wszystkie lecą o łokieć w lewo od tarczy. „Trafiam?”, pyta, słysząc Twoje kroki. Tarcza stoi nietknięta. Za murem ktoś z młodszych wstrzymuje oddech. Od odpowiedzi zależy nie tylko czwartek.",
+     "choices": [
+      {
+       "title": "„O łokieć w lewo”",
+       "desc": "Jak przeciwnik przeciwnikowi",
+       "result": "Poprawia stopę, nie rękę. Następne zaklęcie trafia w sam środek i tarcza dzwoni na cały dziedziniec. „Od lat nikt mnie nie poprawił”, mówi. „Myślałem, że to dlatego, że nie ma czego”. Prosi, żeby mówić mu dalej. Zostajecie do zmroku.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Przesuń tarczę o łokieć",
+       "desc": "Bezszelestnie",
+       "result": "Tarcza dzwoni. Twarz mistrza rozjaśnia się tak, że przez chwilę ma czterdzieści lat mniej. Rzuca jeszcze dwa razy i dwa razy trafia. „Dziękuję”, mówi, zbierając laskę. W progu dodaje: „Kamień zgrzytnął. Następnym razem proszę podnieść, a nie ciągnąć”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "court",
+     "title": "Trzecia tura",
+     "text": "Sobota, południe. Na murach siedzi pół szkoły. Po dwóch turach wiadomo już wszystko: on walczy ze słuchu i jest wspaniały, a Ty widzisz lukę, w której zmieściłby się hipogryf. Mistrz opuszcza różdżkę o centymetr. „No i?”, pyta tak cicho, że tylko Ty słyszysz. „Czego chcemy?” Flitwick na krześle przestaje oddychać.",
+     "choices": [
+      {
+       "title": "Traf w lukę",
+       "desc": "To była prośba o prawdziwą walkę",
+       "result": "Różdżka wypada mu z dłoni i toczy się pod nogi Flitwicka. Nikt nie klaszcze. Mistrz stoi z pustą ręką, a potem zaczyna się śmiać, głośno, z całego brzucha. „Czterdzieści lat!”, woła. „I nareszcie ktoś przyszedł!”",
+       "next": "end:won",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Potknij się. Z wielką klasą",
+       "desc": "Ten jeden raz, jako prezent",
+       "result": "Padasz tak, jak pada się w operze. Mury wiwatują. Mistrz pochyla się i podaje Ci rękę, dokładnie tam, gdzie leży Twoja. „Płaszcz?”, pyta szeptem. „Kichnięcie”, odpowiadasz. „Oryginalne”, mówi. „Przyjmuję. Dziękuję”.",
+       "next": "end:lost",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Opuść różdżkę i ukłoń się",
+       "desc": "Niech ta walka nie ma wyniku",
+       "result": "Kłaniasz się w środku tury. Zapada cisza, a potem on, słysząc szelest Twojej szaty, kłania się także. Stoicie zgięci naprzeciwko siebie tak długo, że Flitwick zaczyna płakać. „Remis?”, pyta ktoś z murów. „Nie”, odpowiada mistrz. „Koniec”.",
+       "next": "end:bow",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "sacrifice": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "won",
+     "title": "Jeden do czterdziestu lat",
+     "text": "W kronice pojawia się pierwszy inny wpis od czterdziestu lat. Mistrz prosi, żeby mu go czytać dwa razy. Przysyła Ci potem list, podyktowany: „Przegrałem naprawdę. Od tamtej soboty świetnie śpię”.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "lost",
+     "title": "Bardzo dobry prezent",
+     "text": "Mistrz wyjeżdża niepokonany. Do Flitwicka mówi na schodach: „Wiem. I niech tak zostanie”. W Twoim kufrze znajdujesz potem rękawiczkę pojedynkową z karteczką: „Dla osoby, która umie przegrać lepiej, niż ja wygrywałem”.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "bow",
+     "title": "Ukłon bez wyniku",
+     "text": "Pod datą w kronice nie ma nazwiska zwycięzcy, tylko kreska i dopisek Flitwicka: „Obie strony wstały”. Od tej wiosny młodsi kończą tak pojedynki, kiedy im szkoda przerywać. Nazywają to „ambrozją”.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-way-defender",
+   "title": "Ktoś, kto chodzi do Lasu",
+   "size": "medium",
+   "giver": "hagrid",
+   "summary": "Czwartoklasista co piątek idzie sam na skraj Lasu. Nie chce towarzystwa. Hagrid boi się go zapytać dlaczego.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 4,
+    "way": [
+     "defender"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "forest",
+     "title": "Piątkowe ślady",
+     "text": "Hagrid pokazuje Ci odciski butów w śniegu. Małe, równe, w jedną stronę i z powrotem. „Ivo Grey, czwarty rok”, mówi. „Co piątek. O zmierzchu, kiedy nic dobrego nie wychodzi. Kazałem mu brać kogoś ze sobą. Powiedział: »Dziękuję, nie«. Bardzo grzecznie”. Hagrid skubie brodę. „To »nie« było całe. Nie dało się go obejść”.",
+     "choices": [
+      {
+       "title": "Idź za nim w bezpiecznej odległości",
+       "desc": "Nie musi o tym wiedzieć",
+       "result": "Idziesz sto kroków z tyłu, od drzewa do drzewa. Ivo staje na polanie, wyjmuje z torby surowe mięso i podaje je powietrzu. Powietrze bierze. Chłopak mówi coś cicho, opiera czoło o nic i stoi tak długo. Potem mówi głośniej: „Pod Tobą skrzypi”.",
+       "next": "s2-follow",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj Ivo wprost",
+       "desc": "Przy kolacji, bez Lasu za plecami",
+       "result": "Kładzie widelec równo obok talerza. „Nie robię nic złego”, mówi. „Nie robię też nic niebezpiecznego. I nie chcę, żeby ktoś tam stał i miał minę”. „Jaką minę?” Pokazuje. To dokładnie ta mina, którą masz właśnie na twarzy.",
+       "next": "s2-asked",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-follow",
+     "location": "forest",
+     "title": "Coś, czego nie widać",
+     "text": "„To testrale”, mówi Ivo, nie odwracając się. „Widzę je od lata. Od babci”. Głaszcze powietrze. „Ludzie, jak się dowiedzą, od razu robią się ostrożni. Mówią do mnie wolniej. A one nie. One po prostu jedzą”. W głębi Lasu trzaska gałąź i to nie jest testral. Ivo też to słyszy i udaje, że nie.",
+     "choices": [
+      {
+       "title": "Stań między nim a trzaskiem",
+       "desc": "Bez słowa komentarza",
+       "result": "Różdżkę trzymasz nisko, żeby nie patrzył na nią, tylko na polanę. Trzask oddala się. „Nie prosiłem”, mówi Ivo. „Wiem”. „Następnym razem też stanę się nieznośny”. „Wiem”. Podaje Ci kawałek mięsa. Wyciągasz rękę w pustkę i coś bardzo delikatnie go zabiera.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, jak wygląda ten najbliższy",
+       "desc": "Ty go nie widzisz, on tak",
+       "result": "„Ma białe oko, a drugie takie jak wszystkie”, zaczyna Ivo ostrożnie. Potem mówi szybciej: że ten z tyłu jest obrażalski, a źrebię kicha. Robi się ciemno. Opisuje Ci osiem zwierząt i jedną babcię, i nie zauważa, w którym miejscu przeszedł z jednego na drugie.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-asked",
+     "location": "greenhouse",
+     "title": "Mina, której nie chce",
+     "text": "W czwartek znajduje Cię sam, między doniczkami. „Hagrid Cię prosił”, stwierdza. „On się martwi za głośno”. Wyrywa chwast, który nie jest chwastem, i wsadza go z powrotem. „Widzę testrale. To wszystko. Jak ktoś ze mną pójdzie, to nie będzie patrzył na nie, bo nie może. Będzie patrzył na mnie. Rozumiesz?”",
+     "choices": [
+      {
+       "title": "„Rozumiem. A gdyby patrzeć w Las?”",
+       "desc": "Plecami do niego",
+       "result": "Myśli tak długo, że zdążasz przesadzić dwie bratki. „W Las to można”, przyznaje. „Las jest wspólny”. Umawiacie się co do szczegółów jak poważni ludzie: dziesięć kroków odległości, zero pytań, własne rękawiczki.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Rozumiem. I nadal się boję o Ciebie”",
+       "desc": "Nie udawaj, że tak nie jest",
+       "result": "„To Twój strach”, mówi Ivo. „Nie mój”. Ma czternaście lat i całkowitą rację, i niczego to nie ułatwia. Przy drzwiach zatrzymuje się. „Babcia też tak mówiła”, dodaje. „A potem i tak dawała mi latarkę”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "forest",
+     "title": "Zmierzch",
+     "text": "Piątek. Na śniegu nowe ślady: Ivo, a obok niego coś, co ma pazury i szło w tę samą stronę, godzinę później. Hagrid stoi na skraju z latarnią i patrzy na Ciebie, bo umówiliście się, że zdecydujesz Ty. Z polany słychać spokojny, chłopięcy głos, który komuś coś opowiada. Jeszcze nikt mu nie przerwał.",
+     "choices": [
+      {
+       "title": "Daj mu gwizdek i zostaw go w spokoju",
+       "desc": "Pójdzie sam. Ale będzie miał jak wołać",
+       "result": "Ivo ogląda gwizdek ze wszystkich stron. „I przyjdziesz tylko, jak zagwiżdżę?” „Tylko”. „Nawet jak będziesz się bać?” „Zwłaszcza”. Wiesza go na szyi pod szalikiem. Stoisz z Hagridem na skraju i robicie razem najtrudniejszą rzecz na świecie, czyli nic.",
+       "next": "end:whistle",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Idź z nim, dziesięć kroków obok",
+       "desc": "Twarzą do Lasu",
+       "result": "Nie wita się, ale robi miejsce na ścieżce. Przez godzinę patrzysz w drzewa, a za plecami masz szept, chrupanie i raz śmiech. To z pazurami podchodzi, widzi Ciebie i zmienia plany. Ivo nigdy się o nim nie dowie. Postanawiasz, że tak będzie dobrze.",
+       "next": "end:beside",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        }
+       }
+      },
+      {
+       "title": "Zabroń mu. Nawet jeśli się obrazi",
+       "desc": "Te pazury były prawdziwe",
+       "result": "Pokazujesz mu ślad. Blednie, a potem robi się cały grzeczny, od butów po czubek głowy, i to jest gorsze niż krzyk. „Dobrze”, mówi. Do marca nie rozmawiacie. W marcu na Twoim talerzu leży kartka: „Były prawdziwe. Sprawdziłem. Nadal jestem zły”.",
+       "next": "end:forbid",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "whistle",
+     "title": "Gwizdek pod szalikiem",
+     "text": "Zagwizdał raz, w kwietniu, i cały zamek widział, jak biegniesz przez błonia w jednym bucie. Źrebię kichało na niego i chciał, żeby ktoś to usłyszał. Hagrid twierdzi, że to był najlepszy fałszywy alarm w historii.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "beside",
+     "title": "Dziesięć kroków",
+     "text": "Do końca zimy śnieg na skraju ma trzy rzędy śladów: chłopca, Twoje i takie, których nikt oprócz niego nie widzi, skąd się biorą. W czerwcu Ivo mówi: „Możesz podejść na osiem”. To jest awans.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "forbid",
+     "title": "Zły, ale cały",
+     "text": "Hagrid przyprowadza testrale bliżej, na polanę przy chacie, w południe. Ivo przychodzi i na Ciebie nie patrzy. Dopiero w ostatnim tygodniu roku staje obok. „Babcia też mi raz zabroniła”, mówi. „Byłem zły do Wielkanocy”.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-way-healer",
+   "title": "Pacjent, którego nikt nie lubi",
+   "size": "medium",
+   "giver": "pomfrey",
+   "summary": "W skrzydle szpitalnym leży dawny dozorca. Połowa grona ma po nim blizny. Pani Pomfrey prosi, żeby ktoś go opatrywał.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 4,
+    "way": [
+     "healer"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Dyżur bez chętnych",
+     "text": "Pani Pomfrey ma grafik dyżurów i przy jednym łóżku same puste kratki. „Barnaba Crail”, mówi. „Dozorca sprzed Filcha. Osiemdziesiąt cztery lata, płuca do niczego. Nie ma gdzie leżeć, więc leży u mnie”. Zniża głos. „Miał taką trzcinę. Pomona ma po niej ślad na dłoni, a mnie wtedy kazano tylko podawać wodę. Nie zmuszę nikogo. Pytam”.",
+     "choices": [
+      {
+       "title": "Weź dyżur",
+       "desc": "Pacjent to pacjent",
+       "result": "Wpisuje Twoje nazwisko powoli, jakby dawała Ci czas na ucieczkę. Crail leży twarzą do ściany. „Zimne ręce”, mówi, kiedy zmieniasz mu okład. Po chwili: „Tamta przed Tobą miała cieplejsze”. Przed Tobą nie było nikogo. To pani Pomfrey przychodziła w nocy.",
+       "next": "s2-bed",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Najpierw zapytaj profesor Sprout",
+       "desc": "Jej dłoń, jej zdanie",
+       "result": "Sprout zdejmuje rękawicę i pokazuje. Blizna jest cienka i biegnie w poprzek linii życia. „Za rozsypaną ziemię”, mówi. „Miałam dwanaście lat”. Zakłada rękawicę z powrotem. „Dobrze, że pytasz. Nie wiem, co Ci powiedzieć. Chodź, posiedzimy chwilę przy czymś, co rośnie”.",
+       "next": "s2-sprout",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-bed",
+     "location": "hall",
+     "title": "Łóżko pod oknem",
+     "text": "Czwarty dyżur. Crail kaszle, a kiedy przestaje, patrzy na Twoje dłonie. „W moich czasach takie ręce by sobie nie poradziły”, mówi. „Za miękkie”. Potem widzi, że składasz jego koc na trzy, tak jak lubi, i milknie. „Oni wszyscy pamiętają”, mówi do okna. „Ja też pamiętam. Myśleli, że nie pamiętam. Każdego po imieniu”.",
+     "choices": [
+      {
+       "title": "„To proszę powiedzieć imiona”",
+       "desc": "Zapisz je, jedno po drugim",
+       "result": "Zaczyna od „Pomona, ziemia”. Przy dwudziestym imieniu głos mu się łamie, przy trzydziestym prosi o wodę, a przy czterdziestym pierwszym mówi: „Poppy. Za to, że płakała nad innymi”. W drzwiach stoi pani Pomfrey z tacą. Taca brzęczy. Nikt nic nie mówi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zmień okład i nic nie mów",
+       "desc": "Nie jesteś od rozgrzeszania",
+       "result": "Robisz to, co umiesz: woda, płótno, poduszka wyżej. On czeka, aż coś powiesz, dobrego albo złego. Nie mówisz. „Wolałbym, żeby ktoś krzyczał”, odzywa się w końcu. „Wiem”, odpowiadasz i poprawiasz mu poduszkę jeszcze raz.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-sprout",
+     "location": "greenhouse",
+     "title": "Sadzonka z krzywą łodygą",
+     "text": "Sprout podaje Ci roślinę, którą ktoś kiedyś nadepnął. Rośnie krzywo i kwitnie. „Ludzie mówią, że to piękne”, mówi. „Ja uważam, że ładniejsza byłaby prosta, gdyby ktoś patrzył pod nogi”. Podlewa ją. „Nie musisz go lubić. I nie musisz mi go tłumaczyć. Powiedz mi tylko, po co chcesz tam iść”.",
+     "choices": [
+      {
+       "title": "„Bo jeśli wybiorę ja, to będę jak on”",
+       "desc": "On też decydował, kto zasługuje",
+       "result": "Sprout odstawia konewkę. Przez dłuższą chwilę patrzy na swoją rękawicę. „No”, mówi. „To jest coś, czego nie umiałam ułożyć w zdanie przez czterdzieści lat”. Daje Ci słoiczek maści. „Na odleżyny. Nie mów mu, od kogo. Albo powiedz. Zdecyduj na miejscu”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "„Żeby pani Pomfrey mogła się wyspać”",
+       "desc": "Nie dla niego. Dla niej",
+       "result": "„O”, mówi Sprout i pierwszy raz się uśmiecha. „To ja też mam powód”. Od tego dnia na parapecie w skrzydle szpitalnym stoi krzywa roślina, a w grafiku pojawiają się trzy kolejne nazwiska. Przy żadnym nie napisano, że to dla Craila.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Prośba o szóstej rano",
+     "text": "Szósta rano, śnieg za oknem. Crail siedzi na łóżku i trzyma coś zawiniętego w papier. Wiesz co, bo jest długie i cienkie. „Przywiozłem ją”, mówi. „Nie wiem po co. Chciałbym, żeby tu przyszli. Ci, co są jeszcze w zamku. Nie umiem ich poprosić”. Kaszel zabiera mu resztę zdania. Czasu jest mniej, niż wszyscy udają.",
+     "choices": [
+      {
+       "title": "Zaproś ich. Kto zechce, ten przyjdzie",
+       "desc": "I leczyć dalej, bez względu na to",
+       "result": "Przychodzi troje. Sprout staje w progu i dalej nie wchodzi. Crail mówi każdemu imię i powód, po czym łamie trzcinę na kolanie, za trzecim razem, bo nie ma siły. Nikt nie mówi „wybaczam”. Sprout mówi: „Słyszałam”. Potem wraca do szklarni.",
+       "next": "end:names",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś, żeby napisał listy",
+       "desc": "Nie muszą na niego patrzeć, żeby przeczytać",
+       "result": "Dyktuje Ci siedem, a przy ósmym zasypia. Roznosisz je sowami, z dopiskiem od siebie: „Można nie otwierać”. Trzy wracają zamknięte. Kładziesz je na nocnym stoliku i mówisz mu o nich prawdę. „Słusznie”, mówi Crail. „Tak bym zrobił na ich miejscu”.",
+       "next": "end:letters",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Powiedz mu, że to on powinien iść",
+       "desc": "Podasz mu ramię, ale nie głos",
+       "result": "Droga do szklarni zajmuje pół godziny. Na progu Crail zdejmuje czapkę. „Panno Pomono”, mówi, „rozsypała pani ziemię. To nic takiego. Trzeba było po prostu zamieść”. Sprout bardzo długo trzyma w ręku konewkę. „Trzeba było”, mówi. Podaje mu krzesło.",
+       "next": "end:walk",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "names",
+     "title": "Czterdzieści jeden imion",
+     "text": "Kartka z imionami zostaje w szufladzie pani Pomfrey, obok złamanej trzciny. „Żeby nikt nie wymyślił, że tego nie było”, wyjaśnia. Crail wyjeżdża do siostrzenicy w kwietniu. Prosi, żeby zapamiętać mu ciepłe ręce.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "letters",
+     "title": "Można nie otwierać",
+     "text": "W maju jedna z trzech zamkniętych kopert znika ze stolika. Nikt nie wie, kto ją wziął. Na jej miejscu leży sadzonka z krzywą łodygą. Crail podlewa ją codziennie i ani razu nie pyta, od kogo.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "walk",
+     "title": "Pół godziny pod górę",
+     "text": "Nie zostali przyjaciółmi. Ale do wyjazdu Crail siedzi co środę na krześle przy szklarni, zamiata ziemię, którą inni rozsypali, i mówi pierwszoklasistom: „Nic się nie stało”. Ćwiczy to zdanie na głos, kiedy nikogo nie ma.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-way-transmuter",
+   "title": "Skrzypce w dwudziestu kawałkach",
+   "size": "medium",
+   "giver": "wray",
+   "summary": "McGonagall znajduje w koszu rozbite skrzypce. Ktoś prosi o naprawę. Ktoś inny bardzo starał się je zniszczyć.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "way": [
+     "transmuter"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Dwadzieścia kawałków",
+     "text": "Na biurku leżą kawałki ułożone według wielkości. „Skrzypce panny Toke, trzeci rok”, mówi McGonagall. „Przyjechały z Wiednia. Ojciec panny Toke przyjeżdża w sobotę na jej koncert i pisze, że słyszał o wypadku”. Dotyka jednego kawałka. „Proszę spojrzeć na krawędzie. Mało kto w tej szkole czyta z nich tak dobrze. Dlatego proszę”.",
+     "choices": [
+      {
+       "title": "Przeczytaj krawędzie",
+       "desc": "Drewno pamięta, kto i jak",
+       "result": "To nie był upadek. Upadek ma jeden środek, a tutaj są trzy uderzenia, coraz słabsze, jakby komuś kończyła się złość i zaczynało coś innego. Na ostatnim odłamku jest ślad po łzie, sól w lakierze. McGonagall widzi po Twojej twarzy, że już wiesz. „Tak myślałam”, mówi.",
+       "next": "s2-iris",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zacznij składać",
+       "desc": "Do soboty zostały trzy dni",
+       "result": "Kawałki wchodzą na miejsca chętnie, za chętnie. Przy ostatnim skrzypce stoją jak nowe, a kiedy trącasz strunę, wydają dźwięk, który brzmi jak zatrzaśnięte drzwi. Próbujesz jeszcze raz. To samo. Rzecz jest cała i wcale nie chce grać.",
+       "next": "s2-mute",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-iris",
+     "location": "lake",
+     "title": "Iris Toke",
+     "text": "Trzecioklasistka siedzi na pomoście i moczy w wodzie palce lewej ręki. Na opuszkach ma odciski, twarde jak monety. „Sześć godzin dziennie od czwartego roku życia”, mówi, zanim zapytasz. „Tata mówi, że mam dar. Dar to jest coś, co można oddać, prawda?” Patrzy na Ciebie. „Naprawisz je. Wszyscy mówią, że Ty wszystko naprawiasz”.",
+     "choices": [
+      {
+       "title": "„Tylko jeśli mnie o to poprosisz”",
+       "desc": "Nie ojciec. Nie McGonagall",
+       "result": "Iris wyjmuje palce z wody. „Nikt mnie nigdy nie pytał, czy”, mówi powoli. „Zawsze: kiedy”. Liczy odciski. „Mogę odpowiedzieć w sobotę?” Możesz jej to obiecać i obiecujesz. Pierwszy raz widzisz, żeby ktoś tak ucieszył się z odłożenia odpowiedzi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "„A co te palce lubią robić?”",
+       "desc": "Jeśli nie sześć godzin dziennie",
+       "result": "Myśli długo. „Lepić”, mówi. „Z gliny. Coś, co nie wydaje dźwięku”. Potem: „Grać też. Ale wieczorem. Dla nikogo”. Lepicie z przybrzeżnego błota bardzo brzydką kaczkę. Iris ogląda ją ze wszystkich stron i jest wyraźnie dumna.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-mute",
+     "location": "dorm",
+     "title": "Skrzypce, które milczą",
+     "text": "Drugi wieczór. Skrzypce leżą na Twoim łóżku, piękne i obrażone. W drzwiach staje dziewczynka w szlafroku. „To ja je rozbiłam”, mówi Iris Toke jednym tchem. „Trzy razy. Musiałam aż trzy, bo są bardzo dobrze zrobione”. Patrzy na instrument i robi krok w tył. „Czemu one są całe?” W jej głosie nie ma ani odrobiny radości.",
+     "choices": [
+      {
+       "title": "Przeproś. Trzeba było zapytać",
+       "desc": "Naprawiać też można za wcześnie",
+       "result": "„Przepraszam”, mówisz. Iris otwiera usta. Nikt dorosły ani prawie dorosły jeszcze jej za skrzypce nie przepraszał. Siada na brzegu łóżka. Skrzypce, ledwo Wasze głosy cichną, wydają z siebie jedno krótkie „pling”, jakby też chciały coś wyjaśnić.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, co one jej zrobiły",
+       "desc": "Może da się naprawić to drugie",
+       "result": "„Nic”, mówi. „One nic. To te sześć godzin”. Opowiada o metronomie, o zasłoniętych oknach i o tym, że raz, w sierpniu, przez okno było słychać inne dzieci. Mówi to skrzypcom, nie Tobie. Instrument słucha. Drewno trochę ciemnieje.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Sobota, przed koncertem",
+     "text": "W Wielkiej Sali stoją krzesła. Pan Toke jest uprzejmy, wysoki i ma w kieszeni metronom. „Słyszałem, że ktoś w tej szkole potrafi cofnąć każdą szkodę”, mówi i podaje Ci rękę. Iris stoi obok z rękami za plecami. Na stole leży futerał, zamknięty. Ona patrzy na futerał, on na zegarek. McGonagall patrzy na Ciebie.",
+     "choices": [
+      {
+       "title": "Oddaj futerał Iris, nie jemu",
+       "desc": "Niech ona zdecyduje, czy go otworzy",
+       "result": "Iris otwiera. Skrzypce są całe, ale rysy zostały, trzy, widoczne, złotą nitką. „To blizny”, mówi ojcu. „Moje i ich”. Gra jedną melodię, krótką, bez metronomu, i chowa instrument. „To wszystko na dziś”, mówi. Sala nie wie, czy klaskać. Klaszcze.",
+       "next": "end:gold",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Pokaż mu kawałki. Nie naprawiaj",
+       "desc": "Tę szkodę trzeba obejrzeć",
+       "result": "Pan Toke patrzy na dwadzieścia kawałków. „Kto to zrobił?”, pyta. „Ja”, mówi Iris. Metronom w jego kieszeni tyka jeszcze przez chwilę, a potem ktoś, chyba on sam, naciska go palcem. „Aż tak?”, pyta zupełnie innym głosem. „Aż tak”.",
+       "next": "end:pieces",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zrób z kawałków coś, co ona wybierze",
+       "desc": "To nadal jest jej drewno",
+       "result": "Iris szepcze Ci do ucha. Drewno wzdycha, skręca się i na stole stoi dwadzieścia małych, bardzo brzydkich kaczek. Najmniejsza kwacze czystym dźwiękiem A. Pan Toke bierze ją do ręki. „Stroi”, mówi bezradnie. I nagle, ku zaskoczeniu wszystkich, a najbardziej własnemu, parska śmiechem.",
+       "next": "end:ducks",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "gold",
+     "title": "Trzy złote rysy",
+     "text": "Iris gra teraz we wtorki, wieczorem, w pustej klasie, dla nikogo. Drzwi są uchylone. Pod drzwiami stoją zwykle cztery osoby, które akurat zawiązują buty. Złote rysy błyszczą, kiedy bierze wysokie nuty.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "pieces",
+     "title": "Aż tak",
+     "text": "Pan Toke zabiera kawałki do domu i nie oddaje ich do naprawy. Kładzie je na biurku. W maju przysyła córce list bez ani jednego pytania o ćwiczenia i paczkę gliny. Iris pokazuje Ci tylko glinę. List nosi przy sobie.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "ducks",
+     "title": "Kaczki w tonacji A",
+     "text": "Kaczki stoją na parapecie sali transfiguracji i kwaczą po kolei, kiedy McGonagall podnosi głos. Chór szkolny używa najmniejszej jako kamertonu. Po latach Iris zapyta, czy umiesz je złożyć z powrotem. Umiesz. Nie każe Ci.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-way-scholar",
+   "title": "Fałszywy testament",
+   "size": "medium",
+   "giver": "hermione",
+   "summary": "Stypendium, które utrzymuje w szkole jedenaście osób, opiera się na jednym dokumencie. Hermiona prosi, żeby go sprawdzić.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 4,
+    "way": [
+     "scholar"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Podpis, który się nie zgadza",
+     "text": "Hermiona zamyka za Tobą drzwi czytelni i sprawdza, czy są zamknięte. „Fundusz Prewetta”, mówi szeptem. „Płaci za jedenaście osób. Pisałam o nim pracę. Miała być nudna”. Kładzie przed Tobą testament sprzed sześćdziesięciu lat i list tego samego człowieka. „Powiedz, że się mylę”, prosi. „Bardzo proszę, powiedz, że się mylę”.",
+     "choices": [
+      {
+       "title": "Porównaj pismo",
+       "desc": "Litera po literze, bez pośpiechu",
+       "result": "„P” ma w testamencie ogonek, którego Prewett nigdy nie robił. Atrament jest o dwa lata młodszy od daty. Na marginesie widać ślad po podpórce, jakiej używa się w bibliotekach. „Nie mylisz się”, mówisz. Hermiona siada na podłodze. Nigdy przedtem nie siadała na podłodze w czytelni.",
+       "next": "s2-hand",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Najpierw zapytaj, kto na tym traci",
+       "desc": "Zanim coś zostanie prawdą na głos",
+       "result": "Hermiona ma już listę. Oczywiście, że ma. Jedenaście nazwisk, przy każdym rok i jedno zdanie. „Mama szyje w domu”. „Ojciec nie wrócił”. „Śpi w bibliotece na wakacjach”. Czytacie w milczeniu. Ostatnie nazwisko znasz bardzo dobrze. Pożycza od Ciebie pióra.",
+       "next": "s2-list",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-hand",
+     "location": "library",
+     "title": "Osoba od podpórki",
+     "text": "Ślad po podpórce prowadzi do dawnego bibliotekarza. Nazywał się Tobias Lunt i umarł dwadzieścia lat temu. W jego karcie pracy znajdujecie notatkę: „Prewett obiecał szkole fundusz. Przy świadku, przy mnie. Umarł w nocy, nie zdążył podpisać. Rodzina śmieje się z obietnicy. Ja nie”. Dalej jest już tylko data. Ta sama, co na testamencie.",
+     "choices": [
+      {
+       "title": "Poszukaj, czy obietnica naprawdę padła",
+       "desc": "Lunt mógł skłamać i tutaj",
+       "result": "Trzy wieczory później macie portiera z karczmy, który w pamiętniku narzeka na gościa: „pan P. przez cały wieczór gadał o biednych dzieciach i nie dawał zamknąć”. To nie dowód. To coś, co stoi obok dowodu i kiwa głową. Hermiona wpina kartkę do teczki.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "„Skłamał, żeby obietnica była prawdą”",
+       "desc": "I co z takim zdaniem zrobić?",
+       "result": "Hermiona powtarza to zdanie trzy razy, jak zaklęcie, które nie chce zadziałać. „Nie ma na to rubryki”, mówi w końcu. „Szukałam”. Dopisuje ołówkiem nową. Potem ją wymazuje. Potem dopisuje jeszcze raz, mniejszymi literami.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-list",
+     "location": "hall",
+     "title": "Jedenaście nazwisk",
+     "text": "Siadasz do kolacji i pierwszy raz widzisz ich wszystkich naraz. Są przy czterech stołach. Jeden podaje komuś chleb, drugi rysuje na serwetce, trzecia śmieje się z ustami pełnymi zupy. Żadne nie wie. Hermiona nie je. „Gdyby ktoś wiedział o mnie coś takiego”, mówi, „chciałabym, żeby mi powiedział. Chyba. Nie wiem. Przestań na mnie patrzeć”.",
+     "choices": [
+      {
+       "title": "Zapytaj jedną z tych osób, tak ogólnie",
+       "desc": "„Co by było, gdyby?”",
+       "result": "Pytasz osobę od piór, czy wolałaby znać złą prawdę. „Zależy”, mówi rozsądnie. „Czy ktoś by mi przy tym pomógł, czy tylko powiedział i poszedł?” Maczasz pióro w kałamarzu. Zostawiasz kleksa. Jest to najlepszy przypis, jaki udało Ci się znaleźć w całym roku.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Znajdź prawdziwego spadkobiercę",
+       "desc": "On też jest w tej historii",
+       "result": "Gideon Prewett, wnuk brata. Trzy domy, dwa procesy o cudze płoty i portret w gazecie, na którym liczy guziki. Hermiona ogląda wycinek. „Więc tu są dzieci, a tu guziki”, podsumowuje. „To nieuczciwe, że prawda stoi po stronie guzików”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "library",
+     "title": "Teczka",
+     "text": "Teczka leży na stole, związana sznurkiem. W piątek zbiera się Rada i zatwierdza fundusz na następny rok, jak co roku, jednym stuknięciem młotka. Hermiona trzyma jedną końcówkę sznurka, Ty drugą. „Jeśli to schowamy, będziemy jak Lunt”, mówi. „Jeśli ogłosimy, będziemy jak Gideon”. Za oknem ktoś z listy lepi bałwana w kapeluszu profesora.",
+     "choices": [
+      {
+       "title": "Ogłoś, ale dopiero z nowym funduszem",
+       "desc": "Tydzień na znalezienie pieniędzy",
+       "result": "Nie śpicie siedem nocy. Bliźniacy dają procent, Slughorn dwa nazwiska, Lucjusz Malfoy czek, bo nie znosi Prewettów. W piątek kładziecie na stole dwie teczki naraz. Rada czyta pierwszą i blednie, czyta drugą i podpisuje. Młotek stuka dwa razy.",
+       "next": "end:both",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zamknij teczkę na trzydzieści lat",
+       "desc": "Z datą, uzasadnieniem i dwoma podpisami",
+       "result": "Piszecie na okładce: „Prawda. Sprawdzona. Otworzyć, kiedy ostatnia z jedenastu osób skończy szkołę i jeszcze trochę”. Hermiona podpisuje się pełnym nazwiskiem. „Jeśli kiedyś ktoś uzna, że to źle”, mówi, „to niech wie, kogo pytać”. Ręka jej nie drży.",
+       "next": "end:sealed",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Jedź z teczką do Gideona Prewetta",
+       "desc": "Daj mu szansę, zanim dasz mu prawo",
+       "result": "Gideon liczy guziki przez całą rozmowę. Kładziesz przed nim jedenaście nazwisk zamiast żądań. „Mogę to wszystko odebrać?”, pyta. „Tak”. „I słyszę to od osoby, która przywiozła dowód. Po co?” „Bo Pański dziadek obiecał przy świadku”. Guziki przestają stukać.",
+       "next": "end:heir",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "both",
+     "title": "Dwie teczki",
+     "text": "Fundusz nazywa się teraz imieniem Tobiasa Lunta, „który skłamał raz i dobrze”. Nazwę wymyśliła Hermiona i broniła jej przed Radą czterdzieści minut. Osoba od piór pyta, kto to był. Opowiadasz jej całość, bez skrótów.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "sealed",
+     "title": "Otworzyć później",
+     "text": "Teczka stoi w archiwum między inwentarzem wiader a spisem kotów. Czasem przechodzisz obok. W czerwcu osoba od piór zdaje wszystko na Wybitny i ściska Cię bez powodu. Hermiona patrzy na to i pierwszy raz od zimy zjada cały obiad.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "heir",
+     "title": "Guziki",
+     "text": "List przychodzi po dwóch tygodniach. „Dziadek był nieznośny, ale słowny”, pisze Gideon Prewett. „Podpisuję to, czego nie zdążył”. W kopercie jest nowy, prawdziwy dokument i jeden guzik. Hermiona nosi go przy szacie.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "y5-way-dark",
+   "title": "Sen bez snów",
+   "size": "medium",
+   "giver": "rook",
+   "summary": "Drugoklasista śpi od czterech dni i nic mu się nie śni. Lupin rozpoznaje klątwę, ale nie umie jej zdjąć. Pyta kogoś, kto o klątwach czyta.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 4,
+    "way": [
+     "dark"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Czwarty dzień",
+     "text": "Lupin prowadzi Cię do łóżka w kącie. Leży w nim Milo Vance z drugiego roku, ciepły, spokojny i nieobecny. „Oddycha”, mówi Lupin. „Je przez sen, jeśli podać łyżkę. Tylko nic mu się nie śni. Zupełnie nic”. Podnosi na Ciebie oczy. „Znam tę klątwę z nazwy. Ty, zdaje się, znasz ją z treści. Nie pytam skąd. Pytam, czy pomożesz”.",
+     "choices": [
+      {
+       "title": "Obejrzyj nitkę klątwy",
+       "desc": "Każda ma początek i koniec",
+       "result": "Zamykasz oczy i szukasz jej tak, jak szuka się włosa na języku. Jest: cienka, szara, zawiązana na kokardkę. Kokardkę wiąże się dzieciom. Lupin widzi, że marszczysz czoło. „To nie jest robota kogoś dorosłego”, mówisz. „Ani kogoś, kto chciał źle”.",
+       "next": "s2-thread",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytaj, kto mógłby tego chcieć",
+       "desc": "Klątwy zwykle mają powód",
+       "result": "„Nikt”, mówi chłopiec z sąsiedniego łóżka. „Milo jest w porządku. Tylko krzyczał w nocy. Od listopada. Śniło mu się, że dom się pali, i budził nas, i przepraszał”. Milknie. „Na początku tygodnia przestał przepraszać. Myśleliśmy, że mu przeszło”.",
+       "next": "s2-room",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Sprawdź, czy to układ, a nie klątwa",
+       "desc": "Raz już był pierścionek z drobnym drukiem",
+       "result": "Znasz ten chłód. Ktoś tu nie rzucił czaru, tylko się na coś zgodził: spokój za sny. Szukasz podpisu drugiej strony i nie znajdujesz, bo go nie ma. Obie strony umowy mają to samo pismo, okrągłe, z drugiego roku. „Och”, mówisz. Lupin bardzo powoli siada.",
+       "need": {
+        "flagsAll": [
+         "w4-contract"
+        ]
+       },
+       "next": "s2-thread",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-thread",
+     "location": "library",
+     "title": "Rozdział dziewiąty",
+     "text": "W Dziale Ksiąg Zakazanych brakuje jednej książki. Leży pod poduszką Mila, założona łyżeczką. „Sen bez snów, dla tych, którzy mają już dość”. Na marginesie okrągłym pismem: „tylko na jedną noc!!!” Trzy wykrzykniki. Rzucił to na siebie sam. Niżej jest wzór na zdjęcie: szybki, brutalny i oddający wszystko z nawiązką temu, kto rzucił.",
+     "choices": [
+      {
+       "title": "Szukaj wolniejszego sposobu",
+       "desc": "Tamten wzór zwróci mu cztery noce naraz",
+       "result": "Spędzasz w książkach noc, dzień i kolejną noc. Rozwiązanie jest w przypisie, który ktoś przekreślił, bo uznał za sentymentalny: „Można też rozsupłać. Trwa długo. Ktoś musi trzymać drugi koniec”. Lupin czyta to i podwija rękawy.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Naucz się szybkiego wzoru. Na wszelki wypadek",
+       "desc": "Piąty dzień jest groźniejszy niż czwarty",
+       "result": "Wzór wchodzi Ci w palce łatwo, dużo łatwiej, niż powinien. Lupin patrzy na Twoje dłonie. „Dobrze Ci idzie”, mówi takim tonem, że wolisz, żeby się nie odzywał. W lustrze nad umywalką przez chwilę nie ma nic Twojego oprócz szlafroka.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "power": 2
+        },
+        "trace": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-room",
+     "location": "hall",
+     "title": "Czego nikt nie zapytał",
+     "text": "Siostra Mila jest w szóstej klasie i nic nie wiedziała. „Pisał, że śpi świetnie”, mówi. Trzyma jego list tak, jakby mógł się rozsypać. „Dom się naprawdę palił. W listopadzie. Nikomu nic się nie stało, tylko psu. Powiedzieliśmy mu, że nie ma o czym mówić”. Składa list. „To on zrobił sobie to sam, prawda?”",
+     "choices": [
+      {
+       "title": "„Tak. I chciał tylko się wyspać”",
+       "desc": "Nie zmiękczaj, ale nie strasz",
+       "result": "Płacze krótko i porządnie, jak ktoś, kto ma zaraz coś do zrobienia. „Co mam robić?”, pyta. „Mów do niego. O psie”. Siada przy łóżku i mówi do północy. Przy imieniu psa Milo pierwszy raz od czterech dni porusza ręką.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "„Jeszcze nie wiem”",
+       "desc": "Wiesz. Ale ona dziś nie musi",
+       "result": "Kiwa głową, wdzięczna za kłamstwo, które widać z daleka. Wieczorem przynosi obrożę z dzwoneczkiem i kładzie Milowi na kołdrze. Kiedy wychodzi, dzwoneczek odzywa się sam, jeden raz. Nitka klątwy drga razem z nim.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2,
+         "honesty": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dorm",
+     "title": "Piąta noc",
+     "text": "Piąta noc i oddech Mila robi się płytszy. Szybki wzór znasz już na pamięć, chociaż nikt Cię o to nie prosił. Wolny wymaga kogoś, kto do rana potrzyma drugi koniec i zobaczy wszystko, co tamten odłożył. Lupin stoi w drzwiach i nie wchodzi. „To Twoja wiedza”, mówi. „Powiedz, do czego jej użyjemy”.",
+     "choices": [
+      {
+       "title": "Potrzymaj drugi koniec",
+       "desc": "Do rana. Zobaczysz, co się paliło",
+       "result": "Widzisz ogień, schody i psa, który wraca po piłkę. Widzisz to jedenaście razy, za każdym razem trochę bledsze. O świcie nitka jest już tylko nitką. Milo otwiera oczy. „Śniło mi się”, mówi zachrypniętym głosem, „że ktoś tam ze mną stał”.",
+       "next": "end:held",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        }
+       }
+      },
+      {
+       "title": "Użyj szybkiego wzoru",
+       "desc": "Teraz, póki oddycha",
+       "result": "Klątwa pęka jak lód i oddaje mu wszystkie noce naraz. Milo krzyczy krótko i siada. Żyje. Trzęsie się do południa, a jego siostra nie patrzy na Ciebie przez tydzień. Potem mówi: „Dziękuję”. I zaraz: „Nigdy więcej tego nie rób”. Obie rzeczy mówi poważnie.",
+       "next": "end:broke",
+       "effects": {
+        "moral": {
+         "power": 2,
+         "loyalty": 1
+        },
+        "trace": 2
+       }
+      },
+      {
+       "title": "Przeczytaj wzór Lupinowi i zróbcie to razem",
+       "desc": "Nikt nie powinien wiedzieć tego sam",
+       "result": "Czytasz mu na głos całość, razem z tym, czego się wstydzisz. Nie przerywa. Przez resztę nocy trzymacie nitkę na zmianę, po kwadransie. „Tak się nosi ciężkie rzeczy”, mówi Lupin o czwartej. „Myślałem, że już zapomniałem, jak to się robi”.",
+       "next": "end:shared",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "held",
+     "title": "Drugi koniec nitki",
+     "text": "Czasem śni Ci się cudzy pies z piłką. Nie jest to zły sen. Milo przychodzi w niedziele, siada obok i nic nie mówi. Raz przynosi rysunek: płonący dom, chłopiec, pies i jeszcze ktoś, narysowany bardzo wysoko, z latarnią.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "broke",
+     "title": "Skutecznie",
+     "text": "W raporcie Lupina jest jedno zdanie: „Uczeń żyje, metoda znana gronu”. Wzór nadal masz w palcach. Milo macha Ci z daleka, z bliska jeszcze nie. Książka wraca na półkę, a na jej grzbiecie ktoś dopisuje ołówkiem: „Działa. I co z tego?”",
+     "effects": {
+      "points": 2
+     }
+    },
+    {
+     "id": "shared",
+     "title": "Po kwadransie na zmianę",
+     "text": "Lupin zakłada zeszyt: na lewej stronie klątwy, na prawej to, jak je zdjąć i ile osób do tego trzeba. Przy „Śnie bez snów” wpisuje: „dwie, plus siostra, plus pies”. Prosi, żeby dopisać następną stronę, kiedy starczy Ci sił.",
+     "effects": {
+      "points": 3
+     }
+    }
+   ]
+  }
+ ]
+}
