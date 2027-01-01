@@ -365,3 +365,4 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Dźwięk** (`src/soundWaves.ts`, `sound.ts`): fale liczone wzorami, bez plików i bez muzyki. Domyślnie wyłączony i wtedy silnik audio w ogóle nie powstaje. Efekt wynika z różnicy między zapisami, więc zasady gry nic o dźwięku nie wiedzą.
 - **Dumbledore w roku VI** ma 78 zdrowia zamiast 98, a jego słabości widać przed finałem. Pozostałe rundy roku VI są bez zmian.
 - **Teksty wydanych questów:** kontrakt zamraża także opis i wynik wyboru oraz treść zakończeń. Poprawiać wolno tylko tekst sceny i jej wariantów.
+- **Od 2.0.1:** talenty Mistrza Transmutacji i Uzdrowiciela działają także z czarami starszych lat (`CHANGE` w `src/combat.ts`, każdy czar z kategorii Leczenie). Strażnik i Voldemort zostają na dawnych zasadach. Pomiar: `scripts/lives-duels.mjs` z `FOE=dumbledore`.

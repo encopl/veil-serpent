@@ -171,5 +171,6 @@
 | 165 | 2.0.0-beta: przy włączonym dźwięku przełącz iPhone’a na wyciszenie, zablokuj ekran i wróć | Wyciszony telefon milczy, a po powrocie tło wraca |
 | 166 | 2.0.0-beta: wyłącz dźwięk i zagraj w trybie samolotowym | Pełna cisza, wszystko działa |
 | 167 | 2.0.0-beta: rok VI, finał turnieju | Słabości Dumbledore’a widać przed pierwszą walką |
+| 168 | 2.0.1-beta: talent „Kamienna bariera”, rzuć Reparo w turze z potężnym impulsem | Nie tracisz zdrowia, rośnie koncentracja, a rywal się odsłania |
 
 Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
