@@ -1,6 +1,6 @@
 # Raport 2.0.1: Mistrz Transmutacji i Uzdrowiciel
 
-Wersja `2.0.1-beta.1`, 28 grudnia 2026, gałąź `feature/2.0.1-balance`. Istnieje **tylko lokalnie**. Mała poprawka wybrana przez Enco po 2.0.0.
+Wersja `2.0.1`, 1 stycznia 2027, gałąź `feature/2.0.1-balance`. Czeka w Pull Requeście na zgodę Enco. Mała poprawka wybrana przez Enco po 2.0.0.
 
 ## Co było nie tak
 
@@ -57,3 +57,8 @@ W roku III Mistrz Transmutacji wygrywa teraz prawie zawsze, a w roku VII Uzdrowi
 | Cztery scenariusze w Chromium (gra, pojedynek, rok VI, aktualizacja) | przeszło |
 
 WebKit, fizyczny iPhone i siedmioletnie przebiegi stylów: **nie uruchomiono**. Zmiana dotyczy tylko walki.
+
+## Dołączone do wydania
+
+- Malowane portrety od Enco: wszystkie 19 osób, nowa Hermiona i Voldemort.
+- Kontrakt questów zamrożony dla 2.0.1 (181 questów): od publikacji nie wolno zmieniać identyfikatorów, kolejności i treści wyborów.

@@ -1,6 +1,6 @@
 # Raport 2.0.0: wydanie ostateczne
 
-Wersja `2.0.0-beta.1`, 28 grudnia 2026, gałąź `feature/2.0.0-e-final` (na niej razem kroki 1–6). Istnieje **tylko lokalnie**. Zrobiony jest cały [plan 2.0.0](PLAN-2.0.0.md) poza portretami, które powstają u Enco, i publikacją.
+Wersja `2.0.0-beta.1`, 28 grudnia 2026, gałąź `feature/2.0.0-e-final` (na niej razem kroki 1–6). Czeka w Pull Requeście na zgodę Enco. Zrobiony jest cały [plan 2.0.0](PLAN-2.0.0.md) poza młodszymi wersjami bohatera i publikacją.
 
 ## Co się zmieniło
 
@@ -66,6 +66,6 @@ Dźwięku nikt jeszcze nie słyszał. Sprawdzono, że się włącza, gra bez sie
 
 ## Następne kroki
 
-1. Kolejne portrety od Enco, wstawiane na bieżąco.
+1. Młodsze wersje bohatera od Enco, wstawiane na bieżąco.
 2. Próba na iPhonie: punkty 155–167 w [TEST-IPHONE.md](TEST-IPHONE.md), po publikacji.
 3. Po 1 stycznia: zamrożenie questów, po jednym Pull Requeście na wersję od 0.8.0, WebKit w GitHubie i publikacja dopiero po zgodzie Enco.

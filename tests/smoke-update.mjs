@@ -6,7 +6,8 @@ import {cp,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 const dir=await mkdtemp(tmpdir()+'/veil-update-');await cp('dist',dir,{recursive:true});
 const types={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'};
-const server=createServer(async(q,r)=>{const f=q.url.split('?')[0],path=f==='/'?'/index.html':f;try{const body=await readFile(dir+path);r.writeHead(200,{'content-type':types[path.split('.').pop()]??'application/octet-stream','cache-control':'no-cache'});r.end(body)}catch{r.writeHead(404);r.end()}}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));
+let gone=false;
+const server=createServer(async(q,r)=>{if(gone){r.writeHead(404,{'content-type':'text/html'});r.end('<title>404</title>');return}const f=q.url.split('?')[0],path=f==='/'?'/index.html':f;try{const body=await readFile(dir+path);r.writeHead(200,{'content-type':types[path.split('.').pop()]??'application/octet-stream','cache-control':'no-cache'});r.end(body)}catch{r.writeHead(404);r.end()}}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));
 const url='http://127.0.0.1:'+server.address().port+'/',engine=process.env.BROWSER==='webkit'?'webkit':'chromium',browser=await (engine==='webkit'?webkit.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']}));
 const release=async n=>{await writeFile(dir+'/index.html',(await readFile(dir+'/index.html','utf8')).replace(/<title>.*?<\/title>/,'<title>Wersja '+n+'</title>'));await writeFile(dir+'/sw.js',(await readFile(dir+'/sw.js','utf8')).replace(/CACHE="[^"]*"/,'CACHE="veil-test'+n+'"'))};
 try{
@@ -27,5 +28,9 @@ try{
  await page.getByText('Nowa wersja gry jest gotowa').waitFor();await page.getByRole('button',{name:'Odśwież teraz'}).click();await page.waitForFunction(()=>document.title==='Wersja 2');await page.getByText('Ktoś Inny').first().waitFor();
  // Bez zgody nowa wersja włącza się po zamknięciu gry.
  await release(3);await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()});await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration()).waiting);assert.equal(await page.title(),'Wersja 2');await page.goto('about:blank');await page.close();page=await context.newPage();watch(page);await new Promise(r=>setTimeout(r,500));await page.goto(url);await page.waitForFunction(()=>document.title==='Wersja 3');await page.getByText('Ktoś Inny').first().waitFor();
- assert.deepEqual(errors,[]);console.log('PASS '+engine+': waiting update, offline play during an update, refresh on request, update after closing, backup of all characters, merge without overwriting, backup reminder, settings.');
+ // Strona znika z serwera (np. repozytorium staje się prywatne): zainstalowana gra i postacie zostają.
+ gone=true;assert.equal(await page.evaluate(async()=>(await fetch('./nie-ma-mnie.txt')).status),404);
+ for(const path of ['','','index.html','?z=ikony']){await page.goto('about:blank');await page.goto(url+path);await page.getByText('Ktoś Inny').first().waitFor();await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update().catch(()=>{})});assert.ok(await page.evaluate(()=>navigator.serviceWorker.getRegistration().then(r=>!!r?.active)))}
+ await page.locator('.save > button').first().click();await page.getByText('Zapis lokalny').waitFor();
+ assert.deepEqual(errors,[]);console.log('PASS '+engine+': waiting update, offline play during an update, refresh on request, update after closing, backup of all characters, merge without overwriting, backup reminder, settings, the site being gone.');
 }finally{await browser.close();server.close();await rm(dir,{recursive:true,force:true})}
