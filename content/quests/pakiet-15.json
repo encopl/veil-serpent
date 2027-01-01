@@ -1,0 +1,1364 @@
+{
+ "package": 15,
+ "quests": [
+  {
+   "id": "v7-lost",
+   "title": "Dziewiąty płaszcz",
+   "size": "short",
+   "giver": "percy",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "summary": "Percy doliczył się ośmiu płaszczy, a na wycieczkę wyszło dziewięcioro uczniów.",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "village",
+     "title": "Osiem wieszaków",
+     "text": "Percy stoi przed Miodowym Królestwem z listą i liczy płaszcze po raz czwarty. Osiem. Na wycieczkę wyszło dziewięcioro. Brakuje Elliota, najmłodszego w grupie. „Nie zgubiłem go”, mówi Percy bardzo spokojnie. „On się nie znalazł. To co innego”. Pod szyldem poczty stoi samotnie para małych, mokrych kaloszy.",
+     "choices": [
+      {
+       "title": "Idź za mokrymi skarpetkami",
+       "desc": "Kalosze zostawia się przy wejściu",
+       "result": "Ślady prowadzą po schodach poczty, na strych, między grzędy. Dwieście sów odwraca głowy naraz. Jedna z nich, najmniejsza, siedzi komuś na kolanach i nie zamierza się ruszyć.",
+       "next": "s2-owls"
+      },
+      {
+       "title": "Zapytaj, o czym Elliot dziś mówił",
+       "desc": "Percy pamięta wszystko, jeśli zwolni",
+       "result": "Percy zamyka oczy. „Pytał, ile kosztuje bilet. Myślałem, że do teatru cieni”. Otwiera je. „Ja go odesłałem do rozkładu jazdy”. Na stację jest siedem minut biegiem. Robicie to w pięć.",
+       "next": "s2-train"
+      },
+      {
+       "title": "Przywołaj zgubiony szalik",
+       "desc": "Accio, a potem idź tam, skąd przyleciał",
+       "result": "Szalik nadlatuje od strony torów, zaplątany w rozkład jazdy. Jedna godzina jest na nim zakreślona ołówkiem, trzy razy, coraz mocniej. Percy czyta ją i pierwszy raz tego dnia składa listę.",
+       "next": "s2-train",
+       "spell": "accio",
+       "effects": {
+        "rel": {
+         "fred": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-owls",
+     "location": "village",
+     "title": "Strych pełen sów",
+     "text": "Elliot siedzi w piórach po kostki. W ręku ma list do domu, a na liście tylko „Drodzy”. „Piszę go od września”, mówi. „Jak napiszę, że jest źle, to się zmartwią. Jak napiszę, że dobrze, to skłamię. Sowy nie mają nic przeciwko, że jeszcze nie skończyłem”. Percy zatrzymuje się na schodach i nie wchodzi wyżej.",
+     "choices": [
+      {
+       "title": "Pomóż dopisać jedno prawdziwe zdanie",
+       "desc": "Nie musi być ważne",
+       "result": "„Drodzy, mam sowę na kolanach”. Elliot patrzy na zdanie długo. Potem dopisuje, jak ma na imię, choć sam to wymyślił. List robi się nagle bardzo krótki i bardzo skończony.",
+       "next": "end:letter",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zawołaj Percy’ego na górę",
+       "desc": "On też pisał kiedyś taki list",
+       "result": "Percy siada w piórach, w świeżo wyprasowanej szacie. „Ja przez pierwszy miesiąc wysyłałem im plan lekcji”, mówi. „Bez komentarza. Mama odpisała: a jak naprawdę?”. Elliot przesuwa się, żeby zrobić mu miejsce.",
+       "next": "end:percy"
+      },
+      {
+       "title": "Pokaż, jak liczy się do dziewięciu",
+       "desc": "Grupa czeka i też się martwi",
+       "result": "Przez okienko widać ośmioro dzieci przy fontannie. Każde pilnuje kogoś za rękaw, a jedno trzyma kalosze. „One są moje”, mówi Elliot zdziwiony. „Tak”, odpowiadasz. „Dlatego nikt jeszcze nie wrócił”.",
+       "next": "end:nine"
+      }
+     ]
+    },
+    {
+     "id": "s2-train",
+     "location": "village",
+     "title": "Peron trzeci",
+     "text": "Elliot siedzi na walizce, której wcale nie spakował. Jest pusta, wziął ją, żeby wyglądać poważniej. Pociąg odjeżdża za dziesięć minut. „Nie uciekam”, mówi, zanim ktokolwiek zapyta. „Ja tylko sprawdzam, czy się da”. Percy otwiera usta, patrzy na Ciebie i zamyka je z powrotem.",
+     "choices": [
+      {
+       "title": "Poczekajcie razem, aż odjedzie",
+       "desc": "Niech sprawdzi do końca",
+       "result": "Pociąg rusza punktualnie. Elliot macha mu, najpierw jedną ręką, potem obiema. „Da się”, stwierdza, kiedy czerwone światło znika. Wstaje i podaje Percy’emu walizkę, jakby to było oczywiste.",
+       "next": "end:percy",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Wyślijcie konduktora z wiadomością",
+       "desc": "Do domu, ustnie, dziś wieczorem",
+       "result": "Konduktor notuje na mankiecie: „Elliot, pierwszy rok, czapka jest za duża, reszta w porządku”. Pyta, czy to wszystko. Elliot zastanawia się i dodaje, że gulasz też. Wieczorem przychodzi odpowiedź: „Czapkę oddaj. Gulasz jedz”.",
+       "next": "end:letter"
+      },
+      {
+       "title": "Powiedz, że grupa stoi przy fontannie",
+       "desc": "Od godziny, na mrozie, w komplecie bez niego",
+       "result": "Elliot wygląda zza słupa. Ośmioro dzieci stoi w kółku, a w środku kółka są jego kalosze, żeby nie zmarzły. „Mogli iść na lody”, mówi. „Mogli”, przyznajesz. Pociąg odjeżdża bez niego i nikt go nie pogania.",
+       "next": "end:nine"
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "letter",
+     "title": "Trzy linijki",
+     "text": "List do domu ma trzy linijki i przychodzi na niego odpowiedź na cztery strony. Elliot czyta ją przy śniadaniu na głos, z sową na ramieniu. Percy każe zdjąć sowę ze stołu, ale robi to dopiero po ostatniej stronie.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "percy",
+     "title": "Z komentarzem",
+     "text": "Od tej wycieczki Percy na końcu listy obecności dopisuje jedno pytanie i czeka na odpowiedź. Większość pisze „dobrze”. Jeśli ktoś pisze coś innego, Percy przesuwa zebranie prefektów i nie mówi dlaczego.",
+     "effects": {
+      "points": 3
+     }
+    },
+    {
+     "id": "nine",
+     "title": "Do dziewięciu",
+     "text": "Grupa wraca do zamku gęsiego, każdy trzyma kogoś za rękaw. Percy liczy przy bramie i zatrzymuje się na dziewięciu. Potem liczy jeszcze raz, już bez listy, tylko po to, żeby usłyszeć tę liczbę.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "v7-wrappers",
+   "title": "Smak, którego nie ma",
+   "size": "medium",
+   "giver": "ginny",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "summary": "W cukierkach z Hogsmeade ktoś ukrywa krótkie wiadomości. Ginny zebrała już jedenaście.",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Jedenaście papierków",
+     "text": "Ginny rozkłada na stole papierki po toffi. Pod złotkiem każdego ktoś napisał drobnym pismem jedno zdanie. „Dziś padało”. „Kot wrócił”. „Nie pamiętam, jak miała na imię”. Ginny układa je w rządku. „Fred mówi, że to reklama. Ale kto reklamuje cukierki zdaniem: nie pamiętam?”",
+     "choices": [
+      {
+       "title": "Ułóżcie je według pogody",
+       "desc": "Deszcz, śnieg i mgła mają daty",
+       "result": "Deszcz był we wtorek, mgła w piątek. Papierki układają się w dwa tygodnie czyjegoś życia. Kot wraca dwa razy, a imienia brakuje w każdą środę. Ginny przestaje się uśmiechać.",
+       "next": "s2-shop"
+      },
+      {
+       "title": "Zajrzyj pod drugą warstwę złotka",
+       "desc": "Ktoś, kto chowa, chowa dokładnie",
+       "result": "Pod spodem odbił się tusz z innej kartki: pół przepisu i pieczątka Miodowego Królestwa, taka, jakiej nie używa się od trzydziestu lat. Ginny gwiżdże. „To ktoś, kto pracuje tam dłużej niż szyld”.",
+       "next": "s2-cellar",
+       "need": {
+        "attr": {
+         "perception": 5
+        }
+       }
+      },
+      {
+       "title": "Napisz odpowiedź i włóż ją do papierka",
+       "desc": "Listy zwykle na coś czekają",
+       "result": "„Jak wabi się kot?” Ginny odnosi cukierek do sklepu i mówi, że pusty. Następnego dnia przychodzi paczka z jednym toffi. Pod złotkiem stoi: „Kajmak. Kto pyta?”",
+       "next": "s2-shop",
+       "effects": {
+        "rel": {
+         "ginny": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-shop",
+     "location": "village",
+     "title": "Za ladą",
+     "text": "Sprzedawczyni ogląda papierek i odkłada go tak ostrożnie, jakby był ciepły. „To pisze pan Flume, dziadek szefa. Zawija toffi od sześćdziesięciu lat. Ostatnio zapomina, więc zapisuje, co mu ucieka, na tym, co ma pod ręką”. Zniża głos. „Szef o tym nie wie. Jak się dowie, zabierze mu stołek”.",
+     "choices": [
+      {
+       "title": "Poproś, żeby Was z nim poznała",
+       "desc": "Bez szefa i bez wielkich słów",
+       "result": "Sprzedawczyni patrzy na zegar, potem na Was. Podnosi klapę w ladzie. „Po schodach w dół. Zapukajcie, choć i tak powie, że nie słyszał”.",
+       "next": "s3-man"
+      },
+      {
+       "title": "Porozmawiajcie z szefem",
+       "desc": "To jego dziadek. Ma prawo wiedzieć",
+       "result": "Szef słucha z ręką w słoju miętówek i zapomina ją wyjąć. „Myślałem, że zawija wolniej, bo jest zmęczony”, mówi. „Nie pytałem. Bałem się, że odpowie”.",
+       "next": "s3-family",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Kupcie całą dzisiejszą partię",
+       "desc": "Piętnaście zdań, zanim trafią do obcych",
+       "result": "Składacie się po równo. Zdania z dzisiejszego dnia są krótsze. Ostatnie brzmi: „Ładna dziewczynka z rudymi włosami już trzeci raz pyta o kota”. Ginny chowa je do kieszeni i długo zapina guzik.",
+       "next": "s3-man",
+       "effects": {
+        "rel": {
+         "ginny": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-cellar",
+     "location": "village",
+     "title": "Zejście pod sklepem",
+     "text": "Drzwi do piwnicy są za beczką z fasolkami. Na dole, przy jednej lampie, siedzi bardzo stary człowiek i zawija toffi, nie patrząc na palce. Obok lampy leży pióro. „Nie jesteście z porannej zmiany”, stwierdza. „A może jesteście. To by mi wyjaśniło, dlaczego Was nie znam”.",
+     "choices": [
+      {
+       "title": "Powiedz, że nie znacie się jeszcze",
+       "desc": "To prawda i nic nie szkodzi",
+       "result": "„Ach”, mówi z ulgą. „To ładne: jeszcze”. Zapisuje to słowo na papierku, zawija w nie cukierek i odkłada osobno, na półkę, na której nie ma nic innego.",
+       "next": "s3-man"
+      },
+      {
+       "title": "Oświetl półki za jego plecami",
+       "desc": "Tam jest więcej papierków",
+       "result": "Lumos wydobywa z ciemności setki złotek, równo, rok po roku. Na najstarszych jest charakter pisma kogoś innego, okrągły i wesoły. „To Adela”, mówi stary człowiek natychmiast. „Widzicie? W świetle pamiętam”.",
+       "next": "s3-man",
+       "spell": "light",
+       "effects": {
+        "flags": [
+         "q-v7-wrappers-adela"
+        ]
+       }
+      },
+      {
+       "title": "Zawołajcie kogoś z rodziny",
+       "desc": "Nie powinien siedzieć tu w pojedynkę",
+       "result": "Wnuk schodzi po trzech stopniach naraz i staje na ostatnim. Widzi pióro, papierki, lampę. „Dziadku, od kiedy?”. „Od czego?”, pyta stary człowiek uprzejmie. I to jest odpowiedź.",
+       "next": "s3-family"
+      }
+     ]
+    },
+    {
+     "id": "s3-man",
+     "location": "village",
+     "title": "Pan Flume",
+     "text": "Pan Flume częstuje Was toffi i pyta o imiona. Po kwadransie pyta o nie jeszcze raz, tak samo ciekawie. „Ja się tego nie boję”, mówi. „Boję się tylko, że zapomnę coś, czego nikt inny nie wie. Na przykład, dlaczego to toffi ma szczyptę soli”. Pióro w jego palcach drży.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v7-wrappers-adela"
+        ]
+       },
+       "text": "Lampa stoi teraz tak, żeby świeciła na półki. Pan Flume częstuje Was toffi i pokazuje palcem okrągłe pismo na najstarszym złotku. „Adela uważała, że cukier bez soli kłamie”. Potem gubi wątek i patrzy na Ciebie prosząco. „Ktoś powinien wiedzieć, skąd ta sól. Ktoś, kto będzie tu dłużej niż ja”. Pióro w jego palcach drży."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapiszcie historię soli",
+       "desc": "On mówi, Ty piszesz, Ginny zawija",
+       "result": "Mówi godzinę. Sól wzięła się z łez, bo Adela śmiała się tak, że kapało do kotła. Raz mówi „Adela”, raz „ta dziewczyna”. Zapisujesz jedno i drugie, a Ginny zawija każdą stronę w złotko.",
+       "next": "end:book",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś, żeby Was tego nauczył",
+       "desc": "Ręce pamiętają dłużej",
+       "result": "Ręce pana Flume’a nie zapomniały niczego. Prowadzą Wasze przez cukier, masło i jedną szczyptę. Ginny psuje trzy porcje, Ty cztery. Piąta smakuje tak, że pan Flume milknie i kiwa głową komuś, kogo tu nie ma.",
+       "next": "end:recipe"
+      },
+      {
+       "title": "Zapytaj, czy wnuk może to usłyszeć",
+       "desc": "Tylko on może zejść tu jutro",
+       "result": "Pan Flume zastanawia się tak długo, że cukier zdąży ściemnieć. „On się zmartwi”, mówi w końcu. „Ale dobrze słucha. Po babce”. Sam odsuwa drugi stołek od ściany i wyciera go rękawem.",
+       "next": "end:stool",
+       "effects": {
+        "rel": {
+         "ginny": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-family",
+     "location": "village",
+     "title": "Dwa stołki",
+     "text": "Wnuk przyniósł drugi stołek i nie wie, co z nim zrobić. „Lekarz powie, żeby odpoczywał”, mówi do Was, nie do dziadka. „A on odpoczywa, kiedy zawija”. Stary pan Flume pracuje dalej. Na papierku obok jego ręki schnie zdanie: „Chłopak ma kłopot. Zapytać jaki”. Chłopak ma czterdzieści lat.",
+     "choices": [
+      {
+       "title": "Daj wnukowi ten papierek",
+       "desc": "To do niego, choć bez adresu",
+       "result": "Czyta i siada. Stołek okazuje się dokładnie tej wysokości, co trzeba. „Mam kłopot, dziadku”, mówi. „No, nareszcie”, odpowiada pan Flume i podsuwa mu złotka. Wychodzicie po cichu, po trzecim stopniu, który nie skrzypi.",
+       "next": "end:stool",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj spisanie przepisów",
+       "desc": "Dopóki ma kto poprawiać",
+       "result": "Wnuk pisze, dziadek poprawia. Po godzinie okazuje się, że sklep od lat robi trzy smaki źle. Pan Flume jest zachwycony. „Wiedziałem, że coś mi nie smakuje. Myślałem, że to starość”.",
+       "next": "end:recipe"
+      },
+      {
+       "title": "Zapytaj pana Flume’a, czego by chciał",
+       "desc": "Rozmawiają przy nim, a nie z nim",
+       "result": "Zapada cisza. „Chciałbym”, mówi stary człowiek powoli, „żeby ktoś te papierki czytał. Nie musi od razu. Ale żeby ktoś”. Ginny bez słowa wyjmuje z kieszeni swoje jedenaście i kładzie mu na dłoni.",
+       "next": "end:book",
+       "effects": {
+        "rel": {
+         "ginny": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "book",
+     "title": "Książka w złotku",
+     "text": "Księga papierków leży teraz na ladzie, a klienci czytają ją w kolejce. Na pierwszej stronie jest historia soli, na ostatniej wolne miejsce. Pan Flume zagląda do niej co rano i mówi, że autor pisze zupełnie dobrze.",
+     "effects": {
+      "points": 4
+     }
+    },
+    {
+     "id": "recipe",
+     "title": "Szczypta soli",
+     "text": "Toffi z Miodowego Królestwa znów smakuje tak, że ludzie milkną w pół słowa. Ginny twierdzi, że tę partię zrobiła sama. W Waszych papierkach nie ma już zdań, jest za to czasem ziarenko soli, przyklejone od środka.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ginny": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "stool",
+     "title": "Trzeci stopień",
+     "text": "W piwnicy stoją dwa stołki i oba bywają zajęte. Zdania pod złotkiem piszą teraz dwie osoby. „Dziś padało”, notuje jedna. „Padało, a my byliśmy razem”, dopisuje druga, większymi literami, żeby było łatwiej przeczytać.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ],
+   "notes": "q-v7-wrappers-adela: gracz oświetlił półki i usłyszał imię Adeli."
+  },
+  {
+   "id": "v7-branch",
+   "title": "Gałąź na nową miotłę",
+   "size": "short",
+   "giver": "cedric",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "summary": "Cedrik potrzebuje kawałka jesionu, a w jedynym odpowiednim drzewie ktoś mieszka.",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "forest",
+     "title": "Jesion przy płocie",
+     "text": "Cedrik trzyma w ręku złamaną miotłę szukającej ze swojej drużyny. „Potrzebuję jednej prostej gałęzi. Hagrid mówi, że ten jesion się nada”. Drzewo nada się wyśmienicie, tylko że jego kora właśnie otworzyła dwoje oczu wielkości ziarenek pieprzu. Nieśmiałek stoi na najprostszej gałęzi i pokazuje Wam pazurki.",
+     "choices": [
+      {
+       "title": "Podaj mu korniki na dłoni",
+       "desc": "Najpierw kolacja, potem rozmowa",
+       "result": "Nieśmiałek bierze jednego, ogląda pod światło i chowa na później. Nie przestaje pilnować gałęzi, ale przesuwa się o pół kroku. Widać teraz, że za nim w korze jest dziupla, a w dziupli coś małego i zielonego śpi.",
+       "next": "s2-nest",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Obejdź drzewo dookoła",
+       "desc": "Może pilnuje tylko jednej strony",
+       "result": "Od północy jesion jest inny. Kora odchodzi płatami, a pod nią biegną ciemne korytarze. Cedrik przykłada ucho. „Coś tam chrobocze”. Nieśmiałek patrzy na Was z góry, jakby czekał, aż zrozumiecie.",
+       "next": "s2-sick"
+      },
+      {
+       "title": "Zapytaj Hagrida, od kiedy tu mieszka",
+       "desc": "Hagrid zna sąsiadów po imieniu",
+       "result": "„Patyczak? A będzie ze dwanaście lat. On nie drzewa pilnuje, on je leczy”. Hagrid drapie się w brodę. „Ostatnio kiepsko śpi. Bo to drzewo mu choruje, a on jeden”.",
+       "next": "s2-sick"
+      }
+     ]
+    },
+    {
+     "id": "s2-nest",
+     "location": "forest",
+     "title": "Zielone i śpiące",
+     "text": "W dziupli śpią trzy nieśmiałki, nie większe od zapałek. Najprostsza gałąź jest dachem nad ich głowami. Cedrik chowa scyzoryk tak szybko, że prawie się nim kaleczy. „Mecz jest za tydzień”, mówi cicho. „Zoe nie ma innej miotły. Oni nie mają innego dachu. Nie lubię takich rachunków”.",
+     "choices": [
+      {
+       "title": "Poszukajcie gałęzi już strąconej",
+       "desc": "Wiatr nie pyta, ale zostawia",
+       "result": "Zajmuje to całe popołudnie i dwie pary rękawiczek. Znajdujecie ją w rowie: lekko krzywą, suchą, dobrą. Cedrik waży ją w dłoni. „Będzie znosić w lewo”, ocenia. „Zoe też. Dogadają się”.",
+       "next": "end:crooked"
+      },
+      {
+       "title": "Zaproponuj wymianę",
+       "desc": "Nowy dach za stary",
+       "result": "Zbijacie daszek z desek po skrzynce na marchew. Nieśmiałek ogląda każdy gwóźdź. Potem sam odłamuje gałąź u nasady, czysto, bez drzazgi, i kładzie ją Cedrikowi na bucie. Umowa stoi.",
+       "next": "end:roof",
+       "effects": {
+        "rel": {
+         "cedric": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Odłam ją czarem, wysoko nad dziuplą",
+       "desc": "Diffindo, jedno cięcie co do milimetra",
+       "result": "Cięcie jest tak cienkie, że gałąź spada dopiero po chwili. Dach zostaje na miejscu, krótszy o łokieć. Nieśmiałek mierzy go krokami dwa razy i niechętnie kiwa głową. Jedno z małych przewraca się na drugi bok.",
+       "next": "end:roof",
+       "spell": "diffindo"
+      }
+     ]
+    },
+    {
+     "id": "s2-sick",
+     "location": "forest",
+     "title": "Korytarze pod korą",
+     "text": "Pod korą siedzą larwy, których jeden nieśmiałek nie wyzbiera przez całe życie. Jeśli nic się nie zrobi, za rok będzie tu pień. Jeśli wyciąć chorą stronę, drzewo ocaleje, a drewna starczy na tuzin mioteł. „Wygląda, jakby wszyscy wygrywali”, mówi Cedrik. „Tylko jego nikt nie zapytał”. Pokazuje w górę.",
+     "choices": [
+      {
+       "title": "Tnijcie tam, gdzie on pokaże",
+       "desc": "Pazurek zamiast ołówka",
+       "result": "Nieśmiałek biega po pniu i stuka. Tu tak. Tu nie. Tu absolutnie nie. Pod koniec siedzi Cedrikowi na ramieniu i nadzoruje. Zdrowa strona drzewa jest nietknięta, a na chorej nie został ani jeden zbędny patyk.",
+       "next": "end:council",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zostaw drzewo, zwołaj pomoc",
+       "desc": "Zielarstwo ma całą klasę chętnych rąk",
+       "result": "Neville przyprowadza jedenaścioro ludzi i słoik maści. Do zmierzchu wyzbierujecie wszystko, co chrobocze. Na miotłę zostaje jedna gałąź, krzywa. Cedrik mówi, że to najdroższa krzywa gałąź w historii quidditcha.",
+       "next": "end:crooked",
+       "effects": {
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Uśpij larwy dymem z lawendy",
+       "desc": "Wiedza z Zielarstwa",
+       "result": "Dym idzie korytarzami i wychodzi czterema dziurkami, jak z małego organu. Larwy wysypują się śpiące, a nieśmiałek zbiera je do dziupli. Spiżarnia na trzy zimy. Gałąź oddaje potem sam, z ukłonem.",
+       "next": "end:council",
+       "need": {
+        "knowledge": {
+         "herbology": 35
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "crooked",
+     "title": "Znosi w lewo",
+     "text": "Miotła znosi w lewo i trybuny jęczą przy każdym zakręcie. Znicz też skręca w lewo. Zoe łapie go w dwudziestej minucie, a Cedrik na trybunach nie krzyczy, tylko pokazuje Ci dłonią zakręt, z najszczęśliwszą miną świata.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "cedric": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "roof",
+     "title": "Dach za dach",
+     "text": "Przy płocie na jesionie wisi mały daszek, trochę krzywy, z gwoździem na wierzchu. Zoe przed każdym meczem dotyka trzonka i mówi „dziękuję”. Kto nie wie, komu dziękuje, myśli, że to przesąd.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "cedric": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "council",
+     "title": "Zapytany",
+     "text": "Jesion wypuszcza na wiosnę liście tylko z jednej strony, ale za to dwa razy gęstsze. Drewna starcza na miotłę Zoe i na jedenaście następnych. Na każdej, tuż pod witkami, jest maleńki ślad pazurka.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "law": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "v7-gate",
+   "title": "Furtka otwierana od środka",
+   "size": "medium",
+   "giver": "hagrid",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "summary": "Każdej nocy ktoś otwiera furtkę do Lasu. Hagrid sprawdził skobel: od tamtej strony.",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "forest",
+     "title": "Skobel",
+     "text": "Hagrid pokazuje skobel wielkości Twojej dłoni. „Zamykam co wieczór. Rano otwarte. I nie włamane, tylko normalnie, grzecznie odsunięte. Od tamtej strony”. Kieł leży pod stołem i nie chce wyjść. Na błocie za furtką nie ma śladów, jest za to wydeptana trawa, szeroko, jakby przeszło coś, co nie dotyka ziemi mocniej niż wiatr.",
+     "choices": [
+      {
+       "title": "Zbadaj wydeptaną trawę",
+       "desc": "Kłosy mówią, w którą stronę",
+       "result": "Trawa jest położona w obie strony, ale mocniej w stronę zamku. Coś przychodzi, stoi pod murem i wraca przed świtem. W jednym miejscu na kamieniu zostało kilka srebrnych włosów i ciepło.",
+       "next": "s2-wall"
+      },
+      {
+       "title": "Popilnujcie furtki z ukrycia",
+       "desc": "Koc, termos i Kieł, który się nie zgodził",
+       "result": "O zmroku skobel odsuwa się sam, delikatnie, koniuszkiem rogu. Jednorożec wsuwa głowę, nasłuchuje i wycofuje się na widok Kła. Za nim stoją następne. Wszystkie patrzą nie na Was, tylko za siebie, w Las.",
+       "next": "s2-herd"
+      },
+      {
+       "title": "Zapytaj, co jest po tamtej stronie",
+       "desc": "Hagrid milczy w sposób, który coś znaczy",
+       "result": "Hagrid nalewa herbaty, choć kubki są pełne. „Tam jest polana, gdzie źrebią się jednorożce. Od pokoleń. Tylko że ostatnio ziemia tam jakoś, no, stuka”. Rozgląda się. „Ja tego nie mówiłem”.",
+       "next": "s2-herd"
+      }
+     ]
+    },
+    {
+     "id": "s2-wall",
+     "location": "court",
+     "title": "Ciepłe miejsce przy murze",
+     "text": "Ślad kończy się na Dziedzińcu, pod murem, za którym biegną rury z kuchni. Cegły są tu ciepłe nawet w szronie. W kącie leży trochę siana, którego nikt nie nosił, i skorupka po marchwi. Spod rynny patrzą na Ciebie dwie wielkie, złote źrenice. Źrebię jednorożca, na nogach jak patyki, nie umie się zdecydować, czy uciekać.",
+     "choices": [
+      {
+       "title": "Usiądź i nie patrz na nie wprost",
+       "desc": "Niech ono wybierze",
+       "result": "Mija dużo czasu. Najpierw przychodzi oddech, potem nos, potem cała reszta, razem z nogami, które nie wiedzą, gdzie się położyć. Klacz obserwuje z cienia bramy. Nie odchodzi. Pozwala.",
+       "next": "s3-foal",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zapukaj do kuchni po ciepłe mleko",
+       "desc": "Zgredek wie coś o marchewkach",
+       "result": "Drzwi otwierają się, przed drugim puknięciem. „Zgredek nikomu nie mówił, bo nikt nie pytał!”, szepcze skrzat z wiadrem. „Mała matka przychodzi co noc. Pod Lasem jest niedobrze, bardzo niedobrze! Zimno od dołu!”",
+       "next": "s3-foal"
+      },
+      {
+       "title": "Idź po śladach z powrotem do Lasu",
+       "desc": "Coś je stamtąd wygoniło",
+       "result": "Szlak prowadzi za furtkę, na skraj polany. Trawa jest tam rzadsza, a ziemia pod butem odzywa się głucho, raz i drugi. Stado stoi w kręgu, zadami do środka, jakby środka trzeba było pilnować.",
+       "next": "s3-clearing"
+      }
+     ]
+    },
+    {
+     "id": "s2-herd",
+     "location": "forest",
+     "title": "Siedem srebrnych cieni",
+     "text": "Jest ich siedem. Najstarsza klacz ma bliznę na szyi i patrzy na Hagrida jak na sąsiada, z którym zna się od lat. Źrebiąt nie widać. „Pochowały je”, mówi Hagrid przez ściśnięte gardło. „Pochowały, znaczy, ukryły. Pod zamkiem. Bo tu już nie jest dobrze”. Ziemia pod Waszymi stopami stuka cicho, jakby się zgadzała.",
+     "choices": [
+      {
+       "title": "Idź za klaczą na polanę",
+       "desc": "Sama pokazuje drogę",
+       "result": "Klacz idzie powoli i ogląda się co kilka kroków. Na polanie zatrzymuje się i kładzie róg na ziemi. Czekacie. Stuknięcie przychodzi po czterech oddechach, zawsze po czterech, cierpliwe jak kran w pustym domu.",
+       "next": "s3-clearing"
+      },
+      {
+       "title": "Zaproponuj stado przy chacie",
+       "desc": "Dopóki nie będzie wiadomo, co to",
+       "result": "Hagrid ma już w rękach wszystkie koce, jakie posiada. „U mnie? Siedem? I małe?”. Głos łamie mu się z radości. Na Dziedzińcu znajdujecie pierwsze źrebię, wtulone w ciepły mur.",
+       "next": "s3-foal",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Osłoń przejście z Lasu",
+       "desc": "Protego, żeby mogły przejść spokojnie",
+       "result": "Tarcza rozpina się nad ścieżką jak szklany dach. Klacze przechodzą pod nią jedna po drugiej i żadna nie przyspiesza. Ostatnia trąca Twój łokieć nosem. Ślad jej oddechu zostaje na rękawie i nie chce wyschnąć.",
+       "next": "s3-foal",
+       "spell": "ward",
+       "effects": {
+        "flags": [
+         "q-v7-gate-trust"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-foal",
+     "location": "forest",
+     "title": "Czyj to kłopot",
+     "text": "Źrebię śpi na płaszczu Hagrida. Do rana trzeba postanowić, co dalej. Jeśli furtka zostanie otwarta, stado będzie miało schronienie, ale i Las będzie miał drogę do zamku. Jeśli się ją zamknie, trzeba znaleźć im inne miejsce. „Dyrektor by zrozumiał”, mówi Hagrid. „Regulamin nie”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v7-gate-trust"
+        ]
+       },
+       "text": "Źrebię śpi na płaszczu Hagrida, a klacz, która przeszła pod Twoją tarczą, stoi tak blisko, że czujesz jej ciepło. Nie boi się już Ciebie, tylko decyzji. Otwarta furtka to schronienie dla stada i droga z Lasu do zamku. Zamknięta to bezpieczny zamek i źrebięta bez dachu. „Dyrektor by zrozumiał”, mówi Hagrid. „Regulamin nie”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Przenieście je do starej stajni",
+       "desc": "Za chatą, od strony słońca",
+       "result": "Dach przecieka w trzech miejscach, a do południa już w żadnym. Klacz obchodzi stajnię dwa razy, wącha gwoździe i kładzie się w progu, głową na zewnątrz. Hagrid udaje, że ma coś w oku. Ma, w obu.",
+       "next": "end:stable"
+      },
+      {
+       "title": "Zostaw furtkę na cichy skobel",
+       "desc": "Niech otwiera się tylko dla nich",
+       "result": "Hagrid przekłada skobel wyżej, na wysokość rogu, i oliwi go gęsim smalcem. Człowiek go nie sięgnie, a wilk nie zrozumie. Od tej nocy furtka otwiera się bezgłośnie i zawsze ktoś ją za sobą zamyka.",
+       "next": "end:latch",
+       "effects": {
+        "rel": {
+         "warden": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Powiedzcie dyrektorowi wszystko",
+       "desc": "Także o stukaniu pod polaną",
+       "result": "Dumbledore słucha i pyta tylko o jedno: co ile oddechów. „Czterech”, odpowiadasz. Dyrektor zapisuje to na mankiecie. „Regulamin”, mówi po chwili, „nie wspomina o jednorożcach. Wydaje mi się, że to przeoczenie na ich korzyść”.",
+       "next": "end:known",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "rel": {
+         "dumbledore": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-clearing",
+     "location": "forest",
+     "title": "Pod polaną",
+     "text": "Klęczysz z uchem przy ziemi. Stuk. Cztery oddechy. Stuk. To nie brzmi jak groźba. Nie brzmi też jak prośba. Bardziej jak ktoś, kto liczy i nie chce zgubić rachunku. Najstarsza klacz stoi nad Tobą i drży na całym ciele, ale nie odchodzi z miejsca, w którym się urodziła.",
+     "choices": [
+      {
+       "title": "Odprowadźcie stado, polanę oznaczcie",
+       "desc": "Dziś są ważniejsze niż odpowiedź",
+       "result": "Hagrid wbija w ziemię cztery kołki i wiąże na nich czerwoną włóczkę, tę samą, z której robi swetry. Klacz obwąchuje każdy węzeł. Potem rusza pierwsza, a za nią reszta, prosto do starej stajni za chatą.",
+       "next": "end:stable",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Policz uderzenia do setnego",
+       "desc": "Wzór można pokazać komuś mądrzejszemu",
+       "result": "Setne nie nadchodzi. Po dziewięćdziesięciu dziewięciu zapada cisza na dokładnie cztery oddechy, a potem wszystko zaczyna się od nowa. Kartka z rachunkiem trafia do dyrektora. Czyta ją na stojąco.",
+       "next": "end:known",
+       "need": {
+        "attr": {
+         "mind": 5
+        }
+       }
+      },
+      {
+       "title": "Połóż dłoń na ziemi i poczekaj",
+       "desc": "Bez odpowiadania i bez pytań",
+       "result": "Ziemia jest zimna, potem mniej zimna. Stukanie nie ustaje, ale słabnie, jakby ktoś odszedł od drzwi w głąb pokoju. Klacz przestaje drżeć. „Dziś dadzą radę przejść i wrócić”, szepcze Hagrid. „Zostawię im tę furtkę”.",
+       "next": "end:latch"
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "stable",
+     "title": "Stajnia od strony słońca",
+     "text": "Za chatą Hagrida mieszka teraz siedem klaczy i troje źrebiąt, o których oficjalnie nikt nic nie wie. Nieoficjalnie cała szkoła podrzuca marchewki. Furtka jest zamknięta. Czasem w nocy skobel drgnie, jakby ktoś sprawdzał, czy pamiętacie.",
+     "effects": {
+      "points": 4
+     }
+    },
+    {
+     "id": "latch",
+     "title": "Na wysokość rogu",
+     "text": "Skobel jest za wysoko dla ludzi i za mądry dla wilków. Hagrid przestał zamykać furtkę, a zaczął ją oliwić. O świcie widać czasem na Dziedzińcu srebrną nitkę na mokrym kamieniu. Kieł znów śpi na wierzchu, a nie pod stołem.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "known",
+     "title": "Co cztery oddechy",
+     "text": "Na polanie stoi teraz kamienna ławka, na której bywa dyrektor, zawsze sam i zawsze z zegarkiem. Jednorożce przyzwyczaiły się do niego. Nikt nie wyjaśnia, na co czeka. Hagrid mówi, że to też jest odpowiedź, tylko niedokończona.",
+     "effects": {
+      "points": 4
+     }
+    }
+   ],
+   "notes": "q-v7-gate-trust: klacze przeszły pod tarczą gracza."
+  },
+  {
+   "id": "v7-boat",
+   "title": "Łódź numer siedem",
+   "size": "medium",
+   "giver": "luna",
+   "start": {
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "summary": "Jedna z łódek co wieczór wypływa bez nikogo i co rano wraca. Luna uważa, że kogoś szuka.",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "lake",
+     "title": "Mokra ławka",
+     "text": "Przy pomoście kołysze się dwanaście łódek. Jedenaście jest suchych, a siódma ma mokrą ławkę i wodorosty na wiośle. „Wypływa po kolacji”, mówi Luna i podaje Ci herbatnika, jakby to było przedstawienie. „Tak daleko, jak widać. Staje, czeka i wraca. Myślę, że ma w sobie jedno miejsce za dużo”.",
+     "choices": [
+      {
+       "title": "Wsiądź i płyń razem z nią",
+       "desc": "Luna już siedzi",
+       "result": "Łódź rusza bez wioseł, równo, jakby znała drogę. Na środku jeziora staje. Z tej strony widać stację, a na niej pusty peron i jedną świecącą lampę. Łódź czeka przodem do lampy.",
+       "next": "s2-water"
+      },
+      {
+       "title": "Zajrzyj pod ławkę",
+       "desc": "Łódki noszą tam numery i czasem coś więcej",
+       "result": "Pod siódemką ktoś przybił tabliczkę z nazwiskami pasażerów z września. Są cztery miejsca i trzy nazwiska. W czwartym polu jest dziurka po gwoździu i jaśniejszy prostokąt drewna.",
+       "next": "s2-list"
+      },
+      {
+       "title": "Zapytaj Hagrida o wrzesień",
+       "desc": "To on prowadził łódki",
+       "result": "Hagrid przestaje strugać. „Siódma. Tak”. Długo zbiera wióry. „W niej miał płynąć taki jeden chłopak. Doszedł do pomostu i nie wsiadł. Zawróciliśmy go na stację. Nie pytałem nawet, jak ma na imię. Powinienem”.",
+       "next": "s2-list"
+      }
+     ]
+    },
+    {
+     "id": "s2-water",
+     "location": "lake",
+     "title": "Środek jeziora",
+     "text": "Woda jest tu tak spokojna, że zamek odbija się w całości i trudno powiedzieć, który jest prawdziwy. Łódź stoi. Luna macza palce. „Ona nie jest smutna”, mówi. „Ona jest obowiązkowa”. W ciemności obok burty coś unosi się na powierzchni: mała, nasiąknięta karteczka z czyimś imieniem i numerem siedem.",
+     "choices": [
+      {
+       "title": "Osusz karteczkę i przeczytaj",
+       "desc": "Ostrożnie, papier jest jak mgła",
+       "result": "„Theo Marsh, łódź 7, miejsce 4”. Na odwrocie dziecięcym pismem stoi: „Nie umiem pływać”. Luna czyta to dwa razy. „Nikt mu nie powiedział, że łódki umieją”, mówi.",
+       "next": "s3-write"
+      },
+      {
+       "title": "Zamroź wodę wokół burty",
+       "desc": "Glacius, żeby niczego nie zgubić",
+       "result": "Lód rozchodzi się kręgiem i podnosi z głębi wszystko, co tam pływało: karteczkę, czapkę i papierową torebkę po kanapkach. Na torebce ktoś dorosły napisał: „Będzie dobrze, Theo”. Układacie to na ławce, na czwartym miejscu.",
+       "next": "s3-write",
+       "spell": "glacius",
+       "effects": {
+        "rel": {
+         "luna": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Poproś łódź, żeby wróciła",
+       "desc": "Powiedz jej, że na dziś wystarczy",
+       "result": "Luna głaszcze burtę, a Ty mówisz to na głos i czujesz się tylko trochę głupio. Łódź zawraca. Przy pomoście nie dobija do swojego miejsca, tylko staje w poprzek, tak żeby nie dało się jej ominąć.",
+       "next": "s3-boat",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-list",
+     "location": "library",
+     "title": "Czwarte nazwisko",
+     "text": "W rejestrze pierwszorocznych jedno nazwisko jest skreślone cienką, uprzejmą kreską. Theo Marsh. Obok dopisek: „zrezygnował na pomoście”. Nie ma dalszego ciągu. „Zrezygnował”, powtarza Luna, „to takie słowo, które zamyka drzwi od zewnątrz”. Pod rejestrem leży koperta z jego adresem. Nikt jej nigdy nie użył.",
+     "choices": [
+      {
+       "title": "Weź adres",
+       "desc": "Ktoś powinien był napisać już we wrześniu",
+       "result": "Adres jest zwyczajny: ulica, numer, dom z ogródkiem. Luna zauważa, że list doszedłby w jeden dzień. Od września minęło więcej niż jeden dzień i oboje macie z tym jakiś kłopot, choć to nie Wasza wina.",
+       "next": "s3-write"
+      },
+      {
+       "title": "Zapytaj, kto postawił kreskę",
+       "desc": "To nie zarzut, tylko pytanie",
+       "result": "To pismo McGonagall. Znajdujecie ją przy schodach. „Robiłam to sto razy”, mówi po chwili. „Zwykle myślę o tych, którzy przypłynęli”. Zdejmuje okulary. „Napiszcie, proszę. I powiedzcie, co odpowiedział”.",
+       "next": "s3-write",
+       "effects": {
+        "mentor": {
+         "wray": 1
+        }
+       }
+      },
+      {
+       "title": "Wróćcie do łodzi z nazwiskiem",
+       "desc": "Może chce je tylko usłyszeć",
+       "result": "Mówicie „Theo Marsh” nad burtą. Łódź przechyla się w Waszą stronę jak ktoś, kto nadstawia ucha, i wypluwa z zęzy mosiężny gwoździk. Ten od czwartej tabliczki.",
+       "next": "s3-boat"
+      }
+     ]
+    },
+    {
+     "id": "s3-write",
+     "location": "lake",
+     "title": "List na pomoście",
+     "text": "Siedzicie na deskach z nogami nad wodą. Theo mieszka dwie godziny stąd i ma prawo nie chcieć o tym wszystkim słyszeć. Luna trzyma pióro. „Można mu napisać, że powinien wrócić. Można, że nic się nie stało. Albo prawdę. Tylko nie wiem, która jest nasza”. Siódma łódź podpływa bliżej i opiera się o słupek.",
+     "choices": [
+      {
+       "title": "Napiszcie, że miejsce jest wolne",
+       "desc": "Bez terminu i bez namawiania",
+       "result": "„Drogi Theo, łódź numer siedem trzyma Ci miejsce. Nie spieszy się. Jest bardzo stabilna, sprawdziliśmy”. Luna rysuje na dole łódkę, a pod nią dużo wody, która wcale nie wygląda groźnie.",
+       "next": "end:seat",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytajcie, jak mu jest",
+       "desc": "Tylko tyle. I podpiszcie się",
+       "result": "Odpowiedź przychodzi po trzech dniach. „Dobrze. Mam psa. Czasem mi się to jezioro śni. Czy tam naprawdę są kałamarnice?”. Luna odpisuje, że jest jedna, ale za to towarzyska.",
+       "next": "end:friend",
+       "effects": {
+        "rel": {
+         "luna": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Opiszcie swoją pierwszą przeprawę",
+       "desc": "Razem z tym, czego się baliście",
+       "result": "Piszesz o rękach zaciśniętych na burcie i o tym, że nikt wtedy się nie przyznał. Luna dopisuje, że ona płakała, ale z ciekawości. List ma cztery strony i ani jednej rady.",
+       "next": "end:friend",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-boat",
+     "location": "lake",
+     "title": "W poprzek pomostu",
+     "text": "Siódma łódź nie chce wrócić na swoje miejsce. Stoi w poprzek i lekko puka burtą o deski. W środku są trzy tabliczki i puste pole. „Myślę, że ona nie potrzebuje, żeby ktoś wsiadł”, mówi Luna. „Potrzebuje, żeby ktoś powiedział, że już wolno przestać czekać. Albo że wolno czekać dalej”.",
+     "choices": [
+      {
+       "title": "Przybijcie tabliczkę z nazwiskiem",
+       "desc": "Kto był spodziewany, ten jest na liście",
+       "result": "Gwoździk wchodzi w starą dziurkę bez młotka. „Theo Marsh”. Łódź unosi się na wodzie trochę równiej i sama wraca do szeregu. Wieczorem nie wypływa. Tylko kołysze się, jak ktoś, kto dobrze śpi.",
+       "next": "end:seat"
+      },
+      {
+       "title": "Zwolnij ją z obowiązku",
+       "desc": "Powiedz na głos, że to nie jej wina",
+       "result": "„Zrobiłaś wszystko, jak trzeba”, mówisz do łodzi. Luna kiwa głową z całą powagą. Woda pod burtą wzdycha, długo i z bąbelkami. Od tej chwili numer siedem jest zwykłą łódką i chyba jej ulżyło.",
+       "next": "end:rest",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Popłyńcie w niej na zmianę z innymi",
+       "desc": "Czwarte miejsce dla tego, kto potrzebuje",
+       "result": "Pierwszy zgłasza się drugoroczny, który pokłócił się z bratem. Potem Neville. Potem Filch, który twierdzi, że sprawdza stan techniczny. Na środku jeziora nikt nic nie musi mówić i łódź najwyraźniej to lubi.",
+       "next": "end:rest",
+       "effects": {
+        "rel": {
+         "luna": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "seat",
+     "title": "Miejsce czwarte",
+     "text": "Siódma łódź nie wypływa już sama. Na czwartym miejscu leży poduszka, którą Luna wymienia, gdy zamoknie. We wrześniu, mówi, zobaczymy. Albo w którymś następnym. Łódki mają inne zegary niż ludzie.",
+     "effects": {
+      "points": 4,
+      "rel": {
+       "luna": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "friend",
+     "title": "Korespondencja",
+     "text": "Theo pisze co dwa tygodnie. Uczy się pływać i opisuje to bardzo zabawnie. O szkole nie wspomina, a Wy nie pytacie. W ostatnim liście jest rysunek psa w łódce. Ktoś mały siedzi obok niego i trzyma się burty tylko jedną ręką.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "luna": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "rest",
+     "title": "Zwykła łódka",
+     "text": "Numer siedem ma suchą ławkę i nową listę pasażerów, na którą każdy może się wpisać. Najczęściej wpisują się ci, którzy nie wiedzą dokąd. Wracają po godzinie i też nie wiedzą, ale jakoś lżej.",
+     "effects": {
+      "points": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "v7-lamplighter",
+   "title": "Mapa z czwartą drogą",
+   "size": "long",
+   "giver": "hermione",
+   "start": {
+    "stageMin": 5,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "summary": "Stara mapa listonosza pokazuje drogę, która omija wszystkie bramy i której ktoś wciąż używa.",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Mapa listonosza",
+     "text": "Hermiona dostała mapę w dziale zwrotów. Narysował ją wiejski listonosz sto lat temu. Są na niej trzy drogi, które znacie, i czwarta: cienka kreska wokół zamku, przez wieś, Las i brzeg jeziora. Zaznaczono na niej dwanaście kamieni. „Papier jest stary”, mówi Hermiona. „Ale ta plama wosku na kamieniu piątym jest z zeszłego tygodnia”.",
+     "choices": [
+      {
+       "title": "Zacznijcie od kamienia we wsi",
+       "desc": "Ktoś mógł widzieć, kto tam chodzi",
+       "result": "Hermiona pakuje mapę, lupę, drugą lupę i kanapki. „Nie mówię, że to ważne”, zaznacza. „Mówię, że to się nie zgadza. To gorsze”.",
+       "next": "s2-village"
+      },
+      {
+       "title": "Zacznijcie od kamienia w Lesie",
+       "desc": "Wosk jest właśnie tam",
+       "result": "Hermiona nie lubi tego pomysłu tak dokładnie, że przygotowała listę powodów. Czyta ją po drodze. Kończy przy furtce, na punkcie jedenastym, i sama ją otwiera.",
+       "next": "s2-forest"
+      },
+      {
+       "title": "Porównaj mapę z dawnymi planami",
+       "desc": "Historia Magii się przydaje",
+       "result": "W planach sprzed dwustu lat droga ma nazwę: Obchód. I dopisek: „Światło co noc, aż po wschód. Obowiązek stróża”. Żaden późniejszy dokument nie wspomina, żeby ten obowiązek zniesiono.",
+       "next": "s2-forest",
+       "need": {
+        "knowledge": {
+         "history": 40
+        }
+       },
+       "effects": {
+        "flags": [
+         "q-v7-lamplighter-round"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-village",
+     "location": "village",
+     "title": "Kamień za pocztą",
+     "text": "Kamień stoi za pocztą, wrośnięty w pokrzywy. Ma wydrążoną wnękę, a w niej ogarek, jeszcze miękki. Poczmistrzyni wzrusza ramionami. „Świeci się co rano, kiedy otwieram. Zawsze myślałam, że to szkoła”. Hermiona notuje. „A szkoła myśli, że to wieś”, mówi powoli.",
+     "choices": [
+      {
+       "title": "Zapytaj, kto kupuje tu świece",
+       "desc": "Dwanaście kamieni to dużo wosku",
+       "result": "Poczmistrzyni prowadzi Was do sklepu obok. Świece bierze co miesiąc szkolny woźny. Płaci własnymi pieniędzmi i zawsze prosi o najtańsze. „I o niemówienie”, dodaje sklepikarz po niewczasie i zakrywa usta.",
+       "next": "s3-lake"
+      },
+      {
+       "title": "Zostańcie do zmroku i popatrzcie",
+       "desc": "Ktoś przyjdzie zapalić następną",
+       "result": "Siedzicie za beczką z deszczówką. Przychodzi zgarbiony cień z latarnią i kotem. Wymienia ogarek, poprawia pokrzywy, żeby zasłaniały wnękę, i kłania się kamieniowi. Kot patrzy prosto na Was i nic nie mówi.",
+       "next": "s3-lake",
+       "effects": {
+        "rel": {
+         "hermione": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Dotknij kamienia różdżką",
+       "desc": "Finite pokaże, czy śpi w nim zaklęcie",
+       "result": "Czar nie kończy niczego, tylko brzęczy, jakby trafił na bardzo długą strunę. W odpowiedzi daleko nad jeziorem odzywa się drugi kamień. „To jest obwód”, szepcze Hermiona. „One trzymają się za ręce”.",
+       "next": "s3-lake",
+       "spell": "dispel",
+       "effects": {
+        "flags": [
+         "q-v7-lamplighter-round"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-forest",
+     "location": "forest",
+     "title": "Kamień piąty",
+     "text": "Kamień stoi pod świerkiem, omszały z każdej strony oprócz jednej, wygładzonej setkami dłoni. We wnęce pali się świeca, a obok niej ktoś zostawił spodeczek z mlekiem. Hermiona klęka przy odcisku w błocie. „But, lewy, starty na zewnątrz. Ktoś utyka. I obok łapki, bardzo małe”. Oboje wiecie, czyje to łapki.",
+     "choices": [
+      {
+       "title": "Idźcie po odciskach",
+       "desc": "Prowadzą w dół, do jeziora",
+       "result": "Ślady są stare i nowe, jedne na drugich. Ktoś chodził tędy tyle razy, że ścieżka zapadła się o dłoń. Hermiona przestaje notować. „To nie jest przechadzka”, mówi. „To jest praca”.",
+       "next": "s3-lake"
+      },
+      {
+       "title": "Zdmuchnij świecę i zobacz, co się stanie",
+       "desc": "Tylko na chwilę",
+       "result": "Las cichnie natychmiast, jak ucięty nożem. Pod korzeniami coś stuka raz, blisko. Hermiona zapala knot z powrotem, zanim zdążysz się odezwać, i przez całą drogę trzyma Cię za rękaw.",
+       "next": "s3-lake",
+       "effects": {
+        "flags": [
+         "q-v7-lamplighter-dark"
+        ],
+        "moral": {
+         "law": -1
+        }
+       }
+      },
+      {
+       "title": "Dolej kotu mleka i poczekaj",
+       "desc": "Pani Norris jest punktualna",
+       "result": "Kotka przychodzi o zmierzchu, pije i rusza przed siebie, oglądając się za każdym zakrętem. Pierwszy raz w życiu idziecie za nią, a nie przed nią. Doprowadza Was na brzeg.",
+       "next": "s3-lake",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-lake",
+     "location": "lake",
+     "title": "Dwunasty kamień",
+     "text": "Przy dwunastym kamieniu, tuż nad wodą, stoi Filch. Latarnia mu się trzęsie. Próbuje zapalić knot krzesiwem, trzeci raz, czwarty. Nie ma różdżki. Nigdy jej przy nim nie widzieliście i nagle rozumiecie, że to nie przypadek. „Nie patrzeć”, mówi, nie odwracając się. „Kto tam jest, niech nie patrzy”. Pani Norris siada między Wami a nim.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v7-lamplighter-dark"
+        ]
+       },
+       "text": "Przy dwunastym kamieniu, tuż nad wodą, stoi Filch. Trzęsie się z zimna i ze złości. „Piąta zgasła. Dziś. Pierwszy raz od dwudziestu sześciu lat”. Próbuje zapalić knot krzesiwem, trzeci raz, czwarty. Nie ma różdżki i nagle rozumiecie, że to nie przypadek. Hermiona robi się bardzo czerwona. „Nie patrzeć”, mówi Filch. Pani Norris patrzy za to prosto na Ciebie."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Odwróćcie się plecami",
+       "desc": "I poczekajcie, aż mu się uda",
+       "result": "Krzesiwo zgrzyta jeszcze sześć razy. Potem na wodzie przed Wami pojawia się odbicie płomyka. „Już”, mówi Filch zupełnie innym głosem. „Już można”.",
+       "next": "s4-hut",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Osłoń krzesiwo dłońmi od wiatru",
+       "desc": "Bez różdżki i bez słowa",
+       "result": "Jego ręce są zimne i szorstkie, i sztywnieją, kiedy podchodzisz. Knot łapie za pierwszym razem. Stoicie we troje nad jednym płomykiem. „Wiatr”, mruczy Filch. „To przez wiatr”. „Tak”, mówi Hermiona. „Okropny”.",
+       "next": "s4-hut",
+       "effects": {
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj wprost, co tu robi",
+       "desc": "Jest noc, a uczniów obowiązują zasady",
+       "result": "„A Was nie obowiązują?”, warczy odruchowo. Potem coś w nim siada. „Robię, co trzeba. Dwanaście świec. Jak nie ja, to kto? Pytałem kiedyś. Powiedzieli, że kamienie są ozdobne”.",
+       "next": "s4-round"
+      }
+     ]
+    },
+    {
+     "id": "s4-hut",
+     "location": "hall",
+     "title": "Składzik na miotły",
+     "text": "Filch wpuszcza Was do składziku za Wielką Salą. Na ścianie wisi dwadzieścia sześć kalendarzy, każdy dzień odhaczony. „Poprzedni stróż pokazał mi drogę i umarł. Nikt mi nie kazał. Nikt mi nie zabronił”. Patrzy na swoje ręce. „Każdy pierwszoroczny zapaliłby to jednym machnięciem. Ja potrzebuję całej nocy”. Kolano ma owinięte szmatą.",
+     "choices": [
+      {
+       "title": "Zaproponujcie, że weźmiecie dyżury",
+       "desc": "Kolano nie wytrzyma następnej zimy",
+       "result": "„Uczniowie? Po nocy?”. Filch wygląda, jakby proponowano mu deser z pająków. Potem patrzy na kolano i na dwadzieścia sześć lat krzyżyków. „Trzeba by Was wszystkiego nauczyć”, mówi. To prawie zgoda.",
+       "next": "s5-choice",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, przed czym to chroni",
+       "desc": "On jeden chodzi tam co noc",
+       "result": "Filch długo dłubie w wosku. „Nie wiem”, mówi wreszcie. „Raz zgasły dwie. Jak zasnąłem. Rano wszystkie zegary w zamku chodziły do tyłu, a dyrektor zapytał mnie przy śniadaniu, czy dobrze spałem. Więcej nie zasnąłem”.",
+       "next": "s5-choice",
+       "effects": {
+        "flags": [
+         "q-v7-lamplighter-asked"
+        ]
+       }
+      },
+      {
+       "title": "Obejrzyjcie kolano",
+       "desc": "Wiedza z Eliksirów i trochę stanowczości",
+       "result": "„Precz”, mówi Filch, ale nogi nie cofa. Kompres z pokrzywy grzeje jak piec. Po kwadransie zgina kolano, prostuje i zgina. Nie dziękuje. Przysuwa Wam za to jedyne dwa krzesła, a sam siada na wiadrze.",
+       "next": "s5-choice",
+       "need": {
+        "knowledge": {
+         "potions": 30
+        }
+       },
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-round",
+     "location": "lake",
+     "title": "Obchód",
+     "text": "Filch rusza i nie zaprasza, ale też nie zabrania. Idziecie za latarnią, kamień po kamieniu. Przy każdym mówi coś pod nosem. Przy siódmym słyszysz wreszcie co: „Dobranoc, siódmy”. Od czwartego do szóstego nikt nie odzywa się ani słowem, bo kolano boli go tak, że słychać. Dwadzieścia sześć lat, mówi. Bez urlopu.",
+     "choices": [
+      {
+       "title": "Ponieś latarnię",
+       "desc": "Nie zabieraj jej, tylko weź",
+       "result": "Oddaje ją dopiero przy ósmym kamieniu i pilnuje przez trzy następne, jak Ci idzie. „Wyżej. Nie machać. To nie jest zabawka”. Przy dwunastym mówi „dobranoc” trochę ciszej, żeby zostało miejsce na Twoje.",
+       "next": "s5-choice",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Powiedz „dobranoc” ósmemu",
+       "desc": "Skoro każdy dostaje, to każdy",
+       "result": "Filch staje. Nie odwraca się przez dłuższą chwilę. „Ósmy lubi, jak mu się poprawi mech”, burczy w końcu. Poprawiasz mech. Hermiona ociera oczy i utrzymuje, że to dym.",
+       "next": "s5-choice",
+       "effects": {
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zanotuj trasę i godziny",
+       "desc": "Ktoś musi to umieć, gdyby jego zabrakło",
+       "result": "„Po co to pisać? Przecież ja pamiętam”. Potem milknie, bo sam słyszy, co powiedział. Przy następnym kamieniu dyktuje. Dyktuje do rana, a Hermiona pisze przy latarni, dopóki nie skończy jej się atrament.",
+       "next": "s5-choice",
+       "effects": {
+        "flags": [
+         "q-v7-lamplighter-asked"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5-choice",
+     "location": "hall",
+     "title": "Trzynasty krzyżyk",
+     "text": "Do świtu zostało pół godziny. Hermiona trzyma mapę, Filch czapkę. Jeśli dyrektor się dowie, stróż dostanie pomoc, a może i wymówienie, bo okaże się, że od lat robił coś, czego nikt nie nadzorował. I wszyscy dowiedzą się, dlaczego używał krzesiwa. „Nie chcę litości”, mówi Filch. „Chcę, żeby się paliło”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-v7-lamplighter-round"
+        ]
+       },
+       "text": "Do świtu zostało pół godziny. Na mapie widać już wszystko: dwanaście kamieni, jeden krąg i jeden człowiek, który domyka go co noc. To najstarszy obowiązek w tym zamku i nikt poza Wami o nim nie pamięta. Dyrektor mógłby dać stróżowi pomoc albo wymówienie, a przy okazji wszyscy dowiedzieliby się o krzesiwie. „Nie chcę litości”, mówi Filch. „Chcę, żeby się paliło”."
+      },
+      {
+       "when": {
+        "flagsAll": [
+         "q-v7-lamplighter-asked"
+        ]
+       },
+       "text": "Do świtu zostało pół godziny. Filch powiedział Wam dziś więcej niż komukolwiek przez dwadzieścia sześć lat i wygląda, jakby już tego żałował. Dyrektor mógłby mu dać pomoc albo wymówienie, a przy okazji wszyscy dowiedzieliby się, dlaczego używa krzesiwa. „Nie chcę litości”, mówi. „Chcę, żeby się paliło. Resztę możecie sobie wziąć”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Podzielcie się obchodem po cichu",
+       "desc": "Trzy osoby, jeden kot, żadnych plakatów",
+       "result": "Ustalacie grafik na odwrocie starego regulaminu. Filch bierze poniedziałki, środy i wszystkie burze. Przy Waszych imionach stawia najpierw ołówkiem znak zapytania, a potem, po namyśle, poprawia go na kropkę.",
+       "next": "end:watch",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Idźcie do dyrektora razem z nim",
+       "desc": "On mówi, Wy tylko stoicie obok",
+       "result": "Filch mówi sam. O kamieniach, o krzesiwie i o dwudziestu sześciu latach, w tej kolejności. Dumbledore wstaje w połowie i do końca już nie siada. „Panie Filch”, mówi, „byłem przekonany, że robi to zamek”.",
+       "next": "end:named",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "dumbledore": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Obiecajcie, że nikt się nie dowie",
+       "desc": "To jego sprawa i jego noc",
+       "result": "Hermiona składa mapę i pierwszy raz w życiu oddaje do biblioteki dokument z karteczką „bez uwag”. Filch patrzy, jak to robi. „Schody na trzecim”, mówi. „Nie skrzypią przy ścianie. Gdyby ktoś kiedyś wracał późno”.",
+       "next": "end:silent"
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "watch",
+     "title": "Dobranoc, siódmy",
+     "text": "Świec jest dwanaście, a stróżów troje i pół, licząc Panią Norris. Na korytarzu Filch nadal krzyczy na Was tak samo jak na innych. Tylko na kalendarzu w składziku co trzeci krzyżyk ma inny charakter pisma i żaden dzień nie jest pusty.",
+     "effects": {
+      "points": 5,
+      "rel": {
+       "hermione": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "named",
+     "title": "Strażnik Obchodu",
+     "text": "W Wielkiej Sali, między herbami, wisi nowa tabliczka: „Argus Filch, Strażnik Obchodu, dwadzieścia sześć lat”. Dostał nowe buty i zapas dobrych świec. Różdżki nikt mu nie proponował. Zapytano za to, czy nauczy kogoś krzesać ogień. Zgłosiło się dziewięć osób.",
+     "effects": {
+      "points": 5,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    },
+    {
+     "id": "silent",
+     "title": "Bez uwag",
+     "text": "Mapa stoi w bibliotece w złym dziale, pod złą literą, i tylko troje ludzi wie dlaczego. Czasem w śnieżną noc na parapecie Waszego pokoju wspólnego pojawia się talerzyk z ciastkiem. Twardym i starym. Ze składziku, w którym nikt nigdy nikogo nie częstuje.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    }
+   ],
+   "notes": "q-v7-lamplighter-round: gracz wie, że kamienie tworzą krąg. q-v7-lamplighter-dark: zdmuchnął świecę. q-v7-lamplighter-asked: Filch opowiedział o obchodzie. Quest nie wyjaśnia, przed czym chroni krąg."
+  }
+ ]
+}
