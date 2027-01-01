@@ -228,7 +228,7 @@
      "id": "s2-wall",
      "location": "court",
      "title": "Od zewnątrz",
-     "text": "Od strony dziedzińca widać okna czwartego piętra i piątego, a między nimi dwa okna, które nie należą do niczego. W jednym stoi zbroja i macha. „BERTRAND!”, wrzeszczy George. Zbroja kłania się. „On tam jest, a korytarza nie ma”, mówi Fred. Pierwszy raz widzisz, że żadnemu z nich nie jest do śmiechu.",
+     "text": "Od strony dziedzińca widać okna czwartego piętra i piątego, a między nimi dwa okna, które nie należą do niczego. W jednym stoi zbroja i macha. „BERTRAND!”, wrzeszczy George. Zbroja kłania się. „On tam jest, a korytarza nie ma”, mówi Fred. Żaden z nich się nie śmieje.",
      "choices": [
       {
        "title": "Zrób z okna drzwi",
@@ -928,7 +928,7 @@
       {
        "title": "Sprawdźcie wszystkie jej źródła",
        "desc": "Czterdzieści jeden książek",
-       "result": "„Czterdzieści trzy”, poprawia Hermiona i pierwszy raz tego dnia się ożywia. Dzielicie stos na pół. O północy macie dwie kawy, siedem zakładek i pewność, że w żadnej książce tego nie ma. To ani trochę nie pomaga.",
+       "result": "„Czterdzieści trzy”, poprawia Hermiona i od razu się ożywia. Dzielicie stos na pół. O północy macie dwie kawy, siedem zakładek i pewność, że w żadnej książce tego nie ma. To ani trochę nie pomaga.",
        "next": "s2-books",
        "effects": {
         "moral": {
@@ -1146,7 +1146,7 @@
       {
        "title": "Weź karty i dwa krzesła",
        "desc": "Nudę da się leczyć",
-       "result": "„Nie gram”, mówi Filch. Gra. Oszukuje tak nieporadnie, że trzeba udawać, że się tego nie widzi. O północy jest Ci winien szesnaście świec i pierwszy raz od rana nie patrzy na drzwi.",
+       "result": "„Nie gram”, mówi Filch. Gra. Oszukuje tak nieporadnie, że trzeba udawać, że się tego nie widzi. O północy jest Ci winien szesnaście świec i zapomina patrzeć na drzwi.",
        "next": "s2",
        "effects": {
         "moral": {

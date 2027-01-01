@@ -18,10 +18,10 @@ const hero=(at=0,fate:string='name')=>{const p=sixth(fresh(),at);p.flags.push('c
 /** Cały tekst roku, razem z wyprawami. */
 const TEXT=[...NEW.flatMap(q=>[q.summary,...q.steps.flatMap(s=>[s.text,...(s.variants??[]).map(v=>v.text),...s.choices.flatMap(c=>[c.title,c.desc,c.result])]),...q.endings.map(e=>e.text)]),...trips.flatMap(t=>[...t.beats.flatMap(b=>[b.text,...Object.values(b.asides),...b.choices.flatMap(c=>[c.title,c.desc,c.result])]),...Object.values(t.endings).map(e=>e.text)])];
 /** Słowa skierowane w cytatach do Snape’a, Rhysa i Hermiony. */
-const TO_OTHERS:string[]=['Zestarzałeś','powiedziałeś','Miałaś'];
+const TO_OTHERS:string[]=['Zestarzałeś','powiedziałeś','Miałaś','zgubiłeś'];
 const refs=(c:Condition|undefined):string[]=>!c?[]:[...(c.quest?[c.quest.id]:[]),...(c.any??[]).flatMap(refs)];
 describe('1.4 fabuła szóstego roku: zakres',()=>{
- it('dwa rozdziały, dwanaście questów i cztery wyprawy w różnych miesiącach',()=>{expect(NEW).toHaveLength(14);expect(side).toHaveLength(12);expect(trips).toHaveLength(4);expect(new Set(trips.map(t=>t.month)).size).toBe(4);expect(new Set(side.map(q=>q.start.monthFrom??0)).size).toBeGreaterThanOrEqual(7)});
+ it('dwa rozdziały, czternaście questów i cztery wyprawy w różnych miesiącach',()=>{const plot=(q:{id:string})=>!/^y\d-(way|house)-/.test(q.id);expect(NEW.filter(plot)).toHaveLength(16);expect(side.filter(plot)).toHaveLength(14);expect(trips).toHaveLength(4);expect(new Set(trips.map(t=>t.month)).size).toBe(4);expect(new Set(side.map(q=>q.start.monthFrom??0)).size).toBeGreaterThanOrEqual(7)});
  it('piąty rok nie widzi żadnego z nich',()=>{const p=fifth(fresh(),9*WEEK);p.flags.push('knot-done');expect(questsWith(p,'available').filter(q=>q.start.year===6)).toEqual([])});
  it('rozdział XI jest pierwszy na liście po każdym zakończeniu rozdziału X',()=>{const first=FATES.map(f=>{const p=hero(0,f),s=questScene(p,questOf('ch11')!)!;expect(questStatus(p,questOf('ch11')!)).toBe('available');expect(questsHere(move(p,s.location)).offers[0].id).toBe('ch11');return s.id});expect(first).toEqual(['s1','s1','s1','s1'])});
  it('rozdział XII otwiera się po każdym zakończeniu rozdziału XI, ale nie wcześniej niż w lutym',()=>{const ch12=questOf('ch12')!;for(const e of questOf('ch11')!.endings){const p=hero(5*WEEK);p.quests!.ch11=done(e.id);expect(questStatus(p,ch12)).toBe('available');p.time-=1;expect(questStatus(p,ch12)).not.toBe('available');expect(chapterStep(p)!.next).toMatch(/luty/)}expect(questStatus(hero(5*WEEK),ch12)).not.toBe('available')});

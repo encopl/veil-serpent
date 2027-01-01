@@ -1,4 +1,4 @@
-# Veil of the Serpent · v1.6.0-beta.1
+# Veil of the Serpent · v1.8.0-beta.1
 
 Grywalne dwanaście oryginalnych rozdziałów nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
@@ -22,7 +22,7 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
 - 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
-- 159 questów z rozgałęzieniami i 477 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
+- 167 questów z rozgałęzieniami i 509 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
 - Osobne zaufanie, respekt i strach każdej osoby oraz dziennik ze śledzeniem, kategoriami i filtrami.
 - 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
 - Miejsca poza zamkiem: Hogsmeade w weekendy, skraj Zakazanego Lasu i brzeg jeziora. Dziewięć wyjazdów w dwóch latach, z wybranym towarzyszem i 27 możliwymi pamiątkami.

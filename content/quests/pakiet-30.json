@@ -96,6 +96,23 @@
          "loyalty": 1
         }
        }
+      },
+      {
+       "title": "Stań na lodzie pierwszy raz tak jak on",
+       "desc": "Bez rady, za to z tym samym strachem",
+       "result": "Schodzisz na lód obok niego i nie udajesz, że to nic. Kolana drżą Wam w tym samym rytmie. „To nie jest metoda”, mówi Lucjusz. „Nie”, przyznajesz. „Ale nie w pojedynkę”. Rozważa to przez całe pół metra. Potem łapie Cię za rękaw i żadne z Was nie pada.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
       }
      ]
     },
@@ -352,6 +369,34 @@
       {
        "when": {
         "quest": {
+         "id": "y4-keys",
+         "ending": "told"
+        }
+       },
+       "text": "Październik. „Miesiąc”, mówi Lupin i zapina walizkę, która i tak się otwiera. „W czwartki przychodzi tu dwadzieścioro ludzi, którzy boją się różnych rzeczy”. Zdejmuje z kółka pęk kluczy. Między kluczem do czekolady a kluczem do gabinetu wisi mały, wytarty, dobrze Ci znany. „Ten oddaję osobno”, mówi. „Od dwóch lat wiem, że nie zejdziesz tam bez słowa. Resztę zostawiam z tego samego powodu”."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y4-keys",
+           "ending": "denied"
+          }
+         },
+         {
+          "quest": {
+           "id": "y4-keys",
+           "ending": "half"
+          }
+         }
+        ]
+       },
+       "text": "Październik. „Miesiąc”, mówi Lupin i zapina walizkę, która i tak się otwiera. „W czwartki przychodzi tu dwadzieścioro ludzi, którzy boją się różnych rzeczy”. Kładzie na biurku pęk kluczy i przytrzymuje go dłonią. „Klucz do krypty zostawiłem u Minerwy. Rozumiesz, dlaczego”. To nie jest pytanie. Potem zabiera dłoń. „Światło trzeba zapalać z lewej strony. I proszę nie udawać, że niczego się nie boisz”."
+      },
+      {
+       "when": {
+        "quest": {
          "id": "y5-career",
          "ending": "teach"
         }
@@ -375,7 +420,7 @@
       {
        "title": "„Jeden klucz jest do czekolady, prawda?”",
        "desc": "Najważniejsze pytanie",
-       "result": "„Najmniejszy”, przyznaje Lupin i pierwszy raz tego dnia wygląda na spokojnego. „Kto o to pyta, ten da sobie radę. Dawkowanie: jedna kostka na jeden wstyd. Przy bardzo dużym wstydzie dwie”. Walizka się otwiera. Pomagasz mu na niej usiąść.",
+       "result": "„Najmniejszy”, przyznaje Lupin i wygląda na spokojniejszego. „Kto o to pyta, ten da sobie radę. Dawkowanie: jedna kostka na jeden wstyd. Przy bardzo dużym wstydzie dwie”. Walizka się otwiera. Pomagasz mu na niej usiąść.",
        "next": "s2",
        "effects": {
         "moral": {
@@ -411,6 +456,23 @@
        "effects": {
         "moral": {
          "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Pokaż im, jak się przegrywa",
+       "desc": "Niech ktoś z sali Cię rozbroi",
+       "result": "Zgłasza się najmniejsza osoba z ostatniej ławki. Twoja różdżka leci pod szafę, a Ty kłaniasz się nisko i mówisz: „Dziękuję. Jeszcze raz”. Dziewiętnaście osób przestaje patrzeć na drzwi. Dwudziesta robi pół kroku za próg, żeby widzieć lepiej.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3-inside",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
         }
        }
       }
@@ -642,6 +704,23 @@
          "honesty": 2
         }
        }
+      },
+      {
+       "title": "Weź rozmowę z mamą na siebie",
+       "desc": "Ron i brew dostaną dodatkowy kwadrans",
+       "result": "Pani Weasley wchodzi, a Ty zaczynasz od pogody, przechodzisz do ciasta i słyszysz własny głos opowiadający o rozmnażaniu puffków. Słucha uprzejmie. „Kochanie”, przerywa w końcu, „czego mu brakuje tym razem? Bo jak ucha, to mam wprawę”.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "end:mum",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
+        }
+       }
       }
      ]
     }
@@ -740,7 +819,7 @@
       {
        "title": "Podziękujcie i zostawcie wszystko, jak jest",
        "desc": "Sejf działa, póki nikt o nim nie wie",
-       "result": "„Dziękuję, że nie pozwoliła mi pani spłonąć”, mówi Hermiona. Pani Pince przestawia lampę z ręki do ręki. „Miałaś ładny charakter pisma”, odpowiada szorstko. „Szkoda by było”. Zamyka kratę i pierwszy raz w dziejach nie przekręca klucza.",
+       "result": "„Dziękuję, że nie pozwoliła mi pani spłonąć”, mówi Hermiona. Pani Pince przestawia lampę z ręki do ręki. „Miałaś ładny charakter pisma”, odpowiada szorstko. „Szkoda by było”. Zamyka kratę i nie przekręca klucza.",
        "next": "end:safe",
        "effects": {
         "moral": {
@@ -758,6 +837,23 @@
          "ambition": 2
         },
         "points": 1
+       }
+      },
+      {
+       "title": "Sprawdź, kto przybijał pieczątki",
+       "desc": "Sto siedem razy ten sam zawijas",
+       "result": "Zawijas powtarza się w karcie bibliotecznej, w rubryce „Podpis pracownika”. Pani Pince nie zaprzecza. „Kazano mi je wyrzucić”, mówi. „Wpisałam do zakazanych. Zakazanych nie wolno wyrzucać”. Hermiona patrzy na nią, jakby zobaczyła nowy gatunek smoka.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "end:safe",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
        }
       }
      ]
@@ -858,7 +954,7 @@
       {
        "title": "„Niech spadnie. Zobaczy pan, kim ona jest”",
        "desc": "Prawda przed balem",
-       "result": "Nick zawisa w pół obrotu. „A jeżeli nie?”, pyta. „To tańczcie”. Myśli o tym aż do północy, a potem leci, z kryzą zawiązaną byle jak i z miną kogoś, kto pierwszy raz od czterystu lat idzie w coś wierzyć.",
+       "result": "Nick zawisa w pół obrotu. „A jeżeli nie?”, pyta. „To tańczcie”. Myśli o tym aż do północy, a potem leci, z kryzą zawiązaną byle jak i przy drzwiach zawraca, żeby ją poprawić.",
        "next": "end:bow",
        "effects": {
         "moral": {
@@ -1005,7 +1101,7 @@
       {
        "title": "Obudź ją zaklęciem",
        "desc": "Herbivicus, tylko trochę",
-       "result": "Łodyżka wystrzela na pół łokcia, rozgląda się i siada z powrotem na czterech calach, urażona. „Nie da się jej wmówić, że ktoś czeka”, mówi Neville i pierwszy raz od tygodnia się uśmiecha. „Dobrze. To znaczy, że jak rośnie, to naprawdę”.",
+       "result": "Łodyżka wystrzela na pół łokcia, rozgląda się i siada z powrotem na czterech calach, urażona. „Nie da się jej wmówić, że ktoś czeka”, mówi Neville i uśmiecha się pod nosem. „Dobrze. To znaczy, że jak rośnie, to naprawdę”.",
        "next": "s3",
        "spell": "herbivicus",
        "effects": {

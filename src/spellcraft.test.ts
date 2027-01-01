@@ -12,6 +12,7 @@ import {thinking} from './combatSim';
 import {MENTOR_IDS} from './mentors';
 import {QUESTS} from './quests';
 import {TERM_IDS,termScene} from './secondTerm';
+import {castSpell} from './testTools';
 import {RULES,SPELL_IDS,discover,requirements,spellStage,studyBlocked,studyPlace} from './spellcraft';
 import old1 from '../tests/fixtures/save-0.1.0-chapter1.json';
 import old2 from '../tests/fixtures/save-0.2.0-chapter2.json';
@@ -34,11 +35,11 @@ describe('0.5 droga: teoria, ćwiczenia, zaliczenie',()=>{
   if(r.monthFrom)expect(act({...p,time:r.monthFrom*WEEK-1},'spell:'+k).time).toBe(r.monthFrom*WEEK-1);
   const weak=(f:(q:Player)=>void)=>{const q=structuredClone(p);f(q);return studyBlocked(q,k)};
   if(r.lessons)expect(weak(q=>{q.school!.subjects[r.subject].lessons=r.lessons-1})).toMatch(/lekcje/);if(r.knowledge)expect(weak(q=>{q.school!.subjects[r.subject].knowledge=r.knowledge-1})).toMatch(/wiedza/);
-  for(let i=0;i<r.sessions;i++){expect(spellStage(p,k)).toBe('practice');const n=act(rested(p),'spell:'+k);expect(n.time).toBe(p.time+1);expect(n.spells[k]).toBeUndefined();expect(validateSave(JSON.parse(JSON.stringify(n)))).toBe(true);if(i<r.sessions-1){expect(studyBlocked(rested(n),k)).toMatch(/jutro/);p={...n,time:p.time+DAY}}else p=n}
+  for(let i=0;i<r.sessions;i++){expect(spellStage(p,k)).toBe('practice');const n=castSpell(rested(p),k);expect(n.time).toBe(p.time+1);expect(n.spells[k]).toBeUndefined();expect(validateSave(JSON.parse(JSON.stringify(n)))).toBe(true);if(i<r.sessions-1){expect(studyBlocked(rested(n),k)).toMatch(/jutro/);p={...n,time:p.time+DAY}}else p=n}
   expect(spellStage(p,k)).toBe('exam');p=rested(p);
   if(r.practice)expect(weak(q=>{q.school!.subjects[r.subject].practice=r.practice-1})).toMatch(/praktyka/);if(r.levelMin>1)expect(weak(q=>{q.level=r.levelMin-1})).toMatch(/poziom/);
   for(const [m,n] of Object.entries(r.mastery) as [SpellId,number][]){expect(weak(q=>{q.spells[m]=n-1})).toMatch(/opanowanie/);expect(weak(q=>{delete q.spells[m]})).toMatch(/opanowanie/)}
-  expect(act({...p,location:'dorm'},'spell:'+k).spells[k]).toBeUndefined();const done=act(p,'spell:'+k);expect(done.spells[k]).toBe(0);expect(done.time).toBe(p.time);expect(act(done,'spell:'+k)).toBe(done);
+  expect(act({...p,location:'dorm'},'spell:'+k).spells[k]).toBeUndefined();const done=castSpell(p,k);expect(done.spells[k]).toBe(0);expect(done.time).toBe(p.time);expect(act(done,'spell:'+k)).toBe(done);
  });
  it('zaklęcia drugiego roku są uczciwie zablokowane nawet po końcu roku i przy pełnych progach',()=>{for(const k of ['expulso','veil'] as const){const p=master(able(3*YEAR),k);p.location=studyPlace(k);p.flags.push('dark-scholar','crypt-open');p.dark={knowledge:40,uses:0,trace:0,suspicion:0,day:0,inquiry:'none'};p.study={[k]:{sessions:RULES[k].sessions,day:1,found:true}};expect(studyBlocked(p,k)).toMatch(k==='veil'?/nie jest dostępne dla uczniów/:/drugiego roku/);expect(act(p,'spell:'+k)).toBe(p);expect(act(move(p,'crypt'),'dark:learn').spells[k]).toBeUndefined()}});
  it('odkrycie nie skraca drogi',()=>{const p=act(fresh(),'welcome');expect(discover(p,'mend','light')).toEqual(['mend']);expect(discover(p,'mend')).toEqual([]);expect(p.spells.mend).toBeUndefined();expect(spellStage(p,'mend')).toBe('theory');expect(requirements(p,'mend').filter(r=>r.ok)).toEqual([])});

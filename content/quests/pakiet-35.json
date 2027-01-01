@@ -1,0 +1,1398 @@
+{
+ "package": 35,
+ "quests": [
+  {
+   "id": "y2-promise",
+   "title": "Trzeci stopień od góry",
+   "size": "short",
+   "giver": "dorian",
+   "summary": "Draco chce, żeby o listach bez podpisu nie dowiedział się nikt więcej. Prosi o słowo.",
+   "start": {
+    "year": 2,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "any": [
+     {
+      "quest": {
+       "id": "y2-letters",
+       "ending": "ash"
+      }
+     },
+     {
+      "quest": {
+       "id": "y2-letters",
+       "ending": "warden"
+      }
+     },
+     {
+      "quest": {
+       "id": "y2-letters",
+       "ending": "reply"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dungeon",
+     "title": "Dwa stopnie wyżej",
+     "text": "Draco siada na schodach do lochu dwa stopnie wyżej, więc musi mówić w dół. „Te listy”, zaczyna. „Wiesz o nich Ty i to wystarczy. U nas w domu, kiedy ktoś dowie się o jednym, w piątek wie całe Wiltshire”. Skubie nitkę przy mankiecie, aż nitka puszcza. „Daj słowo. Nie takie na papierze. Zwykłe”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y2-letters",
+         "ending": "warden"
+        }
+       },
+       "text": "Draco siada na schodach do lochu dwa stopnie wyżej, więc musi mówić w dół. „Lupin wie, bo Lupin zapisuje”, zaczyna. „Ty wiesz, bo tam byliśmy. I na tym koniec listy. U nas w domu lista zawsze się wydłuża, a potem ktoś przychodzi z pretensjami”. Skubie nitkę przy mankiecie. „Daj słowo, że nikt więcej. Nie takie na papierze. Zwykłe”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Masz moje słowo”",
+       "desc": "Nikomu i bez wyjątków",
+       "result": "Draco kiwa głową tyle razy, że sam to zauważa i przestaje. „Dobrze”, mówi. „To załatwione”. Nie wstaje jednak. Siedzicie jeszcze kwadrans i rozmawiacie o niczym, a on dwa razy zjeżdża o stopień niżej.",
+       "next": "end:given",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "rel": {
+         "dorian": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "„Chyba że komuś coś zagrozi”",
+       "desc": "Słowo z jednym wyjątkiem",
+       "result": "„To jest słowo z dziurą”, mówi Draco. Myśli. „Ojciec daje takie bez dziur i potem ich nie dotrzymuje”. Wyciąga rękę i cofa ją, żeby wytrzeć o szatę. Dopiero wtedy podaje Ci ją naprawdę.",
+       "next": "end:limit",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "dorian": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Nie obiecam Ci tego”",
+       "desc": "Może kiedyś trzeba będzie powiedzieć",
+       "result": "„Aha”, mówi Draco. Wstaje i otrzepuje kolana, chociaż są czyste. „Przynajmniej mówisz od razu. Zwykle dowiaduję się po fakcie”. Na dole schodów zatrzymuje się, jakby miał coś dodać, i poprawia tylko mankiet.",
+       "next": "end:refused",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "law": 1
+        },
+        "rel": {
+         "dorian": {
+          "trust": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "given",
+     "title": "Zwykłe słowo",
+     "text": "Od tego dnia Draco nie zerka już na Ciebie, kiedy ktoś przy stole mówi o sowach. Wcześniej zerkał za każdym razem. Nitkę z mankietu nosi w kieszeni i twierdzi, że zapomniał wyrzucić."
+    },
+    {
+     "id": "limit",
+     "title": "Słowo z dziurą",
+     "text": "Draco opowiada Crabbe’owi, że zna kogoś, kto daje słowo z wyjątkami. Mówi to oburzonym tonem. Tydzień później sam obiecuje coś Goyle’owi i dodaje cicho: „chyba że się pali”."
+    },
+    {
+     "id": "refused",
+     "title": "Bez słowa",
+     "text": "Draco przestaje mówić o listach. O innych rzeczach mówi dalej, może nawet trochę więcej, żeby nie było widać różnicy. Różnicę widać i oboje udajecie, że nie."
+    }
+   ],
+   "notes": "Pamiętają to y4-owl i src/bonds.ts (Draco)."
+  },
+  {
+   "id": "y3-burn",
+   "title": "Tydzień dla Freda",
+   "size": "short",
+   "giver": "fred",
+   "summary": "Pierwszoroczny od dwóch dni kicha iskrami. Fred prosi o tydzień na odtrutkę, a Hermiona pyta, skąd chłopiec miał karmelki.",
+   "start": {
+    "year": 3,
+    "stageMin": 1,
+    "monthFrom": 4
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Trzynaście dziur w obrusie",
+     "text": "Barnaby z pierwszego roku kicha i na obrusie pojawia się kolejna wypalona dziura. „Trzynasta”, liczy z dumą. Ma podkrążone oczy, bo iskry budzą go w nocy. Fred nachyla się do Ciebie. „To nasze karmelki. Tydzień i mam odtrutkę, słowo. Jak pójdzie do Pomfrey, zamkną nam cały kufer”. Z drugiej strony siada Hermiona z wypełnionym do połowy zgłoszeniem. „Wiesz może, skąd on to ma?”, pyta.",
+     "choices": [
+      {
+       "title": "„Nie wiem. Zapytam”",
+       "desc": "Daj Fredowi jego tydzień",
+       "result": "Hermiona odkłada pióro, ale nie zakręca kałamarza. „To daj znać”, mówi. Fred pod stołem ściska Ci łokieć tak mocno, że boli. Barnaby kicha po raz czternasty i ktoś bije mu brawo.",
+       "next": "s2-week",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "rel": {
+         "fred": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "„Od Freda. Zapisz to”",
+       "desc": "Dziecko nie śpi od dwóch dni",
+       "result": "Fred przestaje się uśmiechać i przez chwilę wygląda zupełnie jak Percy. „Dzięki”, mówi. Hermiona wpisuje nazwisko i dmucha na atrament. Nie patrzy na niego. „Przepraszam, Fred. On ma jedenaście lat”.",
+       "next": "s2-told",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "law": 1
+        },
+        "rel": {
+         "hermione": {
+          "trust": 1
+         },
+         "fred": {
+          "trust": -2
+         }
+        }
+       }
+      },
+      {
+       "title": "„Wiem. Daj nam czas do rana”",
+       "desc": "Jedna noc zamiast tygodnia",
+       "result": "„Do rana”, powtarza Hermiona i sprawdza zegarek. „O siódmej składam to z nazwiskiem albo bez pierwszej rubryki, jeśli on będzie spał”. Fred blednie. Tydzień skurczył się właśnie do dziesięciu godzin.",
+       "next": "s2-night",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-week",
+     "location": "dorm",
+     "title": "Piąty dzień",
+     "text": "Piątego dnia odtrutka jest niebieska i śmierdzi kapustą. „Jeszcze jedna próba”, mówi Fred. Od czterech dni mówi to samo. Barnaby przestał liczyć dziury. Siedzi w fotelu przy kominku, bo tam iskry nikomu nie przeszkadzają, i oczy zamykają mu się w pół słowa. Hermiona przeszła obok dwa razy. Za drugim razem nie zapytała już o nic, tylko przykryła go kocem.",
+     "choices": [
+      {
+       "title": "Siedź przy nim i pilnuj każdej nocy",
+       "desc": "Tydzień ma kosztować także Ciebie",
+       "result": "Śpisz w fotelu obok z wiadrem wody. Dwa razy gasisz zasłonę. Siódmego dnia o czwartej rano Barnaby wypija coś zielonego, kicha i nic się nie zapala. Fred siada na podłodze. „Nigdy więcej”, mówi. „To znaczy: nigdy więcej karmelków”.",
+       "next": "end:week",
+       "effects": {
+        "moral": {
+         "sacrifice": 2,
+         "compassion": 1
+        },
+        "rel": {
+         "hermione": {
+          "trust": -1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zostaw to Fredowi. Dał słowo",
+       "desc": "On zna się na tym najlepiej",
+       "result": "Siódmego dnia Barnaby zasypia na schodach. Budzi się osiem stopni niżej z ręką pod dziwnym kątem. Pomfrey nastawia mu ją w minutę, a potem przez godzinę pyta. Fred odpowiada pierwszy i mówi wszystko. Dopiero na końcu patrzy na Ciebie.",
+       "next": "end:slip",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "hermione": {
+          "trust": -2
+         },
+         "fred": {
+          "trust": -1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-told",
+     "location": "hall",
+     "title": "Kufer pod kluczem",
+     "text": "Barnaby śpi w skrzydle szpitalnym od obiadu i podobno chrapie. Kufer bliźniaków stoi w gabinecie McGonagall. Fred ma sześć wieczorów szorowania kociołków i siada przy innym stole, tyłem. „Miał rację, że potrzebował tygodnia”, mówi George, który nadal siada z Tobą. „I Ty masz rację. To jest najgorsze”. Zegar wybija siódmą. Fred bierze szczotkę i wychodzi.",
+     "choices": [
+      {
+       "title": "Weź drugą szczotkę i idź z nim",
+       "desc": "Sześć wieczorów dla dwojga",
+       "result": "Przez pierwszą godzinę Fred szoruje i milczy. Potem podaje Ci czysty kociołek. „Tu masz przypalone od wojny goblinów”. Szóstego wieczoru pokazuje Ci recepturę odtrutki i pyta, czy dałoby się ją zrobić szybciej niż w tydzień.",
+       "next": "end:share",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "loyalty": 1
+        },
+        "rel": {
+         "fred": {
+          "trust": 1
+         }
+        },
+        "points": -1
+       }
+      },
+      {
+       "title": "„Zrobiłoby się to jeszcze raz”",
+       "desc": "Powiedz to George’owi, żeby powtórzył",
+       "result": "George kiwa głową. „Powtórzę. On to wie”. Fred odbywa swoje sześć wieczorów, a siódmego siada już bliżej, chociaż jeszcze nie obok. Kufer wraca po feriach. Na wieku ktoś dopisał: „Nie dawać nikomu poniżej trzynastu lat”.",
+       "next": "end:told",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-night",
+     "location": "dungeon",
+     "title": "Do siódmej",
+     "text": "O trzeciej w nocy w lochach pachnie spalonym cukrem. Fred miesza, George czyta mu jego własne notatki i co chwilę pyta: „Co to za słowo?”. „Nie wiem, pisałem to na miotle”. Barnaby siedzi na ławce w kocu i kicha do wiadra. Czwarta próba robi się czarna i przestaje bulgotać. Fred patrzy na nią, potem na zegar. „Mogę mu dać tę. Prawdopodobnie jest dobra”.",
+     "choices": [
+      {
+       "title": "„Prawdopodobnie to za mało. Idziemy”",
+       "desc": "Do Pomfrey, wszyscy razem",
+       "result": "Pomfrey otwiera w czepku i nie pyta o nic, dopóki Barnaby nie zaśnie. Potem pyta o wszystko. Fred odpowiada sam i dostaje cztery wieczory szorowania. Tobie też dostaje się jeden, za chodzenie po nocy.",
+       "next": "end:night",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "compassion": 1
+        },
+        "points": -2
+       }
+      },
+      {
+       "title": "Wypij ją najpierw Ty",
+       "desc": "Ktoś musi sprawdzić",
+       "result": "Smakuje jak węgiel. Przez minutę nic. Potem kichasz i gaśnie świeca, ale nic się nie zapala. Barnaby wypija resztę i zasypia w pół łyku. Hermiona przychodzi o siódmej, patrzy na Was czworo, śpiących na ławkach, i drze pierwszą stronę zgłoszenia. Drugą zostawia.",
+       "next": "end:night",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        },
+        "rel": {
+         "fred": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "week",
+     "title": "Siedem dni",
+     "text": "Barnaby śpi i wszystkim opowiada o trzynastu dziurach. Kufer bliźniaków zostaje na miejscu. Hermiona nie złożyła zgłoszenia, bo nie miała czego wpisać w pierwszą rubrykę. Nie pyta Cię o to więcej. Pyta za to kogoś innego, kiedy ma pytanie."
+    },
+    {
+     "id": "slip",
+     "title": "Osiem stopni",
+     "text": "Barnaby nosi temblak i pokazuje go za darmo. Kufer zamknięto do lata. „Pytałam Cię”, mówi Hermiona. Tylko tyle. Fred przychodzi do Barnaby’ego codziennie i uczy go rysować lewą ręką."
+    },
+    {
+     "id": "told",
+     "title": "Dopisek na wieku",
+     "text": "W rejestrze Pomfrey przy nazwisku Barnaby’ego stoi: „wyspany”. Fred mówi Ci „cześć” na korytarzu, zawsze pierwszy i zawsze trochę za głośno. Do piwnicy pod sklepem zaprasza Cię dopiero wiosną."
+    },
+    {
+     "id": "share",
+     "title": "Kociołek od wojny goblinów",
+     "text": "Na liście ukaranych stoją obok siebie dwa nazwiska, chociaż ukarano jedno. Filch nie wie, co z tym zrobić, i na wszelki wypadek liczy szczotki. Fred mówi, że nadal jest zły. Mówi to z ustami pełnymi Twoich ciastek."
+    },
+    {
+     "id": "night",
+     "title": "Druga strona zgłoszenia",
+     "text": "Hermiona składa w zgłoszeniu tylko drugą stronę, tę bez nazwisk. Przez cały dzień ziewa i jest zła, że ziewa. Fred nosi przy sobie karteczkę: „prawdopodobnie to za mało”. Pokazuje ją George’owi przed każdą próbą."
+    }
+   ],
+   "notes": "Pamiętają to y4-useful, y6-shop i src/bonds.ts (Hermiona, Weasleyowie)."
+  },
+  {
+   "id": "y4-owl",
+   "title": "Pytanie wprost",
+   "size": "short",
+   "giver": "harry",
+   "summary": "Harry usłyszał o listach bez podpisu. Uczy w czwartki dwudziestu młodszych i chce wiedzieć, czy coś im grozi.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 5,
+    "any": [
+     {
+      "quest": {
+       "id": "y2-promise",
+       "ending": "given"
+      }
+     },
+     {
+      "quest": {
+       "id": "y2-promise",
+       "ending": "limit"
+      }
+     },
+     {
+      "quest": {
+       "id": "y2-promise",
+       "ending": "refused"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Po czwartkowych ćwiczeniach",
+     "text": "Harry zbiera poduszki po ćwiczeniach i wrzuca je do skrzyni, każdą trochę mocniej. „Crabbe się wygadał”, mówi. „Malfoy dostawał listy bez podpisu. W pierwszym roku też były takie listy i kończyły się groźbami”. Ostatnia poduszka nie trafia. „Mam tu dzieciaki, które boją się sowy na parapecie. Nie pytam, co było w środku. Pytam, czy coś im grozi”. Prawda jest taka, że tego nie wiesz.",
+     "choices": [
+      {
+       "title": "„Nie mogę o tym mówić”",
+       "desc": "To nie Twoja tajemnica",
+       "result": "Harry patrzy na Ciebie, a potem na skrzynię. „Czyli coś jest”, mówi. „Dobra. Wiem tyle, co przedtem, tylko teraz wiem jeszcze, że Ty wiesz”. Zamyka wieko. Zamek nie chce zaskoczyć i Harry siada na nim całym ciężarem.",
+       "next": "s2-closed",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "rel": {
+         "harry": {
+          "trust": -1
+         }
+        }
+       }
+      },
+      {
+       "title": "Opowiedz mu, co wiesz",
+       "desc": "Dwadzieścia osób to nie drobiazg",
+       "result": "Mówisz o pięciu listach, o szarej sowie i o słowie „synku”. Harry słucha i ani razu nie przerywa. „To nie brzmi jak groźba”, mówi w końcu. „Brzmi jak ktoś, kto tęskni”. Drapie się po karku. „On wie, że mi mówisz?”",
+       "next": "s2-open",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        },
+        "rel": {
+         "harry": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Chodź. Zapytamy go we dwoje”",
+       "desc": "Draco odpowie sam albo nie odpowie",
+       "result": "Znajdujecie Dracona na schodach do lochu, z Crabbe’em i Goyle’em. Na Wasz widok wstaje. „Aha”, mówi, zanim ktokolwiek się odezwie. Crabbe zaczyna oglądać swoje buty. Robi się ciasno, chociaż schody są szerokie.",
+       "next": "s2-three",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-closed",
+     "location": "court",
+     "title": "Kto stoi w bramie",
+     "text": "W następny czwartek Harry prowadzi ćwiczenia i co chwilę patrzy na mur, na którym siadają sowy. Myli kolejność zaklęć, a nigdy jej nie myli. Najmłodsza dziewczynka pyta, czy będzie wojna. „Nie”, odpowiada Harry. „Uważaj na łokieć”. Potem patrzy w Twoją stronę. Nie ma w tym złości. Jest takie zmęczenie, jakie mają ludzie, którzy pilnują czegoś w pojedynkę.",
+     "choices": [
+      {
+       "title": "Stań w bramie na każdym czwartku",
+       "desc": "Skoro nie możesz powiedzieć, pilnuj",
+       "result": "Stoisz w bramie do marca, w deszczu i raz w gradzie. Harry nie pyta, dlaczego. Po trzecim tygodniu przynosi Ci herbatę w kubku bez ucha. „Dalej uważam, że to głupie”, mówi. „Ale dobrze, że ktoś tu stoi”.",
+       "next": "end:guard",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        },
+        "rel": {
+         "harry": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Nie mów nic. Słowo to słowo",
+       "desc": "Harry musi Ci uwierzyć",
+       "result": "Harry przestaje patrzeć na mur dopiero po miesiącu. Nic się nie stało, więc nie było o co pytać. „To ma chronić jego czy nas?”, pyta kiedyś Ron, a Harry udaje, że nie wie, o co chodzi.",
+       "next": "end:silence",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-open",
+     "location": "dungeon",
+     "title": "Zanim zrobi to ktoś inny",
+     "text": "Do kolacji Harry zmienił ustawienie ćwiczeń i nikomu nie powiedział dlaczego. Ron zapytał. Seamus zapytał Rona. Draco siedzi na swoim stopniu, trzecim od góry, i jeszcze niczego nie słyszał, bo je jabłko i macha nogą. Za kwadrans przyjdzie tu Crabbe. Crabbe zawsze wie wszystko drugi, ale opowiada to pierwszy.",
+     "choices": [
+      {
+       "title": "Powiedz Draconowi, zanim dowie się od nich",
+       "desc": "Będzie bolało i trudno",
+       "result": "Draco odkłada jabłko na stopień. „Co do słowa?”, pyta. Mówisz, co do słowa. Myśli długo. „Wolałbym nie wiedzieć”, odzywa się. „A potem wolałbym wiedzieć, że wiesz, że wolałbym nie wiedzieć. Idź już”. Jabłko zostaje na schodach do rana.",
+       "next": "end:own",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "rel": {
+         "dorian": {
+          "trust": -1,
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Nie mów nic. Może się nie rozniesie",
+       "desc": "Harry potrafi milczeć",
+       "result": "Harry potrafi. Seamus nie. W piątek przy śniadaniu ktoś woła przez całą salę: „Malfoy, poczta dla synka!”. Draco nie odwraca głowy. Wstaje, składa serwetkę i dopiero przy drzwiach patrzy na Ciebie. Wie dokładnie, ile osób znało to słowo.",
+       "next": "end:told",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "dorian": {
+          "trust": -3
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-three",
+     "location": "dungeon",
+     "title": "Cztery stopnie, troje ludzi",
+     "text": "Crabbe i Goyle odchodzą, bo Draco patrzy na nich tak długo, aż zrozumieją. „Pytaj”, mówi do Harry’ego. Harry pyta. Draco odpowiada dwoma zdaniami, bardzo równo: że listy były, że nikomu nie groziły i że więcej nie powie. „To wszystko?”, pyta Harry. „To jest bardzo dużo”, odpowiada Draco i czerwienieje aż po uszy. Obaj patrzą teraz na Ciebie.",
+     "choices": [
+      {
+       "title": "„Ja mu wierzę”",
+       "desc": "Powiedz to do Harry’ego",
+       "result": "„No to ja też”, mówi Harry po chwili. „Na razie”. Draco kiwa głową, sztywno. Kiedy Harry odchodzi, siada z powrotem na swoim stopniu. „Następnym razem”, mówi do ściany, „uprzedź mnie choć o jedno piętro wcześniej”.",
+       "next": "end:three",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "„Pilnujcie okien oboma domami”",
+       "desc": "Niech coś z tego będzie",
+       "result": "Umawiają się na zmiany, każdy tonem człowieka, który robi drugiemu łaskę. W środy patrzy Slytherin, w czwartki ćwiczący. Draco dopisuje w grafiku małymi literami: „pod przymusem”. Ani razu nie opuszcza swojej kolejki.",
+       "next": "end:three",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "silence",
+     "title": "Słowo to słowo",
+     "text": "Słowo zostało dotrzymane i nikomu nic się nie stało. Harry przyjął to do wiadomości. W czwartki nadal ćwiczycie razem, tylko o ważne rzeczy pyta teraz najpierw Hermionę. Draco nie wie, że było o co pytać. Dowie się dopiero za rok."
+    },
+    {
+     "id": "guard",
+     "title": "Kubek bez ucha",
+     "text": "Kubek bez ucha stoi odtąd w skrzyni z poduszkami i nikt inny go nie bierze. Harry mówi czasem do młodszych, że w bramie ktoś stoi. Nie mówi, że nie wie dlaczego."
+    },
+    {
+     "id": "told",
+     "title": "Poczta dla synka",
+     "text": "Żart trwa trzy dni i umiera, bo Draco ani razu nie odpowiada. Do Ciebie też nie. Na schodach do lochu siada teraz na samej górze, gdzie jest miejsce tylko dla jednej osoby."
+    },
+    {
+     "id": "own",
+     "title": "Jabłko na schodach",
+     "text": "Przez dwa tygodnie Draco mówi do Ciebie tylko „przepraszam” i „przejście”. Trzeciego tygodnia kładzie obok Ciebie jabłko. „To jest nadal obraza”, wyjaśnia. „Po prostu mam ich za dużo”."
+    },
+    {
+     "id": "three",
+     "title": "Pod przymusem",
+     "text": "Nikt nie jest zadowolony, więc umowa trzyma się świetnie. Harry uważa, że powinno się było powiedzieć mu wcześniej. Draco uważa, że nie powinno się było w ogóle. O jednym sądzą to samo i obu to irytuje."
+    }
+   ],
+   "notes": "Pamięta to src/bonds.ts (Draco, Harry)."
+  },
+  {
+   "id": "y4-keys",
+   "title": "Drugie krzesło",
+   "size": "short",
+   "giver": "rook",
+   "summary": "Lupin wie, że ktoś chodził do krypty bez jego wiedzy. Nie pyta. Czeka z herbatą, aż ktoś mu o tym powie.",
+   "start": {
+    "year": 4,
+    "stageMin": 3,
+    "monthFrom": 7,
+    "any": [
+     {
+      "quest": {
+       "id": "ch3",
+       "ending": "secret"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch4",
+       "ending": "open"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch5",
+       "ending": "threshold"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Herbata na dwoje",
+     "text": "Lupin poprawia klasówki przy stole pod oknem. Obok stoi drugie krzesło, a przed nim filiżanka, jeszcze ciepła. „Siadaj, proszę”, mówi. „Mam tu coś, czego nie umiem ocenić”. Przesuwa do Ciebie kartkę. To nie klasówka, tylko lista nocnych kroków na schodach do krypty: godziny, daty, jego drobne pismo. Przy nazwisku jest puste miejsce. „Od dwóch lat nie wiem, co tu wpisać”.",
+     "choices": [
+      {
+       "title": "Wpisz swoje nazwisko i opowiedz resztę",
+       "desc": "Od pierwszego pukania",
+       "result": "Mówisz długo i nie po kolei. Lupin nie robi notatek. Dwa razy dolewa herbaty, raz do pełnej filiżanki, i herbata cieknie po stole aż do krawędzi. Żadne z Was jej nie wyciera.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "„Raz. Z ciekawości”",
+       "desc": "To przynajmniej kawałek prawdy",
+       "result": "„Raz”, powtarza Lupin. Liczy linijki na swojej kartce. Jest ich trzydzieści jeden. „Dziękuję, że mówisz mi o tym razie”. Składa listę na pół i wkłada ją do książki, do tej, której już nie czyta.",
+       "next": "end:half",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "„Nie wiem, o czym pan mówi”",
+       "desc": "Niczego nie ma na piśmie",
+       "result": "Lupin kiwa głową. Wygląda, jakby spodziewał się tej odpowiedzi i mimo to miał nadzieję na inną. „Wypij, zanim wystygnie”, mówi. Wraca do klasówek. Do końca wieczoru nie przewraca ani jednej kartki.",
+       "next": "end:denied",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        },
+        "rel": {
+         "warden": {
+          "trust": -2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "crypt",
+     "title": "Trzydzieści jeden linijek",
+     "text": "Schodzicie razem. Lupin świeci różdżką, ale stopnie zna na pamięć, tak samo jak Ty. „Raz w miesiącu zamykam się w pokoju i nikomu nie mówię, co tam jest”, odzywa się w połowie drogi. „Przez całe lata myślałem, że to z grzeczności. A to po prostu strach”. Na dole staje przed drzwiami. „Osmund prosił, żeby nikt nie nosił tego w pojedynkę. Miał na myśli także mnie, tylko nie chciałem słuchać”.",
+     "choices": [
+      {
+       "title": "Oddaj mu dorobiony klucz",
+       "desc": "I nie proś o niego z powrotem",
+       "result": "Klucz jest mały i wytarty od noszenia. Lupin zawiesza go na swoim kółku, między kluczem do czekolady a kluczem do gabinetu. „Będzie tu wisiał”, mówi. „Kiedy będziesz chcieć zejść, zapytaj. Zawsze powiem: chodźmy”.",
+       "next": "end:told",
+       "effects": {
+        "moral": {
+         "sacrifice": 2,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "„Proszę mówić, kiedy jest pan zmęczony”",
+       "desc": "Prawda działa w obie strony",
+       "result": "Lupin śmieje się krótko i ociera oko, bo podobno wpadł mu kurz. „To najtrudniejsze zadanie domowe, jakie dostałem”, mówi. Nazajutrz wywiesza na drzwiach gabinetu kartkę: „Dziś źle. Jutro lepiej”. Wisi krzywo i nikt się nie śmieje.",
+       "next": "end:told",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "told",
+     "title": "Trzydziesta druga linijka",
+     "text": "Na liście Lupina przybywa ostatnia linijka: „We dwoje, 19:40, bez pośpiechu”. Potem profesor drze ją i wrzuca do kominka. Drugie krzesło zostaje przy oknie. Możesz siadać, kiedy chcesz, także wtedy, gdy nie masz o czym opowiadać."
+    },
+    {
+     "id": "half",
+     "title": "Raz",
+     "text": "Drugie krzesło stoi przy oknie jeszcze przez tydzień. Potem ktoś zabiera je do innego stołu, bo brakowało. Lupin nadal uczy Cię wszystkiego, o co prosisz. Sam niczego już nie proponuje."
+    },
+    {
+     "id": "denied",
+     "title": "Zimna herbata",
+     "text": "Filiżanka stoi na parapecie do poniedziałku. W poniedziałek jej nie ma, a na drzwiach krypty wisi nowy zamek. Lupin wręcza Ci przy świadkach dobrze ocenioną klasówkę i nie patrzy Ci w oczy."
+    }
+   ],
+   "notes": "Pamiętają to y6-office i src/bonds.ts (Lupin)."
+  },
+  {
+   "id": "y5-ticket",
+   "title": "Cztery tygodnie w styczniu",
+   "size": "short",
+   "giver": "harry",
+   "summary": "Irlandzki zielnik zaprasza Neville’a w środku przyszłej zimy. Harry potrzebuje go wtedy w czwartki. Obaj pytają Cię o radę.",
+   "start": {
+    "year": 5,
+    "stageMin": 1,
+    "monthFrom": 7,
+    "any": [
+     {
+      "quest": {
+       "id": "y5-branch",
+       "ending": "goes"
+      }
+     },
+     {
+      "quest": {
+       "id": "y5-branch",
+       "ending": "later"
+      }
+     },
+     {
+      "quest": {
+       "id": "y5-branch",
+       "ending": "gran"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "lake",
+     "title": "Trzy osoby na pomoście",
+     "text": "Neville trzyma list z zielnika, a Harry trzyma Neville’a za rękaw i chyba o tym nie wie. „Cztery tygodnie w styczniu”, mówi Neville. „Będą przesadzać rzeczy, których nikt nie przesadzał od stu lat”. „W styczniu mamy szafę z boginem i dwudziestu nowych”, mówi Harry. „Przy Tobie się nie boją, bo Ty się boisz i mimo to stoisz”. Zapada cisza. Potem obaj odwracają się do Ciebie.",
+     "choices": [
+      {
+       "title": "„Jedź, Neville”",
+       "desc": "Harry sobie poradzi",
+       "result": "Neville patrzy na Harry’ego, a ten puszcza jego rękaw. „Jasne”, mówi. „Pewnie, że jedź”. Kopie kamyk do wody. Neville cieszy się przez całe pięć sekund, a potem zaczyna przepraszać i nie może skończyć.",
+       "next": "end:go",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "mira": {
+          "trust": 2
+         },
+         "harry": {
+          "trust": -1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Zostań. Ta grupa Cię potrzebuje”",
+       "desc": "Dwadzieścia osób to dużo",
+       "result": "Neville kiwa głową bardzo szybko. „Tak. Tak myślałem”, mówi. „Rośliny poczekają. One umieją”. Składa list na cztery i wkłada go do buta, bo kieszeń ma dziurawą. Harry wygląda na szczęśliwego. Trwa to do chwili, w której zauważa ten but.",
+       "next": "end:stay",
+       "effects": {
+        "moral": {
+         "loyalty": 2,
+         "law": 1
+        },
+        "rel": {
+         "harry": {
+          "trust": 2
+         },
+         "mira": {
+          "trust": -1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Nie wybiorę za Was”",
+       "desc": "To ich zima",
+       "result": "„To po co ktokolwiek pyta”, mówi Harry i jest naprawdę zły. Neville otwiera usta, zamyka i otwiera znowu. Kłócą się do kolacji, pierwszy raz w życiu, uprzejmie i okropnie. Obaj kilka razy zaczynają zdanie od Twojego imienia.",
+       "next": "end:chose",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "„Jedź. W czwartki będę ja”",
+       "desc": "Obietnica na całą zimę",
+       "result": "„Wszystkie cztery?”, pyta Harry. Potwierdzasz. „Z boginem?” Z boginem. Neville ściska Cię tak, że list robi się płaski, a Harry pisze ołówkiem na desce pomostu cztery daty. „Żeby nikt nie zapomniał”, mówi i patrzy na Ciebie całkiem poważnie.",
+       "next": "end:cover",
+       "effects": {
+        "moral": {
+         "sacrifice": 2,
+         "loyalty": 1
+        },
+        "rel": {
+         "mira": {
+          "trust": 1
+         },
+         "harry": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "go",
+     "title": "Walizka na styczeń",
+     "text": "Neville pakuje się od maja, chociaż wyjeżdża za pół roku. Harry pomaga mu ustalić, co zabrać. W zeszycie z czwartkami rysuje przy styczniu mały znak zapytania i poprawia go tak długo, aż robi się z niego plama."
+    },
+    {
+     "id": "stay",
+     "title": "List w bucie",
+     "text": "Neville uczy w czwartki i jest w tym dobry. Czasem przystaje w pół zdania i patrzy przez okno na zachód, tam gdzie jest morze. Potem mówi: „Na czym to ja…?”, a dwudziestu ludzi odpowiada mu chórem."
+    },
+    {
+     "id": "chose",
+     "title": "Uprzejmie i okropnie",
+     "text": "Po tygodniu ciągną zapałki i wypada wyjazd. Harry gratuluje Neville’owi, Neville przeprasza Harry’ego. Do Ciebie obaj są bardzo mili. Taką miłą rozmowę prowadzi się zwykle z kimś z innego domu."
+    },
+    {
+     "id": "cover",
+     "title": "Cztery daty na pomoście",
+     "text": "Ołówek na desce pomostu nie chce się zmyć. Harry przechodzi tamtędy częściej, niż musi. Neville podlewa coś w ósmej szklarni i podśpiewuje. Styczeń jest jeszcze bardzo daleko i łatwo o nim mówić."
+    }
+   ],
+   "notes": "Pamiętają to y6-letters i src/bonds.ts (Neville, Harry)."
+  },
+  {
+   "id": "y6-letters",
+   "title": "Siódma wieczór",
+   "size": "short",
+   "giver": "mira",
+   "summary": "Jest styczeń, o którym rozmawialiście na pomoście. W jeden czwartek o siódmej wieczorem potrzebują Cię dwie osoby naraz.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 4,
+    "any": [
+     {
+      "quest": {
+       "id": "y5-ticket",
+       "ending": "go"
+      }
+     },
+     {
+      "quest": {
+       "id": "y5-ticket",
+       "ending": "stay"
+      }
+     },
+     {
+      "quest": {
+       "id": "y5-ticket",
+       "ending": "chose"
+      }
+     },
+     {
+      "quest": {
+       "id": "y5-ticket",
+       "ending": "cover"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "entries": [
+    {
+     "when": {
+      "quest": {
+       "id": "y5-ticket",
+       "ending": "stay"
+      }
+     },
+     "step": "s1-home"
+    }
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dorm",
+     "title": "Czternaście pytań",
+     "text": "List od Neville’a ma dziewięć stron i czternaście pytań. Dwanaście dotyczy róży, trzynaste ropuchy. Czternaste jest dopisane bokiem: „Czy ktoś zauważył, że mnie nie ma?”. Pod spodem widać rozmazane zdanie, które da się odczytać pod światło: „Tu wszyscy są bardzo dobrzy w tym, co robią”. Na końcu stoi: „W czwartek o siódmej będę przy kominku w biurze zielnika. Pozwolili mi na kwadrans”.",
+     "choices": [
+      {
+       "title": "Odpisz od razu na wszystkie czternaście",
+       "desc": "Najdłużej na ostatnie",
+       "result": "Przy czternastym pytaniu robisz listę: kto zapytał, kiedy i jakimi słowami. Są na niej Sprout, Ron, sześć osób z czwartkowej grupy i Snape, który rzucił tylko: „Longbottom się spóźnia?”. Sowa ledwo unosi kopertę.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Odpisz krótko. Pogadacie w czwartek",
+       "desc": "Dwa zdania i data",
+       "result": "„Zauważyli wszyscy. Będę w czwartek”. Sowa odlatuje lekko i szybko. Dopiero po południu przypominasz sobie, że czwartek o siódmej to pora, o której Harry wypuszcza z szafy bogina.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "classroom",
+     "title": "Jedna godzina, dwa miejsca",
+     "text": "Czwartek, za dziesięć siódma. W sali czeka dwudziestu uczniów, a szafa już się trzęsie. Harry ma gorączkę i podpiera się o ławkę. „Dam radę”, mówi i widać, że nie da. Piętro niżej jest kominek, przy którym za dziesięć minut pojawi się głowa Neville’a, daleko od domu, na jeden kwadrans. Zegar na korytarzu chodzi dziś wyjątkowo dokładnie.",
+     "choices": [
+      {
+       "title": "Zostań z grupą i szafą",
+       "desc": "Harry ma iść do łóżka",
+       "result": "Bogin wychodzi o siódmej pięć i jest gorzej niż zwykle, i wszyscy sobie radzą. Kończycie o wpół do dziewiątej. Kominek jest wtedy zimny. W popiele zostało wgłębienie, jakby ktoś oparł tam brodę i długo czekał.",
+       "next": "end:thursday",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "sacrifice": 1
+        },
+        "rel": {
+         "harry": {
+          "trust": 2
+         },
+         "mira": {
+          "trust": -2
+         }
+        }
+       }
+      },
+      {
+       "title": "Biegnij do kominka",
+       "desc": "Odwołajcie szafę",
+       "result": "Neville pojawia się o siódmej co do sekundy. Ma sadzę na nosie. „Myślałem, że nikogo nie będzie”, mówi i przez kwadrans opowiada bez przerwy. Kiedy wracasz na górę, sala jest pusta, krzesła stoją krzywo, a Harry śpi na ławce z różdżką w ręce.",
+       "next": "end:write",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "mira": {
+          "trust": 2
+         },
+         "harry": {
+          "trust": -1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zabierz całą grupę do kominka",
+       "desc": "Dwadzieścia osób, jeden kwadrans",
+       "result": "Neville widzi w płomieniach dwadzieścia jeden twarzy i odbiera mu mowę. Potem prowadzi lekcję z kominka: jak stać, kiedy się boi. Szafę zostawiacie na za tydzień. Harry ma gorączkę dłużej, bo poszedł z Wami, zamiast się położyć.",
+       "next": "end:half",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-home",
+     "location": "greenhouse",
+     "title": "Buty Neville’a",
+     "text": "Neville szuka w szklarni drugiego buta. Kiedy go znajduje, wypada z niego kartka złożona na cztery, tak wytarta, że w zgięciach ma dziury. „To już dzisiaj”, mówi. „Dziś zaczynają przesadzać”. Wygładza list na kolanie. Na dworze pada śnieg. W czwartek czeka na niego dwudziestu uczniów i szafa, i on o tym pamięta, bo już ma w kieszeni kredę. „Nie żałuję”, mówi za szybko.",
+     "choices": [
+      {
+       "title": "„To była prośba dla czwartków, nie Ciebie”",
+       "desc": "Nazwij to po imieniu",
+       "result": "Neville długo nie odpowiada. „Wiedziałem”, mówi potem. „Tylko myślałem, że nikt nie zauważył, więc nie chciałem robić kłopotu”. Siadacie razem i piszecie do zielnika. Odpowiedź przychodzi po tygodniu: róże przesadza się także w lipcu.",
+       "next": "end:sorry",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "rel": {
+         "mira": {
+          "trust": 2
+         }
+        },
+        "points": -1
+       }
+      },
+      {
+       "title": "„Dobrze, że jesteś. Bez Ciebie by nie wyszło”",
+       "desc": "To też jest prawda",
+       "result": "Neville uśmiecha się i wkłada list z powrotem do buta. W czwartek prowadzi najlepsze zajęcia w całym roku. Bogin zamienia się przy nim w pustą walizkę. Neville patrzy na nią trochę dłużej, niż trzeba, i nikt się nie śmieje.",
+       "next": "end:home",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "write",
+     "title": "Kwadrans",
+     "text": "W pudełku po nawozie Neville ma wszystkie Twoje listy, ułożone według daty. Wraca w lutym z odciskami na rękach i mówi głośniej niż przedtem. Harry pyta Cię na początku każdego czwartku, czy na pewno zostajesz do końca."
+    },
+    {
+     "id": "thursday",
+     "title": "Ślad w popiele",
+     "text": "Neville wraca w lutym i dziękuje, że ktoś zajął się grupą. Mówi to szczerze. O kominku nie wspomina. Dopiero Ron pyta przy kolacji, czy to prawda, że czekał wtedy do dziewiątej, i Neville bardzo dokładnie kroi ziemniaka."
+    },
+    {
+     "id": "half",
+     "title": "Dwadzieścia jeden twarzy",
+     "text": "Lekcja z kominka przechodzi do legendy i co tydzień jest w niej więcej osób. Bogin czekał tydzień i zdążył się nadąć. Harry uważa, że trzeba było zostać. Neville uważa, że trzeba było przyjść w pojedynkę. Obaj mówią to z uśmiechem."
+    },
+    {
+     "id": "sorry",
+     "title": "Róże w lipcu",
+     "text": "W kalendarzu Neville’a lipiec jest zakreślony na zielono. List wyjął z buta i oprawił. „Teraz mogę powiedzieć, że nie żałuję”, mówi. „Wtedy to była nieprawda, przepraszam”. Przeprasza Cię za to, że Ty go namawiasz."
+    },
+    {
+     "id": "home",
+     "title": "Pusta walizka",
+     "text": "Neville nosi list w bucie do wiosny. Potem kupuje nowe buty. Czwartkowa grupa jest najlepsza od lat i wszyscy wiedzą, czyja to zasługa. On też wie. Mówi to jednak zawsze tak, jakby odpowiadał na inne pytanie."
+    }
+   ],
+   "notes": "Pamięta to src/bonds.ts (Neville, Harry)."
+  },
+  {
+   "id": "y6-oath",
+   "title": "Puste miejsce w protokole",
+   "size": "short",
+   "giver": "wray",
+   "summary": "Sprawa Rhysa jest zamknięta, ale Ministerstwo chce nazwiska. Ktoś wiedział o nim pierwszy i nie zgłosił tego w terminie.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 8,
+    "any": [
+     {
+      "quest": {
+       "id": "ch12",
+       "ending": "chair"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch12",
+       "ending": "gate"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch12",
+       "ending": "letters"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Pan Pettibone pyta",
+     "text": "Pan Pettibone z Ministerstwa ma nową teczkę i starą gorączkę sienną. „Chłopiec zostaje, to rozstrzygnięte”, mówi i kicha. „Brakuje mi jednego podpisu. Kto wiedział o nim jako pierwszy i nie zgłosił tego w ciągu siedmiu dni?” McGonagall stoi przy oknie, bardzo prosto. To ona zdecydowała, że nikt nic nie zgłosi. Hermiona siedzi obok i przyciska do siebie spis, który prowadziła od września. Pióro czeka.",
+     "choices": [
+      {
+       "title": "„Profesor McGonagall”",
+       "desc": "Pytanie było proste i odpowiedź też",
+       "result": "„Istotnie”, mówi McGonagall, zanim skończysz, i podchodzi do biurka. Podpisuje bez drżenia. „Trzydzieści lat pracy”, zauważa Pettibone ze współczuciem. „Trzydzieści dziewięć”, poprawia go i zakręca kałamarz. Hermiona patrzy na Ciebie szeroko otwartymi oczami.",
+       "next": "s2-truth",
+       "effects": {
+        "moral": {
+         "honesty": 3,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "„Spis prowadziła Hermiona”",
+       "desc": "Dyrektorowi nie wolno stracić McGonagall",
+       "result": "Hermiona robi się biała. „Ja go tylko…”, zaczyna i milknie, bo rozumie, dlaczego to mówisz. Pettibone zapisuje: „Granger, H.”. McGonagall odwraca się od okna. „To nie jest cała prawda”, mówi. „Cała nie mieści się w rubryce”, odpowiada Pettibone i kicha.",
+       "next": "end:blame",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        },
+        "rel": {
+         "hermione": {
+          "trust": -3
+         }
+        }
+       }
+      },
+      {
+       "title": "„Ja”",
+       "desc": "Podpisz się i niczego nie tłumacz",
+       "result": "Pettibone podaje Ci pióro. „Na pewno?” McGonagall otwiera usta. Kręcisz lekko głową i podpisujesz. „Nagana, utrata punktów i zakaz wyjść do końca roku”, czyta z formularza. „Przykro mi. Wygląda to na bardzo ładne pismo”. Kicha i stawia pieczątkę.",
+       "next": "s2-mine",
+       "effects": {
+        "moral": {
+         "sacrifice": 3,
+         "loyalty": 1
+        },
+        "points": -8,
+        "flags": [
+         "q-y6-oath-ban"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-truth",
+     "location": "hall",
+     "title": "Czterdziesty rok",
+     "text": "Nagana wisi na tablicy w holu, między menu a listą zagubionych szalików. McGonagall sama ją tam przypięła, bo tak każe przepis. Uczniowie czytają i rozchodzą się bez słowa. „To była prawda”, mówi do Ciebie, kiedy zostajecie we dwoje. „Nie mam do Ciebie o nią pretensji”. Poprawia pinezkę. „Mam do siebie. Trzeba mi było powiedzieć ją pierwszej, a nie czekać, aż zrobi to uczeń”.",
+     "choices": [
+      {
+       "title": "Napisz odwołanie i zbierz podpisy",
+       "desc": "Prawda miała też drugą połowę",
+       "result": "Piszesz, dlaczego nikt nie zgłosił Rhysa i co by się wtedy stało. W trzy dni pod spodem jest dwieście siedemdziesiąt podpisów i jeden odcisk kociej łapy. Ministerstwo odpowiada, że nagana zostaje. Dołącza jednak kopię odwołania, na stałe.",
+       "next": "end:amends",
+       "effects": {
+        "moral": {
+         "loyalty": 2,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "„Inaczej musiałby to zrobić ktoś inny”",
+       "desc": "Tak trzeba było",
+       "result": "„Zapewne”, mówi McGonagall. Zdejmuje okulary, przeciera je i zakłada z powrotem. „Na transmutacji widzimy się we wtorek. Proszę o wypracowanie na czas”. Odchodzi i słychać, że na schodach staje na chwilę, czego nie robi nigdy.",
+       "next": "end:truth",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-mine",
+     "location": "dorm",
+     "title": "Sobota bez Hogsmeade",
+     "text": "W sobotę zamek pustoszeje. Z okna widać, jak wszyscy idą drogą do wsi. Rhys miał Ci dziś pokazać, jak się otwiera nową sowiarnię. Pod drzwiami leżą dwie rzeczy: wypracowanie od McGonagall, na którym zamiast oceny jest kropka, postawiona i zmazana, oraz kartka od Hermiony. „Rozumiem, dlaczego. Ale to jest kłamstwo w aktach i będzie tam zawsze. H.”.",
+     "choices": [
+      {
+       "title": "Odpisz: „Wiem. Niech będzie”",
+       "desc": "Nie wszystko musi się zgadzać",
+       "result": "Hermiona nie odpowiada. Wieczorem wraca z Hogsmeade, stawia Ci na stole piwo kremowe, zimne od niesienia, i siada obok z książką. Czytacie do północy. „Nadal się nie zgadzam”, mówi, kiedy gasi lampę.",
+       "next": "end:mine",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Napisz do Rhysa, żeby otwierał bez Ciebie",
+       "desc": "To jego dzień",
+       "result": "Rhys przysyła jedno zdanie, po raz pierwszy z kropką na końcu: „Otworzyłem, ale powiedz mi następnym razem, zanim zrobisz coś za mnie.”. W kopercie jest jeszcze piórko. Puszczone z okna spada prosto w dół, jakby wiedziało dokąd.",
+       "next": "end:mine",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "truth",
+     "title": "Pinezka",
+     "text": "Nagana wisi do czerwca. McGonagall uczy tak samo i ocenia tak samo. Na korytarzu odpowiada Ci na „dzień dobry” o pół sekundy później niż innym. Nikt poza Tobą tego nie słyszy. Rhys wie, kto za niego zapłacił, i nosi jej co rano gazetę."
+    },
+    {
+     "id": "amends",
+     "title": "Kocia łapa",
+     "text": "Odwołanie leży w archiwum Ministerstwa razem z naganą i kto znajdzie jedno, znajdzie i drugie. McGonagall oprawiła swoją kopię. Kociej łapy nie komentuje. Kiedy ktoś o nią pyta, zdejmuje punkty za wścibstwo i zaraz oddaje połowę."
+    },
+    {
+     "id": "blame",
+     "title": "Granger, H.",
+     "text": "Hermiona dostaje pismo z pieczęcią i wkłada je do segregatora, w osobną przegródkę. W czerwcu składa podanie o praktykę w Ministerstwie. Odpowiedź ma jedno zdanie. „W związku z wpisem w aktach”, czyta na głos i podaje Ci kartkę."
+    },
+    {
+     "id": "mine",
+     "title": "Bardzo ładne pismo",
+     "text": "W aktach Ministerstwa stoi Twoje nazwisko, a pod nim słowo „pierwszy”, które nie jest prawdą. McGonagall raz w tygodniu znajduje powód, żeby zostawić Cię po lekcji. Częstuje herbatnikiem i pyta o pogodę. Do lata nie wychodzisz poza bramę."
+    }
+   ],
+   "notes": "q-y6-oath-ban: zakaz wyjść z zamku do końca roku VI (src/travel.ts). Pamięta to src/bonds.ts (nauczyciele, Hermiona)."
+  },
+  {
+   "id": "y7-return",
+   "title": "Trzy rzeczy z kieszeni",
+   "size": "short",
+   "giver": "hermione",
+   "summary": "Hermiona szuka czegoś, co masz przy sobie. W kieszeni jest więcej rzeczy, które do Ciebie nie należą.",
+   "start": {
+    "year": 7,
+    "stageMin": 10,
+    "monthFrom": 2,
+    "any": [
+     {
+      "quest": {
+       "id": "ch7",
+       "ending": "locked"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch9",
+       "ending": "hold"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch11",
+       "ending": "favour"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Zeszyt, karteczka, cudze pismo",
+     "text": "„Potrzebuję porównać pisma”, mówi Hermiona. „Wszystkie, jakie mamy, zanim On wytnie następne słowo. Masz coś?”. Masz. W wewnętrznej kieszeni jest to, co zbierało się latami: rzeczy zapisane po cichu, cudze zdania, cudza praca. Każda daje Ci nad kimś przewagę i każda się w czerwcu przyda. Hermiona wyciąga rękę po pierwszą lepszą kartkę. Jeszcze nie wie, o co prosi.",
+     "choices": [
+      {
+       "title": "Wyłóż na stół wszystko",
+       "desc": "I powiedz, skąd to masz",
+       "result": "Hermiona czyta i w połowie siada. Nie krzyczy. Bierze czystą kartkę, dzieli ją kreską i pisze po lewej: „co”, a po prawej: „komu oddać”. „Do Bożego Narodzenia”, mówi drewnianym głosem. „I nie przez sowę. Do rąk własnych”.",
+       "next": "s2-all",
+       "effects": {
+        "moral": {
+         "honesty": 3,
+         "sacrifice": 2
+        }
+       }
+      },
+      {
+       "title": "Daj jej jedną kartkę, najmniej ważną",
+       "desc": "Reszta jest Twoja",
+       "result": "Hermiona dziękuje i dopiero przy drzwiach staje. „To jest pismo Rhysa”, mówi, nie odwracając się. „To Twoje wypracowanie, tylko pisał je Rhys”. Czeka jeszcze chwilę. W kieszeni masz pozostałe i słyszysz, jak szeleszczą, kiedy oddychasz.",
+       "next": "s2-some",
+       "need": {
+        "quest": {
+         "id": "ch11",
+         "ending": "favour"
+        }
+       },
+       "effects": {
+        "moral": {
+         "ambition": 2
+        }
+       }
+      },
+      {
+       "title": "„Nie mam nic takiego”",
+       "desc": "To się przyda w czerwcu",
+       "result": "„Szkoda”, mówi Hermiona i wraca do maszyny. Pisze przez chwilę, potem przestaje. „Wiesz, że słychać, kiedy coś masz?”, pyta zwyczajnie. „Zawsze poprawiasz wtedy szatę po lewej stronie”. Poprawiasz szatę, zanim zdążysz się powstrzymać.",
+       "next": "s2-some",
+       "effects": {
+        "moral": {
+         "power": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-all",
+     "location": "hall",
+     "monthFrom": 4,
+     "title": "Do rąk własnych",
+     "text": "Do stycznia prawa kolumna jest prawie cała odhaczona. Oddawanie trwało dłużej niż zbieranie. Jedni brali swoje bez słowa, inni pytali o szczegóły i trzeba było odpowiadać. Najgorzej było z tymi, którzy podziękowali. Została ostatnia linijka. Hermiona dopisała ją sama i nie ma w niej nazwiska: „powiedzieć przy wszystkich, że to się działo”. Jest pora kolacji i Wielka Sala jest pełna.",
+     "choices": [
+      {
+       "title": "Wstań i powiedz to",
+       "desc": "Krótko i bez wyjaśnień",
+       "result": "Mówisz trzy zdania. Ktoś przestaje jeść. Potem odzywa się szum i dopiero w nim słychać, że siedzisz z powrotem. Nikt nie klaszcze i całe szczęście. Rhys przesuwa w Twoją stronę półmisek z ziemniakami, bo stoi za daleko.",
+       "next": "end:all",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "sacrifice": 1
+        },
+        "points": -2
+       }
+      },
+      {
+       "title": "Obejdź stoły i powiedz każdemu z osobna",
+       "desc": "Wolniej, ale prosto w oczy",
+       "result": "Zajmuje to cztery wieczory. Przy niektórych stołach mówisz tylko „to było ze mną”, a ludzie kończą sami. Przy ostatnim siedzi Draco i słucha do końca, chociaż swoje zna od listopada. „Przepiszesz to kiedyś na czysto?”, pyta.",
+       "next": "end:all",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 2
+        },
+        "points": -1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-some",
+     "location": "library",
+     "monthFrom": 4,
+     "title": "Po lewej stronie",
+     "text": "W styczniu Hermiona nie pyta Cię już o kartki. Porównuje pisma z Rhysem, a kiedy siadasz, oboje kończą zdanie i zaczynają inne. Kieszeń po lewej stronie jest pełna. Wystarczy sięgnąć i pół szkoły zrobi to, o co poprosisz. Wieczorem w bibliotece gaśnie lampa nad Twoim stołem. Bibliotekarka zapala ją, przygląda się Tobie i mówi, że to przeciąg.",
+     "choices": [
+      {
+       "title": "Oddaj chociaż Rhysowi jego pracę",
+       "desc": "Jedna rzecz, bez świadków",
+       "result": "Rhys przegląda plik wypracowań. „To jest całkiem dobre”, mówi zdziwiony. „Kto dostał za to W?” Milczy chwilę. „Aha”. Zabiera wszystkie i wychodzi. Następnego dnia na tablicy wisi jedno z nich, podpisane na nowo jego nazwiskiem.",
+       "next": "end:work",
+       "need": {
+        "quest": {
+         "id": "ch11",
+         "ending": "favour"
+        }
+       },
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zatrzymaj wszystko do czerwca",
+       "desc": "Skoro już się to ma",
+       "result": "Zapinasz kieszeń na guzik. Przez następne tygodnie parę spraw załatwia się samo, bo wystarczy, że spojrzysz. W lusterku nad umywalką ktoś uśmiecha się do Ciebie z uznaniem. To Twoja twarz i Twój uśmiech, tylko trochę spóźniony.",
+       "next": "end:none",
+       "effects": {
+        "moral": {
+         "power": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "all",
+     "title": "Pusta kieszeń",
+     "text": "Kieszeń po lewej stronie jest pusta i jeszcze przez miesiąc sięgasz tam odruchowo. Hermiona zachowała kartkę z dwiema kolumnami. Pod ostatnim odhaczeniem dopisała: „Oddane. Nie zapomniane. Ale oddane”. Podkreśliła tylko trzecie słowo od końca."
+    },
+    {
+     "id": "work",
+     "title": "Podpisane na nowo",
+     "text": "Rhys dostaje od Snape’a W i dopisek: „Nareszcie”. Do Ciebie mówi tyle, ile trzeba, i ani słowa więcej. Reszta rzeczy zostaje w kieszeni. Teraz, kiedy jednej brakuje, pozostałe szeleszczą głośniej."
+    },
+    {
+     "id": "none",
+     "title": "Na guzik",
+     "text": "Nikt już o nic nie pyta. Ludzie schodzą Ci z drogi trochę wcześniej niż jesienią i nie bardzo wiedzą dlaczego. Lusterko nad umywalką jest zawsze przetarte, chociaż nikt go nie przeciera."
+    }
+   ],
+   "notes": "Zakończenie all odwraca trzy krzywdy w src/bonds.ts i src/legacy.ts."
+  }
+ ]
+}

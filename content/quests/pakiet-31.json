@@ -105,6 +105,23 @@
          "loyalty": 2
         }
        }
+      },
+      {
+       "title": "Zaznacz na mapie to, co go tu straszy",
+       "desc": "Nazwany strach zajmuje jedną serwetkę",
+       "result": "„Tu szepcze ściana”, mówi Tobiasz. „Tu ktoś kiedyś płakał i to zostało”. Znasz to miejsce i wiesz, co w nim siedzi: stara, zmęczona klątwa, która robi tylko „uuu”. Rysujecie jej kapelusz. Tobiasz podpisuje: „Nieszkodliwa. Samotna”.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
       }
      ]
     },
@@ -275,6 +292,22 @@
          "compassion": 2
         }
        }
+      },
+      {
+       "title": "Weź ją pod rękę i idźcie na chleb",
+       "desc": "Środa czy nie, w kuchni pachnie",
+       "result": "Idziecie wolno, jej laska wybija takt. W kuchni pani Vane zamyka oczy. „No proszę”, mówi. „Środa”. Skrzat podaje jej piętkę. Je w skupieniu, a potem patrzy na Snape’a całkiem przytomnie. „Marnie wyglądasz, Severusie”, mówi. Snape bardzo długo ogląda piekarnik.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
       }
      ]
     },
@@ -282,7 +315,7 @@
      "id": "s2-notes",
      "location": "dungeon",
      "title": "Trzydzieści zeszytów",
-     "text": "Czytacie do północy, on od końca, Ty od początku. Każda próba jest inna, a jedno się nie zmienia: warzył zawsze w niedzielę wieczorem, bo w poniedziałek rano miał pierwszą lekcję. „To, co zrobiono w niedzielę, wie, że jutro poniedziałek”, mówisz powoli. Snape zdejmuje pióro z papieru. Na zeszycie zostaje kleks, pierwszy od jedenastu lat. „Eliksir pamięta, kiedy go zrobiono”, mówi. „To jest szkolny błąd. To jest pierwsza klasa”.",
+     "text": "Czytacie do północy, on od końca, Ty od początku. Każda próba jest inna, a jedno się nie zmienia: warzył zawsze w niedzielę wieczorem, bo w poniedziałek rano miał pierwszą lekcję. „To, co zrobiono w niedzielę, wie, że jutro poniedziałek”, mówisz powoli. Snape zdejmuje pióro z papieru. Na zeszycie zostaje kleks, pierwszy od jedenastu lat. „Eliksir pamięta, kiedy go zrobiono”, mówi. „Uczę tego w pierwszej klasie. Jedenaście lat i nie zauważyłem”.",
      "choices": [
       {
        "title": "„Pomylić się porządnie to też umiejętność”",
@@ -445,6 +478,22 @@
          "ambition": 1
         },
         "points": 1
+       }
+      },
+      {
+       "title": "Zbadaj źrebię i powiedz Hagridowi prawdę",
+       "desc": "Czy ono naprawdę musi już iść?",
+       "result": "Oglądasz kopyta, zęby i łatę. „Zdrowe”, mówisz. „I zostanie zdrowe tydzień, może dwa. Potem zacznie mu brakować biegania, a tego nie da się podać na łyżeczce”. Hagrid kiwa głową dużo razy. Źrebię korzysta z chwili i zjada Ci rękaw.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s2-herd",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
        }
       }
      ]
@@ -625,6 +674,43 @@
         }
        },
        "text": "Grudzień. Na ścianie sklepu wiszą DUŻE LITERY, takie, na jakich stanęło w zeszłym roku. Pod nimi siedzą Fred i George i patrzą na kartkę. „»Szanowni Panowie. Przeczytałam całą etykietę. Kupiłam Płaczki Uśmieszki dla taty, żeby się śmiał. Śmiał się godzinę. Potem płakał. Na etykiecie nie było, co wtedy zrobić. Hazel, lat osiem«”, czyta George. „Ma rację”, mówi Fred. „Nie było”."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "week"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "slip"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "told"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "share"
+          }
+         },
+         {
+          "quest": {
+           "id": "y3-burn",
+           "ending": "night"
+          }
+         }
+        ]
+       },
+       "text": "Grudzień. Na ladzie leży list napisany kredką. „»Kupiłam dla taty Płaczki Uśmieszki. Śmiał się godzinę, potem płakał. Proszę o zwrot dwóch sykli albo o radę. Hazel, lat osiem«”, czyta George i zaraz czyta drugi raz. „Lat osiem”, powtarza Fred. „Barnaby miał jedenaście i też mówiliśmy, że to tylko kichanie”. Sam wyciąga spod lady formularz zgłoszenia, pusty, i kładzie go obok kasy. „Tym razem wypełnię to ja. Tylko pomóżcie mi z pierwszą rubryką”."
       }
      ],
      "choices": [
@@ -693,7 +779,7 @@
       {
        "title": "Powiedz swoje na głos",
        "desc": "Skoro już wszyscy",
-       "result": "Mówisz. To jest krótkie, a siedziało bardzo głęboko. Nikt nie żartuje, choć obok leży miotła. „To nie wada”, stwierdza George i zapisuje coś na pudełku. „Ludzie śmieją się i robi się w nich miejsce. A w wolne miejsce coś wchodzi”.",
+       "result": "Mówisz. Wystarczają dwa zdania, a zbierały się w Tobie od dawna. Nikt nie żartuje, choć obok leży miotła. „To nie wada”, stwierdza George i zapisuje coś na pudełku. „Ludzie śmieją się i robi się w nich miejsce. A w wolne miejsce coś wchodzi”.",
        "next": "s3",
        "effects": {
         "moral": {
@@ -712,6 +798,23 @@
          "law": 1
         },
         "points": 2
+       }
+      },
+      {
+       "title": "Zmień pudełko, a nie to, co w środku",
+       "desc": "Niech samo się zamknie, kiedy dość",
+       "result": "Fred ociera nos i patrzy, jak pudełko uczy się oddychać. Po jednym cukierku domyka się miękko. „A jak ktoś chce drugi?” „Poczeka, aż ktoś przy nim usiądzie”. Pudełko rozgląda się, liczy Was troje i otwiera z powrotem.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
        }
       }
      ]
@@ -945,7 +1048,7 @@
    "title": "Ostatni mecz Ginny",
    "size": "long",
    "giver": "ginny",
-   "summary": "Finał jest za miesiąc. Ginny ma drużynę, plan i kontuzjowanego szukającego. Harry zapomniał, że to on.",
+   "summary": "Mecz pożegnalny jest za miesiąc. Ginny ma drużynę, plan i kontuzjowanego szukającego. Harry zapomniał, że to on.",
    "start": {
     "year": 6,
     "stageMin": 1,
@@ -957,7 +1060,7 @@
      "id": "s1",
      "location": "court",
      "title": "Nadgarstek",
-     "text": "Kwiecień. „Nic mi nie jest”, mówi Harry i podaje Ginny miotłę lewą ręką. Harry jest praworęczny. Ginny patrzy na miotłę, na rękę i na niego. „Kto chce to powiedzieć pierwszy?”, pyta. „Złamany?”, zgaduje Ron. „Pęknięty”, przyznaje się Harry. „Od wtorku. Finał jest za miesiąc. Zagram. Nikt nie musi wiedzieć”. Za jego plecami stoi pani Hooch i od pewnego czasu wie.",
+     "text": "Kwiecień. „Nic mi nie jest”, mówi Harry i podaje Ginny miotłę lewą ręką. Harry jest praworęczny. Ginny patrzy na miotłę, na rękę i na niego. „Kto chce to powiedzieć pierwszy?”, pyta. „Złamany?”, zgaduje Ron. „Pęknięty”, przyznaje się Harry. „Od wtorku. Mecz pożegnalny jest za miesiąc. Zagram. Nikt nie musi wiedzieć”. Za jego plecami stoi pani Hooch i od pewnego czasu wie.",
      "variants": [
       {
        "when": {
@@ -1037,6 +1140,22 @@
         },
         "points": 2
        }
+      },
+      {
+       "title": "Wyzwij Harry’ego na pojedynek na słowa",
+       "desc": "Trzy zdania o szukającym, bez „ja”",
+       "result": "„Ona zamyka oczy przed zakrętem”, próbuje Harry. „Ona… czeka na znicz, a nie goni”. Trzeciego zdania szuka najdłużej. „Ona jest lepsza niż ja w jej wieku”. Milknie, zaskoczony. „To było zdanie o niej”, mówisz. „Punkt dla Ciebie”.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
       }
      ]
     },
@@ -1061,7 +1180,7 @@
       },
       {
        "title": "Zróbcie z tego zabawę z kurtkami",
-       "desc": "Bez słowa „finał”",
+       "desc": "Bez słowa „ostatni”",
        "result": "Zabawa nazywa się „Gdzie jest mucha”. Posy wygrywa z każdym, z Harrym też, nawet kiedy Harry się stara. Zwłaszcza kiedy się stara. Po trzecim dniu pyta podejrzliwie: „To nie jest chyba zabawa, prawda?”. Nikt nie ma sumienia skłamać.",
        "next": "s3",
        "effects": {
@@ -1075,7 +1194,7 @@
     {
      "id": "s3",
      "location": "court",
-     "title": "Noc przed finałem",
+     "title": "Noc przed meczem",
      "monthFrom": 8,
      "text": "Maj. O północy na schodach siedzi cała siódemka, bo nikt nie śpi. Posy trzyma miotłę po Harrym, za dużą o dwa numery. „A jak nie złapię?”, pyta. Zapada cisza. Wszyscy szukają mądrego zdania, a mądre zdania o północy chowają się bardzo dobrze. Ginny patrzy na Ciebie. Kapitanowi też czasem brakuje słów.",
      "choices": [
@@ -1109,7 +1228,7 @@
     {
      "id": "s4",
      "location": "court",
-     "title": "Finał",
+     "title": "Mecz pożegnalny",
      "monthFrom": 8,
      "text": "Trybuny ryczą. Jest sto trzydzieści do stu trzydziestu, a nad boiskiem rośnie coś, co wcale nie jest burzą. Ktoś z drugiej trybuny wypuścił czarną chmurę z puszki. Zniczu nie widać, Posy też już prawie nie. Pani Hooch ma gwizdek w ustach i liczy sekundy. W środku tego wszystkiego mała postać na za dużej miotle zaczyna schodzić zbyt stromo.",
      "choices": [
@@ -1175,7 +1294,7 @@
       {
        "title": "Niech otworzy ją Harry",
        "desc": "Złapany po raz pierwszy we dwoje",
-       "result": "Harry kładzie gips na trawie, a zdrową ręką prostuje jej palec po palcu. „Mój pierwszy mało nie połknąłem”, mówi jej na ucho. Kiedy ukazuje się skrzydełko, to on krzyczy pierwszy. Najgłośniej ze wszystkich. Jak ktoś, kto wreszcie wie, po co tu jest.",
+       "result": "Harry kładzie gips na trawie, a zdrową ręką prostuje jej palec po palcu. „Mój pierwszy mało nie połknąłem”, mówi jej na ucho. Kiedy ukazuje się skrzydełko, to on krzyczy pierwszy. Najgłośniej ze wszystkich.",
        "next": "end:both",
        "effects": {
         "moral": {
@@ -1187,7 +1306,7 @@
       {
        "title": "Poczekaj, aż sama będzie gotowa",
        "desc": "Cały stadion może poczekać",
-       "result": "Czterysta osób milczy. To jest niezwykła rzecz do usłyszenia. Mija minuta. Ktoś kicha i ktoś inny szepcze: „Harry?”. Posy parska, a palce otwierają jej się same, ze śmiechu. Znicz siada jej na czapce.",
+       "result": "Czterysta osób milczy. Słychać wiatr w chorągwiach. Mija minuta. Ktoś kicha i ktoś inny szepcze: „Harry?”. Posy parska, a palce otwierają jej się same, ze śmiechu. Znicz siada jej na czapce.",
        "next": "end:hat",
        "effects": {
         "moral": {
@@ -1202,7 +1321,7 @@
     {
      "id": "flight",
      "title": "Wszyscy widzieli lot",
-     "text": "Puchar stoi w gablocie, a obok niego za duża miotła i czapka z dwoma śladami po skrzydełkach. Ginny trzyma w kieszeni kartkę od Harpii: „Za rok. I kto to był na końcu?”. Odpisała: „Za sześć lat. Proszę czekać”.",
+     "text": "Pamiątkowa piłka stoi w gablocie, a obok niej za duża miotła i czapka z dwoma śladami po skrzydełkach. Ginny trzyma w kieszeni kartkę od Harpii: „Za rok. I kto to był na końcu?”. Odpisała: „Za sześć lat. Proszę czekać”.",
      "effects": {
       "points": 3,
       "rel": {

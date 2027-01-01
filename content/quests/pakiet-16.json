@@ -233,7 +233,7 @@
       {
        "title": "Weź pudło i idź dziś zamiast niego",
        "desc": "Dwanaście kamieni, jedna noc",
-       "result": "Pani Norris idzie przodem i na każdym zakręcie sprawdza, czy nadążasz. Wracasz o świcie z woskiem na rękawach i sercem w gardle. Stawiasz krzyżyk. Pod posadzką ktoś puka powoli, jak ktoś, kto wreszcie może usiąść.",
+       "result": "Pani Norris idzie przodem i na zakrętach sprawdza, czy nadążasz. Przy dziewiątym kamieniu coś idzie za Wami, krok w krok, i staje, kiedy stajesz. Nie oglądasz się. Wracasz o świcie z woskiem na rękawach i stawiasz krzyżyk za Filcha. Pod posadzką ktoś puka powoli, wreszcie bez pośpiechu.",
        "next": "s3",
        "effects": {
         "flags": [
@@ -369,7 +369,7 @@
       {
        "title": "Policz oddechy",
        "desc": "Obrona uczy słuchać, zanim się zrobi",
-       "result": "Raz, dwa, trzy. „Ten, kto puka na dole, nigdy się nie myli”, mówisz do drzwi. Zapada cisza. Potem ten sam ukochany głos odzywa się bez ciepła: „Następnym razem policzę lepiej”. Kroki oddalają się w stronę, w której nie ma korytarza.",
+       "result": "Raz, dwa, trzy. „Ten, kto puka na dole, nigdy się nie myli”, mówisz do drzwi. Zapada cisza. Kiedy ukochany głos odzywa się znowu, nie ma w nim żadnego ciepła. „Dziękuję”, mówi. „Następnym razem policzę do czterech”. Kroki oddalają się w stronę, w której nie ma korytarza. Do rana nikt w sypialni nie gasi świecy.",
        "next": "s5",
        "need": {
         "any": [
@@ -414,7 +414,7 @@
       {
        "title": "Otwórz",
        "desc": "To naprawdę brzmi jak ta osoba",
-       "result": "Za drzwiami nie ma nikogo. Jest tylko chłód i Twoje własne westchnienie, które ktoś wciąga razem z powietrzem, jak zapach kolacji. Na posadzce widać mokre ślady. Prowadzą do środka. Kończą się przy Tobie.",
+       "result": "Za drzwiami nie ma nikogo. Jest tylko chłód i Twoje własne westchnienie, które ktoś wciąga razem z powietrzem. „Dziękuję”, mówi ukochany głos, już zza Twoich pleców. Na posadzce widać mokre ślady. Prowadzą z korytarza do środka i kończą się dokładnie tam, gdzie stoisz.",
        "next": "s4-door",
        "effects": {
         "flags": [
@@ -441,7 +441,7 @@
      "location": "crypt",
      "title": "Ślady do środka",
      "monthFrom": 3,
-     "text": "Mokre ślady znikają o świcie, ale coś zostało. Kiedy myślisz o domu, w głowie odpowiada Ci czyjś obcy, uprzejmy pomruk. Lupin sadza Cię na schodach krypty z kubkiem kakao. „Mnie też kiedyś nabrał”, mówi. „Głosem kogoś, kto nie żył od jedenastu lat. Otworzyłem jeszcze szybciej”. Zza pieczęci dobiega pukanie, równe i cierpliwe.",
+     "text": "Mokre ślady znikają o świcie, ale coś zostało. Kiedy myślisz o domu, w głowie odpowiada Ci czyjś obcy, uprzejmy pomruk. Lupin sadza Cię na schodach krypty z kubkiem kakao. „Mnie też kiedyś nabrał”, mówi. „Głosem kogoś, kogo pochowałem jedenaście lat wcześniej. Wiedziałem, że to niemożliwe, i mimo to otworzyłem”. Zza pieczęci dobiega pukanie, równe i cierpliwe.",
      "choices": [
       {
        "title": "Opowiedz, kogo słyszysz",
@@ -478,7 +478,7 @@
       {
        "title": "Zatrzymaj pomruk dla siebie",
        "desc": "Może się przyda",
-       "result": "Mówisz, że już wszystko dobrze. Lupin zagląda Ci w oczy odrobinę zbyt długo i nie pyta. Pomruk zwija się gdzieś za Twoim uchem, zadowolony. Kakao smakuje od tej chwili jak ciepła woda.",
+       "result": "Mówisz, że już wszystko dobrze. Lupin czeka jeszcze chwilę. „Gdyby jednak”, mówi, „to jestem piętro wyżej. O każdej porze”. Kiwasz głową. Pomruk zwija się za Twoim uchem, zadowolony, i odtąd wie, że umiesz kłamać komuś, kto Ci wierzy. Kakao przestaje mieć smak.",
        "next": "s5",
        "effects": {
         "moral": {
@@ -515,7 +515,7 @@
       {
        "title": "Odpukaj i opowiedz o tym Lupinowi",
        "desc": "On słuchał najdłużej",
-       "result": "Stukasz raz. Cisza. Potem śmiech, zachrypnięty i zdumiony, jak drzwi, których nikt nie otwierał od wieków. Lupin siada na stopniu, bo nogi odmawiają mu posłuszeństwa. „On czekał na odpowiedź”, mówi. „Tylko na to”.",
+       "result": "Stukasz raz. Cisza. Potem ktoś się śmieje, zachrypnięty i zdumiony, i ten śmiech szybko przechodzi w coś innego. Lupin siada na stopniu. „Dwa lata zapisywałem, jak często puka”, mówi. „Mierzyłem odstępy. Ani razu nie przyszło mi do głowy, żeby odpowiedzieć”. Kładzie dłoń na kamieniu i nie zabiera jej do rana.",
        "next": "end:teacher",
        "effects": {
         "rel": {
@@ -531,7 +531,7 @@
       {
        "title": "Odpukaj i nie mów nikomu",
        "desc": "To było między Wami",
-       "result": "Stukasz raz. Zza kamienia dobiega śmiech ulgi, a zaraz po nim ciche „przepraszam”, jakby ktoś zawstydził się hałasu. Siedzicie po dwóch stronach drzwi aż do rana. Nikt nie musi wiedzieć, że się nie boisz.",
+       "result": "Stukasz raz. Zza kamienia dobiega śmiech ulgi, a zaraz po nim ciche „przepraszam”. Siedzicie po dwóch stronach drzwi aż do rana. Kiedy wychodzisz, na schodach stoi Lupin z rejestrem pod pachą. Pyta, czy było coś słychać. „Nic”, odpowiadasz. Zapisuje to słowo i dziękuje.",
        "next": "end:secret",
        "effects": {
         "moral": {
@@ -699,7 +699,7 @@
       {
        "title": "„Kim jest Głos?”",
        "desc": "Drugie pytanie",
-       "result": "„Nie wiem”, mówi od razu, i brzmi to jak najuczciwsze zdanie, jakie słyszysz w tej krypcie. „Przyszedł tu przede mną. Umie mówić jak każdy, za kim tęsknisz. Pierwsze sto lat rozmawiałem z matką. Potem zauważyłem, że matka nigdy mnie nie skarciła”.",
+       "result": "„Nie wiem”, mówi od razu. „Był tu przede mną. Umie mówić jak każdy, za kim tęsknisz. Pierwsze sto lat rozmawiałem z matką. O pogodzie, o szczurach”. Milczy przez cztery oddechy. „Potem zauważyłem, że ani razu mnie nie skarciła. Moja matka karciła mnie codziennie. Więc przestałem odpowiadać. Prosiła jeszcze długo”.",
        "next": "s1c",
        "effects": {
         "flags": [
@@ -733,7 +733,7 @@
       {
        "title": "„Czego chcesz?”",
        "desc": "Ostatnie pytanie",
-       "result": "„Chcę wiedzieć, czy mogę usiąść”, mówi po chwili. „Tylko tyle. Nie wyjść. Usiąść. Bo jeśli nikt po mnie nie przyjdzie, to usiądę dopiero wtedy, kiedy nie będzie można inaczej. A ktoś musi trzymać”. Opierasz się o drzwi trochę mocniej.",
+       "result": "„Usiąść”, mówi po chwili. „Nie wyjść. Usiąść. Od kiedy tu zszedłem, stoję”. Próbujesz sobie to wyobrazić i nie umiesz. „Gdybym usiadł, puściłyby zawiasy”, dodaje rzeczowo. „Sprawdziłem raz, w pierwszym roku. Jedna osoba na górze zapomniała wtedy, jak się nazywa jej dziecko. Drugi raz nie sprawdzałem”.",
        "next": "s2",
        "effects": {
         "flags": [
@@ -862,7 +862,7 @@
      "location": "dorm",
      "title": "Obietnica Głosu",
      "monthFrom": 6,
-     "text": "Głos przychodzi, kiedy zasypiasz, i tym razem nikogo nie udaje. „Jesteś dla niego dobra wiadomość”, mówi uprzejmie. „Pomyśl. Klucz za człowieka. Otworzysz, on wyjdzie, a ja się nie wtrącę. Trzyma te drzwi od wieków przez zwykłe nieporozumienie. Nie musisz mi ufać. Wystarczy, że nie zamkniesz ich za szybko”.",
+     "text": "Głos przychodzi, kiedy zasypiasz, i tym razem nikogo nie udaje. „On stoi tam od kilkuset lat”, mówi. „Wiesz o tym od tygodnia i śpisz w łóżku. Nie robię Ci wyrzutów, tylko zauważam. Klucz za człowieka. Otworzysz, on wyjdzie, a ja się nie wtrącę. Nie musisz mi ufać. Wystarczy, że w odpowiedniej chwili nie zamkniesz drzwi za szybko”.",
      "variants": [
       {
        "when": {
@@ -879,14 +879,14 @@
          }
         ]
        },
-       "text": "Głos zna już drogę i nie puka. „Rozmawiamy jak starzy znajomi”, mówi, „więc bez udawania. Klucz za człowieka. Otworzysz, on wyjdzie, ja się nie wtrącę. Trzyma te drzwi od wieków przez nieporozumienie. Pamiętam, jak ciężko Ci było coś odłożyć. Nie musisz mi ufać. Wystarczy, że nie zamkniesz za szybko”."
+       "text": "Głos zna już drogę i nie puka. „Możemy rozmawiać bez udawania”, mówi. „On stoi tam od kilkuset lat, a Ty śpisz w łóżku. Klucz za człowieka. Otworzysz, on wyjdzie, ja się nie wtrącę. Pamiętam, że trudno Ci coś oddać, kiedy masz to już w ręku. Tym razem niczego nie oddajesz. Wystarczy, że w odpowiedniej chwili nie zamkniesz drzwi za szybko”."
       }
      ],
      "choices": [
       {
        "title": "„Nie”",
        "desc": "Całe zdanie",
-       "result": "„Nie”, mówisz. Głos czeka na dalszy ciąg. Nie ma dalszego ciągu. „Zwykle ludzie mi tłumaczą”, zauważa po długiej chwili. „Wtedy jest o czym rozmawiać”. Odwracasz się na drugi bok. Rano nie pamiętasz snów i jest to bardzo przyjemne.",
+       "result": "„Nie”, mówisz. Głos czeka na dalszy ciąg, a dalszego ciągu nie ma. „Zwykle ludzie mi tłumaczą”, zauważa po długiej chwili. „Wtedy wiem, od czego zacząć następnym razem”. Odwracasz się na drugi bok. Przez godzinę leżysz z otwartymi oczami i słuchasz, czy ktoś oddycha przy oknie.",
        "next": "s4",
        "effects": {
         "moral": {
@@ -898,7 +898,7 @@
       {
        "title": "Zgódź się",
        "desc": "On zasłużył, żeby wyjść. Za wszelką cenę",
-       "result": "„Rozsądnie”, mówi Głos. Nie brzmi, jakby wygrał. Brzmi, jakby spodziewał się tego od dawna. Na wewnętrznej stronie dłoni czujesz ząbki klucza, chociaż klucza tam nie ma. Umowa jest krótka i nikt jej nie spisuje.",
+       "result": "„Dobrze”, mówi Głos. Żadnego triumfu, tylko ulga, i to ona najbardziej niepokoi. Na wewnętrznej stronie dłoni czujesz ząbki klucza, chociaż klucza tam nie ma. Przez resztę nocy układasz sobie, jak to potem wyjaśnisz Lupinowi. Żadna wersja nie brzmi dobrze, więc postanawiasz nie wyjaśniać.",
        "next": "s4",
        "effects": {
         "flags": [
@@ -1142,7 +1142,7 @@
       {
        "title": "Powiedz odbiciu, że umowa trwa",
        "desc": "Przecież się na to zgadzasz",
-       "result": "Odbicie kłania się i robi krok w bok. Osmund patrzy na Was oboje i coś w jego twarzy się zamyka. „Znałem kiedyś kogoś, kto też miał dobry powód”, mówi cicho. Nie odsuwa się jednak od drzwi. Jeszcze nie.",
+       "result": "Odbicie kłania się i robi krok w bok. Osmund patrzy na Was oboje, najpierw na jedną twarz, potem na drugą. „Myślałem, że poznam różnicę”, mówi cicho. Nie odsuwa się od drzwi. Zapiera się o nie mocniej, plecami i obiema dłońmi, tak jak zapierał się przed wszystkim, co przychodziło stamtąd.",
        "next": "s5",
        "need": {
         "flagsAll": [
@@ -1218,19 +1218,19 @@
       {
        "title": "Daj mu okno, krzesło i codzienne odpukanie",
        "desc": "Zostanie, bo chce, a nie bo musi",
-       "result": "„Mogę?”, pyta Osmund, patrząc na krzesło. Siada ostrożnie, najpierw na brzegu. Rysa w pieczęci zatrzymuje się i zasklepia do połowy. Tydzień później McGonagall otworzy w murze okienko wielkości talerza. Będzie przez nie widać rynnę.",
+       "result": "„Mogę?”, pyta Osmund, patrząc na krzesło. Siada na samym brzegu, gotów wstać. Czekacie. Drzwi trzymają. Opiera się powoli, zamyka oczy i przez długą chwilę nikt nie śmie się odezwać. Rysa w pieczęci zasklepia się do połowy. „Reszta zależy od Was”, mówi, nie otwierając oczu. „Jak przestaniecie przychodzić, będę musiał wstać”.",
        "next": "end:word"
       },
       {
        "title": "Zamknij drzwi na dobre i pozwól mu odejść",
        "desc": "Służba skończona",
-       "result": "Osmund sam pokazuje Ci, gdzie położyć dłoń. „Mocniej. O tak. Nie bój się, ja już nie muszę być po żadnej stronie”. Kamień przestaje być zimny, potem przestaje być drzwiami. Zostaje ściana, gładka i cicha.",
+       "result": "Osmund sam pokazuje Ci, gdzie położyć dłoń. „Mocniej. O tak”. Kamień przestaje być zimny, a potem przestaje być drzwiami. „Rynna”, mówi jeszcze Osmund zza ściany, „ta od północy, to trzeba ją”. I nic więcej. Lupin czeka na dalszy ciąg z piórem w ręku. Dopiero po kwadransie je odkłada.",
        "next": "end:seal"
       },
       {
        "title": "Otwórz drzwi na oścież",
        "desc": "Umowa to umowa",
-       "result": "Klucz obraca się tak lekko, jakby czekał na to całe życie. Osmund wychodzi pierwszy, oślepiony. Za nim nie wychodzi nikt. Tylko świece gasną, jedna po drugiej, trzynaście, i ktoś mówi Twoim głosem: „Dziękuję”.",
+       "result": "Klucz obraca się lekko. Osmund wychodzi pierwszy, oślepiony, i zatrzymuje się w progu. „Zamknij”, mówi nagle. „Szybko, zamknij za mną!”. Nie zamykasz. Świece gasną jedna po drugiej, trzynaście. „Dziękuję”, mówi ktoś Twoim głosem z korytarza na górze, już dość daleko. Osmund siada na schodach i zakrywa twarz.",
        "next": "end:open",
        "need": {
         "flagsAll": [
@@ -1300,19 +1300,19 @@
       {
        "title": "Daj mu okno, krzesło i codzienne odpukanie",
        "desc": "Zostanie, bo chce, a nie bo musi",
-       "result": "„Mogę?”, pyta Osmund, patrząc na krzesło. Siada ostrożnie, najpierw na brzegu. Rysa w pieczęci zatrzymuje się i zasklepia do połowy. Tydzień później McGonagall otworzy w murze okienko wielkości talerza. Będzie przez nie widać rynnę.",
+       "result": "„Mogę?”, pyta Osmund, patrząc na krzesło. Siada na samym brzegu, gotów wstać. Czekacie. Drzwi trzymają. Opiera się powoli, zamyka oczy i przez długą chwilę nikt nie śmie się odezwać. Rysa w pieczęci zasklepia się do połowy. „Reszta zależy od Was”, mówi, nie otwierając oczu. „Jak przestaniecie przychodzić, będę musiał wstać”.",
        "next": "end:word"
       },
       {
        "title": "Zamknij drzwi na dobre i pozwól mu odejść",
        "desc": "Służba skończona",
-       "result": "Osmund sam pokazuje Ci, gdzie położyć dłoń. „Mocniej. O tak. Nie bój się, ja już nie muszę być po żadnej stronie”. Kamień przestaje być zimny, potem przestaje być drzwiami. Zostaje ściana, gładka i cicha.",
+       "result": "Osmund sam pokazuje Ci, gdzie położyć dłoń. „Mocniej. O tak”. Kamień przestaje być zimny, a potem przestaje być drzwiami. „Rynna”, mówi jeszcze Osmund zza ściany, „ta od północy, to trzeba ją”. I nic więcej. Lupin czeka na dalszy ciąg z piórem w ręku. Dopiero po kwadransie je odkłada.",
        "next": "end:seal"
       },
       {
        "title": "Otwórz drzwi na oścież",
        "desc": "Umowa to umowa",
-       "result": "Klucz obraca się tak lekko, jakby czekał na to całe życie. Osmund wychodzi pierwszy, oślepiony. Za nim nie wychodzi nikt. Tylko świece gasną, jedna po drugiej, trzynaście, i ktoś mówi Twoim głosem: „Dziękuję”.",
+       "result": "Klucz obraca się lekko. Osmund wychodzi pierwszy, oślepiony, i zatrzymuje się w progu. „Zamknij”, mówi nagle. „Szybko, zamknij za mną!”. Nie zamykasz. Świece gasną jedna po drugiej, trzynaście. „Dziękuję”, mówi ktoś Twoim głosem z korytarza na górze, już dość daleko. Osmund siada na schodach i zakrywa twarz.",
        "next": "end:open",
        "need": {
         "flagsAll": [
@@ -1387,7 +1387,7 @@
     {
      "id": "open",
      "title": "Otwarte drzwi",
-     "text": "Osmund siedzi na dziedzińcu i dotyka trawy. Jest wolny, naprawdę. Lupin patrzy na puste drzwi, a potem na Ciebie, i nie mówi nic, co dałoby się zapomnieć. Gdzieś na korytarzu ktoś opowiada dowcip Twoim głosem. Ty stoisz tutaj.",
+     "text": "Osmund siedzi na dziedzińcu i dotyka trawy. Jest wolny. „Prosił, żeby zamknąć”, mówi Lupin do Ciebie. „Słyszałem to na schodach”. Z korytarza dobiega śmiech i ktoś opowiada dowcip Twoim głosem. Stoisz tutaj. Lupin słyszy to także i nie pyta już, co zrobimy.",
      "effects": {
       "moral": {
        "power": 3

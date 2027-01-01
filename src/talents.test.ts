@@ -1,3 +1,4 @@
+import {finishTask} from './testTools';
 import {ENEMIES} from './enemies';
 import {readFileSync,readdirSync} from 'node:fs';
 import {describe,it,expect} from 'vitest';
@@ -51,13 +52,13 @@ describe('0.4 każdy talent działa',()=>{
   bulwark:()=>expect(battle(duel('strike','bulwark'),'ward').combat!.carry).toBeGreaterThan(battle(duel('strike'),'ward').combat!.carry!),
   'steady-guard':()=>expect(lose(duel('charge','steady-guard'),'focus')).toBeLessThan(lose(duel('charge'),'focus')),
   reflect:()=>expect(dealt(duel('strike','reflect'),'ward')).toBe(6),
-  guardian:()=>{const f=(...t:TalentId[])=>{let p=give(make(),...t);p=act(p,'school:wait:potions');p=act(move(p,SUBJECTS.potions.location),'school:lesson:potions');p=act(act(p,'school:answer:2'),'school:approach:help');return schoolStatus(p).housePoints};expect(f('guardian')).toBeGreaterThan(f())},
+  guardian:()=>{const f=(...t:TalentId[])=>{let p=give(make(),...t);p=act(p,'school:wait:potions');p=act(move(p,SUBJECTS.potions.location),'school:lesson:potions');p=finishTask(act(act(p,'school:answer:2'),'school:approach:help'));return schoolStatus(p).housePoints};expect(f('guardian')).toBeGreaterThan(f())},
   unbroken:()=>{const p=duel('charge','unbroken');p.hp=1;const q=battle(p,'spark');expect(q.hp).toBe(1);expect(q.combat).not.toBeNull();q.combat!.intent='charge';expect(battle(q,'spark').combat).toBeNull()},
   soothing:()=>{const p={...give(make(),'soothing'),hp:5};expect(act(p,'path:mend').hp).toBeGreaterThan(20);expect(act({...p,path:undefined},'path:mend').hp).toBe(5)},
   cleanse:()=>{const h=(...t:TalentId[])=>battle({...duel('charge',...t),hp:20},'mend').hp;expect(h('cleanse')).toBeGreaterThan(h())},
   peacemaker:()=>{const p={...make(),stage:4};p.attrs.mind=3;expect(canNegotiate(p)).toBe(false);expect(canNegotiate(give(p,'peacemaker'))).toBe(true)},
   'field-medic':()=>{const f=(...t:TalentId[])=>act({...give(make(),...t),hp:1},'drink').hp;expect(f('field-medic')).toBe(f()+18)},
-  lifegift:()=>{const f=(...t:TalentId[])=>battle({...duel('strike',...t),hp:20},'focus').hp;expect(f('lifegift')).toBe(f()+5)},
+  lifegift:()=>{const f=(...t:TalentId[])=>battle({...duel('strike',...t),hp:20},'focus').hp;expect(f('lifegift')).toBe(f()+8)},
   'matter-sense':()=>{expect(lessonMana(give(make(),'matter-sense'))).toBe(0);expect(drillMana(give(make(),'matter-sense'))).toBe(0)},
   animate:()=>{expect(moveBlocked(duel(),'levitate')).not.toBeNull();expect(dealt(duel('guard','animate'),'levitate')).toBeGreaterThan(5)},
   barrier:()=>{expect(moveBlocked(duel(),'repair')).not.toBeNull();const p=duel('charge','barrier');expect(lose(p,'repair')).toBe(0);expect(moveBlocked(battle(p,'repair'),'repair')).toContain('Wykorzystano')},
