@@ -2,6 +2,7 @@
  * Kluby od 1.8.0: trzy spotkania rocznie, najwyżej dwa kluby naraz. Każde spotkanie nagradza raz, nieobecność niczego nie odbiera,
  * a zagadkę można pominąć. Kto dołączy w piątym roku, zaczyna od historii piątego roku i niczego nie nadrabia.
  */
+import {hasPerk} from './way';
 import {LOCATIONS,MORALS,SPELLS,type Location,type SpellId} from './data';
 import {WEEK} from './calendar';
 import {addStock,INGREDIENTS,type IngredientId} from './craft';
@@ -91,9 +92,10 @@ export function introOf(p:Player,id:ClubId,n:0|1|2):string{
 }
 /** Najsłabszy ze znanych czarów klubu. Klub nigdy nie uczy nowego zaklęcia. */
 const practised=(p:Player,id:ClubId)=>CLUBS[id].spells.filter(k=>p.spells[k]!==undefined&&p.spells[k]!<100).sort((a,b)=>p.spells[a]!-p.spells[b]!)[0];
+export const triesOf=(p:Player)=>MAX_TRIES+(hasPerk(p,'retry')?2:0);
 function finish(q:Player,mark:'s'|'h'|'k',extra:string[]){
  const r=q.clubs!,{club,n}=r.now!,m=n?storyOf(q,club).b:storyOf(q,club).a,who=CLUBS[club].people(yearOf(q))[n],lines=[...extra,m[2]],gains=['Doświadczenie +'+CLUB_XP[mark]];
- r.now=null;r.done[key(club,yearOf(q),n)]=mark;xp(q,CLUB_XP[mark]);changeRelation(q,who,'trust',1);gains.push(nameOf(who)+': zaufanie +1');
+ r.now=null;r.done[key(club,yearOf(q),n)]=mark;xp(q,CLUB_XP[mark]);{const t=hasPerk(q,'clubtrust')?2:1;changeRelation(q,who,'trust',t);gains.push(nameOf(who)+': zaufanie +'+t)}
  if(mark==='s'){const spell=practised(q,club),gift=CLUBS[club].gift;if(gift&&n===1){addStock(q,gift,1);gains.push(INGREDIENTS[gift].name+' +1')}else if(spell){q.spells[spell]=clamp(q.spells[spell]!+MASTERY,0,100);gains.push(SPELLS[spell].name+': opanowanie +'+MASTERY)}}
  ensureSchool(q).report={title:CLUBS[club].name+': '+m[0],lines:[...lines,gains.join(' · ')+'.']};note(q,CLUBS[club].name+': '+m[0].toLowerCase()+'.');step(q);
 }
@@ -109,7 +111,7 @@ export function clubAct(q:Player,action:string):boolean{
   if(s.club==='herb'){finish(q,v.end==='solved'?'s':'h',['Ustawienie zapisane. Czy było dobre, pokaże następne spotkanie.']);return true}
   if(v.end==='solved'){finish(q,'s',[]);return true}
   if(!v.end){s.picks.push(Number(b));s.line='';return true}
-  s.tries++;s.picks=[];s.line=v.line;if(s.tries>=MAX_TRIES)finish(q,'h',[v.line+' '+CLUBS[s.club].keeper+' pokazuje rozwiązanie, krok po kroku. Teraz wydaje się oczywiste.']);return true}
+  s.tries++;s.picks=[];s.line=v.line;if(s.tries>=triesOf(q))finish(q,'h',[v.line+' '+CLUBS[s.club].keeper+' pokazuje rozwiązanie, krok po kroku. Teraz wydaje się oczywiste.']);return true}
  case 'pick':{
   const y=yearOf(q),s=storyOf(q,id).c,ch=s.choices[Number(b)],gains=['Doświadczenie +'+CLUB_XP.special,nameOf(s.who)+': zaufanie +1','dom +'+SPECIAL_POINTS];r.done[key(id,y,2)]=b as Mark;
   xp(q,CLUB_XP.special);changeRelation(q,s.who,'trust',1);ensureSchool(q).ledger['klub:'+id]=SPECIAL_POINTS;if(ch.moral){moral(q,ch.moral[0],ch.moral[1]);gains.push(MORALS[ch.moral[0]].toLowerCase()+' +'+ch.moral[1])}
@@ -128,7 +130,7 @@ export function validateClubs(x:unknown,p:Player):x is ClubRecord{
  if(!obj(x)||x.v!==1||!Array.isArray(x.member)||x.member.length>MAX_CLUBS||!x.member.every(isClub)||new Set(x.member).size!==x.member.length||!obj(x.done))return false;
  if(!Object.entries(x.done).every(([k,v])=>{const [id,y,n,...rest]=k.split(':');return !rest.length&&isClub(id)&&int(Number(y),2,year)&&['0','1','2'].includes(n)&&(n==='2'?['0','1','2']:['s','h','k']).includes(v as string)}))return false;
  const a=x.now;if(a===null)return true;
- if(!obj(a)||year<2||!isClub(a.club)||!x.member.includes(a.club)||!int(a.n,0,1)||!int(a.tries,0,MAX_TRIES-1)||typeof a.line!=='string'||!Array.isArray(a.picks)||a.picks.length>8||(x.done as Record<string,unknown>)[key(a.club,year,a.n as number)]!==undefined)return false;
+ if(!obj(a)||year<2||!isClub(a.club)||!x.member.includes(a.club)||!int(a.n,0,1)||!int(a.tries,0,triesOf(p)-1)||typeof a.line!=='string'||!Array.isArray(a.picks)||a.picks.length>8||(x.done as Record<string,unknown>)[key(a.club,year,a.n as number)]!==undefined)return false;
  const shadow={years:p.years,clubs:{...x,now:{...a,picks:[] as number[]}}} as unknown as Player;
  for(const n of a.picks){if(!int(n,0,9999))return false;const v=judge(shadow,n as number);if(!v||v.end)return false;shadow.clubs!.now!.picks.push(n as number)}
  return true;

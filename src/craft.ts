@@ -2,6 +2,7 @@
  * Alchemia, handel i wyposażenie. Jedyne miejsce, które zmienia składniki, eliksiry, zamówienia i noszone rzeczy.
  * Zasady ekonomii: gotowego eliksiru nie da się sprzedać w sklepie, a każde zamówienie płaci raz, więc nie ma pętli zysku.
  */
+import {hasPerk} from './way';
 import {LOCATIONS,type Location} from './data';
 import {DAY,MONTHS} from './calendar';
 import {monthOpen,yearOf} from './year';
@@ -81,7 +82,10 @@ export const gearHP=(p:Player)=>wears(p,'quilted')?6:0;
 export const gearMana=(p:Player)=>wears(p,'polish')?6:0;
 const today=(p:Player)=>Math.floor(p.time/DAY)+1;
 export const HERB_KNOWLEDGE=40;
-export const gatherYield=(p:Player)=>2+(wears(p,'gloves')?1:0)+(progress(p,'herbology').knowledge>=HERB_KNOWLEDGE?1:0);
+/** Cena w sklepie i zapłata za zamówienie, razem z umiejętnością drogi. */
+export const priceOf=(p:Player,price:number)=>hasPerk(p,'market')?Math.ceil(price*.75):price;
+export const payOf=(p:Player,pay:number)=>pay+(hasPerk(p,'pay')?4:0);
+export const gatherYield=(p:Player)=>2+(wears(p,'gloves')?1:0)+(hasPerk(p,'gather')?1:0)+(progress(p,'herbology').knowledge>=HERB_KNOWLEDGE?1:0);
 export const gatherable=(l:Location)=>INGREDIENT_IDS.filter(k=>(INGREDIENTS[k].from as readonly Location[]).includes(l));
 /** Czego brakuje, żeby poznać recepturę. Pusta lista oznacza znaną recepturę. */
 export function recipeGaps(p:Player,k:PotionId):string[]{
@@ -106,8 +110,8 @@ export function craftBlocked(p:Player,action:string):string|null{
  case 'gather':
   if(!has(INGREDIENTS,arg))return 'Nieznany składnik.';if(!gatherable(p.location).includes(arg as IngredientId))return 'Tego składnika tu nie ma.';
   return c.gathered[p.location]===today(p)?'Dzisiejszy zbiór za Tobą. Wróć jutro.':null;
- case 'buy':return !has(INGREDIENTS,arg)?'Nieznany składnik.':at(p,'hall')??(p.coins<INGREDIENTS[arg].price?'Wymaga '+INGREDIENTS[arg].price+' sykli.':null);
- case 'gear':return !has(GEAR,arg)?'Nieznana rzecz.':c.gear.includes(arg)?'Masz już tę rzecz.':at(p,'hall')??(p.coins<GEAR[arg].price?'Wymaga '+GEAR[arg].price+' sykli.':null);
+ case 'buy':return !has(INGREDIENTS,arg)?'Nieznany składnik.':at(p,'hall')??(p.coins<priceOf(p,INGREDIENTS[arg].price)?'Wymaga '+priceOf(p,INGREDIENTS[arg].price)+' sykli.':null);
+ case 'gear':return !has(GEAR,arg)?'Nieznana rzecz.':c.gear.includes(arg)?'Masz już tę rzecz.':at(p,'hall')??(p.coins<priceOf(p,GEAR[arg].price)?'Wymaga '+priceOf(p,GEAR[arg].price)+' sykli.':null);
  case 'wear':return !has(GEAR,arg)?'Nieznana rzecz.':c.gear.includes(arg)?null:'Nie masz tej rzeczy.';
  case 'brew':{
   if(!has(RECIPES,arg))return 'Nieznana receptura.';const gaps=recipeGaps(p,arg);if(gaps.length)return 'Wymaga: '+gaps.join(', ')+'.';
@@ -127,9 +131,9 @@ export function craftBlocked(p:Player,action:string):string|null{
 function signs(q:Player,k:PotionId):string[]{let h=2166136261;for(const ch of q.name+'|'+k+'|'+q.time)h=Math.imul(h^ch.codePointAt(0)!,16777619)>>>0;return PHASES.map((f,i)=>{const s=Object.keys(f.signs);return s[Math.floor(h/7**i)%s.length]})}
 const report=(q:Player,title:string,lines:string[])=>{ensureSchool(q).report={title,lines}};
 function finishBrew(q:Player,c:CraftRecord,b:Brew){
- const k=b.recipe,name=POTIONS[k].name,good=b.signs.filter((s,i)=>rightMove(k,i,s)===b.moves[i]).length,doses=good===3?2:good===2?1:0;delete c.brew;
+ const k=b.recipe,name=POTIONS[k].name,good=b.signs.filter((s,i)=>rightMove(k,i,s)===b.moves[i]).length,doses=good===3||(good===2&&hasPerk(q,'brew'))?2:good===2?1:0;delete c.brew;
  const lines=b.signs.map((s,i)=>{const f=phaseOf(i),r=rightMove(k,i,s);return f.name+': '+(r===b.moves[i]?'dobrze.':'„'+f.signs[s].slice(0,-1)+'” wymaga ruchu: '+f.moves[r].toLowerCase()+'.')});
- if(doses){addPotion(q,k,doses);lines.push(name+' ×'+doses+(doses===2?'. Wywar bez skazy wystarczył na dwie porcje.':'. Jeden błąd kosztował Cię drugą porcję.'));if(!c.made[k]){xp(q,10);lines.push('Pierwszy udany raz: 10 doświadczenia.')}c.made[k]=(c.made[k]??0)+1}
+ if(doses){addPotion(q,k,doses);lines.push(name+' ×'+doses+(good===2&&doses===2?'. Jeden błąd, ale pewna ręka uratowała drugą porcję.':doses===2?'. Wywar bez skazy wystarczył na dwie porcje.':'. Jeden błąd kosztował Cię drugą porcję.'));if(!c.made[k]){xp(q,10);lines.push('Pierwszy udany raz: 10 doświadczenia.')}c.made[k]=(c.made[k]??0)+1}
  else{lines.push('Wywaru nie da się uratować.');if(wears(q,'apron')){for(const i of Object.keys(RECIPES[k].need) as IngredientId[])c.stock[i]=(c.stock[i]??0)+1;lines.push('Fartuch ocalił po jednej sztuce każdego składnika.')}}
  report(q,'Kociołek: '+name,lines);note(q,doses?'Uwarzono: '+name+' ×'+doses+'.':'Nieudany wywar: '+name+'.');step(q);
 }
@@ -144,13 +148,13 @@ export function craftAct(q:Player,action:string):boolean{
  case 'move':{const b=c.brew!;b.moves.push(arg);if(b.moves.length===PHASES.length)finishBrew(q,c,b);break}
  case 'drop':{const name=POTIONS[c.brew!.recipe].name;delete c.brew;report(q,'Kociołek: '+name,['Wylewasz wywar, zanim wyleje się sam. Składniki przepadły.']);step(q);break}
  case 'gather':{const k=arg as IngredientId,n=gatherYield(q);c.stock[k]=stockOf(q,k)+n;c.gathered[q.location]=today(q);report(q,'Zbiór',[INGREDIENTS[k].name+' +'+n+'. Następny zbiór w tym miejscu najwcześniej jutro.']);step(q);break}
- case 'buy':{const k=arg as IngredientId;q.coins-=INGREDIENTS[k].price;c.stock[k]=stockOf(q,k)+1;break}
- case 'gear':{const g=arg as GearId;q.coins-=GEAR[g].price;c.gear.push(g);if(!c.worn[GEAR[g].slot])c.worn[GEAR[g].slot]=g;note(q,'Kupiono: '+GEAR[g].name+'.');break}
+ case 'buy':{const k=arg as IngredientId;q.coins-=priceOf(q,INGREDIENTS[k].price);c.stock[k]=stockOf(q,k)+1;break}
+ case 'gear':{const g=arg as GearId;q.coins-=priceOf(q,GEAR[g].price);c.gear.push(g);if(!c.worn[GEAR[g].slot])c.worn[GEAR[g].slot]=g;note(q,'Kupiono: '+GEAR[g].name+'.');break}
  case 'wear':{const g=arg as GearId,slot=GEAR[g].slot;if(c.worn[slot]===g)delete c.worn[slot];else c.worn[slot]=g;q.hp=clamp(q.hp,0,maxHP(q));q.mana=clamp(q.mana,0,maxMana(q));break}
  case 'brew':{const k=arg as PotionId;for(const [i,n] of Object.entries(RECIPES[k].need) as [IngredientId,number][])c.stock[i]=stockOf(q,i)-n;c.brew={recipe:k,signs:signs(q,k),moves:[]};if(q.school)q.school.report=null;break}
  case 'use':{const k=arg as PotionId;addPotion(q,k,-1);if(k==='wiggen')q.hp=clamp(q.hp+45,0,maxHP(q));else if(k==='wit')q.mana=clamp(q.mana+30,0,maxMana(q));else c.ready=k as 'calm'|'vigor';break}
- case 'order':{const o=ORDERS.find(x=>x.id===arg)!,paid=way==='paid',side=paid?o.paid:o.gift;addPotion(q,o.potion,-o.n);c.orders[o.id]=paid?'paid':'gift';if(paid)q.coins+=o.pay;
-  report(q,o.title,[side.result,[...(paid?['+'+o.pay+' sykli']:[]),...apply(q,side)].join(' · ')+'.']);note(q,'Zamówienie „'+o.title+'”: '+(paid?'zapłacone.':'podarowane.'));break}
+ case 'order':{const o=ORDERS.find(x=>x.id===arg)!,paid=way==='paid',side=paid?o.paid:o.gift;addPotion(q,o.potion,-o.n);c.orders[o.id]=paid?'paid':'gift';if(paid)q.coins+=payOf(q,o.pay);
+  report(q,o.title,[side.result,[...(paid?['+'+payOf(q,o.pay)+' sykli']:[]),...apply(q,side)].join(' · ')+'.']);note(q,'Zamówienie „'+o.title+'”: '+(paid?'zapłacone.':'podarowane.'));break}
  }
  return true;
 }

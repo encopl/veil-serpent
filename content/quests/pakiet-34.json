@@ -209,6 +209,26 @@
          "power": 1
         }
        }
+      },
+      {
+       "title": "Przeczytaj zapowiedź jak umowę",
+       "desc": "On też zostawia drobny druk",
+       "result": "Trzymasz list nad świecą, aż wychodzi drugi atrament: „Gość wchodzi na zaproszenie domu”. Nie pana domu. Domu. Draco czyta to i powoli się prostuje. „Dom to też Neville, który raz tu nocował”, mówi. „I skrzaty. I ciotka”. Zaczynacie rysować salon od drzwi.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3-tea",
+       "effects": {
+        "flags": [
+         "q-y7-draco-came"
+        ],
+        "moral": {
+         "ambition": 1,
+         "honesty": 1
+        }
+       }
       }
      ]
     },
@@ -486,6 +506,22 @@
        "effects": {
         "moral": {
          "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, kto tu jest ranny",
+       "desc": "Zanim ktokolwiek powie coś o wojnie",
+       "result": "Nikt się nie odzywa. Potem najmłodszy chłopak podwija nogawkę. Klękasz w błocie, a za nim ustawia się druga osoba i trzecia. Kobieta z warkoczem patrzy na Twoje ręce. „Tamten też miał uzdrowicieli”, mówi. „Kazał im najpierw zapytać, po czyjej jesteśmy stronie”.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
         }
        }
       }
@@ -1147,6 +1183,23 @@
        "effects": {
         "points": 2
        }
+      },
+      {
+       "title": "Zrób z krzesła pulpit dla Rhysa",
+       "desc": "Księga bała się podłogi, a nie jego",
+       "result": "Krzesło prostuje nogi, unosi oparcie i pochyla je jak ktoś, kto słucha. Rhys kładzie na nim Księgę obiema rękami. „Teraz jest wyżej niż on”, mówi. „To dobrze. Zawsze patrzył na nią z góry”. Klamra odskakuje sama, zanim zdąży o to poprosić.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
       }
      ]
     },
@@ -1417,6 +1470,22 @@
          "ambition": 1
         }
        }
+      },
+      {
+       "title": "Stań przed nim i niech rozkaz trafi w Ciebie",
+       "desc": "Kamień posłucha dopiero Twojego „nie”",
+       "result": "Mówisz mu, żeby w czerwcu patrzył najpierw na Ciebie. „Rozkaz przejdzie”, ostrzega. „Najpierw przez kogoś, kto może odmówić”, odpowiadasz. Strażnik klęka, aż jego twarz jest na wysokości Twojej. „Tak robili ci, którzy mnie zbudowali”, mówi. „Przed tamtym”.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "end:ask",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        }
+       }
       }
      ]
     }
@@ -1532,6 +1601,23 @@
         "moral": {
          "loyalty": 1,
          "sacrifice": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Sprawdź przypisy, zamiast czytać wzór",
+       "desc": "Każda książka skądś przepisuje",
+       "result": "Pierwszy przypis prowadzi do dzieła, które nie istnieje. Drugi do tej samej książki, strona czterdzieści. Trzeci do Twojego nazwiska. „Cytuje sam siebie”, mówisz. Snape prycha, co u niego znaczy śmiech. „Zawsze tak robił. Prace też oddawał bez bibliografii”.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1
         },
         "points": 1
        }

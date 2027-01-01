@@ -58,7 +58,7 @@ describe('0.4 każdy talent działa',()=>{
   cleanse:()=>{const h=(...t:TalentId[])=>battle({...duel('charge',...t),hp:20},'mend').hp;expect(h('cleanse')).toBeGreaterThan(h())},
   peacemaker:()=>{const p={...make(),stage:4};p.attrs.mind=3;expect(canNegotiate(p)).toBe(false);expect(canNegotiate(give(p,'peacemaker'))).toBe(true)},
   'field-medic':()=>{const f=(...t:TalentId[])=>act({...give(make(),...t),hp:1},'drink').hp;expect(f('field-medic')).toBe(f()+18)},
-  lifegift:()=>{const f=(...t:TalentId[])=>battle({...duel('strike',...t),hp:20},'focus').hp;expect(f('lifegift')).toBe(f()+5)},
+  lifegift:()=>{const f=(...t:TalentId[])=>battle({...duel('strike',...t),hp:20},'focus').hp;expect(f('lifegift')).toBe(f()+8)},
   'matter-sense':()=>{expect(lessonMana(give(make(),'matter-sense'))).toBe(0);expect(drillMana(give(make(),'matter-sense'))).toBe(0)},
   animate:()=>{expect(moveBlocked(duel(),'levitate')).not.toBeNull();expect(dealt(duel('guard','animate'),'levitate')).toBeGreaterThan(5)},
   barrier:()=>{expect(moveBlocked(duel(),'repair')).not.toBeNull();const p=duel('charge','barrier');expect(lose(p,'repair')).toBe(0);expect(moveBlocked(battle(p,'repair'),'repair')).toContain('Wykorzystano')},

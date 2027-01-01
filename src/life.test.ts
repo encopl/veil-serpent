@@ -16,7 +16,7 @@ import {TRIPS,type Trip} from './trips';
 import {yearOf} from './year';
 const trips=TRIPS as readonly Trip[];
 /** Prawdziwy zapis z początku danego roku: bot kończy poprzednie lata wyłącznie przez publiczne akcje. */
-const YEARS:Record<number,Player>=(()=>{let p=playYear('thorn','calm').p;const out:Record<number,Player>={};for(let y=2;y<=7;y++){p=playYear('thorn','calm',{persona:{skip:['sceny']}},()=>{},p).p;out[y]=p}return out})();
+const YEARS:Record<number,Player>=(()=>{let p=playYear('thorn','calm').p;const out:Record<number,Player>={};for(let y=2;y<=7;y++){p=playYear('thorn','calm',{persona:{skip:['sceny']}},()=>{},p).p;out[y]=p}for(const q of Object.values(out))if(q.path)delete q.path.skills;return out})();
 /** Ta sama postać, cofnięta do wybranego miesiąca swojego roku. */
 const at=(y:number,month:number,period=0):Player=>{const p=structuredClone(YEARS[y]),start=p.years!.start;p.time=start+month*WEEK+period;p.hp=20;p.mana=60;p.coins=100;p.flags=p.flags.filter(f=>!/^sc:/.test(f)||!(f.split(':')[1] in LIFE_SCENES||f.split(':')[1] in TEMPTATIONS));p.location='dorm';delete p.rules;delete p.evenings;return p};
 const ALL:Record<string,TermScene>={...LIFE_SCENES,...TEMPTATIONS};

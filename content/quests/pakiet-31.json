@@ -105,6 +105,23 @@
          "loyalty": 2
         }
        }
+      },
+      {
+       "title": "Zaznacz na mapie to, co go tu straszy",
+       "desc": "Nazwany strach zajmuje jedną serwetkę",
+       "result": "„Tu szepcze ściana”, mówi Tobiasz. „Tu ktoś kiedyś płakał i to zostało”. Znasz to miejsce i wiesz, co w nim siedzi: stara, zmęczona klątwa, która robi tylko „uuu”. Rysujecie jej kapelusz. Tobiasz podpisuje: „Nieszkodliwa. Samotna”.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
       }
      ]
     },
@@ -269,6 +286,22 @@
        "title": "Zapytaj ją o najgorszego ucznia",
        "desc": "Uczniów pamięta się inaczej niż dni",
        "result": "„Taki chudy”, mówi. „Czarne włosy. Nie chciał się pomylić, więc nie próbował. Powiedziałam mu: pomyl się wreszcie porządnie, chłopcze”. Snape patrzy w okno, za którym nic nie ma, bo to lochy. „W poniedziałek to było”, dodaje ona. „Pachniało praniem”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Weź ją pod rękę i idźcie na chleb",
+       "desc": "Środa czy nie, w kuchni pachnie",
+       "result": "Idziecie wolno, jej laska wybija takt. W kuchni pani Vane zamyka oczy. „No proszę”, mówi. „Środa”. Skrzat podaje jej piętkę. Je w skupieniu, a potem patrzy na Snape’a całkiem przytomnie. „Marnie wyglądasz, Severusie”, mówi. Snape bardzo długo ogląda piekarnik.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
        "next": "s3",
        "effects": {
         "moral": {
@@ -445,6 +478,22 @@
          "ambition": 1
         },
         "points": 1
+       }
+      },
+      {
+       "title": "Zbadaj źrebię i powiedz Hagridowi prawdę",
+       "desc": "Czy ono naprawdę musi już iść?",
+       "result": "Oglądasz kopyta, zęby i łatę. „Zdrowe”, mówisz. „I zostanie zdrowe tydzień, może dwa. Potem zacznie mu brakować biegania, a tego nie da się podać na łyżeczce”. Hagrid kiwa głową dużo razy. Źrebię korzysta z chwili i zjada Ci rękaw.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
+       "next": "s2-herd",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
        }
       }
      ]
@@ -749,6 +798,23 @@
          "law": 1
         },
         "points": 2
+       }
+      },
+      {
+       "title": "Zmień pudełko, a nie to, co w środku",
+       "desc": "Niech samo się zamknie, kiedy dość",
+       "result": "Fred ociera nos i patrzy, jak pudełko uczy się oddychać. Po jednym cukierku domyka się miękko. „A jak ktoś chce drugi?” „Poczeka, aż ktoś przy nim usiądzie”. Pudełko rozgląda się, liczy Was troje i otwiera z powrotem.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1
        }
       }
      ]
@@ -1073,6 +1139,22 @@
          "loyalty": 1
         },
         "points": 2
+       }
+      },
+      {
+       "title": "Wyzwij Harry’ego na pojedynek na słowa",
+       "desc": "Trzy zdania o szukającym, bez „ja”",
+       "result": "„Ona zamyka oczy przed zakrętem”, próbuje Harry. „Ona… czeka na znicz, a nie goni”. Trzeciego zdania szuka najdłużej. „Ona jest lepsza niż ja w jej wieku”. Milknie, zaskoczony. „To było zdanie o niej”, mówisz. „Punkt dla Ciebie”.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
        }
       }
      ]

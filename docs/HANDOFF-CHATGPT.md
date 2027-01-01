@@ -1,12 +1,12 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 28 grudnia 2026, wersja `1.8.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
+Stan na 1 stycznia 2027, wersja `2.0.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
 
 - **Gra opublikowana (0.7.0, sam pierwszy rok):** https://encopl.github.io/veil-serpent/
 - **Repozytorium:** https://github.com/encopl/veil-serpent
 - Enco decyduje o fabule i kierunku. Enco pisze po polsku.
 
-**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, w otwartych Pull Requestach 26–28 jest 0.8.0. Wszystko od 0.9.0 do 1.8.0 istnieje tylko lokalnie u Claude. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
+**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, a wersje od 0.8.0 do 2.0.1 czekają w otwartych Pull Requestach na zgodę Enco. Najnowszy kod jest na gałęzi `feature/2.0.1-balance`. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
 
 **Podział pracy.** Ty proponujesz kierunek, redagujesz i piszesz treść. Claude rozwija kod, sprawdza treść w silniku i testuje. Od roku II fabułę i questy pisał Claude na podstawie tematów wybranych przez Enco.
 
@@ -18,8 +18,8 @@ Mobilna gra fabularna w przeglądarce, po polsku. Działa bez serwera, konta i i
 |---|---|
 | Lata szkolne | 7, każdy po 280 pór dnia |
 | Rozdziały głównej historii | 14, do tego misja „Druga pieczęć” |
-| Questy poboczne | 147 |
-| Questy i rozdziały III–XIV razem | 167 wątków, 739 scen, 2007 wyborów, 509 zakończeń |
+| Questy poboczne | 169 |
+| Questy i rozdziały III–XIV razem | 181 wątków, 795 scen, 2183 wyborów, 551 zakończeń |
 | Zaklęcia do nauczenia | 71 |
 | Lekcje | 210 |
 | Wyprawy poza zamek | 29 |
@@ -36,6 +36,12 @@ Mobilna gra fabularna w przeglądarce, po polsku. Działa bez serwera, konta i i
 - **Quidditch (od 1.8.0):** od roku II, cztery pozycje, trzy mecze w sezonie, mecz w 4–7 decyzjach. Kto nie gra, może kibicować. Tabela jest prawdziwa, więc questy nie rozstrzygają meczów ligowych.
 - **Kluby (od 1.8.0):** pojedynków, eliksirów, zielarstwa, szachów, badaczy magii i stworzeń. Każdy ma inną zagadkę i historię na sześć lat, razem 108 spotkań.
 - **Codzienność (od 1.8.0):** 24 wydarzenia roku, 36 wolnych wieczorów (połowa celowo bez nagrody), osiem pokus z widocznym ryzykiem kary i zdania „Co o Tobie sądzi”.
+- **Główna droga (od 1.9.0):** od roku III jedna z sześciu specjalizacji. Ma własny quest w roku V, cztery sceny, osiem wyborów w innych questach i osiem umiejętności, z których bierze się cztery.
+- **Dom (od 1.9.0):** własna historia na sześć lat, dwanaście wydarzeń i dwa questy. W roku V można przyjąć albo odesłać odznakę prefekta.
+- **Wygoda (od 2.0.0):** zwarta księga zaklęć z wyszukiwaniem, dziennik w trzech zakładkach, trzy wielkości tekstu, dźwięk do włączenia, jedna kopia wszystkich postaci i aktualizacja, która czeka na zgodę.
+- **Obrazy (od 2.0.0):** cztery pokoje wspólne, malowane miejsca, twarze rywali i rama portretu z odznakami. Opisy brakujących portretów są w `docs/PORTRETY-2.0.0.md`. Każdy portret ma własne rysy, bez podobieństwa do aktora.
+- **Drogi (od 2.0.1):** talenty Mistrza Transmutacji wzmacniają 10 czarów zmieniających rzeczy, a talenty Uzdrowiciela każdy czar leczący, nie tylko Episkey.
+- **Profil, tytuły i archiwum (od 1.9.0):** gra nazywa charakter na podstawie decyzji, przyznaje 24 tytuły bez premii, a ukończone postacie można porównać rok po roku. Nic z tego nie wpływa na rozgrywkę.
 - **Rozwój:** 6 specjalizacji, 30 talentów, mentorzy, Patronus zależny od charakteru.
 - **Walka:** turowa, z zapowiedzią ruchu przeciwnika. Każdy rywal ma jeden z ośmiu stylów, zauważa nawyki gracza i zapowiada zmianę planu. Mocne zaklęcia potrzebują koncentracji, a proste wykorzystują odsłonięcie. Po walce jest krótka analiza. Co roku jest nowa drabinka turnieju.
 - **Relacje:** każda ważna osoba ma osobne zaufanie, respekt i strach oraz pamięta zakończenia.
@@ -63,6 +69,7 @@ Mobilna gra fabularna w przeglądarce, po polsku. Działa bez serwera, konta i i
 - **Letycja (rok V).** Jako szesnastolatka posadziła przy świątecznym stole koleżankę, której rodzina nie chciała. Czar zabrał jej imię. Mieszka na wysepce widocznej co jedenaście dni, siedem minut przed świtem. Pogróżki z roku I wysyłał Klemens Thrale, sekretarz Rady Nadzorczej. Imię Letycja pada dopiero w rozdziale X, a gracz nie zawsze je poznaje.
 - **Rhys (rok VI)** nie dostaje magii w żadnym zakończeniu. Po `blank` nikt go nie pamięta.
 - **Voldemort (rok VII).** Tom Riddle siedział kiedyś w Wielkiej Sali na trzecim miejscu od końca. Jego moc jest zrobiona z tego, czego ludzie bali się powiedzieć. W Księdze Przyjęć leży niewysłany list do niego. Jego imię nie pada przed siódmym rokiem.
+- **Historie domów (od 1.9.0).** Gryffindor: Księga wyzwań zapisuje to, czego ludzie najbardziej wstydzą się nie zrobić (Wren Holloway, Cormac Blythe, bracia Creevey). Slytherin: Lista przysług, dług wobec Ismeny Burke, która pilnowała kiedyś drzwi (Cassian Rowle, Pip Selwyn). Ravenclaw: kołatka pyta o to, co ktoś ukrywa (Orla Quirke, Adrian Penhallow, Linus Avery). Hufflepuff: Jasper Toddle bierze i wie, że mu wybaczą (Susan Bones, Kevin, Owen). Żaden dom nie ma „słusznej” odpowiedzi.
 - **Inni nowi bohaterowie:** Nell Marsh (pierwszoroczna w roku III), Tilly (Klub Zgubionych), Jasper Finch (rok IV), Tobiasz Reed (rok VI).
 
 ## 3. Finał: suma siedmiu lat
@@ -97,7 +104,7 @@ Na końcu powstaje **epilog i Kronika siedmiu lat**, od 1.6.1 napisane od nowa:
 
 ## 4. Co jest sprawdzone, a co nie
 
-- **Przechodzą** wszystkie 1703 testy automatycznych, w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
+- **Przechodzą** testy automatyczne (1936), w tym siedmioletnie rozgrywki przez cztery domy i dojście do każdego z dziewięciu zakończeń. Gra działa też offline w Chromium na ekranie wielkości telefonu.
 - **Nie sprawdzono** nowych wersji na prawdziwym iPhonie ani w silniku Safari (WebKit). Enco potwierdził ogólne działanie wersji opublikowanych do 0.7.0.
 - **Redakcja 1.6.1** objęła prawie całe rozdziały XIII–XIV, dziewięć zakończeń, wszystkie sprawy roku VII, kluczowe sceny rozdziałów III–XII i pojedyncze zwroty w questach lat II–VI. Wszystkie poprawki z powodami są w `docs/REDAKCJA-1.6.1.md`. Questów roku I nie ruszono. Nikt poza Claude nie czytał jeszcze nowych tekstów.
 
@@ -107,7 +114,7 @@ Na końcu powstaje **epilog i Kronika siedmiu lat**, od 1.6.1 napisane od nowa:
 2. **Sojusznicy zależą od decyzji.** Od 1.6.2 aktywny gracz zbiera zwykle 6–10 z 12 (było 9–12), podwójna gra 2–3, ciemna droga 0.
 3. **Gracz idący samą fabułą ma dużo pustego czasu:** ponad 100 z 280 pór w latach IV–VII, jeśli nie gra w drużynie i nie chodzi do klubów. Pozna też niewiele nowych zaklęć.
 
-**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.8.0 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
+**Publikacja.** Limit miejsca w GitHub Actions odnawia się 1 stycznia 2027. Potem Claude wyśle wersje 0.9.0–1.9.0 na GitHub i poprosi Enco o zgodę na scalenie. Każde scalenie do `main` od razu publikuje grę.
 
 ## 5. W czym możesz pomóc
 
@@ -116,8 +123,8 @@ Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Zapytaj Enco,
 1. **Recenzja redakcji 1.6.1.** Przeczytaj rozdział XIV i epilogi świeżym okiem. Podawaj listę: quest, scena, obecne zdanie, propozycja, powód.
 2. **Recenzja ośmiu nowych questów 1.6.2** (lista w sekcji 10, treść w `docs/questy-1.6.2.md`). Czy każda decyzja naprawdę boli i czy nikt nie mówi nieswoim głosem?
 3. **Recenzja szkoły 1.7.0.** Zadania z lekcji są w `src/tasks/`, zadania nauczycieli w `src/errands.ts`, arkusze SUM i OWUTEM w `src/degreeSheets.ts`. Które pytania są zbyt oczywiste, a które niesprawiedliwe?
-4. **Recenzja 1.8.0.** Teksty meczów są w `src/quidditchTexts.ts`, klubów w `src/clubTexts.ts`, wydarzeń w `src/lifeTerm.ts`, pokus w `src/temptations.ts`, wieczorów w `src/eveningTexts.ts`. Czy żarty się nie powtarzają i czy każdy mówi swoim głosem?
-5. **Pomysły na 1.9.0 „Siedem różnych żyć”:** co ma się naprawdę różnić przy drugim przejściu gry. Projekt zatwierdza Enco.
+4. **Recenzja 1.9.0, najpilniejsza.** Historie domów są w `src/houseThorn.ts`, `houseVeyr.ts`, `houseAster.ts` i `houseSol.ts`, questy w pakietach 36 i 37, reakcje w `src/characterTexts.ts`, tytuły w `src/titles.ts`. Czy obie strony każdego sporu mają rację i czy żart nie zagłusza sprawy?
+5. **Recenzja 1.8.0.** Teksty meczów są w `src/quidditchTexts.ts`, klubów w `src/clubTexts.ts`, wydarzeń w `src/lifeTerm.ts`, pokus w `src/temptations.ts`, wieczorów w `src/eveningTexts.ts`. Czy żarty się nie powtarzają i czy każdy mówi swoim głosem?
 
 **Obowiązująca kolejność wersji (Enco, 27 grudnia 2026):** 1.6.1 redakcja fabuły, 1.6.2 wybory i konsekwencje, 1.7.0 żywa szkoła, 1.8.0 życie w Hogwarcie, 1.9.0 siedem różnych żyć, 2.0.0 wydanie ostateczne. Zastępuje numery z Fazy II. Po każdej wersji jest raport i przerwa na decyzję Enco.
 
@@ -169,7 +176,7 @@ Wybór należy do Enco. **Nic z tej listy nie jest zatwierdzone.** Zapytaj Enco,
 
 ## 7. Format danych
 
-Pakiet to plik `content/quests/pakiet-NN.json`: `{"package": 35, "quests": [ … ]}`. Pakiety 01–34 są zajęte. Nieznane pole, literówka lub zły identyfikator zatrzymują budowanie gry.
+Pakiet to plik `content/quests/pakiet-NN.json`: `{"package": 38, "quests": [ … ]}`. Pakiety 01–37 są zajęte. Nieznane pole, literówka lub zły identyfikator zatrzymują budowanie gry.
 
 - **Quest:** `id`, `title`, `size` (`short`, `medium`, `long`, `chapter`), `giver`, `summary`, `start` (warunek), `first`, opcjonalnie `entries`, `steps`, `endings`, opcjonalnie `notes`. Identyfikator jest niezmienny. Questy z lat II–VII mają przedrostek `y2-`…`y7-`, rozdziały `ch3`…`ch14`.
 - **`entries`:** lista `{"when": warunek, "step": "id sceny"}`. Pierwszy spełniony wpis zastępuje `first`.
@@ -188,6 +195,7 @@ Wszystkie podane pola muszą być spełnione. Alternatywę zapisuje `"any": [war
 | `stageMin` | `5` | Postęp fabuły: 1 po rozmowie z Lupinem, 3 krypta otwarta, 5 koniec rozdziału I, 10 koniec rozdziału II |
 | `monthFrom` | `3` | Od miesiąca: 0 wrzesień, 9 czerwiec |
 | `house` | `["sol"]` | Jeden z domów |
+| `way` | `["healer"]` | Główna droga (od 1.9.0). Taki wybór dopisuje się na końcu listy |
 | `flagsAll`, `flagsAny`, `flagsNone` | `["reported"]` | Wszystkie, dowolna, żadna z flag |
 | `quest` | `{"id": "clock", "ending": "off"}` | Quest skończył się tym zakończeniem |
 | `trip` | `{"id": "coast", "end": "keen"}` | Wyprawa zakończona w ten sposób |
@@ -375,7 +383,7 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y3-ahead` Dokąd dalej (Dumbledore, średni): `box` Na cztery lata, `nell` Czyj trzeci rok, `pocket` Ołówkiem
 - `y3-burn` Tydzień dla Freda (Fred, krótki): `week` Siedem dni, `slip` Osiem stopni, `told` Dopisek na wieku, `share` Kociołek od wojny goblinów, `night` Druga strona zgłoszenia
 
-### Rok IV (16)
+### Rok IV (20)
 
 - `ch7` Rozdział VII: Dziura po imieniu (Lupin, rozdział): `hers` Miesiąc na decyzję, `register` Piekarka. Matka., `locked` Rzecz w kieszeni
 - `ch8` Rozdział VIII: Zaraz wracam (Lupin, rozdział): `returned` Głos wraca do domu, `named` Ktoś, `together` Kto wejdzie, niech wyjdzie, `owned` Niemy portret
@@ -393,8 +401,12 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y4-next` Ławka przy drzwiach (Dumbledore, średni): `words` Tu jest miejsce, `nothing` Miodowe drewno, `pot` Druga ławka
 - `y4-owl` Pytanie wprost (Harry, krótki): `silence` Słowo to słowo, `guard` Kubek bez ucha, `told` Poczta dla synka, `own` Jabłko na schodach, `three` Pod przymusem
 - `y4-keys` Drugie krzesło (Lupin, krótki): `told` Trzydziesta druga linijka, `half` Raz, `denied` Zimna herbata
+- `y4-house-thorn` Kto wpisał Wren (tylko Gryffindor, średni): `open` Nie, dziękuję, `closed` Klucz na gwoździu, `both` Dwa rodzaje atramentu
+- `y4-house-veyr` Nazwisko pod kleksem (tylko Slytherin, średni): `swore` Dług w drugą stronę, `shoes` „Nie dzisiaj”, `list` Cztery stulecia na stole
+- `y4-house-aster` Kto nie napisał swojej pracy (tylko Ravenclaw, średni): `silent` Pod szalikiem, `aloud` Odpowiedź na głos, `asked` Czy mogę o coś zapytać
+- `y4-house-sol` Półki przed Gwiazdką (tylko Hufflepuff, średni): `work` Najrówniejsze kolumny, `trust` Klucz do niczego, `limit` Towarzystwo do jabłka
 
-### Rok V (15)
+### Rok V (21)
 
 - `ch9` Rozdział IX: Wypalone miejsce (Draco, rozdział): `lamp` Szalik w czwartek, `record` Sesja nadzwyczajna, `hold` Liczenie
 - `ch10` Rozdział X: Światło na wyspie (Draco, rozdział): `name` Letycja, `own` Ada, za pozwoleniem, `stitch` Krzywy ścieg, `leash` Człowiek z papierem
@@ -411,8 +423,14 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y5-clock` Zegar z siedmioma wskazówkami (Ron, średni): `beside` Obok, `free` Puste miejsce, `mum` Przyjedź i zobacz
 - `y5-found` Rzeczy, które się znajdują (Luna, krótki): `ring` Pozycja sto, `back` Znalezione, puszczone
 - `y5-ticket` Cztery tygodnie w styczniu (Harry, krótki): `go` Walizka na styczeń, `stay` List w bucie, `chose` Uprzejmie i okropnie, `cover` Cztery daty na pomoście
+- `y5-way-duelist` Czterdzieści lat bez porażki (tylko pojedynkowicz, średni): `won` Jeden do czterdziestu lat, `lost` Bardzo dobry prezent, `bow` Ukłon bez wyniku
+- `y5-way-defender` Ktoś, kto chodzi do Lasu (tylko obrońca, średni): `whistle` Gwizdek pod szalikiem, `beside` Dziesięć kroków, `forbid` Zły, ale cały
+- `y5-way-healer` Pacjent, którego nikt nie lubi (tylko uzdrowiciel, średni): `names` Czterdzieści jeden imion, `letters` Można nie otwierać, `walk` Pół godziny pod górę
+- `y5-way-transmuter` Skrzypce w dwudziestu kawałkach (tylko mistrz transmutacji, średni): `gold` Trzy złote rysy, `pieces` Aż tak, `ducks` Kaczki w tonacji A
+- `y5-way-scholar` Fałszywy testament (tylko badacz magii, średni): `both` Dwie teczki, `sealed` Otworzyć później, `heir` Guziki
+- `y5-way-dark` Sen bez snów (tylko czarnoksiężnik, średni): `held` Drugi koniec nitki, `broke` Skutecznie, `shared` Po kwadransie na zmianę
 
-### Rok VI (16)
+### Rok VI (20)
 
 - `ch11` Rozdział XI: O jedno krzesło za dużo (McGonagall, rozdział): `counted` Atramentem, `quiet` Jaki Rhys?, `favour` Zapasowe pióro
 - `ch12` Rozdział XII: Pióro i Księga (McGonagall, rozdział): `chair` Krzesło z nazwiskiem, `gate` Sześć ławek, `letters` Sto dziewięć zdań, `blank` Uprzejmy nieznajomy
@@ -430,6 +448,10 @@ Format: `id` tytuł (osoba, rozmiar): `zakończenie` tytuł zakończenia. Osoba 
 - `y6-final` Ostatni mecz Ginny (Ginny, długi): `flight` Wszyscy widzieli lot, `hat` Minuta ciszy z kichnięciem, `both` Cztery ręce
 - `y6-letters` Siódma wieczór (Neville, krótki): `write` Kwadrans, `thursday` Ślad w popiele, `half` Dwadzieścia jeden twarzy, `sorry` Róże w lipcu, `home` Pusta walizka
 - `y6-oath` Puste miejsce w protokole (McGonagall, krótki): `truth` Pinezka, `amends` Kocia łapa, `blame` Granger, H., `mine` Bardzo ładne pismo
+- `y6-house-thorn` Nikt nie ucieknie (tylko Gryffindor, średni): `name` Trzydziesty drugi, `pact` Kto wyjedzie, ma dokąd wrócić, `stay` Zostałem
+- `y6-house-veyr` Smycz w dobrej sprawie (tylko Slytherin, średni): `burned` Własnymi słowami, `held` Pod nazwiskiem, `asked` Czterdzieste trzecie „nie wiem”
+- `y6-house-aster` Czyj ojciec nosił maskę (tylko Ravenclaw, średni): `kept` Nie nasz sekret, `told` Dwa stopnie wyżej, `left` Miejsce przy oknie
+- `y6-house-sol` Fundusz zimowy (tylko Hufflepuff, średni): `again` Piąty raz też, `repaid` Mąka we włosach, `closed` Puste miejsce
 
 ### Rok VII (16)
 
