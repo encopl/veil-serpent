@@ -2,7 +2,7 @@
 import React from 'react';
 import {ITEMS,WANDS,type Item} from './data';
 import {personArt} from './art';
-import {GEAR,GEAR_IDS,INGREDIENTS,INGREDIENT_IDS,PHASES,POTION_IDS,POTIONS,RECIPES,SLOTS,craftBlocked,craftOf,doneOrders,gatherYield,gatherable,openOrders,phaseOf,potionCount,recipeGaps,stockOf,wears,type IngredientId,type PotionId,type Slot} from './craft';
+import {payOf,priceOf,GEAR,GEAR_IDS,INGREDIENTS,INGREDIENT_IDS,PHASES,POTION_IDS,POTIONS,RECIPES,SLOTS,craftBlocked,craftOf,doneOrders,gatherYield,gatherable,openOrders,phaseOf,potionCount,recipeGaps,stockOf,wears,type IngredientId,type PotionId,type Slot} from './craft';
 import type {Order} from './orders';
 import {Keepsakes} from './TravelScreen';
 import {PEOPLE,type PersonId} from './people';
@@ -31,14 +31,14 @@ function Cauldron({p,run}:{p:Player;run:Run}){
 function OrderCard({p,o,run}:{p:Player;o:Order;run:Run}){
  const why=craftBlocked(p,'craft:order:'+o.id+':paid'),what=POTIONS[o.potion].name+(o.n>1?' ×'+o.n:'');
  return <details className="school-event quest"><summary className="quest-head"><img src={personArt(o.who as PersonId)} alt={'Portret: '+(PEOPLE[o.who as PersonId]??nameOf(o.who))} loading="lazy"/><span><small className="eyebrow">ZAMÓWIENIE</small><b>{o.title}</b><small>{what} · masz {potionCount(p,o.potion)}</small></span><i>›</i></summary><p>{o.text}</p>
-  <Act title={'Sprzedaj za '+sykle(o.pay)} desc={'Oddajesz: '+what} why={why} onClick={()=>run('craft:order:'+o.id+':paid')}/><Act title={o.gift.label} desc="Bez zapłaty" why={why} onClick={()=>run('craft:order:'+o.id+':gift')}/></details>;
+  <Act title={'Sprzedaj za '+sykle(payOf(p,o.pay))} desc={'Oddajesz: '+what} why={why} onClick={()=>run('craft:order:'+o.id+':paid')}/><Act title={o.gift.label} desc="Bez zapłaty" why={why} onClick={()=>run('craft:order:'+o.id+':gift')}/></details>;
 }
 function Stall({p,run}:{p:Player;run:Run}){
  const orders=openOrders(p) as readonly Order[];
  return <>{orders.length>0&&<details className="training more-quests"><summary>Zamówienia na eliksiry ({orders.length})</summary>{orders.map(o=><OrderCard key={o.id} p={p} o={o} run={run}/>)}</details>}
   <details className="training craft"><summary>Kram w Wielkiej Sali</summary><Act title="Napój regeneracyjny" desc={'12 sykli · masz '+potionCount(p,'tonic')} why={p.coins<12?'Wymaga 12 sykli.':null} onClick={()=>run('buy-tonic')}/>
-   <h4>Wyposażenie</h4>{GEAR_IDS.map(g=><Act key={g} title={GEAR[g].name} desc={GEAR[g].desc+' '+SLOTS[GEAR[g].slot]+' · '+sykle(GEAR[g].price)} why={craftBlocked(p,'craft:gear:'+g)} onClick={()=>run('craft:gear:'+g)}/>)}
-   <h4>Składniki</h4>{INGREDIENT_IDS.map(k=><Act key={k} title={INGREDIENTS[k].name} desc={sykle(INGREDIENTS[k].price)+' · masz '+stockOf(p,k)} why={craftBlocked(p,'craft:buy:'+k)} onClick={()=>run('craft:buy:'+k)}/>)}</details></>;
+   <h4>Wyposażenie</h4>{GEAR_IDS.map(g=><Act key={g} title={GEAR[g].name} desc={GEAR[g].desc+' '+SLOTS[GEAR[g].slot]+' · '+sykle(priceOf(p,GEAR[g].price))} why={craftBlocked(p,'craft:gear:'+g)} onClick={()=>run('craft:gear:'+g)}/>)}
+   <h4>Składniki</h4>{INGREDIENT_IDS.map(k=><Act key={k} title={INGREDIENTS[k].name} desc={sykle(priceOf(p,INGREDIENTS[k].price))+' · masz '+stockOf(p,k)} why={craftBlocked(p,'craft:buy:'+k)} onClick={()=>run('craft:buy:'+k)}/>)}</details></>;
 }
 function Gather({p,run}:{p:Player;run:Run}){
  const list=gatherable(p.location),why=craftBlocked(p,'craft:gather:'+list[0]);

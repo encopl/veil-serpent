@@ -602,7 +602,7 @@
      "id": "s1",
      "location": "library",
      "title": "Remis jest niemożliwy",
-     "text": "Cho rozkłada na stole arkusze pokryte strzałkami. „W quidditchu nie ma remisów”, mówi. „Złapanie znicza to sto pięćdziesiąt punktów i koniec. Ale jeśli drugi szukający złapie go razem z tobą, w tej samej chwili…”. Rysuje dwie ręce na jednej piłeczce. „W regulaminie nic o tym nie ma. Sprawdzałam trzy razy. Mecz z Hufflepuffem jest w sobotę”.",
+     "text": "Cho rozkłada na stole arkusze pokryte strzałkami. „W quidditchu nie ma remisów”, mówi. „Złapanie znicza to sto pięćdziesiąt punktów i koniec. Ale jeśli drugi szukający złapie go razem z tobą, w tej samej chwili…”. Rysuje dwie ręce na jednej piłeczce. „W regulaminie nic o tym nie ma. Sprawdzałam trzy razy. Mecz towarzyski z Hufflepuffem jest w sobotę”.",
      "choices": [
       {
        "title": "„Czy Cedrik o tym wie?”",
@@ -768,7 +768,7 @@
     {
      "id": "draw",
      "title": "Paragraf bez numeru",
-     "text": "Regulamin quidditcha w Hogwarcie ma nowy przypis, napisany ręką pani Hooch: „Patrz: sobota”. Obie drużyny dostały po połowie punktów i całym torcie. Cho śpi dobrze. Cedrik też.",
+     "text": "Regulamin quidditcha w Hogwarcie ma nowy przypis, napisany ręką pani Hooch: „Patrz: sobota”. Obie drużyny dostały po połowie punktów, które nie liczą się do tabeli, i po całym torcie. Cho śpi dobrze. Cedrik też.",
      "effects": {
       "points": 2,
       "rel": {

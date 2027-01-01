@@ -6,7 +6,7 @@ try{
  await server.ssrLoadModule('/src/engine.ts');const load=f=>server.ssrLoadModule('/src/'+f+'.ts'),{playYear,PERSONAS}=await load('campaignSim'),{HOUSES}=await load('data'),{WEEK}=await load('calendar'),{yearOf,yearTime,certificates}=await load('year'),{QUESTS}=await load('quests'),{alliesOf,mightOf,shadowOf}=await load('legacy'),{SPELL_IDS}=await load('spellcraft'),{affinity,SPEC_IDS}=await load('specializations');
  const out=[],styles=(process.argv[2]||Object.keys(PERSONAS).join()).split(',');
  for(const id of styles)for(const house of (process.env.HOUSES??Object.keys(HOUSES).join()).split(',')){
-  const {pace,limits:own}=PERSONAS[id],limits={...own,...(process.env.SLIPS?{slips:+process.env.SLIPS}:{})},years=[];let p,error=null;
+  const {pace,limits:own}=PERSONAS[id],limits={...own,...(process.env.SLIPS?{slips:+process.env.SLIPS}:{})},years=[];/* NOLIFE=1: ta sama postać pomija wydarzenia dodane w 1.8.0. */if(process.env.NOLIFE){const {LIFE_SCENES}=await load('lifeTerm'),{TEMPTATIONS}=await load('temptations'),old=limits.persona?.scene;limits.persona={...limits.persona,scene:id=>id in LIFE_SCENES||id in TEMPTATIONS?[]:old?.(id)??[0,1,2]}}let p,error=null;
   for(let year=1;year<=7;year++){
    let february=null;
    try{const y=playYear(house,pace,limits,q=>{if(!february&&yearOf(q)===year&&yearTime(q)>=5*WEEK&&!q.combat&&!q.school?.active&&!q.craft?.brew&&!q.travel?.now)february=structuredClone(q)},p);p=y.p;

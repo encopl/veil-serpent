@@ -57,6 +57,23 @@
         },
         "points": 1
        }
+      },
+      {
+       "title": "Usiądź między Cedrikiem a boiskiem",
+       "desc": "Niech krzyczy do Ciebie, nie do nich",
+       "result": "„ŁOKIEĆ!”, mówi Cedrik prosto w Twoje ucho. Kiwasz głową, jakby to był Twój łokieć. Po kwadransie znasz na pamięć wszystkie błędy drużyny, drużyna nie zna żadnego i gra coraz lepiej. „Przepraszam”, mówi Cedrik. „Dzwoni Ci?” Trochę dzwoni.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "loyalty": 1
+        }
+       }
       }
      ]
     },
@@ -186,6 +203,27 @@
        "title": "Zapytaj, dla kogo mówi",
        "desc": "Ktoś siedzi przy odbiorniku",
        "result": "Cho myśli o realizatorze, o mamie, o jakiejś latarni. „Dostałam kartkę”, przypomina sobie. „Od pani, która prasuje w soboty. Napisała, że wtedy jest jakby ktoś w domu”. Kartkę z tytułem odwraca na drugą stronę.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "cho": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Posłuchaj najpierw, jak Cho oddycha",
+       "desc": "Trema siedzi pod żebrami, nie w kartce",
+       "result": "„Płytko”, stwierdzasz. Uczysz ją oddychać jak przed zakrętem: do pasa, do czterech. Przy szóstym wdechu Cho przestaje zaciskać kartkę. „Tak samo oddycha deszcz”, zauważa po chwili. Pani Pince mimowolnie robi wdech do czterech.",
+       "need": {
+        "way": [
+         "healer"
+        ]
+       },
        "next": "s2",
        "effects": {
         "moral": {
@@ -343,6 +381,23 @@
        "spell": "evanesco",
        "effects": {
         "points": 2
+       }
+      },
+      {
+       "title": "Zaproponuj Snape’owi układ",
+       "desc": "Cena jawna, termin jawny, bez drobnego druku",
+       "result": "„Waleriana wraca za godzinę, piana znika zaraz, a oni przez miesiąc podpisują każdą paczkę”. Snape przymyka oczy. „A czego chce osoba, która to negocjuje?” „Żeby nikt nie krzyczał”. Piana opada z westchnieniem. „Układ stoi”, mówi Snape niemal łagodnie.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "honesty": 1
+        }
        }
       }
      ]
@@ -555,6 +610,23 @@
          "honesty": 1
         }
        }
+      },
+      {
+       "title": "Zrób jej z nitki małe pióro",
+       "desc": "Niech sama zapisze swoją piosenkę",
+       "result": "Nitka sztywnieje, rozczapierza się i zostaje piórkiem wielkości rzęsy. Tiara łapie je rondem. „Nigdy nic nie napisałam”, przyznaje. „Wszystko pamiętałam, bo nie miałam jak zapomnieć”. Przez godzinę słychać tylko drapanie. Na koniec Tiara prosi o drugą kartkę.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
       }
      ]
     },
@@ -716,6 +788,23 @@
          "quill": 1
         }
        }
+      },
+      {
+       "title": "Zapytaj, kto miał go wtedy egzaminować",
+       "desc": "Świadectwo ma dwie strony",
+       "result": "Na odwrocie widnieje nazwisko egzaminatora i uwaga: „Czekałem do wieczora”. Binns czyta ją długo, trzymając kartkę coraz niżej, aż przechodzi mu przez stół. „Czekał”, powtarza. „Nigdzie tego nie ma w podręczniku”. Cała klasa zaczyna notować.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
       }
      ]
     },
@@ -876,6 +965,23 @@
        "effects": {
         "moral": {
          "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Ogłoś zawody w nicnierobieniu",
+       "desc": "Kto pierwszy drgnie, ten przegrywa",
+       "result": "„Na trzy”, mówisz. Ron zastyga z otwartymi ustami i wygląda na człowieka u szczytu kariery. Hermiona wytrzymuje sześć minut. „Nie poruszyłam się, to był mięsień!”, protestuje, a potem śmieje się tak, że przegrywają wszyscy, razem z wróblem.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
         },
         "points": 1
        }

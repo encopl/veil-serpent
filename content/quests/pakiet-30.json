@@ -96,6 +96,23 @@
          "loyalty": 1
         }
        }
+      },
+      {
+       "title": "Stań na lodzie pierwszy raz tak jak on",
+       "desc": "Bez rady, za to z tym samym strachem",
+       "result": "Schodzisz na lód obok niego i nie udajesz, że to nic. Kolana drżą Wam w tym samym rytmie. „To nie jest metoda”, mówi Lucjusz. „Nie”, przyznajesz. „Ale nie w pojedynkę”. Rozważa to przez całe pół metra. Potem łapie Cię za rękaw i żadne z Was nie pada.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
       }
      ]
     },
@@ -441,6 +458,23 @@
          "compassion": 2
         }
        }
+      },
+      {
+       "title": "Pokaż im, jak się przegrywa",
+       "desc": "Niech ktoś z sali Cię rozbroi",
+       "result": "Zgłasza się najmniejsza osoba z ostatniej ławki. Twoja różdżka leci pod szafę, a Ty kłaniasz się nisko i mówisz: „Dziękuję. Jeszcze raz”. Dziewiętnaście osób przestaje patrzeć na drzwi. Dwudziesta robi pół kroku za próg, żeby widzieć lepiej.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3-inside",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
+        }
+       }
       }
      ]
     },
@@ -670,6 +704,23 @@
          "honesty": 2
         }
        }
+      },
+      {
+       "title": "Weź rozmowę z mamą na siebie",
+       "desc": "Ron i brew dostaną dodatkowy kwadrans",
+       "result": "Pani Weasley wchodzi, a Ty zaczynasz od pogody, przechodzisz do ciasta i słyszysz własny głos opowiadający o rozmnażaniu puffków. Słucha uprzejmie. „Kochanie”, przerywa w końcu, „czego mu brakuje tym razem? Bo jak ucha, to mam wprawę”.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "end:mum",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
+        }
+       }
       }
      ]
     }
@@ -786,6 +837,23 @@
          "ambition": 2
         },
         "points": 1
+       }
+      },
+      {
+       "title": "Sprawdź, kto przybijał pieczątki",
+       "desc": "Sto siedem razy ten sam zawijas",
+       "result": "Zawijas powtarza się w karcie bibliotecznej, w rubryce „Podpis pracownika”. Pani Pince nie zaprzecza. „Kazano mi je wyrzucić”, mówi. „Wpisałam do zakazanych. Zakazanych nie wolno wyrzucać”. Hermiona patrzy na nią, jakby zobaczyła nowy gatunek smoka.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "end:safe",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
        }
       }
      ]

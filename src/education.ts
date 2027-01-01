@@ -1,4 +1,5 @@
 /** Reguły nauki. Moduł jest jedynym miejscem, które przyznaje postęp, oceny i punkty; UI tylko czyta stan i wysyła akcje. */
+import {hasPerk} from './way';
 import {ATTRS,LOCATIONS,SPELLS,type SpellId} from './data';
 import {DAY,WEEK,calendar,slotLabel} from './calendar';
 import {SUBJECTS,SUBJECT_IDS,TIMETABLE,EXAM_IDS,EXAM_SLOTS,THEORY_SETS,PRACTICAL_SETS,lessonsIn,practicalSets,theorySets,type ExamId,type StationOption,type SubjectId} from './curriculum';
@@ -339,7 +340,7 @@ function optionScore(p:Player,subject:SubjectId,o:StationOption){
 /** Od 1.7.0: teoria to odpowiedzi 45, wiedza 45 i koncentracja 10, a praktyka stacje 90 i koncentracja 10. */
 export const EXAM_WEIGHTS={answers:45,knowledge:45,stations:90,focus:10} as const;
 /** Koncentracja: po połowie z energii i zdrowia w chwili wejścia na salę. */
-export const focusOf=(p:Player)=>clamp(Math.round(5*p.mana/maxMana(p)+5*p.hp/maxHP(p)),0,EXAM_WEIGHTS.focus);
+export const focusOf=(p:Player)=>clamp(Math.round(5*p.mana/maxMana(p)+5*p.hp/maxHP(p)),hasPerk(p,'focus')?8:0,EXAM_WEIGHTS.focus);
 /** Stan arkusza teorii. Null oznacza odpowiedzi, które do niego nie pasują. */
 export const examProgress=(p:Player,a:ActiveExam):Progress|null=>replay(sheetTask(yearOf(p),a.set),a.answers);
 function finishExam(q:Player,s:SchoolRecord,a:ActiveExam){
@@ -361,6 +362,8 @@ function finishExam(q:Player,s:SchoolRecord,a:ActiveExam){
  note(q,EXAM_NAMES[a.exam]+': '+grade.name+' ('+score+'/100).');step(q);
 }
 
+/** Umiejętność drogi: czekanie i nauka własna przy okazji pomagają odpocząć. */
+const breathe=(q:Player)=>{if(hasPerk(q,'rest')){q.hp=clamp(q.hp+12,0,maxHP(q));q.mana=clamp(q.mana+12,0,maxMana(q))}};
 /** Modyfikuje przekazaną kopię stanu. Zwraca false, gdy czynność jest niedostępna. */
 export function schoolAct(q:Player,action:string):boolean{
  if(blocked(q,action)!==null)return false;
@@ -385,12 +388,13 @@ export function schoolAct(q:Player,action:string):boolean{
  case 'again':{const l=a as ActiveLesson,done=workOf(q,l)!.steps,n=done[done.length-1].picks.length;l.work!.picks.splice(-n);l.work!.again=true;break;}
  case 'cast':{const l=a as ActiveLesson,k=lessonOf(q,l).trick!.spell;q.mana-=SPELLS[k].cost;q.spells[k]=clamp((q.spells[k]??0)+5,0,100);l.work!.picks.push(CAST);l.work!.cast=true;break;}
  case 'finish':finishLesson(q,s,a as ActiveLesson,(a as ActiveLesson).work!.mode);break;
- case 'wait':step(q,arg===undefined?1:(arg==='exam'?nextExamTime(q):arg==='term'?q.time-yearTime(q)+SECOND_TERM*WEEK:nextLessonTime(q.time,arg as SubjectId))-q.time);break;
+ case 'wait':breathe(q);step(q,arg===undefined?1:(arg==='exam'?nextExamTime(q):arg==='term'?q.time-yearTime(q)+SECOND_TERM*WEEK:nextLessonTime(q.time,arg as SubjectId))-q.time);break;
  case 'lesson':s.active={kind:'lesson',subject:arg as SubjectId,lesson:s.subjects[arg as SubjectId].lessons,answer:null};break;
  case 'makeup':{
   const id=arg as SubjectId,r=s.subjects[id],index=r.lessons,lesson=lessonsIn(yearOf(q),id)[index],practical=SUBJECTS[id].practical,lines=['Wiedza +8'+(practical?' · Praktyka +3':'')+'. Nadrobiona lekcja nie daje punktów domu.'];
   gain(r,8,practical?3:0);r.lessons++;lessonRewards(q,id,index,lines);xp(q,4);s.report={title:'Nadrobiono: '+lesson.title,lines};note(q,'Nadrobiono lekcję: '+SUBJECTS[id].name+', „'+lesson.title+'”.');step(q,2);break;}
  case 'study':case 'drill':{
+  if(verb==='study')breathe(q);
   const id=arg as SubjectId;if(repeatTask(q,id,verb)){s.active={kind:'repeat',subject:id,verb};break}
   const {gain,done,why}=runCycle(q,id,verb,Number(many??1));repeatReport(q,s,id,verb,gain,done>1?['Pory dnia: '+done+'.'+(why?' Dalej nie: '+why.replace(/\.$/,'')+'.':'')]:[]);break;}
  case 'exam':{
