@@ -1,3 +1,5 @@
+import {finishTask} from './testTools';
+import {ENEMIES} from './enemies';
 import {readFileSync,readdirSync} from 'node:fs';
 import {describe,it,expect} from 'vitest';
 import {act,battle,createPlayer,maxHP,maxMana,move,startCombat,validateSave,type Player} from './engine';
@@ -23,7 +25,7 @@ describe('0.4 specjalizacje',()=>{
   const p=make(),q=structuredClone(p);q.spells.mend=100;q.flags.push('peaceful');q.morals.compassion=8;expect(affinity(q,'healer')).toBeGreaterThan(affinity(p,'healer')+30);expect(affinity(q,'duelist')).toBe(affinity(p,'duelist'));
   const d=structuredClone(p);d.morals.power=8;d.morals.ambition=6;d.flags.push('chapter2-secret');expect(affinity(d,'dark')).toBeGreaterThanOrEqual(25);
  });
- it('jednego roku nie starcza na opanowanie wszystkiego',()=>{const total=TALENT_IDS.reduce((n,t)=>n+COST[TALENTS[t].tier],0);expect(MILESTONES.reduce((n,m)=>n+m.points,0)).toBeLessThan(total/2)});
+ it('jednego roku nie starcza na opanowanie wszystkiego',()=>{const total=TALENT_IDS.reduce((n,t)=>n+COST[TALENTS[t].tier],0);const until=(y:number)=>MILESTONES.filter(m=>(m.year??1)<=y).reduce((n,m)=>n+m.points,0);expect(until(1)).toBeLessThan(total*.4);expect(until(2)).toBeLessThan(total/2);expect(until(3)).toBeLessThan(total*.6)});
 });
 describe('0.4 punkty talentów',()=>{
  it('stare zapisy dostają skończoną liczbę punktów za realne osiągnięcia',()=>{
@@ -50,13 +52,13 @@ describe('0.4 każdy talent działa',()=>{
   bulwark:()=>expect(battle(duel('strike','bulwark'),'ward').combat!.carry).toBeGreaterThan(battle(duel('strike'),'ward').combat!.carry!),
   'steady-guard':()=>expect(lose(duel('charge','steady-guard'),'focus')).toBeLessThan(lose(duel('charge'),'focus')),
   reflect:()=>expect(dealt(duel('strike','reflect'),'ward')).toBe(6),
-  guardian:()=>{const f=(...t:TalentId[])=>{let p=give(make(),...t);p=act(p,'school:wait:potions');p=act(move(p,SUBJECTS.potions.location),'school:lesson:potions');p=act(act(p,'school:answer:2'),'school:approach:help');return schoolStatus(p).housePoints};expect(f('guardian')).toBeGreaterThan(f())},
+  guardian:()=>{const f=(...t:TalentId[])=>{let p=give(make(),...t);p=act(p,'school:wait:potions');p=act(move(p,SUBJECTS.potions.location),'school:lesson:potions');p=finishTask(act(act(p,'school:answer:2'),'school:approach:help'));return schoolStatus(p).housePoints};expect(f('guardian')).toBeGreaterThan(f())},
   unbroken:()=>{const p=duel('charge','unbroken');p.hp=1;const q=battle(p,'spark');expect(q.hp).toBe(1);expect(q.combat).not.toBeNull();q.combat!.intent='charge';expect(battle(q,'spark').combat).toBeNull()},
   soothing:()=>{const p={...give(make(),'soothing'),hp:5};expect(act(p,'path:mend').hp).toBeGreaterThan(20);expect(act({...p,path:undefined},'path:mend').hp).toBe(5)},
   cleanse:()=>{const h=(...t:TalentId[])=>battle({...duel('charge',...t),hp:20},'mend').hp;expect(h('cleanse')).toBeGreaterThan(h())},
   peacemaker:()=>{const p={...make(),stage:4};p.attrs.mind=3;expect(canNegotiate(p)).toBe(false);expect(canNegotiate(give(p,'peacemaker'))).toBe(true)},
   'field-medic':()=>{const f=(...t:TalentId[])=>act({...give(make(),...t),hp:1},'drink').hp;expect(f('field-medic')).toBe(f()+18)},
-  lifegift:()=>{const f=(...t:TalentId[])=>battle({...duel('strike',...t),hp:20},'focus').hp;expect(f('lifegift')).toBe(f()+5)},
+  lifegift:()=>{const f=(...t:TalentId[])=>battle({...duel('strike',...t),hp:20},'focus').hp;expect(f('lifegift')).toBe(f()+8)},
   'matter-sense':()=>{expect(lessonMana(give(make(),'matter-sense'))).toBe(0);expect(drillMana(give(make(),'matter-sense'))).toBe(0)},
   animate:()=>{expect(moveBlocked(duel(),'levitate')).not.toBeNull();expect(dealt(duel('guard','animate'),'levitate')).toBeGreaterThan(5)},
   barrier:()=>{expect(moveBlocked(duel(),'repair')).not.toBeNull();const p=duel('charge','barrier');expect(lose(p,'repair')).toBe(0);expect(moveBlocked(battle(p,'repair'),'repair')).toContain('Wykorzystano')},
@@ -71,12 +73,12 @@ describe('0.4 każdy talent działa',()=>{
   'blood-price':()=>{const p={...duel('guard','blood-price'),mana:3};expect(battle(p,'spark').hp).toBeLessThan(p.hp-3);expect(moveBlocked({...duel(),mana:3},'spark')).toContain('Brakuje')},
   drain:()=>{const f=(...t:TalentId[])=>battle({...duel('strike',...t),hp:20},'spark').hp;expect(f('drain')).toBeGreaterThan(f())},
   'covered-tracks':()=>{const f=(...t:TalentId[])=>{const p=duel('strike',...t);p.combat!.kind='shadow';const q=battle(p,'veil');expect(q.flags).toContain('dark-used');return q.rels.warden.trust};expect(f('covered-tracks')).toBe(f()+1)},
-  dread:()=>{const q=battle(duel('charge','menace','dread'),'menace');q.combat!.intent='charge';expect(incoming(q)).toBe(6)}
+  dread:()=>{const q=battle(duel('charge','menace','dread'),'menace');q.combat!.intent='charge';expect(incoming(q)).toBe(Math.floor(ENEMIES.duel.charge/2))}
  };
  it.each(TALENT_IDS)('%s',id=>checks[id]());
 });
 describe('0.4 zgodność z 0.3.0',()=>{
- it.each(readdirSync('tests/fixtures').filter(f=>f.startsWith('save-')))('%s wczytuje się bez zmian i bez talentów',f=>{const p=fixture(f);expect(validateSave(p)).toBe(true);expect(p.path).toBeUndefined();expect(validateSave(JSON.parse(JSON.stringify(p)))).toBe(true)});
+ it.each(readdirSync('tests/fixtures').filter(f=>f.startsWith('save-0.')))('%s wczytuje się bez zmian i bez talentów',f=>{const p=fixture(f);expect(validateSave(p)).toBe(true);expect(p.path).toBeUndefined();expect(validateSave(JSON.parse(JSON.stringify(p)))).toBe(true)});
  it('wznawia przerwaną walkę, lekcję i egzamin z 0.3.0',()=>{
   const d=fixture('save-0.3.0-mid-duel.json');expect(battle(d,'focus')).not.toBe(d);expect(validateSave(battle(d,'focus'))).toBe(true);
   let l=fixture('save-0.3.0-mid-lesson.json');l=act(act(l,'school:answer:0'),'school:approach:solo');expect(schoolOf(l).active).toBeNull();

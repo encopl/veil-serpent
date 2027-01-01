@@ -1,0 +1,1125 @@
+{
+ "package": 23,
+ "quests": [
+  {
+   "id": "ch7",
+   "title": "Rozdział VII: Dziura po imieniu",
+   "size": "chapter",
+   "giver": "rook",
+   "summary": "Ktoś wycina w nocy imiona ze szkolnych list. Równo, nożykiem, jakby je przymierzał.",
+   "start": {
+    "year": 4,
+    "stageMin": 10,
+    "flagsAll": [
+     "knot-done"
+    ],
+    "any": [
+     {
+      "quest": {
+       "id": "ch6",
+       "ending": "rest"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch6",
+       "ending": "hour"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch6",
+       "ending": "farewell"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch6",
+       "ending": "master"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Lista z okienkami",
+     "text": "Rano w holu wisi lista obecności, a w liście są dziury. Równe, prostokątne, każda dokładnie wielkości jednego imienia. To samo stało się z grafikiem dyżurów, z plakatem Klubu Zgubionych i z tabliczką na drzwiach Filcha. „Nikt niczego nie ukradł”, mówi Lupin i podnosi z podłogi zwitek papieru. „Są tutaj wszystkie. Ktoś je przymierzył i odłożył”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch6",
+         "ending": "hour"
+        }
+       },
+       "text": "Pierwszy piątek września, a na liście zapisów do Izby są dziury. Równe, prostokątne, wielkości jednego imienia. Tak samo wycięto grafik dyżurów i tabliczkę z drzwi Filcha. Imiona leżą na podłodze w równym rządku. „Ktoś je przymierzył i odłożył”, mówi Lupin. Tylko przy trzynastym miejscu nikt niczego nie wyciął. Tam od początku było pusto."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Pozbieraj imiona i oddaj je właścicielom",
+       "desc": "Najpierw ci, którzy się przestraszyli",
+       "result": "Najmłodsi trzymają swoje karteczki oburącz. „Pasowało?”, pyta jedna dziewczynka, cicho, w stronę sufitu. Nikt nie odpowiada, ale gdzieś w murze coś wzdycha z żalem. Lupin słyszy to także. Przykleja jej imię z powrotem i dociska je kciukiem trochę dłużej, niż trzeba.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Obejrzyj cięcie pod światło",
+       "desc": "Taki nożyk był już raz w tej historii",
+       "result": "Hermiona przynosi kartki ze skrzyni Izby i kładzie jedną obok listy. W miejscu podpisu jest dziura. Ten sam kąt, ten sam ząbek na ostrzu. „Ktoś naśladuje tamtą osobę”, mówi. „Nie z wyglądu. Z rozpaczy”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "hermione": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj na głos: „Czyjego imienia szukasz?”",
+       "desc": "On zawsze słucha",
+       "result": "Rozmowy w holu nie milkną, ale wszystkie na chwilę cichną o pół tonu. „Swojego”, odpowiada Głos. „Albo tego, komu zabrałem głos. Pomyślałem, że to może być to samo. Żadne z tych nie jest ciepłe”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Przepytaj skonfiskowane różdżki",
+       "desc": "Priori Incantatem: któraś musiała ciąć",
+       "result": "Różdżek w szafie skonfiskowanych rzeczy jest siedem. Szósta drży i pokazuje bladą smugę: Diffindo, Diffindo, Diffindo, setki maleńkich cięć. Nikt jej nie trzymał. „Podniosła się sama”, mówi Lupin. „Ktoś nauczył się czaru, żeby nie musieć prosić”.",
+       "next": "s2",
+       "spell": "prior",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-master",
+     "location": "dorm",
+     "title": "Nieposłuszna odpowiedź",
+     "text": "Od maja Głos odpowiada na każde Twoje pytanie. Tej nocy odpowiada na takie, którego nie było. „Nie Anna”, szepcze. „Nie Tomasz. Nie Ty”. Na podłodze leżą setki imion, wyciętych równo z list, grafików i zeszytów. Swoje znajdujesz na samym wierzchu. „Służę Ci”, mówi Głos. „Ale chciałbym wiedzieć, kto. Kto Ci służy?” W drzwiach stoi Lupin i widzi wszystko.",
+     "choices": [
+      {
+       "title": "„Pomogę Ci to ustalić”",
+       "desc": "Rozkaz niczego by tu nie dał",
+       "result": "Lupin wchodzi, klęka i bez słowa zaczyna zbierać karteczki po swojej stronie dywanu. „Od czego zaczynamy?”, pyta wreszcie. Mówi „zaczynamy”, choć mógłby powiedzieć wiele innych rzeczy. Głos milczy, jakby bał się, że to się rozmyśli.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Powiedz Lupinowi, co się stało w maju",
+       "desc": "Całą prawdę, od umowy",
+       "result": "Trwa to długo. Lupin nie przerywa. „Wiedziałem o wieczorach”, mówi na koniec. „Nie wiedziałem, że to Tobie jest od nich zimno”. Zdejmuje sweter i kładzie go na krześle. Nie mówi, dla kogo. Rano sweter jest na Tobie.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "rel": {
+         "warden": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Imię nie jest Ci do niczego potrzebne”",
+       "desc": "Sługa z imieniem przestaje być sługą",
+       "result": "„Rozumiem”, odpowiada Głos i pierwszy raz słychać, że kłamie. Lupin zamyka za sobą drzwi bardzo cicho. Następnego ranka w holu znowu jest lista z dziurami, a przez każdą widać to samo: ścianę i kawałek Twojego odbicia w szybie.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "power": 2
+        },
+        "rel": {
+         "warden": {
+          "fear": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Ręka, która nie chciała się podpisać",
+     "monthFrom": 1,
+     "text": "Październik. Hermiona rozkłada na stole kartki ze skrzyni Izby, setkę próśb pisanych jedną ręką: „Powiedz coś jeszcze”. „Cokolwiek”. „Proszę”. Binns wskazuje przezroczystym palcem róg ostatniej. „To nie jest papier zamkowy”, mówi. „To torebka po mące”. Ktoś, kto przychodził tu codziennie przez dwie zimy, nie miał nawet własnej kartki. Miał za to dostęp do mąki.",
+     "choices": [
+      {
+       "title": "Idź śladem mąki",
+       "desc": "W kuchni liczy się każdy bochenek",
+       "result": "„Kuchnia ma własne archiwum”, przyznaje Binns z wyraźnym niesmakiem. „Prowadzone przez skrzaty. Podobno dokładniejsze niż moje”. Hermiona już wiąże kartki wstążką. „Podobno?”, pyta. Binns woli przeniknąć przez ścianę.",
+       "next": "s3-bread",
+       "effects": {
+        "flags": [
+         "q-ch7-bread"
+        ],
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytaj tego, kto najdłużej słuchał Głosu",
+       "desc": "Sto lat to sporo rozmów",
+       "result": "„Osmund”, mówi Hermiona. „Oczywiście. Szukamy kogoś, kto oddał głos, a nie pomyśleliśmy, żeby zapytać, jak on brzmiał”. Zapisuje to pytanie na wierzchu notatek i podkreśla dwa razy, trochę na siebie zła.",
+       "next": "s3-son",
+       "effects": {
+        "flags": [
+         "q-ch7-son"
+        ],
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zagłusz czytelnię i czytajcie głośno",
+       "desc": "Muffliato: niech litery zabrzmią",
+       "result": "Szum zamyka Was we troje. Czytane na głos, kartki przestają być prośbami do pokoju. „Powiedz coś jeszcze. Jadłeś? Ciepło tam masz?” Hermiona odkłada kartkę. „Tak się nie mówi do kogoś, kto umarł”, szepcze. „Tak się mówi do kogoś, kto jest w pracy”.",
+       "next": "s3-son",
+       "spell": "muffliato",
+       "effects": {
+        "flags": [
+         "q-ch7-son"
+        ],
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-bread",
+     "location": "dungeon",
+     "title": "Osiem miedziaków i bochenek",
+     "monthFrom": 2,
+     "text": "Najstarszy skrzat w kuchni jest ślepy i zna rejestr na pamięć. „Trzynastu stróżów, trzynaście bochenków!”, recytuje. „Trzynasty stróż nie wraca, bochenek odebrać nie ma komu. Przychodzi pani. Mówi: nie płaćcie mu za to! Drapie imię nożykiem. A bochenek bierze”. Milknie. „Brała codziennie. I codziennie zostawiała nietknięty. Na ławce, na tej ostatniej”.",
+     "choices": [
+      {
+       "title": "„Czyją była matką?”",
+       "desc": "Odpowiedź już znasz",
+       "result": "„Trzynastego”, mówi skrzat takim tonem, jakby pytano go, czy woda jest mokra. „Pani Hilda. Miała mąkę na rękawach i pukała do kuchni, choć nikt nie puka do kuchni. Zgredek też chciałby, żeby ktoś kiedyś pukał”. W kącie Zgredek bardzo dokładnie wyciera czysty garnek.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Upiecz taki sam bochenek",
+       "desc": "Skrzaty pamiętają przepis",
+       "result": "Trwa to do rana. Bochenek jest mały, ciemny i ciężki. „Ośmiu miedziaków nie był wart”, ocenia ślepy skrzat i wącha go ze łzami w oczach. Owijasz go w ścierkę. W kieszeni szaty grzeje jeszcze przez całą pierwszą lekcję.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-son",
+     "location": "court",
+     "title": "Matka, która nigdy nie skarciła",
+     "monthFrom": 2,
+     "text": "Osmund Wick poprawia rynnę, która tego nie potrzebuje. „Jak brzmiał?”, powtarza Wasze pytanie. „Jak każdy, za kim się tęskni. Ale na samym początku tylko jednym głosem. Mamy. Pytała, czy jadłem. Sto lat opowiadałem jej o niczym”. Obraca w palcach gwóźdź. „Potem uznałem, że to podstęp. Mama by mnie w końcu skarciła. A ona tylko prosiła: powiedz coś jeszcze”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "word"
+        }
+       },
+       "text": "Osmund Wick wystawia nos przez okienko w murze, żeby lepiej słyszeć. Stąd, z dziedzińca, widać tylko nos i kawałek szalika. „Jak brzmiał?”, powtarza. „Na samym początku tylko jednym głosem. Mamy. Pytała, czy jadłem. Sto lat opowiadałem jej o niczym”. Nos na chwilę znika. „Potem uznałem, że to podstęp. Mama by mnie skarciła. A ona tylko prosiła: powiedz coś jeszcze”."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "seal"
+        }
+       },
+       "text": "Osmunda nie ma już od dwóch lat, a na dziedzińcu została po nim tylko rynna. Lupin siada pod nią z notesem. „Zapisałem każde jego słowo z tamtej nocy”, mówi i czyta: „Pierwsze sto lat rozmawiałem z matką. Potem zauważyłem, że matka nigdy mnie nie skarciła”. Zamyka notes. „Uznaliśmy to za podstęp Głosu. A jeśli głos był naprawdę jej, tylko nie ona nim mówiła?”"
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "open"
+        }
+       },
+       "text": "Osmund Wick leży na trawie, jak zwykle, odkąd ma ją z powrotem. „Jak brzmiał? Na początku tylko jednym głosem”, mówi do nieba. „Mamy. Pytała, czy jadłem. Sto lat opowiadałem jej o niczym”. Wyrywa źdźbło, przeprasza je i trzyma w palcach. „Potem uznałem, że to podstęp. Mama by mnie skarciła. A ona tylko prosiła: powiedz coś jeszcze”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Co jej mówił ten, kto stał za drzwiami?”",
+       "desc": "Rozmowa miała dwie strony",
+       "result": "Drobiazgi, wychodzi na to. Że szczur ma młode. Że przecieka. Że już niedługo. Sto lat drobiazgów, a za ścianą, na ostatniej ławce, siedział ktoś, kto zrobiłby wszystko, żeby choć jeden z nich usłyszeć. Dzieliła ich grubość muru.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zanotuj, kiedy głos się pojawił",
+       "desc": "Data powie, kto go oddał",
+       "result": "Druga zima po tym, jak trzynasty stróż poszedł na służbę. Ta sama zima, w której kartki ze skrzyni robią się coraz krótsze i wreszcie puste. Kładziesz obie daty obok siebie. Nie potrzeba już trzeciej. Pod spodem piszesz jedno słowo: „mama”.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 1,
+        "mentor": {
+         "quill": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "library",
+     "title": "Portret z listopada",
+     "monthFrom": 3,
+     "text": "Grudzień. Kobieta z portretu nad regałem słyszy, jak wymawiasz jej imię: Hilda Wick. Malowane ręce przestają przewracać malowaną stronę. „Portret pamięta tyle, ile człowiek w dniu malowania”, mówi. „Mnie namalowano w listopadzie, tydzień po tym, jak wydrapałam mu nazwisko. Potem jest rama”. Patrzy na kartki w Twojej ręce i na własne pismo. „Co ja zrobiłam?”",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "sentinel-name"
+        ]
+       },
+       "text": "Grudzień. Raz już zdarzyło Ci się powiedzieć do niej po imieniu i odpowiedziała: „Wreszcie”. Dziś mówisz: „Pani Hildo” i kobieta z portretu od razu wie, że nie chodzi o pogodę. „Namalowano mnie w listopadzie”, mówi powoli. „Tydzień po tym, jak wydrapałam mu nazwisko. Portret pamięta tyle, ile człowiek w dniu malowania. Potem jest rama”. Patrzy na kartki w Twojej ręce. „To moje pismo. Co ja zrobiłam?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "Powiedz jej wszystko po kolei",
+       "desc": "Pyta, więc ma prawo wiedzieć",
+       "result": "Mówisz o ławce, o bochenkach i o głosie. Hilda słucha na stojąco. „Czyli siedziałam po jednej stronie muru”, mówi, „a on stał po drugiej. I oboje gadaliśmy do ściany”. Szuka ręką krzesła, które ma namalowane za sobą, i dopiero za trzecim razem trafia. „A on myślał, że to ja. I w końcu przestał odpowiadać. Bo go nie skrzyczałam”.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        }
+       }
+      },
+      {
+       "title": "Zacznij od tego, że Osmund czekał",
+       "desc": "Na jej głos, przez sto lat",
+       "result": "„Pytał o mnie?”, przerywa. Opowiadał. O szczurach, o deszczu, o rynnie. Hilda zakrywa usta malowaną dłonią. Reszta historii jest straszna, ale to jedno zdanie kładziesz na samym dole, żeby było na czym stanąć. Trzyma.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "compassion": 3
+        }
+       }
+      },
+      {
+       "title": "Poproś, żeby sama przeczytała kartki",
+       "desc": "Bez Twoich słów pomiędzy",
+       "result": "Przysuwasz je do ramy, jedną po drugiej. Przy trzeciej Hilda kiwa głową, jakby poprawiała cudzą ortografię. Przy dziesiątej przestaje. Przy ostatniej, pustej, mówi na głos to, czego nie ma na papierze: „Weź cały. Tylko mów”. Nie może tego pamiętać, namalowano ją wcześniej. „Wiem, co bym powiedziała”, wyjaśnia. „To ja”.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "library",
+     "title": "Dlaczego nie podpisała",
+     "monthFrom": 4,
+     "text": "Styczeń. „Wiem, po co wycinałam imię”, mówi Hilda, zanim zdążysz się przywitać. „Głos mógł sobie wziąć. Ale gdyby miał i głos, i imię, zawołałby nim Osmunda spod drzwi. »To ja, Hilda, twoja matka, wyjdź«. I on by wyszedł”. Patrzy na Ciebie. „Schowałam przed nim jedną rzecz. Żeby chłopak wytrwał. Teraz ten Głos chce wiedzieć, komu jest coś winien. Co z tym robimy?”",
+     "choices": [
+      {
+       "title": "„To jest pani imię. Pani decyduje”",
+       "desc": "Poczekacie, aż będzie gotowa",
+       "result": "„Dawno nikt mi niczego nie zostawił do zdecydowania”, mówi Hilda. Prosi o miesiąc i o to, żeby w tym czasie ktoś czytał jej głośno. Cokolwiek. Lupin przynosi poradnik o rynnach. Słucha go z ogromną uwagą.",
+       "next": "end:hers",
+       "effects": {
+        "moral": {
+         "loyalty": 2,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Wpiszcie je do rejestru, przy ławce",
+       "desc": "Trzynaste miejsce nie będzie puste",
+       "result": "Hermiona macza pióro i czeka na znak. „Hilda Wick”, dyktuje kobieta z portretu. „Piekarka. Matka”. Po namyśle dodaje: „W tej kolejności, żeby nie było, że się mazałam”. Atrament schnie bardzo powoli. Nikt nie odchodzi, dopóki nie wyschnie.",
+       "next": "end:register",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Zostaw to imię tylko dla siebie",
+       "desc": "Kto je zna, ten może Głosowi rozkazać",
+       "result": "„Schowam je”, mówisz. „Dla bezpieczeństwa”. Hilda długo milczy. „Ja też schowałam dla bezpieczeństwa”, odpowiada. „Syn stał za ścianą sto lat i nikt nie umiał mu powiedzieć, kto do niego mówi”. Składasz karteczkę na cztery. Hilda nie prosi, żeby ją oddać. „Tylko nie mów, że to dla mnie”, dodaje.",
+       "next": "end:locked",
+       "effects": {
+        "moral": {
+         "power": 3
+        },
+        "trace": 2
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "hers",
+     "title": "Miesiąc na decyzję",
+     "text": "Przez cały styczeń pod portretem ktoś czyta na głos: Lupin, Neville, raz nawet Filch. Dziury w listach przestają przybywać. Zamiast tego co rano na parapecie leży jedno wycięte słowo. W poniedziałek jest to „czekam”. We wtorek: „spokojnie”.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "warden": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "register",
+     "title": "Piekarka. Matka.",
+     "text": "W rejestrze zamku przy trzynastej ławce stoi teraz imię. Ludzie przychodzą je przeczytać i niektórzy zostawiają na stole kawałek chleba. Głos nie odzywa się przez tydzień. Potem w całym zamku słychać ciche, próbne: „Hil…”. I nic więcej, jakby bał się, że je zużyje.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "hermione": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "locked",
+     "title": "Rzecz w kieszeni",
+     "text": "Dziury w listach robią się coraz większe. Wycina teraz całe zdania. Imię nosisz na karteczce, złożonej na cztery, i przyłapujesz się na tym, że sprawdzasz, czy tam jest. Hilda czyta malowaną książkę. Od stycznia trzyma ją do góry nogami i nie spuszcza Cię z oka.",
+     "effects": {
+      "moral": {
+       "power": 1
+      }
+     }
+    }
+   ],
+   "entries": [
+    {
+     "when": {
+      "quest": {
+       "id": "ch6",
+       "ending": "master"
+      }
+     },
+     "step": "s1-master"
+    }
+   ],
+   "notes": "q-ch7-bread: gracz wie o bochenku na trzynastej ławce. q-ch7-son: gracz wie, że Osmund przez sto lat rozmawiał z głosem matki. Czyta to rozdział VIII. Rozdział ujawnia, że głos oddała Hilda Wick, matka Osmunda. Portret namalowano, zanim to zrobiła, więc sam o tym nie wie."
+  },
+  {
+   "id": "ch8",
+   "title": "Rozdział VIII: Zaraz wracam",
+   "size": "chapter",
+   "giver": "rook",
+   "summary": "Hilda Wick chce wejść do Izby drugi raz. Tym razem w ramie i z kimś, kto dopilnuje, żeby wyszła.",
+   "start": {
+    "year": 4,
+    "stageMin": 10,
+    "monthFrom": 5,
+    "any": [
+     {
+      "quest": {
+       "id": "ch7",
+       "ending": "hers"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch7",
+       "ending": "register"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch7",
+       "ending": "locked"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Portret schodzi ze ściany",
+     "monthFrom": 5,
+     "text": "Luty. „Nie będę z nim rozmawiać przez posłańców”, oświadcza Hilda. „Zanieście mnie tam”. Rama wisi cztery metry nad podłogą, od kilkuset lat na tym samym haku, i jest z litego dębu. Filch przynosi drabinę, ogląda ją i odnosi. „Jeśli mnie upuścicie”, mówi Hilda pogodnie, „to nic. Bywałam upuszczana. Byle nie twarzą”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch7",
+         "ending": "register"
+        }
+       },
+       "text": "Luty. Pod portretem leży tyle chleba, że gołębie czekają za oknem w kolejce. „Przeczytali moje imię wszyscy oprócz tego, komu się należy”, mówi Hilda. „On się wstydzi przyjść. Zanieście mnie”. Rama wisi cztery metry nad podłogą i jest z litego dębu. Filch przynosi drabinę, ogląda ją i odnosi. „Byle nie twarzą w dół”, prosi Hilda."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zwołaj ludzi i zdejmijcie ją razem",
+       "desc": "Dwanaście par rąk i jeden Filch",
+       "result": "Filch dowodzi i pierwszy raz w życiu nikt się z tego nie śmieje. Rama schodzi powoli, z rąk do rąk. „Niżej. W lewo. Ty w okularach, nie dysz”, komentuje Hilda. Na ścianie zostaje jasny prostokąt. Ktoś przyczepia tam kartkę: „Zaraz wracam”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Wznieś się po nią",
+       "desc": "Ascendio",
+       "result": "W górę, dłoń na ramie, chwila bez oddechu i w dół. „Mój mąż oświadczał się z drabiny”, mówi Hilda, kiedy dotykasz stopami podłogi. „To było porównywalne”. Rama waży tyle co dorosła krowa. Hilda przeprasza za to dwa razy.",
+       "next": "s2",
+       "spell": "ascendio",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Poproś o pomoc dwie zbroje",
+       "desc": "Piertotum Locomotor",
+       "result": "Zbroje niosą ją krokiem jak na paradzie, choć jest bardzo wcześnie rano. Na schodach prawa myli nogę. „Kolano”, mówi Hilda ze znawstwem. „Osmund też tak chodził, jak rósł”. Zbroja prostuje się i do samej krypty idzie już idealnie.",
+       "next": "s2",
+       "spell": "piertotum",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-locked",
+     "location": "library",
+     "title": "Karteczka złożona na cztery",
+     "monthFrom": 5,
+     "text": "Luty. Rano karteczki nie ma w kieszeni. Leży na środku stołu w czytelni, rozłożona, a dookoła siedzą Lupin, Hermiona i Harry. Nikt nie krzyczy. „Wypadła Ci na schodach”, mówi Harry. „Przeczytałem. Przepraszam”. Hilda patrzy z portretu ponad ich głowami. „Dosyć tego chowania”, postanawia. „I mojego, i Twojego. Zanieście mnie do niego”.",
+     "choices": [
+      {
+       "title": "„Przepraszam. Miało mi to dać przewagę”",
+       "desc": "Bez „ale”",
+       "result": "Zdanie jest krótkie i wychodzi za drugim razem. Harry odsuwa krzesło, to wolne, obok siebie. „Ja też kiedyś miałem coś w kieszeni”, mówi. „Zdejmijmy tę ramę, zanim ktoś się rozpłacze. Filch już ma szklane oczy”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "rel": {
+         "harry": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "„I tak znam to imię”",
+       "desc": "Karteczka nie jest do niczego potrzebna",
+       "result": "Robi się bardzo cicho. „To prawda”, mówi Lupin. „Znasz je. Wszyscy je teraz znamy. Pytanie, kto wypowie je pierwszy i po co”. Zdejmują ramę bez Ciebie. Nikt Cię nie wyprasza. To właśnie jest w tym najdziwniejsze.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch8-command"
+        ],
+        "moral": {
+         "power": 2
+        },
+        "trace": 2,
+        "rel": {
+         "harry": {
+          "trust": -2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "crypt",
+     "title": "Ktoś znowu siedzi na trzynastej",
+     "monthFrom": 5,
+     "text": "W Izbie ktoś jest. Na ostatniej ławce siedzi pierwszoroczny Jasper Finch, bardzo mały, z kolanami pod brodą. „Powiedz coś jeszcze”, prosi ścianę. Sądząc po okruszkach, nie jest tu pierwszy raz. Ani dziesiąty. „Nie mogę”, odpowiada Głos i słychać, że walczy ze sobą. „Miałem tylko jedno. Idź już. Proszę, idź”. Jasper nie idzie. Hilda w ramie robi się biała jak płótno pod farbą.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch6",
+         "ending": "farewell"
+        }
+       },
+       "text": "Zamknięta Izba nie jest pusta. Regał ktoś odsunął o szerokość dziecka i na ostatniej ławce siedzi Jasper Finch z pierwszego roku. „Powiedz coś jeszcze”, prosi ścianę. Okruszków jest tyle, że musiał przychodzić od tygodni. „Nie mogę”, odpowiada Głos. „Pożegnaliśmy się tu wszyscy. Idź już. Proszę”. Jasper nie idzie. Hilda w ramie robi się biała jak płótno pod farbą."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "ch6",
+         "ending": "master"
+        }
+       },
+       "text": "Na Twoim miejscu ktoś siedzi. Pierwszoroczny Jasper Finch, bardzo mały, z kolanami pod brodą. „Powiedz coś jeszcze”, prosi ścianę. „Drzwi były otwarte”, tłumaczy się, gdy Cię widzi. „Myślałem, że wolno, bo Ty też tu przychodzisz”. Głos milczy. Hilda w ramie robi się biała jak płótno pod farbą. „Na tej ławce już dość ludzi siedziało”, mówi."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Usiądź obok i zapytaj, za kim tęskni",
+       "desc": "Pokój nie musi odpowiadać. Ty możesz",
+       "result": "Za bratem. Brat żyje, ma się świetnie i napisał dwa razy, a to jest o wiele za mało. Rozmawiacie, aż stygnie kamień. „Jak ma na imię?”, pytasz na końcu. „Tobias”. „To napiszmy do Tobiasa”. Jasper wstaje sam i wychodzi przez drzwi, które ktoś mu przytrzymał.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch8-jasper"
+        ],
+        "moral": {
+         "compassion": 3
+        }
+       }
+      },
+      {
+       "title": "Pozwól mówić Hildzie",
+       "desc": "Ona jedna zna tę ławkę",
+       "result": "„Chłopcze”, mówi Hilda z ramy. „Siedziałam tu dwie zimy”. Jasper pociąga nosem. „I odpowiedział pani?”. „Odpowiadał. Codziennie. A mój syn stał za tą ścianą, żywy, i ja o tym nie wiedziałam, bo patrzyłam tutaj”. Jasper zastanawia się. „Mój brat też jest żywy”, mówi w końcu. „No”, mówi Hilda. „To wstawaj”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Wyrwij go z koła, które rusza od nowa",
+       "desc": "Protego Maxima: nikt nie zostaje w środku",
+       "result": "Osłona staje między ławką a ścianą dokładnie w chwili, gdy ze ściany sypie się kreda. Jasper wypada przez drzwi prosto w ramiona Lupina. Kreda nie opada. Zbiera się, prostuje i przybiera kształt, który już kiedyś stał w tym pokoju.",
+       "next": "s2b",
+       "spell": "maxima",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2b",
+     "location": "crypt",
+     "title": "Jeszcze",
+     "monthFrom": 5,
+     "text": "„Jeszcze”, mówi kształt z kredy. Jest większy niż rok temu albo to Ty wiesz więcej. Tym razem nie ma tysiąca ust. Ma jedne, zmęczone, z mąką w kącikach. „Jeszcze”, powtarza głosem, który znasz, i Hilda wydaje z siebie dźwięk, jakby ktoś przeciął płótno. „To nie on mnie trzymał”, szepcze. „To ja nie puściłam”. Za progiem Lupin zasłania sobą Jaspera.",
+     "choices": [
+      {
+       "title": "Stań do walki, zanim dosięgnie progu",
+       "desc": "Zna każdy ruch, który już widział",
+       "result": "Kreda skrzypi pod butami. „Lewa noga”, mówi Hilda z ramy tonem kogoś, kto wychował syna. „On zawsze zaczyna z lewej, bo ja zawsze zaczynam z lewej”.",
+       "fight": {
+        "enemy": "echo",
+        "win": "s3",
+        "lose": "s3-floor"
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zburz ścianę, z której to czerpie",
+       "desc": "Bombarda, nad głową, nie w nikogo",
+       "result": "Wołasz, żeby wszyscy się cofnęli, czekasz na odpowiedź i dopiero wtedy huk. Warstwy cudzych zdań spadają ze ściany jak stary tynk. Pod spodem jest goły kamień, a na nim trzynaście kresek i jeden mały rysunek chłopca.",
+       "next": "s3",
+       "spell": "bombarda",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Zanuć coś, co nie jest prośbą",
+       "desc": "Cokolwiek. Może być o chlebie",
+       "result": "Nucisz fałszywie i bez słów. Kształt przekrzywia głowę. Hilda dołącza, bo nie może tego słuchać. Znacie zupełnie inne melodie, a jednak w pewnej chwili spotykacie się na jednym dźwięku. Kreda siada na ławce i rozsypuje się z ulgą.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-floor",
+     "location": "crypt",
+     "title": "Chusteczka z mąką",
+     "monthFrom": 6,
+     "text": "Budzisz się z głową na czyichś kolanach. To Filch i oboje udajecie, że to się nie dzieje. „Sama się rozsypała”, mówi. „Jak ta z obrazu krzyknęła na nią, żeby wstała z zimnego”. Rama stoi oparta o trzynastą ławkę. Hilda i ściana patrzą na siebie z bliska. „No”, mówi Hilda, a głos jej się trzęsie. „Pokaż się. Wiem, że masz coś mojego”.",
+     "choices": [
+      {
+       "title": "Powiedz Głosowi jej imię",
+       "desc": "Od tego się zaczyna każda rozmowa",
+       "result": "„To jest Hilda Wick”, mówisz. Tylko tyle. Ściany wciągają powietrze. „Hilda”, powtarza Głos i pierwszy raz brzmi tylko jednym głosem, niskim, trochę zachrypniętym, z wiejskim akcentem. Portret słucha siebie i kiwa głową. „Zapomniałam, że tak mówiłam”, szepcze. „Malarz dał mi ładniejszy”.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zostaw ich samych, stań przy drzwiach",
+       "desc": "„Kto wejdzie, niech wyjdzie”. Pilnuj tego",
+       "result": "Stoisz na progu razem z Lupinem, plecami do środka. Słychać dwa takie same głosy, które przerywają sobie nawzajem. Nie słychać słów. Po kwadransie ktoś się śmieje. Nie wiadomo, które z nich, i to chyba dobrze.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "warden": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Hildo Wick, rozkazuję przez Twoje imię”",
+       "desc": "Do Głosu, nie do portretu",
+       "result": "Głos milknie w pół słowa. Potem odpowiada jej głosem, niskim i zachrypniętym: „Słucham”. Hilda w ramie dotyka własnego gardła. „Tego się bałam przez dwie zimy”, mówi do Ciebie. „Dlatego wycięłam podpis. Myślałam tylko, że zrobi to pokój. Nie dziecko, któremu sama powiedziałam, jak mam na imię”.",
+       "next": "s4",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "ch7",
+           "ending": "locked"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch6",
+           "ending": "master"
+          }
+         },
+         {
+          "moral": {
+           "power": 12
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-ch8-command"
+        ],
+        "moral": {
+         "power": 3
+        },
+        "trace": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "crypt",
+     "title": "Dwa takie same głosy",
+     "monthFrom": 6,
+     "text": "Marzec. Rama stoi oparta o trzynastą ławkę, a Jasper śpi u siebie z kartką do brata pod poduszką. „Mam coś Pani”, mówi Głos z sufitu, z podłogi, zewsząd, i kręci się jak uczeń na dywaniku. „Długo nie wiedziałem czyje”. Hilda poprawia malowany czepek. „No to pokaż się”, mówi. „Tylko nie cudzym. Moim”. Głos boi się jednej rzeczy: że kiedy odda to, co cudze, nie zostanie z niego nic.",
+     "choices": [
+      {
+       "title": "Powiedz Głosowi jej imię",
+       "desc": "Od tego się zaczyna każda rozmowa",
+       "result": "„To jest Hilda Wick”, mówisz. Tylko tyle. Ściany wciągają powietrze. „Hilda”, powtarza Głos i pierwszy raz brzmi tylko jednym głosem, niskim, trochę zachrypniętym, z wiejskim akcentem. Portret słucha siebie i kiwa głową. „Zapomniałam, że tak mówiłam”, szepcze. „Malarz dał mi ładniejszy”.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zostaw ich samych, stań przy drzwiach",
+       "desc": "„Kto wejdzie, niech wyjdzie”. Pilnuj tego",
+       "result": "Stoisz na progu razem z Lupinem, plecami do środka. Słychać dwa takie same głosy, które przerywają sobie nawzajem. Nie słychać słów. Po kwadransie ktoś się śmieje. Nie wiadomo, które z nich, i to chyba dobrze.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "warden": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Hildo Wick, rozkazuję przez Twoje imię”",
+       "desc": "Do Głosu, nie do portretu",
+       "result": "Głos milknie w pół słowa. Potem odpowiada jej głosem, niskim i zachrypniętym: „Słucham”. Hilda w ramie dotyka własnego gardła. „Tego się bałam przez dwie zimy”, mówi do Ciebie. „Dlatego wycięłam podpis. Myślałam tylko, że zrobi to pokój. Nie dziecko, któremu sama powiedziałam, jak mam na imię”.",
+       "next": "s4",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "ch7",
+           "ending": "locked"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch6",
+           "ending": "master"
+          }
+         },
+         {
+          "moral": {
+           "power": 12
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-ch8-command"
+        ],
+        "moral": {
+         "power": 3
+        },
+        "trace": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "crypt",
+     "title": "Sto lat drobiazgów",
+     "monthFrom": 7,
+     "text": "Kwiecień. „Jest coś jeszcze”, przyznaje Głos. „Nie tylko Pani mówiła. On też. Sto lat. Zapamiętałem wszystko, bo nikt nigdy nie opowiadał mi rzeczy tak zwyczajnych”. Osmund Wick stoi w progu z czapką w rękach i nie wchodzi. Między nim a ramą jest pięć kroków i kilkaset lat. „Mamo”, mówi. „Miałem zaraz wrócić”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "word"
+        }
+       },
+       "text": "Kwiecień. „Jest coś jeszcze”, przyznaje Głos. „On też mówił. Sto lat. Zapamiętałem wszystko”. Po drugiej stronie Izby są dawne drzwi krypty, a za nimi okienko, krzesło i stróż, który słyszy każde słowo. Szpara u dołu robi się jaśniejsza, jakby ktoś ukląkł. „Mamo?”, mówi Osmund Wick zza drewna. „To naprawdę ty? Miałem zaraz wrócić”."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "seal"
+        }
+       },
+       "text": "Kwiecień. „On odszedł, zanim Pani przyszła”, mówi Głos bardzo cicho. „Usiadł wreszcie. Widziałem”. Hilda patrzy na gładką ścianę po drugiej stronie Izby. „Spokojnie?”, pyta tylko. „W pół zdania o rynnie”. Hilda kiwa głową długo. „Ale mam coś dla Pani”, ciągnie Głos. „Sto lat do mnie mówił i myślał, że to Pani. Zapamiętałem wszystko. Ostatnie było: zaraz wracam”."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "open"
+        }
+       },
+       "text": "Kwiecień. „Nie tylko Pani mówiła”, przyznaje Głos. „On też. Sto lat. Zapamiętałem wszystko”. W progu stoi Osmund Wick, z trawą we włosach i butami w ręku, bo przyszedł boso. Dwa lata na wolności, a wciąż mruży oczy. „Wyszedłem”, mówi do ramy, zawstydzony. „Zszedłem z posterunku. Pewnie się gniewasz. Miałem zaraz wrócić”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Pani Hildo, on czeka, aż go Pani skarci”",
+       "desc": "Sto lat brakowało mu tylko tego",
+       "result": "Hilda bierze oddech. „Zaraz?”, mówi. „ZARAZ?! Zupa wystygła! Bez czapki poszedł, bez słowa, na jednej kromce! Ja stałam w drzwiach do nocy!” Krzyczy, a Osmund kiwa głową, coraz szybciej, i płacze z ulgi. Głos powtarza to po całym zamku, żeby niczego nie stracić. W końcu brakuje jej tchu i milknie. „No chodź tu”, mówi. „Pokaż się”.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-ch8-scold"
+        ],
+        "moral": {
+         "compassion": 2,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś Głos, żeby opowiedział jeden dzień",
+       "desc": "Zwykły, od rana do wieczora",
+       "result": "„Szczur ma młode”, zaczyna Głos cudzym, młodym głosem. „Cztery. Najmniejszego nazwałem Bochenek. Pada. Rynna z lewej puszcza. Mamo, tu nie jest tak źle, tylko ciemno. Jadłem”. Hilda ma zamknięte oczy. „Kłamie”, mówi z czułością. „Nie jadł”.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Wyczaruj kwiaty, których tu nigdy nie było",
+       "desc": "Orchideus: niech pokój ma okazję",
+       "result": "Maki, chabry i kłosy, prosto z pola za piekarnią. Hilda wącha je przez farbę. „Tak pachniał”, mówi, „kiedy wracał przed żniwami”. Jeden kłos zostaje potem w ramie, namalowany albo prawdziwy. Nikomu nie udaje się tego sprawdzić.",
+       "next": "s5",
+       "spell": "orchideus",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "crypt",
+     "title": "W pół jakiego słowa",
+     "monthFrom": 8,
+     "text": "Maj. Ostatnia zagadka rozwiązuje się sama. „Zostawiliście mnie w pół słowa”, przypomina Głos. „Już wiem jakiego. Zamknięto drzwi, kiedy wołała syna. Zdążyła powiedzieć »Osm«”. „…und”, kończy Hilda. Słowo jest całe. Po raz pierwszy, odkąd zbudowano Izbę, nic w niej nie czeka. „Mam jej głos”, mówi Głos. „Swojego nie mam. Kim będę, kiedy go oddam?” Wszyscy patrzą na Ciebie.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-ch5-answered"
+        ]
+       },
+       "text": "Maj. „Ktoś mnie kiedyś zapytał: w pół jakiego słowa?”, mówi Głos do Ciebie. „Wtedy nie wiedziałem. Zamknięto drzwi, kiedy wołała syna. Zdążyła powiedzieć »Osm«”. „…und”, kończy Hilda. Słowo jest całe. Po raz pierwszy, odkąd zbudowano Izbę, nic w niej nie czeka. „Mam jej głos”, mówi Głos. „Swojego nie mam. Kim będę, kiedy go oddam?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Oddaj go. Milczenie też może być Twoje”",
+       "desc": "Hilda dostanie z powrotem to, co jej",
+       "result": "„Dobrze”, mówi Głos i to jest ostatnie słowo, które mówi cudzym głosem. Hilda chrząka. „No proszę”, odzywa się, nisko, z chrypką, z mąką w każdej sylabie, i śmieje się tak, że drży rama. W Izbie robi się cicho. To dobra cisza. Ktoś w niej siedzi.",
+       "next": "end:returned",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "„Wybierz sobie własne imię”",
+       "desc": "Przymierzył już przecież wszystkie",
+       "result": "Trwa to do zachodu słońca. „W kronikach zawsze jest ktoś”, mówi wreszcie. „Ktoś otworzył, ktoś zapytał, ktoś zostawił światło. Podoba mi się. Czy to jest zajęte?” Hilda patrzy na Ciebie, Ty na Lupina. Nie jest zajęte. „To jestem Ktoś”, mówi Ktoś i ma przy tym zupełnie nowy, trochę piskliwy głos.",
+       "next": "end:named",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch8-jasper"
+          ]
+         },
+         {
+          "flagsAll": [
+           "q-ch8-scold"
+          ]
+         },
+         {
+          "flagsAll": [
+           "q-ch6-mercy"
+          ]
+         },
+         {
+          "quest": {
+           "id": "ch7",
+           "ending": "hers"
+          }
+         },
+         {
+          "moral": {
+           "compassion": 12
+          }
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Pozwólcie im odejść razem",
+       "desc": "Izba spełniła wreszcie swoje polecenie",
+       "result": "„Kto wejdzie, niech wyjdzie”, czyta Hilda napis nad drzwiami. „To i o nas”. Prosi, żeby zanieść Osmundowi chleb i sprawdzić, czy zjadł. Potem podaje ścianie rękę przez ramę, zwyczajnie, jak dziecku na schodach. Głos mówi „do widzenia” jej głosem, po raz ostatni. Rama jest pusta. Na malowanym krześle kołysze się jeszcze czepek.",
+       "next": "end:together",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "„Zostaniesz jej głosem i będziesz mój”",
+       "desc": "Masz jego imię i jego strach",
+       "result": "„Tak”, mówi Głos. Mówi to głosem Hildy. Ona sama porusza ustami w ramie i nie słychać nic. Uderza dłonią w płótno, raz, drugi, i też nic. Lupin robi krok w Twoją stronę i zatrzymuje się. „Uczyłem Cię, jak się przed tym bronić”, mówi. Nad drzwiami gaśnie napis, litera po literze. Hilda patrzy na Ciebie, dopóki jest światło.",
+       "next": "end:owned",
+       "need": {
+        "flagsAll": [
+         "q-ch8-command"
+        ]
+       },
+       "effects": {
+        "moral": {
+         "power": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "returned",
+     "title": "Głos wraca do domu",
+     "text": "Portret wraca na hak, a czytelnia ma odtąd najgłośniejszy obraz w zamku. Hilda karci za zagięte rogi, brudne palce i brak czapki. Izba stoi otwarta i milczy, a ludzie przychodzą tam posiedzieć. Podobno milczenie na trzynastej ławce jest najcieplejsze.",
+     "effects": {
+      "points": 4,
+      "rel": {
+       "warden": {
+        "trust": 2
+       },
+       "hermione": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "named",
+     "title": "Ktoś",
+     "text": "W spisie mieszkańców zamku jest nowy wpis: „Ktoś, Izba Pożegnań, od zawsze”. Przychodzi na lekcje, zadaje pytania i nigdy nie kończy cudzych zdań. Hilda uczy go piec. Jak dotąd wychodzą węgle. Kiedy w nocy ktoś płacze, ktoś przychodzi. Teraz wiadomo kto.",
+     "effects": {
+      "points": 4,
+      "rel": {
+       "warden": {
+        "trust": 2
+       },
+       "dumbledore": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "together",
+     "title": "Kto wejdzie, niech wyjdzie",
+     "text": "W ramie nad regałem zostało malowane krzesło, otwarta książka i bochenek z jednym nadgryzieniem. Na odwrocie Hermiona znajduje dopisek, wyraźny, z pełnym podpisem: „Dziękuję za noszenie. Hilda Wick”. Kartki „Zaraz wracam” nikt nie zdejmuje. Wszyscy wiedzą, że to nieprawda, i wszyscy ją lubią.",
+     "effects": {
+      "points": 4,
+      "rel": {
+       "warden": {
+        "respect": 2
+       },
+       "mira": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "owned",
+     "title": "Niemy portret",
+     "text": "Masz głos, który umie być każdym, i nikt w zamku nie wie już na pewno, kto do niego mówi. Kobieta z portretu porusza ustami przez cały dzień. Można nauczyć się czytać z ruchu warg. Lupin się nauczył. Nie chce Ci powiedzieć, co to za zdanie. Jest krótkie i zaczyna się od Twojego imienia.",
+     "effects": {
+      "moral": {
+       "power": 2
+      },
+      "trace": 3,
+      "rel": {
+       "warden": {
+        "trust": -3
+       },
+       "harry": {
+        "trust": -3
+       }
+      }
+     }
+    }
+   ],
+   "entries": [
+    {
+     "when": {
+      "quest": {
+       "id": "ch7",
+       "ending": "locked"
+      }
+     },
+     "step": "s1-locked"
+    }
+   ],
+   "notes": "q-ch8-jasper: gracz sam wyprowadził Jaspera. q-ch8-scold: Hilda wreszcie skarciła syna. q-ch8-command: gracz użył imienia jako rozkazu, warunek jednego zakończenia. Rozdział zamyka historię Głosu. Nadawca listów Dracona pozostaje nieznany."
+  }
+ ]
+}

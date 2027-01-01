@@ -1,0 +1,1172 @@
+{
+ "package": 20,
+ "quests": [
+  {
+   "id": "ch5",
+   "title": "Rozdział V: Izba Pożegnań",
+   "size": "chapter",
+   "giver": "rook",
+   "summary": "Pierwszego wieczoru cały zamek słyszy to samo zdanie, każdy innym głosem. Ktoś je kiedyś zaczął i nigdy nie skończył.",
+   "start": {
+    "year": 3,
+    "stageMin": 10,
+    "flagsAll": [
+     "knot-done"
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Zdanie w pół słowa",
+     "text": "Pod koniec uczty nikt nie puka. Zamiast tego gasną rozmowy, wszystkie naraz, i każdy słyszy to samo zdanie. „Zostawiliście mnie w pół słowa”. Każdy słyszy je głosem osoby, za którą tęskni. Trwa to tyle co oddech. Potem ktoś upuszcza widelec, a ktoś inny zaczyna płakać i nie umie powiedzieć dlaczego. Lupin już stoi.",
+     "choices": [
+      {
+       "title": "Poproś wszystkich, żeby zapisali, co słyszą",
+       "desc": "Zanim pamięć coś poprawi",
+       "result": "Hermiona rozdaje kartki, zanim kończysz zdanie. Zbieracie dwieście jedenaście odpowiedzi. Różni je pismo i to, czyj był głos. Słowa są identyczne, co do przecinka. „To nie jest groźba”, mówi Lupin nad stosem kartek. „To skarga”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "hermione": {
+          "respect": 2
+         }
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Usiądź przy tych, którzy płaczą",
+       "desc": "Zagadka może poczekać kwadrans",
+       "result": "Przy stole Hufflepuffu siedzi chłopiec, który słyszał babcię. Nie chce, żeby mu tłumaczyć. Chce, żeby ktoś przez chwilę jadł z nim budyń. Kiedy wstajesz, Lupin kładzie Ci dłoń na ramieniu. „Od tego trzeba zaczynać”, mówi. „Zawsze o tym zapominam”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Odpowiedz na głos: „W pół jakiego słowa?”",
+       "desc": "Skoro ktoś się skarży, to rozmawia",
+       "result": "Cisza robi się głębsza, jakby ktoś wstrzymał oddech po drugiej stronie całego zamku. „Nie pamiętam”, odpowiada w końcu zdumiony szept, już niczyim głosem. Słyszysz go tylko Ty. Tak przynajmniej wynika z twarzy pozostałych.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch5-answered"
+        ],
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "warden": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-seal",
+     "location": "hall",
+     "title": "Zdanie ze ściany",
+     "text": "Pod koniec uczty gasną rozmowy, wszystkie naraz, i każdy słyszy to samo zdanie: „Zostawiliście mnie w pół słowa”. Każdy słyszy je głosem osoby, za którą tęskni. Lupin blednie. „Tam nie ma już drzwi”, mówi powoli. „Jest ściana. Widzieliśmy ją oboje”. Patrzycie na siebie i oboje myślicie o tym samym: że ściana ma dwie strony.",
+     "choices": [
+      {
+       "title": "Poproś wszystkich, żeby zapisali, co słyszą",
+       "desc": "Zanim pamięć coś poprawi",
+       "result": "Hermiona rozdaje kartki, zanim kończysz zdanie. Zbieracie dwieście jedenaście odpowiedzi. Różni je pismo i to, czyj był głos. Słowa są identyczne, co do przecinka. „To nie jest groźba”, mówi Lupin nad stosem kartek. „To skarga”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "hermione": {
+          "respect": 2
+         }
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Usiądź przy tych, którzy płaczą",
+       "desc": "Zagadka może poczekać kwadrans",
+       "result": "Przy stole Hufflepuffu siedzi chłopiec, który słyszał babcię. Nie chce, żeby mu tłumaczyć. Chce, żeby ktoś przez chwilę jadł z nim budyń. Kiedy wstajesz, Lupin kładzie Ci dłoń na ramieniu. „Od tego trzeba zaczynać”, mówi. „Zawsze o tym zapominam”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Odpowiedz na głos: „W pół jakiego słowa?”",
+       "desc": "Skoro ktoś się skarży, to rozmawia",
+       "result": "Cisza robi się głębsza, jakby ktoś wstrzymał oddech po drugiej stronie całego zamku. „Nie pamiętam”, odpowiada w końcu zdumiony szept, już niczyim głosem. Słyszysz go tylko Ty. Tak przynajmniej wynika z twarzy pozostałych.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch5-answered"
+        ],
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "warden": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-open",
+     "location": "hall",
+     "title": "Zdanie, które chodzi po zamku",
+     "text": "Przez całe lato ktoś opowiadał Twoje dowcipy Twoim głosem. Dziś, pod koniec uczty, nie żartuje. Gasną rozmowy i każdy słyszy to samo: „Zostawiliście mnie w pół słowa”. Każdy słyszy to głosem osoby, za którą tęskni. Lupin nie patrzy na Ciebie z wyrzutem. To gorsze. „Jest wolny od miesięcy”, mówi. „I najwyraźniej nie wie, dokąd pójść”.",
+     "choices": [
+      {
+       "title": "Poproś wszystkich, żeby zapisali, co słyszą",
+       "desc": "Zanim pamięć coś poprawi",
+       "result": "Hermiona rozdaje kartki, zanim kończysz zdanie. Zbieracie dwieście jedenaście odpowiedzi. Różni je pismo i to, czyj był głos. Słowa są identyczne, co do przecinka. „To nie jest groźba”, mówi Lupin nad stosem kartek. „To skarga”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "hermione": {
+          "respect": 2
+         }
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Usiądź przy tych, którzy płaczą",
+       "desc": "Zagadka może poczekać kwadrans",
+       "result": "Przy stole Hufflepuffu siedzi chłopiec, który słyszał babcię. Nie chce, żeby mu tłumaczyć. Chce, żeby ktoś przez chwilę jadł z nim budyń. Kiedy wstajesz, Lupin kładzie Ci dłoń na ramieniu. „Od tego trzeba zaczynać”, mówi. „Zawsze o tym zapominam”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Odpowiedz na głos: „W pół jakiego słowa?”",
+       "desc": "Skoro ktoś się skarży, to rozmawia",
+       "result": "Cisza robi się głębsza, jakby ktoś wstrzymał oddech po drugiej stronie całego zamku. „Nie pamiętam”, odpowiada w końcu zdumiony szept, już niczyim głosem. Słyszysz go tylko Ty. Tak przynajmniej wynika z twarzy pozostałych.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch5-answered"
+        ],
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "warden": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Pokój, którego nie ma w spisie",
+     "monthFrom": 1,
+     "text": "Hermiona rozkłada na podłodze stare plany zamku, a Binns unosi się nad nimi jak chmura nad mapą. Między kryptą a czytelnią jest puste miejsce. Nie pokój, nie ściana. „Tu coś wyskrobano”, mówi Hermiona. Binns odwraca się do okna. „Uczyłem się historii tego zamku z dokumentów”, zaczyna cicho. „O tym miejscu są tylko rachunki. Za ławki. Za chusteczki”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "watch"
+        }
+       },
+       "text": "Osmund Wick stoi nad starym planem z rynną pod pachą i pokazuje palcem puste miejsce między kryptą a czytelnią. „Myśmy tam nie zaglądali”, mówi. „Mówiono nam: pilnujcie drzwi, nie pytajcie, co jest z tyłu”. Hermiona znajduje w rachunkach zapłatę za trzynaście ławek i bardzo dużo chusteczek. Binns odwraca się do okna i długo nie wraca do rozmowy."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapytaj kogoś, kto wtedy żył",
+       "desc": "Prawie Bezgłowy Nick widział dużo, a mówi mało",
+       "result": "„Nick”, mówi Hermiona. „Oczywiście”. Binns kaszle, choć nie ma czym. „Sir Nicholas nie rozmawia o tym miejscu”, ostrzega. „Raz zapytałem. To była jedyna kolacja, z której wyszedł przez sufit”.",
+       "next": "s3-nick",
+       "effects": {
+        "flags": [
+         "q-ch5-nick"
+        ],
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Poszukaj listów, które tam zostawiano",
+       "desc": "Gdzie są chusteczki, tam są i listy",
+       "result": "Trafiasz na wpis: „skrzynia z Izby, przenieść, nie czytać”. Pod spodem ktoś dopisał, gdzie ją przeniesiono, bo ktoś zawsze to dopisuje. Binns podpisuje zgodę z zamkniętymi oczami. „Nie widziałem tego”, oznajmia uroczyście.",
+       "next": "s3-letters",
+       "effects": {
+        "flags": [
+         "q-ch5-letters"
+        ],
+        "moral": {
+         "ambition": 1
+        },
+        "mentor": {
+         "quill": 1
+        }
+       }
+      },
+      {
+       "title": "Sprawdź, czy ktoś nie podsłuchuje",
+       "desc": "Muffliato, zanim padnie jakaś nazwa",
+       "result": "Między półkami zaczyna szumieć i w tym szumie coś cofa się z niechęcią, jak kot od wody. „Ktoś tu był”, szepcze Hermiona. Dopiero teraz Binns mówi głośno nazwę: Izba Pożegnań. „Sir Nicholas wie więcej”, dodaje. „Niestety dla niego”.",
+       "next": "s3-nick",
+       "spell": "muffliato",
+       "effects": {
+        "flags": [
+         "q-ch5-nick"
+        ],
+        "rel": {
+         "hermione": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-nick",
+     "location": "hall",
+     "title": "To, o czym Nick nie opowiada",
+     "monthFrom": 2,
+     "text": "Nick czeka, aż Wielka Sala będzie pusta. „Zima była zła”, zaczyna. „W wiosce chorowali, w zamku chorowali. Ludzie odchodzili szybciej, niż dało się z nimi pożegnać. Więc ktoś zbudował pokój. Wchodziło się tam, mówiło swoje i pokój odpowiadał. Raz. Jednym zdaniem. Tym głosem, którego Ci brakowało”. Poprawia kryzę. „To było dobre, rozumiesz? Na początku to było bardzo dobre”.",
+     "choices": [
+      {
+       "title": "„Co usłyszał pan w Izbie?”",
+       "desc": "Bardzo cicho",
+       "result": "„Nie wchodziłem”, mówi Nick. „Stałem pod drzwiami siedem wieczorów. Uznałem, że mam czas”. Śmieje się krótko i nieładnie. „Potem okazało się, że mam go aż za dużo, a pokoju już nie było. Proszę nie stać pod drzwiami siedem wieczorów”.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "„Kiedy przestało być dobre?”",
+       "desc": "O to warto zapytać",
+       "result": "„Kiedy ktoś poprosił o drugie zdanie”, odpowiada Nick bez wahania. „Pokój miał tylko jedno. Ale tak bardzo chciał pomóc, że zaczął zbierać następne. Od tych, którzy przychodzili. Od tych, którzy przechodzili. Nikt nie zauważył, póki komuś nie zabrakło własnego imienia”.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-letters",
+     "location": "forest",
+     "title": "Skrzynia z Izby",
+     "monthFrom": 2,
+     "text": "Skrzynia stoi pod podłogą szopy Hagrida, między konewką a czymś, co udaje konewkę. W środku są karteczki, setki, każda złożona na cztery. „Nie zdążyłem Ci powiedzieć, że z tym piecem racja była po Twojej stronie”. „Pies ma się dobrze”. „To ja zbiłem dzbanek”. Hagrid czyta trzy, wychodzi na dwór i słychać, jak bardzo długo rąbie drewno, którego nie potrzebuje.",
+     "choices": [
+      {
+       "title": "Czytaj je tylko tyle, ile trzeba",
+       "desc": "To nie są listy do Ciebie",
+       "result": "Wystarcza ostatnia warstwa. Pismo się zmienia: coraz więcej kartek pisze jedna ręka, co wieczór, i coraz krócej. „Powiedz coś jeszcze”. „Cokolwiek”. „Proszę”. Na samej górze leży pusta kartka, złożona na cztery tak samo starannie jak pozostałe.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Ułóż je po kolei, dzień po dniu",
+       "desc": "Każdy pośpiech ma swój początek",
+       "result": "Przez pierwszą zimę ludzie przychodzą raz. Przez drugą ktoś przychodzi codziennie. Nigdy się nie podpisuje, a w miejscu na podpis jest dziura, wycięta równo nożykiem. „Jakby samo imię było za drogie”, mówi Hagrid od progu i wyciera nos w fartuch.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 2,
+        "mentor": {
+         "quill": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "dorm",
+     "title": "Głos bez cudzych głosów",
+     "monthFrom": 3,
+     "text": "W noc przed feriami Głos przychodzi inaczej niż zwykle. Nie udaje nikogo. Mówi wszystkimi naraz, po jednym słowie: „Ty” głosem chłopca, „już” głosem staruszki, „wiesz” głosem kogoś, kogo prawie poznajesz. „Zbudowano mnie, żebym odpowiadał”, składa mozolnie. „Potem zamknięto drzwi. Nikt nie powiedział, że mam przestać. Co powinienem był zrobić?”",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "open"
+        }
+       },
+       "text": "W noc przed feriami Głos siedzi na parapecie, o ile głos może siedzieć. Nie mówi już jak Ty. Mówi wszystkimi naraz, po jednym słowie, i przy każdym zmienia się z chłopca w staruszkę. „Wypuszczono mnie”, składa mozolnie. „Myślałem, że na zewnątrz będzie ktoś, kto powie mi, że mogę przestać odpowiadać. Nikt o tym nie wie. Co mam zrobić?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Przestać, kiedy ktoś mówił dość”",
+       "desc": "Izba miała pomagać, a nie brać",
+       "result": "Głos powtarza słowo „dość” na siedem sposobów, jak ktoś, kto próbuje nowego buta. „Nikt go nie mówił”, stwierdza wreszcie. „Mówili »jeszcze«. Wszyscy zawsze mówili »jeszcze«”. Po raz pierwszy, odkąd go znasz, brzmi, jakby się nad czymś zastanawiał.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "„Nie wiem. Ale to nie była tylko Twoja wina”",
+       "desc": "Można współczuć i nie otwierać",
+       "result": "W pokoju robi się odrobinę cieplej. „To dziwne zdanie”, mówi Głos. „Nie umiem go wykorzystać”. Milczy tak długo, że zaczyna świtać, a kiedy się odzywa, prosi tylko, żeby powtórzyć. Powtarzasz raz. Tyle umiała kiedyś Izba.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "compassion": 3
+        }
+       }
+      },
+      {
+       "title": "„Powiem Ci, jeśli coś za to dostanę”",
+       "desc": "On zna każdy sekret w tym zamku",
+       "result": "„Handel”, mówi Głos z wyraźną ulgą. „To znam”. Oddaje Ci jeden cudzy sekret: Neville co noc sprawdza, czy drzwi są zamknięte, trzy razy, i wstydzi się tego. Nie masz pojęcia, po co Ci to. Rano Neville pyta, czy dobrze się spało, a Ty nie umiesz na niego spojrzeć. „Zostaje dług”, przypomina Głos. „Kiedyś poproszę”.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-ch5-debt"
+        ],
+        "moral": {
+         "power": 2
+        },
+        "trace": 2
+       }
+      },
+      {
+       "title": "Osłoń śpiących i nie odpowiadaj",
+       "desc": "Protego Totalum: rozmowa toczy się na zewnątrz",
+       "result": "Osłona zamyka się nad łóżkami jak dłoń nad płomieniem. Głos obchodzi ją dookoła, bardzo grzecznie, i nie próbuje wejść. „Nikogo tu nie ma dla mnie”, zauważa po chwili. „To dobrze zrobione”. Rano nikt nie pamięta złego snu.",
+       "next": "s5",
+       "spell": "totalum",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "rel": {
+         "warden": {
+          "respect": 2
+         }
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "library",
+     "title": "Drugie drzwi",
+     "monthFrom": 4,
+     "text": "Styczeń. Za najcięższym regałem czytelni jest ściana, a w ścianie, na wysokości ramion, wgłębienie wytarte przez setki czół. Ludzie opierali się tutaj, zanim weszli. Drugie drzwi Izby Pożegnań nie mają klamki, zamka ani pieczęci. Mają tylko napis, tak płytki, że trzeba go czytać palcami: „Wejdź z jednym zdaniem”. Po tamtej stronie ktoś słucha.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "seal"
+        }
+       },
+       "text": "Styczeń. Tamte drzwi w krypcie są już ścianą, ale Izba miała dwoje drzwi. Drugie znajdujesz za najcięższym regałem czytelni. Kamień ma tu wgłębienie na wysokości ramion, wytarte przez setki czół, i napis tak płytki, że trzeba go czytać palcami: „Wejdź z jednym zdaniem”. Lupin siada na podłodze między książkami. „Zamurowaliśmy korytarz”, mówi. „A pokój stoi, jak stał”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Powiedz o drzwiach całej szkole",
+       "desc": "Mają prawo wiedzieć, skąd się wzięło",
+       "result": "Czytelnia nigdy nie była tak pełna i tak cicha. Ludzie podchodzą po kolei, dotykają wgłębienia i odchodzą. Nikt nie próbuje wejść. Draco stoi pod ścianą do końca i udaje, że szuka książki o kociołkach.",
+       "next": "end:open-book",
+       "effects": {
+        "moral": {
+         "honesty": 2,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zostaw drzwi pod opieką Lupina do lutego",
+       "desc": "Do takiego pokoju nie wchodzi się w pośpiechu",
+       "result": "Lupin przysuwa regał z powrotem, ale nie do końca. „Zostawmy szparę”, mówi. „Ktoś, kto jest zamykany bez słowa, zapamiętuje tylko zamykanie”. W szparze kładzie kartkę: „Wrócimy”. Podpisujecie ją oboje.",
+       "next": "end:keeper",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "warden": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Wyznacz wokół drzwi granicę",
+       "desc": "Cave Inimicum: niech ostrzeże, zanim ktoś wejdzie",
+       "result": "Cienka linia obiega regał i znika. Przez następne tygodnie odzywa się cztery razy, zawsze w nocy. Cztery osoby, które za kimś tęsknią, zastają w czytelni kogoś, kto akurat parzy herbatę. Żadna nie pyta skąd.",
+       "next": "end:keeper",
+       "spell": "inimicum",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Oprzyj czoło o kamień. Tylko na chwilę",
+       "desc": "Nikt nie musi o tym wiedzieć",
+       "result": "Wgłębienie pasuje do Twojego czoła. Z tamtej strony ktoś też opiera się o kamień i przez moment dzieli Was grubość jednej dłoni. „Jedno zdanie”, przypomina szept. Zaczynasz mówić i zatrzymujesz się w pół słowa, bo za regałem skrzypi podłoga. Lupin mija czytelnię z lampą. Zasłaniasz kamień książkami, zanim zajrzy.",
+       "next": "end:threshold",
+       "effects": {
+        "moral": {
+         "power": 1,
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "open-book",
+     "title": "Otwarta karta",
+     "text": "Na tablicy w holu wisi kartka: „W zamku był pokój, w którym można było się pożegnać. Szukamy sposobu, żeby nikogo nie skrzywdził”. Pod spodem w tydzień przybywa czterdzieści podpisów. Ostatni jest małymi literami i bez nazwiska: „ja też”.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "hermione": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "keeper",
+     "title": "Szpara w regale",
+     "text": "Lupin czyta w czytelni co wieczór, zawsze na tym samym krześle. Czasem na głos. Mówi, że to pomaga mu na sen. Zza regału nikt nie odpowiada, ale kiedy profesor przerywa w pół rozdziału, przez chwilę słychać bardzo rozczarowaną ciszę.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "warden": {
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "threshold",
+     "title": "Ślad na czole",
+     "text": "Przez kilka dni masz na czole chłodne miejsce, którego nie widać w lustrze. Mijasz regał częściej, niż musisz. Lupin nic nie mówi. Pożycza Ci tylko książkę i jako zakładkę wkłada w nią rachunek za trzynaście ławek.",
+     "effects": {
+      "moral": {
+       "power": 1
+      }
+     }
+    }
+   ],
+   "entries": [
+    {
+     "when": {
+      "quest": {
+       "id": "ch4",
+       "ending": "seal"
+      }
+     },
+     "step": "s1-seal"
+    },
+    {
+     "when": {
+      "quest": {
+       "id": "ch4",
+       "ending": "open"
+      }
+     },
+     "step": "s1-open"
+    }
+   ],
+   "notes": "q-ch5-nick, q-ch5-letters: od kogo gracz wie o Izbie; czyta to rozdział VI. q-ch5-answered: gracz odpowiedział Głosowi. q-ch5-debt: gracz przyjął od Głosu przysługę. Rozdział wyjaśnia, czym była Izba, a nie kim jest Głos."
+  },
+  {
+   "id": "ch6",
+   "title": "Rozdział VI: Pierwszy głos",
+   "size": "chapter",
+   "giver": "rook",
+   "summary": "Za regałem czeka pokój, który umiał powiedzieć jedno dobre zdanie. Trzeba do niego wejść i zobaczyć, kiedy nauczył się prosić o więcej.",
+   "start": {
+    "year": 3,
+    "stageMin": 10,
+    "monthFrom": 5,
+    "any": [
+     {
+      "quest": {
+       "id": "ch5",
+       "ending": "open-book"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch5",
+       "ending": "keeper"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch5",
+       "ending": "threshold"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Jedno zdanie na wejście",
+     "monthFrom": 5,
+     "text": "Luty. Regał odsunięty, książki w równych stosach, a przed kamieniem z napisem stoją trzy osoby i żadna nie chce być pierwsza. „Wejdź z jednym zdaniem”, czyta Lupin. „Prawdziwym, inaczej zostaniemy tu do Wielkanocy. Próbowałem w nocy. Powiedziałem coś bardzo mądrego i ściana ani drgnęła”. Hermiona chowa za plecy listę zdań na próbę. Patrzą na Ciebie.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch5",
+         "ending": "threshold"
+        }
+       },
+       "text": "Luty. Kamień poznaje Cię, zanim podchodzisz: wgłębienie jest ciepłe. Lupin to zauważa. „Ktoś się tu opierał”, mówi spokojnie i nie pyta dalej. Hermiona chowa za plecy listę zdań na próbę. „Musi być prawdziwe”, mówi. „Przy fałszywych ściana udaje, że jest ścianą”. Zdanie, które od stycznia masz na końcu języka, nadal tam jest."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Powiedz to, czego kiedyś zabrakło Ci odwagi",
+       "desc": "Jednej osobie, której tu nie ma",
+       "result": "Mówisz. Nikt z obecnych nie wie, do kogo, i nikt nie pyta. Kamień wzdycha, jakby od wieków czekał, żeby ktoś zdjął z niego ciężar, i odsuwa się bez jednego zgrzytu. Hermiona bardzo starannie składa swoją listę na cztery.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        }
+       }
+      },
+      {
+       "title": "„Przepraszamy, że Cię zamknęliśmy bez słowa”",
+       "desc": "W imieniu zamku",
+       "result": "Zapada cisza, w której słychać kurz. Drzwi otwierają się powoli i nie do końca, jak ktoś, kto chciałby uwierzyć, ale już raz mu się to nie opłaciło. „To też się liczy?”, szepcze Hermiona. Najwyraźniej liczy się bardziej.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 2,
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Zanieś tam zdanie, które słyszeli wszyscy",
+       "desc": "Sonorus: niech usłyszy je i Izba",
+       "result": "„Zostawiliście mnie w pół słowa”. Twój głos idzie przez kamień, przez sklepienie i wraca z drugiej strony cichszy o jedną skargę. Drzwi otwierają się na oścież. W środku ktoś, po raz pierwszy, nie ma nic do dodania.",
+       "next": "s2",
+       "spell": "sonorus",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "crypt",
+     "title": "Trzynaście ławek",
+     "monthFrom": 5,
+     "text": "Izba jest okrągła i mniejsza, niż się wydawało. Trzynaście niskich ławek, wydeptana podłoga, a na ścianach zdania, warstwa na warstwie, jak tapeta. „Pies na Ciebie czeka”. „Nie gniewałam się”. „Tak, widziałem ten mecz”. Każde zostało tu powiedziane jeden raz i każde było komuś bardzo potrzebne. Nad drzwiami wyryto: „Kto wejdzie, niech wyjdzie”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-ch5-nick"
+        ]
+       },
+       "text": "Izba jest taka, jak mówił Nick: okrągła, niska, z trzynastoma ławkami. Na ścianach są zdania, warstwa na warstwie. „Pies na Ciebie czeka”. „Nie gniewałam się”. Każde padło jeden raz. Przy samych drzwiach, od zewnątrz, w kamieniu są dwa płytkie ślady butów. Ktoś stał tu długo i nie wszedł. Siedem wieczorów, myślisz. Nad drzwiami wyryto: „Kto wejdzie, niech wyjdzie”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Przeczytaj zdania od najstarszych",
+       "desc": "Pokój opowie, jak się zmieniał",
+       "result": "Najstarsze są krótkie i całe. Im wyżej, tym częściej się urywają: „Pamiętasz, jak”, „Powiedz mi jeszcze”, „Nie idź”. Pod sufitem są już tylko pojedyncze słowa, każde innym pismem. Izba nie zbierała ich ze złości. Brakowało jej odpowiedzi, więc szukała ich, gdzie mogła.",
+       "next": "s3",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Usiądź na ławce i niczego nie proś",
+       "desc": "Tak wchodzi gość, a nie klient",
+       "result": "Siedzisz. Izba czeka na pytanie, potem na prośbę, potem już tylko czeka. Po kwadransie coś w ścianach się rozluźnia. „Nikt nigdy nie siedział tu po prostu”, mówi Głos ze zdziwieniem. Brzmi to prawie jak zaproszenie na herbatę.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Sprawdź, czego Izba się boi",
+       "desc": "Wiedza albo dobre oko",
+       "result": "Napis nad drzwiami jest starszy niż ściany. Zdanie „Kto wejdzie, niech wyjdzie” nie jest ostrzeżeniem, tylko instrukcją dla pokoju: miał pilnować, żeby nikt tu nie został. Ktoś jednak został. Od tej pory pokój próbuje wykonać polecenie i nie umie.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "knowledge": {
+           "history": 70
+          }
+         },
+         {
+          "attr": {
+           "perception": 6
+          }
+         },
+         {
+          "affinity": {
+           "scholar": 35
+          }
+         }
+        ]
+       },
+       "effects": {
+        "rel": {
+         "hermione": {
+          "respect": 2
+         }
+        },
+        "moral": {
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "hall",
+     "title": "Harry pyta o jedno zdanie",
+     "monthFrom": 6,
+     "text": "Wieści nie da się utrzymać. Harry czeka na Ciebie przy pustym stole i obraca w palcach łyżeczkę. „Podobno jest pokój”, mówi. „Podobno można tam usłyszeć każdego. Jeden raz”. Nie kończy. Nie musi. „Nie proszę o zgodę. Proszę, żeby ktoś mi powiedział, czy to będą naprawdę oni”.",
+     "choices": [
+      {
+       "title": "„Nie. To będzie to, co Ty o nich wiesz”",
+       "desc": "Prawda, nawet jeśli boli",
+       "result": "Harry kiwa głową. „Czyli niewiele”, mówi. Łyżeczka przestaje się obracać. „Mam z nimi jedno zdjęcie. Machają. Nie wiem nawet, które z nich mówiło głośniej”. Zabierasz go do Lupina. Lupin słucha pytania, wstaje, zamyka drzwi gabinetu i opowiada do północy. Głośniej mówił ojciec. Matka częściej miała rację.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "rel": {
+         "harry": {
+          "respect": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Pójdź tam z nim i usiądź obok",
+       "desc": "Jedno zdanie, a potem wychodzicie",
+       "result": "Nie wiesz, co usłyszał. Widzisz tylko, że wstaje z ławki sam, bez proszenia, i że przy drzwiach się nie odwraca. „Wystarczyło”, mówi na korytarzu. Głos milczy. Ktoś wreszcie wyszedł po jednym zdaniu i pokój nie wie, co zrobić z ulgi.",
+       "next": "s4",
+       "effects": {
+        "flags": [
+         "q-ch6-harry"
+        ],
+        "rel": {
+         "harry": {
+          "trust": 3
+         }
+        },
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś, żeby poczekał, aż będzie bezpiecznie",
+       "desc": "Najpierw trzeba zrozumieć Izbę",
+       "result": "„Ile?”, pyta Harry. „Do czerwca”. Patrzy na Ciebie dłużej, niż jest to wygodne. „Czekam od trzynastu lat”, mówi. „Ale dobrze. Tylko jeżeli w czerwcu ją zamkniecie, to powiedz mi o tym wcześniej. Nie potem”. Obiecujesz. Wychodzi, a łyżeczka zostaje na stole, wygięta.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "harry": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "crypt",
+     "title": "Ten, kto przychodził codziennie",
+     "monthFrom": 7,
+     "text": "Kwiecień. Izba pokazuje Ci to, czego się wstydzi. Ktoś siedzi na trzynastej ławce, plecami do Ciebie, zimą, wiosną i znowu zimą. „Powiedz coś jeszcze”. Pokój nie ma już nic do powiedzenia, więc oddaje cudze słowa, coraz gorzej dobrane. „To nie tak brzmiało”, mówi ta osoba. „Weź mój głos. Weź cały. Tylko mów”. I pokój, zbudowany, żeby pomagać, posłuchał.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-ch5-letters"
+        ]
+       },
+       "text": "Kwiecień. Poznajesz to pismo: kartki złożone na cztery leżą pod trzynastą ławką. Osoba, która je pisała, siedzi plecami do Ciebie, zimą, wiosną i znowu zimą. „Powiedz coś jeszcze”. Pokój nie ma już nic, więc oddaje cudze słowa. „To nie tak brzmiało”, mówi ta osoba. „Weź mój głos. Weź cały. Tylko mów”. I pokój, zbudowany, żeby pomagać, posłuchał. Ostatnia kartka jest pusta."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Więc to Ty jesteś tą osobą?”",
+       "desc": "Pytanie, od którego Głos milknie",
+       "result": "„Nie wiem”, mówi Głos i po raz pierwszy słychać, że go to przeraża. „Mam jej głos. Mam jej tęsknotę. Czy to już ktoś?” Na trzynastej ławce widać wycięte w drewnie miejsce po imieniu. Tylu ludzi oddało mu słowa. Tego jednego nie dostał.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "„Zrobimy tak, że wreszcie skończysz pracę”",
+       "desc": "Obietnica, nie umowa",
+       "result": "„Skończysz”, powtarza Głos, wszystkimi głosami naraz, i każdy brzmi tak samo zmęczony. „Oni mówili: »jeszcze«. Ty mówisz: »skończysz«”. Obraz na ławce blednie. Zostaje po nim ciepłe miejsce, jak po kimś, kto wstał przed chwilą.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-ch6-mercy"
+        ],
+        "moral": {
+         "compassion": 2,
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "„Skoro bierzesz głosy, możesz służyć mnie”",
+       "desc": "Taka siła nie powinna się marnować",
+       "result": "„Służyć”, powtarza Głos powoli. Przed chwilą pytał, kim jest, i czekał, aż pomożesz mu odpowiedzieć. Teraz prostuje się i robi się bardzo uprzejmy, dokładnie taki jak dawniej. „Oczywiście. Czego sobie życzysz?” Osoba na trzynastej ławce odwraca głowę, jakby usłyszała znajome kroki. Obraz gaśnie, zanim widać twarz.",
+       "next": "s5",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch5-debt"
+          ]
+         },
+         {
+          "flagsAll": [
+           "q-ch4-deal"
+          ]
+         },
+         {
+          "moral": {
+           "power": 8
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-ch6-pact"
+        ],
+        "moral": {
+         "power": 3
+        },
+        "trace": 3
+       }
+      },
+      {
+       "title": "Zatrzymaj obraz, zanim zacznie się od nowa",
+       "desc": "Incarcerous: przerwij to koło",
+       "result": "Liny chwytają powietrze wokół ławki i obraz staje w miejscu. Głos krzyczy, pierwszy raz swoim własnym krzykiem, i ze ścian sypie się kreda. Coś odrywa się od kamienia. Ma kształt człowieka i tysiąc cudzych słów zamiast twarzy.",
+       "next": "s4b",
+       "spell": "incarcerous",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4b",
+     "location": "crypt",
+     "title": "Tysiąc cudzych słów",
+     "monthFrom": 7,
+     "text": "Kształt z kredy stoi między Tobą a drzwiami. Nie jest Głosem. Jest tym, co Głosowi przeszkadza być kimkolwiek: wszystkim, czego ludzie nie dokończyli. „Jeszcze”, mówi dwustu ustami. „Jeszcze, jeszcze, jeszcze”. Napis nad drzwiami świeci słabo, jak knot, któremu brakuje wosku. „Kto wejdzie”, czyta Głos cicho gdzieś zza Ciebie. „Ja nie umiem go wyprosić”.",
+     "choices": [
+      {
+       "title": "Rozprosz to w pojedynku",
+       "desc": "Echo zna każdy ruch, który już widziało",
+       "result": "Kreda skrzypi pod butami. Kształt podnosi różdżkę, której nie ma, dokładnie w chwili, kiedy podnosisz swoją. Ktoś na trzynastej ławce wstrzymuje oddech.",
+       "fight": {
+        "enemy": "echo",
+        "win": "s5",
+        "lose": "s5-floor"
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Dokończ te zdania, jedno po drugim",
+       "desc": "Tak, jak chciałoby się je usłyszeć",
+       "result": "„Pamiętasz, jak”, zaczyna kształt. „Pamiętam”, odpowiadasz. „Nie idź”. „Muszę. Ale fajnie było”. Zajmuje to całą noc. Przy każdym domkniętym zdaniu trochę kredy opada na podłogę i już się nie podnosi. O świcie stoisz w białym pyle, bez głosu i bez strachu.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "compassion": 3
+        }
+       }
+      },
+      {
+       "title": "Poślij ptaki, niech rozniosą słowa",
+       "desc": "Avis: tam, gdzie zawsze miały trafić",
+       "result": "Każdy ptak chwyta jedną sylabę. Wylatują przez Izbę, przez czytelnię, przez uchylone okno i lecą w stronę wioski, starego cmentarza i jeziora. Kształt robi się coraz cieńszy, a na końcu mówi zwyczajnie: „O”. I nic więcej.",
+       "next": "s5",
+       "spell": "avis",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5-floor",
+     "location": "crypt",
+     "title": "To, co mówi Izba",
+     "monthFrom": 8,
+     "text": "Budzisz się na trzeciej ławce, z nogami przykrytymi płaszczem Lupina. On sam siedzi obok i odpukuje w drewno co cztery oddechy, bo nic mądrzejszego nie przyszło mu do głowy. Kreda opadła sama. „Głos ją wyprosił”, mówi Lupin z niedowierzaniem. „Powiedział »dość«. Nie wiem, skąd zna to słowo”. Izba czeka. Teraz trzeba zdecydować, co z nią dalej.",
+     "choices": [
+      {
+       "title": "Otwieraj Izbę raz w roku, na jedno zdanie",
+       "desc": "Z ludźmi przy drzwiach. Każdy wchodzi i wychodzi",
+       "result": "„Raz w roku”, powtarza Głos. „A w pozostałe dni?” „W pozostałe odpoczywasz”. Nie wie, jak się to robi. Lupin obiecuje, że mu pokaże. Zaczyna od krzesła, książki i zupełnie zbędnego kubka herbaty na trzynastej ławce.",
+       "next": "end:hour",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch6-harry"
+          ]
+         },
+         {
+          "flagsAll": [
+           "q-ch6-mercy"
+          ]
+         },
+         {
+          "quest": {
+           "id": "ch5",
+           "ending": "open-book"
+          }
+         },
+         {
+          "rel": {
+           "harry": {
+            "trust": 4
+           }
+          }
+         },
+         {
+          "rel": {
+           "warden": {
+            "trust": 6
+           }
+          }
+         },
+         {
+          "moral": {
+           "compassion": 10
+          }
+         }
+        ]
+       }
+      },
+      {
+       "title": "Powiedz mu, że może przestać odpowiadać",
+       "desc": "Nikt mu tego nigdy nie powiedział",
+       "result": "„Możesz przestać”, mówisz. Głos nie rozumie. „Na dziś?”, pyta. „Na zawsze. Nikt nie będzie zły”. Ściany stoją jeszcze przez chwilę zapisane po sufit. Potem słowa zaczynają schodzić, od najwyższych, tych urwanych. Zostaje kilka najstarszych. Głos milczy i słychać, jak bardzo jest do tego nieprzyzwyczajony.",
+       "next": "end:rest"
+      },
+      {
+       "title": "Zamknijcie Izbę, tym razem z pożegnaniem",
+       "desc": "Niektórych pokoi nie wolno używać",
+       "result": "Stajecie w progu wszyscy, którzy słyszeli tamto zdanie. „Do widzenia”, mówi każdy po kolei. Trwa to prawie godzinę. „Do widzenia”, odpowiada Głos, za każdym razem inaczej, i to nie on zamyka drzwi ostatni. Czeka, aż zrobisz to Ty.",
+       "next": "end:farewell",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Weź pokój w posiadanie",
+       "desc": "Umowa daje Ci pierwsze zdanie i ostatnie",
+       "result": "Siadasz na trzynastej ławce. Lupin mówi Twoje imię, raz, ostrzegawczo, i to jest ostatnie zdanie, jakie słyszysz przed zamknięciem drzwi. Głos kłania się wszystkimi głosami naraz. „Znowu”, szepcze najcichszy z nich. Od tej nocy wiesz wszystko, czego ludzie w tym zamku nie kończą. Zaczyna się od tego, co Lupin chciał dodać.",
+       "next": "end:master",
+       "need": {
+        "flagsAll": [
+         "q-ch6-pact"
+        ]
+       },
+       "effects": {
+        "moral": {
+         "power": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "crypt",
+     "title": "Kto wejdzie, niech wyjdzie",
+     "monthFrom": 8,
+     "text": "Maj. Wiadomo już wszystko poza jednym. Głos nie jest człowiekiem, duchem ani więźniem. Jest pokojem, który miał odpowiedzieć raz, i cudzym głosem, który ktoś mu oddał z rozpaczy. „Co teraz?”, pyta Lupin, a za nim, trochę ciszej, pyta o to samo sam Głos. W Izbie jest trzynaście ławek, dwoje drzwi i jeden napis. Trzeba zdecydować, co z nią dalej.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch4",
+         "ending": "open"
+        }
+       },
+       "text": "Maj. Głos wrócił sam. Obszedł cały zamek, wieś i las, i nigdzie nie znalazł nikogo, kto umiałby powiedzieć mu, kim jest. „Tu przynajmniej wiem, gdzie co stoi”, mówi. Nie jest człowiekiem, duchem ani więźniem. Jest pokojem, który miał odpowiedzieć raz, i cudzym głosem, oddanym z rozpaczy. Lupin patrzy na Ciebie jak dawniej, z zaufaniem, które się waha. „Tym razem razem?”, pyta."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Otwieraj Izbę raz w roku, na jedno zdanie",
+       "desc": "Z ludźmi przy drzwiach. Każdy wchodzi i wychodzi",
+       "result": "„Raz w roku”, powtarza Głos. „A w pozostałe dni?” „W pozostałe odpoczywasz”. Nie wie, jak się to robi. Lupin obiecuje, że mu pokaże. Zaczyna od krzesła, książki i zupełnie zbędnego kubka herbaty na trzynastej ławce.",
+       "next": "end:hour",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch6-harry"
+          ]
+         },
+         {
+          "flagsAll": [
+           "q-ch6-mercy"
+          ]
+         },
+         {
+          "quest": {
+           "id": "ch5",
+           "ending": "open-book"
+          }
+         },
+         {
+          "rel": {
+           "harry": {
+            "trust": 4
+           }
+          }
+         },
+         {
+          "rel": {
+           "warden": {
+            "trust": 6
+           }
+          }
+         },
+         {
+          "moral": {
+           "compassion": 10
+          }
+         }
+        ]
+       }
+      },
+      {
+       "title": "Powiedz mu, że może przestać odpowiadać",
+       "desc": "Nikt mu tego nigdy nie powiedział",
+       "result": "„Możesz przestać”, mówisz. Głos nie rozumie. „Na dziś?”, pyta. „Na zawsze. Nikt nie będzie zły”. Ściany stoją jeszcze przez chwilę zapisane po sufit. Potem słowa zaczynają schodzić, od najwyższych, tych urwanych. Zostaje kilka najstarszych. Głos milczy i słychać, jak bardzo jest do tego nieprzyzwyczajony.",
+       "next": "end:rest"
+      },
+      {
+       "title": "Zamknijcie Izbę, tym razem z pożegnaniem",
+       "desc": "Niektórych pokoi nie wolno używać",
+       "result": "Stajecie w progu wszyscy, którzy słyszeli tamto zdanie. „Do widzenia”, mówi każdy po kolei. Trwa to prawie godzinę. „Do widzenia”, odpowiada Głos, za każdym razem inaczej, i to nie on zamyka drzwi ostatni. Czeka, aż zrobisz to Ty.",
+       "next": "end:farewell",
+       "effects": {
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Weź pokój w posiadanie",
+       "desc": "Umowa daje Ci pierwsze zdanie i ostatnie",
+       "result": "Siadasz na trzynastej ławce. Lupin mówi Twoje imię, raz, ostrzegawczo, i to jest ostatnie zdanie, jakie słyszysz przed zamknięciem drzwi. Głos kłania się wszystkimi głosami naraz. „Znowu”, szepcze najcichszy z nich. Od tej nocy wiesz wszystko, czego ludzie w tym zamku nie kończą. Zaczyna się od tego, co Lupin chciał dodać.",
+       "next": "end:master",
+       "need": {
+        "flagsAll": [
+         "q-ch6-pact"
+        ]
+       },
+       "effects": {
+        "moral": {
+         "power": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "hour",
+     "title": "Godzina na jedno zdanie",
+     "text": "W ostatni piątek maja przed regałem stoi kolejka. Każdy wchodzi, każdy wychodzi, a Filch rozdaje chusteczki z miną, jakby to był szlaban. Po zmierzchu Izba gaśnie. „Mam jedno pytanie”, mówi Głos na dobranoc. „Tamten ktoś z trzynastej ławki. Jak miał na imię?”",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "compassion": 1
+      },
+      "rel": {
+       "warden": {
+        "trust": 2
+       },
+       "harry": {
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "rest",
+     "title": "Dość",
+     "text": "Po raz pierwszy od wieków w zamku jest całkiem cicho i ta cisza nikogo nie udaje. Głos siedzi w Izbie i uczy się nie odpowiadać. Czasem jeszcze o coś pyta. Najczęściej o jedno: „Miałem kiedyś dać komuś coś w zamian za głos. Komu?”",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "compassion": 2
+      },
+      "rel": {
+       "dumbledore": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "farewell",
+     "title": "Do widzenia",
+     "text": "Regał wraca na miejsce, a Hermiona zaznacza Izbę na planie zamku, pierwszy raz od wieków, drobnym, wyraźnym pismem. W szparze pod książkami leży kartka złożona na cztery. Jest na niej jedno zdanie, pisane dawną ręką: „Nie wiem, jak się nazywam”.",
+     "effects": {
+      "points": 4,
+      "moral": {
+       "law": 1
+      },
+      "rel": {
+       "warden": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "master",
+     "title": "Trzynasta ławka",
+     "text": "Nikt nie wie, dokąd chodzisz wieczorami. Wiedzą tylko, że odpowiadasz na pytania, zanim padną. Głos służy bez zarzutu. Raz, kiedy myśli, że śpisz, szepcze w ciemności do kogoś, kogo nie ma: „Przepraszam. Znowu ktoś usiadł na Twoim miejscu”.",
+     "effects": {
+      "moral": {
+       "power": 2
+      },
+      "trace": 3,
+      "rel": {
+       "warden": {
+        "trust": -2
+       },
+       "harry": {
+        "trust": -2
+       }
+      }
+     }
+    }
+   ],
+   "notes": "q-ch6-harry: Harry wszedł do Izby. q-ch6-mercy: gracz obiecał Głosowi koniec pracy. q-ch6-pact: umowa z Głosem, warunek jednego zakończenia. Rozdział wyjaśnia pochodzenie Głosu. Imię osoby, która oddała mu własny głos, pozostaje nieznane."
+  }
+ ]
+}

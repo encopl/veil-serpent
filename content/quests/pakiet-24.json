@@ -1,0 +1,959 @@
+{
+ "package": 24,
+ "quests": [
+  {
+   "id": "y4-river",
+   "title": "Rzeka oddaje pocztę",
+   "size": "short",
+   "giver": "luna",
+   "summary": "Latem Luna wrzucała do rzeki listy bez adresu. We wrześniu jezioro zaczyna odpowiadać.",
+   "start": {
+    "year": 4,
+    "stageMin": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "lake",
+     "title": "Mokra korespondencja",
+     "text": "Na pomoście suszy się jedenaście kartek, przypiętych klamerkami do sznurka. „Pisałam do ludzi, których nikt nie pamięta”, tłumaczy Luna. „Nie znałam adresów, więc dałam je rzece. Odpowiedziały trzy osoby i chyba jedna ryba”. Pierwsza kartka zaczyna się od słów: „Szanowna Pani, pomyliła się Pani co do mnie. Jeden człowiek pamięta”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y2-name",
+         "ending": "baskets"
+        }
+       },
+       "text": "Luna przyniosła na pomost koszyki, te same, w których kiedyś zbierała imiona. Teraz suszy się w nich jedenaście kartek. „Pisałam latem do ludzi, których nikt nie pamięta”, tłumaczy. „Dałam listy rzece. Odpowiedziały trzy osoby i chyba jedna ryba”. Pierwsza kartka zaczyna się od słów: „Szanowna Pani, pomyliła się Pani co do mnie. Jeden człowiek pamięta”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Przeczytajcie wszystkie po kolei",
+       "desc": "Mokry atrament nie lubi czekać",
+       "result": "Rybak pyta o cenę sieci. Dziewczynka chce wiedzieć, czy Luna ma kota. Ostatni list, drobnym pismem, prosi tylko o jeszcze jeden. „Widzisz?”, mówi Luna. „Nie byli zapomniani. Byli za daleko od skrzynki”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Sprawdź, skąd wzięły się odpowiedzi",
+       "desc": "Rzeka nie używa klamerek",
+       "result": "Papier jest z trzech różnych wiosek w dół rzeki, a na każdym widać odcisk tego samego kosza. Ktoś wyławia listy i zanosi je ludziom, do których jego zdaniem pasują. Luna jest zachwycona. „Listonosz, który zgaduje”, wzdycha.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "luna": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Porównaj daty na listach",
+       "desc": "Jedna odpowiedź przyszła przed pytaniem",
+       "result": "Ułożone po kolei, listy przestają się zgadzać: jeden napisano dwa dni przed wrzuceniem pytania. „Och”, mówi Luna uprzejmie. „To on pytał pierwszy, a ja odpowiadałam. Trzeba go przeprosić, że brałam go za rybę”. Klamerkom to wyraźnie nie przeszkadza.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "lake",
+     "title": "Kosz na końcu pomostu",
+     "text": "Dwieście kroków dalej ktoś stoi po kolana w wodzie z wiklinowym koszem. To stary przewoźnik z Hogsmeade. „Pływało, to wyjąłem”, burczy. „Przeczytałem, to zaniosłem”. Wygląda na człowieka, który spodziewa się kary. W koszu leży ostatni list Luny, jeszcze nie doręczony. „Do tego nikogo nie znalazłem”, przyznaje.",
+     "choices": [
+      {
+       "title": "Zapytaj, czy nie pasuje do niego",
+       "desc": "Czasem listonosza się pomija",
+       "result": "Przewoźnik czyta drugi raz, wolniej, i siada na brzegu w mokrych spodniach. „»Nie musisz odpisywać, jeśli akurat pada«”, powtarza. „Zawsze akurat pada”. Potem prosi Lunę o pióro. Pisze długo i zasłania kartkę ręką jak na klasówce.",
+       "next": "end:postman",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Wrzućcie go z powrotem",
+       "desc": "Może trzeba tylko dalej popłynąć",
+       "result": "List obraca się dwa razy w nurcie i rusza. Przewoźnik patrzy za nim jak za statkiem. „Będę go miał na oku”, obiecuje. Luna macha, dopóki kartka nie zniknie za zakrętem, i jeszcze trochę potem.",
+       "next": "end:further",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "postman",
+     "title": "Zawsze akurat pada",
+     "text": "Raz w tygodniu do zamku przychodzi koperta pachnąca wodorostami. Luna odpisuje w niedziele. W deszczowe dni przewoźnik nie odpisuje wcale i oboje uważają, że to bardzo uczciwy układ.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "luna": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "further",
+     "title": "Na oku",
+     "text": "W marcu przychodzi widokówka z portu, o którym nikt nie słyszał: „Dopłynął. Dziękuję. Kim jesteście?”. Luna wiesza ją nad łóżkiem i odpowiada tą samą drogą, przez rzekę. Mówi, że nie ma pośpiechu.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "luna": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-course",
+   "title": "Kurs korespondencyjny",
+   "size": "medium",
+   "giver": "marrin",
+   "summary": "Flitwick sprawdza prace anonimowego ucznia kursu magii dla początkujących. Pismo zna z tabliczek „nie biegać”.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Uczeń numer czterysta sześć",
+     "text": "Flitwick zamyka drzwi i kładzie na stole wypracowanie: „Lumos, próba dwudziesta trzecia. Bez skutku”. Podpis: uczeń numer czterysta sześć. „Od lat sprawdzam prace z pewnego kursu listownego”, mówi szeptem. „Są anonimowe. To pismo znam jednak bardzo dobrze. Widzę je codziennie nad każdymi schodami”. Na marginesie jest odcisk kociej łapy.",
+     "choices": [
+      {
+       "title": "Zachowajcie to w tajemnicy i pomóżcie",
+       "desc": "Dobry nauczyciel nie musi wiedzieć",
+       "result": "„Tak właśnie myślałem”, oddycha Flitwick. Wyjmuje z szuflady czerwony atrament i chowa go z powrotem. Bierze zielony. „Czerwony jest dla tych, którzy mają dużo czasu na zniechęcanie się”, wyjaśnia.",
+       "next": "s2-letter",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "mentor": {
+         "marrin": 1
+        }
+       }
+      },
+      {
+       "title": "Porozmawiaj z Filchem wprost",
+       "desc": "Na pewno się domyśli, że wiesz",
+       "result": "Filch słyszy pierwsze zdanie i robi się purpurowy, potem biały. Pani Norris siada między Wami. „Kto jeszcze wie? Cała szkoła wie?”, wyrzuca z siebie. „Nikt”, odpowiadasz. Filch opuszcza szczotkę o dwa centymetry.",
+       "next": "s2-face",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-letter",
+     "location": "library",
+     "title": "Zielony atrament",
+     "text": "Trzeba odpisać uczniowi, który od dwudziestu trzech tygodni pisze „bez skutku” i ani razu „rezygnuję”. Flitwick zapełnił już kosz papierem. „Jeśli skłamię, że będzie dobrze, pozna”, mówi. „Jeśli napiszę prawdę, że może nigdy nie zaświeci, to po co mu kurs?” Pióro wisi w powietrzu nad czystą kartką.",
+     "choices": [
+      {
+       "title": "„Co się dzieje, kiedy Pan próbuje?”",
+       "desc": "Pytanie zamiast oceny",
+       "result": "Odpowiedź przychodzi po trzech dniach, na sześciu stronach. O tym, że w palcach robi się ciepło. O tym, że kot wtedy mruczy. O tym, że raz, w lutym, zdawało mu się. Flitwick czyta ostatnie dwa słowa kilka razy.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Dołącz opis ćwiczeń bez różdżki",
+       "desc": "Oddech, nadgarstek, świeca",
+       "result": "Rysujesz ruch dłoni w sześciu obrazkach. Szósty jest zwykłym zapaleniem świecy, zapałką. „To przecież oszustwo”, mówi Flitwick, a potem milknie. „Nie. To jest światło. Dalej będziemy się martwić o sposób”.",
+       "next": "s3",
+       "need": {
+        "any": [
+         {
+          "knowledge": {
+           "charms": 60
+          }
+         },
+         {
+          "lessons": {
+           "charms": 2
+          }
+         },
+         {
+          "attr": {
+           "control": 5
+          }
+         }
+        ]
+       },
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Znajdź innych, którym nie wychodziło",
+       "desc": "W archiwum kursu jest cała szuflada",
+       "result": "W szufladzie leży czterysta pięć teczek. Jedenaście osób pisało „bez skutku” dłużej niż rok, a jedna przysłała potem przepis na ciasto i podziękowanie. Flitwick dołącza do listu tylko liczbę: „Jest Was dwunastu”. Odpowiedź przychodzi z odciskiem kociej łapy.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-face",
+     "location": "dungeon",
+     "title": "Kanciapa",
+     "text": "Filch wpuszcza Cię do kanciapy, w której nikt nigdy nie był z własnej woli. Pod wypolerowanymi kajdanami stoi półka z podręcznikami dla początkujących, obłożonymi w szary papier. „Myślisz, że to śmieszne”, mówi. „Pięćdziesiąt lat noszę klucze do wszystkich drzwi i nie umiem otworzyć żadnych tak jak wy”. Różdżka na półce jest kupiona z drugiej ręki i okurzona co do milimetra.",
+     "choices": [
+      {
+       "title": "„Nie. Uważam, że to odważne”",
+       "desc": "I poczekaj, aż uwierzy",
+       "result": "Filch szuka w Twojej twarzy uśmieszku. Szuka bardzo dokładnie, ma w tym wprawę. Nie znajduje. „Siadaj”, mówi wreszcie i wyciera ławkę rękawem. „Tylko nóg nie kłaść”. To chyba jego sposób na „dziękuję”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj wspólne ćwiczenia",
+       "desc": "We wtorki, po obchodzie",
+       "result": "„Wtorki mam zajęte”, burczy. Po chwili: „Środy”. W pierwszą środę czekają na Ciebie dwa krzesła, a Pani Norris leży na trzecim. Filch trzyma różdżkę jak szczotkę. Szczotkę zawsze trzyma pewnie, więc zostawiasz to bez poprawek.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Powiedz mu, że też czegoś nie umiesz",
+       "desc": "Tego, o czym nie mówi się w tej drodze",
+       "result": "„Patronusa”, mówisz. „Albo umiem, tylko muszę się bardzo napracować, żeby znaleźć wspomnienie”. Filch przestaje szukać uśmieszku. Pani Norris schodzi z półki i siada dokładnie między Wami. „Kota pan ma”, próbujesz. „Kota mam”, zgadza się Filch i to jest pierwsze ćwiczenie.",
+       "need": {
+        "way": [
+         "dark"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "dungeon",
+     "title": "Próba czterdziesta",
+     "text": "Późny wieczór w kanciapie. Świeca zgaszona, kot na parapecie, różdżka w obu rękach. „Lumos”, mówi Filch po raz czterdziesty. Nie dzieje się nic. Potem czubek różdżki szarzeje, tak słabo, że nie wiadomo, czy to światło, czy tylko bardzo chcesz je zobaczyć. Pani Norris wstaje. Filch nie oddycha.",
+     "choices": [
+      {
+       "title": "„Widzę”",
+       "desc": "Powiedz tylko to, co jest",
+       "result": "„Co widzisz?”, chrypi. „Szary punkt. Mniejszy od ziarna grochu”. Filch patrzy na groszek światła, dopóki nie zgaśnie, czyli jakieś cztery sekundy. Wyciera nos. „Groch”, powtarza z godnością człowieka, który właśnie odebrał medal.",
+       "next": "end:grey",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Podaj mu zapałkę do świecy",
+       "desc": "Światło to światło",
+       "result": "Zapałka trzaska. Świeca rozgarnia cień po kątach i Filch opuszcza ramiona. „Pięćdziesiąt lat zapalam w tym zamku wszystkie pochodnie”, mówi powoli. „Codziennie. Co do jednej. Kto tu właściwie świeci?”",
+       "next": "end:match",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zdmuchnij świecę, próbujcie dalej",
+       "desc": "Czterdzieści jeden to dobra liczba",
+       "result": "Czterdzieści jeden. Czterdzieści dwa. Przy pięćdziesiątej Filch zaczyna się śmiać, chyba od niewyspania, i nie umie przestać. „Jutro”, postanawia. Mówi to tak, jak inni mówią „kiedyś”, tylko że on naprawdę ma na myśli jutro.",
+       "next": "end:again",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "grey",
+     "title": "Ziarno grochu",
+     "text": "Uczeń numer czterysta sześć zdaje pierwszy moduł. Dyplom wisi w kanciapie, za kajdanami, tak żeby nikt nie widział. Od tej pory Filch przy wieczornym obchodzie mruczy pod nosem i nikt nie wie, że to formuła.",
+     "effects": {
+      "points": 3,
+      "mentor": {
+       "marrin": 1
+      }
+     }
+    },
+    {
+     "id": "match",
+     "title": "Kto tu świeci",
+     "text": "Filch rezygnuje z kursu i prosi o zwrot za ostatni zeszyt. Dostaje go razem z listem, zielonym atramentem: „Za pięćdziesiąt lat światła, z podziękowaniem”. Nosi ten list przy kluczach. Zagląda do niego przy każdej pochodni.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "again",
+     "title": "Próba dwusetna",
+     "text": "Filch dochodzi do dwustu prób i ma z tego więcej radości niż ze szlabanów. „Dziś prawie”, mówi Ci na schodach konspiracyjnym szeptem. „Wczoraj też było prawie. Ale dzisiejsze prawie było lepsze”.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "ambition": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-doors",
+   "title": "Szklarnia, której jeszcze nie ma",
+   "size": "medium",
+   "giver": "mira",
+   "summary": "Neville dostał od Sprout kawałek ziemi za murem i jedno polecenie: „Zbuduj, co uważasz”. Nie śpi od czterech dni.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "greenhouse",
+     "title": "Cztery kołki i sznurek",
+     "text": "Za ostatnią szklarnią jest nieużytek: pokrzywy, gruz i cztery kołki połączone sznurkiem. Neville stoi w środku, jakby to był pokój. „Tu będą drzwi”, pokazuje. „Dwa razy je przesuwałem. Pani Sprout powiedziała, że to jest moje. Rozumiesz? Nie do podlewania. Moje”. Pod gruzem coś się rusza. „I to też chyba jest moje”, dodaje mniej pewnie.",
+     "choices": [
+      {
+       "title": "Zapytaj, kto ma tam wchodzić",
+       "desc": "Od tego zależą drzwi",
+       "result": "Neville otwiera usta i zamyka. „Ci, którym gdzie indziej źle rośnie”, mówi po namyśle. Zapisuje to na kołku. Drzwi muszą być szerokie, wychodzi mu, i nisko klamka, i żadnego progu, bo o próg zawsze się potyka.",
+       "next": "s2-people",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Sprawdźcie, co się rusza pod gruzem",
+       "desc": "Lokatorzy mają pierwszeństwo",
+       "result": "Pod cegłami siedzi bardzo stary, bardzo oburzony krzak róży. Ktoś zburzył na nim oranżerię, a on rósł dalej w bok, przez sto lat, na płasko. Neville klęka i mówi do niego „dzień dobry”. Krzak drapie go w ucho.",
+       "next": "s2-under",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-people",
+     "location": "greenhouse",
+     "title": "Komisja do spraw progu",
+     "text": "Wieść się rozchodzi i pod sznurkiem zbiera się kolejka. Dziewczynka z alergią na pyłki pyta o kąt bez kwiatów. Draco pyta, czy będzie krzesło, „dla kogoś, kto musiałby się schronić przed deszczem”. Filch chce wiedzieć, kto to będzie zamiatał. Neville zapisuje wszystko i robi się coraz bledszy. „Nie zmieszczę tylu ludzi”, szepcze.",
+     "choices": [
+      {
+       "title": "Pomóż mu powiedzieć „nie” trzem osobom",
+       "desc": "Szklarnia to nie dworzec",
+       "result": "Pierwsze „nie” brzmi jak przeprosiny, drugie jak prośba. Trzecie, do kogoś, kto chciał tu trzymać miotły, brzmi już jak „nie”. Neville patrzy na własne dłonie ze zdumieniem. „Nic się nie stało”, zauważa. „Świat stoi”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "rel": {
+         "mira": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zaproponuj ławkę na zewnątrz, pod ścianą",
+       "desc": "Kto czeka, też jest u siebie",
+       "result": "Ławka powstaje z tych samych desek co drzwi. Zanim jeszcze jest szklarnia, na ławce siedzą cztery osoby i czekają na deszcz, żeby sprawdzić, czy daszek działa. Draco jest piąty. „Przypadkiem”, zaznacza.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-under",
+     "location": "greenhouse",
+     "title": "Róża, która rosła na płasko",
+     "text": "Pędy róży biegną pod całą działką jak podziemne ulice. Żeby postawić ścianę, trzeba usunąć zwał gruzu, który przygniata korzeń. Kamienie są wielkie jak kufry. „Jak pociągniemy, to ją złamiemy”, mówi Neville. Na jednym z bloków widać resztkę starego napisu: „…LARNIA DLA WSZYSTKICH”. Neville czyta to i siada na pokrzywach.",
+     "choices": [
+      {
+       "title": "Rozbij blok, na znak Neville’a",
+       "desc": "Bombarda, a róża pod kocem",
+       "result": "Neville okrywa krzak własnym płaszczem, sprawdza trzy razy i kiwa głową. Huk. Kiedy opada kurz, blok leży w kawałkach wielkości chleba, a pod płaszczem coś z oburzeniem prostuje się na całą wysokość. Po raz pierwszy od stu lat.",
+       "next": "s3",
+       "spell": "bombarda",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Wybierajcie gruz ręcznie, kamień po kamieniu",
+       "desc": "Do piątku. Może do soboty",
+       "result": "W czwartek przychodzi Ginny, w piątek Hagrid i robota nagle przyspiesza. W sobotę róża wstaje sama, z chrzęstem, jak ktoś po bardzo długiej podróży. Z ocalonych kamieni Neville układa próg. Płaski.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zamień gruz w korzenie dla ściany",
+       "desc": "Niech mur wyrośnie wokół róży",
+       "result": "Kamień po kamieniu puszcza odnogi i wczepia się w ziemię, omijając pędy o szerokość palca. Neville chodzi za Tobą i mówi, gdzie skręca róża. Blok z napisem prosi, żeby go nie zmieniać, więc zostaje. Mur ma teraz napis, korzenie i zdanie na każdy temat.",
+       "need": {
+        "way": [
+         "transmuter"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "greenhouse",
+     "title": "Pierwszy mróz",
+     "text": "Ściany stoją, szyby nie. Miały przyjść w poniedziałek i nie przyszły, a w nocy będzie mróz. Róża ma pierwszy pąk od stu lat. Neville chodzi wokół niej ze świecą i kocem. „Jeśli to teraz przegram”, mówi, „to pani Sprout powie, że nic się nie stało. I to będzie najgorsze”. Wiatr przechodzi przez puste ramy, jakby już tu mieszkał.",
+     "choices": [
+      {
+       "title": "Zostańcie z różą do rana, na zmianę",
+       "desc": "Ogień, koc i gadanie",
+       "result": "O drugiej Neville opowiada róży o babci. O czwartej Ty opowiadasz jej o wszystkim innym. O szóstej na szyldzie jest szron, a na płatkach ani śladu. Neville śpi na siedząco z doniczką na kolanach. Pąk otwiera się przy Tobie.",
+       "next": "end:night",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "rel": {
+         "mira": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Poproś o pomoc całą ławkę",
+       "desc": "Dwadzieścia płaszczy i jedna szarfa",
+       "result": "Płaszcze wiszą w ramach zamiast szyb: zielony, czerwony, granatowy, żółty. Od środka wygląda to jak witraż. „Zostawmy tak”, mówi ktoś i przez cały tydzień nikt nie prosi o zwrot swojego.",
+       "next": "end:coats",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Posadź obok niej coś z różdżki",
+       "desc": "Orchideus: żeby nie marzła sama",
+       "result": "Wokół róży wyrastają przebiśniegi, gęsto, ramię przy ramieniu. Nie grzeją, przyznaje uczciwie Neville, ale róża wyraźnie się prostuje, żeby nie wypaść gorzej. Mróz przechodzi bokiem. Może z uprzejmości.",
+       "next": "end:bouquet",
+       "spell": "orchideus",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "night",
+     "title": "Świat stoi",
+     "text": "Szklarnia numer osiem ma okrągłe okno, płaski próg i drzwi, które się domykają. Neville otwiera ją codziennie rano i za każdym razem czeka sekundę, zanim wejdzie. Mówi, że sprawdza, czy to nadal jego.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "mira": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "coats",
+     "title": "Witraż z płaszczy",
+     "text": "Szyby przyszły w końcu w czterech kolorach, bo Neville zmienił zamówienie. W słoneczne dni każdy, kto wejdzie, jest trochę zielony, trochę czerwony, trochę żółty i trochę niebieski. Nikt nie wie, z którego jest domu.",
+     "effects": {
+      "points": 3,
+      "moral": {
+       "loyalty": 1
+      }
+     }
+    },
+    {
+     "id": "bouquet",
+     "title": "Dla wszystkich",
+     "text": "Nad drzwiami wisi odnaleziony napis z dorobioną pierwszą połową: „SZKLARNIA DLA WSZYSTKICH”. Przebiśniegi, które nie miały prawa się przyjąć, przyjęły się. Kwitną co miesiąc, bez względu na miesiąc.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "mira": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-chess",
+   "title": "Figury, które umieją przegrać",
+   "size": "short",
+   "giver": "ron",
+   "summary": "Ron uczy grać w szachy młodszych, a szachownica dziadka odmawia przegrywania z dziećmi.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Bunt gońca",
+     "text": "Przy stole siedzi Nell Marsh i ma łzy w oczach, ale siedzi. Naprzeciwko niej stoją figury dziadka Rona i komentują. „Ruch godny pożałowania”, oświadcza goniec. Ron jest czerwony. „Przegrywa ósmy raz”, mówi półgłosem. „Prosiłem je, żeby grały słabiej. Powiedziały, że to obraza sztuki”. Skoczek ostentacyjnie ziewa. Nell ustawia pionki po raz dziewiąty.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "chess",
+         "ending": "queen"
+        }
+       },
+       "text": "Królowa dziadka poznaje Cię z daleka i wzdycha, jak wtedy, gdy Ron pierwszy raz dobrze przegrał. Teraz naprzeciwko niej siedzi Nell Marsh i ma łzy w oczach. „Ruch godny pożałowania”, oświadcza goniec. „Przegrywa ósmy raz”, mówi Ron półgłosem. „Prosiłem je, żeby grały słabiej. Powiedziały, że to obraza sztuki”. Nell ustawia pionki po raz dziewiąty."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zagraj przeciw nim w parze z Nell",
+       "desc": "Dwie głowy, jeden król",
+       "result": "Nell myśli długo, a Ty nie podpowiadasz. To najtrudniejsza część. W dwunastym ruchu przesuwa wieżę tam, gdzie nikt by jej nie postawił. „Ciekawe”, mówi goniec i natychmiast udaje, że nic nie mówił.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zapytaj figury, jak przegrywał dziadek",
+       "desc": "Na pewno mają coś do powiedzenia",
+       "result": "„Często”, wyrywa się królowej. Zapada niezręczna cisza. „Przez pierwsze trzy lata”, uściśla król. „Rzucał nami o ścianę. Potem przestał rzucać. Potem przestał przegrywać”. Ron słucha z otwartą buzią. Nikt mu tego nigdy nie opowiedział.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "ron": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Partia dziewiąta",
+     "text": "Dookoła stołu stoi już pół Wielkiej Sali. Nell ma króla, dwa pionki i zaciśnięte zęby. Goniec milczy, co podobno nie zdarzyło mu się od pokoleń. Ron pochyla się do Ciebie. „Przegra za cztery ruchy”, szepcze. „Ona też to widzi. Co ja mam jej powiedzieć?”",
+     "choices": [
+      {
+       "title": "„Nic. Zapytaj ją o ten ruch wieżą”",
+       "desc": "To było coś nowego",
+       "result": "Nell przegrywa za cztery ruchy, podaje rękę królowi i słyszy pytanie. Tłumaczy przez kwadrans, na serwetce. Pod koniec Ron ma zmarszczone czoło. „Czekaj”, mówi. „To przecież działa”. Goniec prosi o kopię serwetki.",
+       "next": "end:rook",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś figury o ukłon",
+       "desc": "Przeciwnik zasłużył",
+       "result": "Król patrzy na królową, królowa na wieże. Potem cała armia, czarna i biała, kłania się, aż stuka o planszę. Nell odkłania się tak nisko, że uderza czołem o stół. To podobno także bardzo dobra tradycja.",
+       "next": "end:bow",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "rook",
+     "title": "Wariant Marsh",
+     "text": "W podręczniku Rona, między dwiema słynnymi obronami, jest wklejona serwetka z podpisem „Wariant Marsh”. Goniec cytuje ją każdemu, kto usiądzie do gry. Zawsze dodaje, że od początku widział w niej talent.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "ron": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "bow",
+     "title": "Dziewięć przegranych",
+     "text": "Nell wygrywa dwudziestą trzecią partię. Szachownica świętuje do północy. Ron uczy teraz sześcioro młodszych i zaczyna zawsze od tego samego: „Mój dziadek rzucał figurami o ścianę. Ścianę możecie wybrać sobie sami”.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "ron": {
+        "respect": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "y4-practice",
+   "title": "Czwartki po kolacji",
+   "size": "medium",
+   "giver": "harry",
+   "summary": "Młodsi poprosili Harry’ego, żeby nauczył ich się bronić. Harry zgodził się i teraz szuka powodu, żeby odmówić.",
+   "start": {
+    "year": 4,
+    "stageMin": 1,
+    "monthFrom": 3
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "court",
+     "title": "Dwudziestu troje",
+     "text": "Harry spodziewał się pięciu osób. Na dziedzińcu stoi dwadzieścia troje, najmniejsze z różdżkami trzymanymi odwrotnie. „Nie mogę tego robić”, mówi Ci na stronie. „Oni patrzą na mnie, jakbym wiedział. A ja za każdym razem po prostu miałem szczęście i kogoś obok”. Ktoś z tyłu podnosi rękę i pyta, czy to prawda, że Harry się nigdy nie boi.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y2-harry",
+         "ending": "silver"
+        }
+       },
+       "text": "Harry przychodzi z tym samym notesem, w którym kiedyś narysował jezioro. „Zapisałem, co wtedy pomogło”, mówi. „Myślałem, że nauczę pięć osób”. Na dziedzińcu stoi dwadzieścia troje, najmniejsze z różdżkami trzymanymi odwrotnie. „Patrzą na mnie, jakbym wiedział”, szepcze. Ktoś z tyłu podnosi rękę i pyta, czy to prawda, że Harry się nigdy nie boi."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Powiedz im właśnie to”",
+       "desc": "Szczęście i ktoś obok",
+       "result": "Harry wraca do nich, przeciera okulary i mówi. Mówi, że boi się zawsze, że zwykle ma mokre dłonie i że ani razu nie był sam. Dwadzieścia troje dzieci oddycha naraz. Ktoś odwraca różdżkę właściwą stroną.",
+       "next": "s2-truth",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "rel": {
+         "harry": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Podziel grupę i weź połowę",
+       "desc": "We dwoje jest o połowę straszniej",
+       "result": "„Ty osłony, ja reszta?”, pyta Harry z ulgą, której nawet nie próbuje ukryć. Najmniejsi idą za Tobą jak kaczki. Po kwadransie kaczki umieją zrobić krok w bok na komendę, wszystkie w tę samą stronę. To już jest jakiś początek.",
+       "next": "s2-pairs",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "rel": {
+         "harry": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-truth",
+     "location": "court",
+     "title": "Pytanie z tyłu",
+     "text": "Następny czwartek. Jest ich trzydzieścioro. Jasper Finch, ten najmniejszy, nie wyjmuje różdżki. „Ja nie chcę umieć walczyć”, mówi głośno i robi się cicho. „Chcę umieć uciekać tak, żeby nikt nie został z tyłu”. Ktoś chichocze. Harry nie. Harry wygląda, jakby ktoś właśnie powiedział na głos coś, o czym on myślał od lat.",
+     "choices": [
+      {
+       "title": "Zróbcie z tego temat na cały miesiąc",
+       "desc": "Jak wyjść razem",
+       "result": "Ćwiczycie wychodzenie: przez drzwi, przez okno, w dymie, z kimś na plecach. Jasper liczy ludzi. Okazuje się, że liczy szybciej niż ktokolwiek inny, także Harry. Ten, który chichotał, zostaje jego zastępcą.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Pokaż im, jak wygląda taka osłona",
+       "desc": "Protego Maxima",
+       "result": "Osłona staje nad dziedzińcem, a pod nią przechodzi trzydzieścioro dzieci, najpierw biegiem, potem spacerem, a potem jeszcze raz dla przyjemności. „To jest walka?”, pyta Jasper. „To jest to, o co się walczy”, odpowiada Harry.",
+       "next": "s3",
+       "spell": "maxima",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Zgłoś się na ostatniego",
+       "desc": "Ktoś musi iść z tyłu. Ćwiczcie z Tobą",
+       "result": "Trzydzieścioro dzieci wychodzi przez zadymione drzwi, a Ty liczysz plecy. Przy trzecim podejściu Jasper zatrzymuje się w progu. „A kto liczy Ciebie?”, pyta. Nie masz odpowiedzi. Od czwartego podejścia ostatnie miejsce jest podwójne.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-pairs",
+     "location": "court",
+     "title": "Dwie różne szkoły",
+     "text": "Po miesiącu Twoja połowa świetnie się osłania i nie umie nic więcej, a połowa Harry’ego trafia we wszystko, także we własne buty. „Moi są lepsi”, mówią jedni. „Nasi szybsi”, odpowiadają drudzy. Na murze ktoś narysował kreskę kredą. Harry patrzy na nią długo. „Znam takie kreski”, mówi. „Zaczyna się od kredy”.",
+     "choices": [
+      {
+       "title": "Zamieńcie się grupami bez uprzedzenia",
+       "desc": "Niech się pouczą od siebie",
+       "result": "Pierwszy kwadrans to katastrofa i sporo śmiechu. Potem dziewczynka od osłon pokazuje chłopcu od trafiania, jak stać, a on jej, gdzie patrzeć. Pod koniec zajęć nikt nie pamięta, kto był czyj.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zmyjcie kreskę wspólnie",
+       "desc": "Jedno wiadro, trzydzieści gąbek",
+       "result": "Woda jest wszędzie, najmniej na murze. Kreska schodzi po kwadransie, a razem z nią sto lat brudu i jeden stary napis o drużynie, której już nie ma. Filch przychodzi sprawdzić, kto hałasuje, i odchodzi bez słowa. Zostawia drugie wiadro.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Zrób z kreski linię do ukłonu",
+       "desc": "Kto chce walczyć, najpierw się przedstawia",
+       "result": "Po obu stronach kredy stają pary. „Imię, dom i jedna rzecz, której się boisz”, ogłaszasz. Ukłon trwa dłużej niż sama walka. Po godzinie wszyscy wiedzą, kto boi się pająków, a kto matki. Harry uśmiecha się do kreski. „To mogła być każda”, mówi.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "court",
+     "title": "Ktoś obok",
+     "text": "Grudzień, zmierzch, śnieg. Ćwiczenia kończy huk: z dachu zjeżdża cała lawina, prosto na bramę, przez którą wychodzi grupa. To nie jest próba. Przez sekundę wszyscy patrzą na Harry’ego. A potem nie patrzą, bo nie ma czasu. „W parach!”, krzyczy Jasper Finch cienkim głosem. „Liczę!” I liczy.",
+     "choices": [
+      {
+       "title": "Trzymaj bramę i zaufaj im",
+       "desc": "Przecież to umieją",
+       "result": "Zapierasz się o skrzydło bramy razem z Harrym. Za plecami słychać kroki, równe, bez krzyku, i cienki głos: „dwadzieścia osiem, dwadzieścia dziewięć, trzydzieści, wszyscy!” Dopiero wtedy odskakujecie. Śnieg zasypuje miejsce, w którym nikogo już nie ma.",
+       "next": "end:trust",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Zatrzymaj śnieg nad ich głowami",
+       "desc": "Protego Maxima na dwa oddechy",
+       "result": "Dwa oddechy, nie więcej. Wystarcza. Śnieg spływa po niczym na boki, a trzydzieścioro dzieci przechodzi środkiem z zadartymi głowami. „Widzieliście?”, pyta ktoś po wszystkim. Harry wyciera okulary. „Widziałem, że nikt się nie zatrzymał”.",
+       "next": "end:shield",
+       "spell": "maxima",
+       "effects": {
+        "points": 2
+       }
+      },
+      {
+       "title": "Biegnij po tych, którzy zamarli",
+       "desc": "Zawsze ktoś zamiera",
+       "result": "Dwoje stoi pośrodku i patrzy w górę. Bierzesz ich za ręce, nie krzyczysz, mówisz: „Teraz idziemy”. Idą. Za bramą jedno z nich nie puszcza Twojej dłoni jeszcze przez godzinę. Ty też nie próbujesz jej zabrać.",
+       "next": "end:hand",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "trust",
+     "title": "Liczę!",
+     "text": "Czwartki mają teraz drugiego prowadzącego. Ma jedenaście lat i cienki głos. Harry stoi z boku i, jak twierdzi, po raz pierwszy nie ma mokrych dłoni. „Było tak, jak mówiliśmy”, przypomina Ci. „Trzeba tylko kogoś obok”.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "harry": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "shield",
+     "title": "Dwa oddechy",
+     "text": "Na murze, w miejscu starej kreski, ktoś wyrył maleńkimi literami: „2 oddechy”. Najmłodsi dotykają tego napisu przed egzaminami. Harry uważa, że to przesąd. Też dotyka, kiedy sądzi, że nikt nie patrzy.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "harry": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "hand",
+     "title": "Teraz idziemy",
+     "text": "W programie czwartków jest nowe ćwiczenie. Jedna osoba zamiera, druga bierze ją za rękę. Harry prosi, żeby każdy spróbował obu ról. „Tę pierwszą też trzeba umieć”, mówi, i nikt się nie śmieje.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1
+      },
+      "rel": {
+       "harry": {
+        "trust": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

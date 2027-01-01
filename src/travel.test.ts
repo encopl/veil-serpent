@@ -6,12 +6,14 @@ import {questBlocked} from './quests';
 import {TEA,TRIPS,type Trip,type TripId} from './trips';
 import {keepsakes,mood,placeShut,teaGuests,travelBlocked,travelOf,tripsAhead,tripsNow} from './travel';
 import saves8 from '../tests/fixtures/saves-0.8.0.json';
-import {grown} from '../tests/questPlayer';
+import {grown,second,third,fourth,fifth,sixth,seventh} from '../tests/questPlayer';
 const all=TRIPS as readonly (Trip&{id:TripId})[];
 /** Uczeń po rozmowie z Lupinem. Miesiąc liczony od września, dzień od poniedziałku. */
 const at=(month:number,day=0,period=0):Player=>{const p=createPlayer({name:'Rowan Ashford',portrait:0,house:'aster',origin:'ordinary',wand:'ash',trait:'mind'});p.stage=1;p.coins=60;p.time=month*WEEK+day*DAY+period;return p};
+/** Ten sam dzień w roku, do którego należy wyjazd. */
+const on=(t:Trip,month:number,day=0)=>t.year?({2:second,3:third,4:fourth,5:fifth,6:sixth,7:seventh}[t.year])(at(0),month*WEEK+day*DAY):at(month,day);
 const free=(p:Player)=>{p.flags.push('permit-home');return p};
-const go=(t:Trip,who=t.who[0])=>act(at(t.month,5),'trip:go:'+t.id+':'+who);
+const go=(t:Trip,who=t.who[0])=>act(on(t,t.month,5),'trip:go:'+t.id+':'+who);
 describe('miejsca poza zamkiem',()=>{
  it('Hogsmeade otwiera się w weekendy od października i wymaga zgody',()=>{
   expect(placeShut(free(at(0,5)),'village')).toMatch(/październiku/);expect(placeShut(at(1,5),'village')).toMatch(/zgody/);expect(placeShut(free(at(1,4)),'village')).toMatch(/soboty/);
@@ -39,15 +41,15 @@ describe('herbata',()=>{
 describe('wyjazdy: treść',()=>{
  it.each(all.map(t=>[t.id,t] as const))('%s: teksty mieszczą się w limitach, a każdy odcinek ma drogę bez wymagań',(_,t)=>{
   const len=(s:string,a:number,b:number)=>{const n=[...s].length;expect(n,s.slice(0,60)).toBeGreaterThanOrEqual(a);expect(n,s.slice(0,60)).toBeLessThanOrEqual(b)};
-  for(const b of t.beats){len(b.title,1,40);len(b.text,150,600);expect(Object.keys(b.asides).sort()).toEqual([...t.who].sort());for(const a of Object.values(b.asides))len(a,20,220);expect(b.choices).toHaveLength(3);expect(new Set(b.choices.map(c=>c.mood)).size).toBe(3);expect(b.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.coins)).toBe(true);for(const c of b.choices){len(c.title,1,45);len(c.desc,1,60);len(c.result,100,350)}}
+  for(const b of t.beats){len(b.title,1,40);len(b.text,150,600);expect(Object.keys(b.asides).sort()).toEqual([...t.who].sort());for(const a of Object.values(b.asides))len(a,20,220);expect([3,4]).toContain(b.choices.length);expect(new Set(b.choices.map(c=>c.mood)).size).toBe(3);expect(b.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.coins)).toBe(true);for(const c of b.choices){len(c.title,1,45);len(c.desc,1,60);len(c.result,100,350)}}
   for(const e of Object.values(t.endings)){len(e.title,1,40);len(e.text,100,350);len(e.keepsake,1,40);len(e.about,1,80)}});
  it('żaden tekst nie zdradza płci gracza',()=>{const s=JSON.stringify([TRIPS,TEA]);expect(s.match(/(?<![\p{L}])(zrobiłeś|zrobiłaś|byłeś|byłaś|jesteś (gotowy|gotowa|sam|sama)|powinieneś|powinnaś)(?![\p{L}])/iu)).toBeNull()});
 });
 describe('wyjazdy: przebieg',()=>{
  it('można wyruszyć od piątku do niedzieli właściwego miesiąca, z Wielkiej Sali',()=>{
-  for(const t of all){expect(tripsNow(at(t.month,3))).not.toContain(t);for(const d of [4,5,6])expect(tripsNow(at(t.month,d))).toContain(t);expect(tripsNow(at(t.month+1,5))).not.toContain(t);expect(tripsAhead(at(0))).toContain(t);const p=move(at(t.month,5),'library');expect(travelBlocked(p,'trip:go:'+t.id+':'+t.who[0])).toMatch(/Wielka Sala/);expect(travelBlocked(at(t.month,5),'trip:go:'+t.id+':dumbledore')).toMatch(/towarzysz/)}});
+  for(const t of all){expect(tripsNow(on(t,t.month,3))).not.toContain(t);for(const d of [4,5,6])expect(tripsNow(on(t,t.month,d))).toContain(t);expect(tripsNow(on(t,t.month+1,5))).not.toContain(t);expect(tripsAhead(on(t,0))).toContain(t);const p=move(on(t,t.month,5),'library');expect(travelBlocked(p,'trip:go:'+t.id+':'+t.who[0])).toMatch(/Wielka Sala/);expect(travelBlocked(on(t,t.month,5),'trip:go:'+t.id+':dumbledore')).toMatch(/towarzysz/)}});
  it('każda z 27 dróg każdego wyjazdu kończy się pamiątką, trwa cztery pory i wraca do zamku',()=>{
-  for(const t of all){const ends=new Set<string>();for(let k=0;k<27;k++){const picks=[k%3,Math.floor(k/3)%3,Math.floor(k/9)];let p=at(t.month,5);const start=p.time;p=grown(p);p.coins=60;p=act(p,'trip:go:'+t.id+':'+t.who[k%t.who.length]);expect(p.travel?.now?.picks).toEqual([]);expect(p.coins).toBe(60-t.cost);
+  for(const t of all){const ends=new Set<string>();for(let k=0;k<27;k++){const picks=[k%3,Math.floor(k/3)%3,Math.floor(k/9)];let p=on(t,t.month,5);const start=p.time;p=grown(p);p.coins=60;p=act(p,'trip:go:'+t.id+':'+t.who[k%t.who.length]);expect(p.travel?.now?.picks).toEqual([]);expect(p.coins).toBe(60-t.cost);
    picks.forEach((n,i)=>{const a='trip:pick:'+i+':'+n;expect(travelBlocked(p,a)).toBeNull();const next=act(p,a);expect(next.time).toBe(p.time+1);expect(act(next,a)).toBe(next);expect(validateSave(JSON.parse(JSON.stringify(next)))).toBe(true);p=next});
    expect(p.travel!.now).toBeUndefined();expect(p.time-start).toBe(4);expect(p.location).toBe('hall');expect([p.hp,p.mana]).toEqual([maxHP(p),maxMana(p)]);const d=travelOf(p).done[t.id]!;expect(d.end).toBe(mood(t,picks));ends.add(d.end);expect(keepsakes(p)[0].keepsake).toBe(t.endings[d.end].keepsake);expect(tripsNow({...p,time:start})).not.toContain(t)}
    expect(ends.size).toBe(3)}});
