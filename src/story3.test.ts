@@ -21,7 +21,7 @@ const TEXT=[...NEW.flatMap(q=>[q.summary,...q.steps.flatMap(s=>[s.text,...(s.var
 const TO_OTHERS=['mówiłeś','chciałeś'];
 const refs=(c:Condition|undefined):string[]=>!c?[]:[...(c.quest?[c.quest.id]:[]),...(c.any??[]).flatMap(refs)];
 describe('1.1 fabuła trzeciego roku: zakres',()=>{
- it('dwa rozdziały, szesnaście questów i cztery wyprawy w różnych miesiącach',()=>{expect(NEW).toHaveLength(18);expect(side).toHaveLength(16);expect(trips).toHaveLength(4);expect(new Set(trips.map(t=>t.month)).size).toBe(4);expect(new Set(side.map(q=>q.start.monthFrom??0)).size).toBeGreaterThanOrEqual(7)});
+ it('dwa rozdziały, siedemnaście questów i cztery wyprawy w różnych miesiącach',()=>{expect(NEW).toHaveLength(19);expect(side).toHaveLength(17);expect(trips).toHaveLength(4);expect(new Set(trips.map(t=>t.month)).size).toBe(4);expect(new Set(side.map(q=>q.start.monthFrom??0)).size).toBeGreaterThanOrEqual(7)});
  it('drugi rok nie widzi żadnego z nich',()=>{const p=second(fresh(),9*WEEK);p.flags.push('knot-done');expect(questsWith(p,'available').filter(q=>q.start.year===3)).toEqual([])});
  it('rozdział V jest pierwszy na liście po każdym zakończeniu rozdziału IV i pamięta je',()=>{const first=FATES.map(f=>{const p=hero(0,f),s=questScene(p,questOf('ch5')!)!;expect(questStatus(p,questOf('ch5')!)).toBe('available');expect(questsHere(move(p,s.location)).offers[0].id).toBe('ch5');return s.id});expect(first).toEqual(['s1','s1','s1-seal','s1-open'])});
  it('rozdział VI otwiera się po każdym zakończeniu rozdziału V, ale nie wcześniej niż w lutym',()=>{const ch6=questOf('ch6')!;for(const e of questOf('ch5')!.endings){const p=hero(5*WEEK);p.quests!.ch5=done(e.id);expect(questStatus(p,ch6)).toBe('available');p.time-=1;expect(questStatus(p,ch6)).not.toBe('available');expect(chapterStep(p)!.next).toMatch(/luty/)}expect(questStatus(hero(5*WEEK),ch6)).not.toBe('available')});
@@ -33,7 +33,7 @@ describe('1.1 fabuła trzeciego roku: zakres',()=>{
 /** Trzy lata przez publiczne akcje. */
 describe('1.1 fabuła mieści się w roku',()=>{
  it.each((Object.keys(HOUSES) as House[]).map((h,i)=>[h,(['learning','explorer'] as Pace[])[i%2]] as const))('dom %s, %s: oba rozdziały, nowe czary i wyprawy',(h,pace)=>{
-  const two=playYear(h,pace,{travel:true},undefined,playYear(h,pace).p).p,p:Player=playYear(h,pace,{travel:true},x=>expect(validateSave(x)).toBe(true),two).p;expect(yearOf(p)).toBe(3);
+  const two={...playYear(h,pace,{travel:true},undefined,playYear(h,pace).p).p,coins:30},p:Player=playYear(h,pace,{travel:true},x=>expect(validateSave(x)).toBe(true),two).p;expect(yearOf(p)).toBe(3);
   expect(questRecord(p,'ch5')?.ending,'V').toBeTruthy();expect(questRecord(p,'ch6')?.ending,'VI').toBeTruthy();expect(chapterStep(p)).toEqual({title:'Rok III · Po Izbie Pożegnań',next:null});
   expect(SPELL_IDS.filter(k=>RULES[k].yearMin===3&&p.spells[k]!==undefined).length).toBeGreaterThanOrEqual(6);expect(trips.filter(t=>(travelOf(p).done as Record<string,unknown>)[t.id]).length).toBeGreaterThanOrEqual(3);
   expect(side.filter(q=>questRecord(p,q.id)?.step===null).length).toBeGreaterThanOrEqual(8)},60_000);

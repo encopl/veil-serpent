@@ -1,6 +1,6 @@
-# Veil of the Serpent · v1.2.0-beta.1
+# Veil of the Serpent · v1.8.0-beta.1
 
-Grywalne sześć oryginalnych rozdziałów nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
+Grywalne dwanaście oryginalnych rozdziałów nieoficjalnego fanowskiego RPG rozgrywającego się w Hogwarcie. Język polski, orientacja pionowa, rozgrywka singleplayer bez serwera. Całe wykonanie gry jest lokalne.
 
 ## Zagraj
 
@@ -22,12 +22,12 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 - 4 kanoniczne domy Hogwartu, 3 pochodzenia, 3 różdżki, 6 atrybutów, 8 wymiarów moralności.
 - 6 specjalizacji wynikających z działań postaci i 30 talentów, dostępnych w każdym domu.
-- 116 questów z rozgałęzieniami i 356 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
+- 167 questów z rozgałęzieniami i 509 zakończeniami oraz postacie kanoniczne w alternatywnym roku szkolnym 1993/94. Zaklęcia, cechy, relacje i wcześniejsze decyzje otwierają osobne sceny.
 - Osobne zaufanie, respekt i strach każdej osoby oraz dziennik ze śledzeniem, kategoriami i filtrami.
 - 24 kanoniczne zaklęcia z wieloetapową nauką (teoria, ćwiczenia, zaliczenie), opanowaniem, kontrami i interakcjami.
 - Miejsca poza zamkiem: Hogsmeade w weekendy, skraj Zakazanego Lasu i brzeg jeziora. Dziewięć wyjazdów w dwóch latach, z wybranym towarzyszem i 27 możliwymi pamiątkami.
 - Alchemia z obserwacją kociołka: 9 składników, 7 receptur, 12 jednorazowych zamówień, 6 rzeczy do noszenia i eliksiry używane w walce oraz w questach.
-- Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami; 12 przeciwników i boss o trzech obliczach. Każde spotkanie fabularne ma wyjścia bez walki.
+- Walka turowa z zapowiedziami, koncentracją, dystansem, unikiem i statusami. 33 przeciwników z ośmioma stylami walki, którzy uczą się nawyków gracza, i dwóch bossów o trzech obliczach. Po walce krótka analiza. Każde spotkanie fabularne ma wyjścia bez walki.
 - Cały rok szkolny: 6 przedmiotów, 30 lekcji, egzaminy z poprawkami, Puchar Domów, 16 wydarzeń, 6 zajęć specjalizacyjnych, 4 wyzwania, turniej pojedynków i misja „Druga pieczęć”.
 - 6 nauczycieli, którzy mogą zostać mentorami, oraz zakazana magia z osobno liczoną wiedzą, śladem i podejrzeniami.
 - 4 rozdziały z rozgałęzieniami, reputacja, szlaban i konsekwencje.
@@ -35,9 +35,13 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 - Drugi rok szkolny: wakacje, 30 nowych lekcji, 9 zaklęć, Patronus, rozdziały III i IV, 20 questów i cztery wyprawy.
 - Trzeci rok szkolny: drugie wakacje, 30 lekcji, 8 zaklęć, rozdziały V i VI, 16 questów, cztery wyprawy i nowa drabinka turnieju.
 - Czwarty rok szkolny: trzecie wakacje, 30 lekcji, 8 zaklęć, rozdziały VII i VIII, 12 questów, cztery wyprawy i finał turnieju z Lupinem.
+- Piąty rok szkolny: czwarte wakacje, 30 lekcji i egzaminy SUM, 8 zaklęć, rozdziały IX i X, 12 questów, cztery wyprawy i finał turnieju z Flitwickiem.
+- Szósty rok szkolny: piąte wakacje, 30 lekcji, 8 zaklęć, rozdziały XI i XII, 12 questów, cztery wyprawy i finał turnieju z Dumbledore’em.
+- Siódmy rok szkolny: szóste wakacje, 30 lekcji i owutemy, 8 zaklęć, rozdziały XIII i XIV, 13 questów i cztery wyprawy.
+- Finał z dziewięcioma zakończeniami, który liczy sojuszników, potęgę i cień z siedmiu lat, walka z Voldemortem oraz kronika złożona z decyzji gracza.
 - PWA działająca offline. Testy silnika oraz automatyczny test mobilny Chromium i WebKit.
 
-`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią i wyjazdami, `npm run sim:year2` symulację drugiego roku, `npm run sim:duels2` walki drugiego roku, `npm run sim:year3` i `npm run sim:duels3` to samo dla trzeciego, `npm run sim:year4` i `npm run sim:duels4` dla czwartego, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-1.2.0-A-D.md](docs/RAPORT-1.2.0-A-D.md), [docs/RAPORT-1.1.0-A-D.md](docs/RAPORT-1.1.0-A-D.md), [docs/RAPORT-1.0.0-A-D.md](docs/RAPORT-1.0.0-A-D.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
+`npm run sim` wypisuje symulacje walki i Pucharu Domów, `npm run sim:year` symulację roku w trzech stylach gry, także z alchemią i wyjazdami, `npm run sim:year2` symulację drugiego roku, `npm run sim:duels2` walki drugiego roku, `npm run sim:year3` i `npm run sim:duels3` to samo dla trzeciego, `npm run sim:year4` i `npm run sim:duels4` dla czwartego, `npm run sim:year5` i `npm run sim:duels5` dla piątego, `npm run sim:ab` eksperyment z nauką, a `npm run audit:quests` zestawienie questów i zaklęć. Raport wydania: [docs/RAPORT-1.3.0.md](docs/RAPORT-1.3.0.md), [docs/RAPORT-1.2.0-A-D.md](docs/RAPORT-1.2.0-A-D.md), [docs/RAPORT-1.1.0-A-D.md](docs/RAPORT-1.1.0-A-D.md), [docs/RAPORT-1.0.0-A-D.md](docs/RAPORT-1.0.0-A-D.md), lista testów na iPhonie: [docs/TEST-IPHONE.md](docs/TEST-IPHONE.md), zlecenie na nowe questy: [docs/HANDOFF-CHATGPT.md](docs/HANDOFF-CHATGPT.md).
 
 ## Architektura
 
@@ -77,6 +81,6 @@ Otwórz adres podany przez Vite. Do publikacji użyj zawartości katalogu **dist
 
 ## Ograniczenia
 
-Gra obejmuje cztery lata nauki. Piąty rok i inne języki wymagają dalszych prac. Portrety nie zmieniają się wraz z wiekiem ani wyposażeniem. Nie przeprowadzono prób na fizycznym Androidzie. Czas płynie wyłącznie w odpowiedzi na czynności gracza.
+Gra obejmuje pięć lat nauki. Szósty rok i inne języki wymagają dalszych prac. Portrety nie zmieniają się wraz z wiekiem ani wyposażeniem. Nie przeprowadzono prób na fizycznym Androidzie. Czas płynie wyłącznie w odpowiedzi na czynności gracza.
 
 Zgodność zapisów: identyfikatory (np. veyr, spark) zachowano z 0.1.0. Zapisy z 0.1.0 można wczytać, a historyczne teksty dziennika są wyświetlane z aktualnym nazewnictwem. Zapisy ze wszystkich wcześniejszych wersji działają bez migracji. Zapis z nowszej wersji nie jest przeznaczony do otwierania w starszych. Nieoficjalny projekt fanowski; nowe historie, NPC i grafika nie kopiują istniejących gier.

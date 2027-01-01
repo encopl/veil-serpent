@@ -1,0 +1,1207 @@
+{
+ "package": 30,
+ "quests": [
+  {
+   "id": "y6-skates",
+   "title": "Rozmiar czterdzieści",
+   "size": "long",
+   "giver": "dorian",
+   "summary": "Lucjusz Malfoy chce nauczyć się jeździć na łyżwach. Nikt nie może się o tym dowiedzieć.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 3,
+    "any": [
+     {
+      "quest": {
+       "id": "ch10",
+       "ending": "name"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch10",
+       "ending": "own"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch10",
+       "ending": "stitch"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "lake",
+     "title": "List z przyciskiem",
+     "text": "Grudzień. Draco pokazuje Ci list od ojca. Papier jest gładki, zdania krótkie. „»Potrzebuję kogoś, kto uczy cierpliwie i nie mówi o tym głośno. Czwartek, siódma rano, jezioro. Rozmiar czterdzieści«”, czyta. „To o łyżwach”, dodaje, jakby tłumaczył z obcego języka. „Mój ojciec chce się nauczyć jeździć na łyżwach. Ciotka zaprosiła wszystkich na lód w styczniu. Wszystkich. Wymieniła go z imienia”.",
+     "choices": [
+      {
+       "title": "„Przyjdę. I nic nie powiem”",
+       "desc": "Tego potrzebuje najbardziej",
+       "result": "Draco składa list na cztery i chowa do rękawa. „Nie śmiej się”, prosi. „Nawet w środku. On to widzi”. Milczy chwilę. „Ja będę musiał patrzeć na czubek drzewa. Mam już wybrane”.",
+       "next": "s2-dawn",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Niech ciotka go nauczy”",
+       "desc": "Kto ma łyżwy, ten zna lód",
+       "result": "„Powiedział, że najpierw chce nie wyglądać śmiesznie”, mówi Draco. „A ona powie, że przecież o to chodzi”. Marszczy nos, zupełnie jak ona. „Dobrze. Zapytam ją tak, żeby nie wiedziała, o kogo pytam”. Oboje wiecie, że będzie wiedziała.",
+       "next": "s2-isle",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-dawn",
+     "location": "lake",
+     "title": "Siódma rano",
+     "text": "Lucjusz Malfoy stoi na brzegu w futrze i w łyżwach, a między nim a lodem jest jakieś pół metra i dwadzieścia pięć lat. „Zacznijmy”, mówi i nie rusza się. „Teoria jest mi znana”. Draco wpatruje się w czubek świerku. Lód skrzypi zachęcająco. „Nie wiem, jak się wchodzi”, przyznaje wreszcie Lucjusz głosem, którego jego syn jeszcze nie słyszał.",
+     "choices": [
+      {
+       "title": "Podaj mu rękę i wejdź tyłem",
+       "desc": "Najpierw Ty",
+       "result": "Trzyma się Twojej rękawiczki tak mocno, że słychać szwy. Robi trzy kroki. Czwarty też, zanim zauważy. „Proszę mówić, co mam robić z kolanami”, żąda. „Uginać”, odpowiadasz. „Malfoyowie nie uginają kolan”, mówi i ugina.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zatrzymaj go, kiedy poleci",
+       "desc": "Arresto Momentum, dyskretnie",
+       "result": "Leci dostojnie jak szafa. Na szerokość dłoni od lodu staje w powietrzu i ma czas, żeby poprawić mankiet. „To było zamierzone”, stwierdza, wisząc. Świerk Dracona drży podejrzanie, choć nie ma wiatru.",
+       "next": "s3",
+       "spell": "arresto",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Stań na lodzie pierwszy raz tak jak on",
+       "desc": "Bez rady, za to z tym samym strachem",
+       "result": "Schodzisz na lód obok niego i nie udajesz, że to nic. Kolana drżą Wam w tym samym rytmie. „To nie jest metoda”, mówi Lucjusz. „Nie”, przyznajesz. „Ale nie w pojedynkę”. Rozważa to przez całe pół metra. Potem łapie Cię za rękaw i żadne z Was nie pada.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-isle",
+     "location": "lake",
+     "title": "Lekcja przez pośrednika",
+     "text": "„Dla znajomego?”, upewnia się ciotka i ma w oczach światełka. „Dorosły? Sztywny? Mówi, że zna teorię?” Siedzicie na progu domku na wysepce, a pod Wami lód jest gładki jak szkło. „To powiedz temu znajomemu, że ja też wywracałam się trzy zimy. Trzymał mnie wtedy za szalik i udawał, że to przypadek”. Odwraca się do pieca. „Zawsze miał za duże łyżwy. Pożyczał od ojca”.",
+     "choices": [
+      {
+       "title": "Zapisz wszystko, co mówi",
+       "desc": "Instrukcja od siostry, bez podpisu",
+       "result": "„»Punkt pierwszy: przewrócić się specjalnie, żeby mieć to za sobą«”, czyta Draco. „»Punkt drugi: nie patrzeć na nogi, one wiedzą«”. Punktów jest dziewięć. Przy ostatnim atrament się rozlał: „»Punkt dziewiąty: przyjechać«”.",
+       "next": "s3",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "„On o tym pamięta. O szaliku”",
+       "desc": "Niech wie, że nie tylko ona",
+       "result": "Ciotka stawia czajnik na zimnej płycie i nie zauważa tego. „Tak?”, mówi. „To dobrze. Myślałam, że to sobie dopisałam, żeby było milej”. Czajnik nie gwiżdże i nikt go nie pogania.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "lake",
+     "title": "Ktoś na brzegu",
+     "monthFrom": 4,
+     "text": "Styczeń, trzecia lekcja. Lucjusz przejeżdża dziesięć metrów, dwanaście, i na jego twarzy pojawia się coś, co u kogoś innego byłoby uśmiechem. Wtedy na brzegu ktoś się śmieje. To trzech drugoroczniaków z sankami. Jeszcze nie wiedzą, na kogo patrzą. Lucjusz sztywnieje, ręka idzie mu do laski, której nie ma, i wszystko, co udało mu się odmrozić, zaczyna zamarzać z powrotem.",
+     "choices": [
+      {
+       "title": "Przewróć się. Głośno",
+       "desc": "Niech śmieją się z czegoś innego",
+       "result": "Robisz to z rozmachem, z rękami i z okrzykiem. Dwie sekundy później na lodzie leży Draco, zupełnie dobrowolnie. Drugoroczniacy biją brawo. Lucjusz patrzy na Was z góry. „Punkt pierwszy”, mówi powoli, sam do siebie.",
+       "next": "s4-fall",
+       "effects": {
+        "moral": {
+         "sacrifice": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zaproś ich na lód",
+       "desc": "Pokaż im trudność, nie człowieka",
+       "result": "„Dwanaście metrów”, mówisz. „Kto z Was przejedzie trzynaście?” Zapada zawodowa cisza. Dwoje przewraca się od razu, trzecia dojeżdża do ośmiu. Patrzą na wysokiego pana w futrze z zupełnie nowym szacunkiem. „Jak pan to robi z tymi kolanami?”, pyta najmniejsza.",
+       "next": "s4-crowd",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-fall",
+     "location": "lake",
+     "title": "Troje na lodzie",
+     "text": "Lód jest zimny w kark i widać z niego całe niebo. Lucjusz stoi nad Wami, bardzo wysoki, i coś w sobie waży. Potem, z godnością kogoś, kto podpisuje traktat, siada. Potem się kładzie. Futro rozkłada się wokół niego jak kałuża. „Ostatni raz leżałem na tym jeziorze, mając czternaście lat”, mówi do chmur. „Ona trzymała mnie za szalik. Mówiłem wszystkim, że ja ją”.",
+     "choices": [
+      {
+       "title": "„Proszę jej to powiedzieć”",
+       "desc": "Do lodu mówi się łatwo",
+       "result": "„Tak”, mówi Lucjusz. Zwyczajnie, bez „być może” i bez „rozważę”. Draco odwraca głowę i patrzy na profil ojca, który ma teraz śnieg na nosie. Nikt go nie strzepuje. Ani śniegu, ani tej chwili.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-y6-skates-fell"
+        ],
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Leżcie jeszcze i nic nie mówcie",
+       "desc": "Czasem to cała lekcja",
+       "result": "Mija kwadrans. Na brzegu ktoś zostawia sanki i odchodzi na palcach. Kiedy wreszcie wstajecie, w śniegu na lodzie zostają trzy odciśnięte postacie, dwie z rozłożonymi rękami i jedna na baczność. Do wieczora ktoś dorysowuje jej skrzydła.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-y6-skates-fell"
+        ],
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-crowd",
+     "location": "lake",
+     "title": "Szkoła jazdy",
+     "text": "Do dwunastej na lodzie jest czternaścioro pierwszo- i drugorocznych, a Lucjusz Malfoy, którego nikt o to nie prosił, tłumaczy najmniejszej, jak się trzyma równowagę. „Nie patrz na nogi. One wiedzą”, mówi i sam słyszy, czyje to słowa. Milknie. Dziewczynka ciągnie go za rękaw: „A pana kto uczył?”. Draco przestaje oddychać.",
+     "choices": [
+      {
+       "title": "Nie pomagaj mu odpowiedzieć",
+       "desc": "To jego zdanie",
+       "result": "„Siostra”, mówi Lucjusz. Słowo jest nieużywane i trochę skrzypi. „Mam siostrę. Jeździ o wiele lepiej”. „To dlaczego nie przyjdzie?”, pyta dziewczynka. „W sobotę”, odpowiada Lucjusz Malfoy. „W sobotę to ja idę do niej”.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Postaw na brzegu namiot z herbatą",
+       "desc": "Erecto. Niech nikt nie musi iść",
+       "result": "Namiot łapie wiatr i siada w śniegu jak kwoka. W środku jest ciepło i ciasno, a najmniejsza zasypia, oparta o bardzo drogie futro. Lucjusz przez dwadzieścia minut nie rusza ręką. „Proszę mówić ciszej”, upomina własnego syna.",
+       "next": "s5",
+       "spell": "erecto",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "lake",
+     "title": "Sobota",
+     "monthFrom": 4,
+     "text": "Lampa na wysepce pali się w środku dnia, na wszelki wypadek. Wokół domku jeżdżą wszyscy: Narcyza prosto jak struna, Zgredek na jednej łyżwie, Hana tyłem. Lucjusz stoi na skraju lodu. Dziesięć metrów dalej stoi jego siostra w trzech swetrach i nie podjeżdża. Czeka. Draco patrzy na Ciebie. Świerków tu nie ma, więc nie ma na co odwrócić wzroku.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-y6-skates-fell"
+        ]
+       },
+       "text": "W sobotę na lodzie wokół wysepki jeżdżą wszyscy: Narcyza prosto jak struna, Zgredek na jednej łyżwie, Hana tyłem. Lampa w domku pali się w środku dnia, na wszelki wypadek. Lucjusz stoi na skraju lodu i wygląda dokładnie tak jak wtedy, kiedy leżał na nim i mówił do chmur. Dziesięć metrów dalej czeka jego siostra. „Dwanaście metrów już umie”, szepcze Draco. „Tu jest dziesięć. Dlaczego nie jedzie?”"
+      }
+     ],
+     "choices": [
+      {
+       "title": "Rozwiń między nimi szalik",
+       "desc": "Jeden koniec jemu, drugi jej",
+       "result": "Szalik jest Dracona, długi i zielony. Lucjusz bierze koniec, jakby to był dokument. Siostra bierze drugi i ciągnie. Nie mocno. Jedzie dziesięć metrów, potem jedenaście, bo nie umie hamować, i wpada na nią. Nikt nie patrzy na drzewa.",
+       "next": "end:scarf",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Punkt dziewiąty: przyjechać”",
+       "desc": "Zdanie, które czeka od dawna",
+       "result": "Lucjusz słyszy to i rusza, zanim zdąży znaleźć powód, żeby tego nie robić. Kolana ugięte, wzrok wysoko. W połowie drogi traci rytm, a siostra nie wyciąga rąk, tylko mówi: „One wiedzą”. I rzeczywiście wiedzą.",
+       "next": "end:nine",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zostań z Draconem na brzegu",
+       "desc": "Reszta należy do nich",
+       "result": "„Dziękuję”, mówi Draco. „Za co?” „Że nie poszliśmy tam z nim”. Stoicie ramię w ramię i patrzycie, jak dwoje dorosłych ludzi robi najbrzydsze kółko w historii jeziora. Potem drugie. Drugie jest odrobinę ładniejsze.",
+       "next": "end:shore",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "scarf",
+     "title": "Dwa końce szalika",
+     "text": "Szalik rozciągnął się o pół metra i już się nie skurczy. Draco nosi go owiniętego trzy razy. Zapytany mówi, że to moda. W środy o siódmej ktoś w futrze ćwiczy na jeziorze hamowanie.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "dorian": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "nine",
+     "title": "Punkt dziesiąty",
+     "text": "Na instrukcji, pod rozlanym atramentem, ktoś dopisał obcym, urzędowym pismem punkt dziesiąty: „Zostać na obiad”. Kartka wisi na wysepce obok lampy. Obok niej wiszą cztery pary łyżew, każda w innym rozmiarze.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "dorian": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "shore",
+     "title": "Najbrzydsze kółko",
+     "text": "Ślad dwóch kółek trzymał się na lodzie do odwilży, bo nikt nie chciał po nim jeździć. Draco pokazywał go znajomym jak obraz. „To mój ojciec”, mówił. „To górne. To krzywe”.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "dorian": {
+        "trust": 2
+       }
+      }
+     }
+    }
+   ],
+   "notes": "q-y6-skates-fell: Lucjusz przewrócił się przy świadkach i nikt się nie śmiał."
+  },
+  {
+   "id": "y6-office",
+   "title": "Czwartki bez Lupina",
+   "size": "medium",
+   "giver": "rook",
+   "summary": "Lupin wyjeżdża na miesiąc i zostawia klucze. Czwartkowa grupa ma dwudziestu uczniów i żadnego nauczyciela.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 1
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "classroom",
+     "title": "Pęk kluczy",
+     "text": "Październik. „Miesiąc”, mówi Lupin i zapina walizkę, która i tak się otwiera. „Mam uczyć w szkole, której dach naprawiono w zeszłym roku pierwszy raz od wojny. Tutaj w czwartki przychodzi dwadzieścioro ludzi, którzy boją się różnych rzeczy”. Kładzie na biurku pęk kluczy. „Nie szukam zastępcy. Szukam kogoś, kto otworzy drzwi, zapali światło i nie będzie udawał, że nie boi się niczego”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y4-keys",
+         "ending": "told"
+        }
+       },
+       "text": "Październik. „Miesiąc”, mówi Lupin i zapina walizkę, która i tak się otwiera. „W czwartki przychodzi tu dwadzieścioro ludzi, którzy boją się różnych rzeczy”. Zdejmuje z kółka pęk kluczy. Między kluczem do czekolady a kluczem do gabinetu wisi mały, wytarty, dobrze Ci znany. „Ten oddaję osobno”, mówi. „Od dwóch lat wiem, że nie zejdziesz tam bez słowa. Resztę zostawiam z tego samego powodu”."
+      },
+      {
+       "when": {
+        "any": [
+         {
+          "quest": {
+           "id": "y4-keys",
+           "ending": "denied"
+          }
+         },
+         {
+          "quest": {
+           "id": "y4-keys",
+           "ending": "half"
+          }
+         }
+        ]
+       },
+       "text": "Październik. „Miesiąc”, mówi Lupin i zapina walizkę, która i tak się otwiera. „W czwartki przychodzi tu dwadzieścioro ludzi, którzy boją się różnych rzeczy”. Kładzie na biurku pęk kluczy i przytrzymuje go dłonią. „Klucz do krypty zostawiłem u Minerwy. Rozumiesz, dlaczego”. To nie jest pytanie. Potem zabiera dłoń. „Światło trzeba zapalać z lewej strony. I proszę nie udawać, że niczego się nie boisz”."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "y5-career",
+         "ending": "teach"
+        }
+       },
+       "text": "Październik. „W zeszłym roku na pytanie, kim chcesz być, Harry usłyszał od Ciebie coś o uczeniu”, mówi Lupin i zapina walizkę, która i tak się otwiera. „Zapamiętałem”. Kładzie na biurku pęk kluczy. „Nie ma mnie przez miesiąc. W czwartki przychodzi dwadzieścioro ludzi, którzy boją się różnych rzeczy. Trzeba otworzyć drzwi, zapalić światło i nie udawać, że się nie boisz niczego”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Zrobimy to we dwoje z Neville’em”",
+       "desc": "Nikt nie musi umieć wszystkiego",
+       "result": "Neville słyszy o tym przy obiedzie i odkłada widelec. „Ja?”, pyta. „Uczyć?” Po namyśle bierze widelec z powrotem. „Dobrze. Ja będę wiedział, kiedy ktoś chce wyjść”, mówi. „Zawsze to wiem. Sam zawsze chciałem”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Jeden klucz jest do czekolady, prawda?”",
+       "desc": "Najważniejsze pytanie",
+       "result": "„Najmniejszy”, przyznaje Lupin i wygląda na spokojniejszego. „Kto o to pyta, ten da sobie radę. Dawkowanie: jedna kostka na jeden wstyd. Przy bardzo dużym wstydzie dwie”. Walizka się otwiera. Pomagasz mu na niej usiąść.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "classroom",
+     "title": "Dwadzieścia krzeseł, jedno puste",
+     "text": "Pierwszy czwartek. Przychodzi dziewiętnaście osób i wszystkie patrzą na drzwi, w których powinien stać Lupin. Stoisz w nich Ty. „To dziś bez lekcji?”, pyta ktoś z nadzieją, a ktoś inny z rozczarowaniem. Dwudziesta osoba stoi na korytarzu. To Tobiasz Reed. Trzyma się framugi i ani nie wchodzi, ani nie odchodzi. Światło trzeba jeszcze zapalić.",
+     "choices": [
+      {
+       "title": "Zacznij od swojego strachu",
+       "desc": "Powiedz, czego boisz się dzisiaj",
+       "result": "„Boję się, że zabraknie mi pomysłów o wpół do piątej”, mówisz. Ktoś parska. Ktoś mówi: „To ja mam jeden na zapas”. W kwadrans na tablicy jest dwadzieścia różnych strachów, a pod spodem dopisek: „i pająki, wszyscy”.",
+       "next": "s3-inside",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Wyjdź na korytarz do Tobiasza",
+       "desc": "Reszta poradzi sobie przez chwilę",
+       "result": "Za plecami słychać, jak ktoś zapala światło bez Ciebie. „Nie boję się niczego w środku”, wyjaśnia Tobiasz framudze. „Boję się wchodzenia. Jak wszyscy patrzą”. Kiwasz głową. To jest bardzo rozsądny strach i każdy, kto siedzi w sali, kiedyś go miał.",
+       "next": "s3-door",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Pokaż im, jak się przegrywa",
+       "desc": "Niech ktoś z sali Cię rozbroi",
+       "result": "Zgłasza się najmniejsza osoba z ostatniej ławki. Twoja różdżka leci pod szafę, a Ty kłaniasz się nisko i mówisz: „Dziękuję. Jeszcze raz”. Dziewiętnaście osób przestaje patrzeć na drzwi. Dwudziesta robi pół kroku za próg, żeby widzieć lepiej.",
+       "need": {
+        "way": [
+         "duelist"
+        ]
+       },
+       "next": "s3-inside",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-inside",
+     "location": "classroom",
+     "title": "Szafa puka",
+     "text": "W trzeci czwartek szafa z boginem puka. Lupin mówił: nie otwierać beze mnie. Szafa nie wie, co mówił Lupin. Drzwi odskakują i na środku sali staje coś, co zmienia się co sekundę, bo nie wie, na kogo patrzeć: pająk, sowa z listem, puste krzesło, klasówka. Dwadzieścia osób cofa się o krok. Różdżki masz dwie: swoją i Neville’a.",
+     "choices": [
+      {
+       "title": "Stań przed nim i roześmiej się na głos",
+       "desc": "Riddikulus i dwadzieścia świadków",
+       "result": "Klasówka dostaje nóżek i kokardkę, a na górze ma napisane: „Twoja mama jest z Ciebie dumna”. Śmieje się dwadzieścia osób naraz i bogin wsiada z powrotem do szafy z wyraźną urazą. Szafę dosuwacie potem biurkiem.",
+       "fight": {
+        "enemy": "boggart",
+        "win": "end:laugh",
+        "lose": "s4-chairs"
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Niech każdy powie, co by go rozśmieszyło",
+       "desc": "Cała klasa, po kolei",
+       "result": "Pająk dostaje wrotki, sowa peruczkę, puste krzesło kota. „Teraz ja!”, wołają. „Teraz ja!” Bogin prosi chyba o przerwę. Zamykacie go delikatnie i ktoś wsuwa mu pod drzwi kostkę czekolady. Za duży wstyd.",
+       "next": "end:turns",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3-door",
+     "location": "classroom",
+     "title": "Wchodzenie, lekcja pierwsza",
+     "text": "Drzwi do sali są zwyczajne, dębowe. „To po co je tak trzymamy zamknięte?”, pyta Tobiasz. Dobre pytanie. W drugi czwartek zdejmujecie je z zawiasów i cała grupa ćwiczy wchodzenie: szybko, wolno, tyłem, we dwoje, z tacą. Neville wchodzi jedenaście razy, za każdym razem inaczej. W trzeci czwartek Tobiasz staje w progu, w którym nie ma już nic do otwierania, i zaczyna liczyć pod nosem.",
+     "choices": [
+      {
+       "title": "Policz razem z nim",
+       "desc": "I nie patrz, co robi",
+       "result": "Przy siedmiu jest już przy oknie. „A”, mówi zdziwiony. „To dalej jest podłoga”. Nikt nie klaszcze, bo umówiliście się, że nie będziecie. Dopiero na schodach słychać, jak dziewiętnaście osób wrzeszczy z radości w szaliki.",
+       "next": "end:turns",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zostaw próg jemu i zacznij zajęcia",
+       "desc": "Wejdzie albo posłucha stamtąd",
+       "result": "Uczysz głośniej niż zwykle, żeby było słychać za progiem. Tobiasz słucha na stojąco i notuje. W ostatni czwartek przynosi własne krzesło, stawia je dokładnie w drzwiach, jedną nogą tu, a jedną tam, i siada. „Tak jest dobrze”, oznajmia.",
+       "next": "end:door",
+       "effects": {
+        "moral": {
+         "law": 1,
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4-chairs",
+     "location": "classroom",
+     "title": "Coś w kształcie Ciebie",
+     "text": "Bogin znalazł wreszcie, na kogo patrzeć, i stoi teraz przed Tobą. Nie jest straszny. Ma Twoją twarz i mówi do pustej sali: „Nikt nie przyszedł”. Różdżka leży pod ławką. Za plecami słychać szuranie. To krzesła. Dwadzieścia krzeseł, jedno po drugim, przysuwa się bliżej, aż czujesz na karku czyjś oddech i zapach czekolady.",
+     "choices": [
+      {
+       "title": "Obejrzyj się",
+       "desc": "Sprawdź, czy ma rację",
+       "result": "Nie ma racji. Siedzą wszyscy, najbliżej Tobiasz, który wszedł, kiedy nikt nie patrzył. „Jesteśmy”, mówi do bogina z naganą. Bogin rozgląda się po sali, próbuje jeszcze być Tobą i wychodzi mu tylko Twój nos. Wtedy ktoś się śmieje.",
+       "next": "end:laugh",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Podaj Neville’owi rękę bez patrzenia",
+       "desc": "Stanie tam, gdzie zawsze",
+       "result": "Dłoń jest już w połowie drogi. „Dwa oddechy”, mówi Neville i cała grupa oddycha: raz, dwa. Bogin próbuje oddychać razem z Wami i gubi rytm. Do szafy wraca pokornie i sam zamyka za sobą drzwi.",
+       "next": "end:turns",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "laugh",
+     "title": "Klasówka z kokardką",
+     "text": "Lupin wraca po miesiącu, z nowymi łatami na walizce, i znajduje pod drzwiami szafy trzy kostki czekolady. „Dokarmiacie go”, stwierdza. Szafa mruczy. W czwartki siada odtąd w drugim rzędzie. Czasem podnosi rękę.",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "rook": 2
+      }
+     }
+    },
+    {
+     "id": "turns",
+     "title": "Jedenaście sposobów wchodzenia",
+     "text": "Na ścianie wisi lista, kto co ćwiczy, i żadne nazwisko nie jest na górze. Lupin czyta ją dwa razy i dopisuje siebie, na samym dole: „R.L., odpoczywanie”. Prosi, żeby ktoś go z tego przepytał za tydzień.",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "rook": 2
+      }
+     }
+    },
+    {
+     "id": "door",
+     "title": "Krzesło w progu",
+     "text": "Drzwi nie wróciły na zawiasy. Krzesło Tobiasza stoi w progu i ma już dwa sąsiednie: komuś jeszcze tak jest wygodniej. Lupin musi teraz wchodzić bokiem. Twierdzi, że to najlepsza zmiana w tej sali od lat.",
+     "effects": {
+      "points": 2,
+      "mentor": {
+       "rook": 1
+      },
+      "moral": {
+       "compassion": 1
+      }
+     }
+    }
+   ],
+   "notes": "Kurs Neville’a z czwartego roku i samoloty Harry’ego wracają w wariantach."
+  },
+  {
+   "id": "y6-splinch",
+   "title": "Brew została w domu",
+   "size": "short",
+   "giver": "ron",
+   "summary": "Kurs aportacji trwa trzeci tydzień. Ron wylądował idealnie, ale nie cały.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 4
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Trzy razy C",
+     "text": "Styczeń. Cel, wola, namysł, a potem obręcz na podłodze Wielkiej Sali. Ron znika z trzaskiem i pojawia się trzy metry dalej, w samym środku obręczy, z rękami w górze. Sala bije brawo. Potem przestaje. „No co?”, pyta Ron. „Co? Mam coś na twarzy?” Hermiona zakrywa usta. Problem polega na tym, że nie ma. Lewa brew została przy ścianie i unosi się tam, zdziwiona.",
+     "choices": [
+      {
+       "title": "Powiedz mu prosto, czego brakuje",
+       "desc": "Lepiej od Ciebie niż od lustra",
+       "result": "„BREW?”, powtarza Ron. Dotyka czoła. „Mama ma dziś przyjechać na podwieczorek. Dziś!” Brew przy ścianie unosi się jeszcze wyżej. „Ona pierwsze, co robi, to patrzy mi w twarz”, dodaje Ron głosem człowieka, który liczy minuty.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Złap brew, zanim ucieknie",
+       "desc": "Ma do tego wyraźną ochotę",
+       "result": "Goni się ją we troje wokół stołów. Jest szybka, a kiedy ma dość, marszczy się. Łapiesz ją w cukierniczkę. Przez szkło patrzy na Rona z lekkim niedowierzaniem, dokładnie tak jak on zwykle na wypracowania.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "hall",
+     "title": "Podwieczorek za godzinę",
+     "text": "Brew siedzi w cukierniczce, Ron pod stołem. „Mogę mówić, że to nowa moda”, proponuje. „Mogę cały czas być zdziwiony na jedną stronę”. Instruktor zapewnia, że wszystko da się przyczepić, jeżeli właściciel się uspokoi, bo brew nie wróci do kogoś, kto krzyczy. Zegar pokazuje za kwadrans czwartą. Ron oddycha jak kowal.",
+     "choices": [
+      {
+       "title": "Ocuć go z paniki, a potem dopiero brew",
+       "desc": "Rennervate, lekko",
+       "result": "Ron mruga, jakby ktoś otworzył okno. „O”, mówi. „Przecież to tylko brew”. Brew słyszy to przez szkło, wzdycha i wraca na miejsce sama, trochę wyżej niż dawniej. Dzięki temu Ron wygląda odtąd na kogoś, kto właśnie wpadł na dobry pomysł.",
+       "next": "end:calm",
+       "spell": "rennervate",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Zagrajcie w szachy, aż mu przejdzie",
+       "desc": "Przy szachach nigdy nie krzyczy",
+       "result": "W siódmym ruchu Ron pochyla się nad szachownicą i zapomina o wszystkim. Brew podpełza po obrusie, chwilę ogląda pozycję i siada na swoim miejscu, zmarszczona. „Skoczek”, mówi Ron. I ma rację. Mają ją oboje.",
+       "next": "end:calm",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Przyjmijcie panią Weasley tak, jak jest",
+       "desc": "Bez brwi, z ciastem",
+       "result": "Pani Weasley patrzy synowi w twarz przez całe trzy sekundy. „Bill zostawił kiedyś ucho”, mówi i kroi ciasto. „Szukaliśmy go do Wielkanocy”. Ron śmieje się tak, że brew wyskakuje z cukierniczki i nie zdąża wybrać miejsca. Ma ją teraz odrobinę na skos.",
+       "next": "end:mum",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      },
+      {
+       "title": "Weź rozmowę z mamą na siebie",
+       "desc": "Ron i brew dostaną dodatkowy kwadrans",
+       "result": "Pani Weasley wchodzi, a Ty zaczynasz od pogody, przechodzisz do ciasta i słyszysz własny głos opowiadający o rozmnażaniu puffków. Słucha uprzejmie. „Kochanie”, przerywa w końcu, „czego mu brakuje tym razem? Bo jak ucha, to mam wprawę”.",
+       "need": {
+        "way": [
+         "defender"
+        ]
+       },
+       "next": "end:mum",
+       "effects": {
+        "moral": {
+         "sacrifice": 1,
+         "honesty": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "calm",
+     "title": "Dobry pomysł",
+     "text": "Egzamin z aportacji Ron zdaje w kwietniu, cały. W Hogsmeade na trawniku stoi tabliczka: „Tu wylądował R. Weasley, komplet”. Postawił ją Fred. Ron udaje, że się złości, ale przechodzi tamtędy codziennie.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "ron": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "mum",
+     "title": "Ucho Billa",
+     "text": "Na domowym zegarze przez całe popołudnie pokazywało „w domu”, chociaż Ron był w zamku. Pani Weasley zabrała do Nory cukierniczkę. Stoi na półce obok słoika, w którym do dziś, podobno, jest coś po Billu.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "ron": {
+        "trust": 3
+       }
+      }
+     }
+    }
+   ],
+   "notes": "Krótka sprawa o egzaminie, który można powtórzyć."
+  },
+  {
+   "id": "y6-banned",
+   "title": "Dział ksiąg zdjętych",
+   "size": "short",
+   "giver": "hermione",
+   "summary": "Hermiona znalazła w spisie ksiąg zakazanych własne wypracowanie.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 5
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "library",
+     "title": "Pozycja 4418",
+     "text": "Luty. „Pozycja cztery tysiące czterysta osiemnaście”, czyta Hermiona i ręka jej drży. „»H. Granger, ‘Dlaczego skrzaty nie mają nazwisk’, klasa druga. Zdjęte. Powód: pytanie«”. Kładzie spis na stole. „Dostałam za to W. A potem ktoś je zabrał, żeby nikt nie przeczytał. Ja nie jestem niebezpieczna! Jestem najmniej niebezpieczną osobą w tym budynku!” Zapada krótka, uprzejma cisza.",
+     "choices": [
+      {
+       "title": "„To najładniejsza pochwała na świecie”",
+       "desc": "„Powód: pytanie”",
+       "result": "Hermiona czyta jeszcze raz. „»Powód: pytanie«”, powtarza zupełnie innym tonem. Prostuje się. „Czyli zadziałało”. Przewraca stronę i zaczyna szukać, kto jeszcze zadał takie, którego ktoś się przestraszył.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1,
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "Sprawdź, co jest napisane pod spodem",
+       "desc": "Aparecium na rubryce „kto”",
+       "result": "W rubryce „kto zdjął” wychodzi blade nazwisko: „Pince, I.”, a obok, jeszcze bledsze: „żeby nie spalono”. Hermiona siada. „Ona to schowała”, mówi. „Ktoś kazał spalić, a ona wpisała do działu zakazanego. Tam nikt nie zagląda. Tam jest bezpiecznie”.",
+       "next": "s2",
+       "spell": "aparecium",
+       "effects": {
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Półka, której nikt nie odkurza",
+     "text": "Za kratą, na najniższej półce, stoi sto siedem cienkich zeszytów. Wszystkie dziecięcym pismem, wszystkie z tą samą pieczątką. „Dlaczego dom Hufflepuff nie ma własnej wieży?” „Czy duch może zmienić zdanie?” „Kto sprząta po bitwach?” Pani Pince staje w przejściu z lampą. „Tych książek nie wypożyczamy”, mówi. Nie odchodzi jednak. „Czterdzieści lat na nie nikt nie pytał”, dodaje ciszej.",
+     "choices": [
+      {
+       "title": "„To pytamy teraz. O wszystkie”",
+       "desc": "Sto siedem pytań, jedna wystawa",
+       "result": "Zeszyty stoją przez marzec w gablocie przy wejściu, otwarte. Pod każdym leży pusta kartka na odpowiedź. Pani Pince pilnuje ich osobiście. Binns przychodzi sprawdzić, czy duch może zmienić zdanie, i zostaje trzy godziny.",
+       "next": "end:shelf",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      },
+      {
+       "title": "Podziękujcie i zostawcie wszystko, jak jest",
+       "desc": "Sejf działa, póki nikt o nim nie wie",
+       "result": "„Dziękuję, że nie pozwoliła mi pani spłonąć”, mówi Hermiona. Pani Pince przestawia lampę z ręki do ręki. „Miałaś ładny charakter pisma”, odpowiada szorstko. „Szkoda by było”. Zamyka kratę i nie przekręca klucza.",
+       "next": "end:safe",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      },
+      {
+       "title": "Dopiszcie do półki po jednym nowym pytaniu",
+       "desc": "Niech sto siedem nie będzie końcem",
+       "result": "Hermiona pisze dwadzieścia minut, Ty jedno zdanie. Pani Pince przybija pieczątkę. „Zdjęte”, mówi z powagą. „Powód: pytanie”. Do końca tygodnia w kolejce do pieczątki stoi cała druga klasa, bardzo dumna.",
+       "next": "end:shelf",
+       "effects": {
+        "moral": {
+         "ambition": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Sprawdź, kto przybijał pieczątki",
+       "desc": "Sto siedem razy ten sam zawijas",
+       "result": "Zawijas powtarza się w karcie bibliotecznej, w rubryce „Podpis pracownika”. Pani Pince nie zaprzecza. „Kazano mi je wyrzucić”, mówi. „Wpisałam do zakazanych. Zakazanych nie wolno wyrzucać”. Hermiona patrzy na nią, jakby zobaczyła nowy gatunek smoka.",
+       "need": {
+        "way": [
+         "scholar"
+        ]
+       },
+       "next": "end:safe",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "shelf",
+     "title": "Powód: pytanie",
+     "text": "Pieczątka „Powód: pytanie” jest teraz najbardziej pożądaną nagrodą w szkole. Snape przybił ją raz, na wypracowaniu Neville’a, i przez tydzień twierdził, że to pomyłka. Na sto siedem pytań przyszło już dziewięćdziesiąt odpowiedzi.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "hermione": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "safe",
+     "title": "Klucz, który się nie przekręca",
+     "text": "Hermiona ma teraz własny stolik za kratą. Zanosi tam pani Pince herbatę w czwartki, w termosie, bo naczyń nie wolno. O zeszytach nie mówi nikomu oprócz Ciebie. Czasem kładzie na półce sto ósmy.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "hermione": {
+        "trust": 3
+       }
+      }
+     }
+    }
+   ],
+   "notes": "Krótka sprawa o tym, kto i dlaczego kiedyś zakazał pytania."
+  },
+  {
+   "id": "y6-waltz",
+   "title": "Trzy czwarte",
+   "size": "short",
+   "giver": "nick",
+   "summary": "Prawie Bezgłowy Nick dostał zaproszenie na bal i nie umie tańczyć walca. Głowa mu spada na „trzy”.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "dungeon",
+     "title": "Raz, dwa, chlup",
+     "text": "Listopad. W lochach gra gramofon, a Nick przepływa po posadzce z rękami uniesionymi w powietrzu. „Raz, dwa”, liczy. Na „trzy” głowa kłania mu się na bok i wisi na ostatnim skrawku. „I tak za każdym razem”, skarży się do góry nogami. „W sobotę bal na zamku w Skerry. Zaprosiła mnie dama, która zmarła w pantofelkach. Proszę, niech mi ktoś policzy. Własnego »trzy« nie słyszę, bo mam wtedy ucho na ramieniu”.",
+     "choices": [
+      {
+       "title": "Licz głośno i prowadź",
+       "desc": "Nawet jeśli nie da się go dotknąć",
+       "result": "Trzymasz ręce tam, gdzie powinny być jego dłonie, i jest to jak taniec z zimnym oknem. „Raz, dwa, trzy”, mówisz i na „trzy” idziesz trochę w prawo. Głowa idzie za Tobą. „O!”, mówi Nick. „Ona chce po prostu, żeby ją uprzedzić”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zmień płytę na coś na dwa",
+       "desc": "Skoro „trzy” przeszkadza",
+       "result": "Polka działa bez zarzutu, ale Nick patrzy na gramofon ze smutkiem. „Dama lubi walca”, mówi. „Powiedziała: »Trzy czwarte, sir Nicholasie, jak bicie serca, tylko z dodatkiem«. Serca nie mam od czterystu lat, więc tym bardziej”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "dungeon",
+     "title": "Sobota za godzinę",
+     "text": "Kryza wyprasowana, pantofle przezroczyste i wypolerowane. Nick krąży pod sufitem. „A jeśli spadnie mi przy niej?”, pyta. „Przy innych się przyzwyczaiłem. Śmieją się, to i ja się śmieję. Przy niej wolałbym nie”. W progu stoi Krwawy Baron. Nikt nie wie, od kiedy. „Wiązałem taką kryzę”, mówi chropowato. „Przed swoim pierwszym balem. Trzy supły”. I patrzy na Ciebie, bo sam nie śmie zaproponować.",
+     "choices": [
+      {
+       "title": "„Panie baronie, pokaże mu pan?”",
+       "desc": "Czterysta lat obok siebie",
+       "result": "Baron wiąże kryzę palcami, które pamiętają. Trzy supły, ani jednego za mocno. Nick stoi nieruchomo jak posąg. „Nigdy pan nie mówił, że pan tańczył”, szepcze. „Nikt nie pytał”, odpowiada Baron. Na „trzy” głowa ani drgnie.",
+       "next": "end:knot",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„Niech spadnie. Zobaczy pan, kim ona jest”",
+       "desc": "Prawda przed balem",
+       "result": "Nick zawisa w pół obrotu. „A jeżeli nie?”, pyta. „To tańczcie”. Myśli o tym aż do północy, a potem leci, z kryzą zawiązaną byle jak i przy drzwiach zawraca, żeby ją poprawić.",
+       "next": "end:bow",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "knot",
+     "title": "Trzy supły",
+     "text": "W niedzielę Nick opowiada wszystko od początku, a w każdej wersji walc trwa dłużej. Kryzy nie rozwiązał do dziś. W czwartki w lochach gra gramofon i ktoś, kto brzęczy łańcuchami, liczy pod nosem do trzech.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "compassion": 1
+      }
+     }
+    },
+    {
+     "id": "bow",
+     "title": "Dama w pantofelkach",
+     "text": "Głowa spadła przy drugim obrocie. Dama zatrzymała się, schyliła i odpięła własną, która, jak się okazało, trzymała się na broszce. „Nareszcie ktoś, przy kim nie muszę uważać”, powiedziała. Tańczyli do świtu. Osobno i razem.",
+     "effects": {
+      "points": 2,
+      "moral": {
+       "honesty": 1
+      }
+     }
+    }
+   ],
+   "notes": "Krótka sprawa o tańcu z kimś, kogo nie da się dotknąć."
+  },
+  {
+   "id": "y6-seedling",
+   "title": "Odnóżka z Irlandii",
+   "size": "medium",
+   "giver": "brant",
+   "summary": "Roślina, która rośnie tylko tam, gdzie ktoś na nią czeka, przestała rosnąć.",
+   "start": {
+    "year": 6,
+    "stageMin": 1,
+    "monthFrom": 2
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "greenhouse",
+     "title": "Doniczka na środku",
+     "text": "Listopad. Na środku szklarni stoi doniczka, a w niej łodyżka z dwoma listkami. „Wracałka irlandzka”, przedstawia ją Sprout. „Rośnie, kiedy ktoś na nią czeka. Kiedy przestaje, więdnie. Longbottom czekał na nią całe lato i miała już pół metra”. Wskazuje na podziałkę. Dziś ma cztery cale. „Od tygodnia maleje. A on mówi, że wszystko w porządku, i patrzy przy tym w konewkę”.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y5-branch",
+         "ending": "goes"
+        }
+       },
+       "text": "Listopad. Na środku szklarni stoi doniczka z łodyżką o dwóch listkach. „Wracałka irlandzka”, mówi Sprout. „Longbottom przywiózł ją z lipcowej praktyki w fartuchu, przy sercu. Rośnie, kiedy ktoś na nią czeka. Miała już pół metra”. Wskazuje na podziałkę. Dziś ma cztery cale. „Od tygodnia maleje. Przyszedł do niego list z Irlandii i od tamtej pory pan Longbottom mówi, że wszystko w porządku. Do konewki”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zapytaj Neville’a o konewkę",
+       "desc": "Konewka wie najwięcej",
+       "result": "„Dostałem ofertę”, mówi Neville do konewki. „Po szkole. Ogród w Irlandii, trzy lata”. Dolewa wody tam, gdzie już jest mokro. „To jest wszystko, czego kiedykolwiek chciałem”, dodaje tonem, jakim się mówi o bólu zęba.",
+       "next": "s2-neville",
+       "effects": {
+        "moral": {
+         "honesty": 1,
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Posiedź przy roślinie i poczekaj na nią",
+       "desc": "Może starczy jedna osoba",
+       "result": "Siedzisz do wieczora. Łodyżka ma cztery cale, cztery i pół, cztery i pół. „Czeka się na coś”, zauważa Sprout, podlewając obok. „A Państwo czeka, żeby ona urosła. To jest pośpiech. Ona zna różnicę”. Dostajesz herbatę i drugi stołek.",
+       "next": "s2-wait",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-neville",
+     "location": "greenhouse",
+     "title": "Trzy lata",
+     "text": "„Bo widzisz”, mówi Neville i odstawia wreszcie konewkę, „ja całe życie czekałem, aż będę gdzieś indziej. A teraz lubię tu być. Lubię śniadania. Lubię, jak Ron się o mnie potyka”. Listek na doniczce zwija się w rulonik. „Jak pojadę, to przestanę na Was czekać. A jak nie pojadę, to będę czekał na tamto. Tak czy inaczej coś mi zwiędnie”. Śnieg skrzypi na szybach.",
+     "choices": [
+      {
+       "title": "„Można czekać na dwie rzeczy naraz”",
+       "desc": "Roślina nie zna matematyki",
+       "result": "Neville patrzy na doniczkę. „Można?”, pyta ją, nie Ciebie. Rulonik rozwija się do połowy i zastyga, jakby też się zastanawiał. „Babcia tak robi”, przypomina sobie nagle Neville. „Czeka na rodziców i na mnie. Od szesnastu lat. I nic jej nie zwiędło”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Pomóż mu napisać do Irlandii",
+       "desc": "Może trzy lata mają przerwy",
+       "result": "„»Czy są wakacje?«”, dyktuje Neville. „»Czy można przyjmować gości?« Nie, skreśl. To dziecinne”. Nie skreślasz. Odpowiedź przychodzi w niedzielę: „Panie Longbottom, w ogrodzie są cztery pokoje gościnne. Stoją puste, bo nikt nigdy nie zapytał”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-wait",
+     "location": "greenhouse",
+     "title": "Nauka czekania",
+     "text": "Drugi wieczór. Tym razem na nic nie patrzysz. Opowiadasz łodyżce, co było na obiad, kto wygrał w szachy i że Ron potknął się o Neville’a. Za plecami ktoś przestaje podlewać. „Dlaczego jej o tym mówisz?”, pyta Neville. „Bo Ciebie dziś przy niej nie było”, odpowiadasz. „Pomyślałem, że powinna wiedzieć”, dokańcza za Ciebie, siada na wiadrze i zaczyna opowiadać o liście z ofertą na trzy lata.",
+     "choices": [
+      {
+       "title": "Słuchaj do samego końca",
+       "desc": "Bez rad",
+       "result": "Kończy koło północy. Nie zadajesz ani jednego pytania. „Chcę jechać i nie chcę wyjeżdżać”, podsumowuje sam i wygląda, jakby ktoś zdjął mu z pleców worek ziemi. „To są dwie różne rzeczy! Całe lato myślałem, że to jedna”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Obudź ją zaklęciem",
+       "desc": "Herbivicus, tylko trochę",
+       "result": "Łodyżka wystrzela na pół łokcia, rozgląda się i siada z powrotem na czterech calach, urażona. „Nie da się jej wmówić, że ktoś czeka”, mówi Neville i uśmiecha się pod nosem. „Dobrze. To znaczy, że jak rośnie, to naprawdę”.",
+       "next": "s3",
+       "spell": "herbivicus",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "greenhouse",
+     "title": "Ziemia i powietrze",
+     "monthFrom": 4,
+     "text": "Styczeń. Wracałka ma już osiem cali, ale przestała się mieścić. Korzenie wychodzą dołem i szukają czegoś, czego nie ma w doniczce. „Trzeba ją przesadzić”, mówi Sprout. „Na stałe. Ona się przeprowadza tylko raz w życiu, potem można już brać z niej odnóżki”. Oboje patrzą na Neville’a, a Neville na Ciebie. Odpowiedź do Irlandii leży na stole, jeszcze bez adresu.",
+     "choices": [
+      {
+       "title": "Posadźcie ją tutaj, przed szklarnią",
+       "desc": "Defodio. Głęboko, na sto lat",
+       "result": "Dół wychodzi równy i na dnie zamarznięta ziemia ustępuje jak masło. Korzenie wchodzą w głąb i widać, że trafiły na coś dobrego. Neville klepie grunt dłonią. „Czekaj tu”, mówi jej. „Wrócę”. Rośnie o cal, kiedy to słyszy.",
+       "next": "end:root",
+       "spell": "defodio",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Weźcie odnóżkę, zanim się ją posadzi",
+       "desc": "Jedna tu, jedna tam",
+       "result": "Sprout kręci głową, że za wcześnie. Potem ogląda pęd i przestaje kręcić. „Ona już dawno zrobiła dwie”, mówi. „Proszę spojrzeć. Rozdzieliła się sama”. Neville bierze po jednej w każdą rękę i nie umie powiedzieć, która jest cięższa.",
+       "next": "end:twin",
+       "effects": {
+        "moral": {
+         "ambition": 1,
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„To Ty zdecyduj. Ja poczekam”",
+       "desc": "Bez terminu",
+       "result": "Neville niesie doniczkę do okna i stoi tam do zmierzchu. „Wezmę ją ze sobą w dużej donicy”, postanawia. „Korzenie mają prawo jeszcze nie wiedzieć”. Sprout otwiera usta, żeby zaprotestować, i widzi, że roślina ma nagle dziesięć cali.",
+       "next": "end:wait",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "root",
+     "title": "Pod oknem szklarni",
+     "text": "Wracałka rośnie przy samych drzwiach i ma już metr. Wieczorami podobno odwraca się lekko na zachód, choć w Irlandii jeszcze nikogo nie ma. List poszedł. Zaczynał się od słów: „Tak, ale od sierpnia, bo w lipcu mam gości”.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "mira": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "twin",
+     "title": "Dwie doniczki",
+     "text": "Jedna odnóżka popłynęła do Irlandii przed Nevillem, żeby na niego poczekać. Druga stoi na jego szafce. Codziennie mierzy obie, tę drugą listownie. Różnią się najwyżej o pół cala.",
+     "effects": {
+      "points": 2,
+      "rel": {
+       "mira": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "wait",
+     "title": "Prawo jeszcze nie wiedzieć",
+     "text": "Donica jest wielka i ma kółka, które zrobił Ron. Neville jeździ z nią po całym zamku, z lekcji na lekcję, i pozwala jej zaglądać przez okna. „Rozgląda się”, wyjaśnia. Nikt nie pyta, czy mówi o roślinie.",
+     "effects": {
+      "points": 1,
+      "rel": {
+       "mira": {
+        "trust": 3
+       }
+      }
+     }
+    }
+   ],
+   "notes": "Wariant zależy od wakacji Neville’a z piątego roku (y5-branch)."
+  }
+ ]
+}

@@ -1,0 +1,1125 @@
+{
+ "package": 26,
+ "quests": [
+  {
+   "id": "ch9",
+   "title": "Rozdział IX: Wypalone miejsce",
+   "size": "chapter",
+   "giver": "dorian",
+   "summary": "Szara sowa bez obrączki wraca po latach. Tym razem ktoś ostrzega Dracona, że zbliżają się jego szesnaste urodziny.",
+   "start": {
+    "year": 5,
+    "stageMin": 10,
+    "any": [
+     {
+      "quest": {
+       "id": "ch8",
+       "ending": "returned"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch8",
+       "ending": "named"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch8",
+       "ending": "together"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch8",
+       "ending": "owned"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "Sowa bez obrączki",
+     "text": "Wrzesień. Szara sowa siada na dzbanku z sokiem, dokładnie naprzeciwko Dracona. Nie było jej tu od lat. „To ona”, mówi Draco i odsuwa owsiankę. W kopercie jest jedno zdanie, pisane powoli: „Niedługo kończysz szesnaście lat. W tym wieku wypala się u nas ludzi z gobelinu. Uważaj, co podpisujesz”. Bez podpisu. Zamiast niego jest pionowa kreska, jakby ktoś zaczął literę i zapomniał, jaką.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y2-letters",
+         "ending": "ash"
+        }
+       },
+       "text": "Wrzesień. Szara sowa siada na dzbanku z sokiem. „Spaliłem je”, mówi Draco do niej z wyrzutem. „Wszystkie pięć. Miało być po sprawie”. Sowa podaje mu nogę. W kopercie jest jedno zdanie: „Niedługo kończysz szesnaście lat. W tym wieku wypala się u nas ludzi z gobelinu. Uważaj, co podpisujesz”. Zamiast podpisu jest pionowa kreska. Pod nią popiół, szczypta, jakby ktoś odesłał mu jego własny."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "y2-letters",
+         "ending": "warden"
+        }
+       },
+       "text": "Wrzesień. Szara sowa siada na dzbanku z sokiem, a Lupin przy stole nauczycielskim odkłada grzankę i wyjmuje rejestr. Strzałka ze znakiem zapytania czeka w nim od trzech lat. Draco otwiera kopertę sam. „Niedługo kończysz szesnaście lat”, czyta. „W tym wieku wypala się u nas ludzi z gobelinu. Uważaj, co podpisujesz”. Zamiast podpisu jest pionowa kreska, zaczęta i porzucona."
+      },
+      {
+       "when": {
+        "quest": {
+         "id": "y2-letters",
+         "ending": "reply"
+        }
+       },
+       "text": "Wrzesień. Draco nosi przy sobie ramkę z kartką, na której ktoś kiedyś zaczął literę. Dziś szara sowa siada na dzbanku z sokiem i przynosi drugą taką samą kreskę. Nad kreską jest zdanie: „Niedługo kończysz szesnaście lat. W tym wieku wypala się u nas ludzi z gobelinu. Uważaj, co podpisujesz”. Draco kładzie obie kartki obok siebie. Pasują co do włosa. „To podpis”, mówi. „Cały czas to był podpis”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Kogo wypalono, zanim skończył siedemnaście?”",
+       "desc": "W rodzinnym spisie ktoś musi brakować",
+       "result": "„Nikogo”, odpowiada Draco natychmiast. Potem marszczy brwi, bo powiedział to za szybko i nie swoim głosem. „Dziwne”, mówi wolniej. „Miałem na końcu języka, że nikogo. Skąd ja to wiem?” Sowa mruga. Wygląda na to, że długo czekała na to pytanie.",
+       "next": "s2-book",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "rel": {
+         "dorian": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, kto mógł wejść do dormitorium",
+       "desc": "Piąty list przyszedł kiedyś bez sowy",
+       "result": "„Przez zamknięte drzwi? Nikt”, mówi Draco. „Może skrzat”. W tej samej chwili pod stołem coś spada i ktoś bardzo cicho mówi: „Ojej”. Spod obrusa wystaje czubek jednego długiego ucha. Ucho zauważa, że na nie patrzycie, i próbuje się schować.",
+       "next": "s2-elf",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zjedzcie najpierw śniadanie",
+       "desc": "Na zimno czyta się lepiej",
+       "result": "Draco je pierwszy raz od pięciu minut. Tosta kroi krzywo i nawet nie poprawia. „Kiedyś bym już uciekł”, zauważa przy drugiej herbacie. Ktoś pod stołem głośno wyciera nos w obrus. Obrus jest Dracona, a nos, sądząc po odgłosie, Zgredka.",
+       "next": "s2-elf",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-book",
+     "location": "library",
+     "title": "Dwoje dzieci, jedno imię",
+     "text": "W „Rodowodach” jest strona o dziadku Dracona. „Dzieci: dwoje”, czytasz. Niżej jest jedno imię: Lucjusz. Druga linijka nie jest pusta. Kiedy na nią patrzycie, aż chce się spojrzeć gdzie indziej, na okno, na zegar, na cokolwiek. „Ma siostrę”, mówi Hermiona przez zęby, nie mrugając. „Zapiszcie to szybko, bo ja już zapominam”. Pani Pince przechodzi i pyta, dlaczego oglądacie pustą stronę.",
+     "choices": [
+      {
+       "title": "Zapisz to na dłoni, zanim zniknie",
+       "desc": "Atrament pamięta dłużej niż głowa",
+       "result": "Przez cały dzień na dłoni masz trzy słowa: „Lucjusz ma siostrę”. Co godzina czytasz je od nowa i co godzina jest to nowość. Draco napisał sobie to samo na mankiecie. Na dobrym mankiecie. Nawet tego nie zauważył.",
+       "next": "s3",
+       "effects": {
+        "points": 2,
+        "rel": {
+         "hermione": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Patrzcie na zmianę, nie odwracając oczu",
+       "desc": "Wymazane nie znosi widzów",
+       "result": "Hermiona wytrzymuje minutę, Ty półtorej, Draco siedem. Łzy kapią mu z brody na stół. „Coś się rusza”, szepcze. Z papieru wychodzi blady ślad po płomieniu i jedna pionowa kreska. Ta sama co w liście. „Mam ciotkę”, mówi i musi usiąść, choć siedzi.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "Przywołaj ostatnie zaklęcie tej strony",
+       "desc": "Prior Incantato na książce",
+       "result": "Nad stroną zapala się malutki, zimny ogień, w kształcie dziury. „To nie jest stare pismo”, mówi Hermiona. „To zaklęcie. Wypalili ją raz, w domu, i zniknęła ze wszystkich papierów na świecie”. Ogień gaśnie. Pachnie po nim wełną.",
+       "next": "s3",
+       "spell": "prior",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-elf",
+     "location": "hall",
+     "title": "Zgredek obiecał pannie",
+     "text": "Zgredek stoi na ławie i miętosi obie skarpety naraz. „Zgredek nie może powiedzieć, kto pisze”, jęczy. „Zgredek obiecał pannie”. Zatyka sobie usta. „Pannie?”, powtarza Draco. „Zgredek nic nie powiedział!”, piszczy Zgredek zza dłoni. „Zgredek tylko nosił! Bo panna nie ma jak przyjść! Panna stoi pod drzwiami, a drzwi mówią, że jej nie ma!” Sowa patrzy na niego ze współczuciem.",
+     "choices": [
+      {
+       "title": "Zwolnij go z obietnicy tylko, jeśli zechce",
+       "desc": "Jest wolny. Niech sam wybierze",
+       "result": "Zgredek myśli tak mocno, że trzęsą mu się uszy. „Zgredek obiecał nie mówić, jak panna ma na imię”, ustala. „A Zgredek nie wie, jak panna ma na imię. Nikt nie wie. Panna też nie”. Siada. „To siostra starego pana. Zgredek ją karmił z łyżeczki”.",
+       "next": "s3",
+       "effects": {
+        "flags": [
+         "q-ch9-elf"
+        ],
+        "moral": {
+         "compassion": 2,
+         "loyalty": 1
+        }
+       }
+      },
+      {
+       "title": "Pytaj tak, żeby mógł kiwać głową",
+       "desc": "Kiwanie to nie mówienie",
+       "result": "Starsza niż Draco? Ucho w górę. Z rodziny? Oba uszy. Ze strony ojca? Zgredek kiwa głową tak, że spada mu skarpeta. „Mój ojciec nie ma siostry”, mówi Draco. Zgredek przestaje kiwać i patrzy na niego bardzo, bardzo smutno.",
+       "next": "s3",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "law": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "classroom",
+     "title": "Dwa charaktery pisma",
+     "monthFrom": 1,
+     "text": "Październik. Pusta klasa, na ławkach wszystko, co kiedykolwiek przyszło bez podpisu, oryginały i Wasze odpisy. Z lewej listy cieplejsze: „uważaj”, „czy masz szalik”, „zostaw okno”. Z prawej te z pierwszego roku: „oddasz”, „termin upływa”. „Pisała je jedna osoba”, mówi Draco. „Prawda? Tak myślałem przez cztery lata”. Teraz, kiedy leżą obok siebie, widać, że przecinki po prawej stoją jak na baczność.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "v6-draco-promise",
+         "ending": "deal"
+        }
+       },
+       "text": "Październik. Na ławkach leży wszystko, co przyszło bez podpisu. Z lewej to, co ciepłe. Z prawej to, za co Draco w pierwszym roku płacił: nazwiskiem, godziną, drobiazgiem. „Myślałem, że płacę jednej osobie, a druga mnie lubi”, mówi cicho. „I że to ta sama. Do dziś mi się wydaje, że to normalne”. Przecinki po prawej stoją jak na baczność. Po lewej żaden nie stoi tam, gdzie powinien."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Porównaj, które zdania pisał urzędnik",
+       "desc": "„Termin upływa” nie mówi się przy herbacie",
+       "result": "„»Przyjęto do wiadomości«. »Z końcem miesiąca«. »Oddasz«”, podkreślasz. To ktoś, kto całe życie pisze protokoły. Draco odwraca kopertę z pierwszego roku. „Protokoły Rady Nadzorczej”, czyta z grzbietu. „To nie było opakowanie. To była wizytówka i nie zauważył, że ją zostawił”.",
+       "next": "s4",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "law": 1
+        }
+       }
+      },
+      {
+       "title": "Połącz dwie kartki, niech jedna zdradzi drugą",
+       "desc": "Prior Incantato: która była wzorem?",
+       "result": "Z ciepłego listu wstaje cienka nitka i dotyka groźby. Groźba czerwieni się na brzegach jak ktoś przyłapany. Pod spodem wychodzi ślad kalki i drobny stempel: „Kancelaria Rady. K. Thrale, sekretarz”. „Podglądał jej listy”, mówi Draco. „Przepisywał z nich ją”.",
+       "next": "s4",
+       "spell": "prior",
+       "effects": {
+        "points": 2,
+        "rel": {
+         "dorian": {
+          "respect": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Przeczytaj oba stosy na głos",
+       "desc": "Uszy są lepsze niż lupa",
+       "result": "Przy lewym stosie głos sam Ci mięknie. Przy prawym zaczynasz mówić przez nos. Draco parska i nagle poważnieje. „Mówi jak pan Thrale”, stwierdza. „Sekretarz Rady. Był u nas na każdych świętach. Zawsze pytał, co słychać w szkole. Myślałem, że jest miły”.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "court",
+     "title": "Czy jesz?",
+     "monthFrom": 3,
+     "text": "Grudzień. Narcyza Malfoy przyjechała na dziesięć minut, w rękawiczkach, i nie siada. Draco podaje jej piąty list, ten z „synku”. „Napisałam ci już kiedyś, że to nie ja”, mówi i czyta. Potem zdejmuje jedną rękawiczkę. Potem drugą. „To jest moje pismo”, mówi zupełnie innym głosem. „To jest moje pismo, a ja tego nie pamiętam. Komu ja to dałam?” Śnieg pada na kartkę i nikt go nie strzepuje.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y4-table",
+         "ending": "guest"
+        }
+       },
+       "text": "Grudzień. Narcyza Malfoy siedzi na murku nad jeziorem, na wtorkowym miejscu, i pije herbatę ze szkolnego kubka. Draco podaje jej piąty list, ten z „synku”. Czyta. Odstawia kubek w śnieg. „To jest moje pismo”, mówi zupełnie innym głosem. „Napisałam to, zanim się urodziłeś. Komuś, kto miał ci to oddać, gdybym ja nie umiała. Widzę ręce, które to biorą. Nie widzę twarzy”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Dała to pani siostrze męża”",
+       "desc": "Zanim oboje o niej zapomną",
+       "result": "Narcyza powtarza: „siostrze męża” i słowo wypada jej z ust jak kostka lodu. Trzy razy je gubi. Za czwartym chwyta syna za rękaw. „Byłam u niej nad jeziorem, raz, zanim się urodziłeś. Przy śniadaniu już tego nie wiedziałam. Śmiała się za głośno. Bałam się, że przestanie”. Pisze to sobie na dłoni, piórem Dracona.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-ch9-mother"
+        ],
+        "moral": {
+         "honesty": 3
+        }
+       }
+      },
+      {
+       "title": "Pozwól mówić Draconowi",
+       "desc": "To jego matka i jego list",
+       "result": "„Zapytałaś mnie wtedy, czy jem”, mówi Draco. „W tamtym liście też. W ostatnim zdaniu”. Narcyza sprawdza. Jest: „Dopilnuj, żeby jadł”. Matka i syn patrzą na siebie nad kartką i przez chwilę mają dokładnie tę samą twarz.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "rel": {
+         "dorian": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "Zapytaj, o czym się u nich nie mówi",
+       "desc": "Każdy dom ma takie jedno drzwi",
+       "result": "„O pokoju na końcu galerii”, odpowiada odruchowo. „Mówimy, że tam przeciąga”. Milknie. „Są w nim łyżwy. Damskie, małe. Lucjusz raz w roku każe je naoliwić i nigdy nie powiedział dlaczego”. Draco bardzo powoli wypuszcza powietrze.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "ambition": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "lake",
+     "title": "Siedem minut przed świtem",
+     "monthFrom": 4,
+     "text": "Styczeń. „Co jedenaście dni, siedem minut przed świtem”, przypomina Draco. Stoicie na lodzie i jest tak zimno, że słychać gwiazdy. „O tej porze nic nie ma cienia. Wtedy wypalonego miejsca nie da się odróżnić od reszty”. Szara sowa przelatuje nisko nad Waszymi głowami. Przed Wami jest zwykłe zamarznięte jezioro. Potem mrugasz. Pośrodku stoi wysepka z jednym domkiem i jednym oknem, a w oknie ktoś zapala lampę.",
+     "choices": [
+      {
+       "title": "Osłoń Was przed tym, co każe odwrócić wzrok",
+       "desc": "Salvio Hexia",
+       "result": "„Tu nic nie ma”, mówi coś w Twojej głowie, uprzejmie i Twoim własnym głosem. Potem słabnie, rozprasza się i odchodzi po lodzie jak dym. „Słyszałem to całe życie”, mówi Draco. „W domu, na końcu galerii. Myślałem, że to przeciąg”.",
+       "next": "s6",
+       "spell": "salvio",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Idź na światło i nie mrugaj",
+       "desc": "Dopóki patrzysz, jest",
+       "result": "Dwieście kroków z otwartymi oczami na mrozie. Łzy zamarzają na rzęsach i to akurat pomaga. Draco trzyma Cię za łokieć, bo sam patrzy pod nogi. „Jest?”, pyta co dziesięć kroków. „Jest”, odpowiadasz. „Mów mi to cały czas”, prosi.",
+       "next": "s6",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zapytaj, czy woli iść bez Ciebie",
+       "desc": "Są drzwi, przez które wchodzi się w pojedynkę",
+       "result": "„Wolę”, mówi Draco i robi cztery kroki. Zatrzymuje się. Wraca. „Nie wolę”, poprawia. „Sprawdziłem”. Idziecie dalej ramię w ramię i żadne z Was tego nie komentuje. Lampa w oknie przesuwa się trochę w bok, jakby ktoś odsunął firankę.",
+       "next": "s6",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "rel": {
+         "dorian": {
+          "respect": 2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "location": "lake",
+     "title": "Ktoś, kto nie wie, jak się nazywa",
+     "monthFrom": 4,
+     "text": "W progu stoi kobieta w trzech swetrach. Ma nos Lucjusza i włosy Dracona, obcięte krzywo, bez lustra. „Proszę nie wchodzić, przepali wam nazwisko”, mówi. Potem widzi, kto przyszedł, i chwyta się futryny. „Wyrosłeś”, mówi do Dracona. „W każdym liście byłeś mniejszy”. Draco otwiera usta. „Jak mam pani mówić?”, pyta. „Nie wiem”, odpowiada ona wesoło i zaraz widać, że to wcale nie jest wesołe. „To mi zabrali najpierw”.",
+     "choices": [
+      {
+       "title": "„Kto pani to zrobił?”",
+       "desc": "Na razie wystarczy jedno zdanie",
+       "result": "„Ojciec trzymał świecę. Brat trzymał gobelin, żeby się nie marszczył”, mówi. „A pan Thrale trzymał pióro, bo ktoś musiał to wpisać do protokołu”. Zaciąga sweter. „Miałam szesnaście lat i przyprowadziłam na święta koleżankę, której nie wolno było posadzić przy naszym stole. Posadziłam”.",
+       "next": "s7",
+       "effects": {
+        "moral": {
+         "honesty": 1
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Opowiedzcie jej, co było w tym roku",
+       "desc": "Dwadzieścia pięć lat bez nowin",
+       "result": "Opowiadacie o turnieju, o szlabanach, o krówkach przy obiedzie. Kobieta siada na progu i śmieje się, trochę za głośno. Potem pyta, kto teraz siedzi po lewej stronie stołu w dużej jadalni. „Nikt”, mówi Draco. „Zawsze stoi tam krzesło i nikomu nie wolno go ruszać”. Kobieta przestaje się śmiać. „To moje”, mówi.",
+       "next": "s7",
+       "effects": {
+        "moral": {
+         "compassion": 3
+        }
+       }
+      },
+      {
+       "title": "Naprawcie okno, które się nie domyka",
+       "desc": "Reparo. Dłonie wolą być zajęte",
+       "result": "„Ono się ma nie domykać”, mówi szybko i chwyta Cię za rękę. „Przepraszam. Gdyby ktoś wołał, to przez zamknięte nie słychać”. Naprawiasz więc zawias, a szparę zostawiasz. Draco patrzy na okno. „»Zostaw uchylone«”, powtarza. „Tylko o to pani prosiła”.",
+       "next": "s7",
+       "spell": "repair",
+       "effects": {
+        "moral": {
+         "loyalty": 1
+        },
+        "points": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "location": "lake",
+     "title": "Lampa w oknie",
+     "monthFrom": 4,
+     "text": "Niebo różowieje i brzegi wysepki robią się przezroczyste. „Zaraz mnie nie będzie”, uprzedza kobieta. „To nie boli, tylko trochę obraża”. Draco stoi z jedną nogą na progu. „Mój ojciec tam był”, mówi powoli. „Trzymał gobelin. On panią pamięta. Świadek musi pamiętać, inaczej wpis jest nieważny”. Patrzy na Ciebie i widać, że właśnie zrozumiał cztery lata chłodu naraz. „Co ja mam z tym zrobić?”",
+     "choices": [
+      {
+       "title": "„Wracaj tu. Co jedenaście dni”",
+       "desc": "Najpierw ona, potem sprawiedliwość",
+       "result": "„W przyszłym tygodniu mam sprawdzian z transmutacji”, mówi Draco. „W czwartek po nim?” Kobieta kiwa głową, już trochę przez nią widać zorzę. „Weź szalik”, mówi. Znika w połowie słowa „szalik”, ale słyszą to oboje.",
+       "next": "end:lamp",
+       "effects": {
+        "flags": [
+         "q-ch9-stood"
+        ],
+        "moral": {
+         "compassion": 1
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "„Potrzebny nam ten protokół”",
+       "desc": "Co wpisano, można wykreślić",
+       "result": "„Protokół z grudnia, sesja nadzwyczajna”, dyktuje kobieta szybko, bo znika jej już rękaw. „Thrale chował go zawsze w okładce po czymś innym. Bał się, że ktoś go znajdzie”. Draco i Ty patrzycie na siebie. „Pod wieżą”, mówicie równocześnie. „Myślał, że go znaleźliśmy”.",
+       "next": "end:record",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zostaw Draconowi pytanie, odpowiedź weź sobie",
+       "desc": "Lucjusz pamięta. To się może przydać",
+       "result": "Draco patrzy na wschód, więc nie widzi Twojej twarzy. Widzi ją kobieta, już przezroczysta. „Pan Thrale też tak patrzył”, mówi do Ciebie cicho. „Kiedy liczył, ile to będzie warte”. Potem jej nie ma. „Co mówiła?”, pyta Draco. „Żeby uważać na lód”, odpowiadasz. Wierzy Ci. Idzie przodem i sprawdza lód także dla Ciebie.",
+       "next": "end:hold",
+       "effects": {
+        "moral": {
+         "power": 3
+        },
+        "trace": 2,
+        "rel": {
+         "dorian": {
+          "trust": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "lamp",
+     "title": "Szalik w czwartek",
+     "text": "Co jedenaście dni ktoś z Was wstaje przed świtem. Draco nosi na wysepkę krówki, gazety i raz podręcznik do transmutacji. Kobieta bez imienia odpytuje go lepiej niż Hermiona. W Wielkiej Sali Draco siada teraz przodem do okna.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "dorian": {
+        "trust": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "record",
+     "title": "Sesja nadzwyczajna",
+     "text": "McGonagall wysłuchuje Was na stojąco i pisze do Rady tak uprzejmie, że papier trzeszczy. Odpowiedź przychodzi po trzech dniach: „Taki protokół nie istnieje”. Podpisano: K. Thrale. Jeden przecinek stoi na baczność.",
+     "effects": {
+      "points": 3,
+      "rel": {
+       "dorian": {
+        "respect": 2
+       }
+      }
+     }
+    },
+    {
+     "id": "hold",
+     "title": "Liczenie",
+     "text": "Napisane masz tylko jedno zdanie: „L.M. pamięta”. Draco pyta dwa razy, czy coś przed nim ukrywasz. Odpowiadasz, że nie. Szara sowa przylatuje w lutym i pierwszy raz siada nie przed nim, tylko przed Tobą. Patrzy. Listu nie ma.",
+     "effects": {
+      "moral": {
+       "power": 1
+      }
+     }
+    }
+   ],
+   "notes": "q-ch9-elf: Zgredek opowiedział wszystko z własnej woli. q-ch9-mother: Narcyza rozpoznała własne pismo. q-ch9-stood: gracz wyszedł na brzeg i nie zasłonił światła. Nadawcą ciepłych listów jest wymazana z gobelinu siostra Lucjusza. Pogróżki z pierwszego roku pisał Klemens Thrale, sekretarz Rady Nadzorczej, który ją naśladował. Imię ciotki pada dopiero w rozdziale X."
+  },
+  {
+   "id": "ch10",
+   "title": "Rozdział X: Światło na wyspie",
+   "size": "chapter",
+   "giver": "dorian",
+   "summary": "Pogróżki wracają. Ktoś w Radzie boi się wysepki, na której nikogo nie ma.",
+   "start": {
+    "year": 5,
+    "stageMin": 10,
+    "monthFrom": 5,
+    "any": [
+     {
+      "quest": {
+       "id": "ch9",
+       "ending": "lamp"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch9",
+       "ending": "record"
+      }
+     },
+     {
+      "quest": {
+       "id": "ch9",
+       "ending": "hold"
+      }
+     }
+    ]
+   },
+   "first": "s1",
+   "steps": [
+    {
+     "id": "s1",
+     "location": "hall",
+     "title": "O jedno słowo za grzecznie",
+     "monthFrom": 5,
+     "text": "Luty. Tym razem list bez podpisu jest do Ciebie. „Uprzejmie prosimy zaprzestać wycieczek na jezioro. Termin upływa z końcem miesiąca”. Draco czyta Ci przez ramię i zamiast zblednąć, ziewa. „Przecinki na baczność”, mówi. „Dzień dobry, panie Thrale”. Na tablicy wisi plan wizyt przed SUM-ami. W przyszły czwartek sekretarz Rady przyjeżdża sprawdzić, czy sale egzaminacyjne mają przepisową liczbę okien.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "ch9",
+         "ending": "record"
+        }
+       },
+       "text": "Luty. List bez podpisu jest zaadresowany do Ciebie. „Uprzejmie prosimy zaprzestać poszukiwań protokołu, który nie istnieje. Termin upływa z końcem miesiąca”. McGonagall czyta go dwa razy i zdejmuje okulary. „Ktoś zakazuje nam szukać czegoś, czego nie ma”, stwierdza. „To najlepszy dowód, jaki widziałam od lat”. Na tablicy wisi plan wizyt. W czwartek sekretarz Rady przyjeżdża policzyć okna."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Zaproście go na herbatę",
+       "desc": "Grzeczność za grzeczność",
+       "result": "Pan Thrale jest szczupły, szary i bardzo miły. Dziękuje za herbatę trzy razy. „A cóż tam słychać w szkole?”, pyta Dracona, jak na każdych świętach. „Mam ciotkę”, odpowiada Draco. Filiżanka nawet nie drgnęła. Drgnął spodek.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Połącz jego pióro z Waszą kartką",
+       "desc": "Zaklęcie Proteusza",
+       "result": "Zanim Thrale wyjdzie z sali, Wasza kartka zaczyna pisać sama: „okien 14, przeciąg, chłopak wie, protokół przenieść dziś”. Draco patrzy, jak litery stają na baczność. „On naprawdę wszystko protokołuje”, szepcze z odrazą i z podziwem.",
+       "next": "s2",
+       "spell": "protean",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Powiedzcie o liście całej szkole",
+       "desc": "Groźba nie lubi widowni",
+       "result": "Draco czyta ją na głos przy śniadaniu. Głos mu się nie łamie ani razu. Potem przypina kartkę do tablicy, obok planu wizyt. Do obiadu ktoś poprawia na czerwono przecinki. Do kolacji pod spodem jest dwadzieścia podpisów. Pierwszy: „Goyle”.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "loyalty": 1,
+         "sacrifice": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1-hold",
+     "location": "hall",
+     "title": "Dwie osoby, które liczą",
+     "monthFrom": 5,
+     "text": "Luty. Pan Thrale, sekretarz Rady, dosiada się do Ciebie w pustej Wielkiej Sali. „Podobno wiemy to samo”, mówi miłym, szarym głosem. „O wysepce. O tym, kto pamięta. Dobrze jest wiedzieć rzeczy we dwoje”. Przysuwa Ci cukier. „Młody Malfoy nie musi wiedzieć, prawda?” W drzwiach stoi Draco z dwoma kubkami. Trzyma je bardzo równo. „Zapomniałem, że ty nie słodzisz”, mówi do Ciebie.",
+     "choices": [
+      {
+       "title": "Powiedz mu wszystko, przy Thrale’u",
+       "desc": "Prawda bez „ale”. Teraz",
+       "result": "„Twój ojciec ją pamięta. Wiem to od stycznia, a mówię dopiero dziś”. Draco odstawia kubki tak ostrożnie, jakby były pełne po brzegi. „Pytałem dwa razy”, mówi. „Tak”. „Wrócimy do tego”. Odwraca się do Thrale’a. „Pan już pójdzie. Pan siedzi na moim miejscu”. Głos drży mu dopiero, gdy drzwi się zamykają.",
+       "next": "s2",
+       "effects": {
+        "moral": {
+         "honesty": 3
+        },
+        "rel": {
+         "dorian": {
+          "trust": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "„Porozmawiajmy, panie Thrale”",
+       "desc": "Dwoje ludzi, jedna tajemnica",
+       "result": "Draco zostawia oba kubki na stole i wychodzi. Nie trzaska drzwiami. Thrale opowiada Ci, gdzie leży protokół i ile jest wart, i ani razu nie nazywa jej człowiekiem. Kiwasz głową we właściwych miejscach. Kiedy kończy, herbata Dracona jeszcze paruje. Wystarczyłoby wstać i pójść za nim. Dolewasz sobie z dzbanka.",
+       "next": "s2",
+       "effects": {
+        "flags": [
+         "q-ch10-leash"
+        ],
+        "moral": {
+         "power": 2
+        },
+        "trace": 3,
+        "rel": {
+         "dorian": {
+          "trust": -2
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "location": "library",
+     "title": "Okładka po czymś innym",
+     "monthFrom": 6,
+     "text": "Marzec. Dział rejestrów, półka „Okna i przeciągi”. Najgrubsza teczka ma na grzbiecie: „Rachunki za firanki, tom IV”. „Schował ją w firankach”, mówi Draco z niesmakiem. Kiedy wyciągasz rękę, teczka kłapie. Po obu stronach budzą się sąsiednie tomy, jeden po drugim, i zjeżdżają na brzeg półki jak psy, które ktoś dobrze nauczył. Zza regału dobiega bardzo uprzejme chrząknięcie.",
+     "choices": [
+      {
+       "title": "Zajmij tomy, Draco wyjmie teczkę",
+       "desc": "Papier też umie walczyć",
+       "result": "„Firanki!”, woła Draco triumfalnie spod lawiny ksiąg rachunkowych. Thrale stoi za regałem z różdżką w połowie wyjętą i widać, że zastanawia się, czy to jest zgodne z regulaminem biblioteki. Pani Pince mu odpowiada: nie jest.",
+       "fight": {
+        "enemy": "books",
+        "win": "s3",
+        "lose": "s2-shelf"
+       },
+       "effects": {
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Zrób kopię, a oryginał zostaw",
+       "desc": "Geminio: niech myśli, że wygrał",
+       "result": "Teczka kłapie raz jeszcze, już podwójnie. Bierzecie tę cichszą. Thrale wychodzi zza regału, sprawdza półkę i oddycha z ulgą. Wieczorem spali swoją w kominku i będzie spał doskonale. Aż do maja.",
+       "next": "s3",
+       "spell": "geminio",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "ambition": 1
+        }
+       }
+      },
+      {
+       "title": "Poproś panią Pince o rewers",
+       "desc": "Na pożyczone papiery jest procedura",
+       "result": "„»Firanki, tom IV«”, czyta pani Pince. „Nigdy nie wpisano na stan”. Podnosi wzrok na Thrale’a. „Kto wniósł do mojej biblioteki nieopisaną teczkę?” Tomy na półkach cofają się o krok. Thrale też. Podpisuje rewers i ręka mu drży.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2-shelf",
+     "location": "library",
+     "title": "Pod firankami",
+     "monthFrom": 6,
+     "text": "Leżysz pod księgami rachunkowymi z ostatnich stu lat. Są ciężkie i nudne. „Uprzejmie doradzałem nie szukać”, mówi Thrale gdzieś z góry i zabiera teczkę. Zapomina tylko, że Draco też kiedyś zabierał ludziom rzeczy. „Pan pozwoli”, słyszysz, potem bardzo krótki szelest. Draco siada obok Ciebie na podłodze. Ma w ręku samą kartkę ze środka. „Okładkę mu zostawiłem”, mówi. „Tak się to robi”.",
+     "choices": [
+      {
+       "title": "Śmiejcie się, aż pani Pince przyjdzie",
+       "desc": "Czasem przegrywa się bardzo dobrze",
+       "result": "Pani Pince przychodzi. Patrzy na lawinę, na Was i na kartkę. „Rewers”, mówi i wyciąga formularz. Draco wypełnia go na kolanie, wciąż parskając. W rubryce „tytuł” wpisuje: „Moja ciotka”.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "rel": {
+         "dorian": {
+          "trust": 1
+         }
+        }
+       }
+      },
+      {
+       "title": "Połóż dłoń na kartce i sprawdź, czy cała",
+       "desc": "Papier też mógł ucierpieć",
+       "result": "Jest cała. Trochę się marszczy, jakby ktoś ją dawno temu zmiął i zaraz potem wygładził. „To nie Thrale”, zauważa Draco. „On nigdy niczego nie mnie”. Oglądacie fałdki pod światło. Ktoś, kto to podpisywał, nie chciał tego podpisać.",
+       "next": "s3",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        },
+        "points": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "location": "library",
+     "title": "Protokół",
+     "monthFrom": 6,
+     "text": "„»Postanowiono wypalić«”, czyta Draco szeptem. „»Powód: osoba przy stole. Świadek: brat, lat dziewiętnaście«”. Pod spodem jest podpis Lucjusza, trzy razy zaczynany. Tam, gdzie powinno być imię siostry, w papierze zieje dziura z osmalonym brzegiem. Na samym dole jest drobny druk: „Wpis traci moc, gdy świadek z własnej woli wypowie imię przy wypalonej”. Draco czyta to trzy razy. „Mógł”, mówi. „Przez cały ten czas mógł”.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-ch9-mother"
+        ]
+       },
+       "text": "„»Postanowiono wypalić«”, czyta Draco. „»Powód: osoba przy stole. Świadek: brat, lat dziewiętnaście«”. Narcyza przyjechała bez zapowiedzi i słucha na stojąco, z zapisaną dłonią przy piersi. Zamiast imienia jest w papierze osmalona dziura. Niżej drobny druk: „Wpis traci moc, gdy świadek z własnej woli wypowie imię przy wypalonej”. „Co roku oliwił te łyżwy”, mówi Narcyza bardzo cicho. „I co roku kłamał mi, że to przeciąg”."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Miał dziewiętnaście lat”",
+       "desc": "To nie usprawiedliwia. Tłumaczy",
+       "result": "„Ja mam prawie szesnaście”, mówi Draco. „I w zeszłym roku ojciec też położył przede mną papier do podpisania”. Długo patrzy na trzy zaczęte podpisy. „Nikt przy nim nie stał”, stwierdza w końcu. „Przy mnie ktoś stał. To jest cała różnica. To jest śmiesznie mała różnica”.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "compassion": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "„To niech teraz powie”",
+       "desc": "Klauzula jest jasna",
+       "result": "Draco składa protokół równo, na trzy. „Z własnej woli”, powtarza. „To znaczy, że nie mogę mu kazać”. „Nie”, przyznajesz. „Możesz go zapytać”. Draco krzywi się. „W mojej rodzinie to jest o wiele brutalniejsze”, mówi i idzie po pióro.",
+       "next": "s4",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zachowaj protokół dla siebie",
+       "desc": "Za taki papier Lucjusz odda wiele",
+       "result": "„Lepiej, żeby leżał w pewnym miejscu”, mówisz i chowasz kartkę do wewnętrznej kieszeni. Draco wyciąga rękę, a potem ją cofa. Zna ten ton. Wychował się w domu, w którym mówiło się nim przy każdym obiedzie.",
+       "next": "s4",
+       "need": {
+        "any": [
+         {
+          "quest": {
+           "id": "ch9",
+           "ending": "hold"
+          }
+         },
+         {
+          "quest": {
+           "id": "ch8",
+           "ending": "owned"
+          }
+         },
+         {
+          "moral": {
+           "power": 12
+          }
+         }
+        ]
+       },
+       "effects": {
+        "flags": [
+         "q-ch10-leash"
+        ],
+        "moral": {
+         "power": 2
+        },
+        "trace": 2,
+        "rel": {
+         "dorian": {
+          "trust": -1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "location": "hall",
+     "title": "Dziesięć minut dla syna",
+     "monthFrom": 7,
+     "text": "Kwiecień. Lucjusz Malfoy stoi pośrodku Wielkiej Sali. Laska, rękawiczki, dziesięć minut. „Pisałeś, że to pilne”, mówi. Draco nie wstaje na baczność. „Mam jedno pytanie”, zaczyna. „Dlaczego co roku każesz oliwić łyżwy?” Lucjusz patrzy na syna, na Ciebie, na okno, za którym widać jezioro. Rękawiczka, którą zdejmował, zostaje w połowie dłoni. Nigdy jeszcze nie widzieliście, żeby coś zrobił do połowy.",
+     "variants": [
+      {
+       "when": {
+        "quest": {
+         "id": "y4-table",
+         "ending": "stay"
+        }
+       },
+       "text": "Kwiecień. Ta sama sala, ten sam stół, przy którym rok temu Draco wstał i przeczytał swoje „nie”. Lucjusz zauważa to i nie siada. „Znowu jakiś paragraf?”, pyta sucho. „Nie”, odpowiada Draco. „Tylko pytanie. Dlaczego co roku każesz oliwić łyżwy?” Za oknem widać jezioro. Rękawiczka, którą Lucjusz zdejmował, zostaje w połowie dłoni. Nigdy jeszcze nie widzieliście, żeby coś zrobił do połowy."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Połóż protokół na stole i nic nie mów",
+       "desc": "Podpis przemówi za Ciebie",
+       "result": "Lucjusz widzi własne nazwisko, trzy razy zaczynane. Mija minuta. „Ojciec powiedział: ona albo ty”, mówi do kartki. „Miałem dziewiętnaście lat. Powiedziałem sobie, że podpiszę, a potem to odkręcę. Potem pojawił się syn”. Draco czeka. „I trzeba było znowu wybierać”, kończy Lucjusz. „Wybierałem co roku. Zawsze tak samo”.",
+       "next": "s5",
+       "effects": {
+        "flags": [
+         "q-ch10-witness"
+        ],
+        "moral": {
+         "honesty": 2
+        },
+        "points": 1
+       }
+      },
+      {
+       "title": "Zostawcie ich dwóch przy stole",
+       "desc": "Stań pod oknem i pilnuj drzwi",
+       "result": "Nie słychać słów. Widać, jak Draco mówi, długo i spokojnie, i jak Lucjusz siada, choć nikt mu nie podał krzesła. Potem Draco robi coś, czego w tej sali nikt się nie spodziewał: nalewa ojcu wody. Lucjusz trzyma szklankę obiema rękami.",
+       "next": "s5",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        },
+        "rel": {
+         "dorian": {
+          "respect": 2
+         }
+        }
+       }
+      },
+      {
+       "title": "„Ten papier kosztuje”",
+       "desc": "Rada, nazwisko, przysługi. Na zawsze",
+       "result": "„Ile?”, pyta Lucjusz natychmiast, prawie z ulgą, bo to język, który zna. Ustalacie szczegóły w cztery minuty. Draco stoi obok i słucha do końca. „W zeszłym tygodniu mówiłem jej o Tobie”, odzywa się potem. „Że jest jedna osoba, której nie trzeba się bać”. Zbiera ze stołu rękawiczki ojca i podaje mu je. Na Ciebie nie patrzy.",
+       "next": "s5",
+       "need": {
+        "flagsAll": [
+         "q-ch10-leash"
+        ]
+       },
+       "effects": {
+        "moral": {
+         "power": 3
+        },
+        "trace": 3,
+        "rel": {
+         "dorian": {
+          "trust": -3
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "location": "lake",
+     "title": "Nikt nie chce wsiąść pierwszy",
+     "monthFrom": 8,
+     "text": "Maj, przed świtem, dwa dni przed SUM-ami. Przy pomoście kołysze się łódka. Jest Draco z łyżwami pod pachą, naoliwionymi, choć to maj. Jest Narcyza bez rękawiczek. Jest Zgredek w dwóch szalikach. I jest Lucjusz, który stoi na brzegu i patrzy na wodę, jakby była papierem do podpisania. „Tam nic nie ma”, mówi odruchowo. „Jest”, odpowiada Draco. „Trzeba tylko nie odwracać wzroku”. Do świtu zostało siedem minut.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-ch9-elf"
+        ]
+       },
+       "text": "Maj, przed świtem. Przy pomoście kołysze się łódka, a w łódce siedzi Zgredek w czterech szalikach. „Zgredek obiecał pannie, że kiedyś przywiezie kogoś więcej niż sowę!”, oznajmia. Draco trzyma łyżwy, naoliwione, choć to maj. Narcyza przyszła bez rękawiczek. Lucjusz stoi na brzegu. „Tam nic nie ma”, mówi odruchowo. Zgredek patrzy mu prosto w oczy. „Jest, sir”, odpowiada po raz pierwszy w życiu. Do świtu zostało siedem minut."
+      }
+     ],
+     "choices": [
+      {
+       "title": "Wejdź do łódki i wyciągnij do niego rękę",
+       "desc": "Ktoś musi być przy nim, kiedy podpisuje",
+       "result": "Lucjusz patrzy na Twoją dłoń, jakby to był przedmiot nieznanego przeznaczenia. Potem ją bierze. Ma zimne palce. „Boję się wody”, mówi szeptem, tylko do Ciebie. „Ona mnie uczyła pływać”. Łódka przechyla się pod nim i wyrównuje.",
+       "next": "s6",
+       "effects": {
+        "flags": [
+         "q-ch10-sorry"
+        ],
+        "moral": {
+         "compassion": 3
+        }
+       }
+      },
+      {
+       "title": "Rozbij lód wspomnień, dosłownie",
+       "desc": "Confringo: brama z zeszłorocznych belek",
+       "result": "Dwadzieścia pięć lat temu ktoś zabił przystań na wysepce deskami, żeby nikt nie dobił. „Wszyscy z głowami w dół!”, wołasz, czekasz, a potem huk niesie się po wodzie. Deski lecą wysoko. W oknie na wysepce zapala się lampa. Ktoś woła: „Nareszcie!”.",
+       "next": "s6",
+       "spell": "confringo",
+       "effects": {
+        "points": 2,
+        "moral": {
+         "sacrifice": 1
+        }
+       }
+      },
+      {
+       "title": "Popłyńcie bez niego, powoli",
+       "desc": "„Z własnej woli” znaczy: sam",
+       "result": "Draco wiosłuje tyłem do kierunku, więc cały czas widzi ojca, coraz mniejszego. Jest już połowa drogi, kiedy na brzegu coś chlupie. Lucjusz Malfoy idzie do Was przez płyciznę w butach za sześćdziesiąt galeonów, z uniesioną laską. „Zaczekajcie”, mówi. To chyba jego pierwsze „proszę”.",
+       "next": "s6",
+       "effects": {
+        "moral": {
+         "law": 2
+        },
+        "rel": {
+         "dorian": {
+          "respect": 1
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "location": "lake",
+     "title": "Imię",
+     "monthFrom": 8,
+     "text": "Stoi w progu, w trzech swetrach, i patrzy ponad Wami na mężczyznę z mokrymi nogawkami. „Lutek”, mówi. „Osiwiałeś”. Lucjusz otwiera usta i nie wychodzi z nich nic. Pamięta to imię od dwudziestu pięciu lat i ani razu nie powiedział go na głos. „Nie szkodzi”, mówi ona szybko, za szybko. „Przywykłam”. Niebo jaśnieje. Brzegi domku robią się przezroczyste. Draco patrzy na ojca, na nią, a potem na Ciebie.",
+     "variants": [
+      {
+       "when": {
+        "flagsAll": [
+         "q-ch10-sorry"
+        ]
+       },
+       "text": "Lucjusz wysiada ostatni i nie puszcza Twojego rękawa. W progu stoi ona, w trzech swetrach. „Lutek”, mówi. „Osiwiałeś”. „Przepraszam”, odpowiada Lucjusz, zanim ktokolwiek go o to poprosił, i sam wygląda na zaskoczonego, że umie. „Miałem zdążyć to odkręcić”. Ona przechyla głowę. „I co, dorosłeś?”, pyta. Niebo jaśnieje. Brzegi domku robią się przezroczyste. Lucjusz pamięta jej imię i wszyscy czekają, czy je powie."
+      }
+     ],
+     "choices": [
+      {
+       "title": "„Proszę je powiedzieć. Jesteśmy obok”",
+       "desc": "Świadek, z własnej woli, na głos",
+       "result": "„Letycja”, mówi Lucjusz. Prawie bezgłośnie. Ona nie rusza się z miejsca. „Głośniej”, prosi. „Dwadzieścia pięć lat nikt”. „Letycja Malfoy”, mówi Lucjusz. „Moja siostra”. Wschodzi słońce i nic nie znika. Pionowa kreska w liście Dracona sama dorysowuje sobie nóżkę. Nikt poza nim tego nie widzi, bo wszyscy patrzą na próg.",
+       "next": "end:name",
+       "need": {
+        "any": [
+         {
+          "flagsAll": [
+           "q-ch10-sorry"
+          ]
+         },
+         {
+          "flagsAll": [
+           "q-ch10-witness"
+          ]
+         },
+         {
+          "flagsAll": [
+           "q-ch9-mother"
+          ]
+         },
+         {
+          "moral": {
+           "honesty": 12
+          }
+         }
+        ]
+       },
+       "effects": {
+        "moral": {
+         "honesty": 1
+        }
+       }
+      },
+      {
+       "title": "„A jakie imię chciałaby pani mieć?”",
+       "desc": "Tamto wypalili. Można wziąć własne",
+       "result": "Myśli tak długo, że słońce zdąży wyjść do połowy i zawahać się. „Ada”, mówi wreszcie. „Tak miała na imię koleżanka, którą posadziłam przy stole. Pożyczę, zapytam ją listem”. Wysepka drga, jakby chciała zniknąć, i nie znajduje już nikogo, kogo miałaby ukrywać.",
+       "next": "end:own",
+       "effects": {
+        "moral": {
+         "compassion": 1
+        }
+       }
+      },
+      {
+       "title": "Podaj Draconowi srebrną nitkę",
+       "desc": "Dziurę można też po prostu zaszyć",
+       "result": "Draco rozwija na progu gobelin, który przywiózł zwinięty jak dywan. Szyje krzywo, ścieg za ściegiem, a ona trzyma mu materiał, żeby się nie marszczył. Za trzecim ściegiem jej dłonie przestają prześwitywać. Lucjusz stoi obok i podaje nożyczki.",
+       "next": "end:stitch",
+       "effects": {
+        "moral": {
+         "loyalty": 2
+        }
+       }
+      },
+      {
+       "title": "„Imię zostaje u mnie”",
+       "desc": "Trzymasz protokół, więc trzymasz wszystkich",
+       "result": "Wyjmujesz protokół i Lucjusz zamyka usta. Kobieta w progu też już rozumie. „Aha”, mówi bez gniewu. „Znowu ktoś z papierem”. Wyciąga rękę do Dracona i on rzuca się naprzód, wchodzi do wody po kolana, ale chwyta tylko powietrze. Wysepki nie ma. Stoi tak jeszcze, kiedy Lucjusz i Ty jesteście już z powrotem na brzegu.",
+       "next": "end:leash",
+       "need": {
+        "flagsAll": [
+         "q-ch10-leash"
+        ]
+       },
+       "effects": {
+        "moral": {
+         "power": 2
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "endings": [
+    {
+     "id": "name",
+     "title": "Letycja",
+     "text": "Na gobelinie jest nowe miejsce, trochę jaśniejsze, i nikt go nie poprawia. Rada przyjęła dymisję pana Thrale’a, z uprzejmym podziękowaniem. W czerwcu do zamku przychodzi list, pierwszy podpisany. „Letycja Malfoy”, na pół strony, z zawijasami, jak u kogoś, kto długo ćwiczył bez kartki.",
+     "effects": {
+      "points": 4,
+      "rel": {
+       "dorian": {
+        "trust": 3,
+        "respect": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "own",
+     "title": "Ada, za pozwoleniem",
+     "text": "Ada z dawnych lat odpisała po tygodniu: „Bierz. Ja mam też drugie. Kiedy kolacja?”. Na wysepce stoi teraz stół na dwanaście osób. Gobelin w domu Malfoyów ma nadal dziurę, a obok dziury kartkę ręką Narcyzy: „Wyszła. Ma się dobrze”.",
+     "effects": {
+      "points": 4,
+      "rel": {
+       "dorian": {
+        "trust": 3
+       }
+      }
+     }
+    },
+    {
+     "id": "stitch",
+     "title": "Krzywy ścieg",
+     "text": "Srebrna łata świeci w galerii jak małe okno. Lucjusz podobno staje przed nią wieczorami i ani razu nie powiedział nic o przeciągu. Imienia nadal nie wymówił na głos. Ale w maju kazał naoliwić łyżwy i zapytał, jaki jego siostra nosi teraz rozmiar.",
+     "effects": {
+      "points": 4,
+      "rel": {
+       "dorian": {
+        "respect": 2,
+        "trust": 1
+       }
+      }
+     }
+    },
+    {
+     "id": "leash",
+     "title": "Człowiek z papierem",
+     "text": "Malfoyowie kłaniają Ci się pierwsi. Pan Thrale przysłał kartkę z gratulacjami i przecinki stoją w niej na baczność. Co jedenaście dni, siedem minut przed świtem, Draco idzie na brzeg i mówi do pustego jeziora: „Czy pani je?”. Ciebie nie woła.",
+     "effects": {
+      "moral": {
+       "power": 2
+      },
+      "trace": 3,
+      "rel": {
+       "dorian": {
+        "trust": -3,
+        "fear": 2
+       }
+      }
+     }
+    }
+   ],
+   "entries": [
+    {
+     "when": {
+      "quest": {
+       "id": "ch9",
+       "ending": "hold"
+      }
+     },
+     "step": "s1-hold"
+    }
+   ],
+   "notes": "q-ch10-witness: Lucjusz przyznał się przy wszystkich. q-ch10-sorry: Lucjusz przeprosił siostrę, zanim odzyskała imię. q-ch10-leash: gracz użył protokołu jako groźby, warunek jednego zakończenia. Imię ciotki to Letycja. Rozdział zamyka historię listów Dracona."
+  }
+ ]
+}
