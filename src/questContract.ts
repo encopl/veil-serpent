@@ -1,12 +1,12 @@
 /** Kontrakt wydanych questów. Zapisy graczy przechowują identyfikatory scen i numery wyborów, dlatego wydany quest wolno tylko rozszerzać. */
 import type {Quest,QuestChoice,QuestEnding} from './quests';
-type FrozenChoice=Pick<QuestChoice,'title'|'next'|'fight'|'need'|'spell'|'effects'>&{/** Skrót opisu i wyniku. */text:string};
+type FrozenChoice=Pick<QuestChoice,'title'|'next'|'fight'|'need'|'spell'|'potion'|'effects'>&{/** Skrót opisu i wyniku. */text:string};
 export type FrozenQuest={id:string;size:string;giver:string;start:Quest['start'];first:string;entries?:Quest['entries'];steps:{id:string;location:string;choices:FrozenChoice[]}[];endings:(Pick<QuestEnding,'id'|'title'|'effects'>&{text:string})[]};
 export type Contract={version:string;quests:FrozenQuest[]};
 /** FNV-1a: krótki, stabilny skrót treści, bez zależności od środowiska. */
 const digest=(s:string)=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0)!,16777619);return (h>>>0).toString(36)};
 export const freeze=(q:Quest):FrozenQuest=>JSON.parse(JSON.stringify({id:q.id,size:q.size,giver:q.giver,start:q.start,first:q.first,entries:q.entries,
- steps:q.steps.map(s=>({id:s.id,location:s.location,choices:s.choices.map(c=>({title:c.title,text:digest(c.desc+'|'+c.result),next:c.next,fight:c.fight,need:c.need,spell:c.spell,effects:c.effects}))})),
+ steps:q.steps.map(s=>({id:s.id,location:s.location,choices:s.choices.map(c=>({title:c.title,text:digest(c.desc+'|'+c.result),next:c.next,fight:c.fight,need:c.need,spell:c.spell,potion:c.potion,effects:c.effects}))})),
  endings:q.endings.map(e=>({id:e.id,title:e.title,text:digest(e.text),effects:e.effects}))}));
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 /** Dozwolone: nowa scena, nowy wybór na końcu listy, nowe zakończenie i nowe `entries` po starych. Wszystko inne jest naruszeniem. */

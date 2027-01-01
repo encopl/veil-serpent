@@ -19,7 +19,7 @@ const conditions=(q:Quest)=>[...(q.entries??[]).map(e=>e.when),...q.steps.flatMa
 const all=NEW.flatMap(q=>q.steps.flatMap(s=>s.choices.map(c=>({q:q.id,c}))));
 const inside=(c:Condition|undefined,test:(c:Condition)=>boolean):boolean=>!!c&&(test(c)||(c.any??[]).some(x=>inside(x,test)));
 describe('0.6 questy: zakres zlecenia',()=>{
- it('szesnaście questów, po cztery w pakiecie, każdy z trzema zakończeniami',()=>{expect(NEW).toHaveLength(16);expect(QUESTS).toHaveLength(56);for(const q of NEW)expect(q.endings).toHaveLength(3)});
+ it('szesnaście questów, po cztery w pakiecie, każdy z trzema zakończeniami',()=>{expect(NEW).toHaveLength(16);expect(QUESTS.filter(q=>!q.start.year)).toHaveLength(62);for(const q of NEW)expect(q.endings).toHaveLength(3)});
  it('co najmniej 20 wyborów z zaklęciem, 12 z atrybutem i 6 walk w różnych questach',()=>{expect(all.filter(x=>x.c.spell).length).toBeGreaterThanOrEqual(20);expect(all.filter(x=>inside(x.c.need,c=>!!c.attr)).length).toBeGreaterThanOrEqual(12);expect(new Set(all.filter(x=>x.c.fight).map(x=>x.q)).size).toBeGreaterThanOrEqual(6)});
  it('co najmniej 10 questów reaguje na zakończenie wcześniejszego',()=>{expect(NEW.filter(q=>conditions(q).some(c=>refs(c).length>0)).length).toBeGreaterThanOrEqual(10)});
  it('żaden wybór nie wymaga zaklęcia przed miesiącem, w którym można je poznać, jako jedynej drogi',()=>{for(const q of NEW)for(const s of q.steps)expect(s.choices.filter(c=>!c.spell&&!c.need&&!c.fight).length).toBeGreaterThanOrEqual(1)});
@@ -36,5 +36,5 @@ describe('0.6 questy: powiązania',()=>{
  it('żaden nowy quest nie wymaga na starcie ukończenia innego ani konkretnego domu',()=>{for(const q of NEW){expect(q.start.house).toBeUndefined();expect(refs(q.start)).toEqual([]);expect(q.start.flagsAll).toBeUndefined()}});
  it('opcja, do której brakuje tylko rozwoju, jest widoczna, a zależna od przeszłości ukryta',()=>{let open=0,hidden=0;for(const q of NEW)for(const c of q.steps.flatMap(s=>s.choices)){if(!c.need)continue;const p=base(q),story=refs(c.need).length>0||flagRefs(c.need).length>0;if(story){if(!meets(p,c.need)){expect(choiceVisible(p,c)).toBe(false);hidden++}}else if(!c.need.moral&&!c.need.rel){expect(choiceVisible(p,c)).toBe(true);open++}}expect(open).toBeGreaterThan(0);expect(hidden).toBeGreaterThan(0)});
  it('każdy wariant opisuje inną sytuację, a nie powtarza tekst z dopiskiem',()=>{for(const q of NEW)for(const s of q.steps)for(const v of s.variants??[])expect(v.text.includes(s.text.slice(0,120))).toBe(false)});
- it('każdy stan questa ma co najmniej jedną opcję bez kosztu',()=>{for(const q of NEW)for(const p of contexts(q,grown(base(q))))for(const s of q.steps)expect(s.choices.some(c=>!c.need&&!c.spell&&!c.fight&&choiceVisible(p,c))).toBe(true)});
+ it('każdy stan questa ma co najmniej jedną opcję bez kosztu',()=>{for(const q of NEW)for(const p of contexts(q,grown(base(q))))for(const s of q.steps)expect(s.choices.some(c=>!c.need&&!c.spell&&!c.potion&&!c.fight&&choiceVisible(p,c))).toBe(true)});
 });

@@ -240,6 +240,20 @@
               "desc": "Bez bohaterów",
               "result": "„Od dziś rękawice pierze się osobno”, ogłasza Sprout. „Proszę nie pytać”. Oczywiście wszyscy pytają. Neville dopisuje na liście prania, bardzo starannie, „para pierwsza”, i podkreśla.",
               "next": "end:general"
+            },
+            {
+              "title": "Podsuń mu pod stołem maść na czyraki",
+              "desc": "Eliksir na czyraki, nikt nie zobaczy",
+              "result": "Neville rozwija bandaż pod obrusem i syczy cicho, a potem przestaje. Po zupie ma już dwie zdrowe ręce i kłopot, bo ktoś mógłby zapytać. Zawija je więc z powrotem. „Dla niepoznaki”, szepcze i po raz pierwszy tego dnia wygląda na zadowolonego.",
+              "next": "end:twenty",
+              "potion": "boils",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 2
+                  }
+                }
+              }
             }
           ]
         }
@@ -1290,6 +1304,23 @@
                   }
                 }
               }
+            },
+            {
+              "title": "Wlej Eliksir Spokoju do kipiącego kociołka",
+              "desc": "Para dojdzie do każdego stołu",
+              "result": "Kipi jeszcze raz i przestaje. Para pachnie walerianą i idzie między stołami wolniej niż Snape. Ramiona opadają jedne po drugich. „Panie profesorze”, mówi Neville, „a gdyby się pomylić o pół grama?” Snape wciąga powietrze, żeby odpowiedzieć ostro. Nie wychodzi mu.",
+              "next": "end:trust",
+              "potion": "calm",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "respect": 1
+                  }
+                },
+                "mentor": {
+                  "crewe": 1
+                }
+              }
             }
           ]
         }
@@ -1601,6 +1632,20 @@
               "desc": "Każdy ma własną ramę i własne słowa",
               "result": "Do kolacji macie jedenaście popołudni, dwie bitwy i przepis na zupę. O pożarze nie mówi nikt. Hermiona zakłada nową teczkę i podpisuje ją: „Rzeczy, o które nikt nie pytał”.",
               "next": "end:archive",
+              "effects": {
+                "rel": {
+                  "hermione": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "title": "Skrop ramę Eliksirem Słodkiego Snu",
+              "desc": "Niech raz przyśni się coś własnego",
+              "result": "Farba ciemnieje i jaśnieje. Pani opiera policzek o ramę i zasypia przed całą kolejką. Nick salutuje. Rano opowiada mu sen: było za jasno, malarz się śmiał, a potem ktoś zaniósł ją do cienia. O pożarze nie ma w nim ani słowa.",
+              "next": "end:peace",
+              "potion": "sleep",
               "effects": {
                 "rel": {
                   "hermione": {

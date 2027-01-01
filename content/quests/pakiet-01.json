@@ -691,6 +691,20 @@
               "desc": "Nie wymuszaj publicznej rozmowy",
               "result": "Lupin kończy ćwiczenie bez ogłaszania przyczyny. Neville wraca po zajęciach i prosi o możliwość prywatnej praktyki.",
               "next": "end:quiet"
+            },
+            {
+              "title": "Podaj Neville’owi Eliksir Spokoju",
+              "desc": "Zdecyduje, czy chce go wypić",
+              "result": "Neville ogląda fiolkę pod światło i oddaje Ci ją zakorkowaną. „Dobrze wiedzieć, że jest”, mówi. „Postaw ją na ławce”. Potem unosi różdżkę. Fiolka stoi tam do końca ćwiczeń, a tydzień później bierze ją ktoś, kto liczył najgłośniej.",
+              "next": "end:self",
+              "potion": "calm",
+              "effects": {
+                "rel": {
+                  "mira": {
+                    "trust": 2
+                  }
+                }
+              }
             }
           ],
           "variants": [

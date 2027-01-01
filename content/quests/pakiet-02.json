@@ -535,6 +535,20 @@
                   }
                 }
               }
+            },
+            {
+              "title": "Postaw na stoliku Eliksir Bystrości",
+              "desc": "Jedna fiolka, siedem osób",
+              "result": "Nikt nie chce wypić całej. Orla wpada na to, żeby każdy wziął łyk i od razu tłumaczył następnemu. Bystrości starcza na osiem zadań. Starszy Krukon dostaje ostatni łyk, bo umiał krok piąty. Siada, zanim zdąży zapytać, czy wolno.",
+              "next": "end:circle",
+              "potion": "wit",
+              "effects": {
+                "rel": {
+                  "cho": {
+                    "trust": 2
+                  }
+                }
+              }
             }
           ]
         }
@@ -995,6 +1009,18 @@
               "desc": "Ustal wspólne kryterium",
               "result": "Sprout i Pomfrey wspólnie ustalają granice pobierania materiału. Neville pilnuje warunków hodowli i nie musi sam ponosić odpowiedzialności.",
               "next": "end:joint"
+            },
+            {
+              "title": "Zanieś chłopcu Eliksir Wiggenowy",
+              "desc": "Skończy boleć, a kiełek zostanie cały",
+              "result": "Pani Pomfrey wącha fiolkę, unosi brew i odlicza krople. „Kto to warzył?” Chłopiec przestaje zaciskać zęby jeszcze przed kolacją. Sprout długo stoi nad kiełkiem. Potem zdejmuje rękawice i kłania się Tobie, a nie jemu.",
+              "next": "end:preserve",
+              "potion": "wiggen",
+              "effects": {
+                "mentor": {
+                  "brant": 2
+                }
+              }
             }
           ],
           "variants": [

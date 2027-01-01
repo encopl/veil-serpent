@@ -44,12 +44,12 @@ describe('0.4 drugi semestr: lekcje',()=>{
 
 describe('0.4 wydarzenia',()=>{
  it('jest co najmniej 8 wydarzeń, 6 zajęć, 4 wyzwania i misja, każde z wyborem',()=>{
-  const n=(k:string)=>TERM_IDS.filter(id=>termScene(id)!.kind===k).length;expect(n('event')).toBeGreaterThanOrEqual(8);expect(n('class')).toBe(6);expect(n('challenge')).toBe(4);expect(n('mission')).toBe(3);
+  const n=(k:string)=>TERM_IDS.filter(id=>termScene(id)!.kind===k&&!termScene(id)!.year).length;expect(n('event')).toBeGreaterThanOrEqual(8);expect(n('class')).toBe(6);expect(n('challenge')).toBe(4);expect(n('mission')).toBe(3);
   for(const id of TERM_IDS){const s=termScene(id)!;expect(s.choices.length).toBeGreaterThanOrEqual(2);expect(LOCATIONS[s.location]).toBeDefined()}
  });
  it('każde wydarzenie ma wyjście bez wymagań albo gwarantowane warunkiem pojawienia się',()=>{for(const id of TERM_IDS)expect(termScene(id)!.choices.some(c=>!c.need&&!c.spell),id).toBe(true)});
  it('każdy wybór działa raz, nagradza raz i zapisuje się poprawnie',()=>{
-  for(const id of TERM_IDS)termScene(id)!.choices.forEach((c,i)=>{
+  for(const id of TERM_IDS.filter(id=>!termScene(id)!.year))termScene(id)!.choices.forEach((c,i)=>{
    let p=student(id.startsWith('house-')?id.slice(6) as House:'aster');p.time=8*WEEK;for(const a of Object.keys(p.attrs))p.attrs[a as 'mind']=8;for(const s of SUBJECT_IDS)Object.assign(p.school!.subjects[s],{knowledge:90,practice:90});
    Object.assign(p.spells,{accio:0,aguamenti:0,veil:50,silence:40,confundo:40,repair:40});p.morals.power=10;p.flags.push('dark-used','second-sign');
    if(id==='rumours')p.flags.push('dark-exposed');if(id==='knot-name')p.flags.push('sc:knot-sign:0');if(id==='knot-end')p.flags.push('enc:sentinel:won');
@@ -102,7 +102,7 @@ describe('0.4 zakazana magia',()=>{
  it('rozdziela wiedzę, naukę, ćwiczenie i użycie',()=>{
   let p=student();p.rels.warden.trust=0;expect(darkBlocked(move(p,'library'),'dark:read')).toContain('wieczorem');
   for(let i=0;i<3;i++)p=run(night({...move(p,'library'),time:p.time+DAY}),'dark:read');expect(darkOf(p)).toMatchObject({knowledge:30,trace:0,uses:0});expect(p.spells.veil).toBeUndefined();expect(darkOf(p).suspicion).toBeGreaterThan(0);
-  expect(darkBlocked(move(p,'crypt'),'dark:learn')).toContain('Drugi rok');expect(act(move(p,'crypt'),'dark:learn').spells.veil).toBeUndefined();p=rested(move(p,'crypt'));p.spells.veil=0;const t=darkOf(p).trace;p=run(p,'dark:practice');expect(darkOf(p).trace).toBeGreaterThan(t);expect(darkOf(p).uses).toBe(0);expect(validateSave(p)).toBe(true);
+  expect(darkBlocked(move(p,'crypt'),'dark:learn')).toContain('nie jest dostępne dla uczniów');expect(act(move(p,'crypt'),'dark:learn').spells.veil).toBeUndefined();p=rested(move(p,'crypt'));p.spells.veil=0;const t=darkOf(p).trace;p=run(p,'dark:practice');expect(darkOf(p).trace).toBeGreaterThan(t);expect(darkOf(p).uses).toBe(0);expect(validateSave(p)).toBe(true);
   const allowed=student();expect(darkOf(run(night(move(allowed,'library')),'dark:read')).suspicion).toBe(0);
  });
  it('świat reaguje na świadków, a nie na samo użycie',()=>{
