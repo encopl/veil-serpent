@@ -191,3 +191,7 @@ Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
 | 183 | 2.3.0-beta: wieczorem włącz Lumos, a zimą wyjdź na dziedziniec | Światło wokół postaci; leży i pada śnieg |
 | 184 | 2.3.0-beta: pochodź 10 minut | Telefon nie grzeje się mocno, a gra nie zwalnia |
 | 185 | 2.3.0-beta: Ustawienia → wyłącz „Spacer w 2D” | Wraca widok z listą czynności |
+| 186 | 2.4.0-beta: wejdź do Sali Zaklęć, lochów i szklarni, potem wyjdź | Sala wyłania się z ciemności, a wychodzisz pod te same drzwi |
+| 187 | 2.4.0-beta: znajdź drzwi ze znakiem „✎” i porozmawiaj z nauczycielem | Widać lekcję, która teraz trwa, i da się ją zacząć |
+| 188 | 2.4.0-beta: lochy: podejdź do kociołka | Otwiera się warzenie i szafka ze składnikami |
+| 189 | 2.4.0-beta: zejdź do krypty (zapis z otwartą kryptą) | Runy świecą, ekran jest czytelny mimo mroku |

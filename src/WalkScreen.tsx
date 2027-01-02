@@ -5,7 +5,7 @@ import {calendar} from './calendar';
 import {LOCATIONS,type Location} from './data';
 import {clock,maxHP,maxMana,type Player} from './engine';
 import {PEOPLE,type PersonId} from './people';
-import {DOORS,MAIN,PARTS,WALKS,callsAt,doorShut,exitOf,isWalk,people,zoneAt,type Part,type Spot,type Walk} from './walk';
+import {DOORS,MAIN,PARTS,SPOTS,WALKS,callsAt,doorShut,exitOf,isWalk,people,zoneAt,type Part,type Spot,type Walk} from './walk';
 import {WalkScene,entryOf,type Place,type Scene,type Target} from './walkScene';
 import {yearTime} from './year';
 import {SHY,SMALL_TALK} from './walkTexts';
@@ -22,10 +22,11 @@ export function WalkScreen({p,calm,hint,date,status,part,news,closeNews,go,leave
  const box=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),knob=useRef<HTMLDivElement>(null),panel=useRef<HTMLElement>(null),scene=useRef<WalkScene|null>(null);
  const [near,setNear]=useState<Target|null>(null),[sheet,setSheet]=useState<Sheet|null>(null),[lumos,setLumos]=useState(false),[zone,setZone]=useState<Walk|null>(()=>{const s=startAt(p);return zoneAt(s.x,s.y)});
  const light=lumos&&p.spells.light!==undefined,open=sheet!==null||!!news,month=calendar(yearTime(p)).month;
- const folk=useMemo(()=>people(p),[p]),marks=useMemo(()=>{const m=new Map<string,string>(),put=(id:string,l:Location,own:boolean)=>{const c=callsAt(p,l);if(c.story)m.set(id,'✦');else if(c.event||(!own&&c.givers.length))m.set(id,'!')};for(const k of WALKS)put(MAIN[k].id,k,true);for(const d of DOORS)put(d.id,d.door!,false);return m},[p]);
+ const folk=useMemo(()=>people(p),[p]),marks=useMemo(()=>{const m=new Map<string,string>(),put=(id:string,l:Location,own:boolean)=>{const c=callsAt(p,l);const foe=own?[MAIN[l as Walk],...SPOTS].find(s=>s.at===l&&s.parts?.includes('duels'))!.id:id;if(c.foe)m.set(foe,'!');if(c.lesson)m.set(id,'✎');if(c.event||(!own&&c.givers.length))m.set(id,'!');if(c.story)m.set(id,'✦')};for(const k of WALKS)put(MAIN[k].id,k,true);for(const d of DOORS)put(d.id,d.door!,false);return m},[p]);
  const state:Scene={house:p.house,hero:p.portrait,period:clock(p).period==='Wieczór'?3:calendar(p.time).period,snow:month>=3&&month<=5,lumos:light,calm,cryptOpen:p.flags.includes('crypt-open'),folk,marks,stop:open};
  const use=(t:Target)=>{
   if(t.kind==='person'){setSheet({kind:'person',who:t.who,quest:t.quest});return}
+  if(t.spot.out){const to=stepOut(p);scene.current?.go(kept!.at);setZone(zoneAt(kept!.at.x,kept!.at.y));go(to);return}
   if(t.spot.door&&doorShut(p,t.spot)===null){go(t.spot.door);return}setSheet({kind:'spot',spot:t.spot})};
  const live=useRef({p,use,go});live.current={p,use,go};
  useEffect(()=>{
@@ -45,7 +46,7 @@ export function WalkScreen({p,calm,hint,date,status,part,news,closeNews,go,leave
  const talk=(who:PersonId)=>SMALL_TALK[who]?.[state.period]??SHY;
  const body=()=>{
   if(!sheet)return null;
-  if(sheet.kind==='person'){const busy=sheet.quest&&folk.some(n=>n.quest&&n.who===sheet.who&&n.at===p.location);return busy?part('quests',sheet.who):<div className="walk-talk"><img src={personArt(sheet.who)} alt={'Portret: '+PEOPLE[sheet.who]}/><p>{sheet.quest?'Na razie to wszystko.':'„'+talk(sheet.who)+'”'}</p></div>}
+  if(sheet.kind==='person'){const busy=sheet.quest&&folk.some(n=>n.quest&&n.who===sheet.who&&n.at===p.location);const class_=!sheet.quest&&folk.some(n=>n.teach&&n.who===sheet.who&&n.at===p.location);return busy?part('quests',sheet.who):<><div className="walk-talk"><img src={personArt(sheet.who)} alt={'Portret: '+PEOPLE[sheet.who]}/><p>{sheet.quest?'Na razie to wszystko.':'„'+talk(sheet.who)+'”'}</p></div>{class_&&part('studies')}</>}
   if(sheet.kind==='spot'){const why=doorShut(p,sheet.spot);return <>{sheet.spot.text.map(x=><p className="muted" key={x}>{x}</p>)}{why&&<p className="why">{why}</p>}{sheet.spot.parts?.map(k=><React.Fragment key={k}>{part(k,undefined,true)}</React.Fragment>)}</>}
   return <>{PARTS.map(k=><React.Fragment key={k}>{part(k)}</React.Fragment>)}<button className="secondary" onClick={turnOff}>Wyłącz spacer i wróć do listy</button></>};
  const title=!sheet?'Co się wydarzyło':sheet.kind==='all'?LOCATIONS[p.location].name:sheet.kind==='person'?PEOPLE[sheet.who]:sheet.spot.name;

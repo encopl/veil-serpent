@@ -386,7 +386,7 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Bez własności Pokémonów:** żadnych ich grafik, nazw ani dźwięków.
 - **Widok z listą ruchów zostaje** w ustawieniach. Nowa informacja o walce musi trafić na oba ekrany.
 
-## 35. Spacer po zamku (2.3.0)
+## 35. Spacer po zamku (2.3.0, 2.4.0)
 
 - **Spacer to droga do czynności, a nie nowe zasady.** Panel pokazuje te same części co widok z listą (`PARTS` w `walk.ts`). Nowa czynność w sali musi trafić do jednej z nich.
 - **Żadna czynność nie może zginąć.** Główne miejsce sali przejmuje wszystko, czego nie ma gdzie indziej, a pełna lista jest pod przyciskiem „Lista”. Pilnuje tego test.
@@ -394,4 +394,7 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Pozycja na planie nie trafia do zapisu.** Po otwarciu gry postać stoi przy wejściu do sali, w której była.
 - **Osoba z questem stoi tam, gdzie rozgrywa się jego scena.** Jedna osoba może więc czekać w dwóch salach.
 - **Teksty otoczenia** (`walkTexts.ts`) nic nie dają i nie zależą od roku ani wyborów.
-- **Sala Zaklęć, lochy, szklarnie, krypta, wieś, Las i jezioro** otwierają się przez drzwi w widoku z listą. Ich plany należą do 2.4.0 i 2.5.0.
+- **Sala Zaklęć, lochy, szklarnie i krypta** (2.4.0) to osobne sale na tym samym planie. Łączą je z zamkiem tylko drzwi, więc wychodzi się pod te same drzwi, którymi się weszło.
+- **Znak „✎”** oznacza lekcję z planu, na którą można teraz wejść. Lekcje prowadzi dalej silnik szkoły, a nie spacer.
+- **Flitwick, Snape i Sprout** stoją w swoich salach. Gdy nie mają questa, rozmowa z nimi pokazuje zajęcia.
+- **Wieś, Las i jezioro** otwierają się przez drzwi w widoku z listą. Ich plany należą do 2.5.0.
