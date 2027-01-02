@@ -1,3 +1,4 @@
+import type {PersonId} from './people';
 import {fieldCost} from './way';
 import {foresee} from './foresight';
 import {Taken} from './ArchiveScreen';
@@ -21,10 +22,10 @@ function Scene({p,q,run}:{p:Player;q:Quest;run:(a:string)=>void}){
   return <button className="choice" key={a} disabled={why!==null} onClick={()=>run(a)}><span><b>{c.title}</b><small>{c.desc}{c.spell&&' · '+fieldCost(p,c.spell)+' EM'}{c.need?.way&&' · droga: '+c.need.way.map(w=>SPECIALIZATIONS[w].name).join(', ')}{c.potion&&' · zużywa: '+POTIONS[c.potion].name}{c.fight&&' · starcie'}</small>{foresee(p,q,c).map(t=><small className="strength" key={t}>{t}</small>)}{by.length>0&&<small className="strength">Dzięki Tobie: {by.join(', ')}</small>}<Taken k={q.id+'/'+s.id+':'+i}/>{why&&<small className="why">{why}</small>}</span><i>›</i></button>})}</>;
 }
 /** Questy, których bieżąca scena rozgrywa się tutaj. Rozpoczęte są otwarte, najwyżej trzy nowe czekają zwinięte, a reszta mieści się pod jednym przyciskiem. */
-export function LocationQuests({p,run}:{p:Player;run:(a:string)=>void}){
- const {active,offers,rest}=questsHere(p),tracked=trackedQuest(p)?.id;
+export function LocationQuests({p,run,who}:{p:Player;run:(a:string)=>void;/** Tylko questy tej osoby. */who?:PersonId}){
+ const here=questsHere(p),mine=(q:Quest)=>!who||q.giver===who,active=here.active.filter(mine),offers=(who?[...here.offers,...here.rest]:here.offers).filter(mine),rest=who?[]:here.rest,tracked=trackedQuest(p)?.id;
  const head=(q:Quest,label:string)=><><Giver q={q}/><span><small className="eyebrow">{q.id===tracked?'★ ':''}{label}</small><b>{q.title}</b><small>{PEOPLE[q.giver]}</small></span></>;
- const offer=(q:Quest)=><details className="school-event quest" key={q.id}><summary className="quest-head">{head(q,q.size==='chapter'?'NOWY ROZDZIAŁ':'NOWY QUEST')}<i>›</i></summary><Scene p={p} q={q} run={run}/></details>;
+ const offer=(q:Quest)=><details className="school-event quest" key={q.id} open={who&&active.length+offers.length===1?true:undefined}><summary className="quest-head">{head(q,q.size==='chapter'?'NOWY ROZDZIAŁ':'NOWY QUEST')}<i>›</i></summary><Scene p={p} q={q} run={run}/></details>;
  return <>{active.map(q=><article className="school-event quest" key={q.id+questRecord(p,q.id)!.step}><div className="quest-head">{head(q,(q.size==='chapter'?'ROZDZIAŁ · ':'QUEST · ')+parts(p,q).toUpperCase())}</div><Scene p={p} q={q} run={run}/></article>)}
   {offers.map(offer)}{rest.length>0&&<details className="training more-quests"><summary>Pozostałe sprawy w tym miejscu ({rest.length})</summary>{rest.map(offer)}</details>}</>;
 }

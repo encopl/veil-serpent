@@ -5,6 +5,7 @@ const engine=process.env.BROWSER==='webkit'?'webkit':'chromium',url=process.env.
 const browser=await (engine==='webkit'?webkit.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']}));
 try{
  const context=await browser.newContext({viewport:{width:430,height:932},isMobile:true,hasTouch:true}),page=await context.newPage(),errors=[],asked=[];page.setDefaultTimeout(8000);page.on('pageerror',e=>errors.push(String(e)));page.on('request',r=>asked.push(r.url()));
+ await context.addInitScript(()=>{if(!localStorage.getItem('veil-settings'))localStorage.setItem('veil-settings','{"walk":false}')});
  await page.addInitScript(()=>{const w=window;w.heard={contexts:[],starts:[]};const Base=w.AudioContext;w.AudioContext=class extends Base{constructor(...a){super(...a);w.heard.contexts.push(this)}};const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){w.heard.starts.push({loop:this.loop,seconds:this.buffer.duration});return start.apply(this,a)}});
  const heard=()=>page.evaluate(()=>({contexts:window.heard.contexts.map(c=>c.state),starts:window.heard.starts})),menu=()=>page.getByRole('button',{name:'Menu główne'}).click(),setting=()=>page.getByRole('checkbox',{name:/^Dźwięk/});
  const settings=async()=>{await page.getByRole('button',{name:'Ustawienia i kopie zapasowe'}).click();await setting().waitFor()};

@@ -1,12 +1,14 @@
 # Handoff dla ChatGPT: Veil of the Serpent
 
-Stan na 1 stycznia 2027, wersja `2.0.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
+Stan na 2 stycznia 2027, wersja `2.3.0-beta.1`. Ten plik wystarczy do pracy i zastępuje wszystkie wcześniejsze instrukcje. **Zdradza całą fabułę.**
 
-- **Gra opublikowana (0.7.0, sam pierwszy rok):** https://encopl.github.io/veil-serpent/
+- **Gra opublikowana:** https://encopl.github.io/veil-serpent/
 - **Repozytorium:** https://github.com/encopl/veil-serpent
 - Enco decyduje o fabule i kierunku. Enco pisze po polsku.
 
-**Uwaga: na GitHubie nie zobaczysz najnowszej gry.** W `main` jest 0.7.0, a wersje od 0.8.0 do 2.0.1 czekają w otwartych Pull Requestach na zgodę Enco. Najnowszy kod jest na gałęzi `feature/2.0.1-balance`. Enco może Ci wkleić lub załączyć konkretny plik, jeśli go potrzebujesz.
+**Gdzie jest kod.** W `main` są wszystkie wersje do 2.2.0. Wersja 2.3.0 czeka w Pull Requeście na zgodę Enco.
+
+**Nowe od 2.1.0:** mecze quidditcha w 2D, arena pojedynków (2.2.0) i spacer po zamku w 2D (2.3.0). Zmieniają sposób grania, a nie fabułę, questy ani zapis. Szczegóły: `docs/PLAN-2.1.0.md`, `docs/PLAN-2.2.0.md`, `docs/PLAN-2.3.0.md`.
 
 **Podział pracy.** Ty proponujesz kierunek, redagujesz i piszesz treść. Claude rozwija kod, sprawdza treść w silniku i testuje. Od roku II fabułę i questy pisał Claude na podstawie tematów wybranych przez Enco.
 

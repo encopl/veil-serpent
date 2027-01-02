@@ -4,7 +4,7 @@ const engine=process.env.BROWSER==='webkit'?'webkit':'chromium';const browser=aw
 const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true,deviceScaleFactor:2});
 const page=await context.newPage();page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(String(e)));
 // Widok z listą ruchów zostaje w ustawieniach. Arenę sprawdza smoke-arena.
-await page.addInitScript(()=>{if(!localStorage.getItem('veil-settings'))localStorage.setItem('veil-settings','{"arena":false}')});
+await page.addInitScript(()=>{if(!localStorage.getItem('veil-settings'))localStorage.setItem('veil-settings','{"arena":false,"walk":false}')});
 const baseURL=process.env.BASE_URL||'http://127.0.0.1:4173/';await page.goto(baseURL);await page.getByText('Nie masz jeszcze żadnego czarodzieja.').waitFor();
 await page.screenshot({path:'/tmp/veil-home-'+engine+'.png'});await page.getByRole('button',{name:'Rozpocznij nową historię'}).click();await page.getByPlaceholder('np. Rowan Ashford').fill('Rowan Ashford');
 await page.getByRole('button',{name:'Dalej'}).click();await page.getByRole('button',{name:/Ravenclaw/}).first().click();await page.getByRole('button',{name:'Dalej'}).click();await page.getByRole('button',{name:/Przekrocz bramy/}).click();
