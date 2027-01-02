@@ -1,6 +1,6 @@
 # Projekt i raport 2.3.0: spacer po Hogwarcie w 2D
 
-Wersja `2.3.0-beta.1`, 2 stycznia 2027. Kierunek i cały plan mają zgodę Enco. Wersja czeka na ocenę. Prototyp został w `prototypes/spacer/`.
+Wersja `2.3.0-beta.1`, 2 stycznia 2027. Kierunek i cały plan mają zgodę Enco. Opublikowana 2 stycznia 2027. Ciąg dalszy: [RAPORT-2.4.0.md](RAPORT-2.4.0.md). Prototyp został w `prototypes/spacer/`.
 
 ![Korytarz na ekranie iPhone’a](img/2.3.0/korytarz.webp)
 

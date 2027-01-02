@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {readFileSync,readdirSync} from 'node:fs';
-import {DOORS,MAIN,PARTS,PROPS,RESIDENTS,SPOTS,STANDS,T,WALKS,ZONES,callsAt,doorShut,exitOf,isWalk,people,route,solid,zoneAt,type Walk} from './walk';
+import {DOORS,EXITS,MAIN,MAINLAND,PARTS,PROPS,RESIDENTS,SPOTS,STANDS,T,WALKS,ZONES,callsAt,doorShut,exitOf,isWalk,people,route,solid,zoneAt,type Walk} from './walk';
 import {LOCATIONS,type Location} from './data';
 import {createPlayer,move,type Player} from './engine';
 import {PEOPLE} from './people';
@@ -9,13 +9,17 @@ import {readSettings} from './settings';
 import {LOOKS} from './walkPeople';
 import {SMALL_TALK} from './walkTexts';
 const hero=()=>createPlayer({name:'Test',portrait:0,house:'thorn',origin:'ordinary',wand:'ash',trait:'control'});
-const start=ZONES.hall.entry.map(v=>v*T) as [number,number];
-const ends=(x:number,y:number,blocks={} as Parameters<typeof route>[4])=>route(start[0],start[1],x,y,Array.isArray(blocks)?blocks:[]).at(-1)??start;
+/** Sale za drzwiami leżą osobno, więc drogę zaczyna się przy ich wejściu. */
+const startOf=(x:number,y:number)=>ZONES[x<MAINLAND*T?'hall':zoneAt(x,y)??'hall'].entry.map(v=>v*T) as [number,number];
+const ends=(x:number,y:number,blocks:Parameters<typeof route>[4]=[])=>{const s=startOf(x,y);return route(s[0],s[1],x,y,blocks).at(-1)??s};
+const islands=WALKS.filter(k=>ZONES[k].box[0]>MAINLAND);
 /** Wszystkie dawne zapisy: pojedyncze i zestawy. */
 const old:[string,Player][]=readdirSync('tests/fixtures').filter(f=>/^saves?-/.test(f)).flatMap(f=>{const raw=JSON.parse(readFileSync('tests/fixtures/'+f,'utf8')) as {player?:Player;players?:Record<string,Player>};return raw.player?[[f,raw.player] as [string,Player]]:Object.entries(raw.players??{}).map(([k,p]):[string,Player]=>[f+' '+k,p])});
 describe('spacer 2D',()=>{
  it('każde miejsce ma wszystkie części widoku z listą, a żadna się nie powtarza',()=>{for(const at of WALKS){const parts=SPOTS.filter(s=>s.at===at).flatMap(s=>s.parts??[]);expect([...parts].sort(),at).toEqual([...PARTS].sort());expect(MAIN[at].parts).toContain('quests')}});
- it('każda lokacja to sala na planie albo drzwi',()=>{for(const l of Object.keys(LOCATIONS) as Location[])expect(isWalk(l)!==DOORS.some(d=>d.door===l),l).toBe(true)});
+ it('każda lokacja to sala na planie albo drzwi, a osobne sale mają drzwi i wyjście',()=>{for(const l of Object.keys(LOCATIONS) as Location[])expect((isWalk(l)&&!islands.includes(l))!==DOORS.some(d=>d.door===l),l).toBe(true);expect(islands).toEqual(['classroom','dungeon','greenhouse','crypt']);expect(EXITS.map(e=>e.at)).toEqual(islands);for(const k of islands)expect(exitOf(k).to).toBe(k==='crypt'||k==='greenhouse'?'court':'hall')});
+ it('z osobnej sali nie da się wyjść bez drzwi',()=>{for(const k of islands){const [x,y]=ZONES[k].entry;for(const other of WALKS.filter(o=>o!==k)){const e=route(x*T,y*T,ZONES[other].entry[0]*T,ZONES[other].entry[1]*T).at(-1)??[x*T,y*T];expect(zoneAt(e[0],e[1]),k+' '+other).toBe(k)}}});
+ it('lekcja z planu jest zaznaczona tylko w swojej sali i tylko wtedy, gdy można na nią pójść',()=>{const p={...hero(),stage:1} as Player;let seen=0;for(let time=0;time<20;time++){const on=(Object.keys(LOCATIONS) as Location[]).filter(l=>callsAt({...p,time},l).lesson);expect(on.length).toBeLessThan(2);seen+=on.length}expect(seen).toBeGreaterThan(3)});
  it('do każdego miejsca, drzwi i przedmiotu da się dojść',()=>{for(const s of SPOTS){const [x,y]=ends(s.x,s.y);expect(Math.hypot(x-s.x,y-s.y),s.id).toBeLessThan(44)}});
  it('wejścia leżą w swoich salach i nie w meblach',()=>{for(const at of WALKS){const [x,y]=ZONES[at].entry;expect(solid(x*T,y*T),at).toBe(false);expect(zoneAt(x*T,y*T)).toBe(at);expect(ends(x*T,y*T)).toEqual([expect.closeTo(x*T,-2),expect.closeTo(y*T,-2)])}});
  it('wyjście zza drzwi prowadzi na wolne pole przy tych samych drzwiach',()=>{for(const d of DOORS){const e=exitOf(d.door!);expect(solid(e.x,e.y),d.id).toBe(false);expect(Math.hypot(e.x-d.x,e.y-d.y)).toBeLessThan(30);const z=zoneAt(e.x,e.y);if(z)expect(z).toBe(e.to)}});
