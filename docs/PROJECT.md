@@ -386,7 +386,7 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Bez własności Pokémonów:** żadnych ich grafik, nazw ani dźwięków.
 - **Widok z listą ruchów zostaje** w ustawieniach. Nowa informacja o walce musi trafić na oba ekrany.
 
-## 35. Spacer po zamku (2.3.0, 2.4.0)
+## 35. Spacer po zamku (2.3.0–2.5.0)
 
 - **Spacer to droga do czynności, a nie nowe zasady.** Panel pokazuje te same części co widok z listą (`PARTS` w `walk.ts`). Nowa czynność w sali musi trafić do jednej z nich.
 - **Żadna czynność nie może zginąć.** Główne miejsce sali przejmuje wszystko, czego nie ma gdzie indziej, a pełna lista jest pod przyciskiem „Lista”. Pilnuje tego test.
@@ -397,4 +397,5 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Sala Zaklęć, lochy, szklarnie i krypta** (2.4.0) to osobne sale na tym samym planie. Łączą je z zamkiem tylko drzwi, więc wychodzi się pod te same drzwi, którymi się weszło.
 - **Znak „✎”** oznacza lekcję z planu, na którą można teraz wejść. Lekcje prowadzi dalej silnik szkoły, a nie spacer.
 - **Flitwick, Snape i Sprout** stoją w swoich salach. Gdy nie mają questa, rozmowa z nimi pokazuje zajęcia.
-- **Wieś, Las i jezioro** otwierają się przez drzwi w widoku z listą. Ich plany należą do 2.5.0.
+- **Hogsmeade, skraj Lasu i jezioro** (2.5.0) leżą osobno, pod gołym niebem. Zasady wstępu zostają w `placeShut()`: weekendy i zgoda, furtka zamykana wieczorem.
+- **Każda lokacja ma już swój plan.** Nowa lokacja w `LOCATIONS` potrzebuje planu i drzwi w `walk.ts`. Pilnuje tego test.

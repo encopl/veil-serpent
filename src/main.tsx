@@ -18,8 +18,8 @@ import {EveningBoard,LocationScenes} from './TermScreen';
 import {LocationQuests,QuestJournal} from './QuestScreen';
 import {track} from './questJournal';
 import {Bag,BrewScreen,LocationCraft} from './CraftScreen';
-import {DOORS,PARTS,isWalk,type Part} from './walk';
-import {WalkScreen,forgetPlace,stepOut} from './WalkScreen';
+import {PARTS,isWalk,type Part} from './walk';
+import {WalkScreen,forgetPlace} from './WalkScreen';
 import type {PersonId} from './people';
 import {LocationTravel,TripScreen} from './TravelScreen';
 import {ClubBoard,ClubScreen,LocationClubs} from './ClubScreen';
@@ -103,7 +103,7 @@ function App(){
   case 'misc':return <>{loc==='library'&&<>{choice('Kup atlas osłon','20 sykli · +1 Kontrola',()=>doAct('buy-book'),p.coins<20||!!p.items.book)}{choice('Studium zaklęć','Odkryj Silencio · wiedza z Zaklęć',()=>doAct('library-study'),p.stage<1||p.flags.includes('library-study'))}{school.detention&&choice('Odbyj szlaban','Dwie pory dnia · odblokuj pomoc profesora',()=>doAct('detention'))}</>}{loc==='court'&&<>{choice('Pokaz zaklęć użytkowych',p.flags.includes('utility-lesson')?'Pokaz za Tobą':'Odkryj Alohomorę, Reparo i Wingardium Leviosa',()=>doAct('utility-lesson'),p.stage<1||p.flags.includes('utility-lesson'))}{choice('Pokaz rozbrajania',p.flags.includes('lesson')?'Pokaz za Tobą':'Odkryj Expelliarmus · doświadczenie',()=>doAct('lesson'),p.flags.includes('lesson'))}{choice('Trening zaklęć','Doskonal poznane czary.',()=>setTab('magic'))}</>}{loc==='dorm'&&choice('Odpocznij','Odzyskaj zdrowie i energię. Mija część dnia.',()=>doAct('rest'))}{loc==='crypt'&&<p className="muted">Kamień pod stopami jest chłodny i cichy.</p>}</>;
  }};
  const review=p.duel?<DuelReview d={p.duel} close={()=>doAct('duel:close')}/>:null;
- const walking=set.walk&&tab==='story'&&!locked&&isWalk(p.location),outdoors=set.walk&&!isWalk(p.location)?DOORS.find(d=>d.door===p.location):undefined;
+ const walking=set.walk&&tab==='story'&&!locked&&isWalk(p.location);
  const story=()=>{
  if(p.combat&&set.arena)return <ArenaScreen key={p.id+p.combat.seed+p.combat.kind} p={p} calm={set.calm} four={set.four} save={q=>commit(q,undefined,true)} leave={()=>void home()} status={status}/>;
  if(p.combat)return <DuelScreen p={p} cast={a=>commit(battle(p,a),a)}/>;
@@ -113,7 +113,7 @@ function App(){
  if(p.quidditch?.match)return <MatchScreen p={p} run={doAct} set={set} change={change}/>;
  if(p.clubs?.now)return <ClubScreen key={p.clubs.now.club+p.clubs.now.tries} p={p} run={doAct}/>;
  if(p.school?.active)return <SchoolActivity p={p} run={doAct}/>;
- return <>{outdoors&&<button className="choice" onClick={()=>commit(move(p,stepOut(p)))}><span><b>{outdoors.at==='court'?'Wróć na Dziedziniec':'Wyjdź na korytarz'}</b><small>{outdoors.text[0]}</small></span><i>‹</i></button>}{review}<SchoolReport report={p.school?.report} run={doAct}/><div className="eyebrow">{chapterTitle}</div>{part('story')}<div className="section-rule"/><h3>Aktywności</h3>{PARTS.slice(1).map(k=><React.Fragment key={k}>{part(k)}</React.Fragment>)}{choice('Przejdź do innej lokalizacji','Otwórz mapę.',()=>setTab('map'))}</>;
+ return <>{review}<SchoolReport report={p.school?.report} run={doAct}/><div className="eyebrow">{chapterTitle}</div>{part('story')}<div className="section-rule"/><h3>Aktywności</h3>{PARTS.slice(1).map(k=><React.Fragment key={k}>{part(k)}</React.Fragment>)}{choice('Przejdź do innej lokalizacji','Otwórz mapę.',()=>setTab('map'))}</>;
  };
  const mapPart=(pick:(l:Location)=>boolean)=>(Object.keys(LOCATIONS) as Location[]).filter(pick).map(k=>{const v=LOCATIONS[k],why=placeShut(p,k);return <button className={'map-cell '+(p.location===k?'selected':'')} key={k} disabled={locked||why!==null} onClick={()=>goto(k)}><span>{v.icon}</span><div><b>{v.name}</b><small>{why??v.desc}</small></div><i>{p.location===k?'●':'›'}</i></button>});
  const away=beatNow(p)?.trip;

@@ -13,8 +13,8 @@ type Props={p:Player;calm:boolean;/** Krótka wskazówka, co dalej. */hint:strin
 type Sheet={kind:'all'}|{kind:'spot';spot:Spot}|{kind:'person';who:PersonId;quest:boolean};
 /** Ostatnie miejsce na planie. Po ponownym otwarciu gry zaczyna się przy wejściu do sali. */
 let kept:{id:string;loc:Location;at:Place}|null=null;
-/** Wyjście z miejsca za drzwiami: postać staje przy tych samych drzwiach. */
-export function stepOut(p:Player):Walk{const e=exitOf(p.location);kept={id:p.id,loc:e.to,at:{x:e.x,y:e.y,dir:'down'}};return e.to}
+/** Wyjście z osobnego miejsca: postać staje przy tych samych drzwiach. */
+function stepOut(p:Player):Walk{const e=exitOf(p.location);kept={id:p.id,loc:e.to,at:{x:e.x,y:e.y,dir:'down'}};return e.to}
 /** Wybór miejsca na mapie zawsze stawia postać przy wejściu. */
 export const forgetPlace=()=>{kept=null};
 const startAt=(p:Player):Place=>kept&&kept.id===p.id&&kept.loc===p.location?kept.at:entryOf(isWalk(p.location)?p.location:'hall');
@@ -27,7 +27,7 @@ export function WalkScreen({p,calm,hint,date,status,part,news,closeNews,go,leave
  const use=(t:Target)=>{
   if(t.kind==='person'){setSheet({kind:'person',who:t.who,quest:t.quest});return}
   if(t.spot.out){const to=stepOut(p);scene.current?.go(kept!.at);setZone(zoneAt(kept!.at.x,kept!.at.y));go(to);return}
-  if(t.spot.door&&doorShut(p,t.spot)===null){go(t.spot.door);return}setSheet({kind:'spot',spot:t.spot})};
+  if(t.spot.door&&doorShut(p,t.spot)===null){kept=null;go(t.spot.door);return}setSheet({kind:'spot',spot:t.spot})};
  const live=useRef({p,use,go});live.current={p,use,go};
  useEffect(()=>{
   const s=new WalkScene(canvas.current!,state,startAt(p),{near:setNear,use:t=>live.current.use(t),stick:k=>{const e=knob.current;if(!e)return;e.hidden=!k;if(k){e.style.left=k.x+'px';e.style.top=k.y+'px';(e.firstChild as HTMLElement).style.transform=`translate(${k.dx}px,${k.dy}px)`}},

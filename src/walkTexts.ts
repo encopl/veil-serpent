@@ -1,4 +1,4 @@
-/** Teksty otoczenia w spacerze 2D (2.3.0, sale 2.4.0). Nic nie dają i niczego nie zmieniają. Czas teraźniejszy, bo gracz nie ma płci. */
+/** Teksty otoczenia w spacerze 2D (2.3.0, sale 2.4.0, miejsca poza zamkiem 2.5.0). Nic nie dają i niczego nie zmieniają. Czas teraźniejszy, bo gracz nie ma płci. */
 import type {PersonId} from './people';
 /** Miejsca, w których otwierają się czynności. Opis widać zawsze, także gdy akurat nic tu nie ma. */
 export const SPOT_TEXT={
@@ -22,7 +22,13 @@ export const SPOT_TEXT={
  beds:{name:'Grządki',text:['Liście odwracają się za Tobą jak za słońcem. Po chwili udają, że to przeciąg.']},
  vines:{name:'Ciemny kąt',text:['Tu światło dochodzi z opóźnieniem. Pnącza leżą nieruchomo, trochę zbyt starannie.']},
  seal:{name:'Pieczęć w posadzce',text:['Wąż z kamienia zatacza krąg. Runy są wytarte tam, gdzie ktoś klękał przed Tobą.']},
- deep:{name:'Zejście w głąb',text:['Z ciemności ciągnie zimnem. Echo odpowiada z lekkim opóźnieniem, jakby się namyślało.']}
+ deep:{name:'Zejście w głąb',text:['Z ciemności ciągnie zimnem. Echo odpowiada z lekkim opóźnieniem, jakby się namyślało.']},
+ broomsticks:{name:'Trzy Miotły',text:['Ze środka bucha ciepło i gwar. Ktoś wyciera stolik przy oknie, jakby czekał właśnie na Ciebie.']},
+ hut:{name:'Chata Hagrida',text:['Drzwi są większe niż w zamku. Na progu stoją buty, w których zmieściłby się kot z rodziną.']},
+ thicket:{name:'Zarośla',text:['Pokrzywy sięgają do kolan. Między nimi coś drobnego ucieka, a potem wraca z ciekawości.']},
+ pen:{name:'Zagroda',text:['Siano jest świeżo wygniecione. Kształt nie pasuje do żadnego zwierzęcia z podręcznika.']},
+ pier:{name:'Pomost',text:['Deski są wygładzone od butów, a woda pod nimi czarna i spokojna. Zamek przegląda się w niej do góry nogami.']},
+ reeds:{name:'Szuwary',text:['Trzciny szeleszczą także wtedy, gdy nie ma wiatru. Coś chlupie i milknie, kiedy podchodzisz.']}
 } as const;
 export const DOOR_TEXT={
  classroom:{name:'Sala Zaklęć',text:'Zza drzwi dobiega szelest piór. Nie tych do pisania.'},
@@ -60,7 +66,19 @@ export const VIEW_TEXT={
  barrel:{name:'Beczka z deszczówką',text:['W wodzie pływa konewka. Wygląda na to, że sama wybrała wolny dzień.']},
  tomb1:{name:'Kamienny grobowiec',text:['Imię starło się dawno temu. Ktoś mimo to położył tu świeżą gałązkę.']},
  tomb2:{name:'Kamienny grobowiec',text:['Na płycie wykuto śpiącego psa. Nos jest gładki od dotyku.']},
- pillar:{name:'Filar z runami',text:['Runy biegną w górę i kończą się w połowie słowa. Dalej jest już tylko wieża.']}
+ pillar:{name:'Filar z runami',text:['Runy biegną w górę i kończą się w połowie słowa. Dalej jest już tylko wieża.']},
+ joke:{name:'Sklep Zonka',text:['Klamka piszczy jak gumowa kaczka. Na wystawie wisi napis „nie dotykać”, cały w odciskach palców.']},
+ honey:{name:'Miodowe Królestwo',text:['Zza drzwi pachnie karmelem. Szyba jest zaparowana na wysokości dziecięcych nosów.']},
+ owls:{name:'Sowia poczta',text:['Sowy siedzą według odległości. Ta od listów zagranicznych śpi w szaliku.']},
+ well:{name:'Studnia',text:['Na dnie błyszczą życzenia. Jedno chyba wciąż się namyśla.']},
+ snowman:{name:'Bałwan w szaliku',text:['Stoi tu cały rok, bo nikt nie zna przeciwzaklęcia. Latem dostaje kapelusz.']},
+ fang:{name:'Kieł',text:['Pies wielkości kanapy. Macha ogonem i udaje, że pilnuje.']},
+ pumpkins:{name:'Grządka z dyniami',text:['Największa dynia ma własny koc. Sądząc po śladach, ktoś czyta jej na głos.']},
+ mush:{name:'Krąg grzybów',text:['Świecą blado nawet w południe. W środku kręgu leży złożony listek, jak serwetka.']},
+ track:{name:'Ścieżka w głąb Lasu',text:['Za płotem robi się ciszej. Ktoś zawiązał na gałęzi czerwoną wstążkę: „dotąd”.']},
+ boats:{name:'Łódki',text:['To te z pierwszej nocy. Jedna lekko się kołysze, jakby pamiętała Twoje imię.']},
+ rock:{name:'Płaski głaz',text:['Wygładzony przez pokolenia siedzących. Ktoś wydrapał na nim „tu się nie uczyć”.']},
+ ripples:{name:'Kręgi na wodzie',text:['Coś dużego zawraca pod powierzchnią. Na pożegnanie wystawia samą końcówkę macki.']}
 } as const;
 /** Co mówią osoby, które akurat nie mają sprawy. Zmienia się z porą dnia. */
 export const SMALL_TALK:Partial<Record<PersonId,readonly string[]>>={
@@ -71,7 +89,9 @@ export const SMALL_TALK:Partial<Record<PersonId,readonly string[]>>={
  hagrid:['Dobrze cię widzieć! Trawa mokra, niebo całe. Ładny dzień, co?','Kanapkę? Sam piekłem. Chleb trochę twardy, ale zęby masz młode.','Dynie rosną jak szalone. Jedna to już chyba mnie przerosła.','Wieczorem za furtkę nie chodź. Mówię poważnie. No, prawie zawsze mówię poważnie.'],
  marrin:['Dzień dobry, dzień dobry! Nadgarstek luźno, a reszta przyjdzie sama.','Przerwa obiadowa to najlepszy czas na ćwiczenia. Kotlety świetnie się lewitują.','Jeszcze odrobina dokładności i pióro samo poprosi, żeby je podnieść.','Późno już. Ale jedno zaklęcie na dobranoc nikomu nie zaszkodzi.'],
  crewe:['Nie dotykaj niczego, czego nie umiesz nazwać. Czyli niczego.','Zapach z kotła nie jest zaproszeniem na obiad.','Cisza. Rzadki składnik, a tu wyjątkowo świeży.','O tej porze uczniowie mają łóżka. Kociołki mają mnie.'],
- brant:['Rękawice na haczyku, kochanie. Nie ten haczyk. Ten gryzie.','W południe rośliny drzemią. Mów ciszej, a zobaczysz, jak ziewają.','Dobra ziemia pod paznokciami to żaden wstyd.','Wieczorem gaszę lampy, ale dyniom zostawiam jedną. Nie lubią ciemności.']
+ brant:['Rękawice na haczyku, kochanie. Nie ten haczyk. Ten gryzie.','W południe rośliny drzemią. Mów ciszej, a zobaczysz, jak ziewają.','Dobra ziemia pod paznokciami to żaden wstyd.','Wieczorem gaszę lampy, ale dyniom zostawiam jedną. Nie lubią ciemności.'],
+ fred:['Zonko otwiera za chwilę. Stoimy tu czysto naukowo.','George pilnuje kolejki, ja pilnuję George’a. System bez wad.','Jeśli ktoś pyta, to cały dzień oglądaliśmy pocztówki.','Wieczorem wieś wygląda grzeczniej, niż jest. Trochę jak my.'],
+ cho:['Rano woda jest gładka jak szkło. Aż szkoda puszczać kaczki.','Przyszłam na chwilę. Chwila trwa od śniadania.','Kałamarnica oddała mi dziś czapkę. Nie moją, ale miło z jej strony.','Widać stąd wszystkie okna. Nasza wieża gaśnie ostatnia.']
 };
 /** Gdy osoba nie ma własnych zdań. */
 export const SHY='Kiwa Ci głową i wraca do swoich spraw.';

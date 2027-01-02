@@ -2,7 +2,7 @@
 import type {House} from './data';
 import type {PersonId} from './people';
 import {CHUNK,Floor,drawProp,flame,rnd} from './walkDraw';
-import {H,MAINLAND,PROPS,SPOTS,T,W,WALL,ZONES,route,solid,zoneAt,type Block,type Spot,type Standing,type Walk} from './walk';
+import {H,MAINLAND,PROPS,SPOTS,T,W,WALL,WILDS,ZONES,route,solid,zoneAt,type Block,type Spot,type Standing,type Walk} from './walk';
 import {HERO,LOOKS,SCARF,person,type Dir} from './walkPeople';
 export type Target={kind:'person';who:PersonId;quest:boolean;x:number;y:number}|{kind:'spot';spot:Spot;x:number;y:number};
 export type Scene={house:House;hero:number;period:number;snow:boolean;lumos:boolean;calm:boolean;cryptOpen:boolean;folk:readonly Standing[];/** Znaki nad miejscami. */marks:ReadonlyMap<string,string>;/** Otwarty panel zatrzymuje ruch. */stop:boolean};
@@ -13,7 +13,7 @@ const DAY=[['206,202,190','226,218,196'],['232,226,210','255,250,236'],['186,160
 const SIDE=[[17.15,13],[21.85,15.5],[17.15,20.5],[21.85,29],[17.15,27],[2.2,11],[13.8,11],[2.2,16],[13.8,15]] as const;
 const LIGHTS:{x:number;y:number;r:number;c:string;f:number}[]=[...WALL.filter(w=>w.k==='torch').map(w=>({x:w.x,y:w.y-50,r:210,c:'255,170,80',f:1})),...SIDE.map(([x,y])=>({x:x*T,y:y*T,r:170,c:'255,165,80',f:1})),...[[5,11],[8,10],[11,11],[5,15],[8,14.5],[11,15],[8,18.5],[6.5,7.5],[9.5,7.5]].map(([x,y])=>({x:x*T,y:y*T,r:190,c:'255,200,120',f:.5})),...[[29.2,12],[33.2,12],[32.5,33.3]].map(([x,y])=>({x:x*T,y:y*T,r:170,c:'255,190,105',f:1})),{x:29.8*T,y:29.6*T,r:300,c:'255,160,80',f:1.4}];
 /** Własne światła osobnych sal: pod ziemią świecą tak samo o każdej porze. */
-const ROOMS:{x:number;y:number;r:number;c:string;a:number}[]=([[58,9.2,190,'255,195,115',.3],[55,12,170,'255,195,115',.2],[61,12,170,'255,195,115',.2],[80,9,190,'255,180,100',.5],[76.6,11.6,190,'120,235,150',.5],[83.3,11.6,190,'170,120,220',.5],[80,14,230,'150,190,165',.28],[80,34.8,290,'110,190,190',.6],[77.5,30.6,150,'255,180,100',.45],[82.5,30.6,150,'255,180,100',.45],[80,38.6,170,'150,170,205',.35],[58,31.6,230,'255,190,110',.16],[54.2,34,210,'255,190,110',.14],[61.8,36.4,210,'255,190,110',.14]] as [number,number,number,string,number][]).map(([x,y,r,c,a])=>({x:x*T,y:y*T,r,c,a}));
+const ROOMS:{x:number;y:number;r:number;c:string;a:number}[]=([[58,9.2,190,'255,195,115',.3],[55,12,170,'255,195,115',.2],[61,12,170,'255,195,115',.2],[80,9,190,'255,180,100',.5],[76.6,11.6,190,'120,235,150',.5],[83.3,11.6,190,'170,120,220',.5],[80,14,230,'150,190,165',.28],[80,34.8,290,'110,190,190',.6],[77.5,30.6,150,'255,180,100',.45],[82.5,30.6,150,'255,180,100',.45],[80,38.6,170,'150,170,205',.35],[58,31.6,230,'255,190,110',.16],[54.2,34,210,'255,190,110',.14],[61.8,36.4,210,'255,190,110',.14],[6.2,65.6,190,'255,190,100',.7],[11.6,65.6,270,'255,185,95',.85],[18.3,65.6,230,'255,180,130',.75],[24.5,65.6,220,'255,200,120',.7],[40.4,66.4,230,'255,180,90',.75],[72.6,71,130,'255,210,120',.7],[77.2,71.8,130,'255,210,120',.7]] as [number,number,number,string,number][]).map(([x,y,r,c,a])=>({x:x*T,y:y*T,r,c,a}));
 const CANDLES=Array.from({length:30},(_,i)=>({x:(3+rnd(i,1)*10)*T,y:(8+rnd(i,2)*12)*T,z:92+rnd(i,3)*60,p:rnd(i,4)*7}));
 const FLAKES=Array.from({length:70},(_,i)=>[rnd(i,11),rnd(i,12),.6+rnd(i,13)]);
 export class WalkScene{
@@ -75,7 +75,7 @@ export class WalkScene{
   c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.fillStyle='#0c0f10';c.fillRect(0,0,this.cv.width,this.cv.height);c.setTransform(z,0,0,z,Math.round(-x0*z),Math.round(-y0*z));
   const size=CHUNK*T;for(let b=Math.max(0,Math.floor(y0/size));b*size<y1&&b*CHUNK<H;b++)for(let a=Math.max(0,Math.floor(x0/size));a*size<x1&&a*CHUNK<W;a++)c.drawImage(this.floor.at(a,b),a*size,b*size,size+.4,size+.4);
   const at={house:s.house,snow:s.snow,open:s.cryptOpen},items:{y:number;f:()=>void}[]=[];
-  for(const o of PROPS)if(see(o.x+o.w/2,o.y-o.d/2,260)){if(o.flat)drawProp(c,o,t,at);else items.push({y:o.y,f:()=>drawProp(c,o,t,at)})}
+  for(const o of PROPS)if(see(o.x+o.w/2,o.y-o.d/2,200+o.w/2)){if(o.flat)drawProp(c,o,t,at);else items.push({y:o.y,f:()=>drawProp(c,o,t,at)})}
   for(const n of this.folk)if(see(n.x,n.y,90))items.push({y:n.y,f:()=>person(c,n.x,n.y,n.dir,this.still?0:n.step,LOOKS[n.who])});
   items.push({y:me.y,f:()=>person(c,me.x,me.y,me.dir,me.step,{...(HERO[s.hero]??HERO[0]),scarf:SCARF[s.house],walk:me.walk,wand:s.lumos})});items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
   for(const w of WALL)if(see(w.x,w.y,80)){if(w.k==='torch')flame(c,w.x,w.y-53,t,1.1);if(w.k==='hearth')for(const d of [-12,0,12])flame(c,w.x+d,w.y-9,t+d,d?1.3:1.9)}
@@ -83,18 +83,18 @@ export class WalkScene{
   for(const o of CANDLES)if(see(o.x,o.y-o.z,40)){const y=o.y-o.z+Math.sin(t+o.p)*4;c.globalAlpha=.85;c.fillStyle='#efe6cf';c.fillRect(o.x-2.5,y,5,13);flame(c,o.x,y,t,.55);c.globalAlpha=1}
   // Barwa pory dnia i ciepłe plamy światła, mnożone przez obraz.
   const L=zoom/3,[inside,outside]=DAY[s.period];lc.setTransform(1,0,0,1,0,0);lc.globalCompositeOperation='source-over';lc.fillStyle=`rgb(${inside.split(',').map(v=>+v*.72|0)})`;lc.fillRect(0,0,this.glow.width,this.glow.height);lc.setTransform(L,0,0,L,-x0*L,-y0*L);
-  const g=lc.createLinearGradient(0,37*T,0,38.4*T);g.addColorStop(0,`rgba(${outside},0)`);g.addColorStop(1,`rgb(${outside})`);lc.fillStyle=g;lc.fillRect(0,37*T,MAINLAND*T,H*T);lc.fillStyle=`rgb(${outside})`;lc.fillRect(50*T,26*T,16*T,16*T);lc.fillStyle='rgb(104,112,108)';lc.fillRect(70*T,0,20*T,23*T);lc.fillStyle='rgb(70,80,104)';lc.fillRect(70*T,24*T,20*T,30*T);lc.globalCompositeOperation='lighter';
+  const g=lc.createLinearGradient(0,37*T,0,38.4*T);g.addColorStop(0,`rgba(${outside},0)`);g.addColorStop(1,`rgb(${outside})`);lc.fillStyle=g;lc.fillRect(0,37*T,MAINLAND*T,H*T);lc.fillStyle=`rgb(${outside})`;lc.fillRect(50*T,26*T,16*T,16*T);lc.fillRect(0,(WILDS-1)*T,W*T,H*T);lc.fillStyle='rgb(104,112,108)';lc.fillRect(70*T,0,20*T,23*T);lc.fillStyle='rgb(70,80,104)';lc.fillRect(70*T,24*T,20*T,30*T);lc.globalCompositeOperation='lighter';
   const shine=(x:number,y:number,r:number,col:string,a:number)=>{if(!see(x,y,r))return;const g=lc.createRadialGradient(x,y,4,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);lc.fillStyle=g;lc.fillRect(x-r,y-r,r*2,r*2)};
   for(const l of LIGHTS)shine(l.x,l.y,l.r,l.c,DIM[s.period]+Math.sin(t*7+l.x)*.035*l.f);
-  for(const l of ROOMS)shine(l.x,l.y,l.r,l.c,l.a*(l.x<70*T&&s.period===3?2.4:1)+Math.sin(t*2+l.x)*.03);
+  for(const l of ROOMS)shine(l.x,l.y,l.r,l.c,l.a*(l.y>WILDS*T?[.12,0,.25,1][s.period]:l.x<70*T&&s.period===3?2.4:1)+Math.sin(t*2+l.x)*.03);
   if(s.period<3)for(const w of WALL)if(w.k==='window'&&w.y<37*T)shine(w.x,w.y+34,150,s.period===2?'255,170,95':'190,215,225',.34);
   if(s.lumos)shine(me.x,me.y-26,250,'235,240,215',.85);
   c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='multiply';c.drawImage(this.glow,0,0,this.cv.width,this.cv.height);c.globalCompositeOperation='source-over';c.setTransform(z,0,0,z,Math.round(-x0*z),Math.round(-y0*z));
   // Śnieg pada tylko pod gołym niebem.
-  if(s.snow&&y1>38*T&&x0<MAINLAND*T){c.fillStyle='#f4f8fbcc';for(const [a,b,r] of FLAKES){const x=x0+((a*vw/zoom+Math.sin(t*.6+b*9)*14+t*8*r)%(vw/zoom)),y=y0+((b*vh/zoom+t*38*r)%(vh/zoom));if(y>38*T){c.beginPath();c.arc(x,y,1.8*r,0,7);c.fill()}}}
+  if(s.snow&&y1>38*T&&(x0<MAINLAND*T||y1>WILDS*T)){c.fillStyle='#f4f8fbcc';for(const [a,b,r] of FLAKES){const x=x0+((a*vw/zoom+Math.sin(t*.6+b*9)*14+t*8*r)%(vw/zoom)),y=y0+((b*vh/zoom+t*38*r)%(vh/zoom));if(y>38*T){c.beginPath();c.arc(x,y,1.8*r,0,7);c.fill()}}}
   // Znaki są ponad światłem, żeby wieczorem też było je widać.
   const bob=Math.sin(t*4)*3,sign=(x:number,y:number,text:string)=>{if(!see(x,y,40))return;c.fillStyle='#1b150a';c.beginPath();c.arc(x,y+bob,13,0,7);c.fill();c.fillStyle='#ddc18d';c.beginPath();c.arc(x,y+bob,11,0,7);c.fill();c.fillStyle='#1b150a';c.font='700 16px Georgia,serif';c.textAlign='center';c.fillText(text,x,y+bob+5.5)};
-  for(const n of this.folk)if(n.quest)sign(n.x,n.y-78*(LOOKS[n.who].size??1)-8,'!');for(const o of SPOTS){const m=this.marks.get(o.id),flat=o.id==='ring'||o.id==='seal';if(m&&!(flat&&this.reach({kind:'spot',spot:o,x:o.x,y:o.y})<36))sign(o.x,o.y-(o.door&&o.y>39*T?74:flat||o.door==='crypt'?34:100),m)}
+  for(const n of this.folk)if(n.quest)sign(n.x,n.y-78*(LOOKS[n.who].size??1)-8,'!');for(const o of SPOTS){const m=this.marks.get(o.id),flat=o.id==='ring'||o.id==='seal'||o.id==='pier';if(m&&!(flat&&this.reach({kind:'spot',spot:o,x:o.x,y:o.y})<36))sign(o.x,o.y-(o.door&&o.y>39*T?74:flat||o.door==='crypt'?34:100),m)}
   if(this.near){const n=this.near;c.strokeStyle='#ddc18dcc';c.lineWidth=2;c.beginPath();c.ellipse(n.x,n.y+2,20,8,0,0,7);c.stroke()}
   if(this.dusk>0){c.fillStyle=`rgba(8,11,12,${Math.min(1,this.dusk/.3)})`;c.fillRect(x0-2,y0-2,x1-x0+4,y1-y0+4)}
  }

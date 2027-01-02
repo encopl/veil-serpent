@@ -195,3 +195,6 @@ Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
 | 187 | 2.4.0-beta: znajdź drzwi ze znakiem „✎” i porozmawiaj z nauczycielem | Widać lekcję, która teraz trwa, i da się ją zacząć |
 | 188 | 2.4.0-beta: lochy: podejdź do kociołka | Otwiera się warzenie i szafka ze składnikami |
 | 189 | 2.4.0-beta: zejdź do krypty (zapis z otwartą kryptą) | Runy świecą, ekran jest czytelny mimo mroku |
+| 190 | 2.5.0-beta: w weekend, ze zgodą, idź z Dziedzińca do Hogsmeade | Cztery domy, herbata w Trzech Miotłach, powrót drogą do zamku |
+| 191 | 2.5.0-beta: skraj Lasu: zbieraj zioła aż do wieczora | Gdy Hagrid zamyka furtkę, postać sama wraca na Dziedziniec |
+| 192 | 2.5.0-beta: brzeg jeziora: wejdź na pomost i poczekaj chwilę | Woda faluje płynnie, a w oddali czasem widać mackę |
