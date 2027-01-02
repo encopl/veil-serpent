@@ -1,8 +1,9 @@
 /** Spacer 2D: plan zamku, kolizje, droga i to, co gdzie czeka. Bez Reacta i bez zasad gry: czynności wykonuje silnik. */
 import type {Location} from './data';
+import {calendar} from './calendar';
 import type {Player} from './engine';
 import type {PersonId} from './people';
-import {questScene,questsWith} from './quests';
+import {questRecord,questScene,questsWith} from './quests';
 import {resolveScene} from './narrative';
 import {openScenes,termScene} from './secondTerm';
 import {ENCOUNTER_IDS,ENCOUNTERS,doneEncounter,encounterOf} from './encounters';
@@ -112,8 +113,15 @@ export const STANDS:Record<Walk,readonly (readonly [number,number])[]>={
  village:[[9.4,68],[13.4,68.3],[17,67.3],[21.2,68],[24.4,68.5],[14.9,70.6]],
  forest:[[40.2,68.3],[43.2,68.1],[46.6,68.6],[47,65.7],[43,71.6],[49.9,67]],
  lake:[[73.6,66.4],[72.3,68.9],[76,69.2],[77.2,66.2],[70.2,66.4],[80,67.8]]};
-/** Osoby bez sprawy, po prostu w zamku. Ustępują miejsca questom. */
-export const RESIDENTS:readonly {who:PersonId;at:Walk|null;roam?:readonly [number,number][];x:number;y:number;/** Uczy w tej sali, więc rozmowa pokazuje też zajęcia. */teach?:boolean}[]=[{who:'nick',at:null,x:19.5,y:12,roam:[[19.5,8],[19.5,29]]},{who:'mira',at:null,x:20.4,y:25.6},{who:'hermione',at:'library',x:29.2,y:11.5},{who:'luna',at:'court',x:30,y:42.4},{who:'hagrid',at:'court',x:25.5,y:44.2},{who:'marrin',at:'classroom',x:56.2,y:10.4,teach:true},{who:'crewe',at:'dungeon',x:78.2,y:10.6,teach:true},{who:'brant',at:'greenhouse',x:56.4,y:33.6,teach:true},{who:'fred',at:'village',x:8.2,y:67.9},{who:'cho',at:'lake',x:76,y:69.2}];
+export type Stop=readonly [Walk|null,number,number]|null;
+/** Osoby bez sprawy, po prostu w zamku. Ustępują miejsca questom. Od 2.8.0 mają plan dnia: poranek, południe, popołudnie, wieczór. */
+export const RESIDENTS:readonly {who:PersonId;day:readonly [Stop,Stop,Stop,Stop];roam?:readonly [number,number][];/** Uczy w swojej sali, więc rozmowa pokazuje tam też zajęcia. */teach?:Walk;/** Znika po zakończeniu całej historii, bo finał mógł zmienić tę osobę. */until?:true}[]=(()=>{
+ const all=(s:Stop):[Stop,Stop,Stop,Stop]=>[s,s,s,s],door:Stop=[null,20.4,25.6];
+ return [{who:'nick',day:all([null,19.5,12]),roam:[[19.5,8],[19.5,29]]},{who:'mira',day:[door,['greenhouse',59.4,36],['court',22.3,41.2],door]},{who:'hermione',day:all(['library',29.2,11.5])},{who:'luna',day:[['court',30,42.4],['court',30,42.4],['lake',72.3,68.9],['court',30,42.4]]},{who:'hagrid',day:[['court',25.5,44.2],['court',25.5,44.2],['forest',43,71.6],['court',25.5,44.2]]},
+  {who:'marrin',day:[['classroom',56.2,10.4],['hall',10.6,9.6],['classroom',56.2,10.4],['classroom',56.2,10.4]],teach:'classroom'},{who:'crewe',day:all(['dungeon',78.2,10.6]),teach:'dungeon'},{who:'brant',day:all(['greenhouse',56.4,33.6]),teach:'greenhouse'},{who:'fred',day:all(['village',8.2,67.9])},{who:'cho',day:all(['lake',76,69.2])},
+  {who:'ron',day:[['hall',6.1,19.8],['hall',6.1,19.8],['court',16,45.9],['hall',6.1,19.8]],until:true},{who:'harry',day:[['hall',7,21],['court',29.7,45.2],['court',29.7,45.2],['library',33.2,11.5]],until:true},{who:'ginny',day:[['court',22.3,41.2],['hall',9.4,21.2],['lake',70.2,66.4],['hall',9.4,21.2]],until:true},{who:'cedric',day:[['court',16.8,48.4],['hall',10.4,19.6],['lake',80,67.8],['library',26,8]],until:true},
+  {who:'dorian',day:[['dungeon',82.2,10.4],['court',9.8,45.6],['dungeon',82.2,10.4],[null,18.3,22.6]],until:true},{who:'wray',day:[null,['hall',5.6,9.6],['library',36,12.2],['hall',5.6,9.6]],until:true},{who:'dumbledore',day:[null,['hall',13.2,9.8],null,['hall',13.2,9.8]],until:true}] as const;
+})();
 /** Co czeka w danym miejscu: główna historia, wydarzenia i questy. Czyta stan, niczego nie zmienia. */
 export type Calls={story:boolean;event:boolean;/** Spotkanie, które czeka tam, gdzie pojedynki. */foe:boolean;/** Lekcja z planu, na którą można teraz pójść. */lesson:boolean;givers:PersonId[]};
 export const standingAt=(p:Player,l:Location):Player=>p.location===l?p:{...p,location:l};
@@ -128,7 +136,8 @@ export function people(p:Player):Standing[]{
  const out:Standing[]=[];
  for(const at of WALKS)callsAt(p,at).givers.slice(0,STANDS[at].length).forEach((who,i)=>out.push({who,at,x:STANDS[at][i][0]*T,y:STANDS[at][i][1]*T,quest:true}));
  const taken=new Set(out.map(n=>n.who));
- for(const r of RESIDENTS)if(!taken.has(r.who)&&!out.some(n=>Math.hypot(n.x-r.x*T,n.y-r.y*T)<60))out.push({...r,x:r.x*T,y:r.y*T,quest:false});
+ const period=calendar(p.time).period,over=!!questRecord(p,'ch14')?.ending;
+ for(const r of RESIDENTS){const s=r.day[period];if(!s||taken.has(r.who)||(r.until&&over))continue;const [at,a,b]=s,x=a*T,y=b*T;if(!out.some(n=>Math.hypot(n.x-x,n.y-y)<60))out.push({who:r.who,at,x,y,quest:false,roam:r.roam,teach:!!r.teach&&r.teach===at})}
  return out;
 }
 /** Dokąd wychodzi się z osobnego miejsca: sala albo Dziedziniec, tuż przy tych samych drzwiach. */

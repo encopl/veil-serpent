@@ -27,7 +27,7 @@ describe('spacer 2D',()=>{
   for(const at of WALKS as readonly Walk[]){const all=STANDS[at].map(([x,y])=>({x:x*T,y:y*T,r:27}));
    for(const [i,a] of all.entries()){expect(solid(a.x,a.y),at+i).toBe(false);expect(zoneAt(a.x,a.y),at+i).toBe(at);for(const b of all.slice(i+1))expect(Math.hypot(a.x-b.x,a.y-b.y),at+i).toBeGreaterThan(52);expect(Math.hypot(a.x-ZONES[at].entry[0]*T,a.y-ZONES[at].entry[1]*T),at+i).toBeGreaterThan(34);const [x,y]=ends(a.x,a.y+38,all);expect(Math.hypot(x-a.x,y-a.y),at+i).toBeLessThan(70)}
    for(const s of SPOTS.filter(s=>s.at===at)){const [x,y]=ends(s.x,s.y,all);expect(Math.hypot(x-s.x,y-s.y),s.id+' w tłoku').toBeLessThan(62)}}
-  for(const r of RESIDENTS){expect(solid(r.x*T,r.y*T),r.who).toBe(false);expect(SMALL_TALK[r.who]).toHaveLength(4)}});
+  for(const r of RESIDENTS){expect(SMALL_TALK[r.who]).toHaveLength(4);for(const d of r.day)if(d){expect(solid(d[1]*T,d[2]*T),r.who+d).toBe(false);expect(zoneAt(d[1]*T,d[2]*T),r.who+d).toBe(d[0]);expect(r.teach&&d[0]===r.teach||!r.teach||d[0]==='hall').toBe(true)}}for(let i=0;i<4;i++){const now=RESIDENTS.map(r=>({who:r.who,d:r.day[i]})).filter(r=>r.d);for(const [k,a] of now.entries())for(const b of now.slice(k+1))if(a.who!=='nick'&&b.who!=='nick')expect(Math.hypot(a.d![1]-b.d![1],a.d![2]-b.d![2])*T,a.who+b.who+i).toBeGreaterThan(60)}});
  it('każda osoba ma wygląd',()=>{expect(Object.keys(LOOKS).sort()).toEqual(Object.keys(PEOPLE).sort())});
  it('meble nie nachodzą na siebie',()=>{const all=PROPS.filter(p=>p.k!=='ripple');for(const [i,a] of all.entries())for(const b of all.slice(i+1))expect(a.x<b.x+b.w&&b.x<a.x+a.w&&a.y-a.d<b.y&&b.y-b.d<a.y,a.k+' i '+b.k).toBe(false)});
  it('wskazuje te same questy co lista, także w starych zapisach',()=>{

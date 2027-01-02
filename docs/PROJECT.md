@@ -419,3 +419,11 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Łajnobomba** działa tylko w nocnym spacerze: woła Filcha tak samo jak Pani Norris, ale w wybrane miejsce. Kary się nie zmieniają.
 - **Zapis:** pole `shops` jest opcjonalne.
 - **Aktualizacja (`scripts/pwa.mjs`):** nowy plik `sw.js` sprawdza, czy stara wersja umie powiedzieć o aktualizacji. Jeśli nie umie, przejmuje ją od razu. Warunek szuka słowa `controllerchange` w starym skrypcie, więc nie usuwaj go z `src/update.ts`.
+
+## 38. Żywy zamek (2.8.0)
+
+- **Uczniowie w tle** (`src/crowd.ts`) zależą tylko od daty i domu gracza. Nie mają imion, czynności ani kolizji i nie trafiają do zapisu.
+- **Plan dnia osób** jest w `RESIDENTS` (`src/walk.ts`): cztery miejsca na cztery pory. Quest zawsze ma pierwszeństwo. Nauczyciel pokazuje zajęcia tylko w swojej sali, a lekcje i tak czekają przy głównym miejscu sali.
+- **Osoby dodane w 2.8.0 znikają po finale** (`until`), bo zakończenie mogło zmienić ich los.
+- **Ozdoby** (`src/walkFeast.ts`) są w październiku i grudniu, tak jak wydarzenia roku. Niczego nie dają.
+- **Dymek jest jeden naraz** i nie zasłania postaci gracza. Zdania mają najwyżej 64 znaki.

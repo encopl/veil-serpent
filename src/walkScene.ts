@@ -1,12 +1,14 @@
 /** Ruch, obraz i światło spaceru. Plan i kolizje są w walk.ts, a czynności w WalkScreen.tsx. */
 import type {House} from './data';
 import type {PersonId} from './people';
+import {festive} from './walkFeast';
 import {CHUNK,Floor,drawProp,flame,rnd} from './walkDraw';
 import {H,MAINLAND,PROPS,SPOTS,T,W,WALL,WILDS,ZONES,route,solid,zoneAt,type Block,type Spot,type Standing,type Walk} from './walk';
 import {GUARD_LOOK,HERO,LOOKS,SCARF,cat,person,type Dir} from './walkPeople';
+import {crowd,feastOf,served,stroll,type Moment,type Pupil} from './crowd';
 import {HALF,PACE,SIGHT,type NightRun,type NightSpot} from './nightRun';
 export type Target={kind:'person';who:PersonId;quest:boolean;x:number;y:number}|{kind:'spot';spot:Spot;x:number;y:number}|{kind:'night';spot:NightSpot;x:number;y:number};
-export type Scene={house:House;hero:number;period:number;snow:boolean;lumos:boolean;calm:boolean;cryptOpen:boolean;folk:readonly Standing[];/** Znaki nad miejscami. */marks:ReadonlyMap<string,string>;/** Otwarty panel zatrzymuje ruch. */stop:boolean;/** Nocny spacer: patrole zamiast rozmów, wolniejszy krok i ciemność. */night?:NightRun};
+export type Scene={house:House;hero:number;period:number;snow:boolean;lumos:boolean;calm:boolean;cryptOpen:boolean;folk:readonly Standing[];/** Znaki nad miejscami. */marks:ReadonlyMap<string,string>;/** Otwarty panel zatrzymuje ruch. */stop:boolean;/** Data, od której zależą uczniowie, posiłki i ozdoby. */now?:Moment;/** Nocny spacer: patrole zamiast rozmów, wolniejszy krok i ciemność. */night?:NightRun};
 export type Hooks={near:(t:Target|null)=>void;zone:(z:Walk|null)=>void;stick:(s:{x:number;y:number;dx:number;dy:number}|null)=>void;use:(t:Target)=>void;/** Po każdym kroku nocy. */night?:(run:NightRun)=>void};
 /** Gdzie stała postać, gdy gracz zajrzał do innej zakładki albo sali. Nie trafia do zapisu. */
 export type Place={x:number;y:number;dir:Dir};
@@ -19,7 +21,7 @@ const CANDLES=Array.from({length:30},(_,i)=>({x:(3+rnd(i,1)*10)*T,y:(8+rnd(i,2)*
 const FLAKES=Array.from({length:70},(_,i)=>[rnd(i,11),rnd(i,12),.6+rnd(i,13)]);
 export class WalkScene{
  me:Place&{walk:boolean;step:number};near:Target|null=null;
- private cam;private c:CanvasRenderingContext2D;private glow=document.createElement('canvas');private lc:CanvasRenderingContext2D;private floor:Floor;private path:[number,number][]=[];private then:Target|null=null;private folk:(Standing&{dir:Dir;step:number;leg:number})[]=[];
+ private cam;private c:CanvasRenderingContext2D;private glow=document.createElement('canvas');private lc:CanvasRenderingContext2D;private floor:Floor;private path:[number,number][]=[];private then:Target|null=null;private pupils:Pupil[]=[];private crowdKey='';private folk:(Standing&{dir:Dir;step:number;leg:number})[]=[];
  private keys=new Set<string>();private stick={id:-1,x0:0,y0:0,x:0,y:0,at:0,on:false};private t=0;private last=0;private frame=0;private n=0;private vw=1;private vh=1;private q=1;private zoom=1;private dusk=0;private zone:Walk|null|undefined;private still:boolean;private marks=new Map<string,string>();
  constructor(private cv:HTMLCanvasElement,public s:Scene,start:Place,private hooks:Hooks){
   this.c=cv.getContext('2d')!;this.lc=this.glow.getContext('2d')!;this.me={...start,walk:false,step:0};this.cam={x:start.x,y:start.y-34};this.still=s.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;this.zone=zoneAt(start.x,start.y);this.floor=new Floor(s.house,s.snow,2);this.resize();this.set(s);
@@ -28,10 +30,12 @@ export class WalkScene{
  destroy(){cancelAnimationFrame(this.frame);removeEventListener('keydown',this.press);removeEventListener('keyup',this.lift);removeEventListener('blur',this.clear);this.floor.drop()}
  set(s:Scene){
   const fresh=s.snow!==this.s.snow||s.house!==this.s.house;if(s.stop&&!this.s.stop)this.clear();this.s=s;if(fresh){this.floor.drop();this.floor=new Floor(s.house,s.snow,this.q)}
-  this.folk=s.folk.map(n=>{const old=this.folk.find(o=>o.who===n.who&&o.at===n.at&&o.quest===n.quest);return old??{...n,dir:'down',step:n.x%7,leg:0}});this.marks=new Map(s.marks);
+  this.folk=s.folk.map(n=>{const old=this.folk.find(o=>o.who===n.who&&o.at===n.at&&o.quest===n.quest);return old??{...n,dir:'down',step:n.x%7,leg:0}});this.marks=new Map(s.marks);this.gather();
   // Nowa osoba nie może stanąć na graczu.
   if(this.hit(this.me.x,this.me.y)){const free=this.freeNear(this.me.x,this.me.y);if(free)[this.me.x,this.me.y]=free}this.look();
  }
+ /** Uczniowie zmieniają się z porą dnia. Kto stoi na miejscu osoby z imieniem, ustępuje. */
+ private gather(){const m=this.s.now;if(!m||this.s.night){this.pupils=[];this.crowdKey='';return}const key=[m.day,m.period,m.house].join();if(key!==this.crowdKey){this.crowdKey=key;this.pupils=crowd(m)}this.pupils=this.pupils.filter(n=>n.path||n.seat||!this.folk.some(f=>Math.hypot(f.x-n.x,f.y-n.y)<42))}
  private freeNear(x:number,y:number):[number,number]|null{for(let r=12;r<220;r+=12)for(let a=0;a<12;a++){const u=x+Math.cos(a*Math.PI/6)*r,v=y+Math.sin(a*Math.PI/6)*r;if(!solid(u,v)&&!this.blocks().some(b=>Math.hypot(b.x-u,b.y-v)<b.r)&&zoneAt(u,v)===zoneAt(x,y))return [u,v]}return null}
  /** Przejście przez drzwi: nowe miejsce wyłania się z ciemności. */
  go(to:Place){if(!this.still)this.dusk=.35;this.me={...this.me,...to};this.cam={x:to.x,y:to.y-34};this.path=[];this.zone=zoneAt(to.x,to.y);this.look()}
@@ -51,6 +55,7 @@ export class WalkScene{
  use(){if(this.near){this.face(this.near);this.hooks.use(this.near)}}
  private face(t:Target){const dx=t.x-this.me.x,dy=t.y-this.me.y,side=Math.abs(dx)>Math.abs(dy);this.me.dir=side?dx<0?'left':'right':dy<0?'up':'down';if(t.kind==='person'){const n=this.folk.find(f=>f.who===t.who&&f.x===t.x&&f.y===t.y);if(n)n.dir=side?dx<0?'right':'left':dy<0?'down':'up'}}
  private targets():Target[]{const night=this.s.night;if(night)return night.spots.filter(o=>o.kind!=='find'||!night.found).map(spot=>({kind:'night',spot,x:spot.x,y:spot.y}));return [...this.folk.map((n):Target=>({kind:'person',who:n.who,quest:n.quest,x:n.x,y:n.y})),...SPOTS.map((spot):Target=>({kind:'spot',spot,x:spot.x,y:spot.y}))]}
+ private chatter(see:(x:number,y:number,r:number)=>boolean){if(this.s.stop||this.s.night)return;let best=86,who:Pupil|null=null;for(const n of this.pupils){const d=Math.hypot(n.x-this.me.x,n.y-this.me.y);const over=n.y>this.me.y+4&&n.y<this.me.y+130&&Math.abs(n.x-this.me.x)<96;if(d<best&&!over&&see(n.x,n.y,0)){best=d;who=n}}if(!who)return;const {x0,x1}=this.span,x=Math.max(x0+96,Math.min(x1-96,who.x));bubble(this.c,x,who.y-74*(who.look.size??1),who.say)}
  private reach(t:Target){return Math.hypot(t.x-this.me.x,t.y-this.me.y)}
  private hit(x:number,y:number){return solid(x,y)||this.blocks().some(b=>{const d=Math.hypot(b.x-x,b.y-y);return d<b.r-2&&d<=Math.hypot(b.x-this.me.x,b.y-this.me.y)})}
  private look(){
@@ -61,6 +66,7 @@ export class WalkScene{
  /** Krok czasu. Publiczny, żeby testy mogły przejść drogę bez czekania. */
  update(dt:number){
   for(const n of this.folk){n.step+=dt*(LOOKS[n.who].float?3:2);if(n.roam&&!this.s.stop&&!this.still){const [a,b]=n.roam[n.leg],dx=a*T-n.x,dy=b*T-n.y,d=Math.hypot(dx,dy);if(d<4)n.leg=1-n.leg;else{n.x+=dx/d*42*dt;n.y+=dy/d*42*dt;n.dir=dy<0?'up':'down'}}}
+  if(!this.still&&!this.s.stop)for(const n of this.pupils)stroll(n,dt,this.me.x,this.me.y);
   if(this.s.stop){this.me.walk=false;return}
   const k=this.keys,me=this.me,s0=this.s;let dx=this.stick.x+(k.has('ArrowRight')?1:0)-(k.has('ArrowLeft')?1:0),dy=this.stick.y+(k.has('ArrowDown')?1:0)-(k.has('ArrowUp')?1:0),m=Math.hypot(dx,dy);const auto=m<=.15&&this.path.length>0;
   if(m>.15){this.path=[];this.then=null}
@@ -70,6 +76,7 @@ export class WalkScene{
   if(!me.walk)return;
   const pace=auto?Math.min(top*dt,m):top*dt*Math.min(1,m),ux=dx/m*pace,uy=dy/m*pace;if(auto||!this.hit(me.x+ux,me.y))me.x+=ux;if(auto||!this.hit(me.x,me.y+uy))me.y+=uy;me.dir=Math.abs(dx)>Math.abs(dy)*1.1?dx<0?'left':'right':dy<0?'up':'down';me.step+=pace/9;this.enter();this.look();
  }
+ private get span(){const w=this.vw/this.zoom;return {x0:this.cam.x-w/2,x1:this.cam.x+w/2}}
  get moving(){return this.path.length>0}
  private enter(){const z=zoneAt(this.me.x,this.me.y);if(z!==this.zone){this.zone=z;this.hooks.zone(z)}}
  private tick=(now:number)=>{this.frame=requestAnimationFrame(this.tick);const dt=Math.min(.05,(now-this.last)/1000||0);if(this.s.stop&&this.n++%4)return;this.last=now;this.t+=dt;this.dusk=Math.max(0,this.dusk-dt);this.update(dt);this.render()};
@@ -77,8 +84,9 @@ export class WalkScene{
   const {c,lc,s,me,cam,zoom,q,vw,vh}=this,t=this.still?0:this.t,k=this.still?1:.14;cam.x+=(me.x-cam.x)*k;cam.y+=(me.y-34-cam.y)*k;const z=zoom*q,x0=cam.x-vw/2/zoom,y0=cam.y-vh/2/zoom,x1=x0+vw/zoom,y1=y0+vh/zoom,see=(x:number,y:number,r:number)=>x>x0-r&&x<x1+r&&y>y0-r&&y<y1+r*1.6;
   c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.fillStyle='#0c0f10';c.fillRect(0,0,this.cv.width,this.cv.height);c.setTransform(z,0,0,z,Math.round(-x0*z),Math.round(-y0*z));
   const size=CHUNK*T;for(let b=Math.max(0,Math.floor(y0/size));b*size<y1&&b*CHUNK<H;b++)for(let a=Math.max(0,Math.floor(x0/size));a*size<x1&&a*CHUNK<W;a++)c.drawImage(this.floor.at(a,b),a*size,b*size,size+.4,size+.4);
-  const at={house:s.house,snow:s.snow,open:s.cryptOpen},items:{y:number;f:()=>void}[]=[];
+  const at={house:s.house,snow:s.snow,open:s.cryptOpen,meal:!!s.now&&served(s.now.period),feast:s.now&&!s.night?feastOf(s.now.month):null},items:{y:number;f:()=>void}[]=[];
   for(const o of PROPS)if(see(o.x+o.w/2,o.y-o.d/2,200+o.w/2)){if(o.flat)drawProp(c,o,t,at);else items.push({y:o.y,f:()=>drawProp(c,o,t,at)})}
+  for(const n of this.pupils)if(see(n.x,n.y,70))items.push({y:n.seat?18.01*T+n.y/1e4:n.y,f:()=>{if(!n.seat){person(c,n.x,n.y,n.dir,n.step,{...n.look,walk:n.walk});return}c.save();c.beginPath();c.rect(n.x-40,n.y-90,80,80);c.clip();person(c,n.x,n.y-4+(t?Math.sin(t*1.5+n.id)*.8:0),n.dir,0,n.look);c.restore()}});
   for(const n of this.folk)if(see(n.x,n.y,90))items.push({y:n.y,f:()=>person(c,n.x,n.y,n.dir,this.still?0:n.step,LOOKS[n.who])});
   const night=s.night,face=(a:number):Dir=>Math.abs(Math.cos(a))>Math.abs(Math.sin(a))?Math.cos(a)<0?'left':'right':Math.sin(a)<0?'up':'down';
   if(night)for(const w of night.watch)if(see(w.x,w.y,90))items.push({y:w.y,f:()=>w.id==='cat'?cat(c,w.x,w.y,Math.cos(w.a)<0?-1:1,w.walk?w.step:0,t):person(c,w.x,w.y,face(w.a),w.step,{...GUARD_LOOK[w.id],walk:w.walk})});
@@ -86,6 +94,7 @@ export class WalkScene{
   for(const w of WALL)if(see(w.x,w.y,80)){if(w.k==='torch')flame(c,w.x,w.y-53,t,1.1);if(w.k==='hearth')for(const d of [-12,0,12])flame(c,w.x+d,w.y-9,t+d,d?1.3:1.9)}
   for(const [x,y] of SIDE)if(see(x*T,y*T,80)){c.fillStyle='#2b2723';c.fillRect(x*T-4,y*T,8,8);flame(c,x*T,y*T,t,.9)}
   for(const o of CANDLES)if(see(o.x,o.y-o.z,40)){const y=o.y-o.z+Math.sin(t+o.p)*4;c.globalAlpha=.85;c.fillStyle='#efe6cf';c.fillRect(o.x-2.5,y,5,13);flame(c,o.x,y,t,.55);c.globalAlpha=1}
+  if(at.feast||s.now)festive(c,{t,see,feast:at.feast,owls:s.now?.period===0&&!s.night,candles:CANDLES});
   // Barwa pory dnia i ciepłe plamy światła, mnożone przez obraz.
   const L=zoom/3,[inside,outside]=night?(['58,66,100','62,80,128'] as const):DAY[s.period];lc.setTransform(1,0,0,1,0,0);lc.globalCompositeOperation='source-over';lc.fillStyle=`rgb(${inside.split(',').map(v=>+v*.72|0)})`;lc.fillRect(0,0,this.glow.width,this.glow.height);lc.setTransform(L,0,0,L,-x0*L,-y0*L);
   const g=lc.createLinearGradient(0,37*T,0,38.4*T);g.addColorStop(0,`rgba(${outside},0)`);g.addColorStop(1,`rgb(${outside})`);lc.fillStyle=g;lc.fillRect(0,37*T,MAINLAND*T,H*T);lc.fillStyle=`rgb(${outside})`;lc.fillRect(50*T,26*T,16*T,16*T);lc.fillRect(0,(WILDS-1)*T,W*T,H*T);lc.fillStyle='rgb(104,112,108)';lc.fillRect(70*T,0,20*T,23*T);lc.fillStyle='rgb(70,80,104)';lc.fillRect(70*T,24*T,20*T,30*T);lc.globalCompositeOperation='lighter';
@@ -104,8 +113,14 @@ export class WalkScene{
   if(night){for(const o of night.spots)if(o.kind==='find'&&!night.found)sign(o.x,o.y-88,'✦');else if(o.kind==='home'&&night.found)sign(o.x,o.y-60,'✦');for(const w of night.watch)if(see(w.x,w.y,60)&&((w.id==='cat'&&night.time-night.meow<2)||(w.id!=='cat'&&night.alarm>0&&night.spies(w,me.x,me.y,s.lumos))))sign(w.x,w.y-(w.id==='cat'?40:88),w.id==='cat'?'!':'?')}
   if(night?.stink&&night.time-night.stink.at<6){const k=(night.time-night.stink.at)/6;for(let i=0;i<7;i++){const a=i*.9+(this.still?0:t*.5),r=10+i*4+k*26;c.fillStyle=`rgba(150,170,70,${.34*(1-k)})`;c.beginPath();c.arc(night.stink.x+Math.cos(a)*r,night.stink.y-16-k*22+Math.sin(a)*r*.5,13+k*12,0,7);c.fill()}}
   for(const n of this.folk)if(n.quest)sign(n.x,n.y-78*(LOOKS[n.who].size??1)-8,'!');if(!night)for(const o of SPOTS){const m=this.marks.get(o.id),flat=o.id==='ring'||o.id==='seal'||o.id==='pier';if(m&&!(flat&&this.reach({kind:'spot',spot:o,x:o.x,y:o.y})<36))sign(o.x,o.y-(o.door&&o.y>39*T?74:flat||o.door==='crypt'?34:100),m)}
+  this.chatter(see);
   if(this.near){const n=this.near;c.strokeStyle=n.kind==='night'&&n.spot.kind==='hide'?'#9fc4e8cc':'#ddc18dcc';c.lineWidth=2;c.beginPath();c.ellipse(n.x,n.y+2,20,8,0,0,7);c.stroke()}
   if(this.dusk>0){c.fillStyle=`rgba(8,11,12,${Math.min(1,this.dusk/.3)})`;c.fillRect(x0-2,y0-2,x1-x0+4,y1-y0+4)}
  }
+}
+/** Dymek nad najbliższym uczniem. Jeden naraz, żeby nie zasłaniać planu. */
+export function bubble(c:CanvasRenderingContext2D,x:number,y:number,text:string):void{
+ c.font='600 13px system-ui,sans-serif';c.textAlign='center';const lines:string[]=[''];for(const w of text.split(' ')){const next=(lines.at(-1)+' '+w).trim();if(c.measureText(next).width>158&&lines.at(-1))lines.push(w);else lines[lines.length-1]=next}
+ const w=Math.max(...lines.map(l=>c.measureText(l).width))+18,h=lines.length*17+11,top=y-h;c.fillStyle='#f3ecd6f2';c.beginPath();c.roundRect(x-w/2,top,w,h,9);c.moveTo(x-6,y-1);c.lineTo(x,y+8);c.lineTo(x+6,y-1);c.fill();c.fillStyle='#1b1a15';lines.forEach((l,i)=>c.fillText(l,x,top+18+i*17));
 }
 export const entryOf=(z:Walk):Place=>({x:ZONES[z].entry[0]*T,y:ZONES[z].entry[1]*T,dir:'down'});
