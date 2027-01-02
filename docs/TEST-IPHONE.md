@@ -195,3 +195,17 @@ Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
 | 187 | 2.4.0-beta: znajdź drzwi ze znakiem „✎” i porozmawiaj z nauczycielem | Widać lekcję, która teraz trwa, i da się ją zacząć |
 | 188 | 2.4.0-beta: lochy: podejdź do kociołka | Otwiera się warzenie i szafka ze składnikami |
 | 189 | 2.4.0-beta: zejdź do krypty (zapis z otwartą kryptą) | Runy świecą, ekran jest czytelny mimo mroku |
+| 190 | 2.5.0-beta: w weekend, ze zgodą, idź z Dziedzińca do Hogsmeade | Cztery domy, herbata w Trzech Miotłach, powrót drogą do zamku |
+| 191 | 2.5.0-beta: skraj Lasu: zbieraj zioła aż do wieczora | Gdy Hagrid zamyka furtkę, postać sama wraca na Dziedziniec |
+| 192 | 2.5.0-beta: brzeg jeziora: wejdź na pomost i poczekaj chwilę | Woda faluje płynnie, a w oddali czasem widać mackę |
+| 193 | 2.6.0-beta: wieczorem w pokoju wspólnym: Kominek → Nocny spacer | Przed wyjściem widać, kto pilnuje i co grozi |
+| 194 | 2.6.0-beta: przejdź korytarzem obok Filcha | Światło latarni jest czytelne, pasek czujności rośnie i opada, kryjówka chroni |
+| 195 | 2.6.0-beta: przełącz aplikację w trakcie nocy i wróć | Gra czeka na przerwie |
+| 196 | 2.6.0-beta: daj się złapać | Kara jest taka sama jak zapowiedziana |
+| 197 | 2.7.0-beta: w weekend w Hogsmeade wejdź do Miodowego Królestwa i kup Czekoladową Żabę | Od razu widać kartę, a ceny i sakiewka się zgadzają |
+| 198 | 2.7.0-beta: kup prezent i wyślij go sowią pocztą | Przychodzi odpowiedź, a następna paczka jest dopiero za miesiąc |
+| 199 | 2.7.0-beta: kup łajnobombę u Zonka i użyj jej w nocnym spacerze | Przycisk „Bomba” znika po użyciu, a Filch biegnie do zapachu |
+| 200 | Po publikacji: otwórz grę, która miała w telefonie starą wersję | Nowa wersja pokazuje się najpóźniej przy drugim otwarciu, a postacie zostają |
+| 201 | 2.8.0-beta: w południe przejdź przez Wielką Salę między stołami | Obraz jest płynny, uczniowie ustępują z drogi, dymek nie zasłania postaci |
+| 202 | 2.8.0-beta: zajrzyj do Wielkiej Sali w październiku i w grudniu | Widać dynie i nietoperze, a potem choinki i śnieg spod sufitu |
+| 203 | 2.8.0-beta: włącz „Bez animacji” i wróć do spaceru | Uczniowie stoją w miejscu |

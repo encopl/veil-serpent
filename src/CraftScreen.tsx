@@ -4,12 +4,13 @@ import {ITEMS,WANDS,type Item} from './data';
 import {personArt} from './art';
 import {payOf,priceOf,GEAR,GEAR_IDS,INGREDIENTS,INGREDIENT_IDS,PHASES,POTION_IDS,POTIONS,RECIPES,SLOTS,craftBlocked,craftOf,doneOrders,gatherYield,gatherable,openOrders,phaseOf,potionCount,recipeGaps,stockOf,wears,type IngredientId,type PotionId,type Slot} from './craft';
 import type {Order} from './orders';
+import {ShopBag} from './ShopScreen';
 import {Keepsakes} from './TravelScreen';
 import {PEOPLE,type PersonId} from './people';
 import {nameOf} from './social';
 import type {Player} from './engine';
 type Run=(a:string)=>void;
-const sykle=(n:number)=>{const d=n%10,h=n%100;return n+' '+(n===1?'sykl':d>=2&&d<=4&&(h<12||h>14)?'sykle':'sykli')};
+export const sykle=(n:number)=>{const d=n%10,h=n%100;return n+' '+(n===1?'sykl':d>=2&&d<=4&&(h<12||h>14)?'sykle':'sykli')};
 function Act({title,desc,why,onClick}:{title:string;desc:string;why:string|null;onClick:()=>void}){return <button className="choice" disabled={why!==null} onClick={onClick}><span><b>{title}</b><small>{desc}</small>{why&&<small className="why">{why}</small>}</span><i>›</i></button>}
 const needText=(p:Player,k:PotionId)=>(Object.entries(RECIPES[k].need) as [IngredientId,number][]).map(([i,n])=>INGREDIENTS[i].name.toLowerCase()+' '+stockOf(p,i)+'/'+n).join(', ');
 /** Trwające warzenie zajmuje cały ekran, jak walka i lekcja. */
@@ -55,6 +56,6 @@ export function Bag({p,run}:{p:Player;run:Run}){
   <h2>Eliksiry</h2>{c.ready&&<p className="source">Gotowe do walki: {POTIONS[c.ready].name}.</p>}{!potions.length&&<p className="muted">Nie masz żadnego eliksiru. Warzy się je w Sali Eliksirów.</p>}
   {potions.map(k=>{const why=k==='tonic'?null:craftBlocked(p,'craft:use:'+k),usable=k!=='boils'&&k!=='sleep';return <div className="item" key={k}><b>{POTIONS[k].name} ×{potionCount(p,k)}</b><small>{POTIONS[k].desc}</small>{usable&&<button className="secondary" disabled={why!==null} onClick={()=>run(k==='tonic'?'drink':'craft:use:'+k)}>{why??'Wypij'}</button>}</div>})}
   <h2>Składniki</h2>{herbs.length?<div className="chips">{herbs.map(k=><span key={k}>{INGREDIENTS[k].name} ×{stockOf(p,k)}</span>)}</div>:<p className="muted">Pusto. Zbieraj w Szklarniach, na Dziedzińcu, w Sali Eliksirów, na skraju Lasu i nad jeziorem.</p>}
-  <Keepsakes p={p}/>{story.length>0&&<><h2>Pozostałe rzeczy</h2>{story.map(k=><div className="item" key={k}><b>{ITEMS[k].name}</b><small>{ITEMS[k].desc}</small></div>)}</>}
+  <ShopBag p={p}/><Keepsakes p={p}/>{story.length>0&&<><h2>Pozostałe rzeczy</h2>{story.map(k=><div className="item" key={k}><b>{ITEMS[k].name}</b><small>{ITEMS[k].desc}</small></div>)}</>}
   {done.length>0&&<details className="training"><summary>Zrealizowane zamówienia ({done.length})</summary>{done.map(o=>{const way=c.orders[o.id as keyof typeof c.orders];return <p className="fine left" key={o.id}><b>{o.title}</b> · {way==='paid'?'sprzedane':'podarowane'}<br/>{way==='paid'?o.paid.result:o.gift.result}</p>})}</details>}</>;
 }

@@ -386,7 +386,7 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Bez własności Pokémonów:** żadnych ich grafik, nazw ani dźwięków.
 - **Widok z listą ruchów zostaje** w ustawieniach. Nowa informacja o walce musi trafić na oba ekrany.
 
-## 35. Spacer po zamku (2.3.0, 2.4.0)
+## 35. Spacer po zamku (2.3.0–2.5.0)
 
 - **Spacer to droga do czynności, a nie nowe zasady.** Panel pokazuje te same części co widok z listą (`PARTS` w `walk.ts`). Nowa czynność w sali musi trafić do jednej z nich.
 - **Żadna czynność nie może zginąć.** Główne miejsce sali przejmuje wszystko, czego nie ma gdzie indziej, a pełna lista jest pod przyciskiem „Lista”. Pilnuje tego test.
@@ -397,4 +397,33 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Sala Zaklęć, lochy, szklarnie i krypta** (2.4.0) to osobne sale na tym samym planie. Łączą je z zamkiem tylko drzwi, więc wychodzi się pod te same drzwi, którymi się weszło.
 - **Znak „✎”** oznacza lekcję z planu, na którą można teraz wejść. Lekcje prowadzi dalej silnik szkoły, a nie spacer.
 - **Flitwick, Snape i Sprout** stoją w swoich salach. Gdy nie mają questa, rozmowa z nimi pokazuje zajęcia.
-- **Wieś, Las i jezioro** otwierają się przez drzwi w widoku z listą. Ich plany należą do 2.5.0.
+- **Hogsmeade, skraj Lasu i jezioro** (2.5.0) leżą osobno, pod gołym niebem. Zasady wstępu zostają w `placeShut()`: weekendy i zgoda, furtka zamykana wieczorem.
+- **Każda lokacja ma już swój plan.** Nowa lokacja w `LOCATIONS` potrzebuje planu i drzwi w `walk.ts`. Pilnuje tego test.
+
+## 36. Nocny spacer (2.6.0)
+
+- **Dobrowolny i bez wpływu na historię.** Raz w miesiącu, od drugiego roku, wieczorem z pokoju wspólnego. Trwa jedną porę dnia.
+- **Nic nie zależy od losu.** Patrole chodzą stałymi drogami (`nightRun.ts`). Test przechodzi każdą z dziesięciu nocy i pilnuje, że da się to zrobić niezauważenie.
+- **Kara pochodzi z regulaminu** (`offend()`): te same stopnie, najwyżej jeden szlaban w miesiącu, wszystko widać przed wyjściem. U Hagrida zaczyna się od upomnienia.
+- **Pani Norris nie karze.** Wzywa Filcha.
+- **Nagroda jest mała i stała:** 10 doświadczenia i 5 opanowania Lumos za znalezisko. Kolejność znalezisk jest stała.
+- **Zapis:** pole `night` jest opcjonalne. Położenie na planie do niego nie trafia, więc po zamknięciu gry noc zaczyna się od drzwi.
+- **Znaleziska to drobne teksty.** Nie dodają postaci, tajemnic ani wątków.
+
+## 37. Sklepy w Hogsmeade (2.7.0)
+
+- **Zasady są w `src/shops.ts`, teksty w `src/shopTexts.ts`.** Zakupy nie zajmują pory dnia i niczego nie da się odsprzedać.
+- **Limity:** dwie Czekoladowe Żaby i jedna sowia paczka w miesiącu, jedna paczka na osobę w całej grze, trzy łajnobomby w kieszeni.
+- **Paczka** daje 2 zaufania za ulubioną rzecz, 1 za każdą inną. Podpowiedź zawsze wystarcza, żeby zgadnąć. Przy ujemnym zaufaniu paczka nie dojdzie.
+- **Karty** idą w stałej kolejności, bez powtórek i bez losu.
+- **Łajnobomba** działa tylko w nocnym spacerze: woła Filcha tak samo jak Pani Norris, ale w wybrane miejsce. Kary się nie zmieniają.
+- **Zapis:** pole `shops` jest opcjonalne.
+- **Aktualizacja (`scripts/pwa.mjs`):** nowy plik `sw.js` sprawdza, czy stara wersja umie powiedzieć o aktualizacji. Jeśli nie umie, przejmuje ją od razu. Warunek szuka słowa `controllerchange` w starym skrypcie, więc nie usuwaj go z `src/update.ts`.
+
+## 38. Żywy zamek (2.8.0)
+
+- **Uczniowie w tle** (`src/crowd.ts`) zależą tylko od daty i domu gracza. Nie mają imion, czynności ani kolizji i nie trafiają do zapisu.
+- **Plan dnia osób** jest w `RESIDENTS` (`src/walk.ts`): cztery miejsca na cztery pory. Quest zawsze ma pierwszeństwo. Nauczyciel pokazuje zajęcia tylko w swojej sali, a lekcje i tak czekają przy głównym miejscu sali.
+- **Osoby dodane w 2.8.0 znikają po finale** (`until`), bo zakończenie mogło zmienić ich los.
+- **Ozdoby** (`src/walkFeast.ts`) są w październiku i grudniu, tak jak wydarzenia roku. Niczego nie dają.
+- **Dymek jest jeden naraz** i nie zasłania postaci gracza. Zdania mają najwyżej 64 znaki.
