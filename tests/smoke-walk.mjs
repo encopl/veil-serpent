@@ -9,7 +9,7 @@ const sheet=page.locator('.walk-sheet'),act=page.locator('.walk-act'),place=page
 /** Nazwa miejsca w nagłówku. Przejście przez drzwi czeka na zapis postaci. */
 const inside=name=>page.waitForFunction(n=>document.querySelector('.walk-place > b')?.textContent===n,name);
 /** Dotyka punktu na planie, jeśli widać go na ekranie, a dalszą drogę przechodzi bez czekania na zegar. */
-const walkTo=async(x,y)=>{await page.evaluate(([x,y])=>{const w=document.querySelector('.walk canvas').walk;w.tap(x*48,y*48-30);for(let i=0;i<4000&&w.moving&&!w.s.stop;i++)w.update(1/60);w.cam={x:w.me.x,y:w.me.y-34}},[x,y]);await page.waitForTimeout(80)};
+const walkTo=async(x,y)=>{await page.waitForFunction(()=>!!document.querySelector('.walk canvas')?.walk);await page.evaluate(([x,y])=>{const w=document.querySelector('.walk canvas').walk;w.tap(x*48,y*48-30);for(let i=0;i<4000&&w.moving&&!w.s.stop;i++)w.update(1/60);w.cam={x:w.me.x,y:w.me.y-34}},[x,y]);await page.waitForTimeout(80)};
 await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173/');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);await context.setOffline(true);await page.reload();
 // Nowa postać zaczyna w Wielkiej Sali, a pierwsza scena czeka przy stole nauczycielskim.
 await page.getByRole('button',{name:/Rozpocznij nową historię/}).click();await page.getByPlaceholder('np. Rowan Ashford').fill('Próba Spaceru');await page.getByRole('button',{name:/^Dalej/}).click();await page.getByRole('button',{name:/Hufflepuff/}).click();await page.getByRole('button',{name:/^Dalej/}).click();await page.getByRole('button',{name:/Przekrocz bramy/}).click();
