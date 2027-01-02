@@ -6,7 +6,7 @@ Stan na 2 stycznia 2027, wersja `2.8.0-beta.1`. Ten plik wystarczy do pracy i za
 - **Repozytorium:** https://github.com/encopl/veil-serpent
 - Enco decyduje o fabule i kierunku. Enco pisze po polsku.
 
-**Gdzie jest kod.** W `main` są wszystkie wersje do 2.4.0. Wersja 2.5.0 czeka w Pull Requeście 50, a 2.6.0 (nocny spacer), 2.7.0 (sklepy w Hogsmeade) i 2.8.0 (żywy zamek) powstały lokalnie. Wszystkie wejdą w jednej większej aktualizacji.
+**Gdzie jest kod.** W `main` są wszystkie wersje do 2.8.0. Ostatnia aktualizacja wniosła cztery naraz: 2.5.0 (Hogsmeade, Las i jezioro), 2.6.0 (nocny spacer), 2.7.0 (sklepy) i 2.8.0 (żywy zamek).
 
 **Nowe od 2.1.0:** mecze quidditcha w 2D, arena pojedynków (2.2.0) i spacer po zamku w 2D (od 2.3.0 do 2.5.0). Zmieniają sposób grania, a nie fabułę, questy ani zapis. Szczegóły: `docs/PLAN-2.1.0.md`, `docs/PLAN-2.2.0.md`, `docs/PLAN-2.3.0.md`, `docs/RAPORT-2.4.0.md`, `docs/RAPORT-2.5.0.md`, `docs/RAPORT-2.6.0.md`, `docs/RAPORT-2.7.0.md`, `docs/RAPORT-2.8.0.md`.
 

@@ -1,6 +1,6 @@
 # Raport 2.6.0: nocny spacer
 
-Wersja `2.6.0-beta.1`, 2 stycznia 2027. Powstała lokalnie na prośbę Enco i czeka na większą wspólną aktualizację.
+Wersja `2.6.0-beta.1`, 2 stycznia 2027. Powstała lokalnie na prośbę Enco, a na GitHub trafiła w jednej aktualizacji z wersjami 2.5.0–2.8.0.
 
 ![Filch na korytarzu, Snape w bibliotece i kryjówka za zbroją](img/2.6.0/noc.webp)
 

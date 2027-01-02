@@ -1,6 +1,6 @@
 # Raport 2.7.0: sklepy w Hogsmeade
 
-Wersja `2.7.0-beta.1`, 2 stycznia 2027. Enco wybrał sklepy na karcie decyzji. Wersja powstała lokalnie i czeka na większą wspólną aktualizację.
+Wersja `2.7.0-beta.1`, 2 stycznia 2027. Enco wybrał sklepy na karcie decyzji. Wersja powstała lokalnie, a na GitHub trafiła w jednej aktualizacji z wersjami 2.5.0–2.8.0.
 
 ![Miodowe Królestwo, sowia poczta i łajnobomba w nocy](img/2.7.0/sklepy.webp)
 
