@@ -11,6 +11,7 @@ import {TOTAL_LESSONS} from './education';
 import {LocationStudies,SchoolActivity,SchoolReport,SchoolScreen} from './SchoolScreen';
 import {PathScreen,WayBoard} from './PathScreen';
 import {FinishedShelf,HistoryScreen,Others,ProfileCard,Titles,othersOf,shelf} from './ArchiveScreen';
+import {ArenaScreen} from './ArenaScreen';
 import {DuelReview,DuelScreen,LocationEncounters} from './DuelScreen';
 import {LocationSpells,SpellBook} from './SpellBook';
 import {EveningBoard,LocationScenes} from './TermScreen';
@@ -55,7 +56,7 @@ function App(){
  const around=screen==='game'?placeOf(p):null;useEffect(()=>ambience(around),[around,set.sound]);
  const change=(s:Settings)=>{saveSettings(s);setSet(s)};
  const load=async(f:File)=>{try{const r=await importSaves(f);await refresh();if(r.add.length===1&&!r.same&&!r.bad)open(r.add[0]!);else{setStatus(importText(r));setScreen('home')}}catch(e){setStatus(e instanceof Error?e.message:String(e));setScreen('home')}};
- function commit(next:Player,move?:BattleAction){if(next===p)return;if(set.sound)play(cuesOf(p,next,move));setP(next);setStatus('Zapisywanie…');pending.current=pending.current.catch(()=>{}).then(async()=>{try{await savePlayer(next);setStatus('Zapisano lokalnie')}catch{setStatus('Błąd zapisu. Wyeksportuj kopię!')}})}
+ function commit(next:Player,move?:BattleAction,quiet=false){if(next===p)return;if(set.sound&&!quiet)play(cuesOf(p,next,move));setP(next);setStatus('Zapisywanie…');pending.current=pending.current.catch(()=>{}).then(async()=>{try{await savePlayer(next);setStatus('Zapisano lokalnie')}catch{setStatus('Błąd zapisu. Wyeksportuj kopię!')}})}
  function open(player:Player){setP(player);setTab('story');setScreen('game');setStatus('Zapis lokalny')}
  async function home(){await pending.current;await refresh();setScreen('home');setP(null)}
  function create(){if(!name.trim())return;const player=createPlayer({name,portrait,house,origin,wand,trait});commit(player);open(player)}
@@ -77,6 +78,7 @@ function App(){
  if(!p)return null;
  const locked=busy(p),school=schoolStatus(p),event=houseEvent(p);
  const story=()=>{
+ if(p.combat&&set.arena)return <ArenaScreen key={p.id+p.combat.seed+p.combat.kind} p={p} calm={set.calm} four={set.four} save={q=>commit(q,undefined,true)} leave={()=>void home()} status={status}/>;
  if(p.combat)return <DuelScreen p={p} cast={a=>commit(battle(p,a),a)}/>;
  if(p.craft?.brew)return <BrewScreen p={p} run={doAct}/>;
  if(p.summer)return <SummerScreen p={p} run={doAct}/>;
