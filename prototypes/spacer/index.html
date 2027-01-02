@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Spacer po Hogwarcie</title>
+<meta name="claude:search" content="Grywalny prototyp po polsku: chodzenie po szkole magii w widoku z góry, w stylu klasycznych gier RPG. Wielka Sala, korytarz, biblioteka i dziedziniec, rozmowy z postaciami, pory dnia, światło różdżki i jedno małe zadanie.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="view" aria-label="Zamek widziany z góry"></canvas>
+<header id="hud" hidden><div><b id="place"></b><small id="goal"></small></div><button id="time" aria-label="Zmień porę dnia"></button><button id="mapbtn">Mapa</button></header>
+<div id="stick" hidden><i></i></div>
+<div id="pad" hidden><button id="lumos" aria-pressed="false">Lumos</button><button id="act" disabled>…</button></div>
+<section id="talk" role="dialog" aria-live="polite" hidden><img alt=""><div><b></b><p></p><nav></nav></div></section>
+<section id="map" role="dialog" aria-label="Mapa" hidden><h2>Mapa Hogwartu</h2><p>Mapa działa jak dotąd. Kto nie chce chodzić, przenosi się od razu.</p><div></div><button id="closemap">Zamknij</button></section>
+<main id="start"><div><h1>Spacer po Hogwarcie</h1><p>Prototyp do wypróbowania na telefonie. Nie łączy się z Twoimi zapisami.</p>
+<fieldset id="heroes"><legend>Postać</legend></fieldset><fieldset id="houses"><legend>Dom</legend></fieldset>
+<button id="go">Wejdź do zamku</button><small>Przeciągnij palcem, żeby iść, albo dotknij miejsca. Na komputerze: strzałki, spacja i L.</small></div></main>
+<script src="people.js"></script><script src="world.js"></script><script src="game.js"></script></body></html>
