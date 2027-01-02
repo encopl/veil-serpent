@@ -202,3 +202,7 @@ Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
 | 194 | 2.6.0-beta: przejdź korytarzem obok Filcha | Światło latarni jest czytelne, pasek czujności rośnie i opada, kryjówka chroni |
 | 195 | 2.6.0-beta: przełącz aplikację w trakcie nocy i wróć | Gra czeka na przerwie |
 | 196 | 2.6.0-beta: daj się złapać | Kara jest taka sama jak zapowiedziana |
+| 197 | 2.7.0-beta: w weekend w Hogsmeade wejdź do Miodowego Królestwa i kup Czekoladową Żabę | Od razu widać kartę, a ceny i sakiewka się zgadzają |
+| 198 | 2.7.0-beta: kup prezent i wyślij go sowią pocztą | Przychodzi odpowiedź, a następna paczka jest dopiero za miesiąc |
+| 199 | 2.7.0-beta: kup łajnobombę u Zonka i użyj jej w nocnym spacerze | Przycisk „Bomba” znika po użyciu, a Filch biegnie do zapachu |
+| 200 | Po publikacji: otwórz grę, która miała w telefonie starą wersję | Nowa wersja pokazuje się najpóźniej przy drugim otwarciu, a postacie zostają |

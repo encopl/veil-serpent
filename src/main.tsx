@@ -20,6 +20,7 @@ import {track} from './questJournal';
 import {Bag,BrewScreen,LocationCraft} from './CraftScreen';
 import {PARTS,isWalk,type Part} from './walk';
 import {NightBoard,NightScreen} from './NightScreen';
+import {Jokes,Post,Sweets} from './ShopScreen';
 import {WalkScreen,forgetPlace} from './WalkScreen';
 import type {PersonId} from './people';
 import {LocationTravel,TripScreen} from './TravelScreen';
@@ -98,6 +99,9 @@ function App(){
   case 'duels':return <LocationEncounters p={p} run={doAct} duel={k=>commit(startCombat(p,k))}/>;
   case 'spells':return <LocationSpells p={p} run={doAct}/>;
   case 'travel':return <LocationTravel p={p} run={doAct}/>;
+  case 'sweets':return <Sweets p={p} run={doAct} open={brief}/>;
+  case 'jokes':return <Jokes p={p} run={doAct} open={brief}/>;
+  case 'post':return <Post p={p} run={doAct} open={brief}/>;
   case 'craft':return <LocationCraft p={p} run={doAct}/>;
   case 'studies':return <LocationStudies p={p} run={doAct} openSchool={()=>setTab('school')}/>;
   case 'event':return event&&<article className="school-event"><h3>{event.title}</h3><p>{event.desc}</p>{event.choices.map(c=><React.Fragment key={c.action}>{choice(c.title,c.description,()=>doAct(c.action),c.disabled)}</React.Fragment>)}</article>;

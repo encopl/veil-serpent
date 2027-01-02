@@ -409,3 +409,13 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Nagroda jest mała i stała:** 10 doświadczenia i 5 opanowania Lumos za znalezisko. Kolejność znalezisk jest stała.
 - **Zapis:** pole `night` jest opcjonalne. Położenie na planie do niego nie trafia, więc po zamknięciu gry noc zaczyna się od drzwi.
 - **Znaleziska to drobne teksty.** Nie dodają postaci, tajemnic ani wątków.
+
+## 37. Sklepy w Hogsmeade (2.7.0)
+
+- **Zasady są w `src/shops.ts`, teksty w `src/shopTexts.ts`.** Zakupy nie zajmują pory dnia i niczego nie da się odsprzedać.
+- **Limity:** dwie Czekoladowe Żaby i jedna sowia paczka w miesiącu, jedna paczka na osobę w całej grze, trzy łajnobomby w kieszeni.
+- **Paczka** daje 2 zaufania za ulubioną rzecz, 1 za każdą inną. Podpowiedź zawsze wystarcza, żeby zgadnąć. Przy ujemnym zaufaniu paczka nie dojdzie.
+- **Karty** idą w stałej kolejności, bez powtórek i bez losu.
+- **Łajnobomba** działa tylko w nocnym spacerze: woła Filcha tak samo jak Pani Norris, ale w wybrane miejsce. Kary się nie zmieniają.
+- **Zapis:** pole `shops` jest opcjonalne.
+- **Aktualizacja (`scripts/pwa.mjs`):** nowy plik `sw.js` sprawdza, czy stara wersja umie powiedzieć o aktualizacji. Jeśli nie umie, przejmuje ją od razu. Warunek szuka słowa `controllerchange` w starym skrypcie, więc nie usuwaj go z `src/update.ts`.

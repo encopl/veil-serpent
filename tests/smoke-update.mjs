@@ -2,7 +2,7 @@
 import {chromium,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {cp,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {cp,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 const dir=await mkdtemp(tmpdir()+'/veil-update-');await cp('dist',dir,{recursive:true});
 const types={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'};
@@ -33,5 +33,8 @@ try{
  gone=true;assert.equal(await page.evaluate(async()=>(await fetch('./nie-ma-mnie.txt')).status),404);
  for(const path of ['','','index.html','?z=ikony']){await page.goto('about:blank');await page.goto(url+path);await page.getByText('Ktoś Inny').first().waitFor();await page.evaluate(async()=>{await (await navigator.serviceWorker.getRegistration()).update().catch(()=>{})});assert.ok(await page.evaluate(()=>navigator.serviceWorker.getRegistration().then(r=>!!r?.active)))}
  await page.locator('.save > button').first().click();await page.getByText('Zapis lokalny').waitFor();
- assert.deepEqual(errors,[]);console.log('PASS '+engine+': waiting update, offline play during an update, refresh on request, update after closing, backup of all characters, merge without overwriting, backup reminder, settings, the site being gone.');
+ // Wersja sprzed 2.0.0 nie umie powiedzieć o aktualizacji, więc nowa włącza się przy następnym otwarciu, bez zamykania gry.
+ gone=false;const js=dir+'/assets/'+(await readdir(dir+'/assets')).find(f=>/^index-.*\.js$/.test(f)),code=await readFile(js,'utf8');await writeFile(js,code.replaceAll('controllerchange','nicniewie'));await release(4);const was=await browser.newContext(),stuck=await was.newPage();await stuck.goto(url);await stuck.waitForFunction(()=>navigator.serviceWorker.controller!==null);assert.equal(await stuck.title(),'Wersja 4');
+ await writeFile(js,code);await release(5);await stuck.goto(url);assert.equal(await stuck.title(),'Wersja 4');for(let i=0;i<60&&!await stuck.evaluate(async()=>{const k=await caches.keys(),r=await navigator.serviceWorker.getRegistration();return k.length===1&&k[0]==='veil-test5'&&r.active?.state==='activated'});i++)await new Promise(r=>setTimeout(r,250));await stuck.goto(url);assert.equal(await stuck.title(),'Wersja 5');await was.close();
+ assert.deepEqual(errors,[]);console.log('PASS '+engine+': waiting update, offline play during an update, refresh on request, update after closing, backup of all characters, merge without overwriting, backup reminder, settings, the site being gone, leaving a version without the update notice.');
 }finally{await browser.close();server.close();await rm(dir,{recursive:true,force:true})}

@@ -17,7 +17,7 @@ export function sees(x:number,y:number,u:number,v:number):boolean{const n=Math.c
 const turn=(a:number,b:number)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 export class NightRun{
  readonly spots:readonly NightSpot[];readonly watch:Watcher[];
- /** 0 to spokój, 1 to koniec spaceru. */alarm=0;hidden:string|null=null;found=false;caught:GuardId|null=null;time=0;/** Chwila, w której kotka kogoś zobaczyła. */meow=-9;
+ /** 0 to spokój, 1 to koniec spaceru. */alarm=0;hidden:string|null=null;found=false;caught:GuardId|null=null;time=0;/** Chwila, w której kotka kogoś zobaczyła. */meow=-9;/** Gdzie i kiedy pękła łajnobomba. */stink:{x:number;y:number;at:number}|null=null;
  private cat=0;
  constructor(readonly index:number){
   const f=FINDS[index],[x,y]=AT[index],extra=WARDEN[index];
@@ -29,6 +29,8 @@ export class NightRun{
   const dx=x-w.x,dy=y-w.y,d=Math.hypot(dx,dy)/T;if(w.id==='cat')return d<CAT_SIGHT&&sees(w.x,w.y,x,y);
   return d<(lumos?SIGHT_LUMOS:SIGHT)&&(d<CLOSE||Math.abs(turn(w.a,Math.atan2(dy,dx)))<HALF)&&sees(w.x,w.y,x,y);
  }
+ /** Łajnobomba: Filch biegnie w to miejsce, rozgląda się i wraca na swoją drogę. */
+ lure(x:number,y:number){const f=this.watch[0];this.stink={x,y,at:this.time};f.call=route(f.x,f.y,x,y);f.look=0}
  private stroll(w:Watcher,dt:number){
   const go=(x:number,y:number,pace:number)=>{const dx=x-w.x,dy=y-w.y,d=Math.hypot(dx,dy),want=Math.atan2(dy,dx),off=turn(w.a,want);if(d<3)return true;w.a+=Math.max(-3.2*dt,Math.min(3.2*dt,off));w.walk=Math.abs(off)<.6;if(w.walk){const s=Math.min(pace*dt,d);w.x+=dx/d*s;w.y+=dy/d*s;w.step+=s/9}return false};
   w.walk=false;

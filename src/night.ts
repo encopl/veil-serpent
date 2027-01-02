@@ -8,6 +8,7 @@ import {ensureSchool} from './education';
 import {busy,clamp,note,step,xp,type Player} from './engine';
 import {FINDS,GUARD_TEXT,HOME_TEXT} from './nightTexts';
 import {offend,rulesOf,type Risk} from './regulations';
+import {bombsOf,takeBomb} from './shops';
 import {yearOf} from './year';
 export type NightRecord={v:1;/** Miesiąc ostatniego wyjścia, licząc od początku gry. */last:number;/** Ile znalezisk już jest, w stałej kolejności. */found:number;/** Trwa wyjście. Po zamknięciu gry zaczyna się od drzwi pokoju wspólnego. */out?:true};
 export type GuardId=keyof typeof GUARD_TEXT;
@@ -28,11 +29,13 @@ export function nightBlocked(p:Player,action:string):string|null{
   return p.location!=='dorm'?'Udaj się: '+LOCATIONS.dorm.name+'.':calendar(p.time).period!==3?'Dopiero wieczorem.':null;
  }
  if(!r.out)return 'Teraz nie trwa nocny spacer.';
+ if(verb==='bomb')return bombsOf(p)?null:'Nie masz łajnobomby.';
  return verb==='won'||verb==='back'||(verb==='caught'&&guardsFor(r.found).includes(who as GuardId))?null:'Nie ma takiej czynności.';
 }
 export function nightAct(q:Player,action:string):boolean{
  if(nightBlocked(q,action)!==null)return false;const [,verb,who]=action.split(':');
  if(verb==='go'){q.night={...nightOf(q),last:month(q),out:true};if(q.school)q.school.report=null;return true}
+ if(verb==='bomb')return takeBomb(q);
  const r=q.night!;delete r.out;let title='Nocny spacer',lines:string[];
  if(verb==='won'){const f=FINDS[r.found++],lumos=q.spells.light!==undefined&&q.spells.light<100;title=f.name;xp(q,NIGHT_XP);if(lumos)q.spells.light=clamp(q.spells.light!+NIGHT_LUMOS,0,100);lines=[f.text,'Nocne znaleziska: '+r.found+' z '+FINDS.length+'. Doświadczenie +'+NIGHT_XP+'.'+(lumos?' '+SPELLS.light.name+' +'+NIGHT_LUMOS+'.':'')];note(q,'Nocny spacer: '+f.name+'.')}
  else if(verb==='back'){lines=[HOME_TEXT.bare];note(q,'Nocny spacer bez znaleziska.')}
