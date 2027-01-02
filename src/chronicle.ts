@@ -14,6 +14,7 @@ import {errandTraces} from './mentors';
 import {wayTraces} from './way';
 import {clubTraces} from './clubs';
 import {eveningTraces} from './evenings';
+import {nightTraces} from './night';
 import {rulesTraces} from './regulations';
 import {quidditchTraces} from './quidditch';
 export {TONE,type Finale,type Tone};
@@ -136,7 +137,7 @@ export function chronicle(p:Player):Chronicle|null{
  const by=alliesOf(p);
  // Kto nie przyszedł, miał powód. Kroniki zamknięte przed 1.6.2 zostają bez zmian.
  const gone=(id:AllyId)=>{const why=oldFinale(p)?undefined:bond(p,id).open[0]?.text;return FATES[id].gone+(why?' '+why:'')};
- return {finale,tone,title:titleOf(p,finale),lens:LENS[finale],epilogue:epilogue(p,finale,tone),notes:yearNotes(p),pages,traces:[...wayTraces(p),...wayFateTraces(p),...houseTraces(p),...errandTraces(p),...quidditchTraces(p),...clubTraces(p),...eveningTraces(p),...rulesTraces(p)],profile:profile(p),people:ALLY_IDS.map(id=>{const on=by.includes(id),f=FATES[id];return {name:ALLIES[id].name,by:on,text:tone==='light'?(on?f.light:gone(id)):on||tone==='dark'?f[tone]:gone(id)}}),last:LAST[leaning(p)][tone],might:mightOf(p),allies:by.length,shadow:shadowOf(p).length};
+ return {finale,tone,title:titleOf(p,finale),lens:LENS[finale],epilogue:epilogue(p,finale,tone),notes:yearNotes(p),pages,traces:[...wayTraces(p),...wayFateTraces(p),...houseTraces(p),...errandTraces(p),...quidditchTraces(p),...clubTraces(p),...eveningTraces(p),...nightTraces(p),...rulesTraces(p)],profile:profile(p),people:ALLY_IDS.map(id=>{const on=by.includes(id),f=FATES[id];return {name:ALLIES[id].name,by:on,text:tone==='light'?(on?f.light:gone(id)):on||tone==='dark'?f[tone]:gone(id)}}),last:LAST[leaning(p)][tone],might:mightOf(p),allies:by.length,shadow:shadowOf(p).length};
 }
 /** Do testów: każde zdanie kroniki. */
 export const CHRONICLE_TEXTS={CHAPTERS,FATES,LAST,UNMENDED};

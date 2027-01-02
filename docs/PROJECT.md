@@ -399,3 +399,13 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Flitwick, Snape i Sprout** stoją w swoich salach. Gdy nie mają questa, rozmowa z nimi pokazuje zajęcia.
 - **Hogsmeade, skraj Lasu i jezioro** (2.5.0) leżą osobno, pod gołym niebem. Zasady wstępu zostają w `placeShut()`: weekendy i zgoda, furtka zamykana wieczorem.
 - **Każda lokacja ma już swój plan.** Nowa lokacja w `LOCATIONS` potrzebuje planu i drzwi w `walk.ts`. Pilnuje tego test.
+
+## 36. Nocny spacer (2.6.0)
+
+- **Dobrowolny i bez wpływu na historię.** Raz w miesiącu, od drugiego roku, wieczorem z pokoju wspólnego. Trwa jedną porę dnia.
+- **Nic nie zależy od losu.** Patrole chodzą stałymi drogami (`nightRun.ts`). Test przechodzi każdą z dziesięciu nocy i pilnuje, że da się to zrobić niezauważenie.
+- **Kara pochodzi z regulaminu** (`offend()`): te same stopnie, najwyżej jeden szlaban w miesiącu, wszystko widać przed wyjściem. U Hagrida zaczyna się od upomnienia.
+- **Pani Norris nie karze.** Wzywa Filcha.
+- **Nagroda jest mała i stała:** 10 doświadczenia i 5 opanowania Lumos za znalezisko. Kolejność znalezisk jest stała.
+- **Zapis:** pole `night` jest opcjonalne. Położenie na planie do niego nie trafia, więc po zamknięciu gry noc zaczyna się od drzwi.
+- **Znaleziska to drobne teksty.** Nie dodają postaci, tajemnic ani wątków.

@@ -198,3 +198,7 @@ Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
 | 190 | 2.5.0-beta: w weekend, ze zgodą, idź z Dziedzińca do Hogsmeade | Cztery domy, herbata w Trzech Miotłach, powrót drogą do zamku |
 | 191 | 2.5.0-beta: skraj Lasu: zbieraj zioła aż do wieczora | Gdy Hagrid zamyka furtkę, postać sama wraca na Dziedziniec |
 | 192 | 2.5.0-beta: brzeg jeziora: wejdź na pomost i poczekaj chwilę | Woda faluje płynnie, a w oddali czasem widać mackę |
+| 193 | 2.6.0-beta: wieczorem w pokoju wspólnym: Kominek → Nocny spacer | Przed wyjściem widać, kto pilnuje i co grozi |
+| 194 | 2.6.0-beta: przejdź korytarzem obok Filcha | Światło latarni jest czytelne, pasek czujności rośnie i opada, kryjówka chroni |
+| 195 | 2.6.0-beta: przełącz aplikację w trakcie nocy i wróć | Gra czeka na przerwie |
+| 196 | 2.6.0-beta: daj się złapać | Kara jest taka sama jak zapowiedziana |

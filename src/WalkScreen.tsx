@@ -26,6 +26,7 @@ export function WalkScreen({p,calm,hint,date,status,part,news,closeNews,go,leave
  const state:Scene={house:p.house,hero:p.portrait,period:clock(p).period==='Wieczór'?3:calendar(p.time).period,snow:month>=3&&month<=5,lumos:light,calm,cryptOpen:p.flags.includes('crypt-open'),folk,marks,stop:open};
  const use=(t:Target)=>{
   if(t.kind==='person'){setSheet({kind:'person',who:t.who,quest:t.quest});return}
+  if(t.kind==='night')return;
   if(t.spot.out){const to=stepOut(p);scene.current?.go(kept!.at);setZone(zoneAt(kept!.at.x,kept!.at.y));go(to);return}
   if(t.spot.door&&doorShut(p,t.spot)===null){kept=null;go(t.spot.door);return}setSheet({kind:'spot',spot:t.spot})};
  const live=useRef({p,use,go});live.current={p,use,go};

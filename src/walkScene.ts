@@ -3,10 +3,11 @@ import type {House} from './data';
 import type {PersonId} from './people';
 import {CHUNK,Floor,drawProp,flame,rnd} from './walkDraw';
 import {H,MAINLAND,PROPS,SPOTS,T,W,WALL,WILDS,ZONES,route,solid,zoneAt,type Block,type Spot,type Standing,type Walk} from './walk';
-import {HERO,LOOKS,SCARF,person,type Dir} from './walkPeople';
-export type Target={kind:'person';who:PersonId;quest:boolean;x:number;y:number}|{kind:'spot';spot:Spot;x:number;y:number};
-export type Scene={house:House;hero:number;period:number;snow:boolean;lumos:boolean;calm:boolean;cryptOpen:boolean;folk:readonly Standing[];/** Znaki nad miejscami. */marks:ReadonlyMap<string,string>;/** Otwarty panel zatrzymuje ruch. */stop:boolean};
-export type Hooks={near:(t:Target|null)=>void;zone:(z:Walk|null)=>void;stick:(s:{x:number;y:number;dx:number;dy:number}|null)=>void;use:(t:Target)=>void};
+import {GUARD_LOOK,HERO,LOOKS,SCARF,cat,person,type Dir} from './walkPeople';
+import {HALF,PACE,SIGHT,type NightRun,type NightSpot} from './nightRun';
+export type Target={kind:'person';who:PersonId;quest:boolean;x:number;y:number}|{kind:'spot';spot:Spot;x:number;y:number}|{kind:'night';spot:NightSpot;x:number;y:number};
+export type Scene={house:House;hero:number;period:number;snow:boolean;lumos:boolean;calm:boolean;cryptOpen:boolean;folk:readonly Standing[];/** Znaki nad miejscami. */marks:ReadonlyMap<string,string>;/** Otwarty panel zatrzymuje ruch. */stop:boolean;/** Nocny spacer: patrole zamiast rozmów, wolniejszy krok i ciemność. */night?:NightRun};
+export type Hooks={near:(t:Target|null)=>void;zone:(z:Walk|null)=>void;stick:(s:{x:number;y:number;dx:number;dy:number}|null)=>void;use:(t:Target)=>void;/** Po każdym kroku nocy. */night?:(run:NightRun)=>void};
 /** Gdzie stała postać, gdy gracz zajrzał do innej zakładki albo sali. Nie trafia do zapisu. */
 export type Place={x:number;y:number;dir:Dir};
 const DAY=[['206,202,190','226,218,196'],['232,226,210','255,250,236'],['186,160,134','238,186,138'],['70,76,104','58,72,118']] as const,DIM=[.34,.24,.42,.72];
@@ -42,30 +43,32 @@ export class WalkScene{
  private release=()=>{this.stick={...this.stick,id:-1,x:0,y:0,on:false};this.hooks.stick(null)};
  private up=(e:PointerEvent)=>{const s=this.stick;if(e.pointerId!==s.id)return;const tap=!s.on&&performance.now()-s.at<400,b=this.cv.getBoundingClientRect();this.release();if(tap&&!this.s.stop)this.tap((e.clientX-b.left-this.vw/2)/this.zoom+this.cam.x,(e.clientY-b.top-this.vh/2)/this.zoom+this.cam.y)};
  /** Dotknięcie w świecie gry. */
- tap(x:number,y:number){const all=this.targets(),who=all.filter(t=>t.kind==='person').find(t=>Math.hypot(t.x-x,t.y-28-y)<36),spot=who??all.filter(t=>t.kind==='spot').map(t=>({t,d:Math.hypot(t.x-x,t.y-30-y)})).filter(o=>o.d<46).sort((a,b)=>a.d-b.d)[0]?.t;
+ tap(x:number,y:number){const all=this.targets(),who=all.filter(t=>t.kind==='person').find(t=>Math.hypot(t.x-x,t.y-28-y)<36),spot=who??all.filter(t=>t.kind!=='person').map(t=>({t,d:Math.hypot(t.x-x,t.y-30-y)})).filter(o=>o.d<46).sort((a,b)=>a.d-b.d)[0]?.t;
   if(spot&&this.reach(spot)<72){this.face(spot);this.hooks.use(spot);return}this.then=spot??null;this.path=route(this.me.x,this.me.y,spot?.x??x,spot?spot.y+(who?38:4):y,this.blocks())}
  private press=(e:KeyboardEvent)=>{if(this.s.stop||e.metaKey||e.ctrlKey||e.altKey||(e.target instanceof Element&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)))return;if(e.key.startsWith('Arrow')){e.preventDefault();this.keys.add(e.key)}else if(e.key===' '&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();if(!e.repeat&&this.near)this.use()}};
  private lift=(e:KeyboardEvent)=>{this.keys.delete(e.key)};
  private clear=()=>{this.keys.clear();this.path=[];this.me.walk=false;if(this.stick.id!==-1)this.release()};
  use(){if(this.near){this.face(this.near);this.hooks.use(this.near)}}
  private face(t:Target){const dx=t.x-this.me.x,dy=t.y-this.me.y,side=Math.abs(dx)>Math.abs(dy);this.me.dir=side?dx<0?'left':'right':dy<0?'up':'down';if(t.kind==='person'){const n=this.folk.find(f=>f.who===t.who&&f.x===t.x&&f.y===t.y);if(n)n.dir=side?dx<0?'right':'left':dy<0?'down':'up'}}
- private targets():Target[]{return [...this.folk.map((n):Target=>({kind:'person',who:n.who,quest:n.quest,x:n.x,y:n.y})),...SPOTS.map((spot):Target=>({kind:'spot',spot,x:spot.x,y:spot.y}))]}
+ private targets():Target[]{const night=this.s.night;if(night)return night.spots.filter(o=>o.kind!=='find'||!night.found).map(spot=>({kind:'night',spot,x:spot.x,y:spot.y}));return [...this.folk.map((n):Target=>({kind:'person',who:n.who,quest:n.quest,x:n.x,y:n.y})),...SPOTS.map((spot):Target=>({kind:'spot',spot,x:spot.x,y:spot.y}))]}
  private reach(t:Target){return Math.hypot(t.x-this.me.x,t.y-this.me.y)}
  private hit(x:number,y:number){return solid(x,y)||this.blocks().some(b=>{const d=Math.hypot(b.x-x,b.y-y);return d<b.r-2&&d<=Math.hypot(b.x-this.me.x,b.y-this.me.y)})}
  private look(){
   const f={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[this.me.dir];let best=70,found:Target|null=null;
   for(const t of this.targets()){const dx=t.x-this.me.x,dy=t.y-this.me.y,view=t.kind==='spot'&&!t.spot.parts&&!t.spot.door,d=Math.hypot(dx,dy)-(dx*f[0]+dy*f[1]>0?12:0)+(view?10:0);if(d<best){best=d;found=t}}
-  const same=found&&this.near&&found.kind===this.near.kind&&(found.kind==='person'?found.who===(this.near as typeof found).who&&found.quest===(this.near as typeof found).quest:found.spot===(this.near as typeof found).spot);this.near=found;if(!same)this.hooks.near(found);
+  const same=found&&this.near&&found.kind===this.near.kind&&(found.kind==='night'?found.spot===(this.near as typeof found).spot:found.kind==='person'?found.who===(this.near as typeof found).who&&found.quest===(this.near as typeof found).quest:found.spot===(this.near as typeof found).spot);this.near=found;if(!same)this.hooks.near(found);
  }
  /** Krok czasu. Publiczny, żeby testy mogły przejść drogę bez czekania. */
  update(dt:number){
   for(const n of this.folk){n.step+=dt*(LOOKS[n.who].float?3:2);if(n.roam&&!this.s.stop&&!this.still){const [a,b]=n.roam[n.leg],dx=a*T-n.x,dy=b*T-n.y,d=Math.hypot(dx,dy);if(d<4)n.leg=1-n.leg;else{n.x+=dx/d*42*dt;n.y+=dy/d*42*dt;n.dir=dy<0?'up':'down'}}}
   if(this.s.stop){this.me.walk=false;return}
-  const k=this.keys,me=this.me;let dx=this.stick.x+(k.has('ArrowRight')?1:0)-(k.has('ArrowLeft')?1:0),dy=this.stick.y+(k.has('ArrowDown')?1:0)-(k.has('ArrowUp')?1:0),m=Math.hypot(dx,dy);const auto=m<=.15&&this.path.length>0;
+  const k=this.keys,me=this.me,s0=this.s;let dx=this.stick.x+(k.has('ArrowRight')?1:0)-(k.has('ArrowLeft')?1:0),dy=this.stick.y+(k.has('ArrowDown')?1:0)-(k.has('ArrowUp')?1:0),m=Math.hypot(dx,dy);const auto=m<=.15&&this.path.length>0;
   if(m>.15){this.path=[];this.then=null}
-  if(auto){dx=this.path[0][0]-me.x;dy=this.path[0][1]-me.y;m=Math.hypot(dx,dy);if(m<5){[me.x,me.y]=this.path.shift()!;if(!this.path.length){me.walk=false;const t=this.then;this.then=null;if(t){const now=t.kind==='person'?this.targets().find(o=>o.kind==='person'&&o.who===t.who):t;if(now&&this.reach(now)<84){this.near=now;this.face(now);this.hooks.near(now);this.hooks.use(now);return}}}this.enter();this.look();return}}
-  me.walk=m>.15;if(!me.walk)return;
-  const pace=auto?Math.min(170*dt,m):170*dt*Math.min(1,m),ux=dx/m*pace,uy=dy/m*pace;if(auto||!this.hit(me.x+ux,me.y))me.x+=ux;if(auto||!this.hit(me.x,me.y+uy))me.y+=uy;me.dir=Math.abs(dx)>Math.abs(dy)*1.1?dx<0?'left':'right':dy<0?'up':'down';me.step+=pace/9;this.enter();this.look();
+  if(auto){dx=this.path[0][0]-me.x;dy=this.path[0][1]-me.y;m=Math.hypot(dx,dy);if(m<5){if(s0.night&&!s0.night.caught){s0.night.hidden=null;s0.night.step(dt,me.x,me.y,s0.lumos);this.hooks.night?.(s0.night)}[me.x,me.y]=this.path.shift()!;if(!this.path.length){me.walk=false;const t=this.then;this.then=null;if(t){const now=t.kind==='person'?this.targets().find(o=>o.kind==='person'&&o.who===t.who):t;if(now&&this.reach(now)<84){this.near=now;this.face(now);this.hooks.near(now);this.hooks.use(now);return}}}this.enter();this.look();return}}
+  const night=s0.night,top=night?PACE:170;me.walk=m>.15;if(me.walk&&night)night.hidden=null;
+  if(night&&!night.caught){night.step(dt,me.x,me.y,s0.lumos);this.hooks.night?.(night)}
+  if(!me.walk)return;
+  const pace=auto?Math.min(top*dt,m):top*dt*Math.min(1,m),ux=dx/m*pace,uy=dy/m*pace;if(auto||!this.hit(me.x+ux,me.y))me.x+=ux;if(auto||!this.hit(me.x,me.y+uy))me.y+=uy;me.dir=Math.abs(dx)>Math.abs(dy)*1.1?dx<0?'left':'right':dy<0?'up':'down';me.step+=pace/9;this.enter();this.look();
  }
  get moving(){return this.path.length>0}
  private enter(){const z=zoneAt(this.me.x,this.me.y);if(z!==this.zone){this.zone=z;this.hooks.zone(z)}}
@@ -77,25 +80,30 @@ export class WalkScene{
   const at={house:s.house,snow:s.snow,open:s.cryptOpen},items:{y:number;f:()=>void}[]=[];
   for(const o of PROPS)if(see(o.x+o.w/2,o.y-o.d/2,200+o.w/2)){if(o.flat)drawProp(c,o,t,at);else items.push({y:o.y,f:()=>drawProp(c,o,t,at)})}
   for(const n of this.folk)if(see(n.x,n.y,90))items.push({y:n.y,f:()=>person(c,n.x,n.y,n.dir,this.still?0:n.step,LOOKS[n.who])});
-  items.push({y:me.y,f:()=>person(c,me.x,me.y,me.dir,me.step,{...(HERO[s.hero]??HERO[0]),scarf:SCARF[s.house],walk:me.walk,wand:s.lumos})});items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
+  const night=s.night,face=(a:number):Dir=>Math.abs(Math.cos(a))>Math.abs(Math.sin(a))?Math.cos(a)<0?'left':'right':Math.sin(a)<0?'up':'down';
+  if(night)for(const w of night.watch)if(see(w.x,w.y,90))items.push({y:w.y,f:()=>w.id==='cat'?cat(c,w.x,w.y,Math.cos(w.a)<0?-1:1,w.walk?w.step:0,t):person(c,w.x,w.y,face(w.a),w.step,{...GUARD_LOOK[w.id],walk:w.walk})});
+  items.push({y:me.y,f:()=>{c.save();if(night?.hidden)c.globalAlpha=.42;person(c,me.x,me.y,me.dir,me.step,{...(HERO[s.hero]??HERO[0]),scarf:SCARF[s.house],walk:me.walk,wand:s.lumos});c.restore()}});items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
   for(const w of WALL)if(see(w.x,w.y,80)){if(w.k==='torch')flame(c,w.x,w.y-53,t,1.1);if(w.k==='hearth')for(const d of [-12,0,12])flame(c,w.x+d,w.y-9,t+d,d?1.3:1.9)}
   for(const [x,y] of SIDE)if(see(x*T,y*T,80)){c.fillStyle='#2b2723';c.fillRect(x*T-4,y*T,8,8);flame(c,x*T,y*T,t,.9)}
   for(const o of CANDLES)if(see(o.x,o.y-o.z,40)){const y=o.y-o.z+Math.sin(t+o.p)*4;c.globalAlpha=.85;c.fillStyle='#efe6cf';c.fillRect(o.x-2.5,y,5,13);flame(c,o.x,y,t,.55);c.globalAlpha=1}
   // Barwa pory dnia i ciepłe plamy światła, mnożone przez obraz.
-  const L=zoom/3,[inside,outside]=DAY[s.period];lc.setTransform(1,0,0,1,0,0);lc.globalCompositeOperation='source-over';lc.fillStyle=`rgb(${inside.split(',').map(v=>+v*.72|0)})`;lc.fillRect(0,0,this.glow.width,this.glow.height);lc.setTransform(L,0,0,L,-x0*L,-y0*L);
+  const L=zoom/3,[inside,outside]=night?(['58,66,100','62,80,128'] as const):DAY[s.period];lc.setTransform(1,0,0,1,0,0);lc.globalCompositeOperation='source-over';lc.fillStyle=`rgb(${inside.split(',').map(v=>+v*.72|0)})`;lc.fillRect(0,0,this.glow.width,this.glow.height);lc.setTransform(L,0,0,L,-x0*L,-y0*L);
   const g=lc.createLinearGradient(0,37*T,0,38.4*T);g.addColorStop(0,`rgba(${outside},0)`);g.addColorStop(1,`rgb(${outside})`);lc.fillStyle=g;lc.fillRect(0,37*T,MAINLAND*T,H*T);lc.fillStyle=`rgb(${outside})`;lc.fillRect(50*T,26*T,16*T,16*T);lc.fillRect(0,(WILDS-1)*T,W*T,H*T);lc.fillStyle='rgb(104,112,108)';lc.fillRect(70*T,0,20*T,23*T);lc.fillStyle='rgb(70,80,104)';lc.fillRect(70*T,24*T,20*T,30*T);lc.globalCompositeOperation='lighter';
   const shine=(x:number,y:number,r:number,col:string,a:number)=>{if(!see(x,y,r))return;const g=lc.createRadialGradient(x,y,4,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);lc.fillStyle=g;lc.fillRect(x-r,y-r,r*2,r*2)};
-  for(const l of LIGHTS)shine(l.x,l.y,l.r,l.c,DIM[s.period]+Math.sin(t*7+l.x)*.035*l.f);
+  for(const l of LIGHTS)shine(l.x,l.y,l.r,l.c,(night?.2:DIM[s.period])+Math.sin(t*7+l.x)*.035*l.f);
   for(const l of ROOMS)shine(l.x,l.y,l.r,l.c,l.a*(l.y>WILDS*T?[.12,0,.25,1][s.period]:l.x<70*T&&s.period===3?2.4:1)+Math.sin(t*2+l.x)*.03);
   if(s.period<3)for(const w of WALL)if(w.k==='window'&&w.y<37*T)shine(w.x,w.y+34,150,s.period===2?'255,170,95':'190,215,225',.34);
+  if(night){for(const w of night.watch)if(w.id!=='cat'&&see(w.x,w.y,420)){const r=SIGHT*T,g=lc.createRadialGradient(w.x,w.y,6,w.x,w.y,r);g.addColorStop(0,'rgba(255,205,120,.95)');g.addColorStop(.75,'rgba(255,190,100,.55)');g.addColorStop(1,'rgba(255,180,90,0)');lc.fillStyle=g;lc.beginPath();lc.moveTo(w.x,w.y);lc.arc(w.x,w.y,r,w.a-HALF,w.a+HALF);lc.fill();shine(w.x,w.y-16,74,'255,200,120',.6)}
+   for(const w of WALL)if(w.k==='window'&&w.y<37*T)shine(w.x,w.y+40,130,'120,150,225',.5);shine(me.x,me.y-20,130,'150,170,215',.34)}
   if(s.lumos)shine(me.x,me.y-26,250,'235,240,215',.85);
   c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='multiply';c.drawImage(this.glow,0,0,this.cv.width,this.cv.height);c.globalCompositeOperation='source-over';c.setTransform(z,0,0,z,Math.round(-x0*z),Math.round(-y0*z));
   // Śnieg pada tylko pod gołym niebem.
   if(s.snow&&y1>38*T&&(x0<MAINLAND*T||y1>WILDS*T)){c.fillStyle='#f4f8fbcc';for(const [a,b,r] of FLAKES){const x=x0+((a*vw/zoom+Math.sin(t*.6+b*9)*14+t*8*r)%(vw/zoom)),y=y0+((b*vh/zoom+t*38*r)%(vh/zoom));if(y>38*T){c.beginPath();c.arc(x,y,1.8*r,0,7);c.fill()}}}
   // Znaki są ponad światłem, żeby wieczorem też było je widać.
   const bob=Math.sin(t*4)*3,sign=(x:number,y:number,text:string)=>{if(!see(x,y,40))return;c.fillStyle='#1b150a';c.beginPath();c.arc(x,y+bob,13,0,7);c.fill();c.fillStyle='#ddc18d';c.beginPath();c.arc(x,y+bob,11,0,7);c.fill();c.fillStyle='#1b150a';c.font='700 16px Georgia,serif';c.textAlign='center';c.fillText(text,x,y+bob+5.5)};
-  for(const n of this.folk)if(n.quest)sign(n.x,n.y-78*(LOOKS[n.who].size??1)-8,'!');for(const o of SPOTS){const m=this.marks.get(o.id),flat=o.id==='ring'||o.id==='seal'||o.id==='pier';if(m&&!(flat&&this.reach({kind:'spot',spot:o,x:o.x,y:o.y})<36))sign(o.x,o.y-(o.door&&o.y>39*T?74:flat||o.door==='crypt'?34:100),m)}
-  if(this.near){const n=this.near;c.strokeStyle='#ddc18dcc';c.lineWidth=2;c.beginPath();c.ellipse(n.x,n.y+2,20,8,0,0,7);c.stroke()}
+  if(night){for(const o of night.spots)if(o.kind==='find'&&!night.found)sign(o.x,o.y-88,'✦');else if(o.kind==='home'&&night.found)sign(o.x,o.y-60,'✦');for(const w of night.watch)if(see(w.x,w.y,60)&&((w.id==='cat'&&night.time-night.meow<2)||(w.id!=='cat'&&night.alarm>0&&night.spies(w,me.x,me.y,s.lumos))))sign(w.x,w.y-(w.id==='cat'?40:88),w.id==='cat'?'!':'?')}
+  for(const n of this.folk)if(n.quest)sign(n.x,n.y-78*(LOOKS[n.who].size??1)-8,'!');if(!night)for(const o of SPOTS){const m=this.marks.get(o.id),flat=o.id==='ring'||o.id==='seal'||o.id==='pier';if(m&&!(flat&&this.reach({kind:'spot',spot:o,x:o.x,y:o.y})<36))sign(o.x,o.y-(o.door&&o.y>39*T?74:flat||o.door==='crypt'?34:100),m)}
+  if(this.near){const n=this.near;c.strokeStyle=n.kind==='night'&&n.spot.kind==='hide'?'#9fc4e8cc':'#ddc18dcc';c.lineWidth=2;c.beginPath();c.ellipse(n.x,n.y+2,20,8,0,0,7);c.stroke()}
   if(this.dusk>0){c.fillStyle=`rgba(8,11,12,${Math.min(1,this.dusk/.3)})`;c.fillRect(x0-2,y0-2,x1-x0+4,y1-y0+4)}
  }
 }

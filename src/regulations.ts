@@ -33,7 +33,7 @@ export const riskLine=(p:Player,r:Risk)=>r.guard+' '+(r.escape?.ok(p)?'Nikt się
 const fine=(q:Player,id:string)=>{if(hasPerk(q,'penance'))return;const l=ensureSchool(q).ledger,k='regulamin:'+id;l[k]=Math.max(-50,(l[k]??0)-FINE)};
 /** Zwraca zdania do raportu albo null, gdy nikt się nie dowiedział. */
 export function offend(q:Player,id:string,r:Risk):string[]|null{
- if(r.escape?.ok(q))return null;const level=penalty(q,r),rec=q.rules??={...EMPTY,log:[]};rec.log.push({id,year:yearOf(q),level});
+ if(r.escape?.ok(q))return null;const level=penalty(q,r),rec=q.rules??={...EMPTY,log:[]};rec.log.push({id,year:yearOf(q),level});rec.log=rec.log.slice(-40);
  if(level===2||level===4)fine(q,id);
  if(level>=3){rec.last=month(q);rec.due={warden:r.warden,repair:level===4,by:month(q)+2}}
  return [r.caught,'Kara: '+penaltyText(q,level)+'.'+(level>=3?' '+PENANCE[r.warden].name+' czeka: '+LOCATIONS[PENANCE[r.warden].place].name+'. Masz na to czas do końca następnego miesiąca.':'')];
