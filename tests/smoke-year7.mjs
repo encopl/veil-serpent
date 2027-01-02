@@ -7,6 +7,8 @@ const overflow=async()=>assert.equal(await page.evaluate(()=>document.documentEl
 const shot=async name=>{await page.screenshot({path:'/tmp/veil-y7-'+name+'-'+engine+'.png'});await overflow()};
 const tab=n=>page.getByRole('button',{name:n,exact:false}).last().click(),button=n=>page.getByRole('button',{name:n});
 const reopen=async()=>{await page.getByText('Zapisano lokalnie').waitFor();await page.reload();await page.locator('.save > button',{hasNotText:'kopia'}).first().click()};
+// Widok z listą ruchów zostaje w ustawieniach. Arenę sprawdza smoke-arena.
+await page.addInitScript(()=>{if(!localStorage.getItem('veil-settings'))localStorage.setItem('veil-settings','{"arena":false}')});
 await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173/');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);await context.setOffline(true);await page.reload();
 await page.locator('input[type=file]').setInputFiles(new URL('./fixtures/save-1.5.0-graduate6.json',import.meta.url).pathname);await page.getByText('Kufry stoją już w holu').waitFor();
 await button(/Zakończ rok i jedź do domu/).click();await page.getByText('kopię postaci z końca szóstego roku',{exact:false}).scrollIntoViewIfNeeded();await shot('leave');await button(/Wsiądź do pociągu/).click();

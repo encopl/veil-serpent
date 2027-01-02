@@ -366,3 +366,22 @@ Finite Incantatem rozprasza osłonę, na którą wcześniej nie było odpowiedzi
 - **Dumbledore w roku VI** ma 78 zdrowia zamiast 98, a jego słabości widać przed finałem. Pozostałe rundy roku VI są bez zmian.
 - **Teksty wydanych questów:** kontrakt zamraża także opis i wynik wyboru oraz treść zakończeń. Poprawiać wolno tylko tekst sceny i jej wariantów.
 - **Od 2.0.1:** talenty Mistrza Transmutacji i Uzdrowiciela działają także z czarami starszych lat (`CHANGE` w `src/combat.ts`, każdy czar z kategorii Leczenie). Strażnik i Voldemort zostają na dawnych zasadach. Pomiar: `scripts/lives-duels.mjs` z `FOE=dumbledore`.
+
+## 33. Mecz quidditcha w 2D (2.1.0)
+
+- **Dwa tryby, jedna stawka.** Mecz domu można zagrać w 2D (`src/pitch.ts`, `pitchDraw.ts`, `PitchScreen.tsx`) albo poprowadzić decyzjami. Czas, nagrody, tabela i kronika są te same.
+- **Zasady z książek:** siedem osób, trzy obręcze, bramka 10, znicz 150. Mecz kończy tylko znicz, a wiosną roku VII zmierzch. Kafla nie wolno wnieść przez obręcz, w polu bramkowym jest najwyżej jeden ścigający, a znicza dotyka tylko szukający.
+- **Symulacja nic nie wie o ekranie ani o zapisie.** Te same ruchy dają ten sam mecz. Szanse mierzy `scripts/pitch-sim.mjs`.
+- **Zapis:** pole `match.pitch` ma tylko czas, a wynik zapisuje się po każdej bramce i co 12 sekund. Po powrocie piłki wracają na środek. Pole jest opcjonalne.
+- **Wynik z boiska jest sprawdzany** w `quidBlocked`: same dziesiątki, nie mniej niż w zapisie, znicz tylko razem z końcem meczu.
+- **Cechy i zgranie pomagają najwyżej trochę.** O meczu decyduje gracz. „Spokojniejsza gra” nie zmienia nagród.
+- **Sparing** nie zostawia śladu w zapisie i jest jedynym miejscem, gdzie szukającym można być od roku II.
+
+## 34. Arena pojedynków (2.2.0)
+
+- **Arena to ekran, a nie zasady.** Wszystkie walki liczy dalej `combat.ts`. `arena.ts` opowiada turę na podstawie zapisu jej przebiegu i niczego nie zmienia.
+- **Zamiar rywala pozostaje jawny**, chociaż w Pokémonach go nie ma. Na nim stoi wyrównanie turniejów.
+- **Skuteczność trzeba odkryć.** Widać ją po próbie w tej walce (`combat.tried`), po wygranym treningu, z talentu i tam, gdzie gra już wcześniej ją pokazywała.
+- **Czwórka (`kit`) domyślnie jest tylko wygodą.** Ograniczenie do czterech zaklęć to ustawienie urządzenia, wyłączone na starcie, i nie dotyczy Strażnika ani Voldemorta.
+- **Bez własności Pokémonów:** żadnych ich grafik, nazw ani dźwięków.
+- **Widok z listą ruchów zostaje** w ustawieniach. Nowa informacja o walce musi trafić na oba ekrany.

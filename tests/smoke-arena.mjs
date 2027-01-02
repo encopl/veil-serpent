@@ -1,0 +1,27 @@
+// Arena na ekranie telefonu: wejście, czwórka, księga, przerwany pojedynek, tryb czterech zaklęć, koniec i analiza. Bez sieci.
+import {chromium,webkit} from 'playwright';
+import assert from 'node:assert/strict';
+const engine=process.env.BROWSER==='webkit'?'webkit':'chromium',browser=await (engine==='webkit'?webkit.launch({headless:true}):chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']}));
+const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true,deviceScaleFactor:2}),page=await context.newPage(),errors=[];page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(String(e)));
+const shot=async name=>{await page.screenshot({path:'/tmp/veil-arena-'+name+'-'+engine+'.png'});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.arena-panel,.arena-sheet')].every(e=>e.scrollWidth<=e.clientWidth&&e.getBoundingClientRect().bottom<=innerHeight+1)),true)};
+await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173/');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);await context.setOffline(true);await page.reload();
+await page.locator('input[type=file]').setInputFiles(new URL('./fixtures/save-1.6.0-tournament.json',import.meta.url).pathname);
+await page.getByRole('button',{name:/Stań do walki: Hagrid/}).click();const arena=page.getByRole('dialog',{name:'Pojedynek: Hagrid'}),say=page.locator('.arena-say'),root=page.locator('.arena-menu[aria-busy=false]');await arena.waitFor();
+await page.getByText('Hagrid otwiera parasolkę',{exact:false}).waitFor();await shot('start');
+// Maski postaci i portrety działają bez sieci.
+assert.equal(await page.evaluate(async()=>{const urls=[...document.querySelectorAll('.arena .cut')].flatMap(e=>{const s=getComputedStyle(e);return [s.backgroundImage,s.maskImage||s.webkitMaskImage].map(x=>x.match(/url\("(.*?)"\)/)?.[1])});return urls.length===4&&(await Promise.all(urls.map(u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>0);i.onerror=()=>r(false);i.src=u})))).every(Boolean)}),true);
+/** Dotyka okna komunikatów, aż skończy się tura albo pojedynek. */
+const settle=async()=>{for(let i=0;i<80;i++){if(!await arena.count()||await root.count())return;await say.click({timeout:2000}).catch(()=>{});await page.waitForTimeout(40)}throw Error('Tura się nie kończy')};
+const spells=async()=>{if(await page.locator('.arena-grid.root').count())await page.getByRole('button',{name:/^Zaklęcia/}).click()};
+await spells();assert.equal(await page.locator('.spell-btn').count(),4);await shot('four');
+await page.getByRole('button',{name:/^Księga/}).click();const star=page.locator('.star[aria-pressed=false]').first(),picked=(await star.getAttribute('aria-label')).split(': ')[1];await star.click();await page.getByRole('button',{name:'Zdejmij z czwórki: '+picked}).waitFor();assert.equal(await page.locator('.star[aria-pressed=true]').count(),4);await shot('book');await page.getByRole('button',{name:'Zamknij'}).click();
+await page.locator('.spell-btn b',{hasText:picked}).waitFor();await page.locator('.spell-btn:not([disabled])').first().click();await page.getByText(/ rzuca /).waitFor();await page.waitForTimeout(250);await shot('cast');await settle();
+// Zamknięcie gry w środku pojedynku: wracają paski, tura i wybrana czwórka.
+const bars=await page.locator('.plate small').allTextContents();await page.reload();await page.locator('.save > button').first().click();await arena.waitFor();assert.deepEqual(await page.locator('.plate small').allTextContents(),bars);await spells();await page.locator('.spell-btn b',{hasText:picked}).waitFor();await page.getByRole('button',{name:/Wstecz/}).click();
+await page.locator('button.plate-name').click();await page.getByText('Długo się zasłania',{exact:false}).waitFor();await shot('foe');await page.getByRole('button',{name:'Zamknij'}).click();
+// Tryb trudniejszy: w ustawieniach, a potem poza czwórką nic nie da się rzucić.
+await arena.getByRole('button',{name:'Menu główne'}).click();await page.getByRole('button',{name:/Ustawienia/}).click();await page.getByText('Tylko cztery zaklęcia').click();await page.getByRole('button',{name:/Wstecz/}).click();await page.locator('.save > button').first().click();await spells();await page.getByRole('button',{name:/^Księga/}).click();await page.getByText('działa tylko wybrana czwórka',{exact:false}).waitFor();assert.equal(await page.locator('.book-row button.spell-btn').count(),4);assert.equal(await page.locator('.star:not([disabled])').count(),0);await page.getByRole('button',{name:'Zamknij'}).click();
+let moves=0;while(await arena.count()&&moves++<70){await spells();const hit=page.locator('.spell-btn:not([disabled])');if(await hit.count())await hit.nth(moves%await hit.count()).click();else{await page.getByRole('button',{name:/Wstecz/}).click();await page.getByRole('button',{name:/^Manewry/}).click();await page.locator('.spell-btn:not([disabled])').first().click()}
+ if(moves===1)await shot('turn');await settle()}
+const review=page.locator('.duel-review');await review.waitFor();assert.match(await review.textContent(),/(Wygrana|Przegrana): Hagrid/);await page.getByRole('button',{name:'Zamknij analizę'}).click();
+assert.deepEqual(errors,[]);console.log('PASS '+engine+': arena, four spells, spell book, interrupted duel, four-only mode, result after '+moves+' moves, offline, no JS errors or overflow.');await browser.close();
