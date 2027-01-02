@@ -1,6 +1,8 @@
-# Projekt 2.3.0: spacer po Hogwarcie w 2D
+# Projekt i raport 2.3.0: spacer po Hogwarcie w 2D
 
-Szkic z 2 stycznia 2027. **Czeka na decyzję Enco. Do tego czasu w grze nic się nie zmienia.** Obok jest prototyp do wypróbowania: `prototypes/spacer/`.
+Wersja `2.3.0-beta.1`, 2 stycznia 2027. Kierunek i cały plan mają zgodę Enco. Wersja czeka na ocenę. Prototyp został w `prototypes/spacer/`.
+
+![Korytarz na ekranie iPhone’a](img/2.3.0/korytarz.webp)
 
 ## Skąd ten kierunek
 
@@ -37,22 +39,33 @@ Między meczem a pojedynkiem gracz przewija listy. Spacer wypełnia to miejsce i
 
 Po każdym etapie zatrzymuję się na Twoją ocenę. Każdy etap da się wydać osobno.
 
-## Decyzje dla Enco
+## Decyzje (zatwierdzone)
 
 1. **Domyślny widok.** Polecam: spacer włączony, lista czynności pod jednym przyciskiem.
 2. **Nocne chodzenie po zamku** (Lumos, omijanie Filcha, utrata punktów domu). To nowe zasady i nowa treść, więc w 2.3.0 ich nie ma. Polecam wrócić do tego po 2.5.0.
 3. **Drobne teksty otoczenia** (obrazy, regały, fontanna). Bez nagród i bez wpływu na grę. Dam Ci wszystkie do przeczytania przed wydaniem.
 
-## Technika
+## Co jest gotowe
 
-- `src/walk.ts`: plan, kolizje i droga. Bez Reacta i bez zasad gry, więc da się to sprawdzić testami.
-- `src/walkDraw.ts`: rysowanie kodem, bez nowych plików graficznych poza portretami.
-- `src/WalkScreen.tsx`: ekran, sterowanie i połączenie z istniejącymi czynnościami przez `act()` i `move()`.
-- Pozycja na planie nie trafia do zapisu. Po wczytaniu postać stoi przy wejściu do miejsca, w którym była.
-- Testy: do każdych drzwi i każdej osoby da się dojść, a każda czynność z listy jest dostępna także ze spaceru.
+- Pięć miejsc na jednym planie. Pokój wspólny ma barwy i herb domu postaci.
+- Wszystkie 22 osoby, które mogą dać quest, mają własny wygląd. Znak „!” oznacza sprawę, a „✦” scenę głównej historii.
+- Siedem drzwi i ścieżek do pozostałych miejsc. Zamknięte podają ten sam powód co mapa.
+- Cztery pory dnia, śnieg od grudnia do lutego, Lumos.
+- Przycisk „Lista” z kompletem czynności sali. Spacer wyłącza się tam albo w ustawieniach.
+- [Wszystkie nowe teksty do przeczytania](TEKSTY-2.3.0.md).
 
-## Stan prototypu
+## Budowa
 
-Działa: cztery miejsca, pięć osób, pory dnia, Lumos, mapa i jedno przykładowe zadanie. Sprawdzono automatycznie w Chromium na ekranie 393×760. **Nie sprawdzono na iPhonie ani w WebKit.** Zadanie i rozmowy z prototypu są próbkami i nie wejdą do gry bez Twojej zgody.
+- `src/walk.ts`: plan, kolizje, droga i to, co gdzie czeka. Bez Reacta.
+- `src/walkScene.ts`, `walkDraw.ts`, `walkPeople.ts`: ruch, światło, miejsca i postacie. Bez nowych plików graficznych.
+- `src/WalkScreen.tsx`: ekran i panel z czynnościami.
+- Zapis gry się nie zmienił. Pozycja na planie do niego nie trafia.
 
-Sprawdzenia prototypu: pełne zadanie od początku do końca, 300 losowych dróg (każda doszła do celu) i dojście do wszystkich drzwi i przedmiotów.
+## Czego nie sprawdzono
+
+- Gry na fizycznym iPhonie: płynności, wygody drążka i zużycia baterii.
+- WebKit uruchamia się dopiero w CI przy Pull Requeście.
+
+## Testy
+
+2049 z 2049 testów i 13 z 13 scenariuszy w Chromium. Nowy scenariusz `tests/smoke-walk.mjs` przechodzi spacer bez sieci, a starsze sprawdzają widok z listą.

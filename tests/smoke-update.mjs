@@ -12,6 +12,7 @@ const url='http://127.0.0.1:'+server.address().port+'/',engine=process.env.BROWS
 const release=async n=>{await writeFile(dir+'/index.html',(await readFile(dir+'/index.html','utf8')).replace(/<title>.*?<\/title>/,'<title>Wersja '+n+'</title>'));await writeFile(dir+'/sw.js',(await readFile(dir+'/sw.js','utf8')).replace(/CACHE="[^"]*"/,'CACHE="veil-test'+n+'"'))};
 try{
  const context=await browser.newContext({viewport:{width:430,height:932},isMobile:true,hasTouch:true,acceptDownloads:true}),errors=[];let page=await context.newPage();const watch=p=>{p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(String(e)))};watch(page);
+ await context.addInitScript(()=>{if(location.protocol.startsWith('http')&&!localStorage.getItem('veil-settings'))localStorage.setItem('veil-settings','{"walk":false}')});
  await page.goto(url);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);assert.equal(await page.title(),'Veil of the Serpent');assert.equal(await page.getByText('Nowa wersja gry jest gotowa').count(),0);
  const load=async f=>{await page.locator('input[type=file]').setInputFiles(f)},fixture=n=>new URL('./fixtures/'+n+'.json',import.meta.url).pathname,back=()=>page.getByRole('button',{name:'Menu główne'}).click();
  await load(fixture('save-1.0.0-graduate'));await page.getByText('Zapis lokalny').waitFor();await back();await load(fixture('save-1.4.0-graduate5'));await page.getByText('Zapis lokalny').waitFor();await back();

@@ -5,7 +5,7 @@ const engine=process.env.BROWSER==='webkit'?'webkit':'chromium',browser=await (e
 const context=await browser.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true,deviceScaleFactor:2}),page=await context.newPage(),errors=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(String(e)));
 const shot=async name=>{await page.screenshot({path:'/tmp/veil-duel-'+name+'-'+engine+'.png'});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.game-content')].every(e=>e.scrollWidth<=e.clientWidth)),true)};
 // Widok z listą ruchów zostaje w ustawieniach. Arenę sprawdza smoke-arena.
-await page.addInitScript(()=>{if(!localStorage.getItem('veil-settings'))localStorage.setItem('veil-settings','{"arena":false}')});
+await page.addInitScript(()=>{if(!localStorage.getItem('veil-settings'))localStorage.setItem('veil-settings','{"arena":false,"walk":false}')});
 await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173/');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);await context.setOffline(true);await page.reload();
 await page.locator('input[type=file]').setInputFiles(new URL('./fixtures/save-1.6.0-tournament.json',import.meta.url).pathname);
 const enter=page.getByRole('button',{name:/Stań do walki: Hagrid/});await enter.scrollIntoViewIfNeeded();await page.getByText('Rok VI: strategia',{exact:false}).waitFor();await shot('tournament');await enter.click();

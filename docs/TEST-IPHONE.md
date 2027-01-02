@@ -184,3 +184,10 @@ Zanotuj wersję iOS, numer punktu i zrzut ekranu, jeśli coś się nie zgadza.
 | 176 | 2.2.0-beta: Księga zaklęć → zmień gwiazdki, zamknij grę w trakcie pojedynku i wróć | Wracają te same paski i ta sama czwórka |
 | 177 | 2.2.0-beta: Ustawienia → „Tylko cztery zaklęcia” | Poza czwórką nic nie da się rzucić, a po pierwszym ruchu nie da się jej zmienić |
 | 178 | 2.2.0-beta: Ustawienia → wyłącz „Arena” | Wraca widok z listą ruchów |
+| 179 | 2.3.0-beta: Wielka Sala: przeciągnij palcem w dowolnym miejscu | Drążek pojawia się pod kciukiem, ruch jest płynny, ekran się nie przewija |
+| 180 | 2.3.0-beta: dotknij osoby ze znakiem „!” | Postać podchodzi sama i otwiera się quest tej osoby |
+| 181 | 2.3.0-beta: przejdź do biblioteki, na dziedziniec i do pokoju wspólnego | Nazwa miejsca zmienia się sama, a pora dnia stoi |
+| 182 | 2.3.0-beta: wejdź do Sali Zaklęć i wyjdź na korytarz | Wracasz pod te same drzwi |
+| 183 | 2.3.0-beta: wieczorem włącz Lumos, a zimą wyjdź na dziedziniec | Światło wokół postaci; leży i pada śnieg |
+| 184 | 2.3.0-beta: pochodź 10 minut | Telefon nie grzeje się mocno, a gra nie zwalnia |
+| 185 | 2.3.0-beta: Ustawienia → wyłącz „Spacer w 2D” | Wraca widok z listą czynności |
