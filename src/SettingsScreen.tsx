@@ -1,6 +1,6 @@
 import {SwitchRow as Switch} from './SwitchRow';
 import {play,setSound} from './sound';
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useState,useSyncExternalStore} from 'react';
 import type {Player} from './engine';
 import {exportAll,keepSaves} from './storage';
 import {monthsSince,monthsText,playedTime} from './backup';
@@ -8,7 +8,8 @@ import {applyUpdate,onUpdate,updateReady} from './update';
 import {TEXT_SIZES,type Settings,type TextSize} from './settings';
 /** Nowa wersja czeka na zgodę. Zapisy są już w bazie, bo ten przycisk stoi tylko poza grą. */
 export function UpdateNotice(){
- const [on,setOn]=useState(updateReady);useEffect(()=>onUpdate(()=>setOn(true)),[]);
+ // Nowa wersja bywa znaleziona, zanim ekran zacznie nasłuchiwać. Ten hak po zapisaniu się sprawdza stan jeszcze raz, więc powiadomienie nie ginie.
+ const on=useSyncExternalStore(onUpdate,updateReady);
  return on?<aside className="notice" role="status"><b>Nowa wersja gry jest gotowa.</b><small>Włączy się sama, gdy zamkniesz grę. Zapisy zostaną na miejscu.</small><button className="secondary" onClick={applyUpdate}>Odśwież teraz</button></aside>:null;
 }
 /** Przypomnienie o kopii według czasu szkolnego. Można je wyłączyć na zawsze. */
